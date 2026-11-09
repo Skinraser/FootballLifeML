@@ -1,0 +1,211 @@
+{
+  "country": 203,
+  "name": "Denmark",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026-27 at its first matchday. The database's three leagues match it club for club; nothing leaves.",
+    "Sizes: Superliga 12 (since 2020-21), 1st Division 12 (since 2021-22 reform), 2nd Division 12 (single group since 2021-22); 2026-27 started at these sizes.",
+    "Changes checked: Superliga in Lyngby, AC Horsens / out Fredericia, Vejle; 1st Division in Fredericia, Vejle, AB, Vendsyssel / out Lyngby, Horsens, B.93, Middelfart; 2nd Division in B.93, Middelfart, Nykøbing FC, FA 2000 / out AB, Vendsyssel, Ishøj IF and FC Helsingør (to the 3rd Division, not in the database). The database already has all of them in their 2026-27 leagues.",
+    "No new clubs; every line-up club has at least 26 players in the database, so no squad additions.",
+    "soccer365.ru pages could not be reached; second sources are league tables/fixtures from thestatsapi, scores24, BetExplorer and FotMob."
+  ],
+  "leagues": [
+    {
+      "league": "3F Superliga",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Danish_Superliga",
+        "https://www.thestatsapi.com/football/league/danish-superliga/standings"
+      ],
+      "line_up": [
+        {
+          "club": "Aarhus Gymnastikforening",
+          "db_id": 210
+        },
+        {
+          "club": "Alliance Club Horsens",
+          "db_id": 4567,
+          "from": "Betinia Liga"
+        },
+        {
+          "club": "Brøndby IF",
+          "db_id": 188
+        },
+        {
+          "club": "FC Midtjylland",
+          "db_id": 211
+        },
+        {
+          "club": "FC Nordsjælland",
+          "db_id": 158
+        },
+        {
+          "club": "Football Club København",
+          "db_id": 157
+        },
+        {
+          "club": "Lyngby Boldklub",
+          "db_id": 5092,
+          "from": "Betinia Liga"
+        },
+        {
+          "club": "Odense Boldklub",
+          "db_id": 212
+        },
+        {
+          "club": "Randers Football Club",
+          "db_id": 213
+        },
+        {
+          "club": "Silkeborg Idrætsforening",
+          "db_id": 306
+        },
+        {
+          "club": "Sønderjyske Fodbold",
+          "db_id": 307
+        },
+        {
+          "club": "Viborg FF",
+          "db_id": 310
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Betinia Liga",
+      "level": 2,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Danish_1st_Division",
+        "https://scores24.live/ru/soccer/l-denmark-1st-division"
+      ],
+      "line_up": [
+        {
+          "club": "AB",
+          "db_id": 4563,
+          "from": "CampoBet 2. Division"
+        },
+        {
+          "club": "Aalborg Boldspilklub",
+          "db_id": 4568
+        },
+        {
+          "club": "Aarhus Fremad",
+          "db_id": 7339
+        },
+        {
+          "club": "Esbjerg fB",
+          "db_id": 4893
+        },
+        {
+          "club": "Fodbold Club Fredericia",
+          "db_id": 308,
+          "from": "3F Superliga"
+        },
+        {
+          "club": "Herfølge Boldklub Køge",
+          "db_id": 3633
+        },
+        {
+          "club": "Hillerød Fodbold",
+          "db_id": 4977
+        },
+        {
+          "club": "Hobro Idræts Klub",
+          "db_id": 7344
+        },
+        {
+          "club": "Hvidovre Idrætsforening",
+          "db_id": 5063
+        },
+        {
+          "club": "Kolding Idrætsforening",
+          "db_id": 3307
+        },
+        {
+          "club": "Vejle Boldklub",
+          "db_id": 309,
+          "from": "3F Superliga"
+        },
+        {
+          "club": "Vendsyssel FF",
+          "db_id": 5059,
+          "from": "CampoBet 2. Division"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "CampoBet 2. Division",
+      "level": 3,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Danish_2nd_Division",
+        "https://www.betexplorer.com/football/denmark/2nd-division/",
+        "https://www.fotmob.com/teams/8453/overview"
+      ],
+      "line_up": [
+        {
+          "club": "Boldklubben af 1893",
+          "db_id": 4609,
+          "from": "Betinia Liga"
+        },
+        {
+          "club": "Brabrand Idrætsforening",
+          "db_id": 7343
+        },
+        {
+          "club": "FA 2000",
+          "db_id": 7470,
+          "from": "3. Division (not in the database)"
+        },
+        {
+          "club": "Football Club Roskilde",
+          "db_id": 7365
+        },
+        {
+          "club": "Fremad Amager",
+          "db_id": 4894
+        },
+        {
+          "club": "Hellerup Idræts Klub",
+          "db_id": 4971
+        },
+        {
+          "club": "Middelfart Boldklub",
+          "db_id": 7345,
+          "from": "Betinia Liga"
+        },
+        {
+          "club": "Nykøbing Football Club",
+          "db_id": 7465,
+          "from": "3. Division (not in the database)"
+        },
+        {
+          "club": "Næstved Boldklub",
+          "db_id": 5126
+        },
+        {
+          "club": "Skive Idræts Klub",
+          "db_id": 5140
+        },
+        {
+          "club": "Thisted Fodbold Club",
+          "db_id": 5200
+        },
+        {
+          "club": "Vejlby Skovbakken Aarhus",
+          "db_id": 3634
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

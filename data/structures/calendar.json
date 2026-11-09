@@ -1,0 +1,38 @@
+{
+  "reference": "FIFA International Match Calendar 2026-2030, as published (en.wikipedia.org/wiki/FIFA_International_Match_Calendar). The men's calendar for this cycle was approved by the FIFA Council in March 2023; from 2026 the separate September and October windows are one longer period.",
+  "windows": [
+    { "id": "2026-09", "from": "2026-09-21", "to": "2026-10-06", "matches": 4, "note": "the merged September-October window, the first of the new cycle" },
+    { "id": "2026-11", "from": "2026-11-09", "to": "2026-11-17", "matches": 2 },
+    { "id": "2027-03", "from": "2027-03-22", "to": "2027-03-30", "matches": 2 },
+    { "id": "2027-06", "from": "2027-06-07", "to": "2027-06-15", "matches": 2 },
+    { "id": "2027-09", "from": "2027-09-20", "to": "2027-10-05", "matches": 4 },
+    { "id": "2027-11", "from": "2027-11-08", "to": "2027-11-16", "matches": 2 },
+    { "id": "2028-03", "from": "2028-03-20", "to": "2028-03-28", "matches": 2 },
+    { "id": "2028-06", "from": "2028-05-29", "to": "2028-06-06", "matches": 2 },
+    { "id": "2028-09", "from": "2028-09-18", "to": "2028-10-03", "matches": 4 },
+    { "id": "2028-11", "from": "2028-11-13", "to": "2028-11-21", "matches": 2 },
+    { "id": "2029-03", "from": "2029-03-19", "to": "2029-03-27", "matches": 2 },
+    { "id": "2029-06", "from": "2029-06-04", "to": "2029-06-12", "matches": 2 },
+    { "id": "2029-09", "from": "2029-09-24", "to": "2029-10-09", "matches": 4 },
+    { "id": "2029-11", "from": "2029-11-12", "to": "2029-11-20", "matches": 2 },
+    { "id": "2030-03", "from": "2030-03-18", "to": "2030-03-26", "matches": 2 },
+    { "id": "2030-06", "from": "2030-06-03", "to": "2030-06-11", "matches": 2, "note": "kept free for friendlies before the World Cup" },
+    { "id": "2030-09", "from": "2030-09-23", "to": "2030-10-08", "matches": 4 },
+    { "id": "2030-11", "from": "2030-11-11", "to": "2030-11-19", "matches": 2 }
+  ],
+  "tournaments": [
+    { "id": "asian-cup-2027", "name": "AFC Asian Cup", "confederation": "afc", "from": "2027-01-07", "to": "2027-02-05" },
+    { "id": "gold-cup-2027", "name": "Concacaf Gold Cup", "confederation": "concacaf", "from": "2027-06-19", "to": "2027-07-11" },
+    { "id": "afcon-2027", "name": "Africa Cup of Nations", "confederation": "caf", "from": "2027-06-19", "to": "2027-07-17" },
+    { "id": "euro-2028", "name": "UEFA European Championship", "confederation": "uefa", "from": "2028-06-09", "to": "2028-07-09", "verify": "the calendar gives only June-July 2028" },
+    { "id": "copa-america-2028", "name": "Copa América", "confederation": "conmebol", "from": "2028-06-09", "to": "2028-07-09", "verify": "the calendar gives only June-July 2028" },
+    { "id": "afcon-2028", "name": "Africa Cup of Nations", "confederation": "caf", "from": "2028-06-09", "to": "2028-07-09", "verify": "June-July 2028, and the calendar says it may move to December 2028 - January 2029 once the host is settled" },
+    { "id": "ofc-nations-cup-2028", "name": "OFC Men's Nations Cup", "confederation": "ofc", "from": "2028-06-09", "to": "2028-07-09", "verify": "the calendar gives only June-July 2028" },
+    { "id": "gold-cup-2029", "name": "Concacaf Gold Cup", "confederation": "concacaf", "from": "2029-06-15", "to": "2029-07-08", "verify": "the calendar gives only June-July 2029" },
+    { "id": "world-cup-2030", "name": "FIFA World Cup", "confederation": null, "from": "2030-06-13", "to": "2030-07-21", "verify": "the calendar gives only June-July 2030" }
+  ],
+  "verify": [
+    "the September-October 2026 window (21 September - 6 October) comes from match-calendar reporting, not from the published table, which has no 2026 entry before November",
+    "the tournaments are not yet kept clear of club football: a final tournament falls in a confederation's own close season, and blocking it worldwide would be wrong"
+  ]
+}

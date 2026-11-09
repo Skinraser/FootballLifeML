@@ -1,0 +1,1241 @@
+{
+ "country": 93,
+ "name": "Uganda",
+ "researched": "2026-10-27",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad and player pages give only the current age, so birth dates are approximate years (2026 minus that age; about one in five may be a year late). Full dates only where a second source (Soccerway or soccer365 squad page of the same club) gives one for the same player with a consistent age. No birth date was copied from a same-named database player. Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "Uganda Premier League 2026/27 (started 28 Aug 2026): 18 clubs. It was 16 in 2021/22-2025/26; the league was expanded from 16 to 18 for 2026/27 (Wikipedia: two relegated, four promoted from the FUFA Big League; fixtures released for 18), so 18 is used as the agreed new format. Line-up identical on soccer365, Soccerway and Wikipedia.",
+  "Out: Buhimba United Saints and Calvary FC, relegated to the FUFA Big League (not in the database). In: Blacks Power, Kataka, Kigezi Homeboyz, Ntugasaze (promoted from the 2025/26 Big League). KCCA = 'Kampala City' on soccer365/Soccerway.",
+  "All other line-up clubs already have 16+ players.",
+  "No age published (birth year = the squad's median year, approximate): Kataka FC: Philip Kaggwa; Kataka FC: Jamadah Mulimira; Kataka FC: Marco Teny; Kigezi Homeboyz FC: Junior Orombi; Kigezi Homeboyz FC: Darius Arinaitwe; Kigezi Homeboyz FC: Osmas Mayanja; Ntugasaze FC: Tonny Atugonza.",
+  "Possible same people, NOT merged (no source confirms the birth date, so the new entry keeps its approximate year or its own sourced date): Blacks Power FC: Michael Okiria (1996) ~ database Michael Okiria 1996-09-02 at free; Blacks Power FC: Ivan Okello (1993) ~ database Ivan Okello 1992-09-11 at free; Blacks Power FC: Bashir Asiku (2000) ~ database Bashir Asiku 2000-05-28 at Calvary FC; Blacks Power FC: John Paul Acire (1994) ~ database John Paul Acire 1994-10-20 at free; Blacks Power FC: Isaac Okello (1986) ~ database Isaac Okello 1997-03-14 at free; Blacks Power FC: Rashid Yakin (2004) ~ database Yakin Rashid 1997-02-20 at free; Blacks Power FC: Michael Siwu (2000) ~ database Michael Siwu 1997-08-13 at free; Blacks Power FC: Emmanuel Okech (2002) ~ database Emmanuel Okech 2001-12-25 at URA; Blacks Power FC: Innocent Maduka (1999) ~ database Innocent Maduka 1999-03-03 at free; Blacks Power FC: Nathan Oloro (1995) ~ database Nathan Oloro 1995-09-20 at free; Kataka FC: Emmanuel Karachode (2002) ~ database Emmanuel Karachode 2002-09-01 at free; Kataka FC: Ismail Saadi (2005) ~ database Ismail Saadi 1997-04-04 at Mouloudia Club d'Oran; Kataka FC: José Wallace (2003) ~ database José Wallace 2003-04-25 at free; Kataka FC: Francis Odongo (1998) ~ database Francis Odongo 1997-12-01 at Mbarara City FC; Kataka FC: Latif Ssenkubuge (2005) ~ database Latif Ssenkubuge 2004-02-03 at Mbarara City FC; Kigezi Homeboyz FC: Norman Angufindru (1994) ~ database Norman Angufindru 1994-08-09 at Sports Club Villa; Kigezi Homeboyz FC: Boris Kwezi (1998) ~ database Boris Kwezi 1998-01-24 at free; Kigezi Homeboyz FC: Julius Barasa (2008) ~ database Julius Barasa 2007-12-28 at BUL FC; Ntugasaze FC: Joseph Kafumbe (2002) ~ database Joseph Kafumbe 2002-10-09 at free; Ntugasaze FC: Apollo Kagogwe (2003) ~ database Apollo Kagogwe 2003-02-18 at Maroons FC; Ntugasaze FC: Jimmy Ndalambi (2003) ~ database Jimmy Ndalambi 2003-02-02 at Mbarara City FC; Ntugasaze FC: Isaac Kiberu (2001) ~ database Isaac Kiberu 1998-04-23 at Police FC (UGA); Ntugasaze FC: Arafat Kakonge (2004) ~ database Arafat Kakonge 2000-12-23 at free; Ntugasaze FC: Sula Mpanga (2003) ~ database Sula Mpanga 2003-05-01 at free; Ntugasaze FC: Tevin Kyeyune (1997) ~ database Tevin Kyeyune 1997-09-09 at free; Ntugasaze FC: Reagan Male (1998) ~ database Reagan Male 1998-02-02 at Police FC (UGA); Ntugasaze FC: Shafiq Magogo (2004) ~ database Shafiq Magogo 2004-03-15 at free; Ntugasaze FC: Badru Jibril Nsimbe (1994) ~ database Badru Jibril Nsimbe 1994-04-18 at free; Ntugasaze FC: Johnson Odongo (2005) ~ database Johnson Odongo 2000-11-23 at Entebbe UPPC FC; Ntugasaze FC: Ronald Kaye (2005) ~ database Ronald Kaye 2005-01-01 at free; Ntugasaze FC: Sabir Yassintah (2004) ~ database Yassintah Sabir 2004-07-07 at free. Check these on review and pick the database player instead where it is the same man."
+ ],
+ "leagues": [
+  {
+   "league": "Uganda Premier League",
+   "level": 1,
+   "real_clubs": 18,
+   "sources": [
+    "https://soccer365.ru/competitions/1083/",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Uganda_Premier_League",
+    "https://www.soccerway.com/uganda/premier-league/"
+   ],
+   "line_up": [
+    {
+     "club": "BUL FC",
+     "db_id": 8597
+    },
+    {
+     "club": "Entebbe UPPC FC",
+     "db_id": 8345
+    },
+    {
+     "club": "Express FC",
+     "db_id": 8686
+    },
+    {
+     "club": "KCCA",
+     "db_id": 8728
+    },
+    {
+     "club": "Kitara FC",
+     "db_id": 8227
+    },
+    {
+     "club": "Lugazi FC",
+     "db_id": 8438
+    },
+    {
+     "club": "Maroons FC",
+     "db_id": 7924
+    },
+    {
+     "club": "Mbarara City FC",
+     "db_id": 8192
+    },
+    {
+     "club": "NEC FC",
+     "db_id": 8442
+    },
+    {
+     "club": "Police FC (UGA)",
+     "db_id": 8587
+    },
+    {
+     "club": "Sports Club Villa",
+     "db_id": 7992
+    },
+    {
+     "club": "UPDF",
+     "db_id": 8191
+    },
+    {
+     "club": "URA",
+     "db_id": 7828
+    },
+    {
+     "club": "Vipers Sports Club",
+     "db_id": 8007
+    },
+    {
+     "club": "Blacks Power FC",
+     "db_id": null
+    },
+    {
+     "club": "Kataka FC",
+     "db_id": null
+    },
+    {
+     "club": "Kigezi Homeboyz FC",
+     "db_id": null
+    },
+    {
+     "club": "Ntugasaze FC",
+     "db_id": null
+    }
+   ],
+   "leaving": [
+    {
+     "club": "Buhimba United Saints FC",
+     "db_id": 8517,
+     "to_league": null,
+     "why": "relegated in 2025/26 to the FUFA Big League (not in the database)"
+    },
+    {
+     "club": "Calvary FC",
+     "db_id": 8437,
+     "to_league": null,
+     "why": "relegated in 2025/26 to the FUFA Big League (not in the database)"
+    }
+   ],
+   "missing_clubs": [
+    {
+     "name": "Blacks Power FC",
+     "short_name": "Blacks Power",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/blacks-power-fc/56738/squad"
+     ],
+     "players": [
+      {
+       "name": "Martin Ssenkooto",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/martin-ssenkooto/8217797/"
+       ]
+      },
+      {
+       "name": "Emmanuel Odongo",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-odongo/8217815/"
+       ]
+      },
+      {
+       "name": "Michael Okiria",
+       "birth_date": "1996",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/michael-okiria/8217806/"
+       ]
+      },
+      {
+       "name": "Emmanuel Achil",
+       "birth_date": "1986",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-achil/8217816/"
+       ]
+      },
+      {
+       "name": "Ivan Okello",
+       "birth_date": "1993",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ivan-okello/8217818/"
+       ]
+      },
+      {
+       "name": "Bashir Asiku",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bashir-asiku/107733/"
+       ]
+      },
+      {
+       "name": "Bernard Ndifuna",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bernard-ndifuna/7979299/"
+       ]
+      },
+      {
+       "name": "John Paul Acire",
+       "birth_date": "1994",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/john-paul-acire/8217804/"
+       ]
+      },
+      {
+       "name": "Solomon Opolot",
+       "birth_date": "1995",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/solomon-opolot/8217810/"
+       ]
+      },
+      {
+       "name": "Isaac Okello",
+       "birth_date": "1986",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/isaac-okello/8217817/"
+       ]
+      },
+      {
+       "name": "Rajab Fazil",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rajab-fazil/8217803/"
+       ]
+      },
+      {
+       "name": "Joshua Omara",
+       "birth_date": "2010",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joshua-omara/8217812/"
+       ]
+      },
+      {
+       "name": "Daniel Adwoka",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/daniel-adwoka/8217819/"
+       ]
+      },
+      {
+       "name": "Joseph Kiiza",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-kiiza/8217799/"
+       ]
+      },
+      {
+       "name": "Rashid Yakin",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rashid-yakin/8217798/"
+       ]
+      },
+      {
+       "name": "Simon Opio",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/simon-opio/8217814/"
+       ]
+      },
+      {
+       "name": "Michael Siwu",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/michael-siwu/8217805/"
+       ]
+      },
+      {
+       "name": "Wicliffe Ahumuza",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/wicliffe-ahumuza/8001472/"
+       ]
+      },
+      {
+       "name": "Emmanuel Okech",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-okech/7981951/"
+       ]
+      },
+      {
+       "name": "Andrea Noll Ogwal",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/andrea-noll-ogwal/8217801/"
+       ]
+      },
+      {
+       "name": "Robert Sande",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/robert-sande/8217820/"
+       ]
+      },
+      {
+       "name": "Emmanuel Wabulo",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-wabulo/8217809/"
+       ]
+      },
+      {
+       "name": "Innocent Maduka",
+       "birth_date": "1999",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/innocent-maduka/8217802/"
+       ]
+      },
+      {
+       "name": "Joseph Enyabu",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-enyabu/8217807/"
+       ]
+      },
+      {
+       "name": "Nathan Oloro",
+       "birth_date": "1995",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nathan-oloro/8217811/"
+       ]
+      },
+      {
+       "name": "Elias Paul Oonyu",
+       "birth_date": "1992",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/elias-paul-oonyu/8217813/"
+       ]
+      },
+      {
+       "name": "Moses Ocooman",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moses-ocooman/8217808/"
+       ]
+      },
+      {
+       "name": "Richard Otim",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/richard-otim/8217800/"
+       ]
+      },
+      {
+       "name": "Emmanuel Malinga",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-malinga/8217821/"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kataka FC",
+     "short_name": "Kataka",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/kataka-fc/22338/squad"
+     ],
+     "players": [
+      {
+       "name": "Ronald Chris Nsubuga",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ronald-chris-nsubuga/7958159/"
+       ]
+      },
+      {
+       "name": "Solomon Okello",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/solomon-okello/8215422/"
+       ]
+      },
+      {
+       "name": "Abdurahman Maloba",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abdurahman-maloba/8215405/"
+       ]
+      },
+      {
+       "name": "Emmanuel Karachode",
+       "birth_date": "2002",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-karachode/8215440/"
+       ]
+      },
+      {
+       "name": "Ismail Saadi",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ismail-saadi/8215424/"
+       ]
+      },
+      {
+       "name": "José Wallace",
+       "birth_date": "2003",
+       "nationality": "Brazil",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-wallace/8215434/"
+       ]
+      },
+      {
+       "name": "Isaac Owiny",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/isaac-owiny/8215406/"
+       ]
+      },
+      {
+       "name": "Muhammadi Biafula",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/muhammadi-biafula/8215408/"
+       ]
+      },
+      {
+       "name": "Richard Lampani",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/richard-lampani/8215428/"
+       ]
+      },
+      {
+       "name": "Ivan Bwanika",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ivan-bwanika/8215401/"
+       ]
+      },
+      {
+       "name": "Samuel Nangosya",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samuel-nangosya/8215402/"
+       ]
+      },
+      {
+       "name": "Samuel Watuwa",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samuel-watuwa/8215429/"
+       ]
+      },
+      {
+       "name": "Charles Ssebutinde",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/charles-ssebutinde/8215407/"
+       ]
+      },
+      {
+       "name": "Martin Wambi",
+       "birth_date": "2007",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/martin-wambi/8215404/"
+       ]
+      },
+      {
+       "name": "José Denilson",
+       "birth_date": "2002",
+       "nationality": "Brazil",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-denilson/8215441/"
+       ]
+      },
+      {
+       "name": "Philip Kaggwa",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/philip-kaggwa/8219097/"
+       ]
+      },
+      {
+       "name": "Ali Magaya",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ali-magaya/8215423/"
+       ]
+      },
+      {
+       "name": "Usama Khayemba",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/usama-khayemba/8215425/"
+       ]
+      },
+      {
+       "name": "Michael Olinga",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/michael-olinga/8215427/"
+       ]
+      },
+      {
+       "name": "Francis Odongo",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/francis-odongo/7981767/"
+       ]
+      },
+      {
+       "name": "Francis Oketa-Yot",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/francis-oketa-yot/8215403/"
+       ]
+      },
+      {
+       "name": "Naldson",
+       "birth_date": "2005",
+       "nationality": "Brazil",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/naldson/8215443/"
+       ]
+      },
+      {
+       "name": "Ali Ssentamu",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ali-ssentamu/8215409/"
+       ]
+      },
+      {
+       "name": "Latif Ssenkubuge",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/latif-ssenkubuge/8215421/"
+       ]
+      },
+      {
+       "name": "Ismail Tamubula",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ismail-tamubula/8215426/"
+       ]
+      },
+      {
+       "name": "Jamadah Mulimira",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jamadah-mulimira/8219098/"
+       ]
+      },
+      {
+       "name": "George Isiagi",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/george-isiagi/8215420/"
+       ]
+      },
+      {
+       "name": "Abduwahab Tumwine",
+       "birth_date": "2007",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abduwahab-tumwine/8215442/"
+       ]
+      },
+      {
+       "name": "Marco Teny",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marco-teny/8136847/"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Kigezi Homeboyz FC",
+     "short_name": "Kigezi Homeboyz",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/kigezi-homeboyz-fc/76776/squad"
+     ],
+     "players": [
+      {
+       "name": "James Mugabo",
+       "birth_date": "1996",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/james-mugabo/8212258/"
+       ]
+      },
+      {
+       "name": "Norman Angufindru",
+       "birth_date": "1994",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/norman-angufindru/7978246/"
+       ]
+      },
+      {
+       "name": "James Junior Tukei",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/james-junior-tukei/8212260/"
+       ]
+      },
+      {
+       "name": "Akiramu Nahabwe",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/akiramu-nahabwe/8212246/"
+       ]
+      },
+      {
+       "name": "Joel Ogwang",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joel-ogwang/8212253/"
+       ]
+      },
+      {
+       "name": "Junior Orombi",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/junior-orombi/8219093/"
+       ]
+      },
+      {
+       "name": "Karim Ndagisimaana",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/karim-ndagisimaana/8212255/"
+       ]
+      },
+      {
+       "name": "Aggrey Atwongire",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/aggrey-atwongire/8215307/"
+       ]
+      },
+      {
+       "name": "Denis Alioni",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/denis-alioni/8215308/"
+       ]
+      },
+      {
+       "name": "Nicholas Mawejje",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nicholas-mawejje/8212256/"
+       ]
+      },
+      {
+       "name": "Patrick Kato",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-kato/8212257/"
+       ]
+      },
+      {
+       "name": "Timothy Beinomugisha",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/timothy-beinomugisha/8212250/"
+       ]
+      },
+      {
+       "name": "Augustine Olowo",
+       "birth_date": "1995",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/augustine-olowo/8212251/"
+       ]
+      },
+      {
+       "name": "Benjamin Gakumba",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/benjamin-gakumba/8212259/"
+       ]
+      },
+      {
+       "name": "Junior Eric Akol",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/junior-eric-akol/8212247/"
+       ]
+      },
+      {
+       "name": "Shakidu Luki Mbazira",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/shakidu-luki-mbazira/8215305/"
+       ]
+      },
+      {
+       "name": "Innocent Ainebyona",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/innocent-ainebyona/8212254/"
+       ]
+      },
+      {
+       "name": "Kemis Rwothomio",
+       "birth_date": "1995",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kemis-rwothomio/8212248/"
+       ]
+      },
+      {
+       "name": "Edrine Opaala",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/edrine-opaala/315128/"
+       ]
+      },
+      {
+       "name": "William Omoding",
+       "birth_date": "2009",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/william-omoding/8212252/"
+       ]
+      },
+      {
+       "name": "Marvin Ainamaani",
+       "birth_date": "2008",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marvin-ainamaani/8212261/"
+       ]
+      },
+      {
+       "name": "Jonathan Tahinduka",
+       "birth_date": "2008",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jonathan-tahinduka/8212262/"
+       ]
+      },
+      {
+       "name": "Darius Arinaitwe",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/darius-arinaitwe/8219094/"
+       ]
+      },
+      {
+       "name": "Joseph Jjemba",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-jjemba/8215306/"
+       ]
+      },
+      {
+       "name": "Boris Kwezi",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/boris-kwezi/341465/"
+       ]
+      },
+      {
+       "name": "Dominic Abonga",
+       "birth_date": "2002",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dominic-abonga/8212249/"
+       ]
+      },
+      {
+       "name": "Mike Walaga",
+       "birth_date": "1993",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mike-walaga/8132682/"
+       ]
+      },
+      {
+       "name": "Julius Barasa",
+       "birth_date": "2008",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/julius-barasa/7978269/"
+       ]
+      },
+      {
+       "name": "Osmas Mayanja",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/osmas-mayanja/8219095/"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Ntugasaze FC",
+     "short_name": "Ntugasaze",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/ntugasaze-fc/76775/squad"
+     ],
+     "players": [
+      {
+       "name": "Richard Afoyo",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/richard-afoyo/8224510/"
+       ]
+      },
+      {
+       "name": "Tonny Atugonza",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tonny-atugonza/8225914/"
+       ]
+      },
+      {
+       "name": "Amisi Muba",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/amisi-muba/8224522/"
+       ]
+      },
+      {
+       "name": "Joseph Kafumbe",
+       "birth_date": "2002",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-kafumbe/455460/"
+       ]
+      },
+      {
+       "name": "Apollo Kagogwe",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/apollo-kagogwe/557455/"
+       ]
+      },
+      {
+       "name": "Norman Ndyamuhaki",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/norman-ndyamuhaki/8224514/"
+       ]
+      },
+      {
+       "name": "Francis Agenonga",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/francis-agenonga/8224524/"
+       ]
+      },
+      {
+       "name": "Jimmy Ndalambi",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jimmy-ndalambi/8001483/"
+       ]
+      },
+      {
+       "name": "Charles Okello",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/charles-okello/7958157/"
+       ]
+      },
+      {
+       "name": "Mahadi Mugerwa",
+       "birth_date": "2007",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mahadi-mugerwa/8224527/"
+       ]
+      },
+      {
+       "name": "Simon Mukisa",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/simon-mukisa/552998/"
+       ]
+      },
+      {
+       "name": "Steven Mukisa",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/steven-mukisa/8224515/"
+       ]
+      },
+      {
+       "name": "Daglas Oyirwoth",
+       "birth_date": "1997",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/daglas-oyirwoth/7978437/"
+       ]
+      },
+      {
+       "name": "Fredrick Mayinda",
+       "birth_date": "1999",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fredrick-mayinda/8224516/"
+       ]
+      },
+      {
+       "name": "Isaac Kiberu",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/isaac-kiberu/8224517/"
+       ]
+      },
+      {
+       "name": "Abdallah Kawanguzi",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abdallah-kawanguzi/8224512/"
+       ]
+      },
+      {
+       "name": "Fahad Nsamba",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fahad-nsamba/8224518/"
+       ]
+      },
+      {
+       "name": "Arafat Kakonge",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/arafat-kakonge/8224511/"
+       ]
+      },
+      {
+       "name": "Shafick Matovu",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/shafick-matovu/8224519/"
+       ]
+      },
+      {
+       "name": "Jerome Otim",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jerome-otim/8132675/"
+       ]
+      },
+      {
+       "name": "Sula Mpanga",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sula-mpanga/7984725/"
+       ]
+      },
+      {
+       "name": "James Tekakwo",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/james-tekakwo/8224525/"
+       ]
+      },
+      {
+       "name": "Mido Haikhan Karutha",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mido-haikhan-karutha/8224523/"
+       ]
+      },
+      {
+       "name": "Hamza Bukenya",
+       "birth_date": "2009",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/hamza-bukenya/8224520/"
+       ]
+      },
+      {
+       "name": "Nantajja Kasumba",
+       "birth_date": "2011",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nantajja-kasumba/8224528/"
+       ]
+      },
+      {
+       "name": "Tevin Kyeyune",
+       "birth_date": "1997",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tevin-kyeyune/7982013/"
+       ]
+      },
+      {
+       "name": "Jacob Opar",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jacob-opar/8224513/"
+       ]
+      },
+      {
+       "name": "Reagan Male",
+       "birth_date": "1998",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/reagan-male/7981918/"
+       ]
+      },
+      {
+       "name": "Shafiq Magogo",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/shafiq-magogo/557453/"
+       ]
+      },
+      {
+       "name": "Badru Jibril Nsimbe",
+       "birth_date": "1994",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/badru-jibril-nsimbe/7974078/"
+       ]
+      },
+      {
+       "name": "Johnson Odongo",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/johnson-odongo/8224526/"
+       ]
+      },
+      {
+       "name": "Ronald Kaye",
+       "birth_date": "2005",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ronald-kaye/7981808/"
+       ]
+      },
+      {
+       "name": "Sabir Yassintah",
+       "birth_date": "2004",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sabir-yassintah/8224521/"
+       ]
+      },
+      {
+       "name": "Kennedy Muserero",
+       "birth_date": "2006",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kennedy-muserero/8138962/"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": []
+  }
+ ]
+}

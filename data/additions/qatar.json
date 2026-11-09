@@ -1,0 +1,209 @@
+{
+  "country": 30,
+  "name": "Qatar",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026-27 as it started (QSL in August 2026; the second tier, now 'QSL 2' / Jetour League, on 23 August 2026).",
+    "Qatar Stars League: usual size 12 (12 clubs every season since 2019-20). 2026-27: Lusail promoted as 2025-26 second-tier champions; the database already has exactly the 12 clubs soccer365 lists. No change.",
+    "Second tier: the Second Division had 8 clubs in 2022-23, 2023-24, 2024-25 and 2025-26 (soccer365 tables), but the QFA executive committee replaced it for 2026-27 with QSL 2 (Jetour League) of 12 teams: the second-tier clubs, three B sides of top-flight clubs (Al-Rayyan NextGen, Al-Gharafa Union, Al-Shamal Future) and the Qatar U23 national team. As an officially agreed format change, 12 is used. The database has 11 of them; Qatar U23 is added as a missing club.",
+    "Reserve sides: Al-Rayyan NextGen, Al-Gharafa Union and Al-Shamal Future play one level below their first teams, as the QFA allows; the database doesn't link them to a parent club.",
+    "Qatar U23: its 24 players are all registered with QSL clubs (QFA list: Al Sadd 8, Al Duhail 5, Al Ahli 4, Al Rayyan 2, Al Wakrah 2, Al Arabi, Al Shamal, Muaither 1 each). Seven are already in the database at their clubs, listed here under the database's exact name and birth date (Abubaker Osman, Yamaan Jarrar, Zaid Burhan Mahmoud, Bassam Adel Eid, Ali Mohammad Shahabi, Noureldan Tamer, Salem Reda) so the review offers a move rather than a duplicate; the reviewer may prefer to leave them at their clubs. Abubaker Osman is the QFA's 'Abubaker Mohammed' (same birth date as soccer365's Abubaker Mohamed Hassan Yahia); 'Nour Al Din Ibrahim' is Noureldan Tamer (Ibrahim); 'Mohammed Hani' is Mohamed Hani Faragalla; 'Moaz Ibrahim' is Moath Ibrahim Taha.",
+    "Approximate values: Qatar U23 players with only a year as birth date (Rashed Muneer, Faisal Mohammed, Atef Majdi, Jalal Amir, Younes Mohammed, Christian Daniel, Al Waleed Mohammed, Nasser Adel, Mohammed Ali, Yousef Mohammed, Jad Bassem, Othman Zuhair, Nawaf Al Yahri: 2005 = typical year of the U23 squad; Faisal Mohammed 2006 and Jassim Al Hamad 2007 from fotmob's ages) have CMF as a placeholder position unless a source gave one, and Qatar as nationality (the QFA national team). Al-Gharafa Union additions Rayyan Hani Faragalla (2007, 'U-20 player' per Qatar Tribune) and Mostafa Esam (2004, the squad's typical year) and Al-Shamal Future's Yusuf Mohamed (2004) have approximate birth years, CMF placeholder positions and Qatar as an assumed nationality.",
+    "Thin squads: Al-Gharafa Union (13 in the database) and Al-Shamal Future (13) could only get the players named in Qatar Tribune match reports; no source publishes QSL 2 squads (soccer365 has no line-ups for this league, fotmob doesn't cover it). They stay below 16.",
+    "2026-10-27 review: the Qatar U23 national team was left out of the Second Division; it isn't a club, and its players belong to their QSL clubs.",
+    "2026-10-27: at the user's request, 3 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Qatar Stars League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/683/",
+        "https://en.wikipedia.org/wiki/Qatar_Stars_League"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Ahli Sports Club",
+          "db_id": 9329
+        },
+        {
+          "club": "Al-Arabi Sports Club",
+          "db_id": 9189
+        },
+        {
+          "club": "Al-Duhail Sports Club",
+          "db_id": 9916
+        },
+        {
+          "club": "Al-Gharafa Sports Club",
+          "db_id": 9136
+        },
+        {
+          "club": "Al-Rayyan Sports Club",
+          "db_id": 9134
+        },
+        {
+          "club": "Al-Sadd Sports Club",
+          "db_id": 9143
+        },
+        {
+          "club": "Al-Sailiya Sports Club",
+          "db_id": 9162
+        },
+        {
+          "club": "Al-Shahaniya Sports Club",
+          "db_id": 9212
+        },
+        {
+          "club": "Al-Shamal Sports Club",
+          "db_id": 9331
+        },
+        {
+          "club": "Al-Wakrah Sport Club",
+          "db_id": 9330
+        },
+        {
+          "club": "Lusail Sport Club",
+          "db_id": 9935,
+          "from": "Qatari Second Division (champions 2025-26)"
+        },
+        {
+          "club": "Qatar Sports Club",
+          "db_id": 10063
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Qatari Second Division",
+      "level": 2,
+      "real_clubs": 11,
+      "sources": [
+        "https://soccer365.ru/competitions/682/",
+        "https://www.qatar-tribune.com/article/249972/sports/inaugural-jetour-league-kicks-off-today",
+        "https://www.insideworldfootball.com/2026/07/22/qatar-star-league-revamps-its-second-tier-structure-to-focus-on-developing-players/",
+        "https://www.qfa.qa/en/news/executive-committee-decisions-for-the-20262027-season"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Bidda Sports Club",
+          "db_id": 9933
+        },
+        {
+          "club": "Al-Gharafa Union",
+          "db_id": 10286
+        },
+        {
+          "club": "Al-Kharaitiyat",
+          "db_id": 9187
+        },
+        {
+          "club": "Al-Khor Sports Club",
+          "db_id": 10091
+        },
+        {
+          "club": "Al-Markhiya Sports Club",
+          "db_id": 9210
+        },
+        {
+          "club": "Al-Mesaimeer Sports Club",
+          "db_id": 9211
+        },
+        {
+          "club": "Al-Rayyan NextGen",
+          "db_id": 10287
+        },
+        {
+          "club": "Al-Shamal Future",
+          "db_id": 10285
+        },
+        {
+          "club": "Al-Waab Sports Club",
+          "db_id": 9934
+        },
+        {
+          "club": "Muaither Sports Club",
+          "db_id": 9213
+        },
+        {
+          "club": "Umm Salal Sport Club",
+          "db_id": 9209
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Al-Gharafa Union",
+          "sources": [
+            "https://www.qatar-tribune.com/article/250181/sports/jetour-league-winning-start-for-al-markhiya-al-bidda-hold-gharafa-1-1"
+          ],
+          "players": [
+            {
+              "name": "Rayyan Hani Faragalla",
+              "birth_date": "2007",
+              "nationality": "Qatar",
+              "position": "CMF",
+              "sources": [
+                "https://www.qatar-tribune.com/article/250181/sports/jetour-league-winning-start-for-al-markhiya-al-bidda-hold-gharafa-1-1"
+              ]
+            },
+            {
+              "name": "Mostafa Esam",
+              "birth_date": "2004",
+              "nationality": "Qatar",
+              "position": "CMF",
+              "sources": [
+                "https://www.qatar-tribune.com/article/250181/sports/jetour-league-winning-start-for-al-markhiya-al-bidda-hold-gharafa-1-1"
+              ]
+            },
+            {
+              "name": "Jassim Madani",
+              "birth_date": "2002",
+              "nationality": "Qatar",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Al-Shamal Future",
+          "sources": [
+            "https://www.qatar-tribune.com/article/259251/sports/jetour-league-week-4-umm-salal-score-crucial-win-over-al-waab"
+          ],
+          "players": [
+            {
+              "name": "Yusuf Mohamed",
+              "birth_date": "2004",
+              "nationality": "Qatar",
+              "position": "CMF",
+              "sources": [
+                "https://www.qatar-tribune.com/article/259251/sports/jetour-league-week-4-umm-salal-score-crucial-win-over-al-waab"
+              ]
+            },
+            {
+              "name": "Salah Badreldin",
+              "birth_date": "2005",
+              "nationality": "Qatar",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Akram Al-Qesaimi",
+              "birth_date": "2004",
+              "nationality": "Qatar",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "country": 238,
+  "name": "Switzerland",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "swi-1",
+      "name": "Swiss Super League",
+      "source": [
+        "Swiss Super League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "swi-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "12th is relegated directly, 11th plays the Challenge League runner-up over two legs (1 and 4 June 2027); that play-off is written on the Challenge League",
+        "match days are approximate: the season runs mid-July 2026 to late May 2027",
+        "33 regular rounds, then a championship group and a relegation group of six playing five more matches each (38 in all), points carried over in full"
+      ]
+    },
+    {
+      "id": "swi-2",
+      "name": "Swiss Challenge League",
+      "source": [
+        "Swiss Challenge League"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swi-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "swi-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-06-04",
+          "against": {
+            "league": "swi-1",
+            "place": 11
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "swi-3",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "36 matchdays (each pair four times)",
+        "champion promoted if it holds a Super League licence; the runner-up meets the Super League's 11th over two legs (1 and 4 June 2027)",
+        "bottom club relegated to the Promotion League, subject to licensing",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "swi-3",
+      "name": "Swiss Promotion League",
+      "source": [
+        "Swiss Promotion League"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swi-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "swi-1liga",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "champion promoted to the Challenge League if licensed",
+        "three relegated to balance the three 1. Liga Classic groups' champions coming up; the real number varies with licensing and with how many 1. Liga clubs go up (2 or 3)",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "swi-4",
+      "name": "Swiss First League Classic Group 2",
+      "source": [
+        "Swiss First League Classic Group 2"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swi-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "1. Liga Classic is three parallel groups at level 4; the real 2. Liga Interregional below is not in the data, so the pyramid stops here",
+        "in reality the three group winners (and the best runners-up) meet in a promotion play-off that sends 2 or 3 clubs up; modelled as each group's champion promoted",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "swi-5",
+      "name": "Swiss First League Classic Group 3",
+      "source": [
+        "Swiss First League Classic Group 3"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swi-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "1. Liga Classic is three parallel groups at level 4; the real 2. Liga Interregional below is not in the data, so the pyramid stops here",
+        "in reality the three group winners (and the best runners-up) meet in a promotion play-off that sends 2 or 3 clubs up; modelled as each group's champion promoted",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "swi-6",
+      "name": "Swiss First League Classic Group 1",
+      "source": [
+        "Swiss First League Classic Group 1"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swi-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "1. Liga Classic is three parallel groups at level 4; the real 2. Liga Interregional below is not in the data, so the pyramid stops here",
+        "in reality the three group winners (and the best runners-up) meet in a promotion play-off that sends 2 or 3 clubs up; modelled as each group's champion promoted",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "swi-1liga",
+      "level": 4,
+      "leagues": [
+        "swi-6",
+        "swi-4",
+        "swi-5"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": false,
+      "verify": [
+        "in reality a relegated club joins the 1. Liga group of its region; the data has no club locations, so relegated clubs go to the group with room"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "swi-cup",
+      "name": "Swiss Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-10-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "swi-4",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "swi-5",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "swi-6",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "swi-3",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "swi-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "swi-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Swiss Cup has 64 clubs from all levels; only the four levels in the data enter here, so the early rounds are mostly byes",
+        "round dates are approximate; the final is traditionally played at the Wankdorf in Bern on Ascension/late May",
+        "lower-level clubs are drawn at home in the real competition; modelled as an open draw at home"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Uhrencup / Swiss Super Cup",
+      "reason": "Switzerland has no domestic super cup"
+    }
+  ]
+}

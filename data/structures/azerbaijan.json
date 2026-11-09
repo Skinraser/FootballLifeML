@@ -1,0 +1,204 @@
+{
+  "country": 195,
+  "name": "Azerbaijan",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-08"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "aze-1",
+      "name": "Azeri Premier League",
+      "source": [
+        "Azeri Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "aze-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Premier League grew from 10 to 12 clubs in 2025-26; the 2026-27 season started on 14 August 2026",
+        "12 clubs play a triple round-robin (33 match days); to verify for 2026-27",
+        "the last-placed club goes down and the 11th plays off against the First League runner-up at a neutral venue",
+        "match days approximate"
+      ]
+    },
+    {
+      "id": "aze-2",
+      "name": "Azeri First League",
+      "source": [
+        "Azeri First League"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [
+        {
+          "to": "aze-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "aze-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final1",
+          "against": {
+            "league": "aze-1",
+            "place": 11
+          },
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the champion goes up automatically (licensing permitting); the runner-up plays the Premier League's 11th at a neutral venue",
+        "the number of rounds and the match days are approximate",
+        "there is no level below it in the data, so nobody goes down",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 1 round(s) a week apart after the last match on 2027-05-16"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "aze-cup",
+      "name": "Azerbaijan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "q2",
+          "name": "Second qualifying round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-24",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-10"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "q2",
+          "league": "aze-1",
+          "selection": "all"
+        },
+        {
+          "round": "q2",
+          "league": "aze-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "34 clubs take part in 2026-27; single matches in the early rounds, two legs from the quarter-finals, the final at Ganja Stadium on 12 May 2027",
+        "Premier League clubs really enter at the round of 16 and First League clubs in the second qualifying round; with only the two leagues in the data the bracket only comes out even if both enter together, so all 22 enter the qualifying round",
+        "round dates other than the final are approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "groups": []
+}

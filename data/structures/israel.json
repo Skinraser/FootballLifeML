@@ -1,0 +1,249 @@
+{
+  "country": 189,
+  "name": "Israel",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "isr-1",
+      "name": "Israeli Premier League (Ligat ha'Al)",
+      "source": [
+        "Israeli Premier League"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              7,
+              14
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "isr-2",
+          "places": [
+            13,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the bottom two go down to Liga Leumit",
+        "match days are approximate",
+        "26 regular rounds, then a championship round of six (10 more) and a relegation round of eight (7 more), points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "isr-2",
+      "name": "Liga Leumit",
+      "source": [
+        "Israeli National League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Promotion round",
+            "places": [
+              1,
+              8
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              9,
+              16
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "halved"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "isr-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two are promoted to the Premier League",
+        "Liga Alef below is not in the data, so the pyramid stops here",
+        "match days are approximate",
+        "30 regular rounds, then a promotion round for the top eight and a relegation round for the rest, points halved at the split",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "isr-sc",
+      "name": "Israel State Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "Fifth round",
+          "date": "2026-11-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-12-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-27",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "isr-2",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "isr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real State Cup starts with regional rounds for Liga Alef and below, which aren't in the data; the early rounds are therefore mostly byes",
+        "all round dates are approximate; the final is played at the Bloomfield Stadium, Tel Aviv around Independence Day"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Toto Cup Al",
+      "reason": "a group stage of two groups of five with byes for the clubs in Europe, then semi-finals; groups aren't expressible in a cup"
+    },
+    {
+      "source": "Israel Super Cup",
+      "reason": "not played regularly; no confirmed 2026/27 edition"
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "country": 216,
+  "name": "Kazakhstan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year) as it started. Line-ups from kpl.kz (2026 tables and squads) and soccer365.ru (competitions 636 and 635); they agree.",
+    "Kazakhstan Premier League: 16 clubs. Usual size had been 14 (2023 14, 2024 13 after Maktaaral was refused a licence, 2025 14); the QFL officially expanded the league to 16 for 2026 (only Turan relegated, Kaspiy, Irtysh/Ertis and Altai promoted), so 16 is used. All 16 are in the database (Irtysh = 'FK Ertis Pavlodar', Altai = 'Altaı Óskemen', Kaspiy = 'Kaspii Aqtaý'). No changes needed.",
+    "Kazakhstan First League: usual size 14 (2025 and 2026 both 14; kpl.kz lists 15 for 2024). 2026 line-up: Akademiya Ontustik, Aktobe-M, Arys, Astana-M, Ekibastuz (shown as 'Batyr' in the kpl.kz/soccer365 tables), Elimai-M, Kairat-Zhastar, Kaspiy-M, Khan-Tengri, Shakhter Karaganda, Taraz, Tobol-M, Turan (relegated from the 2025 Premier League), Zhaiyk. New clubs: FK Arys (28 players) and Aktobe-M, added as 'FK Aqtöbe J' following the database's naming of reserve sides (25 players). Leaving to no league: FK AKAS Almaty (not in any 2026 QFL league list on kpl.kz) and Tūran J Türkistan (Turan-M play the 2026 Second League South-West, not in the database).",
+    "Reserve sides (Astana J, Elimai J, Kaspii J, Tobyl J, Aqtöbe J) play one level below their first teams.",
+    "Squads are the clubs' 'active squad' on kpl.kz; roles are broad (GK/defender/midfielder/forward) mapped to GK/CB/CMF/CF, so outfield positions are approximate; names transliterated from Russian.",
+    "Approximate birth years: Adilbek Begimov (aktobe-m): birth year 2007 = squad median, kpl.kz gives no date or age; Bereke Barlyk (arys): birth year 2005 = squad median, kpl.kz gives no date or age.",
+    "The earlier file's Second League North-East section was dropped: that league is no longer in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Kazakhstan Premier League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://kpl.kz/competition/premer-liga-2026/",
+        "https://soccer365.ru/competitions/636/",
+        "https://en.wikipedia.org/wiki/2026_Kazakhstan_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "Altaı Óskemen",
+          "db_id": 5508
+        },
+        {
+          "club": "Elimai Semei",
+          "db_id": 5480
+        },
+        {
+          "club": "FK Aqtöbe",
+          "db_id": 4611
+        },
+        {
+          "club": "FK Astana",
+          "db_id": 5490
+        },
+        {
+          "club": "FK Atyrau",
+          "db_id": 4610
+        },
+        {
+          "club": "FK Ertis Pavlodar",
+          "db_id": 2988
+        },
+        {
+          "club": "FK Oqjetpes Kókshetaý",
+          "db_id": 4578
+        },
+        {
+          "club": "FK Ūlytau Zhezkazgan",
+          "db_id": 5482
+        },
+        {
+          "club": "Jetisu Taldyqorğan",
+          "db_id": 4577
+        },
+        {
+          "club": "Jeńis Astana",
+          "db_id": 5481
+        },
+        {
+          "club": "Kaspii Aqtaý",
+          "db_id": 4612
+        },
+        {
+          "club": "Ordabasy Shymkent",
+          "db_id": 4570
+        },
+        {
+          "club": "Qaisar Qyzylorda",
+          "db_id": 4575
+        },
+        {
+          "club": "Qaırat Almaty",
+          "db_id": 4572
+        },
+        {
+          "club": "Qyzyljar Petropavl",
+          "db_id": 5483
+        },
+        {
+          "club": "Tobyl Qostanai",
+          "db_id": 4579
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Kazakhstan First League",
+      "level": 2,
+      "real_clubs": 14,
+      "sources": [
+        "https://kpl.kz/competition/pervaya-liga-kazakhstana-2026/",
+        "https://soccer365.ru/competitions/635/"
+      ],
+      "line_up": [
+        {
+          "club": "Elimai J Semei",
+          "db_id": 7738
+        },
+        {
+          "club": "FK Astana J",
+          "db_id": 7742
+        },
+        {
+          "club": "FK Ekibastūz",
+          "db_id": 5484
+        },
+        {
+          "club": "FK Han-Täńiri Almaty",
+          "db_id": 2758
+        },
+        {
+          "club": "FK Ońtüstik akademiiasy",
+          "db_id": 5510
+        },
+        {
+          "club": "FK Taraz",
+          "db_id": 4580
+        },
+        {
+          "club": "FK Tūran Türkistan",
+          "db_id": 2729,
+          "from": "Kazakhstan Premier League 2025 (relegated)"
+        },
+        {
+          "club": "Jaıyq Oral",
+          "db_id": 7740
+        },
+        {
+          "club": "Kaspii J Aqtaý",
+          "db_id": 7736
+        },
+        {
+          "club": "Qaırat-Jastar Almaty",
+          "db_id": 5513
+        },
+        {
+          "club": "Shahter Qarağandy",
+          "db_id": 4576
+        },
+        {
+          "club": "Tobyl J Qostanai",
+          "db_id": 7741
+        },
+        {
+          "club": "FK Arys",
+          "db_id": null
+        },
+        {
+          "club": "FK Aqtöbe J",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "FK AKAS Almaty",
+          "db_id": 2963,
+          "to_league": null,
+          "why": "not in the 2026 First League (2025 First League side; not entered in the 2026 First or Second League lists on kpl.kz)"
+        },
+        {
+          "club": "Tūran J Türkistan",
+          "db_id": 7737,
+          "to_league": null,
+          "why": "Turan-M plays the 2026 Second League South-West (not in the database); also cannot share a league with FK Tūran Türkistan"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FK Arys",
+          "short_name": "Arys",
+          "sources": [
+            "https://kpl.kz/club/arys/",
+            "https://kpl.kz/competition/pervaya-liga-kazakhstana-2026/",
+            "https://soccer365.ru/competitions/635/"
+          ],
+          "players": [
+            {
+              "name": "Serzhan Kurmanas",
+              "birth_date": "2005-11-13",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "height": 178,
+              "sources": [
+                "https://kpl.kz/player/kurmanas-serzhan/"
+              ]
+            },
+            {
+              "name": "Bereke Barlyk",
+              "birth_date": "2005",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "sources": [
+                "https://kpl.kz/player/bereke-barlyk/"
+              ]
+            },
+            {
+              "name": "Baglan Khantay",
+              "birth_date": "2008-08-03",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "sources": [
+                "https://kpl.kz/player/baglan-hantaj/"
+              ]
+            },
+            {
+              "name": "Nuraly Nurgaliev",
+              "birth_date": "2006-05-08",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "sources": [
+                "https://kpl.kz/player/nuraly-nurgaliev/"
+              ]
+            },
+            {
+              "name": "Nursultan Perdebay",
+              "birth_date": "2006-04-30",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "sources": [
+                "https://kpl.kz/player/nursultan-perdebaj/"
+              ]
+            },
+            {
+              "name": "Erbolat Kuralbaev",
+              "birth_date": "1996-11-06",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 173,
+              "sources": [
+                "https://kpl.kz/player/kuralbaev-erbolat/"
+              ]
+            },
+            {
+              "name": "Maksat Imanali",
+              "birth_date": "2002-12-07",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://kpl.kz/player/maksat-imanali/"
+              ]
+            },
+            {
+              "name": "Raman Abubakir",
+              "birth_date": "2007-08-02",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "sources": [
+                "https://kpl.kz/player/raman-abubakir/"
+              ]
+            },
+            {
+              "name": "Kazhymukan Kuatbekuly",
+              "birth_date": "2005-11-23",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://kpl.kz/player/kuatbekuly-kazhymukan/"
+              ]
+            },
+            {
+              "name": "Kadyrbek Askar",
+              "birth_date": "2001-12-12",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://kpl.kz/player/askar-kadyrbek/"
+              ]
+            },
+            {
+              "name": "Bakdaulet Moldakaraev",
+              "birth_date": "2004-12-11",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://kpl.kz/player/bakdaulet-moldakaraev/"
+              ]
+            },
+            {
+              "name": "Ali Kazakbay",
+              "birth_date": "2007-01-12",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "sources": [
+                "https://kpl.kz/player/ali-kazakbaj/"
+              ]
+            },
+            {
+              "name": "Zhan Rakhymzhanov",
+              "birth_date": "2008-05-12",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://kpl.kz/player/zhan-rahymzhanov/"
+              ]
+            },
+            {
+              "name": "Bakytzhan Malikov",
+              "birth_date": "2003-11-28",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 173,
+              "sources": [
+                "https://kpl.kz/player/malikov-bakytzhan/"
+              ]
+            },
+            {
+              "name": "Zhasar Zulypbek",
+              "birth_date": "2005-01-04",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "sources": [
+                "https://kpl.kz/player/zhasar-zulypbek/"
+              ]
+            },
+            {
+              "name": "Serik Rysbek",
+              "birth_date": "2004-01-04",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 174,
+              "sources": [
+                "https://kpl.kz/player/rysbek-serik/"
+              ]
+            },
+            {
+              "name": "Shakhsultan Zubaydilda",
+              "birth_date": "2001-06-22",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://kpl.kz/player/zubajdilda-shahsultan/"
+              ]
+            },
+            {
+              "name": "Ersayyn Begaly",
+              "birth_date": "2006-02-06",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/ersajyn-begaly/"
+              ]
+            },
+            {
+              "name": "Bekzat Mansurov",
+              "birth_date": "2001-08-22",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 184,
+              "sources": [
+                "https://kpl.kz/player/mansurov-bekzat/"
+              ]
+            },
+            {
+              "name": "Nurzat Ilgerbay",
+              "birth_date": "2007-06-14",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/nurzat-ilgerbaj/"
+              ]
+            },
+            {
+              "name": "Shakhrier Shakarbekov",
+              "birth_date": "2008-06-28",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/shahrier-shakarbekov/"
+              ]
+            },
+            {
+              "name": "Kayrat Abdimutalipov",
+              "birth_date": "2005-02-08",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/abdimutalipov-kajrat/"
+              ]
+            },
+            {
+              "name": "Dinmukhamed Serikuly",
+              "birth_date": "2005-10-06",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/dinmuhamed-serikuly/"
+              ]
+            },
+            {
+              "name": "Aslan Kystaubay",
+              "birth_date": "2008-04-13",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/aslan-kystaubaj/"
+              ]
+            },
+            {
+              "name": "Maxim Vaganov",
+              "birth_date": "2000-08-08",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 183,
+              "sources": [
+                "https://kpl.kz/player/vaganov-maksim/"
+              ]
+            },
+            {
+              "name": "Askhat Zhanbyrbay",
+              "birth_date": "2008-09-18",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "sources": [
+                "https://kpl.kz/player/ashat-zhanbyrbaj/"
+              ]
+            },
+            {
+              "name": "Mukhamed Saduakas",
+              "birth_date": "2007-01-22",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "sources": [
+                "https://kpl.kz/player/muhamed-saduakas/"
+              ]
+            },
+            {
+              "name": "Daniyal Takhanov",
+              "birth_date": "2005-10-21",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "height": 170,
+              "sources": [
+                "https://kpl.kz/player/tahanov-danijal/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FK Aqtöbe J",
+          "short_name": "Aqtöbe J",
+          "sources": [
+            "https://kpl.kz/club/aktobe-m/",
+            "https://kpl.kz/competition/pervaya-liga-kazakhstana-2026/",
+            "https://soccer365.ru/competitions/635/"
+          ],
+          "players": [
+            {
+              "name": "Igor Trofimets",
+              "birth_date": "1996-08-20",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "height": 194,
+              "sources": [
+                "https://kpl.kz/player/3584/"
+              ]
+            },
+            {
+              "name": "Parasat Korganbaev",
+              "birth_date": "2007-11-14",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://kpl.kz/player/parasat-korganbaev/"
+              ]
+            },
+            {
+              "name": "Nursultan Muratuly",
+              "birth_date": "2008-01-30",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "height": 178,
+              "sources": [
+                "https://kpl.kz/player/nursultan-muratuly/"
+              ]
+            },
+            {
+              "name": "Adilet Sabyrov",
+              "birth_date": "2009-04-08",
+              "nationality": "Kazakhstan",
+              "position": "GK",
+              "height": 184,
+              "sources": [
+                "https://kpl.kz/player/adilet-sabyrov/"
+              ]
+            },
+            {
+              "name": "Daryn Ospan",
+              "birth_date": "2007-10-16",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://kpl.kz/player/daryn-ospan/"
+              ]
+            },
+            {
+              "name": "Nurken Turdybaev",
+              "birth_date": "2006-04-10",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "sources": [
+                "https://kpl.kz/player/nurken-turdybaev/"
+              ]
+            },
+            {
+              "name": "Askerbek Baydalinov",
+              "birth_date": "2005-05-09",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://kpl.kz/player/askerbek-bajdalinov/"
+              ]
+            },
+            {
+              "name": "Azamat Zhumagaliev",
+              "birth_date": "2006-07-19",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://kpl.kz/player/azamat-zhumagaliev/"
+              ]
+            },
+            {
+              "name": "Alisher Nurmukhanbet",
+              "birth_date": "2007-04-26",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://kpl.kz/player/alisher-nurmuhanbet/"
+              ]
+            },
+            {
+              "name": "Sultanbek Bakytbekov",
+              "birth_date": "2008-08-08",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 195,
+              "sources": [
+                "https://kpl.kz/player/sultanbek-bakytbekov/"
+              ]
+            },
+            {
+              "name": "Olzhas Igilik",
+              "birth_date": "2008-06-18",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://kpl.kz/player/olzhas-igilik/"
+              ]
+            },
+            {
+              "name": "Amir Tuleev",
+              "birth_date": "2008-09-27",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://kpl.kz/player/amir-tuleev/"
+              ]
+            },
+            {
+              "name": "Khasen Arturuly",
+              "birth_date": "2008-10-22",
+              "nationality": "Kazakhstan",
+              "position": "CB",
+              "height": 168,
+              "sources": [
+                "https://kpl.kz/player/hasen-arturuly/"
+              ]
+            },
+            {
+              "name": "Alisher Kenzhegulov",
+              "birth_date": "2005-10-28",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 176,
+              "sources": [
+                "https://kpl.kz/player/kenzhegulov-alisher/"
+              ]
+            },
+            {
+              "name": "Zhasnur Zheksenbay",
+              "birth_date": "2008-03-18",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 181,
+              "sources": [
+                "https://kpl.kz/player/zhasnur-zheksenbaj/"
+              ]
+            },
+            {
+              "name": "Dalen Usik",
+              "birth_date": "2008-05-23",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://kpl.kz/player/dalen-usik/"
+              ]
+            },
+            {
+              "name": "Daulet Muratov",
+              "birth_date": "2005-07-08",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/daulet-muratov/"
+              ]
+            },
+            {
+              "name": "Azamat Musaev",
+              "birth_date": "2008-12-20",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "sources": [
+                "https://kpl.kz/player/azamat-musaev/"
+              ]
+            },
+            {
+              "name": "Rinat Beybitov",
+              "birth_date": "2009-05-26",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 179,
+              "sources": [
+                "https://kpl.kz/player/rinat-bejbitov/"
+              ]
+            },
+            {
+              "name": "Robert Asryan",
+              "birth_date": "2007-05-12",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 183,
+              "sources": [
+                "https://kpl.kz/player/robert-asrjan/"
+              ]
+            },
+            {
+              "name": "Bikzhan Zhanaev",
+              "birth_date": "2008-02-10",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://kpl.kz/player/bikzhan-zhanaev/"
+              ]
+            },
+            {
+              "name": "Nurdaulet Toregali",
+              "birth_date": "2008-04-24",
+              "nationality": "Kazakhstan",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://kpl.kz/player/nurdaulet-toregali/"
+              ]
+            },
+            {
+              "name": "Adilbek Begimov",
+              "birth_date": "2007",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "sources": [
+                "https://kpl.kz/player/adilbek-begimov/"
+              ]
+            },
+            {
+              "name": "Karim Eleuov",
+              "birth_date": "2007-05-17",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "sources": [
+                "https://kpl.kz/player/karim-eleuov/"
+              ]
+            },
+            {
+              "name": "Doszhan Arystanov",
+              "birth_date": "2005-01-07",
+              "nationality": "Kazakhstan",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://kpl.kz/player/arystanov-doszhan/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

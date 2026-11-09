@@ -1,0 +1,259 @@
+{
+  "country": 112,
+  "name": "Costa Rica",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-08-20"
+      },
+      {
+        "opens": "2026-12-10",
+        "closes": "2027-01-25"
+      }
+    ],
+    "verify": [
+      "Apertura Jul-Dec, Clausura Jan-May (Wikipedia, Liga FPD)",
+      "transfer window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cos-1",
+      "name": "Liga FPD (Primera Division)",
+      "source": [
+        "Primera División de Costa Rica"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2026-07-25",
+              "last": "2026-11-29"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                4
+              ],
+              "format": "legs2",
+              "final": "2026-12-20"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-10",
+              "last": "2027-05-02"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                4
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "cos-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs, one relegated: the last club of the aggregate table over the Apertura and the Clausura (Wikipedia, Liga FPD); modelled as last of one table",
+        "match dates approximate",
+        "APPROXIMATED: in reality the top four play a quadrangular and its winner meets the first-stage leader in a two-legged final; the same four clubs are played here as two-legged semi-finals and a final"
+      ]
+    },
+    {
+      "id": "cos-2",
+      "name": "Liga de Ascenso",
+      "source": [
+        "Liga de Ascenso de Costa Rica"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2026-08-08",
+              "last": "2026-12-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-05-16"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "cos-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "relegation to LINAFA (tier 3) isn't in the data, so nobody goes down",
+        "match dates approximate",
+        "an Apertura and a Clausura like the Liga FPD above",
+        "the Apertura and Clausura champions meet in a two-legged final; promotion still reads the table over both tournaments"
+      ],
+      "champion": {
+        "name": "Promotion final",
+        "from": "winners",
+        "format": "final2",
+        "final": "2027-06-06"
+      }
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cos-copa",
+      "name": "Copa Costa Rica",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-17",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "cos-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "cos-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "both divisions enter in the first round; the real cup has also included amateur (LINAFA) clubs, who aren't in the data",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Supercopa de Costa Rica",
+      "reason": "played between the Apertura and Clausura champions - two places in the same league, which the super cup format can't express"
+    }
+  ]
+}

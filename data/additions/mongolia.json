@@ -1,0 +1,26 @@
+{
+  "country": 23,
+  "name": "Mongolia",
+  "researched": "2026-10-26",
+  "notes": [
+    "Level 1, the Mongolian Premier League, isn't in the database, so it was skipped.",
+    "The database's 'Mongolian Division-1 League' is level 2 (Mongolia 1st League). Mongolian football is switching calendars (2026 'MFF Developmental League interim season'), and no 2026-27 club list was found. The last known 1st League season (2025-26) had 9 clubs: Bavarians FC (in the database), BCH Lions, Darkhan City FC, Deren FC 2, DMU FC, Erchim FC, JustJohn Alliance FC, Khad FC and WARD FC. Their 2026-27 membership couldn't be confirmed (Erchim FC also shows in the Premier League's 2026 list), and no squads with birth dates could be found for any of them, so none were added.",
+    "Bavarians FC has only 5 players, but no current squad list was found (its Wikipedia page has none). Nothing was added.",
+    "real_clubs (9) is the 2025-26 count.",
+    "Web search hit its usage limit during this country's research, and the rest was done with Wikipedia pages fetched directly."
+  ],
+  "leagues": [
+    {
+      "league": "Mongolian Division-1 League",
+      "level": 2,
+      "real_clubs": 9,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mongolian_First_League",
+        "https://en.wikipedia.org/wiki/Mongolian_Premier_League",
+        "https://en.wikipedia.org/wiki/Bavarians_FC"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

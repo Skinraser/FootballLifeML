@@ -1,0 +1,239 @@
+@let c = cup();
+<div class="top chead">
+  <div class="who">
+    <div class="crumb">{{ structure().name }} · {{ isSuper() ? 'Super cup' : 'Cup' }} · <code>{{ c.id }}</code></div>
+    <h1>{{ c.name }}</h1>
+    <div class="facts">
+      <span class="chip">{{ isSuper() ? 'One match' : 'Knockout' }}</span>
+      @if (!isSuper()) {
+        <span class="chip">{{ entering() }} clubs</span>
+        <span class="chip">{{ c.rounds.length }} round{{ c.rounds.length === 1 ? '' : 's' }}</span>
+        <span class="chip">{{ nice(c.rounds[0]?.date) }} → final {{ nice(c.rounds[c.rounds.length - 1]?.date) }}</span>
+      } @else {
+        <span class="chip">{{ nice(c.rounds[0]?.date) }}</span>
+      }
+      @for (x of leadsTo(); track x.id) { <span class="chip">Winner → {{ nameOf(x.id) }}</span> }
+    </div>
+  </div>
+  <div class="state">
+    @if (problems()) { <span class="chip bad">{{ problems() }} to fix</span> }
+    @else if (finalProblem()) { <span class="chip bad">Bracket doesn't fit</span> }
+    @else { <span class="chip good">✓ {{ isSuper() ? 'Ready to play' : 'Bracket fits' }}</span> }
+    @if (c.verify.length) { <span class="chip warn">{{ c.verify.length }} to verify</span> }
+    <button matButton class="danger-button" (click)="remove.emit()">Remove cup</button>
+  </div>
+</div>
+
+<mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)" animationDuration="0" mat-stretch-tabs="false" data-editor>
+  @if (!isSuper()) {
+    <mat-tab label="Rounds and entries">
+      <div class="page">
+        <section class="box">
+          <div class="box-head"><h3>The path to the final</h3><span class="hint">Who comes in at each round, and how it is decided · click a round to edit it</span></div>
+          @if (finalProblem(); as problem) { <p class="warning">{{ problem }} Change the rounds or who enters.</p> }
+          <div class="path">
+            @for (x of roundCards(); track x.r.id) {
+              <div class="col">
+                <div class="ins">
+                  @for (e of x.entering; track $index) { <span class="enter">+ {{ e }}</span> }
+                </div>
+                <button class="rcard" [class.on]="round() === x.r" [class.final]="x.last" (click)="roundAt.set(x.i)">
+                  <span class="lbl">{{ x.r.name }}</span>
+                  <b>{{ x.ties || '—' }}</b>
+                  <span class="muted small">{{ x.clubs }}</span>
+                  <span class="rule"></span>
+                  <span class="small">{{ x.dates }}</span>
+                  <span class="small">{{ x.legs }}</span>
+                  <span class="small">Level: {{ x.level }}</span>
+                  <span class="small">{{ x.venue }}</span>
+                </button>
+                <div class="after">{{ x.after }}</div>
+              </div>
+            }
+            <div class="col add-col"><button matButton="tonal" (click)="addRound()">+ Round</button></div>
+          </div>
+        </section>
+
+        <div class="cols">
+          @if (round(); as r) {
+            @let i = roundAt();
+            <section class="box side-col">
+              <div class="box-head"><div><div class="lbl">Editing</div><h3>{{ r.name }}</h3></div>
+                <div class="line">
+                  <button matButton class="icon" (click)="moveRound(i, -1); roundAt.set(i - 1)" [disabled]="i === 0" aria-label="Earlier">←</button>
+                  <button matButton class="icon" (click)="moveRound(i, 1); roundAt.set(i + 1)" [disabled]="i >= c.rounds.length - 1" aria-label="Later">→</button>
+                  <button matButton class="danger-button" (click)="removeRound(i); roundAt.set(0)">Remove</button>
+                </div>
+              </div>
+              <div class="fields">
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Round</mat-label>
+                  <input matInput [ngModel]="r.name" (ngModelChange)="edit(roundWriter(r, 'name', $event))" /></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Id</mat-label>
+                  <input matInput [ngModel]="r.id" (change)="renameRoundId(r, $any($event.target).value)" /></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>{{ r.legs === 2 ? 'First leg' : 'Match day' }}</mat-label>
+                  <input matInput type="date" [value]="r.date" (change)="edit(roundWriter(r, 'date', $any($event.target).value))" /></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Legs</mat-label>
+                  <mat-select [value]="r.legs" (selectionChange)="setLegs(r, $event.value)">
+                    <mat-option [value]="1">One match</mat-option><mat-option [value]="2">Two legs</mat-option>
+                  </mat-select></mat-form-field>
+                @if (r.legs === 2) {
+                  <mat-form-field subscriptSizing="dynamic"><mat-label>Second leg</mat-label>
+                    <input matInput type="date" [value]="r.secondDate ?? ''" (change)="edit(roundWriter(r, 'secondDate', $any($event.target).value))" /></mat-form-field>
+                }
+                <mat-form-field subscriptSizing="dynamic"><mat-label>{{ r.legs === 2 ? 'Level on aggregate' : 'Level after 90 minutes' }}</mat-label>
+                  <mat-select [value]="r.ifLevel" (selectionChange)="edit(roundWriter(r, 'ifLevel', $event.value))">
+                    @for (k of catalog().cupLevelRules; track k.key) {
+                      <mat-option [value]="k.key" [disabled]="k.key === 'replay' && r.legs === 2">{{ k.label }}</mat-option>
+                    }
+                  </mat-select></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Venue</mat-label>
+                  <mat-select [value]="r.venue" (selectionChange)="edit(roundWriter(r, 'venue', $event.value))">
+                    @for (k of catalog().cupVenues; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+                  </mat-select></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Draw</mat-label>
+                  <mat-select [value]="r.draw" (selectionChange)="edit(roundWriter(r, 'draw', $event.value))">
+                    @for (k of catalog().cupDraws; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+                  </mat-select></mat-form-field>
+              </div>
+            </section>
+          }
+          <section class="box main-col">
+            <div class="box-head"><h3>Who enters</h3></div>
+            <p class="hint-text">Each row lets some or all of a league's clubs in at a round. A club takes the first row that picks it,
+              so put the narrower rows (clubs in Europe, the newly promoted) above the "all" row of the same league.</p>
+        @for (e of cup().entries; track $index; let i = $index; let last = $last) {
+          <div class="entry">
+            <mat-form-field subscriptSizing="dynamic" class="league"><mat-label>League</mat-label>
+              <mat-select [value]="e.league" (selectionChange)="edit(entryWriter(e, 'league', $event.value))">
+                @for (l of leagueChoices(); track l.id) { <mat-option [value]="l.id">{{ l.label }}</mat-option> }
+              </mat-select></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="selection"><mat-label>Clubs</mat-label>
+              <mat-select [value]="e.selection" (selectionChange)="setSelection(e, $event.value)">
+                @for (k of catalog().cupSelections; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+              </mat-select></mat-form-field>
+            @if (e.selection !== 'all') {
+              <mat-form-field subscriptSizing="dynamic" class="count"><mat-label>How many</mat-label>
+                <input matInput type="number" min="1" [ngModel]="e.count" (ngModelChange)="edit(entryWriter(e, 'count', num($event, 1)))" /></mat-form-field>
+            }
+            <mat-form-field subscriptSizing="dynamic" class="at"><mat-label>Enter at</mat-label>
+              <mat-select [value]="e.round" (selectionChange)="edit(entryWriter(e, 'round', $event.value))">
+                @for (r of cup().rounds; track r.id) { <mat-option [value]="r.id">{{ r.name }}</mat-option> }
+              </mat-select></mat-form-field>
+            <button matButton class="icon" (click)="moveEntry(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
+            <button matButton class="icon" (click)="moveEntry(i, 1)" [disabled]="last" aria-label="Move down">↓</button>
+            <button matButton class="icon" (click)="removeEntry(i)" aria-label="Remove row">✕</button>
+          </div>
+        }
+        <button matButton="tonal" (click)="addEntry()">Add a row</button>
+        @if (leftOut().length) {
+          <div class="left-out">
+            <span class="muted">Not in this cup:</span>
+            @for (l of leftOut(); track l.id) { <span class="chip">{{ l.name }}</span> }
+          </div>
+        }
+          </section>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="What it leads to">
+      <div class="page">
+        <section class="box">
+          <div class="box-head"><h3>What winning it leads to</h3></div>
+          @for (x of leadsTo(); track x.id) {
+            <button class="link-card" (click)="open.emit(x.id)"><div class="row"><span>{{ x.text }}</span><span class="muted">{{ nice(x.date) }}</span></div></button>
+          } @empty { <p class="hint-text">No super cup of {{ structure().name }} takes its winner.</p> }
+        </section>
+      </div>
+    </mat-tab>
+  } @else {
+    <mat-tab label="The match">
+      <div class="page"><section class="box narrow">
+        <mat-form-field class="full" subscriptSizing="dynamic"><mat-label>Name</mat-label>
+          <input matInput [ngModel]="c.name" (ngModelChange)="edit(nameWriter($event))" /></mat-form-field>
+
+        @for (i of [0, 1]; track i) {
+          @let s = slot(i);
+          <h3>{{ i === 0 ? 'First place' : 'Second place' }}</h3>
+          <div class="line">
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Who</mat-label>
+              <mat-select [value]="s.kind" (selectionChange)="setSlotKind(s, $event.value)">
+                <mat-option value="league_place">A league position</mat-option>
+                <mat-option value="cup_winner">A cup's winner</mat-option>
+              </mat-select></mat-form-field>
+            @if (s.kind === 'league_place') {
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>League</mat-label>
+                <mat-select [value]="s.league" (selectionChange)="edit(slotWriter(s, 'league', $event.value))">
+                  @for (l of leagueChoices(); track l.id) { <mat-option [value]="l.id">{{ l.label }}</mat-option> }
+                </mat-select></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="count"><mat-label>Position</mat-label>
+                <input matInput type="number" min="1" [ngModel]="s.place" (ngModelChange)="edit(slotWriter(s, 'place', num($event, 1)))" /></mat-form-field>
+            } @else {
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Cup</mat-label>
+                <mat-select [value]="s.cup" (selectionChange)="edit(slotWriter(s, 'cup', $event.value))">
+                  @for (c of otherCups(); track c.id) { <mat-option [value]="c.id">{{ c.name }}</mat-option> }
+                </mat-select></mat-form-field>
+            }
+          </div>
+        }
+        <h3>If both places are the same club</h3>
+        @if (cup().fallback; as f) {
+          <div class="line">
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>The second place goes to this league's</mat-label>
+              <mat-select [value]="f.league" (selectionChange)="edit(slotWriter(f, 'league', $event.value))">
+                @for (l of leagueChoices(); track l.id) { <mat-option [value]="l.id">{{ l.label }}</mat-option> }
+              </mat-select></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="count"><mat-label>Position</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.place" (ngModelChange)="edit(slotWriter(f, 'place', num($event, 1)))" /></mat-form-field>
+            <button matButton (click)="setFallback(false)">Remove</button>
+          </div>
+        } @else {
+          <button matButton="tonal" (click)="setFallback(true)">Set who takes the second place</button>
+        }
+        <h3>The match</h3>
+        @if (cup().rounds[0]; as r) {
+          <div class="line">
+            <mat-form-field subscriptSizing="dynamic"><mat-label>Match day</mat-label>
+              <input matInput type="date" [value]="r.date" (change)="edit(roundWriter(r, 'date', $any($event.target).value))" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Venue</mat-label>
+              <mat-select [value]="r.venue" (selectionChange)="edit(roundWriter(r, 'venue', $event.value))">
+                @for (k of catalog().cupVenues; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+              </mat-select></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Level after 90 minutes</mat-label>
+              <mat-select [value]="r.ifLevel" (selectionChange)="edit(roundWriter(r, 'ifLevel', $event.value))">
+                @for (k of catalog().cupLevelRules; track k.key) { @if (k.key !== 'replay') { <mat-option [value]="k.key">{{ k.label }}</mat-option> } }
+              </mat-select></mat-form-field>
+          </div>
+        } @else {
+          <button matButton="tonal" (click)="addRound()">Set the match day</button>
+        }
+      </section></div>
+    </mat-tab>
+  }
+
+  <mat-tab [label]="'To verify' + (c.verify.length ? ' · ' + c.verify.length : '')">
+    <div class="page">
+      <section class="box checklist">
+        <div class="box-head"><h3>Not yet confirmed</h3><span class="hint">These don't stop the cup. Tick one off when an official source confirms it.</span></div>
+        @for (n of c.verify; track $index; let i = $index) {
+          <label><input type="checkbox" (change)="removeNote(i)" /><span>{{ n }}</span><span></span></label>
+        } @empty { <p class="hint-text">Nothing to verify.</p> }
+        <div class="line add">
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Something to check</mat-label>
+            <input matInput [(ngModel)]="newNote" (keydown.enter)="addNote()" /></mat-form-field>
+          <button matButton="tonal" (click)="addNote()" [disabled]="!newNote.trim()">Add</button>
+        </div>
+        <div class="line kind">
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Kind of cup</mat-label>
+            <mat-select [value]="c.kind" (selectionChange)="edit(kindWriter($event.value))">
+              @for (k of catalog().cupKinds; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+            </mat-select></mat-form-field>
+          @if (!isSuper()) {
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Name</mat-label>
+              <input matInput [ngModel]="c.name" (ngModelChange)="edit(nameWriter($event))" /></mat-form-field>
+          }
+        </div>
+      </section>
+    </div>
+  </mat-tab>
+</mat-tab-group>

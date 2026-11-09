@@ -1,0 +1,746 @@
+{
+  "country": 122,
+  "name": "Jamaica",
+  "researched": "2026-10-27",
+  "notes": [
+    "Jamaica Premier League 2026-27 (started 23 Aug 2026 per Irie FM; soccer365 lists the season from 13 Sep 2026): 14 clubs, the usual size (14 in each recent season: the top 12 stay, 2 are relegated and 2 promoted). Spanish Town Police (13th) and Harbour View (14th) were relegated to the JFF Championship, which is no longer in the database (to_league null). Humble Lions (Championship winners) and Tru-Juice (runners-up) were promoted. soccer365's 2026/27 table and Wikipedia agree on all 14 clubs. No fill-ins needed.",
+    "Humble Lions FC and Tru-Juice FC were deleted from the database with the Championship, so they are added as new clubs with their 2026-27 squads from BeSoccer (team squad pages for the 2026-27 Premier League season, each player checked on his BeSoccer player page for full name and birth date). Many of these players are still at other clubs in the database (e.g. Tafari Chambers and Gadail Irving at Mount Pleasant, Carlye Holmes and Tyrone Mullings at Racing United, Chevoy Watkin, Damion Binns, Nickoy Christian at Dunbeholden): they are matched on import and moved.",
+    "Approximate values: Tru-Juice's 'A. Troupe' has no first name or birth date on BeSoccer (age 26: birth year 2000, CMF placeholder). Shamar Martin's nationality is not shown on BeSoccer (flag code 'wo'); Jamaica assumed. BeSoccer spells Alexander Marshall as 'Marshsall'. Where the database had a player with a slightly different birth date than BeSoccer (Chevoy Watkin: BeSoccer 1995-11-25; Kemar Mullings: BeSoccer 2002-07-04), the database's date is used so he is recognised and moved, not duplicated. BeSoccer lists Mark Rodney twice for Humble Lions (born 2000-01-17 and 1998-05-06); only the database's Mark Rodney (2000-01-17) is listed. Positions are BeSoccer's main position (its 'CM' mapped to CMF, 'ST' to CF)."
+  ],
+  "leagues": [
+    {
+      "league": "Jamaican Premier League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Jamaica_Premier_League",
+        "https://soccer365.ru/competitions/631/",
+        "https://iriefm.net/debutants-true-juice-opens-at-home-returning-humble-lion-play-away-when-new-wray-nephew-season-kicks-off-august-23/"
+      ],
+      "line_up": [
+        {
+          "club": "Arnett Gardens FC",
+          "db_id": 10347
+        },
+        {
+          "club": "Cavalier FC",
+          "db_id": 10339
+        },
+        {
+          "club": "Chapelton Maroons FC",
+          "db_id": 10878
+        },
+        {
+          "club": "Dunbeholden FC",
+          "db_id": 10757
+        },
+        {
+          "club": "Molynes United",
+          "db_id": 10821
+        },
+        {
+          "club": "Montego Bay United",
+          "db_id": 10342
+        },
+        {
+          "club": "Mount Pleasant FC",
+          "db_id": 10871
+        },
+        {
+          "club": "Portmore United",
+          "db_id": 10368
+        },
+        {
+          "club": "Racing United Football Club",
+          "db_id": 10377
+        },
+        {
+          "club": "Tivoli Gardens FC",
+          "db_id": 10340
+        },
+        {
+          "club": "Treasure Beach FC",
+          "db_id": 10837
+        },
+        {
+          "club": "Waterhouse FC",
+          "db_id": 10744
+        },
+        {
+          "club": "Humble Lions FC",
+          "db_id": null,
+          "from": "JFF Championship 2025-26 winners"
+        },
+        {
+          "club": "Tru-Juice FC",
+          "db_id": null,
+          "from": "JFF Championship 2025-26 runners-up"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Harbour View FC",
+          "db_id": 10345,
+          "to_league": null,
+          "why": "relegated to the JFF Championship (14th in 2025-26; league not in the database)"
+        },
+        {
+          "club": "Spanish Town Police FC",
+          "db_id": 10849,
+          "to_league": null,
+          "why": "relegated to the JFF Championship (13th in 2025-26; league not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Humble Lions FC",
+          "short_name": "Humble Lions",
+          "sources": [
+            "https://www.besoccer.com/team/squad/humble-lions",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Jamaica_Premier_League",
+            "https://soccer365.ru/competitions/631/"
+          ],
+          "players": [
+            {
+              "name": "Leon Ricketts",
+              "birth_date": "2006-04-07",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/l-ricketts-3891146"
+              ]
+            },
+            {
+              "name": "Ricoli Thomas",
+              "birth_date": "2007-06-25",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/r-thomas-3891141"
+              ]
+            },
+            {
+              "name": "Davain Spencer",
+              "birth_date": "2003-11-03",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/d-spencer-3891142"
+              ]
+            },
+            {
+              "name": "Javon Daring",
+              "birth_date": "2005-08-24",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/j-daring-3891170"
+              ]
+            },
+            {
+              "name": "Anrick Gordon",
+              "birth_date": "2005-09-23",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/a-gordon-3522071"
+              ]
+            },
+            {
+              "name": "Javon Smith",
+              "birth_date": "2002-12-18",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/j-smith-3258357"
+              ]
+            },
+            {
+              "name": "Ian Howe",
+              "birth_date": "2003-05-25",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/i-howe-3496719"
+              ]
+            },
+            {
+              "name": "James Wellington",
+              "birth_date": "2007-05-14",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/j-wellington-3891139"
+              ]
+            },
+            {
+              "name": "Nevar Brooks",
+              "birth_date": "2006-02-13",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/n-brooks-3891150"
+              ]
+            },
+            {
+              "name": "Kareem McLean",
+              "birth_date": "2003-02-13",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/k-mclean-3175244"
+              ]
+            },
+            {
+              "name": "Odane Wright",
+              "birth_date": "1994-01-06",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/o-wright-3490135"
+              ]
+            },
+            {
+              "name": "Zidane Christie",
+              "birth_date": "2005-02-09",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/z-christie-3516150"
+              ]
+            },
+            {
+              "name": "Xavier Goolgar",
+              "birth_date": "2010-05-30",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/x-goolgar-3891144"
+              ]
+            },
+            {
+              "name": "Daniel Brown",
+              "birth_date": "2004-11-05",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/d-brown-3891169"
+              ]
+            },
+            {
+              "name": "Brady Reid",
+              "birth_date": "2005-04-06",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/brady-reid-3897971"
+              ]
+            },
+            {
+              "name": "Suejay Graham",
+              "birth_date": "1996-11-30",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-graham-917326"
+              ]
+            },
+            {
+              "name": "Shane Gordon",
+              "birth_date": "2004-06-02",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/s-gordon-3891149"
+              ]
+            },
+            {
+              "name": "Courton Wright",
+              "birth_date": "1998-08-03",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/c-wright-3165482"
+              ]
+            },
+            {
+              "name": "Cachje Jackson",
+              "birth_date": "1998-03-16",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/c-jackson-3416241"
+              ]
+            },
+            {
+              "name": "Craig Bailey",
+              "birth_date": "2001-12-26",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/c-bailey-3499240"
+              ]
+            },
+            {
+              "name": "Rajae Morrison",
+              "birth_date": "2001-10-21",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-morrison-3720357"
+              ]
+            },
+            {
+              "name": "Ashani Barrett",
+              "birth_date": "1999-06-10",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/a-barrett-3891145"
+              ]
+            },
+            {
+              "name": "Kharief Bowen",
+              "birth_date": "2005-10-01",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/k-bowen-3891168"
+              ]
+            },
+            {
+              "name": "Mark Rodney",
+              "birth_date": "2000-01-17",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/mark-rodney-3226736"
+              ]
+            },
+            {
+              "name": "Tahjay Morrison",
+              "birth_date": "2003-08-07",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-morrison-3891147"
+              ]
+            },
+            {
+              "name": "Tramain Graham",
+              "birth_date": "1997-09-03",
+              "nationality": "Jamaica",
+              "position": "LWF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/t-graham-3623346"
+              ]
+            },
+            {
+              "name": "Kemar Mullings",
+              "birth_date": "2001-07-04",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/k-mullings-3265540"
+              ]
+            },
+            {
+              "name": "Shaquel Bryan",
+              "birth_date": "1995-12-12",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-bryan-349185"
+              ]
+            },
+            {
+              "name": "Shawn Campbell",
+              "birth_date": "1999-03-24",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/campbell-s-3608765"
+              ]
+            },
+            {
+              "name": "Aaron Weir",
+              "birth_date": "2001-09-07",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/a-weir-3891140"
+              ]
+            },
+            {
+              "name": "Nathaneil Henry",
+              "birth_date": "2007-03-20",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/n-henry-3891143"
+              ]
+            },
+            {
+              "name": "Tyrique Henry",
+              "birth_date": "2000-05-09",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/t-henry-3891148"
+              ]
+            },
+            {
+              "name": "Alrick Archer",
+              "birth_date": "2007-03-11",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/a-archer-3891167"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tru-Juice FC",
+          "short_name": "Tru-Juice",
+          "sources": [
+            "https://www.besoccer.com/team/squad/juice",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Jamaica_Premier_League",
+            "https://soccer365.ru/competitions/631/"
+          ],
+          "players": [
+            {
+              "name": "Tafari Chambers",
+              "birth_date": "2000-09-01",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://www.besoccer.com/player/t-chambers-903299"
+              ]
+            },
+            {
+              "name": "Carlye Holmes",
+              "birth_date": "1989-08-04",
+              "nationality": "Jamaica",
+              "position": "GK",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/c-holmes-3490175"
+              ]
+            },
+            {
+              "name": "Gadail Irving",
+              "birth_date": "1998-12-11",
+              "nationality": "Jamaica",
+              "position": "LB",
+              "sources": [
+                "https://www.besoccer.com/player/gadail-irving-3226727"
+              ]
+            },
+            {
+              "name": "Chevoy Watkin",
+              "birth_date": "1995-11-11",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/c-watkin-3230863"
+              ]
+            },
+            {
+              "name": "Elvis Wilson",
+              "birth_date": "1995-05-25",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/e-wilson-3172570"
+              ]
+            },
+            {
+              "name": "Zackiya Wilks",
+              "birth_date": "2000-10-07",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/z-wilks-930822"
+              ]
+            },
+            {
+              "name": "Lamard Neil",
+              "birth_date": "1992-04-03",
+              "nationality": "Jamaica",
+              "position": "RB",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/l-neil-349206"
+              ]
+            },
+            {
+              "name": "Dexter Manning",
+              "birth_date": "2004-12-06",
+              "nationality": "Jamaica",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/d-manning-3739502"
+              ]
+            },
+            {
+              "name": "Kenric English",
+              "birth_date": "1998-03-16",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/k-english-3891152"
+              ]
+            },
+            {
+              "name": "Romane Foster",
+              "birth_date": "2007-02-14",
+              "nationality": "Jamaica",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/r-foster-3891153"
+              ]
+            },
+            {
+              "name": "Damion Binns",
+              "birth_date": "1991-10-14",
+              "nationality": "Jamaica",
+              "position": "DMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/d-binns-233185"
+              ]
+            },
+            {
+              "name": "Marlon Martin",
+              "birth_date": "1999-09-22",
+              "nationality": "Jamaica",
+              "position": "DMF",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-martin-3168630"
+              ]
+            },
+            {
+              "name": "Lajon Livingstone",
+              "birth_date": "2000-01-02",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/l-livingstone-3720351"
+              ]
+            },
+            {
+              "name": "Jaheim McGregor",
+              "birth_date": "2003-12-22",
+              "nationality": "Jamaica",
+              "position": "AMF",
+              "sources": [
+                "https://www.besoccer.com/player/jaheim-mcgregor-3622528"
+              ]
+            },
+            {
+              "name": "Ryieme Gayle",
+              "birth_date": "2002-06-05",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-gayle-3739547"
+              ]
+            },
+            {
+              "name": "Dayeshaneil Russell",
+              "birth_date": "2002-10-16",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/d-russell-3604650"
+              ]
+            },
+            {
+              "name": "Nickoy Christian",
+              "birth_date": "1991-08-23",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/nickoy-christian-154022"
+              ]
+            },
+            {
+              "name": "Anton Rhule",
+              "birth_date": "1998-09-07",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/rhule-a-3605396"
+              ]
+            },
+            {
+              "name": "Curtel Lawes",
+              "birth_date": "2002-06-16",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/c-lawes-3720344"
+              ]
+            },
+            {
+              "name": "Alphanso Troupe",
+              "birth_date": "2004-05-29",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/alphanso-troupe-3741443"
+              ]
+            },
+            {
+              "name": "A. Troupe",
+              "birth_date": "2000",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/a-troupe-3604500"
+              ]
+            },
+            {
+              "name": "Raheem Harris",
+              "birth_date": "2005-12-19",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-harris-3891155"
+              ]
+            },
+            {
+              "name": "Tafari Harriott",
+              "birth_date": "2006-01-08",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-harriott-3891164"
+              ]
+            },
+            {
+              "name": "Kemar Knox",
+              "birth_date": "2006-09-18",
+              "nationality": "Jamaica",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/kemar-knox-3903039"
+              ]
+            },
+            {
+              "name": "Alexander Marshall",
+              "birth_date": "1998-02-24",
+              "nationality": "Jamaica",
+              "position": "RWF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/a-marshsall-440183"
+              ]
+            },
+            {
+              "name": "Chevaughn Walsh",
+              "birth_date": "1995-05-14",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/walsh-340430"
+              ]
+            },
+            {
+              "name": "Tyrone Mullings",
+              "birth_date": "2001-11-16",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/t-mullings-3623354"
+              ]
+            },
+            {
+              "name": "Daniel Roberts",
+              "birth_date": "2004-06-25",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/daniel-roberts-3884240"
+              ]
+            },
+            {
+              "name": "Tajay McIntosh",
+              "birth_date": "2005-05-20",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/t-mcintosh-3777310"
+              ]
+            },
+            {
+              "name": "Rodave Murray",
+              "birth_date": "1997-11-30",
+              "nationality": "Jamaica",
+              "position": "RWF",
+              "sources": [
+                "https://www.besoccer.com/player/rodave-murray-3226721"
+              ]
+            },
+            {
+              "name": "Lamar Davis",
+              "birth_date": "2002-07-06",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/l-davis-3441976"
+              ]
+            },
+            {
+              "name": "Ty Wedderburn",
+              "birth_date": "2001-10-17",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/t-wedderburn-3891151"
+              ]
+            },
+            {
+              "name": "Shamar Martin",
+              "birth_date": "2003-09-04",
+              "nationality": "Jamaica",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/shamar-martin-3903040"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

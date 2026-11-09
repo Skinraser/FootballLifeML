@@ -1,0 +1,379 @@
+{
+  "country": 239,
+  "name": "Ukraine",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-19",
+        "closes": "2026-09-06"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-03-01"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (UAF normally runs a summer window to early September and a winter one from mid-January)",
+      "wartime scheduling: matches are played behind closed doors at a limited set of venues and the calendar is moved often"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ukr-1",
+      "name": "Ukrainian Premier League",
+      "source": [
+        "Ukrainian Premier League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ukr-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "all dates except the season's start and end are approximate",
+        "the bottom two go down directly; 13th and 14th play two-legged relegation deciders against the First League's 3rd and 4th"
+      ]
+    },
+    {
+      "id": "ukr-2",
+      "name": "Ukrainian First League",
+      "source": [
+        "Ukrainian First League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ukr-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ukr-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-09",
+          "against": {
+            "league": "ukr-1",
+            "place": 14
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "ukr-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final2",
+          "final": "2027-06-09",
+          "against": {
+            "league": "ukr-1",
+            "place": 13
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "ukr-3",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "two relegated to the Second League to match the two group winners coming up; the real number varies with licensing withdrawals",
+        "all dates except the season's start and end are approximate",
+        "two up directly; 3rd and 4th play two-legged deciders against the Premier League's 14th and 13th"
+      ]
+    },
+    {
+      "id": "ukr-3a",
+      "name": "Ukrainian Second League - Group A",
+      "source": [
+        "Ukrainian Second League - Group A"
+      ],
+      "level": 3,
+      "clubs": 9,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ukr-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "each group winner goes up to the First League; the two winners also meet in a two-legged final for the Second League title, which is not modelled",
+        "the data has 9 clubs per group; the real 2026/27 Second League has 9 per group played over three rounds, modelled here as two",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "ukr-3b",
+      "name": "Ukrainian Second League - Group B",
+      "source": [
+        "Ukrainian Second League - Group B"
+      ],
+      "level": 3,
+      "clubs": 9,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ukr-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "each group winner goes up to the First League",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "ukr-cup",
+      "name": "Ukrainian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-08-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "ukr-3a",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "ukr-3b",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ukr-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "ukr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "round dates are approximate; the amateur and lower-level rounds that really open the cup are not in the data, so the early rounds have byes"
+      ]
+    },
+    {
+      "id": "ukr-sc",
+      "name": "Ukrainian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Ukrainian Super Cup",
+          "date": "2026-07-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "ukr-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "ukr-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "ukr-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate; played a week before the Premier League starts"
+      ]
+    }
+  ],
+  "excluded": []
+}

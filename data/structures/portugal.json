@@ -1,0 +1,794 @@
+{
+  "country": 228,
+  "name": "Portugal",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-03",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer-window dates approximate (the usual FPF summer and winter windows)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "por-1",
+      "name": "Portuguese Premier League",
+      "source": [
+        "Portuguese Premier League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "por-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga Portugal Betclic: bottom two relegated, no play-off",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-2",
+      "name": "Portuguese Second League",
+      "source": [
+        "Portuguese Second League"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-09",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "por-3",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga Portugal 2: top two up, bottom clubs down to Liga 3",
+        "the data has 18 clubs; relegation set to 2 to match Liga 3's 2 promoted",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-3",
+      "name": "Liga 3",
+      "source": [
+        "Portuguese Third Division - South"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "none",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "First phase",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Série A",
+                "rounds": 2,
+                "from": [],
+                "among": false,
+                "region": "norte"
+              },
+              {
+                "name": "Série B",
+                "rounds": 2,
+                "from": [],
+                "among": false,
+                "region": "sul"
+              }
+            ],
+            "dates": {
+              "first": "2026-08-23",
+              "last": "2027-02-14"
+            }
+          },
+          {
+            "name": "Second phase",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Promotion phase",
+                "rounds": 2,
+                "from": [
+                  {
+                    "group": "Série A",
+                    "places": [
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "group": "Série B",
+                    "places": [
+                      1,
+                      4
+                    ]
+                  }
+                ],
+                "among": false
+              },
+              {
+                "name": "Relegation phase A",
+                "rounds": 2,
+                "from": [
+                  {
+                    "group": "Série A",
+                    "places": [
+                      5,
+                      10
+                    ]
+                  }
+                ],
+                "among": false,
+                "bonus": [
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              },
+              {
+                "name": "Relegation phase B",
+                "rounds": 2,
+                "from": [
+                  {
+                    "group": "Série B",
+                    "places": [
+                      5,
+                      10
+                    ]
+                  }
+                ],
+                "among": false,
+                "bonus": [
+                  6,
+                  5,
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              }
+            ],
+            "dates": {
+              "first": "2027-02-21",
+              "last": "2027-05-30"
+            }
+          }
+        ]
+      },
+      "dates": {
+        "first": "2026-08-23",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-2",
+          "places": [
+            1,
+            2
+          ],
+          "group": "Promotion phase"
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "por-2",
+          "places": [
+            3,
+            3
+          ],
+          "group": "Promotion phase",
+          "format": "final2",
+          "final": "2027-06-13",
+          "against": {
+            "league": "por-2",
+            "place": 16
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "por-4",
+          "places": [
+            5,
+            6
+          ],
+          "group": "Relegation phase A"
+        },
+        {
+          "to": "por-4",
+          "places": [
+            5,
+            6
+          ],
+          "group": "Relegation phase B"
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga 3 is one competition of 20 clubs, not two: its first phase splits them into Série A (north) and Série B (south) of ten, by geography. The data names the competition 'Portuguese Third Division - South', which is a stale label from the old Terceira Divisão — its clubs are both séries",
+        "second phase: the top four of each série play one promotion series of eight, twice over (14 matches); the bottom six of each play a relegation series of six, twice over (10 matches)",
+        "the relegation series start on the FPF's bonus: 6 points for the fifth of a série, down to 1 for the tenth. The promotion series starts level, the bonus being written only for the relegation phase",
+        "APPROXIMATED: the FPF adds a second, cumulative bonus of up to 4 points for a club's first-phase points total (nothing under 11, the placement bonus alone to 14, both tables above that); only the placement table is modelled",
+        "two go up to Liga Portugal 2 and the two bottom clubs of each relegation series go down to the Campeonato de Portugal, which is four",
+        "the third of the promotion series plays the 16th of Liga Portugal 2 over two legs for the last place up; which of them is at home first is not fixed by the rules and has alternated",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-4a",
+      "name": "Portugal Championship - Group A",
+      "source": [
+        "Portugal Championship - Group A"
+      ],
+      "level": 4,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Campeonato de Portugal (level 4) is the bottom of the pyramid here; the district leagues below it are not in the data, so nobody is relegated",
+        "in reality the series winners and runners-up go into a promotion phase; modelled as each of the four series promoting its champion (4 up, matching Liga 3's 4 down)",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-4b",
+      "name": "Portugal Championship - Group B",
+      "source": [
+        "Portugal Championship - Group B"
+      ],
+      "level": 4,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Campeonato de Portugal (level 4) is the bottom of the pyramid here; the district leagues below it are not in the data, so nobody is relegated",
+        "in reality the series winners and runners-up go into a promotion phase; modelled as each of the four series promoting its champion (4 up, matching Liga 3's 4 down)",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-4c",
+      "name": "Portugal Championship - Group C",
+      "source": [
+        "Portugal Championship - Group C"
+      ],
+      "level": 4,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Campeonato de Portugal (level 4) is the bottom of the pyramid here; the district leagues below it are not in the data, so nobody is relegated",
+        "in reality the series winners and runners-up go into a promotion phase; modelled as each of the four series promoting its champion (4 up, matching Liga 3's 4 down)",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "por-4d",
+      "name": "Portugal Championship - Group D",
+      "source": [
+        "Portugal Championship - Group D"
+      ],
+      "level": 4,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "por-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Campeonato de Portugal (level 4) is the bottom of the pyramid here; the district leagues below it are not in the data, so nobody is relegated",
+        "in reality the series winners and runners-up go into a promotion phase; modelled as each of the four series promoting its champion (4 up, matching Liga 3's 4 down)",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "por-4",
+      "level": 4,
+      "leagues": [
+        "por-4a",
+        "por-4b",
+        "por-4c",
+        "por-4d"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": false,
+      "verify": [
+        "its groups are geographic and the federation redraws them each summer. The career has no club locations, so it cannot redraw them: sharing the clubs out by strength would send a club across the country, and leaving them where they are is the closer of the two"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "norte",
+      "name": "Norte",
+      "clubs": [
+        "Fafe",
+        "Leça Futebol Clube",
+        "Marco 09",
+        "P. Ferreira",
+        "Paredes",
+        "S. João Ver",
+        "Sport Clube Vianense",
+        "Trofense",
+        "Varzim Sport Clube",
+        "Vitória SC B"
+      ],
+      "verify": [
+        "Liga 3's first phase splits its twenty by geography: Série A is the northern ten, Série B the southern. A club the list does not name — one just promoted or relegated — joins whichever série is smaller"
+      ]
+    },
+    {
+      "id": "sul",
+      "name": "Sul",
+      "clubs": [
+        "Atlético CP",
+        "Belenenses",
+        "Caldas Sport Clube",
+        "Louletano",
+        "Lusitano Ginásio Clube",
+        "Mafra",
+        "Oliveirense",
+        "Sp. Covilhã",
+        "União de Santarém",
+        "Vit. Sernache"
+      ],
+      "verify": []
+    }
+  ],
+  "cups": [
+    {
+      "id": "por-tp",
+      "name": "Taça de Portugal",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round (round of 64)",
+          "date": "2026-11-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round (round of 32)",
+          "date": "2026-12-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r5",
+          "name": "Fifth round (round of 16)",
+          "date": "2027-01-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-03",
+          "legs": 2,
+          "second_date": "2027-04-14",
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "por-4a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "por-4b",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "por-4c",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "por-4d",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "por-3",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "por-2",
+          "selection": "all"
+        },
+        {
+          "round": "r3",
+          "league": "por-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup starts with district-league clubs; only the rounds the leagues in the data enter are listed, so the early rounds have byes",
+        "round dates approximate; the final is at the Estadio Nacional, Jamor"
+      ]
+    },
+    {
+      "id": "por-tl",
+      "name": "Taça da Liga",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-07-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-08-29",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round (round of 16)",
+          "date": "2026-11-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-01-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "por-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "por-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Taca da Liga has a group stage of four groups and then a final four; modelled as a straight knockout with the semi-finals and final at one neutral venue",
+        "only Liga Portugal Betclic and Liga Portugal 2 clubs take part",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "por-sc",
+      "name": "Supertaça Cândido de Oliveira",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-08-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "cup_winner",
+          "cup": "por-tp"
+        },
+        {
+          "kind": "league_place",
+          "league": "por-1",
+          "place": 1
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "por-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate (usually the first week of August)"
+      ]
+    }
+  ],
+  "excluded": []
+}

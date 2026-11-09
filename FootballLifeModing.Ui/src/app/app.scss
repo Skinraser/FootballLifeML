@@ -1,0 +1,128 @@
+:host {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 14, 19, .7);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 9px;
+    height: 36px;
+    white-space: nowrap;
+    border-radius: 9px;
+    font: 700 17px var(--heading);
+    letter-spacing: .02em;
+    color: #052e1c;
+    background: linear-gradient(135deg, #6ee7b7, #10b981);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, .35);
+
+    b { font-weight: 700; color: #064e3b; }
+  }
+
+  .name {
+    display: flex;
+    flex-direction: column;
+    font: 700 20px/1.05 var(--heading);
+    text-transform: uppercase;
+    letter-spacing: .03em;
+
+    small {
+      font: 500 12px Inter, sans-serif;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+  }
+}
+
+.sections {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  a {
+    position: relative;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color .15s, background .15s;
+
+    &:hover { color: var(--text); background: var(--hover); }
+
+    &.active {
+      color: var(--text);
+      background: var(--panel-2);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: -13px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+    }
+  }
+
+  .pad-btn { margin: 0 6px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+}
+
+.pad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--faint);
+  }
+
+  &.connected i { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+}
+
+.content {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 22px;
+}
+
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 9px 22px;
+  border-top: 1px solid var(--line);
+  background: rgba(11, 14, 19, .7);
+  font-size: 13px;
+
+  .hint { display: inline-flex; align-items: center; gap: 7px; }
+  .spacer { flex: 1; }
+  .muted { font-size: 12px; }
+}

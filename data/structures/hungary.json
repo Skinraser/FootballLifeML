@@ -1,0 +1,187 @@
+{
+  "country": 212,
+  "name": "Hungary",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-18",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer-window dates are the usual Hungarian FA windows, approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "hun-1",
+      "name": "Hungarian Division I",
+      "source": [
+        "Hungarian Division I"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-07-31",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "hun-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "NB I plays 33 rounds (each pair three times); match dates approximate",
+        "bottom two relegated, no relegation play-off in the current format"
+      ]
+    },
+    {
+      "id": "hun-2",
+      "name": "Hungarian Division II",
+      "source": [
+        "Hungarian Division II"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "hun-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "NB III (level 3) is not in the data, so NB II is the bottom of the pyramid and relegates nobody",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "hun-mk",
+      "name": "Magyar Kupa",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "hun-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "hun-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Magyar Kupa starts with amateur rounds in August; only the rounds the two leagues in the data enter are listed",
+        "round dates are approximate",
+        "all rounds single-leg, extra time then penalties; the final at the Puskas Arena"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

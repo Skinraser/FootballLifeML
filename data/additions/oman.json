@@ -1,0 +1,488 @@
+{
+  "country": 26,
+  "name": "Oman",
+  "researched": "2026-10-27",
+  "notes": [
+    "Omani Professional League (Jindal League) 2026-27: 14 clubs (14 in each recent season; 26 rounds). Al-Rustaq (14th) and Al-Khabourah (13th) were relegated in 2025-26 (RSSSF, Oman Observer); Al-Musannah (First Division champion) and Fanja (runner-up) were promoted. The Omani First Division is no longer in the database, so the two relegated clubs leave to no league and the two promoted clubs are new clubs. Line-up checked against Oman Observer (29 Aug 2026), RSSSF 2025/26 and Al-Roya's round-1 fixtures.",
+    "Fanja's Wikipedia squad is about a decade old (players born 1986-1993, several now at Dhofar/Al-Seeb), so it wasn't used. Fanja's 7 players are those named in Oman Daily's report of Fanja 2-2 Sur (Sohar International Cup, 24 Aug 2026), plus nothing else confirmable; 'Al-Sayyabi' (no first name) was left out.",
+    "Al-Musannah's 6 players are its current list on ysscores (Arabic page); Wikipedia's squad dates from 2022-23 before the club's two-season freeze and wasn't used. A search summary also named Abdulmalik Al-Badri and Romuald Dacosta for the club, but this couldn't be confirmed, so they are left out.",
+    "Both new Omani squads are thin (7 and 6) because no current registration list was found (tribuna.com unreachable, ysscores English pages and Al-Seyassah render empty). All birth dates of the new players are approximate (1998); CMF is a placeholder where only 'midfielder' or nothing is known; Elie Andzouono's nationality (Congo) is inferred from his name and not confirmed.",
+    "No remaining Pro League club has fewer than 16 players, so no squad additions.",
+    "2026-10-27: at the user's request, 31 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Omani Professional League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://www.omanobserver.om/article/1195209/sports/football/jindal-league-set-for-fresh-lift-off-as-seeb-begin-title-defence",
+        "https://rsssf.org/tableso/oman2026.html",
+        "https://alroya.om/post/393084/",
+        "https://alroya.om/post/381108/"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Nahda Club Al-Buraimi",
+          "db_id": 9164
+        },
+        {
+          "club": "Al-Nasr",
+          "db_id": 9311
+        },
+        {
+          "club": "Al-Seeb Club",
+          "db_id": 9306
+        },
+        {
+          "club": "Al-Shabab Club Barka",
+          "db_id": 9844
+        },
+        {
+          "club": "Bahla Club",
+          "db_id": 9829
+        },
+        {
+          "club": "Dhofar",
+          "db_id": 9310
+        },
+        {
+          "club": "Ibri Club",
+          "db_id": 9878
+        },
+        {
+          "club": "Oman Club",
+          "db_id": 9188
+        },
+        {
+          "club": "Saham Club",
+          "db_id": 9165
+        },
+        {
+          "club": "Samail Sports Club",
+          "db_id": 9857
+        },
+        {
+          "club": "Sohar Sports Club",
+          "db_id": 9307
+        },
+        {
+          "club": "Sur Sports Club",
+          "db_id": 9308
+        },
+        {
+          "club": "Al-Mussanah Club",
+          "db_id": null,
+          "from": "Omani First Division (2025-26 champion)"
+        },
+        {
+          "club": "Fanja SC",
+          "db_id": null,
+          "from": "Omani First Division (2025-26 runner-up)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Al-Rustaq Sports Club",
+          "db_id": 9856,
+          "to_league": null,
+          "why": "relegated (14th in 2025-26) to the First Division (not in the database)"
+        },
+        {
+          "club": "Al-Khabourah Sports Club",
+          "db_id": 10065,
+          "to_league": null,
+          "why": "relegated (13th in 2025-26) to the First Division (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Al-Mussanah Club",
+          "short_name": "Al-Musannah",
+          "sources": [
+            "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players",
+            "https://en.wikipedia.org/wiki/Al-Mussanah_Club"
+          ],
+          "players": [
+            {
+              "name": "Elie Andzouono",
+              "birth_date": "1998",
+              "nationality": "Congo",
+              "position": "RWF",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Hazza Al-Mushaifri",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CF",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Ghazi Al-Saadi",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Musab Al-Lamki",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "AMF",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Adnan Al-Mushaifri",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "RB",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Anas Al-Ghadani",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CB",
+              "sources": [
+                "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players"
+              ]
+            },
+            {
+              "name": "Masoud Al-Jumahi",
+              "birth_date": "1995",
+              "nationality": "Oman",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rasheed Al-Khalidi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yahya Al-Maamari",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahdi Al-Jabri",
+              "birth_date": "2001",
+              "nationality": "Oman",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hussein Haji",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moataz Al-Matroushi",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Al-Araimi",
+              "birth_date": "1994",
+              "nationality": "Oman",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Issam Al-Rawahi",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yousef Al-Balushi",
+              "birth_date": "1997",
+              "nationality": "Oman",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anas Al-Hendasi",
+              "birth_date": "1993",
+              "nationality": "Oman",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamad Al-Jabri",
+              "birth_date": "1995",
+              "nationality": "Oman",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Suhayb Mousa",
+              "birth_date": "2005",
+              "nationality": "Oman",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mazin Suleiman",
+              "birth_date": "2000",
+              "nationality": "Oman",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Faiz Al-Balushi",
+              "birth_date": "1996",
+              "nationality": "Oman",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saiaf Al-Saadi",
+              "birth_date": "2006",
+              "nationality": "Oman",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Basil Al-Hosani",
+              "birth_date": "2005",
+              "nationality": "Oman",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Fanja SC",
+          "short_name": "Fanja",
+          "sources": [
+            "https://www.omandaily.om/article/1209217",
+            "https://en.wikipedia.org/wiki/Fanja_SC"
+          ],
+          "players": [
+            {
+              "name": "Bilal Al-Balushi",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "GK",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Salim Al-Shabibi",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CB",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Khalid Al-Sulaimi",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Basil Al-Ruqaadi",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Mohsen Jawhar",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Abdulaziz Al-Ghailani",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Malhem Al-Hadrami",
+              "birth_date": "1998",
+              "nationality": "Oman",
+              "position": "CMF",
+              "sources": [
+                "https://www.omandaily.om/article/1209217"
+              ]
+            },
+            {
+              "name": "Azan Al-Araimi",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Basil Al-Saadi",
+              "birth_date": "1994",
+              "nationality": "Oman",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Musab Al-Hendasi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulrahman Al-Rawahi",
+              "birth_date": "1999",
+              "nationality": "Oman",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amran Al-Balushi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saud Al-Adawi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sultan Al-Farsi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salah Al-Rushaidi",
+              "birth_date": "1996",
+              "nationality": "Oman",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hijab Al-Mushaifri",
+              "birth_date": "1993",
+              "nationality": "Oman",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmood Amur",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moatasem Al-Malki",
+              "birth_date": "2001",
+              "nationality": "Oman",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abu Al-Saadi",
+              "birth_date": "1995",
+              "nationality": "Oman",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Al-Wahaibi",
+              "birth_date": "2004",
+              "nationality": "Oman",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Muhannad Al-Hamhami",
+              "birth_date": "1996",
+              "nationality": "Oman",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Al-Matroushi",
+              "birth_date": "2003",
+              "nationality": "Oman",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,724 @@
+{
+  "country": 47,
+  "name": "Botswana",
+  "researched": "2026-10-27",
+  "notes": [
+    "FNB Premiership 2026-27: usual size 16 (16 in 2023-24, 2024-25, 2025-26 and 2026-27). Line-up from soccer365.ru, confirmed by the Sofascore and BeSoccer 2026-27 tables (all 16 clubs agree). Clubs out: Black Lions, Calendar Stars and Santa Green (relegated after 2025-26 to the First Division, which isn't in the database). Clubs in: Tonota FC, Enesia FC and Prisons XI Gaborone (promoted). BCL Nico United = Nico United [7815], LCS Extension Gunners = Extension Gunners FC [8621], Galaxy FC = Jwaneng Galaxy FC [8060]. No fill-ins needed.",
+    "Squads of the promoted clubs are almost unpublished: soccer365.ru, Global Sports Archive, BeSoccer, Flashscore and Sofascore list no 2026-27 squad for Enesia FC and Prisons XI Gaborone (BeSoccer's Prisons XI squad is from 2022-23 and wasn't used), so both are added without players. Tonota FC gets the four players confirmed for 2026-27 (National Football Teams, Global Sports Archive, BeSoccer); all four are already in the database at other clubs with the same birth dates, so the import moves them.",
+    "Nico United has 12 players in the database; no source lists more current players (soccer365.ru, Global Sports Archive and BeSoccer have no current squad), so it stays short.",
+    "The second level (First Division North/South) isn't in the database.",
+    "2026-10-27: at the user's request, 66 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Botswanan Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/494/",
+        "https://www.rsssf.org/tablesb/bots2026.html",
+        "https://www.sofascore.com/football/team/tonota-fc/1265509",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Botswana_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "BDF XI",
+          "db_id": 8619
+        },
+        {
+          "club": "Extension Gunners FC",
+          "db_id": 8621
+        },
+        {
+          "club": "Gaborone United",
+          "db_id": 7816
+        },
+        {
+          "club": "Jwaneng Galaxy FC",
+          "db_id": 8060
+        },
+        {
+          "club": "Matebele FC",
+          "db_id": 8453
+        },
+        {
+          "club": "Mochudi Centre Chiefs FC",
+          "db_id": 8620
+        },
+        {
+          "club": "Morupule Wanderers FC",
+          "db_id": 8272
+        },
+        {
+          "club": "Nico United",
+          "db_id": 7815
+        },
+        {
+          "club": "Orapa United",
+          "db_id": 8023
+        },
+        {
+          "club": "Police XI FC",
+          "db_id": 8617
+        },
+        {
+          "club": "Sua Flamingoes FC",
+          "db_id": 8316
+        },
+        {
+          "club": "TAFIC FC",
+          "db_id": 8622
+        },
+        {
+          "club": "Township Rollers FC",
+          "db_id": 8618
+        },
+        {
+          "club": "Tonota FC",
+          "db_id": null,
+          "from": "promoted (First Division North champions)"
+        },
+        {
+          "club": "Enesia FC",
+          "db_id": null,
+          "from": "promoted from the First Division"
+        },
+        {
+          "club": "Prisons XI Gaborone",
+          "db_id": null,
+          "from": "promoted from the First Division"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Black Lions FC Gaborone",
+          "db_id": 8558,
+          "to_league": null,
+          "why": "relegated to the First Division (not in the database) after 2025-26"
+        },
+        {
+          "club": "Calendar Stars FC",
+          "db_id": 8536,
+          "to_league": null,
+          "why": "relegated to the First Division (not in the database) after 2025-26"
+        },
+        {
+          "club": "Santa Green FC",
+          "db_id": 8556,
+          "to_league": null,
+          "why": "relegated to the First Division (not in the database) after 2025-26"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Tonota FC",
+          "short_name": "Tonota",
+          "sources": [
+            "https://www.national-football-teams.com/club/23966/2026/Tonota_Fc.html",
+            "https://globalsportsarchive.com/en/soccer/team/tonota-fc/16981/squad",
+            "https://en.wikipedia.org/wiki/Tonota_F.C.",
+            "https://soccer365.ru/clubs/35520/"
+          ],
+          "players": [
+            {
+              "name": "Cedric Ramojela",
+              "birth_date": "2002-09-28",
+              "nationality": "Botswana",
+              "position": "GK",
+              "sources": [
+                "https://www.national-football-teams.com/club/23966/2026/Tonota_Fc.html",
+                "https://globalsportsarchive.com/en/soccer/team/tonota-fc/16981/squad"
+              ]
+            },
+            {
+              "name": "Duncan Otieno",
+              "birth_date": "1994-05-26",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "sources": [
+                "https://www.national-football-teams.com/club/23966/2026/Tonota_Fc.html"
+              ]
+            },
+            {
+              "name": "Thero Setsile",
+              "birth_date": "1995-10-08",
+              "nationality": "Botswana",
+              "position": "AMF",
+              "sources": [
+                "https://www.national-football-teams.com/club/23966/2026/Tonota_Fc.html"
+              ]
+            },
+            {
+              "name": "Mothusi Cooper",
+              "birth_date": "1997-07-19",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-cooper-865237",
+                "https://www.besoccer.com/team/squad/tonota-fc"
+              ]
+            },
+            {
+              "name": "Temo Morotsi",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tefo Powe",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thapelo Keletso",
+              "birth_date": "2005",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Makgantai",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kagiso Kgotso",
+              "birth_date": "2000",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brian Sentle",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tapiwa Mmangwedi",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kago Moyo",
+              "birth_date": "1999",
+              "nationality": "Botswana",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Vincent Taunyane",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tumisang Ratshukudu",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lebopo Bokhutlo",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Priest Matshula",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thabo Obonetse",
+              "birth_date": "1996",
+              "nationality": "Botswana",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Boikobo Ishmael",
+              "birth_date": "1998",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Atamelang Morotsi",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gofaone Mafoko",
+              "birth_date": "1999",
+              "nationality": "Botswana",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kaone Makhura",
+              "birth_date": "1993",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bakani Batlokwa",
+              "birth_date": "1997",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Enesia FC",
+          "short_name": "Enesia",
+          "sources": [
+            "https://soccer365.ru/clubs/35519/",
+            "https://www.besoccer.com/team/enesia-fc"
+          ],
+          "players": [
+            {
+              "name": "Ezekiel Yoba",
+              "birth_date": "1996",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bakani Lerole",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thabang Radikolana",
+              "birth_date": "1994",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Onkemetse Mgadla",
+              "birth_date": "2000",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Legend Race",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kagisano Ntshekisang",
+              "birth_date": "2003",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ontiretse Masole",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bokang Baruti",
+              "birth_date": "2005",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kemoneetswe Moremi",
+              "birth_date": "1997",
+              "nationality": "Botswana",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eric Kgamanyane",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Keabetswe Setshego",
+              "birth_date": "2004",
+              "nationality": "Botswana",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gilbert Gagoitseope",
+              "birth_date": "1998",
+              "nationality": "Botswana",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kagiso Olebeng",
+              "birth_date": "1999",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oabile Masoko",
+              "birth_date": "2005",
+              "nationality": "Botswana",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ogodomitse Seone",
+              "birth_date": "1993",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ryan Selebogo",
+              "birth_date": "2000",
+              "nationality": "Botswana",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kesaobaka Radithongwa",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Godiraone Galani",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ontiretse Gaolebane",
+              "birth_date": "2005",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Misani Motlhabankwe",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rebaone Rathipana",
+              "birth_date": "1999",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tumisang Mosala",
+              "birth_date": "1997",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Prisons XI Gaborone",
+          "short_name": "Prisons XI",
+          "sources": [
+            "https://soccer365.ru/clubs/14359/",
+            "https://en.wikipedia.org/wiki/Prisons_XI_Gaborone"
+          ],
+          "players": [
+            {
+              "name": "Gaone Mooketsi",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gape Ramojela",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shaun Keakabetse",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Onneille Moganetsi",
+              "birth_date": "1996",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Condry Tauyatswala",
+              "birth_date": "1993",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Atamelang Osebonye",
+              "birth_date": "1996",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omphile Diwanga",
+              "birth_date": "2004",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kagisano Kaku",
+              "birth_date": "2000",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Boipelo Japane",
+              "birth_date": "1999",
+              "nationality": "Botswana",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shawn Senono",
+              "birth_date": "2004",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thato Mooketsi",
+              "birth_date": "1994",
+              "nationality": "Botswana",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tapiwa Makgantai",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thato Radikgageng",
+              "birth_date": "1998",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Onkgolotse Kebalepile",
+              "birth_date": "2001",
+              "nationality": "Botswana",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Chivese Ngakaetsile",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kitso Mpatane",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gofaone Moyo",
+              "birth_date": "1997",
+              "nationality": "Botswana",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brandon Dintwa",
+              "birth_date": "1998",
+              "nationality": "Botswana",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mandla Hlabano",
+              "birth_date": "1994",
+              "nationality": "Botswana",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Letlhogonolo Mbakile",
+              "birth_date": "2004",
+              "nationality": "Botswana",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Botlhe Olebeng",
+              "birth_date": "1995",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Ratala",
+              "birth_date": "2002",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Nico United",
+          "sources": [],
+          "players": [
+            {
+              "name": "Ernest Kealeboga",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oarabile Mosweunyane",
+              "birth_date": "2005",
+              "nationality": "Botswana",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph More",
+              "birth_date": "2006",
+              "nationality": "Botswana",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ronald Modisaemang",
+              "birth_date": "2004",
+              "nationality": "Botswana",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

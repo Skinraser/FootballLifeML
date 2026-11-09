@@ -1,0 +1,77 @@
+{
+  "country": 68,
+  "name": "Lesotho",
+  "researched": "2026-10-26",
+  "notes": [
+    "2026-27 Lesotho Premier League: 16 clubs (2025-26 clubs minus relegated Liphakoe and Maroala, plus Mzamane and Villa/FC Summit from the A-Division; Villa/FC Summit went up after Kick4Life Juventude declined promotion). Wikipedia's 2026-27 page doesn't list the clubs yet, so the list is derived from RSSF's 2025-26 page.",
+    "Lifofane FC, Machokha FC, Members FC, Mzamane FC and Villa/FC Summit are missing and are added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for these clubs.",
+    "Maroala FC is still in the database's Premier League but was relegated to the A-Division after 2025-26.",
+    "Every Lesotho club in the database has fewer than 16 players (1 to 13), but no current squad lists were found (search budget ran out; Wikipedia's Matlama, Lioli and Bantu pages have no squads). Squad additions are left undone.",
+    "Lesothoan A Division (level 2): 2026-27 composition isn't confirmed. From RSSF 2025-26 it should include Qoaling Highlanders (in the database) plus clubs like Lilemela, Bua-Sono United, Lits'ehlo, Happy Hearts, Rangers (Thaba-Tseka), CCX, Sehene-hene, Butha-Buthe Warriors, All Aces, Quthing LMPS, Swallows, 05 United, Liponono, Mahlaseli, relegated Liphakoe and Maroala, and promoted Likulo, FC Two 4 Joy and AC Tip. Not added: no squads and the list is unconfirmed. FC Likhopo isn't in the 2025-26 A-Division tables."
+  ],
+  "leagues": [
+    {
+      "league": "Lesothoan Premier League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.rsssf.org/tablesl/leso2026.html",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Lifofane FC",
+          "short_name": "Lifofane",
+          "sources": [
+            "https://www.rsssf.org/tablesl/leso2026.html",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+          ],
+          "players": []
+        },
+        {
+          "name": "Machokha FC",
+          "short_name": "Machokha",
+          "sources": [
+            "https://www.rsssf.org/tablesl/leso2026.html",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+          ],
+          "players": []
+        },
+        {
+          "name": "Members FC",
+          "short_name": "Members",
+          "sources": [
+            "https://www.rsssf.org/tablesl/leso2026.html",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+          ],
+          "players": []
+        },
+        {
+          "name": "Mzamane FC",
+          "short_name": "Mzamane",
+          "sources": [
+            "https://www.rsssf.org/tablesl/leso2026.html",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+          ],
+          "players": []
+        },
+        {
+          "name": "Villa FC Summit",
+          "short_name": "FC Summit",
+          "sources": [
+            "https://www.rsssf.org/tablesl/leso2026.html",
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lesotho_Premier_League",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lesotho_Premier_League"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

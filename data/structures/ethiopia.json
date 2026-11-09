@@ -1,0 +1,129 @@
+{
+  "country": 61,
+  "name": "Ethiopia",
+  "season": {
+    "starts": "2026-10-01",
+    "ends": "2027-07-31",
+    "windows": [
+      {
+        "opens": "2026-08-15",
+        "closes": "2026-10-20"
+      },
+      {
+        "opens": "2027-02-01",
+        "closes": "2027-03-05"
+      }
+    ],
+    "verify": [
+      "the 2025/26 season kicked off on 18 Oct 2025; the 2026/27 dates are modelled on that and are approximate",
+      "EFF registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "eth-1",
+      "name": "Ethiopian Premier Division",
+      "source": [
+        "Ethiopian Premier Division"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-17",
+        "last": "2027-07-10"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the data has 18 clubs; recent real seasons have had 16 to 20, played partly in two groups",
+        "the Higher League (second tier) is not in the data, so the Premier Division is the whole pyramid and nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "eth-cup",
+      "name": "Ethiopian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-12-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "eth-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the real cup takes clubs from the Higher League and the regional leagues as well; only the 18 Premier Division clubs are in the data, so the first round is mostly byes",
+        "round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

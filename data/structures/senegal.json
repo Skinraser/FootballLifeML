@@ -1,0 +1,161 @@
+{
+  "country": 83,
+  "name": "Senegal",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "sen-1",
+      "name": "Senegalese Ligue 1",
+      "source": [
+        "Senegalese Ligue 1"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-11-07",
+        "last": "2027-06-19"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "16 clubs, double round-robin",
+        "bottom of the career pyramid: Ligue 2 (the real relegation, normally the bottom two or three) isn't in the data",
+        "season months approximate: the Ligue Sénégalaise de Football Professionnel season normally runs from about November to June",
+        "tiebreakers not confirmed from an LSFP regulation; the usual CAF-member order (head-to-head first) is used"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Coupe de la Ligue",
+      "reason": "Senegal's league cup takes Ligue 1 and Ligue 2 clubs and its field and calendar for 2026/27 aren't published; the FA Cup and the Super Cup cover the domestic knockouts"
+    }
+  ],
+  "cups": [
+    {
+      "id": "sen-cup",
+      "name": "Coupe du Sénégal",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "sen-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Senegal FA Cup also takes Ligue 2, regional and amateur clubs, which aren't in the data, so it starts at the round of 16 with the 16 Ligue 1 clubs",
+        "round dates approximate; the final is traditionally played at the Stade Léopold Sédar Senghor / Stade Abdoulaye Wade after the league ends",
+        "the final was pulled inside the season window (approximate date)"
+      ]
+    },
+    {
+      "id": "sen-sc",
+      "name": "Supercoupe du Sénégal",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Supercoupe du Sénégal",
+          "date": "2026-10-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "sen-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "sen-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "sen-1",
+        "place": 2
+      },
+      "verify": [
+        "Senegal's super cup, between the Ligue 1 champion and the cup winner; date approximate (played before the league season)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,814 @@
+{
+  "country": 61,
+  "name": "Ethiopia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Birth dates: Global Sports Archive (GSA) squad and player pages give only the current age, so birth dates are approximate years (2026 minus that age; about one in five may be a year late). Full dates only where a second source (Soccerway or soccer365 squad page of the same club) gives one for the same player with a consistent age. No birth date was copied from a same-named database player. Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+    "Ethiopian Premier League 2026/27 (started 9 Oct 2026): 18 clubs. Recent sizes: 16 (2021/22-2023/24), 19 (2024/25), 20 (2025/26), 18 (2026/27). The 2025/26 season was played with four relegation places and two promotions (Soccer Ethiopia match reports confirm Mekelle 70 Enderta and Arba Minch relegated on the pitch), i.e. a planned reduction from 20 to 18, so 18 is used. I could not read the league's formal decision itself.",
+    "Out: Arba Minch Ketema, Dire Dawa Ketema, Mekelle 70 Enderta and Shire Midregenet (relegated in 2025/26) to the Higher League, which is not in the database. In: Halaba Ketema FC and Gamo Chencha FC (promoted; neither is in the database). Line-up identical on soccer365 and Soccerway. Name matches: Mechal SC = Mechal/Defence Force; Ethiopia Medin SC = Ethiopian Insurance; Ethiopian Coffee = Ethiopia Bunna; Sidama Coffee = Sidama Bunna; Adama Ketema = Adama City; Hawassa Ketema = Hawassa City.",
+    "Gamo Chencha FC: GSA lists only one player for 2026/27 and no other readable source has its squad, so the club is added with that one player; the rest of its squad still needs to be found.",
+    "Negele Arsi: GSA's 2026/27 squad has 36 players; the 10 the database already has at the club (incl. 'Zerubabele Feleke' = database 'Zerubabel Feleke') are not repeated, 26 are added.",
+    "Halaba Ketema's 'Natnael Solomon' (GSA age 20) is kept apart from the database's Natnael Solomon (2000-06-01, Negele Arsi): the ages do not match.",
+    "No age published (birth year = the squad's median year, approximate): Halaba Ketema FC: Abatu Jarso; Halaba Ketema FC: Abdulkerim Rameto; Halaba Ketema FC: Yared Mohamed; Halaba Ketema FC: Kirubel Fekeremariam; Halaba Ketema FC: Kirubel Wendemu; Halaba Ketema FC: Saied Girma; Halaba Ketema FC: Samba Seck; Halaba Ketema FC: Humsa Salman; Halaba Ketema FC: Biniam Deginet; Halaba Ketema FC: Abush Derebe; Halaba Ketema FC: Tsega Derbe; Halaba Ketema FC: Esrael Shegole; Halaba Ketema FC: Yonatan Hailu; Halaba Ketema FC: Siraj Kedir; Halaba Ketema FC: Fisha Thomas; Halaba Ketema FC: Hayder Shikru; Halaba Ketema FC: Jilalu Muden; Negele Arsi: Abrham Ketema; Negele Arsi: Eshetu Teshome; Negele Arsi: Dawit Melese; Negele Arsi: Fikru Petros; Negele Arsi: Bona Boka; Negele Arsi: Mikiyas Fikre; Negele Arsi: Biniyam Tsgaye; Negele Arsi: Bereket Gizaw; Negele Arsi: Alenta Markos; Negele Arsi: Abel Fanta; Negele Arsi: Bekalu Bekure; Negele Arsi: Firew Sheberu; Negele Arsi: Fitsum Tewoldemariyam; Negele Arsi: Duresa Gemechu; Negele Arsi: Geberemeskel Dubale; Negele Arsi: Endalkachew Tibebu; Negele Arsi: Tinsae Nura; Negele Arsi: Mitku Atore; Negele Arsi: Tsegab Eliyas.",
+    "No position published (CMF placeholder): Halaba Ketema FC: Hayder Shikru; Halaba Ketema FC: Jilalu Muden; Negele Arsi: Mitku Atore; Negele Arsi: Tsegab Eliyas.",
+    "Possible same people, NOT merged (no source confirms the birth date, so the new entry keeps its approximate year or its own sourced date): Halaba Ketema FC: Caleb Amankwah (1997) ~ database Caleb Amankwah 1997-10-15 at Ethiopia Nigd Bank; Halaba Ketema FC: Nesredin Hailu (1996) ~ database Nesredin Hailu 1996-06-16 at Mechal SC; Halaba Ketema FC: Samba Seck (1998) ~ database Samba Seck 1997-10-24 at Union Sportive de Ouakam; Halaba Ketema FC: Firew Solomon (1992) ~ database Firew Solomon 1992-09-18 at Welwalo Adigrat Uni; Halaba Ketema FC: Behailu Girma (1993) ~ database Behailu Girma 1993-04-29 at Shire Midregenet; Halaba Ketema FC: Natnael Solomon (2006) ~ database Natnael Solomon 2000-06-01 at Negele Arsi; Halaba Ketema FC: Hafiz Konkoni (2000) ~ database Hafiz Konkoni 1999-12-27 at Welwalo Adigrat Uni; Negele Arsi: Seid Habtamu (1997) ~ database Seid Habtamu 1998-04-05 at Hawassa Ketema; Negele Arsi: Jemil Yakob (1997) ~ database Jemil Yakob 1997-01-05 at Dire Dawa Ketema; Negele Arsi: Bereket Gizaw (2000) ~ database Bereket Gizaw 2000-05-21 at Fasil Kenema; Negele Arsi: Endalkachew Tibebu (2000) ~ database Endalkachew Tibebu 2001-04-08 at Welwalo Adigrat Uni. Check these on review and pick the database player instead where it is the same man.",
+    "2026-10-27: at the user's request, 21 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Ethiopian Premier Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://soccer365.ru/competitions/1085/",
+        "https://www.soccerway.com/ethiopia/premier-league/",
+        "https://www.soccerethiopia.net/football/106745/",
+        "https://www.soccerethiopia.net/football/106707/"
+      ],
+      "line_up": [
+        {
+          "club": "Adama Ketema FC",
+          "db_id": 8643
+        },
+        {
+          "club": "Bahir Dar Kenema",
+          "db_id": 8186
+        },
+        {
+          "club": "Ethio Electric",
+          "db_id": 8647
+        },
+        {
+          "club": "Ethiopia Medin SC",
+          "db_id": 8642
+        },
+        {
+          "club": "Ethiopia Nigd Bank",
+          "db_id": 8011
+        },
+        {
+          "club": "Ethiopian Coffee",
+          "db_id": 8646
+        },
+        {
+          "club": "Fasil Kenema",
+          "db_id": 8148
+        },
+        {
+          "club": "Hadiya Hossana",
+          "db_id": 8113
+        },
+        {
+          "club": "Hawassa Ketema",
+          "db_id": 8644
+        },
+        {
+          "club": "Mechal SC",
+          "db_id": 7923
+        },
+        {
+          "club": "Negele Arsi",
+          "db_id": 8383
+        },
+        {
+          "club": "Saint George Sports Club",
+          "db_id": 8641
+        },
+        {
+          "club": "Sheger Ketema",
+          "db_id": 8490
+        },
+        {
+          "club": "Sidama Coffee",
+          "db_id": 7960
+        },
+        {
+          "club": "Welwalo Adigrat Uni",
+          "db_id": 8204
+        },
+        {
+          "club": "Wolaita Dicha",
+          "db_id": 8071
+        },
+        {
+          "club": "Halaba Ketema FC",
+          "db_id": null
+        },
+        {
+          "club": "Gamo Chencha FC",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Arba Minch Ketema",
+          "db_id": 8010,
+          "to_league": null,
+          "why": "relegated in 2025/26 to the Higher League (not in the database)"
+        },
+        {
+          "club": "Dire Dawa Ketema",
+          "db_id": 7917,
+          "to_league": null,
+          "why": "relegated in 2025/26 to the Higher League (not in the database)"
+        },
+        {
+          "club": "Mekelle 70 Enderta",
+          "db_id": 8278,
+          "to_league": null,
+          "why": "relegated in 2025/26 to the Higher League (not in the database)"
+        },
+        {
+          "club": "Shire Midregenet",
+          "db_id": 8242,
+          "to_league": null,
+          "why": "relegated in 2025/26 to the Higher League (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Halaba Ketema FC",
+          "short_name": "Halaba Ketema",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/halaba-ketema-fc/24726/squad"
+          ],
+          "players": [
+            {
+              "name": "Abatu Jarso",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abatu-jarso/7892721/"
+              ]
+            },
+            {
+              "name": "Rayane Lissassi",
+              "birth_date": "2005",
+              "nationality": "Benin",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/rayane-lissassi/8224666/"
+              ]
+            },
+            {
+              "name": "Abdulkerim Rameto",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdulkerim-rameto/8224668/"
+              ]
+            },
+            {
+              "name": "Tsegaab Yohanis",
+              "birth_date": "2003",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tsegaab-yohanis/526275/"
+              ]
+            },
+            {
+              "name": "Yared Mohamed",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yared-mohamed/7954198/"
+              ]
+            },
+            {
+              "name": "Kirubel Fekeremariam",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kirubel-fekeremariam/8224674/"
+              ]
+            },
+            {
+              "name": "Kirubel Wendemu",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kirubel-wendemu/7807081/"
+              ]
+            },
+            {
+              "name": "Caleb Amankwah",
+              "birth_date": "1997",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/caleb-amankwah/115509/"
+              ]
+            },
+            {
+              "name": "Nesredin Hailu",
+              "birth_date": "1996",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/nesredin-hailu/526203/"
+              ]
+            },
+            {
+              "name": "Saied Girma",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/saied-girma/8224686/"
+              ]
+            },
+            {
+              "name": "Samba Seck",
+              "birth_date": "1998",
+              "nationality": "Senegal",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samba-seck/8224685/"
+              ]
+            },
+            {
+              "name": "Firew Solomon",
+              "birth_date": "1992",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/firew-solomon/66787/"
+              ]
+            },
+            {
+              "name": "Humsa Salman",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/humsa-salman/8224689/"
+              ]
+            },
+            {
+              "name": "Shemekit Gugesa",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/shemekit-gugesa/86147/"
+              ]
+            },
+            {
+              "name": "Behailu Girma",
+              "birth_date": "1993",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/behailu-girma/93053/"
+              ]
+            },
+            {
+              "name": "Biniam Deginet",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/biniam-deginet/8224688/"
+              ]
+            },
+            {
+              "name": "Abush Derebe",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abush-derebe/8114026/"
+              ]
+            },
+            {
+              "name": "Fasil Abebayehu",
+              "birth_date": "2001",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fasil-abebayehu/526124/"
+              ]
+            },
+            {
+              "name": "Tsega Derbe",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tsega-derbe/7799985/"
+              ]
+            },
+            {
+              "name": "Natnael Solomon",
+              "birth_date": "2006",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/natnael-solomon/7957290/"
+              ]
+            },
+            {
+              "name": "Esrael Shegole",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/esrael-shegole/7951225/"
+              ]
+            },
+            {
+              "name": "Yonatan Hailu",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yonatan-hailu/8224692/"
+              ]
+            },
+            {
+              "name": "Siraj Kedir",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/siraj-kedir/8224691/"
+              ]
+            },
+            {
+              "name": "Fisha Thomas",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fisha-thomas/8224690/"
+              ]
+            },
+            {
+              "name": "Hafiz Konkoni",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/hafiz-konkoni/172298/"
+              ]
+            },
+            {
+              "name": "Hayder Shikru",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/hayder-shikru/8224671/"
+              ]
+            },
+            {
+              "name": "Jilalu Muden",
+              "birth_date": "1998",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jilalu-muden/8224679/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Gamo Chencha FC",
+          "short_name": "Gamo Chencha",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/gamo-chencha-fc/52611/squad"
+          ],
+          "players": [
+            {
+              "name": "Mulualem Mesfen",
+              "birth_date": "1992",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mulualem-mesfen/78181/"
+              ]
+            },
+            {
+              "name": "Abel Abebe",
+              "birth_date": "2001",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Harun Benti",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tesfaye Frew",
+              "birth_date": "2003",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Desalegn Kasahun",
+              "birth_date": "2002",
+              "nationality": "Ethiopia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Natnael Nega",
+              "birth_date": "1994",
+              "nationality": "Ethiopia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Awet Megersa",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fromsa Dejene",
+              "birth_date": "2006",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Ayeru",
+              "birth_date": "1994",
+              "nationality": "Ethiopia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fikremichael Mekuanint",
+              "birth_date": "2005",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ermiyas Paulos",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tsegay Geremew",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Biniam Bezabh",
+              "birth_date": "2001",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abinet Gemechu",
+              "birth_date": "1994",
+              "nationality": "Ethiopia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wubishet Seboka",
+              "birth_date": "2002",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Surafel Abebe",
+              "birth_date": "2001",
+              "nationality": "Ethiopia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elias Ashenafi",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abubeker Gizaw",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ziyad Gebremariam",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abebe Kidanemariam",
+              "birth_date": "1995",
+              "nationality": "Ethiopia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yabsira Yohannes",
+              "birth_date": "1997",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abinet Weldeyohannes",
+              "birth_date": "1994",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Negele Arsi",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/negele-arsi-fc/24718/squad"
+          ],
+          "players": [
+            {
+              "name": "Seid Habtamu",
+              "birth_date": "1997",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/seid-habtamu/427982/"
+              ]
+            },
+            {
+              "name": "Abrham Ketema",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abrham-ketema/8138174/"
+              ]
+            },
+            {
+              "name": "Eshetu Teshome",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/eshetu-teshome/8109524/"
+              ]
+            },
+            {
+              "name": "Rihobot Salalo",
+              "birth_date": "2003",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/rihobot-salalo/8109530/"
+              ]
+            },
+            {
+              "name": "Dawit Melese",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/dawit-melese/8109527/"
+              ]
+            },
+            {
+              "name": "Jemil Yakob",
+              "birth_date": "1997",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jemil-yakob/526104/"
+              ]
+            },
+            {
+              "name": "Fikru Petros",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fikru-petros/8109528/"
+              ]
+            },
+            {
+              "name": "Bona Boka",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bona-boka/8109526/"
+              ]
+            },
+            {
+              "name": "Mikiyas Fikre",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mikiyas-fikre/8109529/"
+              ]
+            },
+            {
+              "name": "Biniyam Tsgaye",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/biniyam-tsgaye/8109525/"
+              ]
+            },
+            {
+              "name": "Bereket Gizaw",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bereket-gizaw/7882614/"
+              ]
+            },
+            {
+              "name": "Yarad Bruk",
+              "birth_date": "2005",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yarad-bruk/7838608/"
+              ]
+            },
+            {
+              "name": "Alenta Markos",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alenta-markos/8109706/"
+              ]
+            },
+            {
+              "name": "Abel Fanta",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abel-fanta/8109550/"
+              ]
+            },
+            {
+              "name": "Bekalu Bekure",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bekalu-bekure/8109708/"
+              ]
+            },
+            {
+              "name": "Firew Sheberu",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/firew-sheberu/8109710/"
+              ]
+            },
+            {
+              "name": "Fitsum Tewoldemariyam",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fitsum-tewoldemariyam/8109712/"
+              ]
+            },
+            {
+              "name": "Mohammednur Nassir",
+              "birth_date": "2003",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohammednur-nassir/177500/"
+              ]
+            },
+            {
+              "name": "Collins Kofi Kudjoe",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/collins-kofi-kudjoe/433591/"
+              ]
+            },
+            {
+              "name": "Duresa Gemechu",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/duresa-gemechu/8109716/"
+              ]
+            },
+            {
+              "name": "Kabe Buzuna",
+              "birth_date": "2008",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kabe-buzuna/8109717/"
+              ]
+            },
+            {
+              "name": "Geberemeskel Dubale",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/geberemeskel-dubale/8065166/"
+              ]
+            },
+            {
+              "name": "Endalkachew Tibebu",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/endalkachew-tibebu/526205/"
+              ]
+            },
+            {
+              "name": "Tinsae Nura",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tinsae-nura/8109720/"
+              ]
+            },
+            {
+              "name": "Mitku Atore",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mitku-atore/8225995/"
+              ]
+            },
+            {
+              "name": "Tsegab Eliyas",
+              "birth_date": "2000",
+              "nationality": "Ethiopia",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tsegab-eliyas/8225994/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

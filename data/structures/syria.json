@@ -1,0 +1,143 @@
+{
+  "country": 34,
+  "name": "Syria",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "season and transfer-window dates approximate; the Syrian league calendar has shifted repeatedly in recent years"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "syr-1",
+      "name": "Syrian Premier League",
+      "source": [
+        "Syrian Premier League"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              14
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Syrian League 1st Division (level 2) is not in the data, so the Premier League is the whole pyramid and nobody goes down",
+        "match dates approximate",
+        "26 regular rounds, then a championship group of six and a relegation group of eight, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "syr-cup",
+      "name": "Syrian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-11-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "syr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes 1st and 2nd Division clubs, which are not in the data, so the opening round has byes",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

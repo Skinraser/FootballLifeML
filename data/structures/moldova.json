@@ -1,0 +1,555 @@
+{
+  "country": 223,
+  "name": "Moldova",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-28"
+      }
+    ],
+    "verify": [
+      "transfer window dates approximate (FMF pattern)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mol-1",
+      "name": "Moldovan Super Liga",
+      "source": [
+        "Moldovan Super Liga"
+      ],
+      "level": 1,
+      "clubs": 8,
+      "rounds": 3,
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "full",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "Regular season",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "",
+                "rounds": 3,
+                "from": [],
+                "among": false
+              }
+            ],
+            "dates": {
+              "first": "2026-07-18",
+              "last": ""
+            }
+          },
+          {
+            "name": "Second stage",
+            "carry": "halved",
+            "groups": [
+              {
+                "name": "Championship group",
+                "rounds": 2,
+                "from": [
+                  {
+                    "places": [
+                      1,
+                      6
+                    ]
+                  }
+                ],
+                "among": true
+              },
+              {
+                "name": "Relegation group",
+                "rounds": 2,
+                "from": [
+                  {
+                    "places": [
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "league": "mol-2",
+                    "group": "Group A",
+                    "places": [
+                      1,
+                      2
+                    ]
+                  },
+                  {
+                    "league": "mol-2",
+                    "group": "Group B",
+                    "places": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "among": false,
+                "carry": "none"
+              }
+            ],
+            "dates": {
+              "first": "",
+              "last": "2027-05-23"
+            }
+          }
+        ]
+      },
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "knockout",
+          "final": "2027-06-20",
+          "stages": [
+            {
+              "id": "po-r1",
+              "name": "Round 1",
+              "legs": 1,
+              "date": "2027-05-30",
+              "from": [
+                {
+                  "league": "mol-2",
+                  "group": "Relegation Group",
+                  "places": [
+                    2,
+                    5
+                  ]
+                }
+              ],
+              "winners_to": "po-r2",
+              "losers_to": "mol-2"
+            },
+            {
+              "id": "po-r2",
+              "name": "Quarter-final",
+              "legs": 1,
+              "date": "2027-06-06",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "po-r1",
+                  "of": "winners"
+                },
+                {
+                  "group": "Relegation group",
+                  "places": [
+                    2,
+                    6
+                  ]
+                },
+                {
+                  "league": "mol-2",
+                  "group": "Relegation Group",
+                  "places": [
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "winners_to": "po-r3",
+              "losers_to": "mol-2"
+            },
+            {
+              "id": "po-r3",
+              "name": "Semi-final",
+              "legs": 1,
+              "date": "2027-06-13",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "po-r2",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "po-r4",
+              "losers_to": "mol-2"
+            },
+            {
+              "id": "po-r4",
+              "name": "Final",
+              "legs": 1,
+              "date": "2027-06-20",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "po-r3",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "mol-1",
+              "losers_to": "mol-2"
+            }
+          ],
+          "seeding": "seeded"
+        }
+      ],
+      "relegation": [],
+      "bottom": false,
+      "verify": [
+        "2025/26: 8 clubs, 21 matches each (home and away, then a third meeting), then the top six play 10 more",
+        "points from the first phase against the other top-six clubs are halved, rounded down",
+        "7th and 8th go into Liga 1's promotion group; whichever of them comes through it keeps its place, the other goes down",
+        "sponsored as Liga 7777 from 2025/26; the name here is the one the game data uses",
+        "match dates approximate",
+        "the bottom two are not relegated outright: they play Phase II Group 1 against four Liga 1 clubs, and the two of those six that do not take a Liga place go down",
+        "21 rounds, then the top six play a championship group of 10 more with their points halved"
+      ]
+    },
+    {
+      "id": "mol-2",
+      "name": "Moldovan Liga 1",
+      "source": [
+        "Moldovan Liga 1"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 3,
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "full",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "First phase",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Group A",
+                "rounds": 3,
+                "from": [],
+                "among": false
+              },
+              {
+                "name": "Group B",
+                "rounds": 3,
+                "from": [],
+                "among": false
+              }
+            ],
+            "dates": {
+              "first": "2026-08-01",
+              "last": "2026-12-06"
+            }
+          },
+          {
+            "name": "Second phase",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Relegation Group",
+                "rounds": 1,
+                "from": [
+                  {
+                    "group": "Group A",
+                    "places": [
+                      3,
+                      6
+                    ]
+                  },
+                  {
+                    "group": "Group B",
+                    "places": [
+                      3,
+                      6
+                    ]
+                  }
+                ],
+                "among": false
+              }
+            ],
+            "dates": {
+              "first": "2027-02-27",
+              "last": "2027-05-23"
+            }
+          }
+        ]
+      },
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "mol-1",
+          "places": [
+            1,
+            1
+          ],
+          "group": "Relegation group",
+          "in": "mol-1"
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "mol-3",
+          "places": [
+            8,
+            8
+          ],
+          "group": "Relegation Group"
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga 1 is one league of twelve: its first phase is two groups of six (FMF Liga 1 Faza 1 Grupa A and Grupa B), each pair meeting three times",
+        "the game file has those groups as two competitions; both feed this one league, and the groups are drawn here each season",
+        "second phase: Group 1 is the best two of each group with the Super Liga’s bottom two, 10 matches each; Group 2 is the rest of both groups, 7 matches each",
+        "the second phase starts from nothing; the first phase’s points are not carried",
+        "Phase II Group 1 is the top two of each group with the Liga’s bottom two: its winner takes a Liga place and the other five play off for the second",
+        "Phase III is a four-round knockout of ten: Phase II Group 1’s second to sixth and Phase II Group 2’s best five. Its final decides the second promotion place; the Group 1 winner has the first.",
+        "2025/26 bears this out: ten clubs, ties on 6, 16, 20 and 27 May, Real Sireti beating Floresti 1-0 after extra time in the final",
+        "APPROXIMATED: the FMF draws the groups each season taking the previous season’s results and the clubs’ licence into account (grupe valorice); here the twelve are dealt strongest-first one apiece, so the groups are of even strength, and the licence is not modelled",
+        "match dates approximate",
+        "FC Floresti was excluded on 12 August 2026 and Sheriff-2 plays Liga 2, so the real 2026/27 field is eleven; the twelfth place here is EFA Visoca, the best club of 2025/26 Liga 2 not already in Liga 1 (2nd of the North group), in Group B where Floresti was",
+        "relegation (user's rule): the Relegation Group's 8th goes down to Liga 2; its 7th plays Liga 2's runner-up for the place (Liga 2's play-off)",
+        "the data used to hold Liga 1 as two competitions, one per group of the first phase; they are now one competition of twelve clubs, and the groups are dealt from it each season, which is what the FMF does"
+      ]
+    },
+    {
+      "id": "mol-3",
+      "name": "Moldovan Liga 2",
+      "source": [
+        "Moldovan Liga 2"
+      ],
+      "level": 3,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "mol-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "mol-2",
+          "places": [
+            2,
+            2
+          ],
+          "join": [],
+          "format": "final1",
+          "final": "2027-05-30",
+          "stages": [],
+          "seeding": "seeded",
+          "against": {
+            "league": "mol-2",
+            "place": 7,
+            "group": "Relegation Group"
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Liga 2 2026/27 is one league of fifteen meeting twice, 18 July 2026 to 15 May 2027 (Wikipedia 2026-27 Moldovan Liga 2, FMF, Sofascore); EFA Visoca plays in Liga 1 here, filling its twelfth place, so the database has fourteen",
+        "promotion (user's rule): the champion goes up; the runner-up plays Liga 1's Relegation Group 7th for a place, one match, after Liga 1's season ends (the play-off's format and date are approximate)",
+        "reserve sides (Sheriff-2) can't join a league their first team plays in; whether Liga 1 takes them is not stated",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "regions": [],
+  "cups": [
+    {
+      "id": "mol-cup",
+      "name": "Cupa Moldovei",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Qualifying round",
+          "date": "2026-08-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 2,
+          "second_date": "2027-04-07",
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "mol-3",
+          "selection": "lowest",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "mol-3",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "mol-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "mol-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "every club of every division enters: the Super Liga's eight, Liga 1's twelve and Liga 2's fourteen",
+        "reserve sides play no part — the career keeps them out of every cup — so the field is 32, not 34",
+        "the qualifying round is there for a field that does not fit a bracket. With 32 clubs it is not needed and the career does not play it: a round is only played if it has clubs to knock out, so Liga 2's lowest four go straight into the first round with everybody else",
+        "the real cup's qualifying rounds hold amateur clubs that are not in the data",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "mol-sc",
+      "name": "Supercupa Moldovei",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-07-04",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "mol-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "mol-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "mol-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v cup winner; date approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

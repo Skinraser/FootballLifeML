@@ -1,0 +1,314 @@
+{
+  "country": 202,
+  "name": "Czechia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-19",
+        "closes": "2026-09-07"
+      },
+      {
+        "opens": "2027-01-21",
+        "closes": "2027-02-19"
+      }
+    ],
+    "verify": [
+      "transfer windows are the usual FACR dates; approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cze-1",
+      "name": "Czech First Division",
+      "source": [
+        "Czech First Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Middle group",
+            "places": [
+              7,
+              10
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              11,
+              16
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "cze-2",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "play-out dates around 3-6 June 2027",
+        "Chance Liga: 30 regular rounds, then a championship group (1-6), a middle group (7-10, with a European play-off) and a relegation group (11-16), points carried over in full",
+        "16th is relegated directly; 14th and 15th each play a two-legged play-out against the second division's 3rd and 2nd",
+        "the middle group's European play-off is a knockout for a continental place, not for movement between levels, so it isn't described here"
+      ]
+    },
+    {
+      "id": "cze-2",
+      "name": "Czech Second Division",
+      "source": [
+        "Czech Second Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-26",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "cze-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "cze-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "against": {
+            "league": "cze-1",
+            "place": 15
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "cze-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "against": {
+            "league": "cze-1",
+            "place": 14
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "cze-3",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "in reality the bottom two go down, split between the CFL (Bohemia) and the MSFL (Moravia-Silesia); only CFL group A is in the data, so relegation is cut to 1 to balance with its champion coming up",
+        "champion promoted if licensed; 2nd and 3rd play separate two-legged play-outs against the First League's 15th and 14th"
+      ]
+    },
+    {
+      "id": "cze-3",
+      "name": "Czech Third Division CFL A",
+      "source": [
+        "Czech Third Division CFL A"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "cze-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Bohemian Football League (CFL) group A; the parallel CFL B and the MSFL are not in the data",
+        "the fourth tier (divizni souteze) is not in the data, so nobody is relegated"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cze-cup",
+      "name": "Czech Cup (MOL Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "Second round",
+          "date": "2026-08-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Third round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "cze-1",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "cze-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "cze-3",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real MOL Cup starts with regional preliminary rounds and First Division clubs enter in the second round; with three leagues in the data everyone enters at the same round and the spare places are byes",
+        "round dates are approximate; the final is usually played in mid-May"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Czech Super Cup",
+      "reason": "the Czech Supercup has not been played since 2015; not modelled"
+    }
+  ],
+  "verify": []
+}

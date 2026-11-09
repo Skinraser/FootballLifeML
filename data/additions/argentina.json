@@ -1,0 +1,590 @@
+{
+  "country": 144,
+  "name": "Argentina",
+  "researched": "2026-10-27",
+  "notes": [
+    "Calendar-year season: the 2026 season as it started (February 2026) was used; no mid-season changes.",
+    "All four database leagues already hold exactly the clubs that started 2026, so every line-up equals the export and nothing leaves; no missing clubs. Every club has 31+ players, so no squad additions.",
+    "Database mapping: 'Argentine Premier Division' = Liga Profesional / Primera División; 'Argentine Second Division' = Primera Nacional (Zona A + Zona B, 18 each); 'Argentine Torneo Federal A' and 'Argentine Metropolitan B Zone' (Primera B Metropolitana) = the two third-level leagues. Federal A's four zones (10/9/9/9) are one league in the database.",
+    "Sizes are the AFA's official formats for 2026, not vacancies: Primera División 30 (28 in 2023 and 2024, expanded to 30 for 2025 by AFA decision, kept for 2026); Primera Nacional 36 (37 in 2023, 38 in 2024, 36 in 2025 and 2026); Torneo Federal A 37 (36-38 in recent seasons; 2026 format set at 37 with 4 promoted from the Regional Amateur, 1 relegated from Primera Nacional, 2 promoted, 4 relegated); Primera B Metropolitana 22 (20 in 2025, raised to 22 for 2026 because three clubs came down from Primera Nacional). No club withdrew or was excluded before the start, so no fill-ins.",
+    "Movements already reflected in the database: Godoy Cruz and San Martín (SJ) relegated to Primera Nacional; Gimnasia y Esgrima (M) and Estudiantes (RC) promoted; Midland and Acassuso up from Primera B, Ciudad de Bolívar and Atlético de Rafaela up from Federal A; Arsenal, Talleres (RdE) and Defensores Unidos down to Primera B, Alvarado down to Federal A; Camioneros and Ituzaingó up from Primera C; Atlético Escobar, Tucumán Central, FADEP and Defensores de Vilelas up from the Regional Amateur.",
+    "soccer365.ru could not be reached through search; line-ups were checked against English and Spanish Wikipedia season pages (each lists the full club list and the changes from 2025)."
+  ],
+  "leagues": [
+    {
+      "league": "Argentine Second Division",
+      "level": 2,
+      "real_clubs": 36,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Primera_Nacional",
+        "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Nacional_2026",
+        "https://en.wikipedia.org/wiki/2025_Primera_Nacional"
+      ],
+      "line_up": [
+        {
+          "club": "Agropecuario Argentino",
+          "db_id": 11335
+        },
+        {
+          "club": "Atl. Rafaela",
+          "db_id": 11144,
+          "from": "Argentine Torneo Federal A"
+        },
+        {
+          "club": "Chacarita Jrs.",
+          "db_id": 11153
+        },
+        {
+          "club": "Chaco For Ever",
+          "db_id": 11185
+        },
+        {
+          "club": "Club Almagro",
+          "db_id": 11174
+        },
+        {
+          "club": "Club Almirante Brown",
+          "db_id": 11143
+        },
+        {
+          "club": "Club Atlético Acassuso",
+          "db_id": 12088,
+          "from": "Argentine Metropolitan B Zone"
+        },
+        {
+          "club": "Club Atlético All Boys",
+          "db_id": 11152
+        },
+        {
+          "club": "Club Atlético Atlanta",
+          "db_id": 11175
+        },
+        {
+          "club": "Club Atlético Central Norte de Salta",
+          "db_id": 11230
+        },
+        {
+          "club": "Club Atlético Colegiales",
+          "db_id": 12082
+        },
+        {
+          "club": "Club Atlético Estudiantes de Buenos Aires",
+          "db_id": 11177
+        },
+        {
+          "club": "Club Atlético Gimnasia y Esgrima de Jujuy",
+          "db_id": 11155
+        },
+        {
+          "club": "Club Atlético Güemes de Santiago del Estero",
+          "db_id": 11300
+        },
+        {
+          "club": "Club Atlético Los Andes",
+          "db_id": 11154
+        },
+        {
+          "club": "Club Atlético Mitre de Santiago del Estero",
+          "db_id": 11286
+        },
+        {
+          "club": "Club Atlético Racing de Córdoba",
+          "db_id": 11883
+        },
+        {
+          "club": "Club Atlético San Martín de San Juan",
+          "db_id": 11060,
+          "from": "Argentine Premier Division"
+        },
+        {
+          "club": "Club Atlético San Martín de Tucumán",
+          "db_id": 11142
+        },
+        {
+          "club": "Club Atlético San Miguel",
+          "db_id": 11181
+        },
+        {
+          "club": "Club Atlético San Telmo",
+          "db_id": 11880
+        },
+        {
+          "club": "Club Atlético Temperley",
+          "db_id": 11863
+        },
+        {
+          "club": "Club Ciudad de Bolívar",
+          "db_id": 11413,
+          "from": "Argentine Torneo Federal A"
+        },
+        {
+          "club": "Club Deportivo Maipú",
+          "db_id": 11236
+        },
+        {
+          "club": "Club Deportivo Morón",
+          "db_id": 11148
+        },
+        {
+          "club": "Club Ferro Carril Oeste",
+          "db_id": 12040
+        },
+        {
+          "club": "Colón",
+          "db_id": 11140
+        },
+        {
+          "club": "Def. de Belgrano",
+          "db_id": 11875
+        },
+        {
+          "club": "Dep. Madryn",
+          "db_id": 11266
+        },
+        {
+          "club": "Gimnasia y Tiro",
+          "db_id": 11141
+        },
+        {
+          "club": "Godoy Cruz",
+          "db_id": 11059,
+          "from": "Argentine Premier Division"
+        },
+        {
+          "club": "Midland",
+          "db_id": 12094,
+          "from": "Argentine Metropolitan B Zone"
+        },
+        {
+          "club": "Nueva Chicago",
+          "db_id": 11150
+        },
+        {
+          "club": "Patronato",
+          "db_id": 11868
+        },
+        {
+          "club": "Quilmes Atlético Club",
+          "db_id": 11151
+        },
+        {
+          "club": "Tristán Suárez",
+          "db_id": 11882
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Argentine Premier Division",
+      "level": 1,
+      "real_clubs": 30,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Argentine_Primera_Divisi%C3%B3n",
+        "https://es.wikipedia.org/wiki/Campeonato_de_Primera_Divisi%C3%B3n_2026_(Argentina)"
+      ],
+      "line_up": [
+        {
+          "club": "Argentinos Jrs.",
+          "db_id": 11032
+        },
+        {
+          "club": "Asociación Atlética Estudiantes de Río Cuarto",
+          "db_id": 11864,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Barracas Central",
+          "db_id": 11135
+        },
+        {
+          "club": "Boca",
+          "db_id": 11030
+        },
+        {
+          "club": "Club Atlético Aldosivi",
+          "db_id": 11111
+        },
+        {
+          "club": "Club Atlético Banfield",
+          "db_id": 11062
+        },
+        {
+          "club": "Club Atlético Belgrano",
+          "db_id": 11092
+        },
+        {
+          "club": "Club Atlético Gimnasia y Esgrima de Mendoza",
+          "db_id": 12121,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Club Atlético Huracán",
+          "db_id": 11058
+        },
+        {
+          "club": "Club Atlético Lanús",
+          "db_id": 11063
+        },
+        {
+          "club": "Club Atlético Platense",
+          "db_id": 11132
+        },
+        {
+          "club": "Club Atlético Sarmiento de Junín",
+          "db_id": 11116
+        },
+        {
+          "club": "Club Atlético Tigre",
+          "db_id": 11061
+        },
+        {
+          "club": "Club Atlético Tucumán",
+          "db_id": 11112
+        },
+        {
+          "club": "Club Atlético Unión de Santa Fe",
+          "db_id": 11093
+        },
+        {
+          "club": "Club Central Córdoba de Santiago del Estero",
+          "db_id": 11118
+        },
+        {
+          "club": "Club Deportivo Riestra",
+          "db_id": 11126
+        },
+        {
+          "club": "Club Estudiantes de La Plata",
+          "db_id": 11034
+        },
+        {
+          "club": "Club de Gimnasia y Esgrima La Plata",
+          "db_id": 11035
+        },
+        {
+          "club": "Defensa y Justicia",
+          "db_id": 11113
+        },
+        {
+          "club": "Independiente",
+          "db_id": 11036
+        },
+        {
+          "club": "Independiente Rivadavia",
+          "db_id": 11114
+        },
+        {
+          "club": "Instituto",
+          "db_id": 11115
+        },
+        {
+          "club": "Newell's",
+          "db_id": 11037
+        },
+        {
+          "club": "Racing Club",
+          "db_id": 11033
+        },
+        {
+          "club": "River Plate",
+          "db_id": 11029
+        },
+        {
+          "club": "Rosario Central",
+          "db_id": 11038
+        },
+        {
+          "club": "San Lorenzo",
+          "db_id": 11039
+        },
+        {
+          "club": "Talleres",
+          "db_id": 11119
+        },
+        {
+          "club": "Vélez",
+          "db_id": 11040
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Argentine Torneo Federal A",
+      "level": 3,
+      "real_clubs": 37,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Torneo_Federal_A",
+        "https://es.wikipedia.org/wiki/Torneo_Federal_A_2026"
+      ],
+      "line_up": [
+        {
+          "club": "Alvarado",
+          "db_id": 11233,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Atlético Club San Martín de Mendoza",
+          "db_id": 11180
+        },
+        {
+          "club": "Atlético Escobar",
+          "db_id": 12934,
+          "from": "Torneo Regional Federal Amateur 2025-26 (not in the database)"
+        },
+        {
+          "club": "Boca Unidos",
+          "db_id": 11234
+        },
+        {
+          "club": "Club Atlético 9 de Julio de Rafaela",
+          "db_id": 12118
+        },
+        {
+          "club": "Club Atlético Bartolomé Mitre de Posadas",
+          "db_id": 11303
+        },
+        {
+          "club": "Club Atlético Costa Brava de General Pico",
+          "db_id": 11358
+        },
+        {
+          "club": "Club Atlético Defensores de Vilelas",
+          "db_id": 12282,
+          "from": "Torneo Regional Federal Amateur 2025-26 (not in the database)"
+        },
+        {
+          "club": "Club Atlético Germinal de Rawson",
+          "db_id": 11248
+        },
+        {
+          "club": "Club Atlético Huracán de Las Heras",
+          "db_id": 11186
+        },
+        {
+          "club": "Club Atlético Independiente de Chivilcoy",
+          "db_id": 11298
+        },
+        {
+          "club": "Club Atlético Kimberley",
+          "db_id": 11291
+        },
+        {
+          "club": "Club Atlético Sarmiento de La Banda",
+          "db_id": 11272
+        },
+        {
+          "club": "Club Atlético Sarmiento de Resistencia",
+          "db_id": 11294
+        },
+        {
+          "club": "Club Cipolletti",
+          "db_id": 11176
+        },
+        {
+          "club": "Club Defensores de Belgrano de Villa Ramallo",
+          "db_id": 11265
+        },
+        {
+          "club": "Club Deportivo Argentino de Monte Maíz",
+          "db_id": 11325
+        },
+        {
+          "club": "Club Deportivo Rincón",
+          "db_id": 11386
+        },
+        {
+          "club": "Club Gimnasia y Esgrima de Concepción del Uruguay",
+          "db_id": 11182
+        },
+        {
+          "club": "Club Guillermo Brown de Puerto Madryn",
+          "db_id": 12122
+        },
+        {
+          "club": "Club S.C. y D. Gimnasia y Esgrima de Chivilcoy",
+          "db_id": 11323
+        },
+        {
+          "club": "Club Social y Deportivo Sol de Mayo de Viedma",
+          "db_id": 11255
+        },
+        {
+          "club": "Club Sol de América de Formosa",
+          "db_id": 11299
+        },
+        {
+          "club": "Club Sportivo General San Martín de Formosa",
+          "db_id": 11292
+        },
+        {
+          "club": "Club Sportivo y Biblioteca Atenas de Río Cuarto",
+          "db_id": 11274
+        },
+        {
+          "club": "Círculo Deportivo",
+          "db_id": 11301
+        },
+        {
+          "club": "Douglas Haig",
+          "db_id": 11149
+        },
+        {
+          "club": "El Linqueño",
+          "db_id": 11239
+        },
+        {
+          "club": "Fundación Amigos por el Deporte",
+          "db_id": 11401,
+          "from": "Torneo Regional Federal Amateur 2025-26 (not in the database)"
+        },
+        {
+          "club": "Juv. Antoniana",
+          "db_id": 11178
+        },
+        {
+          "club": "Juv. Unida Universitario",
+          "db_id": 12116
+        },
+        {
+          "club": "Olimpo",
+          "db_id": 11179
+        },
+        {
+          "club": "Santamarina",
+          "db_id": 11232
+        },
+        {
+          "club": "Sp. Belgrano",
+          "db_id": 11241
+        },
+        {
+          "club": "Sp. Las Parejas",
+          "db_id": 11273
+        },
+        {
+          "club": "Tucumán Central",
+          "db_id": 11716,
+          "from": "Torneo Regional Federal Amateur 2025-26 (not in the database)"
+        },
+        {
+          "club": "Villa Mitre",
+          "db_id": 11183
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Argentine Metropolitan B Zone",
+      "level": 3,
+      "real_clubs": 22,
+      "sources": [
+        "https://es.wikipedia.org/wiki/Campeonato_de_Primera_B_2026_(Argentina)",
+        "https://en.wikipedia.org/wiki/2025_Primera_Nacional"
+      ],
+      "line_up": [
+        {
+          "club": "Arsenal Fútbol Club de Sarandí",
+          "db_id": 11145,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Camioneros",
+          "db_id": 11242,
+          "from": "Primera C 2025 (not in the database)"
+        },
+        {
+          "club": "Club Atlético Argentino de Merlo",
+          "db_id": 12089
+        },
+        {
+          "club": "Club Atlético Argentino de Quilmes",
+          "db_id": 11871
+        },
+        {
+          "club": "Club Atlético Brown de Adrogué",
+          "db_id": 11874
+        },
+        {
+          "club": "Club Atlético Ituzaingó",
+          "db_id": 12087,
+          "from": "Primera C 2025 (not in the database)"
+        },
+        {
+          "club": "Club Atlético Talleres de Remedios de Escalada",
+          "db_id": 11881,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Club Comunicaciones",
+          "db_id": 12091
+        },
+        {
+          "club": "Club Deportivo Armenio",
+          "db_id": 11187
+        },
+        {
+          "club": "Club Social y Deportivo San Martín de Burzaco",
+          "db_id": 12098
+        },
+        {
+          "club": "Club Sportivo Dock Sud",
+          "db_id": 11876
+        },
+        {
+          "club": "Club Sportivo Italiano",
+          "db_id": 11147
+        },
+        {
+          "club": "Club Villa Dálmine",
+          "db_id": 12099
+        },
+        {
+          "club": "Defensores Unidos",
+          "db_id": 12104,
+          "from": "Argentine Second Division"
+        },
+        {
+          "club": "Dep. Laferrere",
+          "db_id": 12092
+        },
+        {
+          "club": "Dep. Merlo",
+          "db_id": 12081
+        },
+        {
+          "club": "Excursionistas",
+          "db_id": 12093
+        },
+        {
+          "club": "Flandria",
+          "db_id": 11877
+        },
+        {
+          "club": "Liniers",
+          "db_id": 12096
+        },
+        {
+          "club": "Real Pilar Fútbol Club",
+          "db_id": 11395
+        },
+        {
+          "club": "UAI Urquiza",
+          "db_id": 12105
+        },
+        {
+          "club": "Villa San Carlos",
+          "db_id": 12113
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

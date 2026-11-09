@@ -1,0 +1,146 @@
+{
+  "country": 32,
+  "name": "Singapore",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "sgp-1",
+      "name": "Singapore Premier League",
+      "source": [
+        "Singaporean Premier League"
+      ],
+      "level": 1,
+      "clubs": 8,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "8 clubs, cut from four complete rounds to three for 2026/27 (21 matches each); season 11 September 2026 to 16 May 2027",
+        "the SPL has no relegation: Singapore Premier League 2 is a reserve league, so the pyramid stops here"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "sgp-cup",
+      "name": "Singapore Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-18",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-11-25"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-24",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "sgp-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "with only the eight SPL clubs in the data the cup is modelled as quarter-finals, semi-finals and a final; invited or guest clubs are not expressible",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "sgp-cs",
+      "name": "Singapore Community Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Community Shield",
+          "date": "2026-09-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "sgp-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "sgp-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "sgp-1",
+        "place": 2
+      },
+      "verify": [
+        "played on 6 September 2026 as the season's curtain-raiser (champions Lion City Sailors v Tampines Rovers)"
+      ]
+    }
+  ],
+  "excluded": []
+}

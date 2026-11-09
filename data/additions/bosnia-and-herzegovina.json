@@ -1,0 +1,227 @@
+{
+ "country": 198,
+ "name": "Bosnia and Herzegovina",
+ "researched": "2026-10-27",
+ "notes": [
+  "Premijer liga 2026-27: 10 clubs (the usual size: 10 in every season since 2022-23; Wikipedia 2026-27 page, soccer365). Posušje and Rudar Prijedor were relegated after 2025-26; Čelik Zenica (FBiH First League champion) and BSK Banja Luka (RS First League champion) were promoted. The database already had both promoted clubs in the Premier League, so its line-up matches reality.",
+  "First League of FBiH 2026-27: 16 clubs. 2024-25 had 16 entrants (Simm-Bau Kosova excluded after two no-shows), 2025-26 had 14; the expansion to 16 for 2026-27 is official (NSFBiH competition rules 2026-27: '16 klubova'; RSSSF note: second level extended to 16). Tuzla City relegated, Čelik promoted; Posušje came down from the Premier League; Vitez reprieved. The database's 16 clubs are exactly this season's 16.",
+  "First League of RS 2026-27: 14 clubs. 2024-25 had 18; the league was cut to 14 from 2025-26 (14 entrants, Sloboda Novi Grad withdrew before the start, 13 played); 2026-27 has 14 again, so 14 is the usual size of the current format and no fill-in is needed. BSK promoted, Vlasenica relegated; Rudar Prijedor came down from the Premier League; Majevica Lopare and Potkozarje Aleksandrovac came up. The database's 14 clubs are exactly this season's 14.",
+  "No club leaves or joins any league; every club has 23+ players, so no squad additions. No reserve sides involved.",
+  "The earlier file's 'Federation of BiH Second League North' entry is dropped: that league is not among this country's leagues in the current export."
+ ],
+ "leagues": [
+  {
+   "league": "Bosnian Premier League",
+   "level": 1,
+   "real_clubs": 10,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_Premier_League_of_Bosnia_and_Herzegovina",
+    "https://soccer365.ru/competitions/493/",
+    "https://rsssf.org/tablesb/bih2026.html"
+   ],
+   "line_up": [
+    {
+     "club": "FK BSK Banja Luka",
+     "db_id": 5398,
+     "from": "Republic of Srpska First League"
+    },
+    {
+     "club": "FK Borac Banja Luka",
+     "db_id": 465
+    },
+    {
+     "club": "FK Radnik Bijeljina",
+     "db_id": 5386
+    },
+    {
+     "club": "FK Sarajevo",
+     "db_id": 685
+    },
+    {
+     "club": "FK Sloga Meridian Doboj",
+     "db_id": 5424
+    },
+    {
+     "club": "FK Velež Mostar",
+     "db_id": 689
+    },
+    {
+     "club": "FK Željezničar Sarajevo",
+     "db_id": 686
+    },
+    {
+     "club": "HŠK Zrinjski Mostar",
+     "db_id": 5682
+    },
+    {
+     "club": "NK Čelik Zenica",
+     "db_id": 682,
+     "from": "Federation of BiH First League"
+    },
+    {
+     "club": "NK Široki Brijeg",
+     "db_id": 5685
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Federation of BiH First League",
+   "level": 2,
+   "real_clubs": 16,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_First_League_of_the_Federation_of_Bosnia_and_Herzegovina",
+    "https://soccer365.ru/competitions/492/",
+    "https://nsfbih.ba/documents/download/60/propozicije-takmicenja-wwin-prve-lige-federacije-bih-20262027",
+    "https://rsssf.org/tablesb/bih2026.html"
+   ],
+   "line_up": [
+    {
+     "club": "FK Budućnost Banovići",
+     "db_id": 5358
+    },
+    {
+     "club": "FK Igman Konjic",
+     "db_id": 6826
+    },
+    {
+     "club": "FK Radnik Hadžići",
+     "db_id": 6823
+    },
+    {
+     "club": "FK Rudar Kakanj",
+     "db_id": 7474
+    },
+    {
+     "club": "FK Sloboda Tuzla",
+     "db_id": 683
+    },
+    {
+     "club": "HNK Tomislav",
+     "db_id": 2706
+    },
+    {
+     "club": "HNK Čapljina",
+     "db_id": 7509
+    },
+    {
+     "club": "HŠK Posušje",
+     "db_id": 5686,
+     "from": "Bosnian Premier League"
+    },
+    {
+     "club": "NK Bratstvo Gračanica",
+     "db_id": 6830
+    },
+    {
+     "club": "NK GOŠK Gabela",
+     "db_id": 6821
+    },
+    {
+     "club": "NK Jedinstvo Bihać",
+     "db_id": 684
+    },
+    {
+     "club": "NK Stupčanica Olovo",
+     "db_id": 5584
+    },
+    {
+     "club": "NK TOŠK Tešanj",
+     "db_id": 6879
+    },
+    {
+     "club": "NK Travnik",
+     "db_id": 687
+    },
+    {
+     "club": "NK Vitez",
+     "db_id": 6828
+    },
+    {
+     "club": "NK Zvijezda Gradačac",
+     "db_id": 6824
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Republic of Srpska First League",
+   "level": 2,
+   "real_clubs": 14,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_First_League_of_the_Republika_Srpska",
+    "https://soccer365.ru/competitions/492/",
+    "https://en.wikipedia.org/wiki/2025–26_First_League_of_the_Republika_Srpska",
+    "https://rsssf.org/tablesb/bih2025.html"
+   ],
+   "line_up": [
+    {
+     "club": "FK Drina Zvornik",
+     "db_id": 5393
+    },
+    {
+     "club": "FK Famos Vojkovići",
+     "db_id": 6825
+    },
+    {
+     "club": "FK Kozara Gradiška",
+     "db_id": 5411
+    },
+    {
+     "club": "FK Laktaši",
+     "db_id": 5425
+    },
+    {
+     "club": "FK Leotar Trebinje",
+     "db_id": 5388
+    },
+    {
+     "club": "FK Majevica",
+     "db_id": 7503,
+     "from": "Second League of RS"
+    },
+    {
+     "club": "FK Omarska",
+     "db_id": 7368
+    },
+    {
+     "club": "FK Potkozarje",
+     "db_id": 3204,
+     "from": "Second League of RS"
+    },
+    {
+     "club": "FK Romanija Pale",
+     "db_id": 5426
+    },
+    {
+     "club": "FK Rudar Prijedor",
+     "db_id": 5422,
+     "from": "Bosnian Premier League"
+    },
+    {
+     "club": "FK Sutjeska Foča",
+     "db_id": 5574
+    },
+    {
+     "club": "FK Velež Nevesinje",
+     "db_id": 7370
+    },
+    {
+     "club": "FK Zvijezda 09",
+     "db_id": 3304
+    },
+    {
+     "club": "Slavija",
+     "db_id": 5384
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

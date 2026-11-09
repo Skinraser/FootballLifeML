@@ -1,0 +1,152 @@
+{
+  "country": 81,
+  "name": "Rwanda",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates approximate (FERWAFA pattern)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "rwa-1",
+      "name": "Rwanda Premier League",
+      "source": [
+        "Rwandan Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-12",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "16 clubs, season roughly September to June",
+        "in reality the bottom clubs go down to the Second Division, which isn't in the data, so nobody goes down",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "rwa-cup",
+      "name": "Rwandan Peace Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "rwa-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the real Peace Cup also takes Second Division and provincial clubs, who aren't in the data, so only the Premier League's 16 enter",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "rwa-sc",
+      "name": "Rwandan Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-09-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "rwa-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "rwa-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "rwa-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v Peace Cup winner; the match is not played every year and the date is approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

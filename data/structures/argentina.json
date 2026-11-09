@@ -1,0 +1,729 @@
+{
+  "country": 144,
+  "name": "Argentina",
+  "season": {
+    "starts": "2027-01-22",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-04",
+        "closes": "2027-02-26"
+      },
+      {
+        "opens": "2027-07-05",
+        "closes": "2027-08-06"
+      }
+    ],
+    "verify": [
+      "Argentine football runs in calendar years; the career's season is the 2027 one, and its dates are the real 2026 calendar carried on a year: the Liga Profesional ran 22 January to 12 December 2026",
+      "AFA registration windows are approximate (a summer window around Jan-Feb and a mid-year one in Jul-Aug)",
+      "the season ends on 31 December so the Primera Nacional's Reducido final (19 December) falls inside it"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "arg-1",
+      "name": "Argentine Premier Division",
+      "source": [
+        "Argentine Premier Division"
+      ],
+      "level": 1,
+      "clubs": 30,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-22",
+              "last": "2027-05-02"
+            },
+            "playoff": {
+              "name": "Apertura knockout",
+              "from": "table",
+              "places": [
+                1,
+                16
+              ],
+              "annual": 0,
+              "format": "",
+              "final": "2027-05-24"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-23",
+              "last": "2027-11-14"
+            },
+            "playoff": {
+              "name": "Clausura knockout",
+              "from": "table",
+              "places": [
+                1,
+                16
+              ],
+              "annual": 0,
+              "format": "",
+              "final": "2027-12-12"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-01-22",
+        "last": "2027-12-12"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "arg-2",
+          "places": [
+            29,
+            30
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga Profesional: 30 clubs playing an Apertura and a Clausura, each ending in a knockout of sixteen",
+        "the real 2026 dates: the Apertura ran 22 January to 24 May and the Clausura 23 July to 12 December",
+        "APPROXIMATED: each tournament is really two zones of 15, each club playing its own zone once plus interzonal fixtures — sixteen matches. The career plays one table of thirty, so a club plays 29 times and the sixteen who reach the knockout are the top sixteen of that table rather than the top eight of each zone",
+        "2 clubs go down, in reality one by the promedios table over three seasons and one by the season's own table; modelled as the bottom 2 of one table over both tournaments",
+        "APPROXIMATED: the Apertura and Clausura champions meet for the Trofeo de Campeones; not modelled"
+      ]
+    },
+    {
+      "id": "arg-2",
+      "name": "Argentine Second Division",
+      "source": [
+        "Argentine Second Division"
+      ],
+      "level": 2,
+      "clubs": 36,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-14",
+        "last": "2027-11-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "arg-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "arg-1",
+          "places": [
+            2,
+            7
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-12-19"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "arg-3",
+          "places": [
+            33,
+            36
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Primera Nacional: 36 clubs in two zones of 18, each club playing its zone twice over plus interzonal fixtures; modelled as one table of 36, which is 35 matches against the real 34 plus interzonals",
+        "the real 2026 dates: 14 February to 2 November for the zones, the promotion final on 14 November and the Reducido's final on 19 December",
+        "2 up: the two zone winners meet in a one-off final, and the Reducido takes the second place (the loser of that final joins it); modelled as the champion up and a bracket for the places behind",
+        "4 down, two from each zone, each going to Primera B Metropolitana or the Torneo Federal A by affiliation; modelled as 4 into the level-3 group, which returns each club to its own region"
+      ]
+    },
+    {
+      "id": "arg-3a",
+      "name": "Argentine Torneo Federal A",
+      "source": [
+        "Argentine Torneo Federal A"
+      ],
+      "level": 3,
+      "clubs": 37,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-22",
+        "last": "2027-09-20"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "arg-2",
+          "places": [
+            1,
+            4
+          ],
+          "group": "Second stage Group 1",
+          "join": [
+            {
+              "league": null,
+              "group": "Second stage Group 2",
+              "places": [
+                1,
+                4
+              ]
+            }
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-10-25"
+        },
+        {
+          "for": "promotion",
+          "to": "arg-2",
+          "places": [
+            1,
+            3
+          ],
+          "group": "Reválida Group 1",
+          "join": [
+            {
+              "league": null,
+              "group": "Reválida Group 2",
+              "places": [
+                1,
+                3
+              ]
+            }
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-12-05"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Torneo Federal A: the third tier for the clubs of the interior, parallel with Primera B Metropolitana",
+        "the real shape, which this file does NOT play: 37 clubs in four geographic zones (one of ten, three of nine) playing twice over from 22 March to 26 July; then four groups again — two second-stage groups of nine for the eighteen who go through, two Reválida groups for the nineteen who do not — and a knockout out of each pair, the championship's final on 25 October and the Reválida's in December",
+        "2 up: the winner of the fifth stage and the winner of the Reválida; modelled as the champion and a bracket",
+        "4 down to the Torneo Argentino del Interior, which is not in the data, so this is the bottom of the pyramid here and nobody goes down"
+      ],
+      "region": "interior",
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "none",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "First stage",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Zona A",
+                "rounds": 2,
+                "from": []
+              },
+              {
+                "name": "Zona B",
+                "rounds": 2,
+                "from": []
+              },
+              {
+                "name": "Zona C",
+                "rounds": 2,
+                "from": []
+              },
+              {
+                "name": "Zona D",
+                "rounds": 2,
+                "from": []
+              }
+            ],
+            "dates": {
+              "first": "2027-03-22",
+              "last": "2027-07-26"
+            }
+          },
+          {
+            "name": "Second stage",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Second stage Group 1",
+                "rounds": 1,
+                "from": [
+                  {
+                    "league": null,
+                    "group": "Zona A",
+                    "places": [
+                      1,
+                      5
+                    ]
+                  },
+                  {
+                    "league": null,
+                    "group": "Zona B",
+                    "places": [
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Second stage Group 2",
+                "rounds": 1,
+                "from": [
+                  {
+                    "league": null,
+                    "group": "Zona C",
+                    "places": [
+                      1,
+                      5
+                    ]
+                  },
+                  {
+                    "league": null,
+                    "group": "Zona D",
+                    "places": [
+                      1,
+                      4
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Reválida Group 1",
+                "rounds": 1,
+                "from": [
+                  {
+                    "league": null,
+                    "group": "Zona A",
+                    "places": [
+                      6,
+                      10
+                    ]
+                  },
+                  {
+                    "league": null,
+                    "group": "Zona B",
+                    "places": [
+                      5,
+                      9
+                    ]
+                  }
+                ]
+              },
+              {
+                "name": "Reválida Group 2",
+                "rounds": 1,
+                "from": [
+                  {
+                    "league": null,
+                    "group": "Zona C",
+                    "places": [
+                      6,
+                      9
+                    ]
+                  },
+                  {
+                    "league": null,
+                    "group": "Zona D",
+                    "places": [
+                      5,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ],
+            "dates": {
+              "first": "2027-08-01",
+              "last": "2027-09-20"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "arg-3b",
+      "name": "Argentine Metropolitan B Zone",
+      "source": [
+        "Argentine Metropolitan B Zone"
+      ],
+      "level": 3,
+      "clubs": 22,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-14",
+        "last": "2027-11-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "arg-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "arg-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-12-05"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Primera B Metropolitana: the third tier for the Buenos Aires clubs, parallel with the Torneo Federal A",
+        "22 clubs. From 2026 the Apertura and Clausura were dropped for one long league, everyone against everyone home and away, which is what this plays",
+        "the real 2026 dates: it started on 14 February; no source gives its end date, so late November is a guess",
+        "2 up: the champion, and the winner of a Reducido of the eight best",
+        "2 down to Primera C, which is not in the data, so nobody goes down here"
+      ],
+      "region": "metro"
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "arg-copa",
+      "name": "Copa Argentina",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Round of 32",
+          "date": "2027-06-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-08-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "arg-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "arg-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "arg-3a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "arg-3b",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "in reality the Primera Division clubs join at the 64-club main draw after the lower tiers play preliminary rounds; with only four leagues in the data all 125 clubs are entered in the first round and the byes stand in for the missing regional clubs",
+        "Copa Argentina is played at neutral grounds throughout; modelled with 'home' for the draw and a neutral final",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "arg-super",
+      "name": "Supercopa Argentina",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-03-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "arg-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "arg-copa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "arg-1",
+        "place": 2
+      },
+      "verify": [
+        "in reality the Primera Division champion meets the Copa Argentina winner; the date and venue change every year and are approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "regions": [
+    {
+      "id": "metro",
+      "name": "Buenos Aires and its suburbs",
+      "clubs": [
+        "Argentinos Jrs.",
+        "Arsenal Fútbol Club de Sarandí",
+        "Barracas Central",
+        "Boca",
+        "Camioneros",
+        "Chacarita Jrs.",
+        "Club Almagro",
+        "Club Almirante Brown",
+        "Club Atlético Acassuso",
+        "Club Atlético All Boys",
+        "Club Atlético Argentino de Merlo",
+        "Club Atlético Argentino de Quilmes",
+        "Club Atlético Atlanta",
+        "Club Atlético Banfield",
+        "Club Atlético Brown de Adrogué",
+        "Club Atlético Colegiales",
+        "Club Atlético Estudiantes de Buenos Aires",
+        "Club Atlético Huracán",
+        "Club Atlético Ituzaingó",
+        "Club Atlético Lanús",
+        "Club Atlético Los Andes",
+        "Club Atlético Platense",
+        "Club Atlético San Miguel",
+        "Club Atlético San Telmo",
+        "Club Atlético Talleres de Remedios de Escalada",
+        "Club Atlético Temperley",
+        "Club Atlético Tigre",
+        "Club Comunicaciones",
+        "Club Deportivo Armenio",
+        "Club Deportivo Morón",
+        "Club Deportivo Riestra",
+        "Club Estudiantes de La Plata",
+        "Club Ferro Carril Oeste",
+        "Club Social y Deportivo San Martín de Burzaco",
+        "Club Sportivo Dock Sud",
+        "Club Sportivo Italiano",
+        "Club Villa Dálmine",
+        "Club de Gimnasia y Esgrima La Plata",
+        "Def. de Belgrano",
+        "Defensa y Justicia",
+        "Defensores Unidos",
+        "Dep. Laferrere",
+        "Dep. Merlo",
+        "Excursionistas",
+        "Flandria",
+        "Independiente",
+        "Liniers",
+        "Midland",
+        "Nueva Chicago",
+        "Quilmes Atlético Club",
+        "Racing Club",
+        "Real Pilar Fútbol Club",
+        "River Plate",
+        "San Lorenzo",
+        "Tristán Suárez",
+        "UAI Urquiza",
+        "Villa San Carlos",
+        "Vélez"
+      ],
+      "verify": [
+        "the third level is two competitions, not two halves of one: the Primera B Metropolitana is for the clubs of Buenos Aires and the Torneo Federal A for the rest of the country, and a club belongs to one of them by where it is"
+      ]
+    },
+    {
+      "id": "interior",
+      "name": "The interior",
+      "clubs": [
+        "Agropecuario Argentino",
+        "Alvarado",
+        "Asociación Atlética Estudiantes de Río Cuarto",
+        "Atl. Rafaela",
+        "Atlético Club San Martín de Mendoza",
+        "Atlético Escobar",
+        "Boca Unidos",
+        "Chaco For Ever",
+        "Club Atlético 9 de Julio de Rafaela",
+        "Club Atlético Aldosivi",
+        "Club Atlético Bartolomé Mitre de Posadas",
+        "Club Atlético Belgrano",
+        "Club Atlético Central Norte de Salta",
+        "Club Atlético Costa Brava de General Pico",
+        "Club Atlético Defensores de Vilelas",
+        "Club Atlético Germinal de Rawson",
+        "Club Atlético Gimnasia y Esgrima de Jujuy",
+        "Club Atlético Gimnasia y Esgrima de Mendoza",
+        "Club Atlético Güemes de Santiago del Estero",
+        "Club Atlético Huracán de Las Heras",
+        "Club Atlético Independiente de Chivilcoy",
+        "Club Atlético Kimberley",
+        "Club Atlético Mitre de Santiago del Estero",
+        "Club Atlético Racing de Córdoba",
+        "Club Atlético San Martín de San Juan",
+        "Club Atlético San Martín de Tucumán",
+        "Club Atlético Sarmiento de Junín",
+        "Club Atlético Sarmiento de La Banda",
+        "Club Atlético Sarmiento de Resistencia",
+        "Club Atlético Tucumán",
+        "Club Atlético Unión de Santa Fe",
+        "Club Central Córdoba de Santiago del Estero",
+        "Club Cipolletti",
+        "Club Ciudad de Bolívar",
+        "Club Defensores de Belgrano de Villa Ramallo",
+        "Club Deportivo Argentino de Monte Maíz",
+        "Club Deportivo Maipú",
+        "Club Deportivo Rincón",
+        "Club Gimnasia y Esgrima de Concepción del Uruguay",
+        "Club Guillermo Brown de Puerto Madryn",
+        "Club S.C. y D. Gimnasia y Esgrima de Chivilcoy",
+        "Club Social y Deportivo Sol de Mayo de Viedma",
+        "Club Sol de América de Formosa",
+        "Club Sportivo General San Martín de Formosa",
+        "Club Sportivo y Biblioteca Atenas de Río Cuarto",
+        "Colón",
+        "Círculo Deportivo",
+        "Dep. Madryn",
+        "Douglas Haig",
+        "El Linqueño",
+        "Fundación Amigos por el Deporte",
+        "Gimnasia y Tiro",
+        "Godoy Cruz",
+        "Independiente Rivadavia",
+        "Instituto",
+        "Juv. Antoniana",
+        "Juv. Unida Universitario",
+        "Newell's",
+        "Olimpo",
+        "Patronato",
+        "Rosario Central",
+        "Santamarina",
+        "Sp. Belgrano",
+        "Sp. Las Parejas",
+        "Talleres",
+        "Tucumán Central",
+        "Villa Mitre"
+      ],
+      "verify": []
+    }
+  ]
+}

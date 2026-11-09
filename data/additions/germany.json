@@ -1,0 +1,2167 @@
+{
+  "country": 210,
+  "name": "Germany",
+  "researched": "2026-10-26",
+  "notes": [
+    "Nothing missing: all 56 real 2026/27 clubs of the top three levels (Bundesliga 18, 2. Bundesliga 18, 3. Liga 20) are in the database under the matching leagues, and every one of them already has 16 or more players, so no squad additions are needed.",
+    "Wikipedia's team lists for 2026/27 match the database club for club (promoted to the Bundesliga: Schalke 04, SV Elversberg, SC Paderborn; relegated to the 2. Bundesliga: Wolfsburg, Heidenheim, St. Pauli; promoted to the 2. Bundesliga: VfL Osnabrück, Energie Cottbus; relegated to the 3. Liga: Fortuna Düsseldorf, Preußen Münster; promoted to the 3. Liga: Fortuna Köln, SV Meppen, Sonnenhof Großaspach, Würzburger Kickers).",
+    "Regionalliga reserve sides (level 4): Hannover 96 II, FC St. Pauli II, Hamburger Sport-Verein II (Nord), 1. FC Magdeburg II (Nordost), Borussia Dortmund II, Borussia Mönchengladbach II (West) and 1. FC Kaiserslautern II (Südwest) added with the players who actually appeared for them in 2026/27: starters and used substitutes from the DFB Datencenter match sheets of every played league match (matchdays 1-14/15, to 23-25 Oct 2026), plus unused bench regulars (3+ times) and players on the official club squad pages (bvb.de U23, fck.de U21, hannover96.de U23 team photo). Senior first-team players who only made one or two rehab appearances (St. Pauli: Mathisen, Hara, Ahlstrand; HSV: Pherai; Magdeburg: Šimić, Holmström, Heber; Gladbach: Uno) are left out. Birth dates and nationalities come from DFB Datencenter player profiles; players the database already has (same name and birth date) use the database's name and birth date, so the review screen offers to move them (most sit in the parent club's first-team squad; a few at other clubs, e.g. Oleg Skakun at FC St. Pauli, Daniel Sumbu at Sturm Graz II, Asuma Ikari at Mito Hollyhock, Chernoh Bah at Fortuna Düsseldorf, Cornelius Bräunling at Hessen Kassel, Nicklas Shipnoski at SGV Freiberg; Niko Gießelmann, Nassim El Ouarti, Anton Lange and Sulo Ketola as free agents).",
+    "Positions of new reserve players: from the club squad pages where published (BVB U23 and FCK U21 list Tor/Abwehr/Mittelfeld/Sturm, mapped to GK/CB/CMF/CF), soccer365 or news reports otherwise; goalkeepers are marked on the DFB match sheets. Where no source gives a position, CMF is a placeholder. Birth years without a published date: approximate (regulars 2005, academy players 2008, or from a stated age). Nationality Germany is assumed where the DFB profile shows none. Approximate values: Hannover 96 II: Ole Wegner (position), Jasper Fynn Reinhold (position), Fin-Luca Rüdiger (position), Oskar Schwarz (position), Pepe Lorenz (position), Robin Stolpe (position), Tom Lange (position); FC St. Pauli II: Lucas Schulze (position, birth year, nationality), Jack Luis Wardius (position), Noah Joshua Gumpert (position), Wissou Kaba (position), Mamadou Djalo (position), Abdul-Bassitou Alassani (position, birth year, nationality), Hendrik Wurr (birth year, nationality), Hugo Weber (position), Evans Nana Quasi (position), Theo Cosimo Moerchen (position); Hamburger Sport-Verein II: Mehmet Yildirim (position), Finn Jan-Erik Barkowsky (position), Kilian Filipe Hölscher Machado (position), Jason-Dean Bissi Mouelle (position), Radin Amadou (position, birth year, nationality), Noah Adekunle (position), Louis Lemke (position, birth year), Mikael Baza (position, birth year), Nico Meckien (position, birth year, nationality); 1. FC Magdeburg II: Adrian Drews (position), Rick Lemke (position, birth year), Chung-hyun Lee (birth year), Mathis Frohberg (position), Leander Beimborn (position, birth year), Osayuki Ogieriakhi (position, birth year, nationality), Lenny Hiller (position); Borussia Dortmund II: Fadi Zarqelain (birth year), Jan Luca Riedl (position, birth year); Borussia Mönchengladbach II: Taavi Koukkumäki (position), Kerim Karyagdi (position, birth year, nationality), Justin Adozi (position), Joseph Bellahsen (position, birth year), Artem Muradian (position, nationality), Tristan Rasmussen (position), Armin Spahic (position), Tuncay Durna (position), Mika Hermann Van Lipzig (position, birth year); 1. FC Kaiserslautern II: Ivan Smiljanic (birth year, nationality), Kian Scheer (position), Sean Wallace (birth year, nationality), Dzenan Resic (position), Samet Acar (position), Titus Henseler (position).",
+    "Sean Wallace (1. FC Kaiserslautern II) may be the free agent Sean Wallace (born 2000-04-21) the database already has; no source confirms it, so he is added as a new player with an approximate birth year. Juri Schüchter (Gladbach II, bench only, no birth date published) is left out because he can't be told apart from the database's free-agent goalkeeper of that name."
+  ],
+  "leagues": [
+    {
+      "league": "Bundesliga",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Bundesliga 2",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_2._Bundesliga"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "3. Liga",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_3._Liga"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "German Regional Division North",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams",
+        "https://soccer365.ru/competitions/427/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Hannover 96 II",
+          "short_name": "Hannover II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hannover-96-ii",
+            "https://www.hannover96.de/akademie/u23",
+            "https://soccer365.ru/clubs/9895/"
+          ],
+          "players": [
+            {
+              "name": "Jonas Schwanke",
+              "birth_date": "2006-09-24",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410631"
+              ]
+            },
+            {
+              "name": "Manuel Braun",
+              "birth_date": "2005-03-10",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401989"
+              ]
+            },
+            {
+              "name": "Tim van den Heuvel",
+              "birth_date": "2005-02-11",
+              "nationality": "Netherlands",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hannover-96-ii"
+              ]
+            },
+            {
+              "name": "Julius Meusel",
+              "birth_date": "2007-01-20",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410104"
+              ]
+            },
+            {
+              "name": "Asuma Ikari",
+              "birth_date": "2005-07-27",
+              "nationality": "Japan",
+              "position": "CMF",
+              "height": 187,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434745"
+              ]
+            },
+            {
+              "name": "Alexander Vogel",
+              "birth_date": "2006-01-13",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402189"
+              ]
+            },
+            {
+              "name": "Merlin Sinanović",
+              "birth_date": "2005-11-21",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402253"
+              ]
+            },
+            {
+              "name": "Niko Gießelmann",
+              "birth_date": "1991-09-26",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/129725"
+              ]
+            },
+            {
+              "name": "Ole Wegner",
+              "birth_date": "2007-05-06",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/418721",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            },
+            {
+              "name": "Rafael Martins Marques",
+              "birth_date": "2006-10-25",
+              "nationality": "Portugal",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/418416"
+              ]
+            },
+            {
+              "name": "Levent Aycicek",
+              "birth_date": "1994-02-12",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/233082",
+                "https://soccer365.ru/clubs/9895/&tab=players&ss=415"
+              ]
+            },
+            {
+              "name": "Taycan Kurt",
+              "birth_date": "2008-05-18",
+              "nationality": "Türkiye",
+              "position": "LWF",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/407899"
+              ]
+            },
+            {
+              "name": "Tom Hobrecht",
+              "birth_date": "2006-11-27",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/428020"
+              ]
+            },
+            {
+              "name": "Joschua Siewert",
+              "birth_date": "2009-05-23",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://datencenter.dfb.de/profil/415912",
+                "https://ca.soccerway.com/player/siewert-joshua/06TEEdQn",
+                "https://statshub.com/player/joschua-siewert/600408"
+              ]
+            },
+            {
+              "name": "Giordinelo Meulens",
+              "birth_date": "2006-08-19",
+              "nationality": "Curaçao",
+              "position": "CB",
+              "height": 198,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434725"
+              ]
+            },
+            {
+              "name": "Jasper Fynn Reinhold",
+              "birth_date": "2008-06-16",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416665",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            },
+            {
+              "name": "Ilias Ebnoutalib",
+              "birth_date": "2005-09-06",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://datencenter.dfb.de/profil/427149"
+              ]
+            },
+            {
+              "name": "Florent Aliqki",
+              "birth_date": "2006-06-18",
+              "nationality": "Germany",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410085"
+              ]
+            },
+            {
+              "name": "Fin-Luca Rüdiger",
+              "birth_date": "2008-04-27",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/418419",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            },
+            {
+              "name": "Yunus Ünal",
+              "birth_date": "2008-05-12",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416797"
+              ]
+            },
+            {
+              "name": "Noah Engelbreth",
+              "birth_date": "2005-06-12",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402440"
+              ]
+            },
+            {
+              "name": "Denis Husser",
+              "birth_date": "2007-09-19",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 196,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408708"
+              ]
+            },
+            {
+              "name": "Oskar Schwarz",
+              "birth_date": "2007-02-23",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/413507",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            },
+            {
+              "name": "Pepe Lorenz",
+              "birth_date": "2007-02-24",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408722",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            },
+            {
+              "name": "Robin Stolpe",
+              "birth_date": "2008-04-19",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/407915"
+              ]
+            },
+            {
+              "name": "Taycan Etçibaşı",
+              "birth_date": "2007-05-21",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/406719"
+              ]
+            },
+            {
+              "name": "Elias Ali",
+              "birth_date": "2007-12-12",
+              "nationality": "Palestine",
+              "position": "LWF",
+              "height": 175,
+              "sources": [
+                "https://datencenter.dfb.de/profil/417822"
+              ]
+            },
+            {
+              "name": "Karl Steinmann",
+              "birth_date": "2005-12-13",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401891"
+              ]
+            },
+            {
+              "name": "Abdoulaye Guèye",
+              "birth_date": "2003-08-11",
+              "nationality": "Italy",
+              "position": "GK",
+              "height": 197,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434537"
+              ]
+            },
+            {
+              "name": "Tom Lange",
+              "birth_date": "2007-08-12",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/410102",
+                "https://www.hannover96.de/akademie/u23"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FC St. Pauli II",
+          "short_name": "St. Pauli II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii",
+            "https://soccer365.ru/clubs/10249/"
+          ],
+          "players": [
+            {
+              "name": "Jannik Westphal",
+              "birth_date": "2004-07-24",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/424101"
+              ]
+            },
+            {
+              "name": "Lucas Schulze",
+              "birth_date": "2005",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
+              ]
+            },
+            {
+              "name": "Jack Luis Wardius",
+              "birth_date": "2007-12-09",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/430040"
+              ]
+            },
+            {
+              "name": "Kenan Aydın",
+              "birth_date": "2004-10-02",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/395055"
+              ]
+            },
+            {
+              "name": "Nikky Goguadze",
+              "birth_date": "1998-07-15",
+              "nationality": "Netherlands",
+              "position": "LWF",
+              "height": 177,
+              "sources": [
+                "https://datencenter.dfb.de/profil/391633"
+              ]
+            },
+            {
+              "name": "Noah Joshua Gumpert",
+              "birth_date": "2002-08-09",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/392025"
+              ]
+            },
+            {
+              "name": "Haron Sabah",
+              "birth_date": "2004-08-11",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434916"
+              ]
+            },
+            {
+              "name": "Luca Günther",
+              "birth_date": "2001-11-14",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 175,
+              "sources": [
+                "https://datencenter.dfb.de/profil/359032"
+              ]
+            },
+            {
+              "name": "Mats Herrmann",
+              "birth_date": "2007-12-28",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410780"
+              ]
+            },
+            {
+              "name": "Wissou Kaba",
+              "birth_date": "2008-05-31",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416610"
+              ]
+            },
+            {
+              "name": "Niklas Petzsch",
+              "birth_date": "2004-06-18",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://datencenter.dfb.de/profil/393161"
+              ]
+            },
+            {
+              "name": "Ammon Moser",
+              "birth_date": "2006-03-13",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402179"
+              ]
+            },
+            {
+              "name": "Marwin Schmitz",
+              "birth_date": "2007-01-07",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 181,
+              "sources": [
+                "https://datencenter.dfb.de/profil/406570"
+              ]
+            },
+            {
+              "name": "Nick Schmidt",
+              "birth_date": "2007-09-12",
+              "nationality": "Japan",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408640"
+              ]
+            },
+            {
+              "name": "Mamadou Djalo",
+              "birth_date": "2006-05-11",
+              "nationality": "Guinea-Bissau",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/440049"
+              ]
+            },
+            {
+              "name": "Abdul-Bassitou Alassani",
+              "birth_date": "2005",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
+              ]
+            },
+            {
+              "name": "Joel Aseidu Addo",
+              "birth_date": "2008-06-05",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://datencenter.dfb.de/profil/418060",
+                "https://soccer365.ru/clubs/10249/&tab=players&ss=415"
+              ]
+            },
+            {
+              "name": "Hendrik Wurr",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://soccer365.ru/clubs/10249/&tab=players&ss=415"
+              ]
+            },
+            {
+              "name": "Simon Spari",
+              "birth_date": "2002-06-16",
+              "nationality": "Austria",
+              "position": "GK",
+              "height": 196,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
+              ]
+            },
+            {
+              "name": "Hugo Weber",
+              "birth_date": "2005-12-06",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/441852"
+              ]
+            },
+            {
+              "name": "Fynn Braun",
+              "birth_date": "2007-11-21",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410688"
+              ]
+            },
+            {
+              "name": "Jannik Robatsch",
+              "birth_date": "2004-12-28",
+              "nationality": "Austria",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434998"
+              ]
+            },
+            {
+              "name": "Anton Lange",
+              "birth_date": "2006-05-25",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402151"
+              ]
+            },
+            {
+              "name": "Samuel Klein",
+              "birth_date": "2004-03-15",
+              "nationality": "Australia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/441547"
+              ]
+            },
+            {
+              "name": "Sisco Ngambia Dzonga",
+              "birth_date": "2005-09-13",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/419983"
+              ]
+            },
+            {
+              "name": "Joris Bente",
+              "birth_date": "2006-08-27",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/fc-st-pauli-ii"
+              ]
+            },
+            {
+              "name": "Evans Nana Quasi",
+              "birth_date": "2008-01-10",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416609"
+              ]
+            },
+            {
+              "name": "Theo Cosimo Moerchen",
+              "birth_date": "2007-05-18",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/430043"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hamburger Sport-Verein II",
+          "short_name": "Hamburg II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hamburger-sv-ii-944",
+            "https://soccer365.ru/clubs/9861/"
+          ],
+          "players": [
+            {
+              "name": "Dorian Migalić",
+              "birth_date": "2006-01-12",
+              "nationality": "Croatia",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401686"
+              ]
+            },
+            {
+              "name": "Henri Schümann",
+              "birth_date": "2008-12-15",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/407892",
+                "https://www.sportschau.de/live-und-ergebnisse/verein/te944/hamburger-sv-ii/kader-team"
+              ]
+            },
+            {
+              "name": "Arnaud Riedel",
+              "birth_date": "2007-01-20",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408649"
+              ]
+            },
+            {
+              "name": "Mads Bröcker",
+              "birth_date": "2008-06-03",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408321"
+              ]
+            },
+            {
+              "name": "Alessandro Puzzo",
+              "birth_date": "2007-10-03",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/411172"
+              ]
+            },
+            {
+              "name": "Davis Rath",
+              "birth_date": "2006-02-22",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 172,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402249"
+              ]
+            },
+            {
+              "name": "Mehmet Yildirim",
+              "birth_date": "2008-01-16",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408441"
+              ]
+            },
+            {
+              "name": "Finn Jan-Erik Barkowsky",
+              "birth_date": "2008-02-12",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408330"
+              ]
+            },
+            {
+              "name": "Kelvin Ojo",
+              "birth_date": "2007-03-19",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408919"
+              ]
+            },
+            {
+              "name": "Joonas Frenzel",
+              "birth_date": "2006-07-08",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 189,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401746"
+              ]
+            },
+            {
+              "name": "Colin Poppelbaum",
+              "birth_date": "2006-09-05",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://datencenter.dfb.de/profil/427239"
+              ]
+            },
+            {
+              "name": "Calvin Rahr",
+              "birth_date": "2007-11-08",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/430041"
+              ]
+            },
+            {
+              "name": "Kilian Filipe Hölscher Machado",
+              "birth_date": "2007-03-13",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/414808"
+              ]
+            },
+            {
+              "name": "Jason-Dean Bissi Mouelle",
+              "birth_date": "2008-02-21",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/407880"
+              ]
+            },
+            {
+              "name": "Joel Agyekum",
+              "birth_date": "2005-03-08",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://datencenter.dfb.de/profil/390299"
+              ]
+            },
+            {
+              "name": "Radin Amadou",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hamburger-sv-ii-944"
+              ]
+            },
+            {
+              "name": "Simon Kristiansen",
+              "birth_date": "2006-02-12",
+              "nationality": "Denmark",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/435000"
+              ]
+            },
+            {
+              "name": "Sebastian Boltersdorf",
+              "birth_date": "2007-01-08",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408920"
+              ]
+            },
+            {
+              "name": "Noah Adekunle",
+              "birth_date": "2007-02-13",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/418090"
+              ]
+            },
+            {
+              "name": "Fernando Dickes",
+              "birth_date": "2007-10-13",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408824"
+              ]
+            },
+            {
+              "name": "Shafiq Nandja",
+              "birth_date": "2007-01-15",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/418115"
+              ]
+            },
+            {
+              "name": "Louis Lemke",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/415866"
+              ]
+            },
+            {
+              "name": "Mikael Baza",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/435525"
+              ]
+            },
+            {
+              "name": "Nico Meckien",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nord/seasons/2026-2027/teams/hamburger-sv-ii-944"
+              ]
+            },
+            {
+              "name": "Jannes von Diczelski",
+              "birth_date": "2009-01-06",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 172,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416313"
+              ]
+            },
+            {
+              "name": "Bennet Schmidt",
+              "birth_date": "2000-03-14",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 195,
+              "sources": [
+                "https://datencenter.dfb.de/profil/358393"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "German Regional Division Northeast",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams",
+        "https://soccer365.ru/competitions/427/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "1. FC Magdeburg II",
+          "short_name": "Magdeburg II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams/1-fc-magdeburg-II",
+            "https://soccer365.ru/clubs/30212/"
+          ],
+          "players": [
+            {
+              "name": "Marcel Zajusch",
+              "birth_date": "2006-08-19",
+              "nationality": "Poland",
+              "position": "LB",
+              "height": 191,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402340"
+              ]
+            },
+            {
+              "name": "Jeremie Niklaus",
+              "birth_date": "2005-01-14",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/418418"
+              ]
+            },
+            {
+              "name": "Timo Birk",
+              "birth_date": "2004-05-04",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams/1-fc-magdeburg-II"
+              ]
+            },
+            {
+              "name": "Adrian Drews",
+              "birth_date": "2008-01-21",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408282"
+              ]
+            },
+            {
+              "name": "Stefan Korsch",
+              "birth_date": "1999-01-22",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 181,
+              "sources": [
+                "https://datencenter.dfb.de/profil/356698"
+              ]
+            },
+            {
+              "name": "Robert Kampa",
+              "birth_date": "2005-02-13",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/409693"
+              ]
+            },
+            {
+              "name": "Rick Lemke",
+              "birth_date": "2009",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416231",
+                "https://www.volksstimme.de/sport/1-fc-magdeburg/die-nachste-generation-drangt-nach-u-19-talente-sammeln-regionalliga-erfahrung-4293971"
+              ]
+            },
+            {
+              "name": "Elisio Widmann",
+              "birth_date": "2004-02-14",
+              "nationality": "Germany",
+              "position": "RWF",
+              "height": 174,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams/1-fc-magdeburg-II"
+              ]
+            },
+            {
+              "name": "Kevin Manthey",
+              "birth_date": "2007-05-29",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/418405"
+              ]
+            },
+            {
+              "name": "Chung-hyun Lee",
+              "birth_date": "2008",
+              "nationality": "Korea Republic",
+              "position": "CF",
+              "sources": [
+                "https://www.volksstimme.de/sport/1-fc-magdeburg/lee-transfer-jaekel-einordnung-4285249",
+                "https://www.flashscore.de/spieler/lee-chung-hyun/Us1rOXfA/"
+              ]
+            },
+            {
+              "name": "Cornelius Bräunling",
+              "birth_date": "2004-12-15",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/397503"
+              ]
+            },
+            {
+              "name": "Mihailo Trkulja",
+              "birth_date": "2002-09-12",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://datencenter.dfb.de/profil/386476"
+              ]
+            },
+            {
+              "name": "Mathis Frohberg",
+              "birth_date": "2005-01-11",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/409685"
+              ]
+            },
+            {
+              "name": "Tony Reitz",
+              "birth_date": "2004-07-05",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 189,
+              "sources": [
+                "https://datencenter.dfb.de/profil/397883"
+              ]
+            },
+            {
+              "name": "Yoon Do-Young",
+              "birth_date": "2006-10-28",
+              "nationality": "Korea Republic",
+              "position": "RWF",
+              "height": 172,
+              "sources": [
+                "https://datencenter.dfb.de/profil/421013"
+              ]
+            },
+            {
+              "name": "Luis Trus",
+              "birth_date": "2006-06-13",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402123"
+              ]
+            },
+            {
+              "name": "Armin Sivić",
+              "birth_date": "2005-06-27",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401514"
+              ]
+            },
+            {
+              "name": "Tarek Chahed",
+              "birth_date": "1996-06-23",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://datencenter.dfb.de/profil/356361"
+              ]
+            },
+            {
+              "name": "Luc Elsner",
+              "birth_date": "2004-01-18",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/391024"
+              ]
+            },
+            {
+              "name": "Magnus Baars",
+              "birth_date": "2006-10-12",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/407340"
+              ]
+            },
+            {
+              "name": "Leander Beimborn",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416325"
+              ]
+            },
+            {
+              "name": "Eldin Džogović",
+              "birth_date": "2003-06-08",
+              "nationality": "Luxembourg",
+              "position": "RB",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/392943"
+              ]
+            },
+            {
+              "name": "Steven Probst",
+              "birth_date": "2007-01-03",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/414621"
+              ]
+            },
+            {
+              "name": "Leon Mergner",
+              "birth_date": "2006-07-21",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/407342"
+              ]
+            },
+            {
+              "name": "Noah Kruth",
+              "birth_date": "2003-06-24",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/389773"
+              ]
+            },
+            {
+              "name": "Osayuki Ogieriakhi",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-nordost/seasons/2026-2027/teams/1-fc-magdeburg-II"
+              ]
+            },
+            {
+              "name": "Nick Meier",
+              "birth_date": "2005-11-02",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/390490"
+              ]
+            },
+            {
+              "name": "Gennaro Mewes",
+              "birth_date": "2007-06-10",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408756"
+              ]
+            },
+            {
+              "name": "Batuhan Deliboyraz",
+              "birth_date": "2007-07-27",
+              "nationality": "Türkiye",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408910"
+              ]
+            },
+            {
+              "name": "Lenny Hiller",
+              "birth_date": "2008-06-09",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408323"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "German Regional Division West",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://datencenter.dfb.de/competitions/regionalliga-west/seasons/2026-2027/teams",
+        "https://soccer365.ru/competitions/427/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Borussia Dortmund II",
+          "short_name": "Dortmund II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-west/seasons/2026-2027/teams/borussia-dortmund-ii",
+            "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html",
+            "https://soccer365.ru/clubs/8290/"
+          ],
+          "players": [
+            {
+              "name": "Malik Hodroj",
+              "birth_date": "2003-10-23",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434968"
+              ]
+            },
+            {
+              "name": "Kevin Mutove",
+              "birth_date": "2004-10-14",
+              "nationality": "Germany",
+              "position": "CF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/434858",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Finn Fuchs",
+              "birth_date": "2006-02-17",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 185,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410526"
+              ]
+            },
+            {
+              "name": "Nanitonda Quiala",
+              "birth_date": "2005-09-25",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 191,
+              "sources": [
+                "https://datencenter.dfb.de/profil/419441"
+              ]
+            },
+            {
+              "name": "Tim Degener",
+              "birth_date": "2007-01-11",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://datencenter.dfb.de/profil/412929",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Daniel Sumbu",
+              "birth_date": "2007-05-04",
+              "nationality": "Angola",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "https://datencenter.dfb.de/profil/417963",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Silas Ostrzinski",
+              "birth_date": "2003-11-19",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 198,
+              "sources": [
+                "https://datencenter.dfb.de/profil/392394"
+              ]
+            },
+            {
+              "name": "Arne Wessels",
+              "birth_date": "2005-11-04",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-west/seasons/2026-2027/teams/borussia-dortmund-ii"
+              ]
+            },
+            {
+              "name": "Fadi Zarqelain",
+              "birth_date": "2009",
+              "nationality": "Germany",
+              "position": "CF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/416277",
+                "https://www.fotmob.com/players/1843419/fadi-zarqelain"
+              ]
+            },
+            {
+              "name": "Connor Krempicki",
+              "birth_date": "1994-09-14",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/231416"
+              ]
+            },
+            {
+              "name": "Jesper Verlaat",
+              "birth_date": "1996-06-04",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/295911"
+              ]
+            },
+            {
+              "name": "Takato Yamamoto",
+              "birth_date": "2007-08-24",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/442515",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Ayman Azhil",
+              "birth_date": "2001-04-10",
+              "nationality": "Morocco",
+              "position": "DMF",
+              "height": 175,
+              "sources": [
+                "https://datencenter.dfb.de/profil/358556"
+              ]
+            },
+            {
+              "name": "Bennedikt Wüstenhagen",
+              "birth_date": "2005-12-29",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 195,
+              "sources": [
+                "https://datencenter.dfb.de/profil/414056"
+              ]
+            },
+            {
+              "name": "Diego Ngambia Dzonga",
+              "birth_date": "2007-11-19",
+              "nationality": "Germany",
+              "position": "CF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/412930",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Luke Fahrenhorst",
+              "birth_date": "2008-09-27",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416677"
+              ]
+            },
+            {
+              "name": "Mario Pejazić",
+              "birth_date": "2005-01-21",
+              "nationality": "Austria",
+              "position": "LB",
+              "height": 179,
+              "sources": [
+                "https://datencenter.dfb.de/profil/439066"
+              ]
+            },
+            {
+              "name": "Mussa Kaba",
+              "birth_date": "2008-11-17",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 197,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408077"
+              ]
+            },
+            {
+              "name": "Joseph Boyamba",
+              "birth_date": "1996-07-29",
+              "nationality": "Germany",
+              "position": "RWF",
+              "height": 172,
+              "sources": [
+                "https://datencenter.dfb.de/profil/298700"
+              ]
+            },
+            {
+              "name": "Enzo Duarte",
+              "birth_date": "2009-01-28",
+              "nationality": "Luxembourg",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/432520",
+                "https://en.wikipedia.org/wiki/Enzo_Duarte"
+              ]
+            },
+            {
+              "name": "Luca Reggiani",
+              "birth_date": "2008-01-09",
+              "nationality": "Italy",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/422618"
+              ]
+            },
+            {
+              "name": "Aaron Held",
+              "birth_date": "2007-09-27",
+              "nationality": "Germany",
+              "position": "GK",
+              "sources": [
+                "https://datencenter.dfb.de/profil/406738",
+                "https://www.bvb.de/de/de/mannschaften/fussball/nachwuchs/u-mannschaften/u23.html"
+              ]
+            },
+            {
+              "name": "Ismael Mansaray",
+              "birth_date": "2003-11-17",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 195,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401273"
+              ]
+            },
+            {
+              "name": "Filippo Mané",
+              "birth_date": "2005-03-08",
+              "nationality": "Italy",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-west/seasons/2026-2027/teams/borussia-dortmund-ii"
+              ]
+            },
+            {
+              "name": "Samuele Inácio",
+              "birth_date": "2008-04-02",
+              "nationality": "Italy",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/435875"
+              ]
+            },
+            {
+              "name": "Jan Luca Riedl",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/415894"
+              ]
+            },
+            {
+              "name": "Elias Benkara",
+              "birth_date": "2007-04-29",
+              "nationality": "Algeria",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://datencenter.dfb.de/profil/405077",
+                "https://soccer365.ru/clubs/8290/&tab=players&ss=415"
+              ]
+            },
+            {
+              "name": "Mathis Albert",
+              "birth_date": "2009-05-21",
+              "nationality": "United States",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/427946"
+              ]
+            },
+            {
+              "name": "Yılmaz Aktaş",
+              "birth_date": "2003-05-12",
+              "nationality": "Türkiye",
+              "position": "GK",
+              "height": 191,
+              "sources": [
+                "https://datencenter.dfb.de/profil/434747"
+              ]
+            },
+            {
+              "name": "Pharell Kegni",
+              "birth_date": "2007-05-21",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "https://datencenter.dfb.de/profil/412939"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Borussia Mönchengladbach II",
+          "short_name": "Gladbach II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-west/seasons/2026-2027/teams/borussia-moenchengladbach-ii",
+            "https://soccer365.ru/clubs/8861/"
+          ],
+          "players": [
+            {
+              "name": "David Igboanugo",
+              "birth_date": "2004-10-08",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/397806"
+              ]
+            },
+            {
+              "name": "Taavi Koukkumäki",
+              "birth_date": "2007-04-16",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/417884"
+              ]
+            },
+            {
+              "name": "Kerim Karyagdi",
+              "birth_date": "2004",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://www.statscrew.com/worldfootball/stats/p-karyaker001"
+              ]
+            },
+            {
+              "name": "Maximilian Neutgens",
+              "birth_date": "2004-03-03",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/397635"
+              ]
+            },
+            {
+              "name": "Nico Vidic",
+              "birth_date": "2006-11-01",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/404048"
+              ]
+            },
+            {
+              "name": "Michel Lieder",
+              "birth_date": "1996-03-13",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 189,
+              "sources": [
+                "https://datencenter.dfb.de/profil/262021"
+              ]
+            },
+            {
+              "name": "Josiah Uwakhonye",
+              "birth_date": "2007-12-09",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 177,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408896"
+              ]
+            },
+            {
+              "name": "Thilo Töpken",
+              "birth_date": "1999-02-27",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/353473"
+              ]
+            },
+            {
+              "name": "Dillon Berko",
+              "birth_date": "2006-03-25",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/404043"
+              ]
+            },
+            {
+              "name": "Elias Vali Fard",
+              "birth_date": "2008-01-15",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416597"
+              ]
+            },
+            {
+              "name": "Karim Affo",
+              "birth_date": "2006-04-05",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/403684"
+              ]
+            },
+            {
+              "name": "Justin Adozi",
+              "birth_date": "2006-04-12",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/431661"
+              ]
+            },
+            {
+              "name": "Lion Schweers",
+              "birth_date": "1996-04-01",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/profil/352866"
+              ]
+            },
+            {
+              "name": "Jakob Zickler",
+              "birth_date": "2006-03-07",
+              "nationality": "Austria",
+              "position": "AMF",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/410130"
+              ]
+            },
+            {
+              "name": "Joseph Bellahsen",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408094"
+              ]
+            },
+            {
+              "name": "Iaia Manco Danfa",
+              "birth_date": "2007-04-06",
+              "nationality": "Guinea-Bissau",
+              "position": "LWF",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/421529"
+              ]
+            },
+            {
+              "name": "Fritz Fleck",
+              "birth_date": "2007-05-30",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 170,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408917"
+              ]
+            },
+            {
+              "name": "Artem Muradian",
+              "birth_date": "2008-02-20",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/424476"
+              ]
+            },
+            {
+              "name": "Niko Horvat",
+              "birth_date": "2008-07-15",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/417881"
+              ]
+            },
+            {
+              "name": "Tristan Rasmussen",
+              "birth_date": "2007-06-03",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408687"
+              ]
+            },
+            {
+              "name": "Armin Spahic",
+              "birth_date": "2008-01-08",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/417894"
+              ]
+            },
+            {
+              "name": "Kemal Çırpan",
+              "birth_date": "2006-04-20",
+              "nationality": "Türkiye",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/406627"
+              ]
+            },
+            {
+              "name": "Tuncay Durna",
+              "birth_date": "2007-04-16",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408811"
+              ]
+            },
+            {
+              "name": "Chris Beyersdorf",
+              "birth_date": "2007-09-04",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/413079"
+              ]
+            },
+            {
+              "name": "Marcello Trippel",
+              "birth_date": "2008-01-03",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 187,
+              "sources": [
+                "https://datencenter.dfb.de/profil/408107"
+              ]
+            },
+            {
+              "name": "Fabio Chiarodia",
+              "birth_date": "2005-06-05",
+              "nationality": "Italy",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/391264"
+              ]
+            },
+            {
+              "name": "Sulo Ketola",
+              "birth_date": "2007-02-14",
+              "nationality": "Finland",
+              "position": "CF",
+              "height": 195,
+              "sources": [
+                "https://datencenter.dfb.de/profil/422619"
+              ]
+            },
+            {
+              "name": "Mika Hermann Van Lipzig",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/417897"
+              ]
+            },
+            {
+              "name": "Tim Pfeiffer",
+              "birth_date": "2005-05-12",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 187,
+              "sources": [
+                "https://datencenter.dfb.de/profil/390219"
+              ]
+            },
+            {
+              "name": "Antonio Jozanović",
+              "birth_date": "2006-07-02",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402209"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "German Regional Division Southwest",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://datencenter.dfb.de/competitions/regionalliga-suedwest/seasons/2026-2027/teams",
+        "https://soccer365.ru/competitions/427/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "1. FC Kaiserslautern II",
+          "short_name": "Kaiserslautern II",
+          "sources": [
+            "https://datencenter.dfb.de/competitions/regionalliga-suedwest/seasons/2026-2027/teams/1-fc-kaiserslautern-ii",
+            "https://fck.de/fussball/u21/",
+            "https://soccer365.ru/clubs/9865/"
+          ],
+          "players": [
+            {
+              "name": "Ivan Smiljanic",
+              "birth_date": "2005",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Jean Zimmer",
+              "birth_date": "1993-12-06",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 171,
+              "sources": [
+                "https://datencenter.dfb.de/profil/229556"
+              ]
+            },
+            {
+              "name": "Oleg Skakun",
+              "birth_date": "2004-10-28",
+              "nationality": "Ukraine",
+              "position": "CF",
+              "height": 187,
+              "sources": [
+                "https://datencenter.dfb.de/profil/405592"
+              ]
+            },
+            {
+              "name": "Denis Linsmayer",
+              "birth_date": "1991-09-19",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 182,
+              "sources": [
+                "https://datencenter.dfb.de/profil/225406"
+              ]
+            },
+            {
+              "name": "Dion Hofmeister",
+              "birth_date": "2009-07-11",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 181,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416183"
+              ]
+            },
+            {
+              "name": "Neal Gibs",
+              "birth_date": "2002-01-01",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/370080"
+              ]
+            },
+            {
+              "name": "Nicklas Shipnoski",
+              "birth_date": "1998-01-01",
+              "nationality": "Germany",
+              "position": "RWF",
+              "height": 184,
+              "sources": [
+                "https://datencenter.dfb.de/profil/347857"
+              ]
+            },
+            {
+              "name": "Ben Reinheimer",
+              "birth_date": "2004-01-08",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-suedwest/seasons/2026-2027/teams/1-fc-kaiserslautern-ii"
+              ]
+            },
+            {
+              "name": "Linus Tautenhahn",
+              "birth_date": "2007-12-07",
+              "nationality": "Germany",
+              "position": "CB",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408943",
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Nassim El Ouarti",
+              "birth_date": "2005-01-12",
+              "nationality": "Morocco",
+              "position": "LB",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401631"
+              ]
+            },
+            {
+              "name": "Chernoh Bah",
+              "birth_date": "2007-05-14",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://datencenter.dfb.de/profil/429830"
+              ]
+            },
+            {
+              "name": "Kian Scheer",
+              "birth_date": "2007-06-30",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408944"
+              ]
+            },
+            {
+              "name": "Erik Müller",
+              "birth_date": "2006-06-11",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 185,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-suedwest/seasons/2026-2027/teams/1-fc-kaiserslautern-ii"
+              ]
+            },
+            {
+              "name": "Chinedu Chukwukelu",
+              "birth_date": "2006-07-21",
+              "nationality": "Germany",
+              "position": "CF",
+              "height": 192,
+              "sources": [
+                "https://datencenter.dfb.de/profil/404072"
+              ]
+            },
+            {
+              "name": "Ivan Knezevic",
+              "birth_date": "2007-03-09",
+              "nationality": "Germany",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://datencenter.dfb.de/profil/418687"
+              ]
+            },
+            {
+              "name": "Marvin Yüsün",
+              "birth_date": "2007-04-05",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408782",
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Newton Tamakloe",
+              "birth_date": "2006-07-31",
+              "nationality": "Germany",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://datencenter.dfb.de/profil/431167"
+              ]
+            },
+            {
+              "name": "Enis Kamga",
+              "birth_date": "2007-07-08",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 195,
+              "sources": [
+                "https://datencenter.dfb.de/profil/417977"
+              ]
+            },
+            {
+              "name": "Yannick Onohiol",
+              "birth_date": "2004-08-21",
+              "nationality": "Germany",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://datencenter.dfb.de/competitions/regionalliga-suedwest/seasons/2026-2027/teams/1-fc-kaiserslautern-ii"
+              ]
+            },
+            {
+              "name": "David Schramm",
+              "birth_date": "2006-06-28",
+              "nationality": "Germany",
+              "position": "DMF",
+              "height": 183,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402552"
+              ]
+            },
+            {
+              "name": "Fabian Heck",
+              "birth_date": "2005-04-21",
+              "nationality": "Luxembourg",
+              "position": "GK",
+              "height": 194,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402531"
+              ]
+            },
+            {
+              "name": "Sean Wallace",
+              "birth_date": "2008",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Dzenan Resic",
+              "birth_date": "2008-05-31",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/414109"
+              ]
+            },
+            {
+              "name": "Luke Dunne",
+              "birth_date": "2005-02-24",
+              "nationality": "Australia",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/442023",
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Ben Jungfleisch",
+              "birth_date": "2008-06-14",
+              "nationality": "Germany",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/416598"
+              ]
+            },
+            {
+              "name": "Melvin Wiesnet",
+              "birth_date": "2005-08-31",
+              "nationality": "Germany",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://datencenter.dfb.de/profil/401772"
+              ]
+            },
+            {
+              "name": "Mohamed Benslaiman",
+              "birth_date": "2007-03-10",
+              "nationality": "Luxembourg",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/419101",
+                "https://fck.de/fussball/u21/"
+              ]
+            },
+            {
+              "name": "Samet Acar",
+              "birth_date": "2008-04-03",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/431169"
+              ]
+            },
+            {
+              "name": "Titus Henseler",
+              "birth_date": "2008-07-22",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://datencenter.dfb.de/profil/408302"
+              ]
+            },
+            {
+              "name": "Owen Gibs",
+              "birth_date": "2006-11-21",
+              "nationality": "Germany",
+              "position": "AMF",
+              "height": 177,
+              "sources": [
+                "https://datencenter.dfb.de/profil/402528"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

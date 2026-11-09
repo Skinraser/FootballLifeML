@@ -1,0 +1,196 @@
+{
+  "country": 31,
+  "name": "Saudi Arabia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026-27 as it started (Pro League 13 August 2026, First Division (Yelo) League 21 August 2026).",
+    "Saudi Pro League: usual size 18 (18 clubs every season since 2023-24, after the agreed expansion from 16). 2026-27 = 2025-26 minus Al-Najma, Al-Okhdood, Damac (relegated) plus Abha, Al-Faisaly, Al-Diriyah (promoted). The database already has exactly these 18; no change.",
+    "First Division League: usual size 18 (18 clubs every season since 2022-23). 2026-27 = 2025-26 minus Abha, Al-Faisaly, Diriyah (promoted) and Al-Arabi, Al-Batin, Al-Jubail (relegated to the Second Division, a level the database no longer has) plus Al-Najma, Al-Okhdood, Damac (down from the Pro League) and Al-Saqer, Al-Jeel, Hajer (up from the 2025-26 Second Division; already in the database's First Division). The database already has exactly these 18; no change.",
+    "No line-up club has fewer than 16 players, so no squads were added. The Second Division (groups A and B) was deleted from the database on purpose and is not covered."
+  ],
+  "leagues": [
+    {
+      "league": "Saudi Premier Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Saudi_Pro_League",
+        "https://soccer365.ru/competitions/691/"
+      ],
+      "line_up": [
+        {
+          "club": "Abha Club",
+          "db_id": 10210,
+          "from": "Saudi First Division League (promoted 2025-26)"
+        },
+        {
+          "club": "Al-Ahli",
+          "db_id": 9095
+        },
+        {
+          "club": "Al-Ettifaq Club",
+          "db_id": 9099
+        },
+        {
+          "club": "Al-Faisaly KSA FC",
+          "db_id": 10216,
+          "from": "Saudi First Division League (promoted 2025-26)"
+        },
+        {
+          "club": "Al-Fateh Sports Club",
+          "db_id": 9101
+        },
+        {
+          "club": "Al-Fayha Club",
+          "db_id": 9129
+        },
+        {
+          "club": "Al-Hazem Saudi Club",
+          "db_id": 9120
+        },
+        {
+          "club": "Al-Hilal",
+          "db_id": 9097
+        },
+        {
+          "club": "Al-Ittihad Club",
+          "db_id": 9096
+        },
+        {
+          "club": "Al-Khaleej FC",
+          "db_id": 9126
+        },
+        {
+          "club": "Al-Kholood Club",
+          "db_id": 9127
+        },
+        {
+          "club": "Al-Nassr Football Club",
+          "db_id": 9102
+        },
+        {
+          "club": "Al-Qadsiah Football Club",
+          "db_id": 9128
+        },
+        {
+          "club": "Al-Riyadh Saudi Club",
+          "db_id": 9121
+        },
+        {
+          "club": "Al-Shabab Football Club",
+          "db_id": 9094
+        },
+        {
+          "club": "Al-Taawoun Football Club",
+          "db_id": 9103
+        },
+        {
+          "club": "Diriyah Sport Club",
+          "db_id": 9198,
+          "from": "Saudi First Division League (promoted 2025-26)"
+        },
+        {
+          "club": "Neom Sports Club",
+          "db_id": 9123
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Saudi First Division League",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "https://soccer365.ru/competitions/690/",
+        "https://sabq.org/article/fh0xw2v",
+        "https://en.wikipedia.org/wiki/2025–26_Saudi_Second_Division_League",
+        "https://en.wikipedia.org/wiki/Saudi_First_Division_League"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Adalah Club",
+          "db_id": 10215
+        },
+        {
+          "club": "Al-Anwar Club",
+          "db_id": 9191
+        },
+        {
+          "club": "Al-Bukiryah FC",
+          "db_id": 9932
+        },
+        {
+          "club": "Al-Jabalain Club",
+          "db_id": 9333
+        },
+        {
+          "club": "Al-Jandal Sport Club",
+          "db_id": 9809
+        },
+        {
+          "club": "Al-Jeel Club Al-Hasa",
+          "db_id": 9822,
+          "from": "Second Division (promoted 2025-26)"
+        },
+        {
+          "club": "Al-Najmah Saudi Club",
+          "db_id": 9125,
+          "from": "Saudi Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Al-Okhdood Club",
+          "db_id": 9124,
+          "from": "Saudi Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Al-Orobah FC",
+          "db_id": 10212
+        },
+        {
+          "club": "Al-Raed",
+          "db_id": 9332
+        },
+        {
+          "club": "Al-Saqer Football Club",
+          "db_id": 9817,
+          "from": "Second Division (champions 2025-26)"
+        },
+        {
+          "club": "Al-Tai Football Club",
+          "db_id": 9221
+        },
+        {
+          "club": "Al-Ula Football Club",
+          "db_id": 9207
+        },
+        {
+          "club": "Al-Wehda Football Club",
+          "db_id": 9222
+        },
+        {
+          "club": "Al-Zulfi FC",
+          "db_id": 9892
+        },
+        {
+          "club": "Damac Club",
+          "db_id": 9122,
+          "from": "Saudi Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Hajer Football Club",
+          "db_id": 10208,
+          "from": "Second Division (promoted 2025-26)"
+        },
+        {
+          "club": "Jeddah Club",
+          "db_id": 9917
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

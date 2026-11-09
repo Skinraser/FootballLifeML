@@ -1,0 +1,185 @@
+{
+  "country": 192,
+  "name": "Andorra",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate; the FAF registers players in two periods"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "and-1",
+      "name": "Primera Divisió",
+      "source": [
+        "Andorran First Division"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              5
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              6,
+              10
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-09-13",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Segona Divisió isn't in the data, so nobody is relegated",
+        "almost all matches are played at the FAF's national grounds in Andorra la Vella and Encamp",
+        "match days and cup round dates are approximate",
+        "18 regular rounds, then a championship group and a relegation group of five, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "and-cup",
+      "name": "Copa Constitució",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "and-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Segona Divisió clubs, which aren't in the data; the 10 Primera Divisió clubs enter the round of 16, six of them with a bye",
+        "every match is at a neutral FAF ground; the model marks only the final neutral",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "and-sc",
+      "name": "Supercopa Andorrana",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Supercopa",
+          "date": "2026-08-30",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "and-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "and-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "and-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion against Copa Constitució winner before the season starts; date approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Segona Divisió",
+      "reason": "not in the data"
+    }
+  ]
+}

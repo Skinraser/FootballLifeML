@@ -1,0 +1,155 @@
+{
+  "country": 50,
+  "name": "Cameroon",
+  "season": {
+    "starts": "2026-10-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-08-15",
+        "closes": "2026-10-25"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "FECAFOOT set the Elite One kick-off for 17 Oct 2026 and the finish for 6 May 2027",
+      "registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cmr-1",
+      "name": "Cameroonian Elite One",
+      "source": [
+        "Cameroonian Elite One"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-17",
+        "last": "2027-05-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "14 clubs in one group, home and away; in reality the clubs placed 13th and 14th go down to Elite Two",
+        "Elite Two is not in the data, so Elite One is the whole pyramid and nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cmr-cup",
+      "name": "Cameroonian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "cmr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the Coupe du Cameroun is a national cup open to clubs from every tier down to the regional leagues; only the 14 Elite One clubs are in the data, so the round of 16 has two byes",
+        "round dates are approximate; the final is played in Yaounde"
+      ]
+    },
+    {
+      "id": "cmr-super",
+      "name": "Super Coupe Roger Milla",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-10-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "cmr-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "cmr-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "cmr-1",
+        "place": 2
+      },
+      "verify": [
+        "the Elite One champion meets the Coupe du Cameroun winner before the season; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

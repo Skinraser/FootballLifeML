@@ -1,0 +1,324 @@
+{
+  "country": 226,
+  "name": "Norway",
+  "researched": "2026-10-27",
+  "notes": [
+    "No changes: the database's four Norwegian leagues already hold exactly the clubs that started the 2026 season (Eliteserien 16, OBOS-ligaen 16, PostNord-ligaen groups 1 and 2 with 14 each), checked against Wikipedia's 2026 season pages and Soccerway's 2026 fixture lists.",
+    "Sizes: Eliteserien 16 and OBOS-ligaen 16 every season since 2009/2012; 2. divisjon has been two groups of 14 since 2017 (2024, 2025 and 2026 all 2x14). No vacancies, no fill-ins.",
+    "Every club has 16+ players in the database, so no squad additions. Reserve sides: none at these levels."
+  ],
+  "leagues": [
+    {
+      "league": "Norwegian Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Eliteserien",
+        "https://ru.soccerway.com/norway/eliteserien"
+      ],
+      "line_up": [
+        {
+          "club": "Aalesunds FK",
+          "db_id": 566,
+          "from": "Norwegian First Division (promoted 2025)"
+        },
+        {
+          "club": "FK Bodø/Glimt",
+          "db_id": 312
+        },
+        {
+          "club": "Fredrikstad FK",
+          "db_id": 826
+        },
+        {
+          "club": "Hamarkameratene",
+          "db_id": 367
+        },
+        {
+          "club": "IK Start",
+          "db_id": 981,
+          "from": "Norwegian First Division (promoted 2025)"
+        },
+        {
+          "club": "KFUM-Kameratene Oslo",
+          "db_id": 6532
+        },
+        {
+          "club": "Kristiansund BK",
+          "db_id": 6491
+        },
+        {
+          "club": "Lillestrøm SK",
+          "db_id": 841,
+          "from": "Norwegian First Division (promoted 2025)"
+        },
+        {
+          "club": "Molde FK",
+          "db_id": 311
+        },
+        {
+          "club": "Rosenborg BK",
+          "db_id": 911
+        },
+        {
+          "club": "SK Brann",
+          "db_id": 912
+        },
+        {
+          "club": "Sandefjord Fotball",
+          "db_id": 964
+        },
+        {
+          "club": "Sarpsborg 08 FF",
+          "db_id": 5076
+        },
+        {
+          "club": "Tromsø IL",
+          "db_id": 988
+        },
+        {
+          "club": "Viking FK",
+          "db_id": 994
+        },
+        {
+          "club": "Vålerenga Fotball",
+          "db_id": 997
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Norwegian First Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Norwegian_First_Division",
+        "https://ru.soccerway.com/norway/division-1"
+      ],
+      "line_up": [
+        {
+          "club": "Bryne FK",
+          "db_id": 576,
+          "from": "Eliteserien (relegated 2025)"
+        },
+        {
+          "club": "Egersunds IK Fotball",
+          "db_id": 728
+        },
+        {
+          "club": "FK Haugesund",
+          "db_id": 833,
+          "from": "Eliteserien (relegated 2025)"
+        },
+        {
+          "club": "IL Hødd",
+          "db_id": 834
+        },
+        {
+          "club": "Kongsvinger",
+          "db_id": 839
+        },
+        {
+          "club": "Lyn 1896 FK",
+          "db_id": 843
+        },
+        {
+          "club": "Moss FK",
+          "db_id": 848
+        },
+        {
+          "club": "Odds BK",
+          "db_id": 906
+        },
+        {
+          "club": "Ranheim IL Fotball",
+          "db_id": 706
+        },
+        {
+          "club": "Raufoss Fotball",
+          "db_id": 910
+        },
+        {
+          "club": "Sandnes Ulf",
+          "db_id": 438,
+          "from": "2. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Sogndal Fotball",
+          "db_id": 977
+        },
+        {
+          "club": "Stabæk Fotball",
+          "db_id": 980
+        },
+        {
+          "club": "Strømmen IF",
+          "db_id": 985,
+          "from": "2. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Strømsgodset Toppfotball",
+          "db_id": 986,
+          "from": "Eliteserien (relegated 2025)"
+        },
+        {
+          "club": "Åsane IL",
+          "db_id": 998
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Norwegian Second Division Group 1",
+      "level": 3,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Norwegian_Second_Division",
+        "https://ru.soccerway.com/norway/division-2-group-1"
+      ],
+      "line_up": [
+        {
+          "club": "Arendal Fotball",
+          "db_id": 6487
+        },
+        {
+          "club": "Bjarg IL",
+          "db_id": 5078,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Brattvåg IL",
+          "db_id": 573
+        },
+        {
+          "club": "FK Eik Tønsberg 871",
+          "db_id": 5089
+        },
+        {
+          "club": "FK Jerv",
+          "db_id": 835
+        },
+        {
+          "club": "FK Vidar",
+          "db_id": 993,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Kvik Halden FK",
+          "db_id": 6537,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Lysekloster IL",
+          "db_id": 5082
+        },
+        {
+          "club": "Mjøndalen IF",
+          "db_id": 847,
+          "from": "1. divisjon (relegated 2025)"
+        },
+        {
+          "club": "Notodden FK",
+          "db_id": 6458
+        },
+        {
+          "club": "Pors Fotball",
+          "db_id": 909
+        },
+        {
+          "club": "SK Træff",
+          "db_id": 989
+        },
+        {
+          "club": "Sandviken IL",
+          "db_id": 5069
+        },
+        {
+          "club": "Sotra SK",
+          "db_id": 5070
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Norwegian Second Division Group 2",
+      "level": 3,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Norwegian_Second_Division",
+        "https://ru.soccerway.com/norway/division-2-group-2"
+      ],
+      "line_up": [
+        {
+          "club": "Eidsvold Turnforening",
+          "db_id": 707
+        },
+        {
+          "club": "Follo FK",
+          "db_id": 6457
+        },
+        {
+          "club": "Grorud IL",
+          "db_id": 831
+        },
+        {
+          "club": "Hønefoss BK",
+          "db_id": 842
+        },
+        {
+          "club": "IK Junkeren",
+          "db_id": 5067,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "IL Stjørdals-Blink",
+          "db_id": 982
+        },
+        {
+          "club": "Kjelsås IL",
+          "db_id": 837
+        },
+        {
+          "club": "Levanger FK",
+          "db_id": 6428
+        },
+        {
+          "club": "Lørenskog IF",
+          "db_id": 844,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Rana FK",
+          "db_id": 5085
+        },
+        {
+          "club": "SK Trygg/Lade",
+          "db_id": 5084,
+          "from": "3. divisjon (promoted 2025)"
+        },
+        {
+          "club": "Skeid Fotball",
+          "db_id": 975,
+          "from": "1. divisjon (relegated 2025)"
+        },
+        {
+          "club": "Tromsdalen UIL",
+          "db_id": 987
+        },
+        {
+          "club": "Ullensaker/Kisa IL",
+          "db_id": 4615
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

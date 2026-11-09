@@ -1,0 +1,427 @@
+{
+ "country": 53,
+ "name": "Chad",
+ "researched": "2026-10-26",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "The database's 'Chadian Premier Division' is the national Ligue Nationale de Football (2025/26 on GSA: 12 clubs). Missing: AS Santé d'Abéché, UDM FC, Espoir FC de Bongor, Eland de Derby FC, Aiglons FC de Hadjer-Lamis, FC ONAPE de Doba, Eléphant FC d'Am-Timan and Scorpion FC de Borkou. None has a published squad, so none is added.",
+  "The database's 'Chad Premiere Division de N'Djamena' is the N'Djamena league (2025/26 on Soccerway: 14 clubs). Missing: Colombe, CotonTchad, EMAT, Fehra, Sovotours, Stars J. Talents, Tourbillon, USM and Yves; Foullah Edifice also plays there but is in the database's national league. No squads found, so nothing added.",
+  "No 2026/27 data found for either league; squad additions use GSA's 2025/26 squads."
+ ],
+ "leagues": [
+  {
+   "league": "Chadian Premier Division",
+   "level": 1,
+   "real_clubs": 12,
+   "sources": [
+    "https://globalsportsarchive.com/en/soccer/team/tp-elect-sport-de-ndjamena/15525/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": [
+    {
+     "club": "Elect Sport FC",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/tp-elect-sport-de-ndjamena/15525/squad"
+     ],
+     "players": [
+      {
+       "name": "Samson Dock-Gebi",
+       "birth_date": "2006",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samson-dock-gebi/8143261/"
+       ]
+      },
+      {
+       "name": "Ferdinand Madjiyedji",
+       "birth_date": "1986",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ferdinand-madjiyedji/89303/"
+       ]
+      },
+      {
+       "name": "Mahamat Ateib",
+       "birth_date": "1988",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mahamat-ateib/89304/"
+       ]
+      },
+      {
+       "name": "Moumine Kassoure Ekiang",
+       "birth_date": "1989",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moumine-kassoure-ekiang/89305/"
+       ]
+      },
+      {
+       "name": "Nadjiam Ngomngar",
+       "birth_date": "1994",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nadjiam-ngomngar/89315/"
+       ]
+      },
+      {
+       "name": "Moussa Doctor Bagai",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moussa-doctor-bagai/107833/"
+       ]
+      },
+      {
+       "name": "Djela Bambara",
+       "birth_date": "2004",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/djela-bambara/582108/"
+       ]
+      },
+      {
+       "name": "Oumar Hisseine",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/oumar-hisseine/89317/"
+       ]
+      },
+      {
+       "name": "Sylvain Ndoubam",
+       "birth_date": "1987",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sylvain-ndoubam/89316/"
+       ]
+      },
+      {
+       "name": "Kori Lombore",
+       "birth_date": "1991",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kori-lombore/89314/"
+       ]
+      },
+      {
+       "name": "Issa Goudja",
+       "birth_date": "1989",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/issa-goudja/89313/"
+       ]
+      },
+      {
+       "name": "Bechir Djimet Seid",
+       "birth_date": "1997",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bechir-djimet-seid/89312/"
+       ]
+      },
+      {
+       "name": "Alyo Kilmbaye",
+       "birth_date": "1986",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/alyo-kilmbaye/89311/"
+       ]
+      },
+      {
+       "name": "Ali Abakali",
+       "birth_date": "1992",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ali-abakali/89310/"
+       ]
+      },
+      {
+       "name": "Bouba Adamou",
+       "birth_date": "1994",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bouba-adamou/89309/"
+       ]
+      },
+      {
+       "name": "Adam Hissein",
+       "birth_date": "1994",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/adam-hissein/89308/"
+       ]
+      },
+      {
+       "name": "Wola Djong-Yang",
+       "birth_date": "1996",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/wola-djong-yang/87726/"
+       ]
+      },
+      {
+       "name": "Jean Paul Ponde",
+       "birth_date": "1993",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jean-paul-ponde/87727/"
+       ]
+      },
+      {
+       "name": "Abakar Hassan",
+       "birth_date": "1998",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abakar-hassan/89319/"
+       ]
+      },
+      {
+       "name": "Eric Calice Abdoulaye",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eric-calice-abdoulaye/89320/"
+       ]
+      },
+      {
+       "name": "Ousmane Brahim Abba",
+       "birth_date": "1998",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ousmane-brahim-abba/89322/"
+       ]
+      },
+      {
+       "name": "Tchago Guissweh",
+       "birth_date": "1998",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tchago-guissweh/89326/"
+       ]
+      },
+      {
+       "name": "Brahim Ngaroudal",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/brahim-ngaroudal/109656/"
+       ]
+      },
+      {
+       "name": "Moukhtar Fadalallah",
+       "birth_date": "1991",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moukhtar-fadalallah/89324/"
+       ]
+      },
+      {
+       "name": "Opta Decka Nantiga",
+       "birth_date": "1990",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/opta-decka-nantiga/89330/"
+       ]
+      },
+      {
+       "name": "Mai Moussa Ahmat Abakar",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mai-moussa-ahmat-abakar/89329/"
+       ]
+      },
+      {
+       "name": "Mahamat Seid Dallah",
+       "birth_date": "1988",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mahamat-seid-dallah/89328/"
+       ]
+      },
+      {
+       "name": "Djibrine Lawal",
+       "birth_date": "1996",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/djibrine-lawal/89327/"
+       ]
+      },
+      {
+       "name": "Anatole Djekaoussem",
+       "birth_date": "1986",
+       "nationality": "Chad",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/anatole-djekaoussem/89323/"
+       ]
+      },
+      {
+       "name": "Edgar Mingandji",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/edgar-mingandji/350458/"
+       ]
+      },
+      {
+       "name": "Juvenal Kosio",
+       "birth_date": "1991",
+       "nationality": "Central African Republic",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juvenal-kosio/89318/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "AS PSI",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/as-psi/61951/squad"
+     ],
+     "players": [
+      {
+       "name": "Barka Abdraman",
+       "birth_date": "2006",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/barka-abdraman/589387/"
+       ]
+      },
+      {
+       "name": "Mathieu Adoassou",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mathieu-adoassou/207583/"
+       ]
+      },
+      {
+       "name": "Ousman Hissein",
+       "birth_date": "2003",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ousman-hissein/579408/"
+       ]
+      },
+      {
+       "name": "Ousman Charlie Biani",
+       "birth_date": "1995",
+       "nationality": "Chad",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ousman-charlie-biani/109661/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Aiglons FC De N'Djamena",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/aiglons-fc-de-ndjamena/61950/squad"
+     ],
+     "players": [
+      {
+       "name": "Christian Ramadjingain",
+       "birth_date": "2005",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/christian-ramadjingain/579407/"
+       ]
+      },
+      {
+       "name": "Kourdina Mangana",
+       "birth_date": "2005",
+       "nationality": "Chad",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kourdina-mangana/7958874/"
+       ]
+      },
+      {
+       "name": "Abdraman Ahmat",
+       "birth_date": "1993",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abdraman-ahmat/107839/"
+       ]
+      },
+      {
+       "name": "Eric Titnanbaye",
+       "birth_date": "2005",
+       "nationality": "Chad",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eric-titnanbaye/8143262/"
+       ]
+      },
+      {
+       "name": "Daniel Mbaitoloum",
+       "birth_date": "2008",
+       "nationality": "Chad",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/daniel-mbaitoloum/8143265/"
+       ]
+      },
+      {
+       "name": "Yannick Deounda",
+       "birth_date": "1998",
+       "nationality": "Chad",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yannick-deounda/579405/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "league": "Chad Premiere Division de N'Djamena",
+   "level": 2,
+   "real_clubs": 14,
+   "sources": [
+    "https://www.soccerway.com/chad/premiere-division/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

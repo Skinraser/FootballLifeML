@@ -1,0 +1,156 @@
+{
+  "country": 38,
+  "name": "Vietnam",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-03"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "VFF registration periods are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "vie-1",
+      "name": "V.League One",
+      "source": [
+        "V.League One"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-04",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "14 clubs, 4 Sep 2026 - 22 May 2027, with a break from mid-December to February for the 2027 AFC Asian Cup",
+        "in reality the bottom 2 go down to V.League 2, which isn't in the data, so nobody is relegated",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "vie-cup",
+      "name": "Vietnamese National Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-24"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "vie-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup has 27 clubs from V.League 1 and 2 with a qualifying round; V.League 2 isn't in the data, so the round of 16 carries 2 byes",
+        "qualifying, the round of 16 and the quarter-finals are single legs, the semi-finals and final two legs; the final is modelled as one match",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "vie-sc",
+      "name": "Vietnamese Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Vietnamese Super Cup",
+          "date": "2026-08-29",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "vie-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "vie-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "vie-1",
+        "place": 2
+      },
+      "verify": [
+        "V.League champions against the National Cup winners, played before the season starts; date approximate"
+      ]
+    }
+  ]
+}

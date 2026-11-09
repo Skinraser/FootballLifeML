@@ -1,0 +1,14 @@
+/* The career app: its own sources, plus the editor's gamepad, list and message pieces it shares (@ui/...). */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/career",
+    "types": []
+  },
+  "include": [
+    "career/**/*.ts"
+  ],
+  "exclude": [
+    "career/**/*.spec.ts"
+  ]
+}

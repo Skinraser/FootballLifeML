@@ -1,0 +1,114 @@
+// The building blocks of the structure pages: a box, its heading row, a page header with facts,
+// the coloured place rows that say where a place leads, and small numbers.
+
+.page { display: flex; flex-direction: column; gap: 16px; padding: 4px 4px 32px; }
+
+.box {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+
+  h3 { margin: 0; font-size: 15px; font-weight: 700; font-family: Inter, sans-serif; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .hint { font-size: 12px; color: var(--muted); }
+}
+
+.lbl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hint-text { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.5; }
+
+// the top of a league, cup or country page
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+
+  .who { flex: 1 1 360px; min-width: 0; }
+  .crumb { font-size: 12px; color: var(--muted); code { font-size: 11px; } }
+  h1 { margin: 2px 0 10px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; font-family: Inter, sans-serif; }
+  .facts, .state { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .facts .chip { color: var(--text); font-weight: 500; }
+}
+
+.cols { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.main-col { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.side-col { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+// a run of places and where it leads
+.place {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--panel);
+  border: 1px solid transparent;
+
+  b { font-variant-numeric: tabular-nums; }
+  .who-sets { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  &[data-kind='up'] { background: rgba(52, 211, 153, .12); b, .mark { color: #6ee7b7; } }
+  &[data-kind='down'] { background: rgba(248, 113, 113, .12); b, .mark { color: #fca5a5; } }
+  &[data-kind='playoff'] { background: rgba(251, 146, 60, .12); b, .mark { color: #fdba74; } }
+  &[data-kind='joins'] { background: rgba(96, 165, 250, .12); b, .mark { color: #93c5fd; } }
+  &[data-kind='stays'] { color: var(--muted); }
+}
+button.place { cursor: pointer; &:hover { border-color: var(--line-strong); } }
+
+.places { display: flex; flex-direction: column; gap: 4px; }
+
+.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 12px;
+  i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .up { background: #34d399; } .down { background: #f87171; } .po { background: #fb923c; } .jo { background: #60a5fa; } }
+
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  b { display: block; font-size: 20px; font-weight: 700; }
+  span { font-size: 12px; color: var(--muted); } }
+
+.link-card {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  &:hover { background: var(--hover); }
+  .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+}
+
+.checklist {
+  label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 4px;
+    border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+  input[type='checkbox'] { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); }
+}
+
+.line { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 180px; }
+.small { width: 130px; }
+.icon { min-width: 40px; padding: 0 8px; font-size: 16px; }
+
+.ok { color: var(--accent); }

@@ -1,0 +1,60 @@
+{
+  "country": 110,
+  "name": "Canada",
+  "researched": "2026-10-27",
+  "notes": [
+    "Canadian Premier League 2026 (calendar-year season): 8 clubs. Usual size: 8 in every season 2019–2025, so 8. Changes from 2025: FC Supra du Québec joined, Valour FC was dissolved (not in the database), York United became Inter Toronto FC. All 8 are in the database; nothing leaves.",
+    "Level 2 (League1 Canada) is not in the database. The Canadian MLS clubs are filed under the United States in the database.",
+    "No CPL club has fewer than 16 players in the database, so no squad additions."
+  ],
+  "leagues": [
+    {
+      "league": "Canadian Premier League",
+      "level": 1,
+      "real_clubs": 8,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Canadian_Premier_League_season",
+        "https://soccer365.ru/competitions/1794/"
+      ],
+      "line_up": [
+        {
+          "club": "Atlético Ottawa",
+          "db_id": 10629
+        },
+        {
+          "club": "Cavalry Football Club",
+          "db_id": 10626
+        },
+        {
+          "club": "FC Supra du Quebec",
+          "db_id": 10981,
+          "from": "new club for 2026"
+        },
+        {
+          "club": "Forge Football Club",
+          "db_id": 10625
+        },
+        {
+          "club": "HFX Wanderers FC",
+          "db_id": 10627
+        },
+        {
+          "club": "Inter Toronto",
+          "db_id": 10982,
+          "from": "formerly York United FC, renamed for 2026"
+        },
+        {
+          "club": "Pacific Football Club",
+          "db_id": 10628
+        },
+        {
+          "club": "Vancouver Football Club",
+          "db_id": 10482
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "country": 311,
+  "name": "Kosovo",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (UEFA's standard registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "kos-1",
+      "name": "Kosovan Superleague",
+      "source": [
+        "Kosovan Superleague"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "10 clubs, double round-robin (18 rounds); the season began 15 August 2026 and ends in May 2027",
+        "no relegation: the Kosovo First League (the real relegation, one club down and one play-off) isn't in the data, so this is the bottom of the career pyramid",
+        "tiebreakers from the FFK regulations: points, head-to-head points, head-to-head goal difference, overall goal difference, goals scored, then a play-off for the title, relegation or UEFA places",
+        "last match day approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "kos-cup",
+      "name": "Kosovar Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-07"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "kos-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Kosovar Cup also takes First League and lower clubs, which aren't in the data, so only the 10 Superleague clubs enter and the first round is mostly byes",
+        "round dates approximate; the final is traditionally played in May at the Fadil Vokrri Stadium"
+      ]
+    },
+    {
+      "id": "kos-sc",
+      "name": "Kosovo Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Kosovo Supercup",
+          "date": "2026-08-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "kos-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "kos-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "kos-1",
+        "place": 2
+      },
+      "verify": [
+        "between the Superleague champion and the Kosovar Cup winner; date approximate (played just before the season)"
+      ]
+    }
+  ]
+}

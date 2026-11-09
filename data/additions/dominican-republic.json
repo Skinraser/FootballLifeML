@@ -1,0 +1,530 @@
+{
+  "country": 115,
+  "name": "Dominican Republic",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga Dominicana de Fútbol 2026-27 (Apertura from 21/22 Aug 2026): 8 clubs per soccer365, El Jaya and the LDF site: Moca, Atlético Vega Real, Atlántico, Delfines del Este, Jarabacoa, Cibao, Salcedo, O&M. Pantoja asked for a one-season break.",
+    "Size decision: 8 is the usual size. The LDF is a franchise league without automatic promotion, and its recent sizes were 8 (2022), 9 (2023), 8 (2024), 10 (2025-26, cut to 9 after San Cristóbal's expulsion) and 8 (2026-27). 10 was only reached once in the last five seasons, so 8 is used and no fill-ins are made. If the user treats 10 as the standard, the two places would go to the best independent (non-reserve) clubs of the 2025-26 LDF Expansión. Its top six were all reserve sides of LDF clubs. Deportivo Santo Domingo was the best-placed independent club seen (12 points, 3rd in Group A with one round left), but no final table was found.",
+    "Leaving (all to_league null, since the LDF Expansión is not in the database): San Cristóbal FC (= Atlético San Cristóbal, expelled during 2025-26 after a FIFA sanction / match-manipulation case and relegated to the LDF Expansión), Club Atlético Pantoja (one-season break), Atlético SF (Atlético San Francisco, an old LDF franchise not in the league in recent seasons).",
+    "Squad top-ups for Atlético Vega Real and Jarabacoa FC come from the official LDF 2026-27 squad pages (ligadominicanadefutbol.com, Genius Sports data with birth dates). Names are shortened to first name plus first surname. Players the database already has (same birth date) use the database's name so they are recognised and moved: Gabriel Peguero and Gregori Mercado (Delfines), Juan David Díaz (Cibao), Frantz Louka, Maximiliano Jérez, Alejandro Rodríguez, Eliam Martínez and Anniel Rojas (Pantoja), Carlos Liriano (O&M), Miguel Ángel Vasquez (Moca), and free agents César García, José Calvo, Richerly De Los Santos, Marc Nieves and Federico De Luca. Players already at the club (Ottoniel Figueroa, Victor Morales, Steven Martínez, Yerson García, Ronald = Ronal Suárez 1998, Sharif Merlano) are not repeated.",
+    "Approximate values: the LDF pages give no positions (only Frantz Louka, 'Mediocampo'). Database positions are used where the player exists, Ramón Frías is GK from his shirt number 1 (a guess), and everyone else is CMF as a placeholder. The LDF pages also give no nationality. Dominican Republic is assumed for new players except Eliader Dorlus and Dieulemps Jean (Haiti, from earlier ESPN Vega Real data and their names) and Sergio Cardona (Colombia, from his name; unconfirmed). Augustin Fernandez and Adrian Levy-Salamanca are set as Dominican but unconfirmed."
+  ],
+  "leagues": [
+    {
+      "league": "Liga Dominicana de Fútbol",
+      "level": 1,
+      "real_clubs": 8,
+      "sources": [
+        "https://soccer365.ru/competitions/1547/",
+        "https://www.eljaya.com/267423/regresa-la-liga-dominicana-de-futbol-la-temporada-2026-27-inicia-este-viernes/",
+        "https://www.ligadominicanadefutbol.com/estadisticas-completas/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Dominicana_de_F%C3%BAtbol"
+      ],
+      "line_up": [
+        {
+          "club": "Atlántico FC",
+          "db_id": 10881
+        },
+        {
+          "club": "Atlético Vega Real",
+          "db_id": 10888
+        },
+        {
+          "club": "Cibao Fútbol Club",
+          "db_id": 10887
+        },
+        {
+          "club": "Delfines del Este",
+          "db_id": 10369
+        },
+        {
+          "club": "Jarabacoa FC",
+          "db_id": 10894
+        },
+        {
+          "club": "Moca Fútbol Club",
+          "db_id": 10882
+        },
+        {
+          "club": "Salcedo Fútbol Club",
+          "db_id": 10896
+        },
+        {
+          "club": "Universidad O&M",
+          "db_id": 10883
+        }
+      ],
+      "leaving": [
+        {
+          "club": "San Cristóbal FC",
+          "db_id": 10635,
+          "to_league": null,
+          "why": "Atlético San Cristóbal: expelled in 2025-26 (FIFA sanction / match manipulation) and relegated to the LDF Expansión (not in the database)"
+        },
+        {
+          "club": "Club Atlético Pantoja",
+          "db_id": 10634,
+          "to_league": null,
+          "why": "asked for a one-season break (receso) for 2026-27"
+        },
+        {
+          "club": "Atlético SF",
+          "db_id": 10892,
+          "to_league": null,
+          "why": "Atlético San Francisco: not in the LDF in recent seasons"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Atlético Vega Real",
+          "sources": [
+            "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+          ],
+          "players": [
+            {
+              "name": "José Francisco",
+              "birth_date": "2000-05-11",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "César García",
+              "birth_date": "1993-03-13",
+              "nationality": "Dominican Republic",
+              "position": "CB",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Gabriel Peguero",
+              "birth_date": "1997-07-01",
+              "nationality": "Dominican Republic",
+              "position": "RB",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Gregori Mercado",
+              "birth_date": "1993-10-13",
+              "nationality": "Dominican Republic",
+              "position": "AMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Juan David Díaz",
+              "birth_date": "1997-03-27",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Julio Rosario",
+              "birth_date": "2002-08-27",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Dariel Cortorreal",
+              "birth_date": "2004-01-16",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Wilson Espinal",
+              "birth_date": "2004-12-27",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Luis Ortiz",
+              "birth_date": "2006-03-27",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Leudi Durán",
+              "birth_date": "2005-10-11",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Alan Martínez",
+              "birth_date": "2006-10-02",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Eliader Dorlus",
+              "birth_date": "1997-11-12",
+              "nationality": "Haiti",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Frantz Louka",
+              "birth_date": "2004-08-21",
+              "nationality": "Haiti",
+              "position": "CF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Luis Reyes",
+              "birth_date": "2004-04-25",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Augustin Fernandez",
+              "birth_date": "2004-10-20",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Dieulemps Jean",
+              "birth_date": "1987-02-07",
+              "nationality": "Haiti",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Ramón García",
+              "birth_date": "2000-02-05",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Ramón Frías",
+              "birth_date": "2004-09-30",
+              "nationality": "Dominican Republic",
+              "position": "GK",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Luis De Olio",
+              "birth_date": "2006-04-18",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Albert Peña",
+              "birth_date": "2008-11-06",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Richard Suárez",
+              "birth_date": "1999-06-23",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Jarlyn Durán",
+              "birth_date": "2010-02-17",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Erinson Genao",
+              "birth_date": "2007-11-12",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            },
+            {
+              "name": "Brainer Dotel",
+              "birth_date": "2001-03-06",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/vega-real/plantilla/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Jarabacoa FC",
+          "sources": [
+            "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+          ],
+          "players": [
+            {
+              "name": "Mario Marte",
+              "birth_date": "2000-04-10",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Carlos Liriano",
+              "birth_date": "2002-12-08",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Raholy Mejía",
+              "birth_date": "1998-07-26",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Richerly De Los Santos",
+              "birth_date": "1997-11-13",
+              "nationality": "Dominican Republic",
+              "position": "AMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "José Calvo",
+              "birth_date": "2002-10-09",
+              "nationality": "Dominican Republic",
+              "position": "CB",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Jorge Blanc",
+              "birth_date": "2002-06-15",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Darlin Evangelista",
+              "birth_date": "2009-03-29",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Maximiliano Jérez",
+              "birth_date": "2005-08-24",
+              "nationality": "Dominican Republic",
+              "position": "LB",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Junior Arias",
+              "birth_date": "2009-11-16",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Alejandro Rodríguez",
+              "birth_date": "2003-01-14",
+              "nationality": "Venezuela",
+              "position": "CF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Eliam Martínez",
+              "birth_date": "2003-11-10",
+              "nationality": "Dominican Republic",
+              "position": "GK",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Anniel Rojas",
+              "birth_date": "2003-10-16",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Enmanuel Ramos",
+              "birth_date": "2008-03-13",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Richard De La Cruz",
+              "birth_date": "1999-02-23",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Denny Peña",
+              "birth_date": "2009-10-17",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Miguel Ángel Vasquez",
+              "birth_date": "2004-02-26",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Eudes Villar",
+              "birth_date": "2009-10-02",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Neit Paulino",
+              "birth_date": "2009-05-01",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Adrian Levy-Salamanca",
+              "birth_date": "2002-01-08",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Marc Nieves",
+              "birth_date": "1999-01-16",
+              "nationality": "Puerto Rico",
+              "position": "AMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Federico De Luca",
+              "birth_date": "2004-11-06",
+              "nationality": "Argentina",
+              "position": "LB",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Sergio Cardona",
+              "birth_date": "2004-02-25",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Josewin Mejía",
+              "birth_date": "2009-02-10",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            },
+            {
+              "name": "Roelby Mendoza",
+              "birth_date": "2009-05-24",
+              "nationality": "Dominican Republic",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligadominicanadefutbol.com/team/jarabacoa/plantilla/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

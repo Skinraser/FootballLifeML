@@ -1,0 +1,452 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Domain.Structures;
+using FootballLifeModing.Engine;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>
+/// A confederation's competition for its countries, played through from the draw to the final by
+/// the same code as a club competition (docs/national-teams.md).
+/// </summary>
+public class NationalCupTests
+{
+    static readonly int[] SquadPositions =
+        [0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 4, 5, 5, 5, 6, 7, 8, 9, 10, 11, 12, 12, 12];
+
+    static int Season => DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+
+    /// <summary>
+    /// Eight countries of one confederation, each with a club in one league, and a body whose only
+    /// competition is a little cup for them: two groups of four, then semi-finals and a final.
+    /// </summary>
+    internal static (TempDir Tmp, WorldDb Db, string Structures, List<long> Clubs) World()
+    {
+        var tmp = new TempDir();
+        var db = WorldDb.Open(Path.Combine(tmp.Path, "world.fl26db"));
+        var clubs = new List<long>();
+        using (var tx = db.Connection.BeginTransaction())
+        {
+            var league = 0L;
+            for (var c = 0; c < 8; c++)
+            {
+                var nation = db.Insert(Schemas.Nation, new Dictionary<string, object?>
+                {
+                    ["name"] = $"Country {c}", ["code"] = $"N{c}", ["confederation"] = 5L, ["game_id"] = (long)(c + 1),
+                }, tx);
+                if (c == 0)
+                    league = db.Insert(Schemas.Competition,
+                        new Dictionary<string, object?> { ["name"] = "The League", ["nation_id"] = nation, ["source_name"] = "The League" }, tx);
+                var club = db.Insert(Schemas.Club,
+                    new Dictionary<string, object?> { ["name"] = $"Club {c}", ["nation_id"] = nation, ["competition_id"] = league }, tx);
+                clubs.Add(club);
+                for (var i = 0; i < SquadPositions.Length; i++)
+                {
+                    var values = new Dictionary<string, object?>
+                    {
+                        ["name"] = $"Player {c}-{i}", ["birth_date"] = $"{1996 + i % 8}-03-01",
+                        ["nation_id"] = nation, ["club_id"] = club,
+                        ["registered_position"] = (long)SquadPositions[i], ["height"] = 180L, ["weight"] = 75L,
+                    };
+                    foreach (var a in Schemas.Abilities)
+                        values[Schemas.ColumnOf(a)] = (long)Math.Min(99, 45 + c * 6 + i % 5);
+                    db.Insert(Schemas.Player, values, tx);
+                }
+            }
+            tx.Commit();
+        }
+
+        var structures = tmp.Sub("structures");
+        File.WriteAllText(Path.Combine(structures, "calendar.json"),
+            $$"""
+              {"windows": [{"id": "jan", "from": "{{Season + 1}}-01-06", "to": "{{Season + 1}}-01-14", "matches": 2}],
+               "tournaments": [{"id": "little-cup", "confederation": "afc",
+                                "from": "{{Season + 1}}-01-07", "to": "{{Season + 1}}-02-05"}]}
+              """);
+        var bodies = Directory.CreateDirectory(Path.Combine(structures, "confederations")).FullName;
+        BodyStore.Save(Path.Combine(bodies, "afc.json"), new BodyStructure
+        {
+            Id = "afc", Name = "Test Confederation", Kind = "confederation", Confederation = "AFC",
+            Competitions =
+            [
+                new CompetitionDef
+                {
+                    Id = "little-cup", Name = "Little Cup", Short = "LC", Kind = "national_team", Edition = $"{Season + 1}",
+                    Entry = new EntryRules
+                    {
+                        Rows = [new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "lc-gs", Count = 8 }] }],
+                    },
+                    Stages =
+                    [
+                        new StageDef
+                        {
+                            Id = "lc-gs", Name = "Group stage", Kind = "groups", Clubs = 8, Groups = 2, Meetings = 1, Draw = "pots",
+                            Dates = [$"{Season + 1}-01-07", $"{Season + 1}-01-12", $"{Season + 1}-01-17"],
+                            Out = [new Flow { Who = "places", Places = [1, 2], To = "lc-sf" }],
+                        },
+                        new StageDef
+                        {
+                            Id = "lc-sf", Name = "Semi-finals", Kind = "knockout", Clubs = 4, Advance = 2, Legs = 1,
+                            ExtraTime = true, Neutral = true, Draw = "fixed", Dates = [$"{Season + 1}-01-30"],
+                            Out = [new Flow { Who = "winners", To = "lc-f" }],
+                        },
+                        new StageDef
+                        {
+                            Id = "lc-f", Name = "Final", Kind = "knockout", Clubs = 2, Advance = 1, Legs = 1,
+                            ExtraTime = true, Neutral = true, Draw = "fixed", Dates = [$"{Season + 1}-02-05"],
+                        },
+                    ],
+                },
+            ],
+        });
+        return (tmp, db, structures, clubs);
+    }
+
+    static void PlayUntil(CareerGame game, long club, DateOnly until)
+    {
+        for (var i = 0; i < 400; i++)
+        {
+            var r = game.Continue();
+            if (r.Stopped == "match" && game.NextToPlay(club) is { } fixtureId) game.Simulate(fixtureId);
+            if (DateOnly.Parse(r.Date) > until || r.Stopped == "season-end") return;
+        }
+    }
+
+    [Fact]
+    public void A_tournament_is_drawn_played_and_won()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 2, 6));
+
+        var cup = game.Continental("little-cup");
+        Assert.NotNull(cup);
+        Assert.Equal("Little Cup", cup!.Name);
+        // the whole field came off the ranking: eight countries into the groups, and four and
+        // then two carried on into the rounds after
+        Assert.Equal(8, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs'"));
+        Assert.Equal(4, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-sf'"));
+        // two groups of four meeting once is twelve matches, then two semi-finals and a final
+        Assert.Equal(12, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-gs'"));
+        Assert.Equal(2, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-sf'"));
+        Assert.Equal(1, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND stage = 'lc-f'"));
+        // every one of them played, and a country won it
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-cup' AND home_goals IS NULL"));
+        Assert.NotNull(cup.Winner);
+        // and the view itself carries them: the screen reads a country's competition exactly as it
+        // reads a club's, so the stages it gets back must hold the football, not only the dates
+        Assert.Equal(15, cup.Stages.Sum(s => s.Matches.Count));
+        Assert.All(cup.Stages, s => Assert.All(s.Matches, m => Assert.NotNull(m.HomeGoals)));
+        Assert.NotEmpty(cup.Stages.Single(s => s.Id == "lc-gs").Table);
+        // the countries played it, not the clubs
+        Assert.Equal(15, db.Connection.ExecuteScalar<long>("""
+            SELECT count(*) FROM career_cont_match m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
+            WHERE m.competition = 'little-cup' AND h.kind = 1 AND a.kind = 1
+            """));
+    }
+
+    [Fact]
+    public void A_country_in_the_tournament_plays_no_friendlies_in_that_window()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 2, 6));
+
+        // the group stage opens on the window's second day, so nobody is free for a friendly
+        var friendlies = game.Internationals(limit: 500).Where(m => m.Kind == "friendly").ToList();
+        var busy = db.Connection.Query<long>(
+            "SELECT DISTINCT home_club_id FROM career_cont_match WHERE competition = 'little-cup'").ToHashSet();
+        Assert.All(friendlies, m => Assert.False(busy.Contains(m.HomeId) && m.Date.StartsWith($"{Season + 1}-01"),
+            $"{m.Home} played a friendly on {m.Date} while the Little Cup was on"));
+    }
+
+    /// <summary>
+    /// A tournament that invites another confederation's countries, as the Copa América invites
+    /// six from CONCACAF. The world here has two confederations, and the cup takes two guests.
+    /// </summary>
+    [Fact]
+    public void A_tournament_can_invite_guests_from_another_confederation()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        // half the countries move to the other confederation, and the cup invites two of them
+        db.Connection.Execute("UPDATE nation SET confederation = 2 WHERE name IN ('Country 6', 'Country 7')");
+        var path = Path.Combine(structures, "confederations", "afc.json");
+        var body = BodyStore.Load(path);
+        var entry = body.Competitions[0].Entry;
+        entry.Rows[0].Places[0].Count = 6;
+        entry.Rows.Add(new AccessRow
+        {
+            Members = ["CONMEBOL"],
+            Places = [new SlotPlace { Slot = "guest", Stage = "lc-gs", Count = 2 }],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 8));
+
+        var field = db.Connection.Query<string>("""
+            SELECT n.name FROM career_cont_entry e JOIN club c ON c.id = e.club_id JOIN nation n ON n.id = c.nation_id
+            WHERE e.competition = 'little-cup' AND e.stage = 'lc-gs'
+            """).ToList();
+        Assert.Equal(8, field.Count);
+        // the two guests are in it, and they are the ones from the other confederation
+        Assert.Contains("Country 7", field);
+        Assert.Contains("Country 6", field);
+        Assert.Equal(6, db.Connection.ExecuteScalar<long>("""
+            SELECT count(*) FROM career_cont_entry e JOIN club c ON c.id = e.club_id JOIN nation n ON n.id = c.nation_id
+            WHERE e.competition = 'little-cup' AND n.confederation = 5
+            """));
+    }
+
+    /// <summary>
+    /// Qualifying played in one year filling a tournament played the next — which is what the
+    /// World Cup's does, over two years of windows, and AFCON's over one. The teams have to land
+    /// in the edition the finals are played in, not the one qualifying started in.
+    /// </summary>
+    [Fact]
+    public void Qualifying_fills_a_tournament_played_the_following_year()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc.json");
+        var body = BodyStore.Load(path);
+        // the cup takes nobody of its own any more: its field comes through qualifying
+        body.Competitions[0].Entry.Rows.Clear();
+        body.Competitions.Insert(0, new CompetitionDef
+        {
+            Id = "little-q", Name = "Little Cup qualifying", Short = "LQ", Kind = "national_team", Edition = $"{Season}",
+            Entry = new EntryRules
+            {
+                Rows = [new AccessRow { Places = [new SlotPlace { Slot = "all", Stage = "lq-gs", Count = 1 }] }],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "lq-gs", Name = "Group stage", Kind = "groups", Clubs = 8, Groups = 2, Meetings = 1, Draw = "pots",
+                    Tiebreakers = ["points", "goal_difference", "goals_for"],
+                    Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                    Out = [new Flow { Who = "places", Places = [1, 4], To = "lc-gs" }],
+                },
+            ],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 2, 6));
+
+        // qualifying was played in its own year
+        Assert.Equal(12, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'little-q' AND home_goals IS NOT NULL"));
+        // and its countries are in the finals, under the year the finals are played
+        Assert.Equal(8, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs' AND edition = @e",
+            new { e = Season + 1 }));
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND edition = @e", new { e = Season }));
+        // the finals were played out to a winner
+        var cup = game.Continental("little-cup");
+        Assert.NotNull(cup!.Winner);
+    }
+
+    /// <summary>
+    /// A competition played in tiers keeps them from one edition to the next: the winner of the
+    /// lower league goes up and the bottom of the upper one comes down, as the Nations Leagues do.
+    /// </summary>
+    [Fact]
+    public void A_tiered_competition_promotes_and_relegates_between_its_editions()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc.json");
+        var body = BodyStore.Load(path);
+        body.Competitions.Clear();
+        body.Competitions.Add(new CompetitionDef
+        {
+            Id = "tiny-league", Name = "Tiny League", Short = "TL", Kind = "national_team", Edition = $"{Season}", Tiers = true,
+            Entry = new EntryRules
+            {
+                Rows =
+                [
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-a", Count = 4 }] },
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-b", Count = 4 }] },
+                ],
+            },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "tl-a", Name = "League A", Kind = "groups", Clubs = 4, Groups = 1, Meetings = 1, Draw = "pots",
+                    Tiebreakers = ["points", "goal_difference", "goals_for"],
+                    Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                },
+                new StageDef
+                {
+                    Id = "tl-b", Name = "League B", Kind = "groups", Clubs = 4, Groups = 1, Meetings = 1, Draw = "pots",
+                    Tiebreakers = ["points", "goal_difference", "goals_for"],
+                    Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                },
+            ],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 6, 30));
+        game.NextSeason();
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 11, 19));
+
+        List<long> In(int edition, string tier) => db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = 'tiny-league' AND stage = @tier",
+            new { edition, tier }).ToList();
+
+        var (firstA, firstB) = (In(Season, "tl-a"), In(Season, "tl-b"));
+        var (nextA, nextB) = (In(Season + 1, "tl-a"), In(Season + 1, "tl-b"));
+        Assert.Equal(4, firstA.Count);
+        Assert.Equal(4, nextA.Count);
+        Assert.Equal(4, nextB.Count);
+
+        // the leagues were kept, not drawn again: exactly one country changed places each way
+        var promoted = nextA.Except(firstA).ToList();
+        var relegated = nextB.Except(firstB).ToList();
+        Assert.Single(promoted);
+        Assert.Single(relegated);
+        Assert.Contains(promoted[0], firstB);
+        Assert.Contains(relegated[0], firstA);
+        // and nobody was lost or invented on the way
+        Assert.Equal(firstA.Concat(firstB).Order(), nextA.Concat(nextB).Order());
+
+        // and the competition reads back for the edition being played
+        Assert.NotNull(game.Continental("tiny-league"));
+    }
+
+    /// <summary>
+    /// The movements a file writes down, which is how the Nations Leagues really work: a position
+    /// goes down directly, another goes to a play-off, and the play-off decides the rest.
+    /// </summary>
+    [Fact]
+    public void A_file_can_say_who_goes_up_who_goes_down_and_who_plays_off()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc.json");
+        var body = BodyStore.Load(path);
+        body.Competitions.Clear();
+
+        StageDef League(string id, string name, Flow[] outs) => new()
+        {
+            Id = id, Name = name, Kind = "groups", Clubs = 4, Groups = 1, Meetings = 1, Draw = "pots",
+            Tiebreakers = ["points", "goal_difference", "goals_for"],
+            Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+            Out = [.. outs],
+        };
+        body.Competitions.Add(new CompetitionDef
+        {
+            Id = "tiny-league", Name = "Tiny League", Short = "TL", Kind = "national_team", Edition = $"{Season}", Tiers = true,
+            Entry = new EntryRules
+            {
+                Rows =
+                [
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-a", Count = 4 }] },
+                    new AccessRow { Places = [new SlotPlace { Slot = "ranking", Stage = "tl-b", Count = 4 }] },
+                ],
+            },
+            Stages =
+            [
+                League("tl-a", "League A", [new Flow { Who = "places", Places = [3, 3], To = "tl-po" }]),
+                League("tl-b", "League B", [new Flow { Who = "places", Places = [2, 2], To = "tl-po" }]),
+                new StageDef
+                {
+                    Id = "tl-po", Name = "Play-off", Kind = "knockout", Clubs = 2, Advance = 1, Legs = 1,
+                    ExtraTime = true, Draw = "seeded", Dates = [$"{Season + 1}-03-24"],
+                },
+            ],
+            // fourth goes down of its own accord, first comes up, and the play-off settles the middle
+            Movements =
+            [
+                new TierMove { From = "tl-a", Places = [4, 4], To = "tl-b" },
+                new TierMove { From = "tl-b", Places = [1, 1], To = "tl-a" },
+                new TierMove { From = "tl-po", Who = "winners", To = "tl-a" },
+                new TierMove { From = "tl-po", Who = "losers", To = "tl-b" },
+            ],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 6, 30));
+        game.NextSeason();
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 11, 19));
+
+        List<long> In(int edition, string tier) => db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = 'tiny-league' AND stage = @tier",
+            new { edition, tier }).ToList();
+
+        // the play-off was actually played
+        Assert.Equal(1, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po' AND home_goals IS NOT NULL"));
+        var (winner, loser) = db.Connection.QuerySingle<(long Winner, long Loser)>("""
+            SELECT winner_club_id, CASE WHEN winner_club_id = home_club_id THEN away_club_id ELSE home_club_id END
+            FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po'
+            """);
+
+        var (firstA, nextA, nextB) = (In(Season, "tl-a"), In(Season + 1, "tl-a"), In(Season + 1, "tl-b"));
+        Assert.Equal(4, nextA.Count);
+        Assert.Equal(4, nextB.Count);
+        // whoever came through the play-off is in the top league, and whoever lost it is below
+        Assert.Contains(winner, nextA);
+        Assert.Contains(loser, nextB);
+        // somebody went down from League A without playing anyone for it: the bottom club, which
+        // is not the one that lost the play-off
+        var down = firstA.Except(nextA).Where(c => c != loser).ToList();
+        Assert.Single(down);
+        Assert.Contains(down[0], nextB);
+        // and nobody was lost or invented on the way
+        Assert.Equal(firstA.Concat(In(Season, "tl-b")).Order(), nextA.Concat(nextB).Order());
+    }
+
+    [Fact]
+    public void A_tournament_match_moves_the_ranking_further_than_a_friendly()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+
+        var ranking = game.FifaRanking();
+        var a = ranking[0].Id;
+        var b = ranking[^1].Id;
+        var before = ranking[^1].Points;
+
+        // the same upset, once as a friendly and once as a confederation's finals
+        game.RateResult(a, b, 0, 1, CareerGame.MatchImportance.Friendly);
+        var asFriendly = game.FifaRanking().First(r => r.Id == b).Points - before;
+        var mid = game.FifaRanking().First(r => r.Id == b).Points;
+        game.RateResult(a, b, 0, 1, CareerGame.MatchImportance.ConfederationFinals);
+        var asFinals = game.FifaRanking().First(r => r.Id == b).Points - mid;
+
+        Assert.True(asFriendly > 0);
+        Assert.True(asFinals > asFriendly * 3, $"finals {asFinals} should dwarf a friendly's {asFriendly}");
+    }
+}

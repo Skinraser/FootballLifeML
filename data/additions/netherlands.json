@@ -1,0 +1,3327 @@
+{
+  "country": 224,
+  "name": "Netherlands",
+  "researched": "2026-10-27",
+  "notes": [
+    "Line-ups as the 2026/27 season started (August 2026). Eredivisie (18) and Keuken Kampioen Divisie (20) already match the database club for club (checked against en.wikipedia 2026-27 season pages): promoted ADO Den Haag, Cambuur, Willem II; relegated Volendam, NAC Breda, Heracles Almelo. All their clubs have 16+ players.",
+    "Sizes: Eredivisie 18 and Eerste/Keuken Kampioen Divisie 20 (unchanged for decades); Tweede Divisie 18 and Derde Divisie 2 x 18 every season since the 2016/17 reform (2023/24-2026/27 checked). No league started short, so no fill-ins.",
+    "Level 3/4 line-ups are from the KNVB 'Indeling 2e, 3e en 4e divisie mannen 2026/'27' PDF, cross-checked with nl.wikipedia (Tweede divisie 2026/27, Derde divisie 2026/27); and soccer365.ru (Второй дивизион 1322, Третий дивизион 597; Eredivisie 596 and Eerste Divisie 595 too); all agree club for club.",
+    "Reserve sides: Jong Almere City (Tweede Divisie, level 3) sits below Almere City FC (level 2) and Jong Sparta Rotterdam (level 3) below Sparta Rotterdam (level 1): rule kept. The Jong teams in the Keuken Kampioen Divisie are all below Eredivisie parents.",
+    "Clubs that left level 4 for the Vierde Divisie (not in the database): HSC '21, SV Huizen, SV Urk (from Derde A); ASWH, SV Meerssen, SVV Scheveningen, SteDoCo (from Derde B). Kloetinge and ROHDA Raalte move up to the Tweede Divisie, ACV and Excelsior Maassluis drop to Derde A and B.",
+    "Squads of the seven new Derde Divisie clubs (Hollandia, Purmersteijn, SVZW Wierden, Achilles Veen, Dongen, EVV Echt, Poortugaal) and of the VV GOES top-up come from ESPN's 2026-27 squad pages (positions G/D/M/F mapped to GK/CB/CMF/CF, heights converted from inches). Missing birth dates were taken from the Flashscore player profile when exactly one Dutch player of that exact name exists (that profile is listed as a source); the Hollandia dates agree with voetbal.com/worldfootball where both exist (Tyrese Gemert: ESPN 2001-09-23 v voetbal.com 2001-10-15, ESPN kept).",
+    "Approximate birth years (no date found anywhere; '2001' = typical year of a Derde Divisie first team, '2006' = typical year of a Jong side): Alp Aslantaş (VV GOES), Nadiem El Allouchi (VV GOES), Max du Puy (VV GOES), Kevin van Iersel (VV GOES), Gök Deniz Kahveci (VV GOES), Arjan Conde Morgado (VV GOES), Quinten Bob Koning (HVV Hollandia), Pieter Mulder (HVV Hollandia), Sem Perez Mutsaers (HVV Hollandia), Encho Margaritha (HVV Hollandia), Jeddy Halman (HVV Hollandia), Storm van der Laan (HVV Hollandia), Lotfi Chmourra (HVV Hollandia), Souvian Nelson (HVV Hollandia), Jerven Devid (HVV Hollandia), Dirk Bakker (VPV Purmersteijn), Senne Breman (VPV Purmersteijn), Timo Polman (VPV Purmersteijn), Dennis Jansen (VPV Purmersteijn), Senna den Dunnen (VPV Purmersteijn), Sanin Čaušević (VPV Purmersteijn), Danyl Plasmeijer (VPV Purmersteijn), Omar Nait Aicha (VPV Purmersteijn), Chiel Pape (SVZW Wierden), Stan Voortman (SVZW Wierden), Thom te Vaanholt (SVZW Wierden), Jesper Derks (SVZW Wierden), Joost Veurink (SVZW Wierden), Alen Ramić (SVZW Wierden), Thijs Hindriks (SVZW Wierden), Senna Silva van der Veen (SVZW Wierden), Lars van Putten (SVZW Wierden), Luuk Kuiper (SVZW Wierden), Kjell Huisman (SVZW Wierden), Bjarne Bakker (Achilles Veen), Jarno van der Mooren (Achilles Veen), Tim van Broekhoven (Achilles Veen), Sky van Dongen (Achilles Veen), Willem Timmermans (Achilles Veen), Mike Lakerveld (Achilles Veen), Dave Millenaar (VV Dongen), Bram de Leeuw (VV Dongen), Aidan Josephina (VV Dongen), Sil van de Roer (VV Dongen), Gillyan Clemens (VV Dongen), Mick van Geet (VV Dongen), Filip de Kort (VV Dongen), Luc Braams (VV Dongen), Alhaji Bangura (VV Dongen), Gildo João Antonio Neto (VV Dongen), Teun de Leeuw (VV Dongen), Brian Burgler (VV Dongen), Steff Haemers (EVV Echt), Aram Johan Krawczyk (EVV Echt), Dean Schenkhuizen (EVV Echt), Mark Buijs (EVV Echt), Max van Lierop (EVV Echt), Bram Remans (EVV Echt), Storm Verstappen (EVV Echt), Jip Vergoossen (EVV Echt), Samuel Mutiri Ndagi (EVV Echt), Jeremy Rube (SV Poortugaal), Lennie Paul Smits (SV Poortugaal), Raelson Gomes Landim (SV Poortugaal), Nino Voorn (SV Poortugaal), Samuel Hooi (SV Poortugaal), Yur Snoek (SV Poortugaal), Semmy Wessel (SV Poortugaal), Tyron Martis (SV Poortugaal); and for the Jong sides Rens Hut, Leon Opdam, Donovan Vijent, Joyano Levant (Jong Almere), Duncan Lindhout, Joshua Bogerd, Santi Laguna Burgos, Wax Janssen, Brent Leerdam, Kenji Sallent (Jong Sparta), whose positions are also a CMF placeholder.",
+    "Nationality is Netherlands as a placeholder where ESPN gives none (e.g. Demin Roumen, Bob Vankan, Qrushinco Rosina) and for Sint Maarten (not in nations.csv: Sergio Hughes). VV Zwaluwen additions: nationality Netherlands except Kevin Juliana (Curaçao) is assumed; Delano à Cohen's position is a CMF placeholder. Marco Jalink, listed by voetbal.com without date or position, was left out as unconfirmed as a player.",
+    "VV GOES: ESPN's 'Jeremie Noah' is the database's 'Jeremie Noa' and was not added again. Jong Almere/Jong Sparta squads are the earlier Soccerway 2026-27 research; the checker found most of them already in the database at the parent clubs, so import will move them."
+  ],
+  "leagues": [
+    {
+      "league": "VriendenLoterij Eredivisie",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eredivisie",
+        "https://soccer365.ru/competitions/596/"
+      ],
+      "line_up": [
+        {
+          "club": "ADO Den Haag",
+          "db_id": 7449,
+          "from": "Keuken Kampioen Divisie (promoted 2025/26)"
+        },
+        {
+          "club": "AFC Ajax",
+          "db_id": 16
+        },
+        {
+          "club": "AZ Alkmaar",
+          "db_id": 84
+        },
+        {
+          "club": "Excelsior Rotterdam",
+          "db_id": 115
+        },
+        {
+          "club": "FC Groningen",
+          "db_id": 85
+        },
+        {
+          "club": "FC Twente",
+          "db_id": 89
+        },
+        {
+          "club": "FC Utrecht",
+          "db_id": 90
+        },
+        {
+          "club": "Feyenoord Rotterdam",
+          "db_id": 17
+        },
+        {
+          "club": "Fortuna Sittard",
+          "db_id": 116
+        },
+        {
+          "club": "Go Ahead Eagles",
+          "db_id": 117
+        },
+        {
+          "club": "N.E.C. Nijmegen",
+          "db_id": 88
+        },
+        {
+          "club": "PEC Zwolle",
+          "db_id": 92
+        },
+        {
+          "club": "PSV",
+          "db_id": 18
+        },
+        {
+          "club": "SC Cambuur",
+          "db_id": 7452,
+          "from": "Keuken Kampioen Divisie (promoted 2025/26)"
+        },
+        {
+          "club": "Sparta Rotterdam",
+          "db_id": 119
+        },
+        {
+          "club": "Telstar",
+          "db_id": 120
+        },
+        {
+          "club": "Willem II",
+          "db_id": 375,
+          "from": "Keuken Kampioen Divisie (promoted 2025/26)"
+        },
+        {
+          "club": "sc Heerenveen",
+          "db_id": 86
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Keuken Kampioen Divisie",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Eerste_Divisie",
+        "https://soccer365.ru/competitions/595/"
+      ],
+      "line_up": [
+        {
+          "club": "Almere City FC",
+          "db_id": 6882
+        },
+        {
+          "club": "De Graafschap",
+          "db_id": 342
+        },
+        {
+          "club": "FC Den Bosch",
+          "db_id": 347
+        },
+        {
+          "club": "FC Dordrecht",
+          "db_id": 343
+        },
+        {
+          "club": "FC Eindhoven",
+          "db_id": 344
+        },
+        {
+          "club": "FC Emmen",
+          "db_id": 345
+        },
+        {
+          "club": "FC Volendam",
+          "db_id": 91,
+          "from": "Eredivisie (relegated 2025/26)"
+        },
+        {
+          "club": "Helmond Sport",
+          "db_id": 354
+        },
+        {
+          "club": "Heracles Almelo",
+          "db_id": 118,
+          "from": "Eredivisie (relegated 2025/26)"
+        },
+        {
+          "club": "Jong AZ",
+          "db_id": 7615
+        },
+        {
+          "club": "Jong Ajax",
+          "db_id": 7616
+        },
+        {
+          "club": "Jong FC Utrecht",
+          "db_id": 7617
+        },
+        {
+          "club": "Jong PSV",
+          "db_id": 7618
+        },
+        {
+          "club": "MVV Maastricht",
+          "db_id": 361
+        },
+        {
+          "club": "NAC Breda",
+          "db_id": 87,
+          "from": "Eredivisie (relegated 2025/26)"
+        },
+        {
+          "club": "RKC Waalwijk",
+          "db_id": 366
+        },
+        {
+          "club": "Roda JC Kerkrade",
+          "db_id": 370
+        },
+        {
+          "club": "TOP Oss",
+          "db_id": 372
+        },
+        {
+          "club": "VVV-Venlo",
+          "db_id": 373
+        },
+        {
+          "club": "Vitesse Arnhem",
+          "db_id": 374
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Dutch Tweede Divisie",
+      "level": 3,
+      "real_clubs": 18,
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+        "https://nl.wikipedia.org/wiki/Tweede_divisie_2026/27",
+        "https://soccer365.ru/competitions/1322/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC",
+          "db_id": 7450
+        },
+        {
+          "club": "BVV Barendrecht",
+          "db_id": 3373
+        },
+        {
+          "club": "De Treffers",
+          "db_id": 3374
+        },
+        {
+          "club": "GVVV",
+          "db_id": 3382
+        },
+        {
+          "club": "HHC Hardenberg",
+          "db_id": 7096
+        },
+        {
+          "club": "HSV Hoek",
+          "db_id": 3383
+        },
+        {
+          "club": "KVV Quick Boys",
+          "db_id": 364
+        },
+        {
+          "club": "Koninklijke HFC",
+          "db_id": 349
+        },
+        {
+          "club": "RKAV Volendam",
+          "db_id": 481
+        },
+        {
+          "club": "Rijnsburgse Boys",
+          "db_id": 3387
+        },
+        {
+          "club": "SV Kozakken Boys",
+          "db_id": 3386
+        },
+        {
+          "club": "SV Spakenburg",
+          "db_id": 3389
+        },
+        {
+          "club": "VV IJsselmeervogels",
+          "db_id": 357
+        },
+        {
+          "club": "VV Katwijk",
+          "db_id": 360
+        },
+        {
+          "club": "VV Kloetinge",
+          "db_id": 3385,
+          "from": "Dutch Derde Divisie B (champions 2025/26)"
+        },
+        {
+          "club": "ROHDA Raalte",
+          "db_id": 7103,
+          "from": "Dutch Derde Divisie A (champions 2025/26)"
+        },
+        {
+          "club": "Jong Almere City FC",
+          "db_id": null,
+          "from": "new reserve side"
+        },
+        {
+          "club": "Jong Sparta Rotterdam",
+          "db_id": null,
+          "from": "new reserve side"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "ACV",
+          "db_id": 3371,
+          "to_league": "Dutch Derde Divisie A",
+          "why": "relegated, plays in Derde Divisie A 2026/27 (KNVB indeling)"
+        },
+        {
+          "club": "Excelsior Maassluis",
+          "db_id": 3380,
+          "to_league": "Dutch Derde Divisie B",
+          "why": "relegated, plays in Derde Divisie B 2026/27 (KNVB indeling)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Jong Almere City FC",
+          "short_name": "Jong Almere",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.soccerway.com/team/jong-almere-city-fc/WvtVUUns"
+          ],
+          "players": [
+            {
+              "name": "Malcolm Mateyo",
+              "birth_date": "2005-01-26",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/mateyo-malcolm/U7CKJdGh/"
+              ]
+            },
+            {
+              "name": "Kevin Pool",
+              "birth_date": "2007-08-22",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/pool-kevin/rsPnBIL5/"
+              ]
+            },
+            {
+              "name": "Jesper van der Mark",
+              "birth_date": "2004-06-29",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/van-der-mark-jesper/z7nQlRQJ/"
+              ]
+            },
+            {
+              "name": "Sami Abdulmahmoud",
+              "birth_date": "2006-03-25",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/abdulmahmoud-sami/zm4ynVxp/"
+              ]
+            },
+            {
+              "name": "Donte Apinsa",
+              "birth_date": "2005-01-07",
+              "nationality": "Suriname",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/apinsa-donte/M7I5BoH7/"
+              ]
+            },
+            {
+              "name": "Christian Bos",
+              "birth_date": "2005-01-27",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/bos-christian/Uos6bIu2/"
+              ]
+            },
+            {
+              "name": "Ingmar Mulder",
+              "birth_date": "2005-01-23",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/mulder-ingmar/25QEmImS/"
+              ]
+            },
+            {
+              "name": "Bas Pennock",
+              "birth_date": "2004-05-04",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/pennock-bas/xpGBEbwN/"
+              ]
+            },
+            {
+              "name": "Mauro Smit",
+              "birth_date": "2005-05-30",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/smit-mauro/2iTgY5pS/"
+              ]
+            },
+            {
+              "name": "Joey de Ruijter",
+              "birth_date": "2006-02-15",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/de-ruijter-joey/A77fTBxS/"
+              ]
+            },
+            {
+              "name": "Jereno van Gom",
+              "birth_date": "2005-05-28",
+              "nationality": "Suriname",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/van-gom-jereno/8thcD5Wt/"
+              ]
+            },
+            {
+              "name": "Job Kalisvaart",
+              "birth_date": "2004-06-10",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/kalisvaart-job/6mba23Ph/"
+              ]
+            },
+            {
+              "name": "Lev Lenssen",
+              "birth_date": "2005-07-12",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/lenssen-lev/rXTjDlhf/"
+              ]
+            },
+            {
+              "name": "Ese Obasuyi",
+              "birth_date": "2007-12-06",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/obasuyi-ese/lrQFPw9T/"
+              ]
+            },
+            {
+              "name": "Sten Teunissen",
+              "birth_date": "2005-06-13",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/teunissen-sten/l03lZq7P/"
+              ]
+            },
+            {
+              "name": "Jay de Longte",
+              "birth_date": "2007-05-30",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/de-longte-jay/z3UrNuYP/"
+              ]
+            },
+            {
+              "name": "Olivier de Nijs",
+              "birth_date": "2004-11-09",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/de-nijs-olivier/zP7M5hws/"
+              ]
+            },
+            {
+              "name": "Quentin van Beekveld",
+              "birth_date": "2005-10-12",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/van-beekveld-quentin/QNqOB7t9/"
+              ]
+            },
+            {
+              "name": "Aymane Bais",
+              "birth_date": "2005-12-26",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/bais-aymane/fNNmyOyJ/"
+              ]
+            },
+            {
+              "name": "Yoram Boerhout",
+              "birth_date": "2005-04-05",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/boerhout-yoram/zPfFhIeF/"
+              ]
+            },
+            {
+              "name": "Marley Dors",
+              "birth_date": "2005-06-11",
+              "nationality": "Suriname",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/dors-marley/A565uJam/"
+              ]
+            },
+            {
+              "name": "Xavi Dors",
+              "birth_date": "2007-09-27",
+              "nationality": "Suriname",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/dors-xavi/G2HidkiD/"
+              ]
+            },
+            {
+              "name": "Immanuel Ghogli",
+              "birth_date": "2005-08-14",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/ghogli-immanuel/02yXesak/"
+              ]
+            },
+            {
+              "name": "Sebastian Hagedoorn",
+              "birth_date": "2004-11-30",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/hagedoorn-sebastian/KjGhuEID/"
+              ]
+            },
+            {
+              "name": "Bas Huisman",
+              "birth_date": "2005-05-09",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/huisman-bas/2s4144fa/"
+              ]
+            },
+            {
+              "name": "Rens Hut",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-almere-city-fc/WvtVUUns",
+                "https://www.flashscore.com/player/hut-rens/ShyTZw0j/"
+              ]
+            },
+            {
+              "name": "Leon Opdam",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-almere-city-fc/WvtVUUns",
+                "https://www.flashscore.com/player/opdam-leon/YXSCHs64/"
+              ]
+            },
+            {
+              "name": "Donovan Vijent",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-almere-city-fc/WvtVUUns",
+                "https://www.flashscore.com/player/vijent-donovan/lSm0PHGs/"
+              ]
+            },
+            {
+              "name": "Joyano Levant",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-almere-city-fc/WvtVUUns",
+                "https://www.flashscore.com/player/levant-joyano/Uws7JbL5/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Jong Sparta Rotterdam",
+          "short_name": "Jong Sparta",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD"
+          ],
+          "players": [
+            {
+              "name": "Ivar Geneugelijk",
+              "birth_date": "2005-01-20",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/geneugelijk-ivar/fgrXvQat/"
+              ]
+            },
+            {
+              "name": "Thaliro Hitipeuw",
+              "birth_date": "2008-09-11",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/hitipeuw-thaliro/ptWbcklK/"
+              ]
+            },
+            {
+              "name": "Pascal Kuiper",
+              "birth_date": "2004-03-17",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/kuiper-pascal/CbpgJDwT/"
+              ]
+            },
+            {
+              "name": "Rik Suur",
+              "birth_date": "2006-11-14",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/suur-rik/l6YR2g87/"
+              ]
+            },
+            {
+              "name": "Thijs Verbaan",
+              "birth_date": "2007-02-06",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://nl.soccerway.com/speler/verbaan-thijs/dS7wtsQH/"
+              ]
+            },
+            {
+              "name": "Timo Borrie",
+              "birth_date": "2006-05-12",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/borrie-timo/SjpJ4Fwe/"
+              ]
+            },
+            {
+              "name": "Justice Esser",
+              "birth_date": "2007-03-29",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/esser-justice/Ya1YGEAr/"
+              ]
+            },
+            {
+              "name": "Sven Fransen",
+              "birth_date": "2008-02-17",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/fransen-sven/ni9O1Tnl/"
+              ]
+            },
+            {
+              "name": "Djomar Giersthove",
+              "birth_date": "2005-03-05",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/giersthove-djomar/Usm2O2F8/"
+              ]
+            },
+            {
+              "name": "Diyae Jermoumi",
+              "birth_date": "2004-07-19",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/jermoumi-diyae-eddie/0SpztHdC/"
+              ]
+            },
+            {
+              "name": "Giannino Vianello",
+              "birth_date": "2007-06-10",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/vianello-giannino/ChZPX2QC/"
+              ]
+            },
+            {
+              "name": "Max de Ligt",
+              "birth_date": "2004-07-20",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://nl.soccerway.com/speler/de-ligt-max/SbzToiq9/"
+              ]
+            },
+            {
+              "name": "Eldon Esievo",
+              "birth_date": "2009-08-05",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/esievo-eldon/Eivv0jCG/"
+              ]
+            },
+            {
+              "name": "Dylan Groenenboom",
+              "birth_date": "2009-05-30",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/groenenboom-dylan/numN3YCi/"
+              ]
+            },
+            {
+              "name": "Jason Inocencio",
+              "birth_date": "2008-02-21",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/inocencio-jason/MHoGQ37D/"
+              ]
+            },
+            {
+              "name": "Sabri Marfouk",
+              "birth_date": "2008-12-13",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/marfouk-sabri/nPG7y58j/"
+              ]
+            },
+            {
+              "name": "Liam Oetoehganal",
+              "birth_date": "2004-05-04",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/oetoehganal-liam/lIrHrx14/"
+              ]
+            },
+            {
+              "name": "Mohamed Oukhattou",
+              "birth_date": "2005-01-22",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/oukhattou-mohamed/hUk7heea/"
+              ]
+            },
+            {
+              "name": "Noah Sandvliet",
+              "birth_date": "2007-06-01",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/speler/sandvliet-noah/vue9YSxc/"
+              ]
+            },
+            {
+              "name": "Gustav Arcos",
+              "birth_date": "2006-12-06",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/arcos-gustav/xE7P8phT/"
+              ]
+            },
+            {
+              "name": "Shedrach Ebite",
+              "birth_date": "2006-01-29",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/ebite-shedrach/fT8ueNTt/"
+              ]
+            },
+            {
+              "name": "Moreno Gompel",
+              "birth_date": "2007-11-16",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/gompel-moreno/YTbfN71c/"
+              ]
+            },
+            {
+              "name": "Viggo Guit",
+              "birth_date": "2007-08-13",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/guit-viggo/SlegpuMF/"
+              ]
+            },
+            {
+              "name": "Daniel Hanzen",
+              "birth_date": "2006-04-01",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/hanzen-daniel/C6bGMWU1/"
+              ]
+            },
+            {
+              "name": "Luc Nieuwenhuijs",
+              "birth_date": "2007-03-01",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/nieuwenhuijs-luc/bRMnHR7M/"
+              ]
+            },
+            {
+              "name": "Jaydion Polonius",
+              "birth_date": "2008-09-05",
+              "nationality": "Curaçao",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/polonius-jaydion/xfVHqzp4/"
+              ]
+            },
+            {
+              "name": "Marlon Silva Neves",
+              "birth_date": "2008-07-16",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://nl.soccerway.com/speler/neves-marlon-silva/C62JPyG5/"
+              ]
+            },
+            {
+              "name": "Duncan Lindhout",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/lindhout-duncan/S8Z8MbxB/"
+              ]
+            },
+            {
+              "name": "Joshua Bogerd",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/bogerd-joshua/E5LWhsLM/"
+              ]
+            },
+            {
+              "name": "Santi Laguna Burgos",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/laguna-burgos-santi/Em4KSaI7/"
+              ]
+            },
+            {
+              "name": "Wax Janssen",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/jenssen-wax/OIyMv4A7/"
+              ]
+            },
+            {
+              "name": "Brent Leerdam",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/leerdam-brent/tvfQFNuC/"
+              ]
+            },
+            {
+              "name": "Kenji Sallent",
+              "birth_date": "2006",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://nl.soccerway.com/team/jong-sparta-rotterdam/z3u6UttD",
+                "https://www.flashscore.com/player/sallent-kenji/QyPe0lt2/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Dutch Derde Divisie A",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+        "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+        "https://soccer365.ru/competitions/597/"
+      ],
+      "line_up": [
+        {
+          "club": "ACV",
+          "db_id": 3371,
+          "from": "Dutch Tweede Divisie"
+        },
+        {
+          "club": "ADO '20",
+          "db_id": 7088
+        },
+        {
+          "club": "DVS '33 Ermelo",
+          "db_id": 4242
+        },
+        {
+          "club": "Excelsior '31",
+          "db_id": 7097
+        },
+        {
+          "club": "Harkemase Boys",
+          "db_id": 7087
+        },
+        {
+          "club": "SC Genemuiden",
+          "db_id": 3388
+        },
+        {
+          "club": "SV TEC",
+          "db_id": 4247
+        },
+        {
+          "club": "Sportlust '46",
+          "db_id": 4241
+        },
+        {
+          "club": "USV Hercules",
+          "db_id": 4237
+        },
+        {
+          "club": "VV DOVO",
+          "db_id": 3375
+        },
+        {
+          "club": "VV Eemdijk",
+          "db_id": 4246
+        },
+        {
+          "club": "VV Hoogeveen",
+          "db_id": 7091
+        },
+        {
+          "club": "VV Scherpenzeel",
+          "db_id": 4249
+        },
+        {
+          "club": "VV Sparta Nijkerk",
+          "db_id": 7086
+        },
+        {
+          "club": "VV Staphorst",
+          "db_id": 4240
+        },
+        {
+          "club": "HVV Hollandia",
+          "db_id": null,
+          "from": "Vierde Divisie A (promoted via play-offs)"
+        },
+        {
+          "club": "VPV Purmersteijn",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        },
+        {
+          "club": "SVZW Wierden",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "ROHDA Raalte",
+          "db_id": 7103,
+          "to_league": "Dutch Tweede Divisie",
+          "why": "promoted"
+        },
+        {
+          "club": "HSC '21",
+          "db_id": 3384,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie D (not in the database)"
+        },
+        {
+          "club": "SV Huizen",
+          "db_id": 355,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie A (not in the database)"
+        },
+        {
+          "club": "SV Urk",
+          "db_id": 3391,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie D (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "HVV Hollandia",
+          "short_name": "Hollandia",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/133006",
+            "https://www.streekomroepwestfriesland.nl/hollandia-start-derde-divisie-met-nederlaag/"
+          ],
+          "players": [
+            {
+              "name": "Quinten Bob Koning",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125649"
+              ]
+            },
+            {
+              "name": "Shaquille Eendracht",
+              "birth_date": "2002-01-24",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/310438"
+              ]
+            },
+            {
+              "name": "Pieter Mulder",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136815"
+              ]
+            },
+            {
+              "name": "Mees Manshanden",
+              "birth_date": "2004-10-29",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125653",
+                "https://www.flashscore.com/player/manshanden-mees/Y1Y3XW2T/"
+              ]
+            },
+            {
+              "name": "Tyrese Gemert",
+              "birth_date": "2001-09-23",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/324241"
+              ]
+            },
+            {
+              "name": "Sem Perez Mutsaers",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125662"
+              ]
+            },
+            {
+              "name": "Encho Margaritha",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125658"
+              ]
+            },
+            {
+              "name": "Jeddy Halman",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3138833",
+                "https://www.flashscore.com/player/halman-jeddy/6cZcDyOG/"
+              ]
+            },
+            {
+              "name": "Milan Schipper",
+              "birth_date": "2004-07-31",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125648",
+                "https://www.flashscore.com/player/schipper-milan/Svj7kQuC/"
+              ]
+            },
+            {
+              "name": "Lars Mettivier Meijer",
+              "birth_date": "2004-07-17",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125652",
+                "https://www.flashscore.com/player/mettivier-meijer-lars/MRnJV7YA/"
+              ]
+            },
+            {
+              "name": "Sem Biezen",
+              "birth_date": "2001-06-02",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125656",
+                "https://www.flashscore.com/player/biezen-sem/CKoRNJRH/"
+              ]
+            },
+            {
+              "name": "Nick Bot",
+              "birth_date": "2002-01-10",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125657",
+                "https://www.flashscore.com/player/bot-nick/pd04dYhd/"
+              ]
+            },
+            {
+              "name": "Storm van der Laan",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136885"
+              ]
+            },
+            {
+              "name": "Lotfi Chmourra",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3138834"
+              ]
+            },
+            {
+              "name": "Lars Weistra",
+              "birth_date": "1994-07-23",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/282634"
+              ]
+            },
+            {
+              "name": "Souvian Nelson",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136924"
+              ]
+            },
+            {
+              "name": "Saro Bulterman",
+              "birth_date": "2007-08-09",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136922",
+                "https://www.flashscore.com/player/bulterman-saro/QauzhaHL/"
+              ]
+            },
+            {
+              "name": "Douwe Leenders",
+              "birth_date": "2000-07-06",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125655",
+                "https://www.flashscore.com/player/leenders-douwe/dtDBE4HO/"
+              ]
+            },
+            {
+              "name": "Bart Spil",
+              "birth_date": "1991-06-04",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125661",
+                "https://www.flashscore.com/player/spil-bart/zacSZopd/"
+              ]
+            },
+            {
+              "name": "Seizaar Atroshy",
+              "birth_date": "2004-08-25",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125663",
+                "https://www.flashscore.com/player/atroshy-seizaar/pAJA46WI/"
+              ]
+            },
+            {
+              "name": "Joey Lieshout",
+              "birth_date": "1999-04-04",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/306474"
+              ]
+            },
+            {
+              "name": "Jesse Koeman",
+              "birth_date": "2004-03-23",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125659",
+                "https://www.flashscore.com/player/koeman-jesse/hfNak1Ui/"
+              ]
+            },
+            {
+              "name": "Freek Vrenegoor",
+              "birth_date": "1998-11-30",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125654",
+                "https://www.flashscore.com/player/vrenegoor-freek/E9D4XXuf/"
+              ]
+            },
+            {
+              "name": "Niels Koster",
+              "birth_date": "2002-09-09",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3125651",
+                "https://www.flashscore.com/player/koster-niels/ljrWAX7k/"
+              ]
+            },
+            {
+              "name": "Jerven Devid",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136886"
+              ]
+            },
+            {
+              "name": "Danilo van der Woude",
+              "birth_date": "2004-09-12",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133006",
+                "https://www.espn.com/soccer/player/_/id/3136923",
+                "https://www.flashscore.com/player/van-der-woude-danilo/EqtLK8OG/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "VPV Purmersteijn",
+          "short_name": "Purmersteijn",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/132998"
+          ],
+          "players": [
+            {
+              "name": "Dirk Bakker",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136719"
+              ]
+            },
+            {
+              "name": "Gijs van Schouten",
+              "birth_date": "2003-12-12",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/308978"
+              ]
+            },
+            {
+              "name": "Senne Breman",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136717"
+              ]
+            },
+            {
+              "name": "Timo Polman",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125721"
+              ]
+            },
+            {
+              "name": "Román Castelo da Silva",
+              "birth_date": "2003-07-08",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136716",
+                "https://www.flashscore.com/player/castelo-da-silva-roman/IwjziX4C/"
+              ]
+            },
+            {
+              "name": "Denzel Inyamah",
+              "birth_date": "2002-06-15",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125644",
+                "https://www.flashscore.com/player/inyamah-denzel/CEOQEhfA/"
+              ]
+            },
+            {
+              "name": "Amadou van Leeuwen",
+              "birth_date": "2002-09-12",
+              "nationality": "Mali",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/411503"
+              ]
+            },
+            {
+              "name": "Hjalmar Oomens",
+              "birth_date": "1998-10-23",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/352640"
+              ]
+            },
+            {
+              "name": "Vincenzo Schep",
+              "birth_date": "1999-11-25",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/330279"
+              ]
+            },
+            {
+              "name": "Thomas Schaap",
+              "birth_date": "1999-04-14",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/395121"
+              ]
+            },
+            {
+              "name": "Dennis Jansen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136740"
+              ]
+            },
+            {
+              "name": "Dinaritchel Helder",
+              "birth_date": "2004-09-15",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136741",
+                "https://www.flashscore.com/player/helder-dinaritchel/UkcR3z0U/"
+              ]
+            },
+            {
+              "name": "Senna den Dunnen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125718"
+              ]
+            },
+            {
+              "name": "Guiliano With",
+              "birth_date": "1999-08-24",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125134",
+                "https://www.flashscore.com/player/with-guiliano/A55tgEek/"
+              ]
+            },
+            {
+              "name": "Daniel van Son",
+              "birth_date": "1994-02-14",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/207373"
+              ]
+            },
+            {
+              "name": "Milan Eliasar",
+              "birth_date": "2001-03-01",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/338075"
+              ]
+            },
+            {
+              "name": "Jessy Lobbes",
+              "birth_date": "2004-01-01",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/400702"
+              ]
+            },
+            {
+              "name": "Sanin Čaušević",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136718"
+              ]
+            },
+            {
+              "name": "Danyl Plasmeijer",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/298546",
+                "https://www.flashscore.com/player/plasmeijer-danyl/MHK9M8A9/"
+              ]
+            },
+            {
+              "name": "Dylan van Os",
+              "birth_date": "2003-05-23",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3136742",
+                "https://www.flashscore.com/player/os-dylan-van/OrifXV7M/"
+              ]
+            },
+            {
+              "name": "Mylan Polman",
+              "birth_date": "1998-10-14",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125713",
+                "https://www.flashscore.com/player/polman-mylan/GQ9eXNCp/"
+              ]
+            },
+            {
+              "name": "Lennart Tol",
+              "birth_date": "2001-05-04",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/352792"
+              ]
+            },
+            {
+              "name": "Niels Kwakman",
+              "birth_date": "2006-10-12",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125207",
+                "https://www.flashscore.com/player/kwakman-niels/bk3ORMDP/"
+              ]
+            },
+            {
+              "name": "Omar Nait Aicha",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132998",
+                "https://www.espn.com/soccer/player/_/id/3125705"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SVZW Wierden",
+          "short_name": "SVZW",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/133002"
+          ],
+          "players": [
+            {
+              "name": "Chiel Pape",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3138223"
+              ]
+            },
+            {
+              "name": "Julian Bakker",
+              "birth_date": "1997-08-02",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/320858"
+              ]
+            },
+            {
+              "name": "Stan Voortman",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137127"
+              ]
+            },
+            {
+              "name": "Thom te Vaanholt",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137035"
+              ]
+            },
+            {
+              "name": "Jesper Derks",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137034"
+              ]
+            },
+            {
+              "name": "Lucas van Beek",
+              "birth_date": "2000-10-07",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/298587"
+              ]
+            },
+            {
+              "name": "Aron Pouls",
+              "birth_date": "1997-09-27",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137123",
+                "https://www.flashscore.com/player/pouls-aron/WSYTqsZO/"
+              ]
+            },
+            {
+              "name": "Robin de Jong",
+              "birth_date": "1996-01-13",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/239358",
+                "https://www.flashscore.com/player/de-jong-robin/b1KiZb8k/"
+              ]
+            },
+            {
+              "name": "Joost Veurink",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137134"
+              ]
+            },
+            {
+              "name": "Marciano Stulen",
+              "birth_date": "2000-02-25",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137126",
+                "https://www.flashscore.com/player/stulen-marciano/nmJxlf56/"
+              ]
+            },
+            {
+              "name": "Derian Reinders",
+              "birth_date": "1996-01-30",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 188,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/223770"
+              ]
+            },
+            {
+              "name": "Alen Ramić",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137133"
+              ]
+            },
+            {
+              "name": "Stefan Maat",
+              "birth_date": "2000-10-15",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/298590"
+              ]
+            },
+            {
+              "name": "Jasper Veltkamp",
+              "birth_date": "1999-03-18",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/298581"
+              ]
+            },
+            {
+              "name": "Milan Pierik",
+              "birth_date": "2005-06-16",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137130",
+                "https://www.flashscore.com/player/pierik-milan/vFgcoVaD/"
+              ]
+            },
+            {
+              "name": "Maarten Jansen",
+              "birth_date": "1993-06-27",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3125795",
+                "https://www.flashscore.com/player/jansen-maarten/U53XxxlT/"
+              ]
+            },
+            {
+              "name": "Yessin Maskoul",
+              "birth_date": "1993-12-02",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3125805",
+                "https://www.flashscore.com/player/maskoul-yessin/QDXDOWsi/"
+              ]
+            },
+            {
+              "name": "Thijs Hindriks",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137135"
+              ]
+            },
+            {
+              "name": "Senna Silva van der Veen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137132"
+              ]
+            },
+            {
+              "name": "Lars van Putten",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137125"
+              ]
+            },
+            {
+              "name": "Jasper Groothuis",
+              "birth_date": "1996-07-18",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/298588"
+              ]
+            },
+            {
+              "name": "Luuk Kuiper",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137131"
+              ]
+            },
+            {
+              "name": "Kjell Huisman",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/133002",
+                "https://www.espn.com/soccer/player/_/id/3137124"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Dutch Derde Divisie B",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+        "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+        "https://soccer365.ru/competitions/597/"
+      ],
+      "line_up": [
+        {
+          "club": "Blauw Geel '38",
+          "db_id": 4238
+        },
+        {
+          "club": "FC Lisse",
+          "db_id": 348
+        },
+        {
+          "club": "FC Rijnvogels",
+          "db_id": 4239
+        },
+        {
+          "club": "RBC",
+          "db_id": 365
+        },
+        {
+          "club": "RKSV Groene Ster",
+          "db_id": 7095
+        },
+        {
+          "club": "TOGB",
+          "db_id": 4243
+        },
+        {
+          "club": "UDI '19",
+          "db_id": 7089
+        },
+        {
+          "club": "VV GOES",
+          "db_id": 4245
+        },
+        {
+          "club": "VV Gemert",
+          "db_id": 3381
+        },
+        {
+          "club": "VV Noordwijk",
+          "db_id": 362
+        },
+        {
+          "club": "VV UNA",
+          "db_id": 7090
+        },
+        {
+          "club": "VV Zwaluwen",
+          "db_id": 4248
+        },
+        {
+          "club": "VVSB",
+          "db_id": 7104
+        },
+        {
+          "club": "Excelsior Maassluis",
+          "db_id": 3380,
+          "from": "Dutch Tweede Divisie"
+        },
+        {
+          "club": "Achilles Veen",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        },
+        {
+          "club": "VV Dongen",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        },
+        {
+          "club": "EVV Echt",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        },
+        {
+          "club": "SV Poortugaal",
+          "db_id": null,
+          "from": "Vierde Divisie"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "VV Kloetinge",
+          "db_id": 3385,
+          "to_league": "Dutch Tweede Divisie",
+          "why": "promoted"
+        },
+        {
+          "club": "ASWH",
+          "db_id": 3372,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie B (not in the database)"
+        },
+        {
+          "club": "SV Meerssen",
+          "db_id": 3390,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie C (not in the database)"
+        },
+        {
+          "club": "SVV Scheveningen",
+          "db_id": 371,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie B (not in the database)"
+        },
+        {
+          "club": "SteDoCo",
+          "db_id": 4244,
+          "to_league": null,
+          "why": "relegated to the Vierde Divisie C (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Achilles Veen",
+          "short_name": "Achilles Veen",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/18379"
+          ],
+          "players": [
+            {
+              "name": "Luuk Brand",
+              "birth_date": "2000-03-04",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/277857"
+              ]
+            },
+            {
+              "name": "Bjarne Bakker",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3136009"
+              ]
+            },
+            {
+              "name": "Jarno van der Mooren",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/334097",
+                "https://www.flashscore.com/player/van-der-mooren-jarno/YJcokNmA/"
+              ]
+            },
+            {
+              "name": "Sam Spijkers",
+              "birth_date": "2001-12-21",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/352746"
+              ]
+            },
+            {
+              "name": "Ayrton Statie",
+              "birth_date": "1994-07-22",
+              "nationality": "Curaçao",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/191313"
+              ]
+            },
+            {
+              "name": "Stephen Warmolts",
+              "birth_date": "1994-04-10",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/190984"
+              ]
+            },
+            {
+              "name": "Tim van Broekhoven",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3125375"
+              ]
+            },
+            {
+              "name": "Nando Huibers",
+              "birth_date": "2005-12-17",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/395317"
+              ]
+            },
+            {
+              "name": "Moreno Rutten",
+              "birth_date": "1993-04-28",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/177031"
+              ]
+            },
+            {
+              "name": "Sky van Dongen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3136011"
+              ]
+            },
+            {
+              "name": "Nikki Baggerman",
+              "birth_date": "1997-10-17",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/241185"
+              ]
+            },
+            {
+              "name": "Rob Keuken",
+              "birth_date": "1999-11-27",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/281528"
+              ]
+            },
+            {
+              "name": "Phillipe van Arnhem",
+              "birth_date": "1996-08-24",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/207375"
+              ]
+            },
+            {
+              "name": "Fabian Korporaal",
+              "birth_date": "1997-12-19",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/281161"
+              ]
+            },
+            {
+              "name": "Kevin Vermeulen",
+              "birth_date": "1990-11-20",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/188404"
+              ]
+            },
+            {
+              "name": "Tijn Dikken",
+              "birth_date": "2004-03-03",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3136064",
+                "https://www.flashscore.com/player/dikken-tijn/no6VKHmG/"
+              ]
+            },
+            {
+              "name": "Melle Mandemakers",
+              "birth_date": "1998-07-01",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/298422"
+              ]
+            },
+            {
+              "name": "Willem Timmermans",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3125374"
+              ]
+            },
+            {
+              "name": "Mike Lakerveld",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3136065"
+              ]
+            },
+            {
+              "name": "Jochem Scheij",
+              "birth_date": "2002-02-12",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/324635"
+              ]
+            },
+            {
+              "name": "Pim Goossens",
+              "birth_date": "1997-04-07",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3125379",
+                "https://www.flashscore.com/player/goossens-pim/tE6z2Zr3/"
+              ]
+            },
+            {
+              "name": "Nigel de Weerd",
+              "birth_date": "2003-04-20",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/375660"
+              ]
+            },
+            {
+              "name": "Rick Wels",
+              "birth_date": "2002-08-02",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/375662"
+              ]
+            },
+            {
+              "name": "Sol van de Ven",
+              "birth_date": "2004-11-10",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/319233"
+              ]
+            },
+            {
+              "name": "Kay Jansen",
+              "birth_date": "2005-06-14",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/395313"
+              ]
+            },
+            {
+              "name": "Jorg van der Maat",
+              "birth_date": "2002-01-26",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/18379",
+                "https://www.espn.com/soccer/player/_/id/3136010",
+                "https://www.flashscore.com/player/van-der-maat-jorg/861fZ7wA/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "VV Dongen",
+          "short_name": "Dongen",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/11171"
+          ],
+          "players": [
+            {
+              "name": "Senna Daver",
+              "birth_date": "2003-07-17",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/352744"
+              ]
+            },
+            {
+              "name": "Dave Millenaar",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125390"
+              ]
+            },
+            {
+              "name": "Bram de Leeuw",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3136660"
+              ]
+            },
+            {
+              "name": "Gijs Timmermans",
+              "birth_date": "2000-12-19",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/352737"
+              ]
+            },
+            {
+              "name": "Sjeffie Verhagen",
+              "birth_date": "2002-12-05",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125184",
+                "https://www.flashscore.com/player/verhagen-sjeffie/zydaVt7D/"
+              ]
+            },
+            {
+              "name": "Thomas van Zijp",
+              "birth_date": "2006-05-06",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3136727",
+                "https://www.flashscore.com/player/van-zijp-thomas/0trFqzuQ/"
+              ]
+            },
+            {
+              "name": "Vygo Verkooijen",
+              "birth_date": "2003-03-02",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3136662",
+                "https://www.flashscore.com/player/verkooijen-vygo/v926aEog/"
+              ]
+            },
+            {
+              "name": "Aidan Josephina",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3136661"
+              ]
+            },
+            {
+              "name": "Ben Holthaus",
+              "birth_date": "1998-04-12",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125391",
+                "https://www.flashscore.com/player/holthaus-ben/IquMFsbL/"
+              ]
+            },
+            {
+              "name": "Sil van de Roer",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125389",
+                "https://www.flashscore.com/player/van-de-roer-sil/6qKbHX53/"
+              ]
+            },
+            {
+              "name": "Gillyan Clemens",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/353086",
+                "https://www.flashscore.com/player/clemens-gillyan/0SSAJxNa/"
+              ]
+            },
+            {
+              "name": "Mick van Geet",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125393",
+                "https://www.flashscore.com/player/van-geet-mick/Eww1vuGD/"
+              ]
+            },
+            {
+              "name": "Najim Haddouchi",
+              "birth_date": "1997-06-09",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "height": 183,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/241525"
+              ]
+            },
+            {
+              "name": "Filip de Kort",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125384",
+                "https://www.flashscore.com/player/de-kort-filip/vqLnu1BT/"
+              ]
+            },
+            {
+              "name": "Milan Hofkens",
+              "birth_date": "2004-11-18",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125382",
+                "https://www.flashscore.com/player/hofkens-milan/K41JxxoH/"
+              ]
+            },
+            {
+              "name": "Luc Braams",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125387",
+                "https://www.flashscore.com/player/braams-luc/QuL7ji8F/"
+              ]
+            },
+            {
+              "name": "Rick Mulder",
+              "birth_date": "1996-12-07",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/224041"
+              ]
+            },
+            {
+              "name": "Robert Mutzers",
+              "birth_date": "1993-04-06",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/246133"
+              ]
+            },
+            {
+              "name": "Alhaji Bangura",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125381",
+                "https://www.flashscore.com/player/bangura-alhaji/ngz7YUXG/"
+              ]
+            },
+            {
+              "name": "Jaivy Lourens",
+              "birth_date": "2004-09-07",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3136728",
+                "https://www.flashscore.com/player/lourens-jaivy/KdovWku7/"
+              ]
+            },
+            {
+              "name": "Gildo João Antonio Neto",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125392"
+              ]
+            },
+            {
+              "name": "Mart van Bree",
+              "birth_date": "1996-07-20",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/246425"
+              ]
+            },
+            {
+              "name": "Teun de Leeuw",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125396",
+                "https://www.flashscore.com/player/de-leeuw-teun/I507sPM0/"
+              ]
+            },
+            {
+              "name": "Brian Burgler",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/11171",
+                "https://www.espn.com/soccer/player/_/id/3125386",
+                "https://www.flashscore.com/player/burgler-brian/OGAfkdFq/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "EVV Echt",
+          "short_name": "EVV",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/7065"
+          ],
+          "players": [
+            {
+              "name": "Steff Haemers",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125239"
+              ]
+            },
+            {
+              "name": "Aram Johan Krawczyk",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137212"
+              ]
+            },
+            {
+              "name": "Demin Roumen",
+              "birth_date": "1996-05-09",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/215681"
+              ]
+            },
+            {
+              "name": "Rico Zeegers",
+              "birth_date": "2000-01-19",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/283897"
+              ]
+            },
+            {
+              "name": "Seb Loeffen",
+              "birth_date": "2004-01-18",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/378329"
+              ]
+            },
+            {
+              "name": "Koen Verheij",
+              "birth_date": "2001-03-08",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125228",
+                "https://www.flashscore.com/player/verheij-koen/KCNy3VKT/"
+              ]
+            },
+            {
+              "name": "Quinn Devoi",
+              "birth_date": "2002-04-21",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125233",
+                "https://www.flashscore.com/player/devoi-quinn/xEBCfneQ/"
+              ]
+            },
+            {
+              "name": "Sebastian van Grimbergen",
+              "birth_date": "2005-04-04",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137211",
+                "https://www.flashscore.com/player/van-grimbergen-sebastian/YTnGdt8h/"
+              ]
+            },
+            {
+              "name": "Dean Schenkhuizen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137232"
+              ]
+            },
+            {
+              "name": "Justin Verjans",
+              "birth_date": "2006-06-28",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137230",
+                "https://www.flashscore.com/player/verjans-justin/QLK2Bybm/"
+              ]
+            },
+            {
+              "name": "Mark Buijs",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3143227"
+              ]
+            },
+            {
+              "name": "Bob Vankan",
+              "birth_date": "1997-05-01",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/191984"
+              ]
+            },
+            {
+              "name": "Boris Gehlen",
+              "birth_date": "2002-01-13",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125236",
+                "https://www.flashscore.com/player/gehlen-boris/0IDbYLIs/"
+              ]
+            },
+            {
+              "name": "Max van Lierop",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3143228"
+              ]
+            },
+            {
+              "name": "Bram Remans",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137233"
+              ]
+            },
+            {
+              "name": "Storm Verstappen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137231"
+              ]
+            },
+            {
+              "name": "Ryan Vierhout",
+              "birth_date": "2005-10-28",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125235",
+                "https://www.flashscore.com/player/vierhout-ryan/0f5gIzs2/"
+              ]
+            },
+            {
+              "name": "Rik Jacobs",
+              "birth_date": "2004-03-30",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3138615",
+                "https://www.flashscore.com/player/jacobs-rik/KdRItWal/"
+              ]
+            },
+            {
+              "name": "Jip Vergoossen",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3125230",
+                "https://www.flashscore.com/player/vergoossen-jip/Gl87RvKF/"
+              ]
+            },
+            {
+              "name": "Siem van Dijck",
+              "birth_date": "1996-09-02",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3137210",
+                "https://www.flashscore.com/player/van-dijck-siem/GzhxzJBO/"
+              ]
+            },
+            {
+              "name": "Samuel Mutiri Ndagi",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/3138614",
+                "https://www.flashscore.com/player/mutiri-ndagi-samuel/nkADNVIs/"
+              ]
+            },
+            {
+              "name": "Levi Golsteijn",
+              "birth_date": "2002-06-18",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "height": 173,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/372989"
+              ]
+            },
+            {
+              "name": "Sam Krawczyk",
+              "birth_date": "2003-02-01",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "height": 188,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7065",
+                "https://www.espn.com/soccer/player/_/id/378249"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Poortugaal",
+          "short_name": "Poortugaal",
+          "sources": [
+            "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+            "https://nl.wikipedia.org/wiki/Derde_divisie_2026/27",
+            "https://www.espn.com/soccer/team/squad/_/id/131500"
+          ],
+          "players": [
+            {
+              "name": "Jesper Harmans",
+              "birth_date": "2000-03-07",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/330104"
+              ]
+            },
+            {
+              "name": "Jeremy Rube",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125701",
+                "https://www.flashscore.com/player/rube-jeremy/vJJcZlvf/"
+              ]
+            },
+            {
+              "name": "Steven Hamann",
+              "birth_date": "1999-10-03",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125696",
+                "https://www.flashscore.com/player/hamann-steven/8prvovmR/"
+              ]
+            },
+            {
+              "name": "Lennie Paul Smits",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125683"
+              ]
+            },
+            {
+              "name": "Jamie den Hartog",
+              "birth_date": "2000-07-20",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/281143"
+              ]
+            },
+            {
+              "name": "Morris de Hoog",
+              "birth_date": "2001-11-11",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125700",
+                "https://www.flashscore.com/player/de-hoog-morris/AVHcZYG0/"
+              ]
+            },
+            {
+              "name": "Baset Moshtaq",
+              "birth_date": "2001-08-18",
+              "nationality": "Afghanistan",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/325369"
+              ]
+            },
+            {
+              "name": "Raelson Gomes Landim",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3136373",
+                "https://www.flashscore.com/player/gomes-landim-raelson/8bVOeKKi/"
+              ]
+            },
+            {
+              "name": "Daan van der Harst",
+              "birth_date": "1998-12-18",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/306408"
+              ]
+            },
+            {
+              "name": "Dwaite Duurham",
+              "birth_date": "2003-10-06",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3136361",
+                "https://www.flashscore.com/player/duurham-dwaite/OhzjwIFc/"
+              ]
+            },
+            {
+              "name": "Jesse Vermaat",
+              "birth_date": "2003-08-20",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125688",
+                "https://www.flashscore.com/player/vermaat-jesse/8WWs2vEc/"
+              ]
+            },
+            {
+              "name": "Nino Voorn",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125685",
+                "https://www.flashscore.com/player/voorn-nino/r9RYUhaL/"
+              ]
+            },
+            {
+              "name": "Sven Breukhoven",
+              "birth_date": "1996-11-21",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/246511",
+                "https://www.flashscore.com/player/breukhoven-sven/dKvsmRTP/"
+              ]
+            },
+            {
+              "name": "Björn Wagenaar",
+              "birth_date": "1998-03-31",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/265702"
+              ]
+            },
+            {
+              "name": "Samuel Hooi",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125702",
+                "https://www.flashscore.com/player/hooi-samuel/KSRKeBml/"
+              ]
+            },
+            {
+              "name": "Qrushinco Rosina",
+              "birth_date": "2000-03-13",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/330121"
+              ]
+            },
+            {
+              "name": "Yur Snoek",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3136363"
+              ]
+            },
+            {
+              "name": "Bradley El Idrissi",
+              "birth_date": "1993-09-06",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/246291",
+                "https://www.flashscore.com/player/el-idrissi-bradley/E1GSMTLF/"
+              ]
+            },
+            {
+              "name": "Semmy Wessel",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125684",
+                "https://www.flashscore.com/player/wessel-semmy/YR3LmHj3/"
+              ]
+            },
+            {
+              "name": "Sergio Hughes",
+              "birth_date": "2002-04-24",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/341889"
+              ]
+            },
+            {
+              "name": "Patrick Fernand",
+              "birth_date": "1993-09-20",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3125695",
+                "https://www.flashscore.com/player/fernand-patrick/SzCMFGfA/"
+              ]
+            },
+            {
+              "name": "Jorn Ringelberg",
+              "birth_date": "2002-08-05",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/372972"
+              ]
+            },
+            {
+              "name": "Tyron Martis",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/131500",
+                "https://www.espn.com/soccer/player/_/id/3137848"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "VV GOES",
+          "sources": [
+            "https://www.espn.com/soccer/team/squad/_/id/20177"
+          ],
+          "players": [
+            {
+              "name": "Lars Bleijenberg",
+              "birth_date": "2000-07-11",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/283093"
+              ]
+            },
+            {
+              "name": "Lukas Poelman",
+              "birth_date": "2006-11-05",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125400",
+                "https://www.flashscore.com/player/poelman-lukas/b7bl3UiL/"
+              ]
+            },
+            {
+              "name": "Ufuk Kahveci",
+              "birth_date": "2003-06-19",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125402",
+                "https://www.flashscore.com/player/kahveci-ufuk/OjH0IXPT/"
+              ]
+            },
+            {
+              "name": "Dany van Dijk",
+              "birth_date": "2001-08-08",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125880",
+                "https://www.flashscore.com/player/van-dijk-dany/YZJxBomC/"
+              ]
+            },
+            {
+              "name": "Alp Aslantaş",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125409"
+              ]
+            },
+            {
+              "name": "Ivann Koreman",
+              "birth_date": "2002-05-30",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125873",
+                "https://www.flashscore.com/player/koreman-ivann/C4DjRjKD/"
+              ]
+            },
+            {
+              "name": "Ruben Haemels",
+              "birth_date": "2007-09-20",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125414",
+                "https://www.flashscore.com/player/haemels-ruben/W4rQdH6L/"
+              ]
+            },
+            {
+              "name": "Nadiem El Allouchi",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3136956"
+              ]
+            },
+            {
+              "name": "Devano Riemens",
+              "birth_date": "2003-12-15",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3136954",
+                "https://www.flashscore.com/player/riemens-devano/hxQSguK0/"
+              ]
+            },
+            {
+              "name": "Max du Puy",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3136955",
+                "https://www.flashscore.com/player/du-puy-max/juIVTayG/"
+              ]
+            },
+            {
+              "name": "Guus de Leeuw",
+              "birth_date": "1999-06-05",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125403",
+                "https://www.flashscore.com/player/de-leeuw-guus/6ZUPZajl/"
+              ]
+            },
+            {
+              "name": "Kevin van Iersel",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3136953"
+              ]
+            },
+            {
+              "name": "Gök Deniz Kahveci",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3125401"
+              ]
+            },
+            {
+              "name": "Arjan Conde Morgado",
+              "birth_date": "2001",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/20177",
+                "https://www.espn.com/soccer/player/_/id/3136952"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "VV Zwaluwen",
+          "sources": [
+            "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+          ],
+          "players": [
+            {
+              "name": "Kevin Juliana",
+              "birth_date": "2000-10-02",
+              "nationality": "Curaçao",
+              "position": "GK",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Kenny Lipman",
+              "birth_date": "1999-03-12",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Job Nijgh",
+              "birth_date": "2004-04-11",
+              "nationality": "Netherlands",
+              "position": "GK",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Etson Galong",
+              "birth_date": "1998-06-13",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Jamir Naudts",
+              "birth_date": "2001-05-13",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Rovien Ostiana",
+              "birth_date": "2002-02-14",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Djimiro Pietersz",
+              "birth_date": "2006-12-20",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Stan Rook",
+              "birth_date": "2000-11-16",
+              "nationality": "Netherlands",
+              "position": "CB",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Robbert Bot",
+              "birth_date": "2000-10-23",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Anass Essaoui",
+              "birth_date": "2006-07-22",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Mohammed Lamsiah",
+              "birth_date": "2002-05-06",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Tijmen Liebrechts",
+              "birth_date": "2006-09-20",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Khashayar Saeb",
+              "birth_date": "2001-07-20",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Jay Abbo",
+              "birth_date": "2004-05-29",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "George Daskalakis",
+              "birth_date": "2004-01-06",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Romano Filé",
+              "birth_date": "2001-12-02",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Andani Ollie",
+              "birth_date": "1999-07-24",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Danielson Vieira de Pina",
+              "birth_date": "2004-10-30",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            },
+            {
+              "name": "Delano à Cohen",
+              "birth_date": "1991-02-17",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

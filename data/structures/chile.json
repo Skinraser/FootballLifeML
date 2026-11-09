@@ -1,0 +1,306 @@
+{
+  "country": 147,
+  "name": "Chile",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-20"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-08-05"
+      }
+    ],
+    "verify": [
+      "Chile plays a calendar-year season (February to December); the 2027 season is modelled",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "chi-1",
+      "name": "Chilean First Division",
+      "source": [
+        "Chilean First Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-12",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "chi-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga de Primera: 16 clubs, double round robin, the bottom two relegated",
+        "match dates are approximate (mid-February to early December)",
+        "tiebreakers: ANFP uses goal difference, then goals scored, then a play-off for a title or an international place"
+      ]
+    },
+    {
+      "id": "chi-2",
+      "name": "Chilean First Division B",
+      "source": [
+        "Chilean First Division B"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-20",
+        "last": "2027-11-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "chi-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "chi-1",
+          "places": [
+            2,
+            7
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-12-12"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "chi-3",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Liga de Ascenso: the champion goes up directly, the next seven enter the liguilla for the second place; the runner-up has a bye to the semi-finals",
+        "APPROXIMATED: the real liguilla takes 7 clubs (2nd-8th). The catalog's largest bracket is 6 (qf1-semis1-final1, the top two seeded into the semi-finals), so places 2-7 are used",
+        "the last-placed club goes down to the Segunda División Profesional",
+        "liguilla dates are approximate"
+      ]
+    },
+    {
+      "id": "chi-3",
+      "name": "Chilean Second Division",
+      "source": [
+        "Chilean Second Division"
+      ],
+      "level": 3,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-11-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "chi-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Segunda División Profesional: in 2026 the 14 clubs were split into a northern and a southern zone with promotion and relegation play-offs; modelled here as one double round robin whose champion goes up",
+        "relegation to Tercera A is not modelled: that league isn't in the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "chi-copa",
+      "name": "Copa Chile",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-07-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-08-28",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-11"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-10-09",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-10-23"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-12-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "chi-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "chi-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "chi-3",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Copa Chile also takes amateur and Tercera División clubs through regional qualifying; only the three professional divisions in the data enter, so the first round has byes",
+        "round dates are approximate; the final is usually in December",
+        "the winner qualifies for the Copa Libertadores and the Supercopa"
+      ]
+    },
+    {
+      "id": "chi-super",
+      "name": "Supercopa de Chile",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-01-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "chi-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "chi-copa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "chi-1",
+        "place": 2
+      },
+      "verify": [
+        "played before the league season starts; the date is approximate",
+        "if one club won both, the league runner-up takes the second place"
+      ]
+    }
+  ],
+  "excluded": []
+}

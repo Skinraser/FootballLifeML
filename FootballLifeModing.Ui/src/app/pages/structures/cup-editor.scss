@@ -1,0 +1,91 @@
+:host { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+
+.chead { margin-bottom: 6px; }
+
+mat-tab-group { flex: 1; min-height: 0; }
+
+.tab { padding: 16px 4px; }
+.tab.narrow { max-width: 720px; }
+
+.line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.full { width: 100%; }
+.grow { flex: 1; min-width: 180px; }
+.small { font-size: 12px; }
+.icon { min-width: 40px; padding: 0 8px; font-size: 18px; }
+
+h3 {
+  margin: 14px 0 8px;
+  font: 700 13px var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--faint);
+}
+
+// a round as a card
+.round {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px 2px;
+  margin-bottom: 10px;
+  background: var(--panel-2);
+
+  &.final { border-color: var(--accent-line); }
+  .round-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .n { width: 24px; color: var(--accent); font: 700 18px var(--heading); }
+  .id { width: 90px; }
+  .legs { width: 150px; }
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  .league { flex: 2; min-width: 220px; }
+  .selection { flex: 2; min-width: 200px; }
+  .count { width: 110px; }
+  .at { flex: 1; min-width: 160px; }
+}
+
+.count { width: 110px; }
+
+.left-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+
+// the path to the final: a column per round, the clubs entering it above
+// a grid of three rows (who enters, the round, what follows) so every round's card lines up
+.path { display: grid; grid-auto-flow: column; grid-template-rows: auto auto auto; grid-auto-columns: minmax(170px, 220px);
+  column-gap: 12px; row-gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+.col { display: contents; }
+.add-col button { grid-row: 2; align-self: center; }
+.ins { min-height: 30px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+.enter { padding: 4px 10px; border-radius: 999px; font-size: 12px; text-align: center;
+  background: rgba(96, 165, 250, .12); border: 1px solid rgba(96, 165, 250, .4); color: #bfdbfe; }
+.rcard {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+  padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);
+  b { font-size: 20px; margin-top: 4px; }
+  .small { font-size: 12px; line-height: 1.6; }
+  .rule { height: 1px; background: var(--line); margin: 8px 0; }
+  &:hover { border-color: var(--line-strong); }
+  &.final { background: rgba(253, 224, 71, .07); border-color: rgba(253, 224, 71, .45); }
+  &.on { box-shadow: 0 0 0 2px var(--accent); }
+}
+.after { font-size: 12px; color: var(--muted); text-align: center; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.narrow { max-width: 760px; }
+.kind { margin-top: 18px; }

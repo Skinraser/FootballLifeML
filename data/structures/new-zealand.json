@@ -1,0 +1,168 @@
+{
+  "country": 166,
+  "name": "New Zealand",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-06-01",
+        "closes": "2027-07-15"
+      }
+    ],
+    "verify": [
+      "New Zealand football runs on the calendar year; the 2027 season is modelled",
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "nzl-1n",
+      "name": "Northern League",
+      "source": [
+        "New Zealand Northern League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-20",
+        "last": "2027-08-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Northern and Central Leagues are parallel regional leagues of the New Zealand National League, so both sit at level 1",
+        "the Southern League and the National League Championship that the regional leagues feed are not in the data, so there is no promotion or relegation to model; the regional leagues' own relegation to the second-tier regional divisions is likewise dropped",
+        "match days are approximate (the regional season runs roughly from March to August)"
+      ]
+    },
+    {
+      "id": "nzl-1c",
+      "name": "Central League",
+      "source": [
+        "New Zealand Central League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-20",
+        "last": "2027-08-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "parallel to the Northern League at level 1; see that league's notes",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "nzl-cc",
+      "name": "Chatham Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-04-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-06-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-07-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "nzl-1n",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "nzl-1c",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Chatham Cup is open to every affiliated club in New Zealand and starts with regional qualifying rounds; only the Northern and Central League clubs are in the data",
+        "all round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

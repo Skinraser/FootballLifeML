@@ -1,0 +1,27 @@
+{
+  "country": 137,
+  "name": "US Virgin Islands",
+  "researched": "2026-10-26",
+  "notes": [
+    "USVI football is played in the St. Croix and St. Thomas leagues, whose top sides meet in the USVI Premier League. The database has the Premier League (CAPA, 4 players) and the St. Thomas League (Laraza, New Vibes, Raymix). Current club lists and squads could not be found; nothing added.",
+    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+  ],
+  "leagues": [
+    {
+      "league": "US Virgin Islands Premier League",
+      "level": 1,
+      "real_clubs": 1,
+      "sources": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "USVIR Saint Thomas League",
+      "level": 1,
+      "real_clubs": 3,
+      "sources": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

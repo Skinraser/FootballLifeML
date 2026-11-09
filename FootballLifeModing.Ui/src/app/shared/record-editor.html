@@ -1,0 +1,116 @@
+@if (schema(); as s) {
+  <header>
+    @if (level(); as lvl) { <span class="rating big" [class]="ratingClass(lvl)">{{ lvl }}</span> }
+    <div class="who">
+      <h2>{{ values()['name'] }}</h2>
+      <span class="muted">{{ subtitle() ?? s.title }}</span>
+    </div>
+    <span class="spacer"></span>
+    @if (dirty()) { <span class="chip warn">Unsaved</span> }
+    <button matButton (click)="revert()" [disabled]="!dirty()">Revert</button>
+    <button matButton="filled" (click)="save()" [disabled]="!dirty()"><span class="pad-btn x">X</span> Save</button>
+  </header>
+
+  <div class="groups" data-editor>
+    @for (g of groups(); track g.name) {
+      <section class="group">
+        <h3>{{ g.name }}</h3>
+
+        @switch (g.kind) {
+          @case ('stats') {
+            <div class="stats">
+              @for (f of g.fields; track f.column) {
+                <label class="stat">
+                  <span class="label">{{ f.label }}</span>
+                  <span class="bar"><i [class]="ratingClass(values()[f.column])" [style.width.%]="bar(values()[f.column])"></i></span>
+                  <input type="number" [min]="f.min" [max]="f.max" [readonly]="f.readOnly" [class]="ratingClass(values()[f.column])"
+                         [value]="asText(values()[f.column])" (input)="setNumber(f, $any($event.target).value)" />
+                </label>
+              }
+            </div>
+          }
+
+          @case ('skills') {
+            <div class="skills">
+              @for (f of g.fields; track f.column) {
+                <button type="button" class="skill" [class.on]="asBool(values()[f.column])" [attr.aria-pressed]="asBool(values()[f.column])"
+                        [disabled]="f.readOnly" (click)="set(f, asBool(values()[f.column]) ? 0 : 1)">{{ f.label }}</button>
+              }
+            </div>
+          }
+
+          @default {
+            @if (g.kind === 'positions') {
+              <div class="positions">
+                <div class="pitch">
+                  @for (f of g.pitch; track f.column) {
+                    <button type="button" class="pos" [class]="'v' + (values()[f.column] ?? 0)" [style.grid-area]="pitchArea(f)"
+                            [disabled]="f.readOnly" (click)="cycle(f)" [attr.aria-label]="f.label + ' rating ' + values()[f.column]">{{ f.label }}</button>
+                  }
+                </div>
+                <div class="legend">
+                  <span><i class="v2"></i>Natural</span><span><i class="v1"></i>Can play</span><span><i class="v0"></i>No</span>
+                  <span class="muted">A / click cycles a position</span>
+                </div>
+              </div>
+            }
+            <div class="fields">
+              @for (f of g.fields; track f.column) {
+                @switch (f.kind) {
+                  @case ('bool') {
+                    <mat-checkbox class="check" [checked]="asBool(values()[f.column])" [disabled]="f.readOnly"
+                                  (change)="set(f, $event.checked ? 1 : 0)">{{ f.label }}</mat-checkbox>
+                  }
+                  @case ('int') {
+                    <mat-form-field subscriptSizing="dynamic">
+                      <mat-label>{{ f.label }}</mat-label>
+                      <input matInput type="number" [min]="f.max ? f.min : null" [max]="f.max ? f.max : null" [readonly]="f.readOnly"
+                             [value]="asText(values()[f.column])" (input)="setNumber(f, $any($event.target).value)" />
+                    </mat-form-field>
+                  }
+                  @case ('choice') {
+                    <mat-form-field subscriptSizing="dynamic">
+                      <mat-label>{{ f.label }}</mat-label>
+                      <mat-select [value]="values()[f.column]" [disabled]="f.readOnly" (selectionChange)="set(f, $event.value)">
+                        @for (c of f.choices; track $index) { <mat-option [value]="$index">{{ c || '(none)' }}</mat-option> }
+                      </mat-select>
+                    </mat-form-field>
+                  }
+                  @case ('ref') {
+                    <mat-form-field subscriptSizing="dynamic" class="wide">
+                      <mat-label>{{ f.label }}</mat-label>
+                      <input matInput [matAutocomplete]="auto" [readonly]="f.readOnly" [value]="refText(f)"
+                             (focus)="searchRef(f, '')" (input)="searchRef(f, $any($event.target).value)" />
+                      <mat-autocomplete #auto (optionSelected)="pickRef(f, $event.option.value)" [displayWith]="refDisplay">
+                        @for (o of refOptions()[f.column] ?? []; track o.id) { <mat-option [value]="o">{{ o.name }}</mat-option> }
+                      </mat-autocomplete>
+                    </mat-form-field>
+                  }
+                  @case ('date') {
+                    <mat-form-field subscriptSizing="dynamic">
+                      <mat-label>{{ f.label }}</mat-label>
+                      <input matInput type="date" [readonly]="f.readOnly" [value]="asText(values()[f.column])"
+                             (change)="setText(f, $any($event.target).value)" />
+                    </mat-form-field>
+                  }
+                  @default {
+                    <mat-form-field subscriptSizing="dynamic" class="wide">
+                      <mat-label>{{ f.label }}</mat-label>
+                      <input matInput [readonly]="f.readOnly" [value]="asText(values()[f.column])" (input)="setText(f, $any($event.target).value)" />
+                    </mat-form-field>
+                  }
+                }
+              }
+            </div>
+          }
+        }
+      </section>
+    }
+  </div>
+} @else {
+  <div class="none">
+    <span class="big">←</span>
+    <p>Choose a record in the list.</p>
+    <p class="muted"><span class="pad-btn a">A</span> on a row moves into its editor</p>
+  </div>
+}

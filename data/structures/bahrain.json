@@ -1,0 +1,298 @@
+{
+  "country": 2,
+  "name": "Bahrain",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (BFA registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bhr-1",
+      "name": "Bahrain Premier League",
+      "source": [
+        "Bahrain Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bhr-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "12 clubs, double round-robin; almost every match is played at the Bahrain National Stadium",
+        "match dates are approximate",
+        "11th and 12th go down; 9th and 10th play relegation play-offs against the second division's 4th and 3rd"
+      ]
+    },
+    {
+      "id": "bhr-2",
+      "name": "Bahrain First Division",
+      "source": [
+        "Bahrain First Division"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-18",
+        "last": "2027-05-01"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bhr-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "bhr-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "against": {
+            "league": "bhr-1",
+            "place": 10
+          },
+          "final": "2027-05-08"
+        },
+        {
+          "for": "promotion",
+          "to": "bhr-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final2",
+          "against": {
+            "league": "bhr-1",
+            "place": 9
+          },
+          "final": "2027-05-08"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the third tier is not in the data, so nobody is relegated",
+        "the second tier (Bahraini Second Division): top two promoted; its 3rd and 4th play the Premier League's 10th and 9th for the other two places",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-08, 1 round(s) a week apart after the last match on 2027-05-01",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-08, 1 round(s) a week apart after the last match on 2027-05-01"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bhr-kc",
+      "name": "Bahraini King's Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "First round",
+          "date": "2026-11-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "bhr-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "bhr-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the King's Cup is open to Premier League and second-division clubs; all 24 enter at the first round and the spare places are byes",
+        "round dates are approximate; the final is played at the Bahrain National Stadium"
+      ]
+    },
+    {
+      "id": "bhr-fa",
+      "name": "Bahraini FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-10-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-11-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "bhr-1",
+          "selection": "highest",
+          "count": 8
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "Bahrain's league cup, contested by Premier League clubs early in the season; modelled as an eight-club knockout seeded on last season's places",
+        "dates approximate"
+      ]
+    },
+    {
+      "id": "bhr-sc",
+      "name": "Bahraini Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Bahraini Super Cup",
+          "date": "2026-08-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "bhr-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "bhr-kc"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "bhr-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v King's Cup winner, played before the season; date approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "verify": []
+}

@@ -1,0 +1,112 @@
+{
+  "country": 110,
+  "name": "Canada",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-05-10"
+      },
+      {
+        "opens": "2027-07-10",
+        "closes": "2027-08-10"
+      }
+    ],
+    "verify": [
+      "the Canadian Premier League runs on the calendar year; the 2026 season is over by October 2026, so this describes the 2027 season",
+      "registration windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "can-1",
+      "name": "Canadian Premier League",
+      "source": [
+        "Canadian Premier League"
+      ],
+      "level": 1,
+      "clubs": 8,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-10-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "away_goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "there is no promotion or relegation in Canada; League1 Canada is not in the data, so the CPL is the whole pyramid",
+        "the CPL's end-of-season championship play-offs (top clubs, semi-finals and a final for the North Star Cup) decide the title, not promotion, and are not expressed in this format",
+        "the data has 8 clubs, so a quadruple round robin gives the usual 28-match season",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "can-champ",
+      "name": "Canadian Championship",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-07-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "can-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Canadian Championship also takes the three Canadian MLS clubs and League1 provincial clubs, none of which are in the data; modelled as a knockout among the CPL clubs only",
+        "round dates approximate; the winner takes the Voyageurs Cup"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

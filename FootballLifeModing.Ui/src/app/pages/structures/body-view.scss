@@ -1,0 +1,106 @@
+// the two panels take the page grid's middle and right columns
+:host { display: contents; }
+
+.body {
+  gap: 10px;
+
+  .head { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+  .spacer { flex: 1; }
+}
+
+.scroll {
+  overflow: auto;
+  flex: 1;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--faint);
+  font: 700 12px var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+
+  em { font-style: normal; color: var(--muted); letter-spacing: 0; }
+  &::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+}
+
+.card, .problem {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover { background: var(--hover); }
+}
+
+.card {
+  background: var(--panel-2);
+  border: 2px solid transparent;
+
+  &.selected { border-color: var(--accent); background: var(--accent-soft); }
+  &.competition { border-style: dashed; border-color: var(--line-strong); }
+  &.competition.selected { border-color: var(--accent); }
+  .mark { color: var(--accent); font-size: 18px; }
+  .mark.bad { color: var(--warning); }
+}
+
+.name {
+  flex: 1;
+  display: block;
+  font-weight: 600;
+  min-width: 0;
+
+  small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+  }
+}
+
+.tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+
+  .icon { min-width: 40px; padding: 0 8px; font-size: 18px; }
+}
+
+.pad-btn { margin-right: 6px; }
+
+.problems {
+  max-height: 180px;
+  overflow: auto;
+  flex-shrink: 0;
+
+  .problem { color: var(--warning); font-size: 13px; padding: 6px 8px; }
+}
+
+.details { overflow: auto; }
+
+// a ranking's table takes the middle column too
+.body.hidden { display: none; }
+.details.wide { grid-column: 2 / 4; }

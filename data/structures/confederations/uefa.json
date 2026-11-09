@@ -1,0 +1,8203 @@
+{
+ "id": "uefa",
+ "name": "UEFA",
+ "kind": "confederation",
+ "confederation": "UEFA",
+ "reference": "docs/continental/uefa.md",
+ "regions": [],
+ "rankings": [
+  {
+   "id": "uefa-association",
+   "name": "Association coefficient",
+   "of": "association",
+   "method": "uefa_association",
+   "seasons": 5,
+   "decimals": 3,
+   "truncate": true,
+   "fixed": "season_end",
+   "decides": "Places two seasons later: the 2026 ranking sets 2027/28",
+   "points": {
+    "win": 2,
+    "draw": 1,
+    "qualifying_win": 1,
+    "qualifying_draw": 0.5
+   },
+   "columns": [
+    {
+     "label": "2021/22",
+     "weight": 1
+    },
+    {
+     "label": "2022/23",
+     "weight": 1
+    },
+    {
+     "label": "2023/24",
+     "weight": 1
+    },
+    {
+     "label": "2024/25",
+     "weight": 1
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "ENG",
+     "values": [
+      21,
+      23,
+      17.375,
+      29.464,
+      28.68
+     ]
+    },
+    {
+     "code": "ITA",
+     "values": [
+      15.714,
+      22.357,
+      21,
+      21.875,
+      19
+     ]
+    },
+    {
+     "code": "ESP",
+     "values": [
+      18.428,
+      16.571,
+      16.062,
+      23.892,
+      22.093
+     ]
+    },
+    {
+     "code": "GER",
+     "values": [
+      16.214,
+      17.125,
+      19.357,
+      18.421,
+      21.785
+     ]
+    },
+    {
+     "code": "FRA",
+     "values": [
+      18.416,
+      12.583,
+      16.25,
+      17.928,
+      18.321
+     ]
+    },
+    {
+     "code": "POR",
+     "values": [
+      12.916,
+      12.5,
+      11,
+      16.25,
+      20.5
+     ]
+    },
+    {
+     "code": "NED",
+     "values": [
+      19.2,
+      13.5,
+      10,
+      15.25,
+      9.979
+     ]
+    },
+    {
+     "code": "BEL",
+     "values": [
+      6.6,
+      14.2,
+      14.4,
+      15.65,
+      11.4
+     ]
+    },
+    {
+     "code": "TUR",
+     "values": [
+      6.7,
+      11.8,
+      12,
+      10.3,
+      11.075
+     ]
+    },
+    {
+     "code": "CZE",
+     "values": [
+      6.7,
+      6.75,
+      13.5,
+      10.55,
+      11.025
+     ]
+    },
+    {
+     "code": "GRE",
+     "values": [
+      8,
+      2.125,
+      11.4,
+      12.687,
+      14.2
+     ]
+    },
+    {
+     "code": "POL",
+     "values": [
+      4.625,
+      7.75,
+      6.875,
+      11.75,
+      15.75
+     ]
+    },
+    {
+     "code": "DEN",
+     "values": [
+      7.8,
+      5.9,
+      8.5,
+      7.656,
+      12.25
+     ]
+    },
+    {
+     "code": "NOR",
+     "values": [
+      7.625,
+      5.75,
+      8,
+      11.812,
+      8.05
+     ]
+    },
+    {
+     "code": "CYP",
+     "values": [
+      4.125,
+      5.1,
+      3.75,
+      10.562,
+      12.156
+     ]
+    },
+    {
+     "code": "SUI",
+     "values": [
+      7.75,
+      8.5,
+      5.2,
+      7.05,
+      6.2
+     ]
+    },
+    {
+     "code": "AUT",
+     "values": [
+      10.4,
+      4.9,
+      4.8,
+      9.65,
+      4.1
+     ]
+    },
+    {
+     "code": "SCO",
+     "values": [
+      7.9,
+      3.5,
+      6.4,
+      9.25,
+      5
+     ]
+    },
+    {
+     "code": "SWE",
+     "values": [
+      5.125,
+      6.25,
+      1.875,
+      11.375,
+      5
+     ]
+    },
+    {
+     "code": "CRO",
+     "values": [
+      6,
+      3.375,
+      5.875,
+      5.875,
+      7.031
+     ]
+    },
+    {
+     "code": "ISR",
+     "values": [
+      6.75,
+      6.25,
+      8.75,
+      2.875,
+      2.875
+     ]
+    },
+    {
+     "code": "HUN",
+     "values": [
+      2.75,
+      5.875,
+      4.5,
+      6.625,
+      7.437
+     ]
+    },
+    {
+     "code": "UKR",
+     "values": [
+      4.2,
+      5.7,
+      4.1,
+      3.6,
+      8.312
+     ]
+    },
+    {
+     "code": "SRB",
+     "values": [
+      9.5,
+      5.375,
+      1.4,
+      3.725,
+      5.75
+     ]
+    },
+    {
+     "code": "ROU",
+     "values": [
+      2.25,
+      6.25,
+      3.25,
+      7.75,
+      5.75
+     ]
+    },
+    {
+     "code": "SVN",
+     "values": [
+      3,
+      2.125,
+      3.875,
+      9.093,
+      6.375
+     ]
+    },
+    {
+     "code": "AZE",
+     "values": [
+      4.375,
+      4,
+      5.875,
+      2.875,
+      5.812
+     ]
+    },
+    {
+     "code": "RUS",
+     "values": [
+      5.3,
+      4.333,
+      4.333,
+      4.333,
+      4.333
+     ]
+    },
+    {
+     "code": "SVK",
+     "values": [
+      4.125,
+      6,
+      5,
+      4.625,
+      2.625
+     ]
+    },
+    {
+     "code": "BUL",
+     "values": [
+      3.375,
+      4.5,
+      4.375,
+      3.625,
+      5.187
+     ]
+    },
+    {
+     "code": "IRL",
+     "values": [
+      2.875,
+      3.375,
+      1.5,
+      5.343,
+      4.25
+     ]
+    },
+    {
+     "code": "ISL",
+     "values": [
+      1.5,
+      3,
+      3.833,
+      4.562,
+      3.625
+     ]
+    },
+    {
+     "code": "ARM",
+     "values": [
+      1.875,
+      2.375,
+      2.25,
+      4.375,
+      4.187
+     ]
+    },
+    {
+     "code": "MDA",
+     "values": [
+      5.25,
+      3.75,
+      2,
+      2.125,
+      1.5
+     ]
+    },
+    {
+     "code": "FIN",
+     "values": [
+      3.75,
+      2.625,
+      1.75,
+      2.25,
+      3.625
+     ]
+    },
+    {
+     "code": "KVX",
+     "values": [
+      2.333,
+      2.875,
+      3,
+      2,
+      3.781
+     ]
+    },
+    {
+     "code": "KAZ",
+     "values": [
+      2.875,
+      1.125,
+      3.125,
+      3,
+      3.625
+     ]
+    },
+    {
+     "code": "BIH",
+     "values": [
+      1.625,
+      2,
+      2.25,
+      4.531,
+      3.312
+     ]
+    },
+    {
+     "code": "LVA",
+     "values": [
+      2.625,
+      2.75,
+      1.625,
+      3.875,
+      2
+     ]
+    },
+    {
+     "code": "FRO",
+     "values": [
+      1.5,
+      2.25,
+      2.75,
+      1.5,
+      1.75
+     ]
+    },
+    {
+     "code": "MLT",
+     "values": [
+      1.875,
+      2.625,
+      1.5,
+      1,
+      2
+     ]
+    },
+    {
+     "code": "LIE",
+     "values": [
+      0,
+      6.5,
+      0.5,
+      0.5,
+      1
+     ]
+    },
+    {
+     "code": "EST",
+     "values": [
+      3.666,
+      1.166,
+      0.125,
+      1.625,
+      1.625
+     ]
+    },
+    {
+     "code": "ALB",
+     "values": [
+      1.625,
+      0.875,
+      2.125,
+      1.25,
+      2.25
+     ]
+    },
+    {
+     "code": "MKD",
+     "values": [
+      0.625,
+      1.625,
+      1.5,
+      0.666,
+      3.343
+     ]
+    },
+    {
+     "code": "LTU",
+     "values": [
+      1.75,
+      2.375,
+      1.125,
+      1.375,
+      1.125
+     ]
+    },
+    {
+     "code": "NIR",
+     "values": [
+      1.625,
+      1.25,
+      1.125,
+      1.5,
+      1.75
+     ]
+    },
+    {
+     "code": "GIB",
+     "values": [
+      1.25,
+      0.875,
+      0.166,
+      1.5,
+      3.333
+     ]
+    },
+    {
+     "code": "AND",
+     "values": [
+      1.5,
+      0.666,
+      1.666,
+      1,
+      2
+     ]
+    },
+    {
+     "code": "BLR",
+     "values": [
+      0.25,
+      0.625,
+      1.75,
+      1.875,
+      2.125
+     ]
+    },
+    {
+     "code": "LUX",
+     "values": [
+      1.25,
+      1.125,
+      2.25,
+      1.25,
+      0.75
+     ]
+    },
+    {
+     "code": "MNE",
+     "values": [
+      0.75,
+      1,
+      1.333,
+      2.5,
+      1
+     ]
+    },
+    {
+     "code": "GEO",
+     "values": [
+      1.25,
+      1.125,
+      1.25,
+      1.25,
+      1.125
+     ]
+    },
+    {
+     "code": "WAL",
+     "values": [
+      1.5,
+      1.166,
+      0.625,
+      2,
+      0.333
+     ]
+    },
+    {
+     "code": "SMR",
+     "values": [
+      0.166,
+      0.833,
+      0.333,
+      0.666,
+      0.833
+     ]
+    }
+   ],
+   "verify": [
+    "whether knockout phase play-off matches count in full for associations",
+    "Russia's filler of 4.333 per excluded season (Wikipedia only)",
+    "2021/22 – 2025/26 checked against UEFA's own 2026 association ranking (comp.uefa.com): all 55 match"
+   ]
+  },
+  {
+   "id": "uefa-club",
+   "name": "Club coefficient",
+   "of": "club",
+   "method": "uefa_club",
+   "seasons": 5,
+   "decimals": 3,
+   "truncate": true,
+   "fixed": "season_start",
+   "decides": "Seeding in every qualifying round, the league phase pots, title-holder rebalancing",
+   "points": {
+    "win": 2,
+    "draw": 1,
+    "association_floor": 0.2,
+    "ucl_league_phase_1st": 12,
+    "ucl_league_phase_25th_36th": 6,
+    "uel_league_phase_1st": 6,
+    "uecl_league_phase_1st": 4,
+    "league_phase_step": 0.25,
+    "ucl_round_bonus": 1.5,
+    "uel_round_bonus": 1,
+    "uecl_round_bonus": 0.5,
+    "uel_minimum": 3,
+    "uecl_minimum": 2.5,
+    "uecl_out_q1": 1,
+    "uecl_out_q2": 1.5,
+    "uecl_out_q3": 2,
+    "uecl_out_po": 2.5
+   },
+   "columns": [
+    {
+     "label": "2021/22",
+     "weight": 1
+    },
+    {
+     "label": "2022/23",
+     "weight": 1
+    },
+    {
+     "label": "2023/24",
+     "weight": 1
+    },
+    {
+     "label": "2024/25",
+     "weight": 1
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "GER",
+     "name": "Bayern München",
+     "values": [
+      26,
+      27,
+      28,
+      27.25,
+      39.25
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Real Madrid",
+     "values": [
+      30,
+      29,
+      34,
+      24.5,
+      27
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Paris",
+     "values": [
+      19,
+      19,
+      23,
+      33.5,
+      37.5
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Liverpool",
+     "values": [
+      33,
+      19,
+      20,
+      29.5,
+      28.5
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Inter",
+     "values": [
+      18,
+      29,
+      20,
+      40.25,
+      19.75
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Man City",
+     "values": [
+      27,
+      33,
+      28,
+      14.75,
+      22.75
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Arsenal",
+     "values": [
+      null,
+      17,
+      22,
+      36,
+      44
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Barcelona",
+     "values": [
+      15,
+      9,
+      23,
+      36.25,
+      30
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Leverkusen",
+     "values": [
+      14,
+      19,
+      29,
+      23.25,
+      19.75
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Atleti",
+     "values": [
+      19,
+      8,
+      24,
+      26.5,
+      27.25
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "B. Dortmund",
+     "values": [
+      10,
+      18,
+      29,
+      27.75,
+      16
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Chelsea",
+     "values": [
+      25,
+      21,
+      null,
+      30,
+      23.25
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Roma",
+     "values": [
+      23,
+      22,
+      21,
+      14.5,
+      17.25
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Benfica",
+     "values": [
+      20,
+      25,
+      14,
+      18.75,
+      12.25
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Sporting CP",
+     "values": [
+      16,
+      14,
+      12,
+      14.5,
+      27.5
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Atalanta",
+     "values": [
+      16,
+      null,
+      28,
+      21,
+      19
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Aston Villa",
+     "values": [
+      null,
+      null,
+      17,
+      30.25,
+      35.75
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Frankfurt",
+     "values": [
+      28,
+      16,
+      7,
+      23,
+      9
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Tottenham",
+     "values": [
+      5,
+      18,
+      null,
+      32.25,
+      26.75
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Porto",
+     "values": [
+      10,
+      18,
+      19,
+      9.75,
+      24
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Man Utd",
+     "values": [
+      18,
+      19,
+      7,
+      32.5,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Fiorentina",
+     "values": [
+      null,
+      20,
+      22,
+      20,
+      14.25
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Club Brugge",
+     "values": [
+      7,
+      17,
+      21,
+      15.75,
+      14.5
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Real Betis",
+     "values": [
+      11,
+      16,
+      6,
+      19.25,
+      22.25
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Juventus",
+     "values": [
+      20,
+      17,
+      null,
+      16.25,
+      19
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "PSV",
+     "values": [
+      10,
+      11,
+      17,
+      21.25,
+      12
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Feyenoord",
+     "values": [
+      24,
+      17,
+      8,
+      18,
+      4
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "West Ham",
+     "values": [
+      21,
+      29,
+      19,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Lille",
+     "values": [
+      17,
+      null,
+      17,
+      24,
+      10.75
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Milan",
+     "values": [
+      7,
+      24,
+      16,
+      19,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Lyon",
+     "values": [
+      21,
+      null,
+      null,
+      22.75,
+      22
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Bodø/Glimt",
+     "values": [
+      15,
+      3,
+      8,
+      21,
+      17
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Braga",
+     "values": [
+      16,
+      7,
+      7,
+      7,
+      26.75
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Napoli",
+     "values": [
+      9,
+      25,
+      17,
+      null,
+      12
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "AZ Alkmaar",
+     "values": [
+      13,
+      19,
+      4,
+      12.5,
+      14.375
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "Olympiacos",
+     "values": [
+      8,
+      3,
+      17,
+      18.5,
+      15.75
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Leipzig",
+     "values": [
+      17,
+      18,
+      18,
+      8,
+      null
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Rangers",
+     "values": [
+      19,
+      4,
+      14,
+      19.25,
+      3
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Villarreal",
+     "values": [
+      24,
+      12,
+      16,
+      null,
+      7
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Lazio",
+     "values": [
+      9,
+      6,
+      18,
+      26,
+      null
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Ajax",
+     "values": [
+      22,
+      8,
+      5,
+      13.25,
+      10
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Fenerbahçe",
+     "values": [
+      5,
+      17,
+      14,
+      11.25,
+      10.5
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Real Sociedad",
+     "values": [
+      9,
+      16,
+      18,
+      14,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Freiburg",
+     "values": [
+      null,
+      15,
+      13,
+      null,
+      28.5
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Shakhtar",
+     "values": [
+      6,
+      11,
+      10,
+      11,
+      18.25
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Monaco",
+     "values": [
+      15,
+      9,
+      null,
+      17,
+      15
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Copenhagen",
+     "values": [
+      13,
+      7,
+      15,
+      7.375,
+      12
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Marseille",
+     "values": [
+      16,
+      8,
+      18,
+      null,
+      12
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Galatasaray",
+     "values": [
+      15,
+      null,
+      8,
+      12.75,
+      17.75
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Ferencváros",
+     "values": [
+      3,
+      12,
+      9,
+      10,
+      17.25
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Viktoria Plzeň",
+     "values": [
+      2.5,
+      4,
+      17,
+      13.25,
+      13.75
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Midtjylland",
+     "values": [
+      7,
+      8,
+      2.5,
+      9.25,
+      21.5
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "PAOK",
+     "values": [
+      13,
+      1.5,
+      15,
+      7.75,
+      11
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Union SG",
+     "values": [
+      null,
+      19,
+      8,
+      9,
+      12
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Crvena Zvezda",
+     "values": [
+      15,
+      4,
+      5,
+      10,
+      12.5
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "GNK Dinamo",
+     "values": [
+      9,
+      7,
+      9,
+      14,
+      7.5
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Salzburg",
+     "values": [
+      17,
+      9,
+      7,
+      8,
+      4
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Celtic",
+     "values": [
+      6,
+      6,
+      7,
+      16,
+      9
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Slavia Praha",
+     "values": [
+      10,
+      6,
+      15,
+      4,
+      9
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Qarabağ",
+     "values": [
+      9,
+      6,
+      11,
+      3,
+      13.75
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Gent",
+     "values": [
+      11,
+      11,
+      10,
+      7,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Sevilla",
+     "values": [
+      12,
+      21,
+      6,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Athletic Club",
+     "values": [
+      null,
+      null,
+      null,
+      26.75,
+      12
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Sparta Praha",
+     "values": [
+      5,
+      1.5,
+      10,
+      9,
+      12.75
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "S. Bratislava",
+     "values": [
+      6,
+      12,
+      8,
+      6,
+      4
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Rennes",
+     "values": [
+      14,
+      11,
+      10,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Basel",
+     "values": [
+      12,
+      17,
+      1.5,
+      null,
+      4
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Legia Warszawa",
+     "values": [
+      4,
+      null,
+      9,
+      15.5,
+      4
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "M. Tel-Aviv",
+     "values": [
+      9,
+      2.5,
+      14,
+      4,
+      3
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Djurgården",
+     "values": [
+      null,
+      13,
+      1.5,
+      17.5,
+      null
+     ]
+    },
+    {
+     "code": "ITA",
+     "name": "Bologna",
+     "values": [
+      null,
+      null,
+      null,
+      11,
+      19.75
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Anderlecht",
+     "values": [
+      2.5,
+      12,
+      null,
+      13.75,
+      2.5
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Newcastle",
+     "values": [
+      null,
+      null,
+      8,
+      null,
+      21.75
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "SK Rapid",
+     "values": [
+      4,
+      2.5,
+      2.5,
+      18.25,
+      2.5
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Young Boys",
+     "values": [
+      8,
+      2.5,
+      7,
+      6,
+      6
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "Panathinaikos",
+     "values": [
+      null,
+      2,
+      3,
+      11,
+      13.25
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Genk",
+     "values": [
+      4,
+      null,
+      7,
+      null,
+      18
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Ludogorets",
+     "values": [
+      3,
+      5,
+      9,
+      4,
+      7.75
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Sturm Graz",
+     "values": [
+      3,
+      6,
+      4,
+      10,
+      5
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Stuttgart",
+     "values": [
+      null,
+      null,
+      null,
+      13,
+      14.5
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Lech Poznań",
+     "values": [
+      null,
+      14,
+      2,
+      null,
+      11.25
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "FCSB",
+     "values": [
+      1.5,
+      2.5,
+      2,
+      14.5,
+      5
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Pafos",
+     "values": [
+      null,
+      null,
+      null,
+      11.125,
+      13
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "AEK Athens",
+     "values": [
+      1.5,
+      null,
+      3,
+      2,
+      17.5
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Nott'm Forest",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      23
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Crystal Palace",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      21.875
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Brighton",
+     "values": [
+      null,
+      null,
+      16,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ENG",
+     "name": "Leicester",
+     "values": [
+      13,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Celje",
+     "values": [
+      null,
+      null,
+      2.5,
+      9.5,
+      11
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Union Berlin",
+     "values": [
+      5,
+      12,
+      6,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Raków",
+     "values": [
+      2.5,
+      2.5,
+      3,
+      null,
+      14.25
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Rayo Vallecano",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      22
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Jagiellonia",
+     "values": [
+      null,
+      null,
+      null,
+      14,
+      8
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Partizan",
+     "values": [
+      7,
+      8,
+      2.5,
+      2.5,
+      2
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Molde",
+     "values": [
+      2,
+      5,
+      7,
+      7.75,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Strasbourg",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      21.5
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Omonia",
+     "values": [
+      4,
+      3,
+      2,
+      5.375,
+      6.875
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Lugano",
+     "values": [
+      null,
+      2,
+      3,
+      14.25,
+      2
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "LASK",
+     "values": [
+      15,
+      null,
+      3,
+      3,
+      null
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "AEK Larnaca",
+     "values": [
+      null,
+      4,
+      2,
+      1.5,
+      12.75
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Nice",
+     "values": [
+      null,
+      14,
+      null,
+      3,
+      3
+     ]
+    },
+    {
+     "code": "MDA",
+     "name": "Sheriff",
+     "values": [
+      9,
+      4,
+      3,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Başakşehir",
+     "values": [
+      null,
+      12,
+      null,
+      5,
+      2.5
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Celta",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      16.25
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Girona",
+     "values": [
+      null,
+      null,
+      null,
+      8,
+      null
+     ]
+    },
+    {
+     "code": "ESP",
+     "name": "Osasuna",
+     "values": [
+      null,
+      null,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Shamrock Rovers",
+     "values": [
+      2.5,
+      2.5,
+      1.5,
+      9.875,
+      3
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Vitória SC",
+     "values": [
+      null,
+      2,
+      1.5,
+      15.25,
+      null
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "Rijeka",
+     "values": [
+      2.5,
+      1.5,
+      2.5,
+      2.5,
+      9.625
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Mainz",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      17.5
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Heidenheim",
+     "values": [
+      null,
+      null,
+      null,
+      8.125,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Hoffenheim",
+     "values": [
+      null,
+      null,
+      null,
+      7,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Köln",
+     "values": [
+      null,
+      6,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GER",
+     "name": "Wolfsburg",
+     "values": [
+      8,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Olimpija",
+     "values": [
+      2,
+      1.5,
+      4,
+      8.375,
+      2.5
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Dynamo Kyiv",
+     "values": [
+      5,
+      3,
+      2.5,
+      3,
+      4
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "CFR Cluj",
+     "values": [
+      3,
+      8,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "Maccabi Haifa",
+     "values": [
+      3,
+      6,
+      5,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Brest",
+     "values": [
+      null,
+      null,
+      null,
+      16.75,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Lens",
+     "values": [
+      null,
+      null,
+      10,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Toulouse",
+     "values": [
+      null,
+      null,
+      10,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FRA",
+     "name": "Nantes",
+     "values": [
+      null,
+      8,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Beşiktaş",
+     "values": [
+      4,
+      null,
+      3,
+      6,
+      2.5
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Malmö",
+     "values": [
+      5,
+      3,
+      null,
+      4,
+      3
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "APOEL",
+     "values": [
+      null,
+      2.5,
+      2.5,
+      9.75,
+      null
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Santa Clara",
+     "values": [
+      2.5,
+      null,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Arouca",
+     "values": [
+      null,
+      null,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Gil Vicente",
+     "values": [
+      null,
+      2.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "POR",
+     "name": "Paços Ferreira",
+     "values": [
+      2.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "KuPS Kuopio",
+     "values": [
+      2.5,
+      2,
+      1.5,
+      1.5,
+      6.5
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "HJK",
+     "values": [
+      4,
+      3,
+      2.5,
+      3,
+      1.5
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "H. Beer-Sheva",
+     "values": [
+      2.5,
+      6,
+      2,
+      2,
+      1.5
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Drita",
+     "values": [
+      1.5,
+      1.5,
+      1.5,
+      2.5,
+      6.625
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Go Ahead Eagles",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      5
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Utrecht",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      3
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Twente",
+     "values": [
+      null,
+      2.5,
+      2.5,
+      8.5,
+      null
+     ]
+    },
+    {
+     "code": "NED",
+     "name": "Vitesse",
+     "values": [
+      9,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GIB",
+     "name": "L. Red Imps",
+     "values": [
+      2.5,
+      1.5,
+      2,
+      2.5,
+      5
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Zrinjski",
+     "values": [
+      null,
+      2.5,
+      3,
+      2.5,
+      5.25
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Borac",
+     "values": [
+      1.5,
+      1,
+      1.5,
+      8.125,
+      1
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Cercle Brugge",
+     "values": [
+      null,
+      null,
+      null,
+      12.75,
+      null
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "RFS",
+     "values": [
+      2,
+      2.5,
+      1.5,
+      4,
+      2.5
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Servette",
+     "values": [
+      1.5,
+      null,
+      6,
+      2.5,
+      2.5
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Astana",
+     "values": [
+      2,
+      1.5,
+      3,
+      4,
+      2
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Antwerp",
+     "values": [
+      4,
+      2.5,
+      6,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Sivasspor",
+     "values": [
+      2.5,
+      10,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BEL",
+     "name": "Charleroi",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Brann",
+     "values": [
+      null,
+      null,
+      2.5,
+      2.5,
+      7.25
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "Breiðablik",
+     "values": [
+      2,
+      2,
+      2.5,
+      1.5,
+      4
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Žalgiris",
+     "values": [
+      2.5,
+      4,
+      2.5,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Zorya Luhansk",
+     "values": [
+      5,
+      2,
+      5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RUS",
+     "name": "Spartak Moskva",
+     "values": [
+      12,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "Víkingur R.",
+     "values": [
+      null,
+      2,
+      1,
+      6.75,
+      2
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Hearts",
+     "values": [
+      null,
+      4,
+      2.5,
+      5,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Samsunspor",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      11.125
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Kairat Almaty",
+     "values": [
+      2.5,
+      1.5,
+      null,
+      null,
+      7
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Elfsborg",
+     "values": [
+      2.5,
+      1.5,
+      null,
+      7,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Trabzonspor",
+     "values": [
+      2.5,
+      6,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Shkëndija",
+     "values": [
+      1.5,
+      2,
+      1,
+      1,
+      5.375
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Noah",
+     "values": [
+      1,
+      null,
+      null,
+      3,
+      6.75
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "Univ. Craiova",
+     "values": [
+      1.5,
+      2.5,
+      null,
+      1.5,
+      5
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "Riga",
+     "values": [
+      2.5,
+      2,
+      2,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "FRO",
+     "name": "Klaksvík",
+     "values": [
+      1,
+      2,
+      3,
+      2.5,
+      2
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "Spartak Trnava",
+     "values": [
+      2,
+      2,
+      2.5,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Dnipro-1",
+     "values": [
+      null,
+      8,
+      2.5,
+      0,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Adana Demirspor",
+     "values": [
+      null,
+      null,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "TUR",
+     "name": "Konyaspor",
+     "values": [
+      null,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Lausanne-Sport",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      10
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Häcken",
+     "values": [
+      1.5,
+      null,
+      3,
+      2.5,
+      3
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Aberdeen",
+     "values": [
+      2.5,
+      null,
+      5,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Ballkani",
+     "values": [
+      null,
+      3,
+      3,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "Hajduk Split",
+     "values": [
+      1.5,
+      2.5,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Pyunik",
+     "values": [
+      null,
+      4,
+      2,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Maribor",
+     "values": [
+      1.5,
+      2.5,
+      2,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Flora Tallinn",
+     "values": [
+      4,
+      1,
+      2,
+      2,
+      1
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Sigma Olomouc",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      6.625
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Baník Ostrava",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      2.5
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Mladá Boleslav",
+     "values": [
+      null,
+      null,
+      null,
+      4,
+      null
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Bohemians Praha",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Slovácko",
+     "values": [
+      1.5,
+      4,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CZE",
+     "name": "Jablonec",
+     "values": [
+      5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GRE",
+     "name": "Aris T.",
+     "values": [
+      1.5,
+      2,
+      2,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Brøndby",
+     "values": [
+      3,
+      2,
+      null,
+      2,
+      2.5
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Linfield",
+     "values": [
+      2,
+      2.5,
+      1.5,
+      1,
+      2.5
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Austria Wien",
+     "values": [
+      1.5,
+      2.5,
+      2,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Wisła Kraków",
+     "values": [
+      null,
+      null,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Śląsk",
+     "values": [
+      2,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Pogoń",
+     "values": [
+      1.5,
+      1.5,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "POL",
+     "name": "Lechia",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Larne",
+     "values": [
+      2,
+      1,
+      1.5,
+      2.5,
+      2
+     ]
+    },
+    {
+     "code": "MDA",
+     "name": "Petrocub",
+     "values": [
+      1.5,
+      2,
+      1.5,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "The New Saints",
+     "values": [
+      2,
+      1.5,
+      1.5,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Hamrun Spartans ",
+     "values": [
+      null,
+      2.5,
+      2,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "LIE",
+     "name": "Vaduz",
+     "values": [
+      1.5,
+      2.5,
+      1,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Silkeborg",
+     "values": [
+      null,
+      4,
+      null,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Nordsjælland",
+     "values": [
+      null,
+      null,
+      7,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Aarhus",
+     "values": [
+      1.5,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Viborg",
+     "values": [
+      null,
+      2.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "DEN",
+     "name": "Randers",
+     "values": [
+      7,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Rosenborg",
+     "values": [
+      2.5,
+      null,
+      2,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Fredrikstad",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Viking",
+     "values": [
+      null,
+      2.5,
+      null,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Tromsø",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Lillestrøm",
+     "values": [
+      null,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NOR",
+     "name": "Vålerenga",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "TSC",
+     "values": [
+      null,
+      null,
+      3,
+      5.125,
+      null
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Diddeleng",
+     "values": [
+      1.5,
+      2.5,
+      1.5,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Tobol",
+     "values": [
+      2,
+      2,
+      2.5,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "RUS",
+     "name": "Zenit",
+     "values": [
+      8,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "St. Patrick's",
+     "values": [
+      null,
+      2,
+      1,
+      2.5,
+      2
+     ]
+    },
+    {
+     "code": "MDA",
+     "name": "Milsami",
+     "values": [
+      1.5,
+      1.5,
+      1,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Levadia Tallinn",
+     "values": [
+      1.5,
+      1.5,
+      1,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Paide",
+     "values": [
+      1,
+      2,
+      1,
+      2,
+      1.5
+     ]
+    },
+    {
+     "code": "AND",
+     "name": "Inter Escaldes",
+     "values": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Budućnost",
+     "values": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Partizani",
+     "values": [
+      1.5,
+      1,
+      2.5,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "Osijek",
+     "values": [
+      2,
+      1.5,
+      2,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Aris Limassol",
+     "values": [
+      null,
+      1.5,
+      3,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Apollon",
+     "values": [
+      1.5,
+      5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "Anorthosis",
+     "values": [
+      5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CYP",
+     "name": "AEL",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Levski Sofia",
+     "values": [
+      null,
+      2,
+      2.5,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Hibernian",
+     "values": [
+      2,
+      null,
+      2.5,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Ararat-Armenia",
+     "values": [
+      null,
+      1.5,
+      1.5,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Puskás Akadémia",
+     "values": [
+      1.5,
+      1.5,
+      null,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "FRO",
+     "name": "H. Bóltfelag",
+     "values": [
+      2,
+      1,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "St. Gallen",
+     "values": [
+      null,
+      null,
+      null,
+      4,
+      null
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Zürich",
+     "values": [
+      null,
+      3,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "SUI",
+     "name": "Luzern",
+     "values": [
+      2,
+      null,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AUT",
+     "name": "Wolfsberger",
+     "values": [
+      null,
+      2.5,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Differdange",
+     "values": [
+      null,
+      1,
+      1.5,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Dinamo-Minsk",
+     "values": [
+      null,
+      1.5,
+      1,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Vllaznia",
+     "values": [
+      1.5,
+      1.5,
+      1,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Panevėžys",
+     "values": [
+      1.5,
+      1,
+      1.5,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Čukarički",
+     "values": [
+      2,
+      2,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Neftchi",
+     "values": [
+      2.5,
+      2,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "CSKA Sofia",
+     "values": [
+      2.5,
+      2.5,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Dundee United",
+     "values": [
+      null,
+      2,
+      null,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Kilmarnock",
+     "values": [
+      null,
+      null,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "St. Mirren",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "Motherwell",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SCO",
+     "name": "St Johnstone",
+     "values": [
+      2.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Neman",
+     "values": [
+      null,
+      null,
+      2,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Sabah",
+     "values": [
+      null,
+      null,
+      2,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "FRO",
+     "name": "Víkingur",
+     "values": [
+      null,
+      1.5,
+      1,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Kauno Žalgiris",
+     "values": [
+      1.5,
+      1,
+      1.5,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Hammarby",
+     "values": [
+      2.5,
+      null,
+      1.5,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Sutjeska",
+     "values": [
+      1.5,
+      1.5,
+      1.5,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "La Fiorita",
+     "values": [
+      1,
+      1.5,
+      1,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "DAC 1904",
+     "values": [
+      1.5,
+      2,
+      1,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Dinamo Batumi",
+     "values": [
+      2,
+      1.5,
+      1,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "Sepsi",
+     "values": [
+      1.5,
+      2,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "AIK",
+     "values": [
+      null,
+      2.5,
+      null,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "SWE",
+     "name": "Kalmar",
+     "values": [
+      null,
+      null,
+      0,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "CRO",
+     "name": "Varaždin",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "Beitar",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Zire",
+     "values": [
+      null,
+      1.5,
+      null,
+      2.5,
+      1.5
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Dečić",
+     "values": [
+      1,
+      1,
+      null,
+      2,
+      1.5
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Torpedo-Belaz",
+     "values": [
+      1.5,
+      null,
+      1.5,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Dila",
+     "values": [
+      1,
+      1,
+      2,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "Žilina",
+     "values": [
+      2.5,
+      null,
+      1.5,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Hibernians",
+     "values": [
+      2,
+      2,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Vojvodina",
+     "values": [
+      2,
+      null,
+      1.5,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Fehérvár",
+     "values": [
+      1,
+      2.5,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "M. Petah Tikva",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "BATE",
+     "values": [
+      1.5,
+      1.5,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Gżira",
+     "values": [
+      1.5,
+      2,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Shkupi",
+     "values": [
+      1.5,
+      2.5,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "M. Netanya",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ISR",
+     "name": "Ashdod",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Győri ETO",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Paksi",
+     "values": [
+      null,
+      null,
+      null,
+      2.5,
+      2
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Debrecen",
+     "values": [
+      null,
+      null,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "ZTE",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Kecskemét",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Kisvárda",
+     "values": [
+      null,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "HUN",
+     "name": "Újpest",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Polissya",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Olexandriya",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Kryvbas",
+     "values": [
+      null,
+      null,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Vorskla Poltava",
+     "values": [
+      1.5,
+      1.5,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "UKR",
+     "name": "Kolos Kovalivka",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Radnički 1923",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Novi Pazar",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SRB",
+     "name": "Radnicki Niš",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "U. Cluj",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "Corvinul",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "ROU",
+     "name": "Farul Constanța",
+     "values": [
+      null,
+      null,
+      2.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Iberia Tbilisi",
+     "values": [
+      null,
+      1.5,
+      null,
+      2,
+      1.5
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Sarajevo",
+     "values": [
+      1,
+      null,
+      1,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "AND",
+     "name": "At. Escaldes",
+     "values": [
+      null,
+      1,
+      1.5,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "GIB",
+     "name": "St Joseph's",
+     "values": [
+      1,
+      1.5,
+      null,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "AND",
+     "name": "FC Santa Coloma",
+     "values": [
+      1.5,
+      null,
+      2,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Urartu",
+     "values": [
+      1,
+      null,
+      1.5,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Struga",
+     "values": [
+      1,
+      null,
+      2.5,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "FRO",
+     "name": "B36 Tórshavn",
+     "values": [
+      null,
+      2,
+      2,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Dinamo Tbilisi",
+     "values": [
+      1.5,
+      1,
+      1.5,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Alashkert",
+     "values": [
+      2.5,
+      1,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Koper",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Bravo",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Domžale",
+     "values": [
+      2,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SVN",
+     "name": "Mura",
+     "values": [
+      2.5,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Araz-Naxçıvan",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      2
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Sumqayıt",
+     "values": [
+      1.5,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Gabala",
+     "values": [
+      null,
+      1.5,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AZE",
+     "name": "Şamaxı",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RUS",
+     "name": "Lokomotiv Moskva",
+     "values": [
+      3,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RUS",
+     "name": "Rubin",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "RUS",
+     "name": "Sochi",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Egnatia",
+     "values": [
+      null,
+      null,
+      1,
+      1.5,
+      2
+     ]
+    },
+    {
+     "code": "MDA",
+     "name": "Zimbru",
+     "values": [
+      null,
+      null,
+      1.5,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Torpedo Kutaisi",
+     "values": [
+      null,
+      null,
+      1.5,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "Valur",
+     "values": [
+      1.5,
+      null,
+      null,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Aktobe",
+     "values": [
+      null,
+      null,
+      2,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Ordabasy",
+     "values": [
+      null,
+      null,
+      1.5,
+      2,
+      1
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "Auda",
+     "values": [
+      null,
+      null,
+      1.5,
+      2,
+      1
+     ]
+    },
+    {
+     "code": "GIB",
+     "name": "Magpies",
+     "values": [
+      null,
+      1,
+      1,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "Tre Penne",
+     "values": [
+      1,
+      1,
+      1.5,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Velež",
+     "values": [
+      2,
+      1.5,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "Valmiera",
+     "values": [
+      1,
+      1.5,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "Košice",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "SVK",
+     "name": "Ružomberok",
+     "values": [
+      null,
+      1.5,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Arda",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Cherno More",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "CSKA 1948",
+     "values": [
+      null,
+      null,
+      1.5,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Botev Plovdiv",
+     "values": [
+      null,
+      1.5,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "BUL",
+     "name": "Lokomotiv Plovdiv",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Shelbourne",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "Virtus",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      2.5
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Floriana",
+     "values": [
+      null,
+      1,
+      null,
+      1.5,
+      1.5
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Derry",
+     "values": [
+      null,
+      1,
+      2,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Tirana",
+     "values": [
+      null,
+      1.5,
+      1.5,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Crusaders",
+     "values": [
+      null,
+      1.5,
+      1.5,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "Liepāja",
+     "values": [
+      1.5,
+      1.5,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "Ilves",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      1.5
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "Akureyri",
+     "values": [
+      null,
+      null,
+      2,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Prishtina",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Cliftonville",
+     "values": [
+      null,
+      1,
+      null,
+      1.5,
+      1
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Birkirkara",
+     "values": [
+      1.5,
+      null,
+      1,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Racing Union",
+     "values": [
+      1,
+      1.5,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "AND",
+     "name": "UE Santa Coloma",
+     "values": [
+      null,
+      1,
+      null,
+      2.5,
+      null
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Llapi",
+     "values": [
+      1,
+      1,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Connah's Quay",
+     "values": [
+      1.5,
+      null,
+      1,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Dundalk",
+     "values": [
+      2,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Shakhtyor",
+     "values": [
+      1.5,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Laç",
+     "values": [
+      2,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Fola",
+     "values": [
+      2.5,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Sligo",
+     "values": [
+      1,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "IRL",
+     "name": "Bohemians",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "Stjarnan",
+     "values": [
+      1,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "KR",
+     "values": [
+      null,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ISL",
+     "name": "FH",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ARM",
+     "name": "Ararat-Yerevan",
+     "values": [
+      1.5,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Progrès",
+     "values": [
+      null,
+      null,
+      1.5,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Bala",
+     "values": [
+      1,
+      1,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "Swift Hesper",
+     "values": [
+      1,
+      null,
+      2,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GIB",
+     "name": "Europa",
+     "values": [
+      1,
+      1,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Sūduva",
+     "values": [
+      1.5,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MDA",
+     "name": "FCSG",
+     "values": [
+      1,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "SJK",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "VPS",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "Honka",
+     "values": [
+      1.5,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "Haka",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "FIN",
+     "name": "Inter Turku",
+     "values": [
+      1,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Malisheva",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      1
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Dukagjini",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KVX",
+     "name": "Gjilani",
+     "values": [
+      null,
+      1,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Kyzylzhar",
+     "values": [
+      null,
+      2,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "KAZ",
+     "name": "Shakhter",
+     "values": [
+      2.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Željezničar",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Tuzla City",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BIH",
+     "name": "Široki Brijeg",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LVA",
+     "name": "Daugavpils",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Dinamo City",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      2.5
+     ]
+    },
+    {
+     "code": "LUX",
+     "name": "UNA Strassen",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      1.5
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Haverfordwest",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "Tre Fiori",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Dynamo Brest",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Makedonija",
+     "values": [
+      null,
+      1.5,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Newtown",
+     "values": [
+      1,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Hegelmann",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Penybont",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "FRO",
+     "name": "Runavík",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Sileks",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Mornar",
+     "values": [
+      null,
+      null,
+      null,
+      2,
+      null
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Glentoran",
+     "values": [
+      1,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "ALB",
+     "name": "Teuta",
+     "values": [
+      2,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Sliema",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Marsaxlokk",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Balzan",
+     "values": [
+      null,
+      null,
+      1.5,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MLT",
+     "name": "Mosta",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Kalju",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Kalev",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "EST",
+     "name": "Trans",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Vardar",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Rabotnicki",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Tikves",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "MKD",
+     "name": "Brera Strumica",
+     "values": [
+      null,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Banga",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "TransINVEST",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "LTU",
+     "name": "Šiauliai",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Dungannon",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Spaeri",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.5
+     ]
+    },
+    {
+     "code": "WAL",
+     "name": "Caernarfon",
+     "values": [
+      null,
+      null,
+      null,
+      1.5,
+      null
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Gomel",
+     "values": [
+      null,
+      1.5,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "Folgore",
+     "values": [
+      1.5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "NIR",
+     "name": "Coleraine",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GIB",
+     "name": "Mons Calpe",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "AND",
+     "name": "Sant Julià",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "BLR",
+     "name": "Isloch",
+     "values": [
+      null,
+      null,
+      null,
+      1,
+      null
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Arsenal Tivat",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "Iskra",
+     "values": [
+      null,
+      1,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "MNE",
+     "name": "FK Podgorica",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "GEO",
+     "name": "Gagra",
+     "values": [
+      1,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "code": "SMR",
+     "name": "Cosmos",
+     "values": [
+      null,
+      null,
+      1,
+      null,
+      null
+     ]
+    }
+   ],
+   "verify": [
+    "that knockout phase play-off matches don't count for clubs",
+    "UEFA's 2026 club ranking (comp.uefa.com, updated 3 Jul 2026), all 415 clubs"
+   ]
+  }
+ ],
+ "competitions": [
+  {
+   "id": "unl",
+   "name": "UEFA Nations League",
+   "short": "Nations League",
+   "kind": "national_team",
+   "edition": "2026",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "unl-a",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "unl-b",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "unl-c",
+        "count": 16
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "unl-d",
+        "count": 7
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Four leagues: the sixteen best of the ranking in A, the next sixteen in B, the next sixteen in C, the last seven in D",
+     "A country keeps its league from one edition to the next: each group's winner goes up and each group's bottom club comes down",
+     "League A and B and C have four groups each and League D two, so four go up and down between A, B and C and two between C and D"
+    ]
+   },
+   "stages": [
+    {
+     "id": "unl-a",
+     "name": "League A",
+     "kind": "groups",
+     "clubs": 16,
+     "groups": 4,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2026-09-24",
+      "2026-09-28",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-11-12",
+      "2026-11-16"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "unl-sf",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "to": "unl-po-ab",
+       "next": false
+      }
+     ],
+     "verify": [],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [
+      "First and second go through; third plays off against League B's runners-up; fourth is relegated"
+     ]
+    },
+    {
+     "id": "unl-b",
+     "name": "League B",
+     "kind": "groups",
+     "clubs": 16,
+     "groups": 4,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2026-09-24",
+      "2026-09-28",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-11-12",
+      "2026-11-16"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "to": "unl-po-ab",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "to": "unl-po-bc",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 2,
+       "to": "euro-po-f",
+       "next": false
+      }
+     ],
+     "verify": [],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [
+      "Winners are promoted; runners-up play off against League A's third; third plays off against League C's runners-up; fourth is relegated"
+     ]
+    },
+    {
+     "id": "unl-c",
+     "name": "League C",
+     "kind": "groups",
+     "clubs": 16,
+     "groups": 4,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2026-09-24",
+      "2026-09-28",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-11-12",
+      "2026-11-16"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "to": "unl-po-bc",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        4,
+        4
+       ],
+       "best": 2,
+       "to": "unl-po-cd",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 1,
+       "to": "euro-po-f",
+       "next": false
+      }
+     ],
+     "verify": [],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [
+      "Winners are promoted; runners-up play off against League B's third; the two best-ranked fourth-placed teams play off against League D's runners-up, the two lowest-ranked are relegated"
+     ]
+    },
+    {
+     "id": "unl-d",
+     "name": "League D",
+     "kind": "groups",
+     "clubs": 7,
+     "groups": 2,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2026-09-24",
+      "2026-09-28",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-11-12",
+      "2026-11-16"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "to": "unl-po-cd",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 1,
+       "to": "euro-po-f",
+       "next": false
+      }
+     ],
+     "verify": [],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [
+      "Winners are promoted; runners-up play off against League C's two best fourth-placed teams"
+     ]
+    },
+    {
+     "id": "unl-po-ab",
+     "name": "League A/B play-offs",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-03-26",
+      "2027-03-30"
+     ],
+     "notes": [
+      "League A's third-placed teams against League B's runners-up"
+     ],
+     "verify": []
+    },
+    {
+     "id": "unl-po-bc",
+     "name": "League B/C play-offs",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-03-26",
+      "2027-03-30"
+     ],
+     "notes": [
+      "League B's third-placed teams against League C's runners-up"
+     ],
+     "verify": []
+    },
+    {
+     "id": "unl-po-cd",
+     "name": "League C/D play-offs",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-03-26",
+      "2027-03-30"
+     ],
+     "notes": [
+      "League C's two best fourth-placed teams against League D's runners-up"
+     ],
+     "verify": []
+    },
+    {
+     "id": "unl-sf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": false,
+     "draw": "fixed",
+     "dates": [
+      "2027-03-25",
+      "2027-03-29"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "unl-semi",
+       "next": false
+      }
+     ],
+     "legs": 2,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "unl-semi",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "unl-f",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-06-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "unl-f",
+     "name": "Final",
+     "kind": "knockout",
+     "clubs": 2,
+     "advance": 1,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-06-16"
+     ],
+     "out": [],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "The very first edition a career plays is split by the ranking, there being no previous one to go on",
+    "The ranking that picks the best and worst of a position is points, then goal difference, then goals scored; UEFA's own ranking also counts wins and away goals",
+    "UEFA really plays the League C/D play-off a year later than the others, to leave the March window free for World Cup qualifying; here all three are played together",
+    "The Euro play-off places go to the best-ranked group winners not already qualified, from the highest league that has any; here two come from League B and one each from C and D",
+    "UEFA gives the Nations League finalists a smaller Euro qualifying group; here they play a full one, so their June 2027 is crowded"
+   ],
+   "tiers": true,
+   "movements": [
+    {
+     "from": "unl-a",
+     "who": "places",
+     "places": [
+      4,
+      4
+     ],
+     "to": "unl-b",
+     "note": "League A's fourth-placed teams are relegated"
+    },
+    {
+     "from": "unl-b",
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "unl-a",
+     "note": "League B's winners are promoted"
+    },
+    {
+     "from": "unl-b",
+     "who": "places",
+     "places": [
+      4,
+      4
+     ],
+     "to": "unl-c",
+     "note": "League B's fourth-placed teams are relegated"
+    },
+    {
+     "from": "unl-c",
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "unl-b",
+     "note": "League C's winners are promoted"
+    },
+    {
+     "from": "unl-c",
+     "who": "places",
+     "places": [
+      4,
+      4
+     ],
+     "worst": 2,
+     "to": "unl-d",
+     "note": "the two lowest-ranked fourth-placed teams of League C go down"
+    },
+    {
+     "from": "unl-d",
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "unl-c",
+     "note": "League D's winners are promoted"
+    },
+    {
+     "from": "unl-po-ab",
+     "who": "winners",
+     "to": "unl-a"
+    },
+    {
+     "from": "unl-po-ab",
+     "who": "losers",
+     "to": "unl-b"
+    },
+    {
+     "from": "unl-po-bc",
+     "who": "winners",
+     "to": "unl-b"
+    },
+    {
+     "from": "unl-po-bc",
+     "who": "losers",
+     "to": "unl-c"
+    },
+    {
+     "from": "unl-po-cd",
+     "who": "winners",
+     "to": "unl-c"
+    },
+    {
+     "from": "unl-po-cd",
+     "who": "losers",
+     "to": "unl-d"
+    }
+   ]
+  },
+  {
+   "id": "uefa-wcq",
+   "name": "FIFA World Cup qualification",
+   "short": "World Cup qualifying",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "uefa-wcq-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Every UEFA association enters"
+    ]
+   },
+   "stages": [
+    {
+     "id": "uefa-wcq-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 54,
+     "groups": 16,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-09-20",
+      "2028-09-24",
+      "2028-09-28",
+      "2028-10-02",
+      "2028-11-14",
+      "2028-11-18",
+      "2029-03-20",
+      "2029-03-24"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 16,
+       "to": "fifa/wc-gs",
+       "next": false
+      }
+     ],
+     "notes": [
+      "Played over the international windows of 2028 and 2029"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "Sixteen groups whose winners qualify, which delivers UEFA's sixteen places; the real 2030 format was not published"
+   ]
+  },
+  {
+   "id": "euro-q",
+   "name": "UEFA European Championship qualifying",
+   "short": "Euro qualifying",
+   "kind": "national_team",
+   "edition": "2027",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "euro-q-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Every UEFA association enters, the four hosts included"
+    ]
+   },
+   "stages": [
+    {
+     "id": "euro-q-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 54,
+     "groups": 12,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2027-03-25",
+      "2027-03-28",
+      "2027-06-09",
+      "2027-06-12",
+      "2027-09-23",
+      "2027-09-26",
+      "2027-09-30",
+      "2027-10-03",
+      "2027-11-11",
+      "2027-11-14"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "to": "euro-gs",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 8,
+       "to": "euro-gs",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 4,
+       "to": "euro-po-f",
+       "next": false
+      }
+     ],
+     "notes": [
+      "Twelve groups, drawn 6 December 2026 in Belfast; played March to November 2027"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "The two places reserved for the best-ranked hosts that do not come through their group are not modelled",
+    "Play-off entry really goes to the remaining runners-up and the best unqualified Nations League group winners; here it is the four best runners-up after the eight that qualify"
+   ]
+  },
+  {
+   "id": "euro-po",
+   "name": "Euro play-offs",
+   "short": "Play-offs",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Four runners-up from qualifying and four Nations League group winners"
+    ]
+   },
+   "stages": [
+    {
+     "id": "euro-po-f",
+     "name": "Play-off finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-03-26"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "euro-gs",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "Really two rounds of one-legged ties in four paths; here one round of four ties"
+   ]
+  },
+  {
+   "id": "euro",
+   "name": "UEFA European Championship",
+   "short": "Euro",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Hosts: England, Scotland, Wales and Ireland",
+     "The field comes through qualifying and the play-offs"
+    ]
+   },
+   "stages": [
+    {
+     "id": "euro-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 24,
+     "groups": 6,
+     "meetings": 1,
+     "pots": 4,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-06-09",
+      "2028-06-13",
+      "2028-06-17"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "euro-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "best": 4,
+       "to": "euro-r16",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "euro-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "advance": 8,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-06-22"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "euro-qf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "euro-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-06-28"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "euro-sf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "euro-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-07-04"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "euro-f",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "euro-f",
+     "name": "Final",
+     "kind": "knockout",
+     "clubs": 2,
+     "advance": 1,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-07-09"
+     ],
+     "out": [],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "9 June to 9 July 2028 is UEFA's projected window; the match days in between are spread over it"
+   ]
+  },
+  {
+   "id": "ucl",
+   "name": "UEFA Champions League",
+   "short": "UCL",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "ranking": "uefa-association",
+    "rows": [
+     {
+      "ranks": [
+       1,
+       4
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N4",
+        "stage": "ucl-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       5,
+       5
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N4",
+        "stage": "ucl-q3-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "ucl-q3-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       9
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-q3-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       10,
+       10
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-lp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-q2-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       11,
+       14
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-po-cp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-q2-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       15,
+       15
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-q2-cp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "ucl-q2-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       16,
+       22
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-q2-cp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       23,
+       55
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "ucl-q1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "ucl",
+      "place": "winner",
+      "stage": "ucl-lp",
+      "by_region": false,
+      "adds": true,
+      "note": "If it also qualified through its league, its place goes to the Champions Path club with the best club coefficient"
+     },
+     {
+      "of": "uel",
+      "place": "winner",
+      "stage": "ucl-lp",
+      "by_region": false,
+      "adds": true,
+      "note": "If it also qualified through its league, its place goes to the best club coefficient of both paths, as the next club of its league"
+     }
+    ],
+    "extra": [
+     {
+      "name": "European Performance Spots",
+      "count": 2,
+      "stage": "ucl-lp",
+      "rule": "The two associations with the best coefficient of the previous season alone each get one more place, for the best-placed league club not already in the league phase"
+     }
+    ],
+    "members": [
+     {
+      "code": "LIE",
+      "only": [
+       "CW"
+      ],
+      "note": "No league of its own (its clubs play in Switzerland), so only its cup winner"
+     }
+    ],
+    "notes": [
+     "Vacated places go to the best club of the highest-ranked association in the round before, in the same path"
+    ]
+   },
+   "stages": [
+    {
+     "id": "ucl-q1",
+     "name": "First qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-q2-cp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-q2-cp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-07",
+      "2026-07-14"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-q2-cp",
+     "name": "Second qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 24,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-q3-cp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-q3-cp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-21",
+      "2026-07-28"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-q2-lp",
+     "name": "Second qualifying round",
+     "kind": "knockout",
+     "path": "league",
+     "clubs": 6,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-q3-lp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-q3-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-21",
+      "2026-07-28"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-q3-cp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 12,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-po-cp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-po",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-04",
+      "2026-08-11"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-q3-lp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "league",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-po-lp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-04",
+      "2026-08-11"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-po-cp",
+     "name": "Play-off round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 10,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-lp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-18",
+      "2026-08-25"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-po-lp",
+     "name": "Play-off round",
+     "kind": "knockout",
+     "path": "league",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-lp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uel-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-18",
+      "2026-08-25"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-lp",
+     "name": "League phase",
+     "kind": "league_phase",
+     "clubs": 36,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "matches": 8,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "away_goals_for",
+      "wins",
+      "away_wins",
+      "opponents_points",
+      "opponents_goal_difference",
+      "opponents_goals_for",
+      "fair_play",
+      "club_ranking"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "max_two_per_association",
+      "holder_pot_one",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        8
+       ],
+       "to": "ucl-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        9,
+        24
+       ],
+       "to": "ucl-kpo",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-08",
+      "2026-10-13",
+      "2026-10-20",
+      "2026-11-03",
+      "2026-11-24",
+      "2026-12-08",
+      "2027-01-19",
+      "2027-01-27"
+     ],
+     "notes": [
+      "Pots of 9 by club coefficient, the holder in pot 1; two opponents from each pot, one at home and one away",
+      "An association with 4 or more clubs may get one match between its own clubs if the draw can't be made otherwise",
+      "Places 25–36 are out of Europe"
+     ],
+     "verify": [
+      "the matchday dates from Wikipedia"
+     ]
+    },
+    {
+     "id": "ucl-kpo",
+     "name": "Knockout phase play-offs",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-r16",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-02-16",
+      "2027-02-23"
+     ],
+     "notes": [
+      "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
+     ],
+     "verify": []
+    },
+    {
+     "id": "ucl-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-03-09",
+      "2027-03-16"
+     ],
+     "notes": [
+      "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
+     ],
+     "verify": []
+    },
+    {
+     "id": "ucl-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-06",
+      "2027-04-13"
+     ],
+     "notes": [
+      "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "ucl-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ucl-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-27",
+      "2027-05-04"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ucl-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-06-05"
+     ],
+     "venue": "Metropolitano, Madrid",
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "uel",
+   "name": "UEFA Europa League",
+   "short": "UEL",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "ranking": "uefa-association",
+    "rows": [
+     {
+      "ranks": [
+       1,
+       5
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-lp",
+        "count": 1
+       },
+       {
+        "slot": "N5",
+        "stage": "uel-lp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-lp",
+        "count": 1
+       },
+       {
+        "slot": "N4",
+        "stage": "uel-q2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       7
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-lp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uel-q2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       8,
+       12
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-po",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uel-q2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       15
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-q3-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       16,
+       33
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uel-q1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "uecl",
+      "place": "winner",
+      "stage": "uel-lp",
+      "by_region": false,
+      "adds": true,
+      "note": "If it also qualified for the UEL through its league, its place goes to the best club coefficient in the main path; if it qualified for the UCL, it chooses"
+     }
+    ],
+    "extra": [],
+    "members": [
+     {
+      "code": "LIE",
+      "only": [
+       "CW"
+      ],
+      "note": ""
+     }
+    ],
+    "notes": [
+     "A cup winner already in the UCL passes its place to the best league club not yet qualified, and every club below moves up one stage"
+    ]
+   },
+   "stages": [
+    {
+     "id": "uel-q1",
+     "name": "First qualifying round",
+     "kind": "knockout",
+     "clubs": 18,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-q2",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-q2-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-09",
+      "2026-07-16"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-q2",
+     "name": "Second qualifying round",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-q3-mp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-q3-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-23",
+      "2026-07-30"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-q3-cp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 12,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-po",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-po-cp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-06",
+      "2026-08-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-q3-mp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "main",
+     "clubs": 14,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-po",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-po-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-06",
+      "2026-08-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-po",
+     "name": "Play-off round",
+     "kind": "knockout",
+     "clubs": 24,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-lp",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "uecl-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-20",
+      "2026-08-27"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-lp",
+     "name": "League phase",
+     "kind": "league_phase",
+     "clubs": 36,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "matches": 8,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "away_goals_for",
+      "wins",
+      "away_wins",
+      "opponents_points",
+      "opponents_goal_difference",
+      "opponents_goals_for",
+      "fair_play",
+      "club_ranking"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "max_two_per_association",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        8
+       ],
+       "to": "uel-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        9,
+        24
+       ],
+       "to": "uel-kpo",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-17",
+      "2026-10-15",
+      "2026-10-22",
+      "2026-11-05",
+      "2026-11-26",
+      "2026-12-10",
+      "2027-01-21",
+      "2027-01-28"
+     ],
+     "notes": [
+      "Pot 1 is the top 9 by club coefficient (no place for the holder)"
+     ],
+     "verify": [
+      "that the UEL uses the UCL's league phase tiebreakers",
+      "the matchday dates from Wikipedia"
+     ]
+    },
+    {
+     "id": "uel-kpo",
+     "name": "Knockout phase play-offs",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-r16",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-02-18",
+      "2027-02-25"
+     ],
+     "notes": [
+      "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uel-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-03-11",
+      "2027-03-18"
+     ],
+     "notes": [
+      "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uel-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-08",
+      "2027-04-15"
+     ],
+     "notes": [
+      "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uel-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uel-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-29",
+      "2027-05-06"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uel-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-05-26"
+     ],
+     "venue": "Frankfurt",
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "uecl",
+   "name": "UEFA Conference League",
+   "short": "UECL",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "ranking": "uefa-association",
+    "rows": [
+     {
+      "ranks": [
+       1,
+       5
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N6",
+        "stage": "uecl-po-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N5",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       12
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N4",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       15
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N3",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       },
+       {
+        "slot": "N4",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       16,
+       29
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N2",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       30,
+       33
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "N2",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uecl-q1",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       34,
+       38
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uecl-q2-mp",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "uecl-q1",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uecl-q1",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       39,
+       50
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uecl-q1",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "uecl-q1",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "uecl-q1",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       51,
+       55
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "uecl-q1",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "uecl-q1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [
+     {
+      "code": "LIE",
+      "only": [
+       "CW"
+      ],
+      "note": ""
+     }
+    ],
+    "notes": [
+     "An association may replace its lowest league place with another official competition's winner (England: the EFL Cup winner as N6)",
+     "At most 3 clubs per association",
+     "The cup winners who start in Q2 are the highest-ranked ones needed to keep every round even: ranks 34–38 with all 55 associations in"
+    ]
+   },
+   "stages": [
+    {
+     "id": "uecl-q1",
+     "name": "First qualifying round",
+     "kind": "knockout",
+     "clubs": 58,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-q2-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-09",
+      "2026-07-16"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-q2-cp",
+     "name": "Second qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-q3-cp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-23",
+      "2026-07-30"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-q2-mp",
+     "name": "Second qualifying round",
+     "kind": "knockout",
+     "path": "main",
+     "clubs": 88,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-q3-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-23",
+      "2026-07-30"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-q3-cp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-po-cp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-06",
+      "2026-08-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-q3-mp",
+     "name": "Third qualifying round",
+     "kind": "knockout",
+     "path": "main",
+     "clubs": 52,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-po-mp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-06",
+      "2026-08-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-po-cp",
+     "name": "Play-off round",
+     "kind": "knockout",
+     "path": "champions",
+     "clubs": 10,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-20",
+      "2026-08-27"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-po-mp",
+     "name": "Play-off round",
+     "kind": "knockout",
+     "path": "main",
+     "clubs": 38,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_association_apart",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-lp",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-20",
+      "2026-08-27"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-lp",
+     "name": "League phase",
+     "kind": "league_phase",
+     "clubs": 36,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "matches": 6,
+     "pots": 6,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "away_goals_for",
+      "wins",
+      "away_wins",
+      "opponents_points",
+      "opponents_goal_difference",
+      "opponents_goals_for",
+      "fair_play",
+      "club_ranking"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "max_two_per_association",
+      "banned_pairs"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        8
+       ],
+       "to": "uecl-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        9,
+        24
+       ],
+       "to": "uecl-kpo",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-10-15",
+      "2026-10-22",
+      "2026-11-05",
+      "2026-11-26",
+      "2026-12-10",
+      "2026-12-17"
+     ],
+     "notes": [
+      "One opponent from each pot; pots 1&2, 3&4 and 5&6 are paired, one home and one away match in each pair"
+     ],
+     "verify": [
+      "that the UECL uses the UCL's league phase tiebreakers",
+      "the matchday dates from Wikipedia"
+     ]
+    },
+    {
+     "id": "uecl-kpo",
+     "name": "Knockout phase play-offs",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-r16",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-02-18",
+      "2027-02-25"
+     ],
+     "notes": [
+      "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uecl-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-03-11",
+      "2027-03-18"
+     ],
+     "notes": [
+      "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uecl-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-08",
+      "2027-04-15"
+     ],
+     "notes": [
+      "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "uecl-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "uecl-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-29",
+      "2027-05-06"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "uecl-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-06-02"
+     ],
+     "venue": "Beşiktaş Stadium, Istanbul",
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "usc",
+   "name": "UEFA Super Cup",
+   "short": "Super Cup",
+   "kind": "super_cup",
+   "edition": "2027",
+   "entry": {
+    "rows": [],
+    "holders": [
+     {
+      "of": "ucl",
+      "place": "winner",
+      "stage": "usc-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "uel",
+      "place": "winner",
+      "stage": "usc-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": []
+   },
+   "stages": [
+    {
+     "id": "usc-final",
+     "name": "Super Cup",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-08-13"
+     ],
+     "notes": [],
+     "verify": [
+      "no extra time (straight to penalties)",
+      "the date (mid-August, the Wednesday before the league season) and the venue"
+     ]
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the banned pairs of associations for 2026/27 (historically RUS–UKR, KVX–SRB, KVX–BIH, KVX–RUS, ARM–AZE, GIB–ESP, BLR–UKR)",
+  "the 2027–30 cycle: no access list or format change announced yet"
+ ]
+}

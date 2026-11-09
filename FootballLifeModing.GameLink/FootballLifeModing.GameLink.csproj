@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\FootballLifeModing.Core\FootballLifeModing.Core.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.Data\FootballLifeModing.Data.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.Engine\FootballLifeModing.Engine.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <EmbeddedResource Include="fl26career.lua" LogicalName="fl26career.lua" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

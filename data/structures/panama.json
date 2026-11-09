@@ -1,0 +1,72 @@
+{
+  "country": 128,
+  "name": "Panama",
+  "season": {
+    "starts": "2027-01-10",
+    "ends": "2027-12-20",
+    "windows": [
+      {
+        "opens": "2026-12-05",
+        "closes": "2027-02-05"
+      },
+      {
+        "opens": "2027-06-10",
+        "closes": "2027-07-20"
+      }
+    ],
+    "verify": [
+      "the LPF plays a calendar year: Apertura January-May and Clausura July-December",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "pan-1",
+      "name": "Liga Panameña de Futbol",
+      "source": [
+        "Liga Panameña de Futbol"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-01-22",
+        "last": "2027-12-18"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the LPF went to 12 clubs and plays two short tournaments a year (Apertura and Clausura), each with its own play-off final; modelled as one double round-robin",
+        "the club bottom of the aggregate table goes down to the Liga Prom, which is not in the data, so nobody goes down",
+        "match days approximate"
+      ]
+    }
+  ],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Copa Panamá",
+      "reason": "Panama has no national cup running beside the LPF; the 2026 calendar is the Apertura and Clausura only"
+    },
+    {
+      "source": "LPF Apertura / Clausura play-offs",
+      "reason": "each half-season ends in a four- or six-club championship play-off; the structure only has promotion / relegation play-offs"
+    }
+  ],
+  "groups": []
+}

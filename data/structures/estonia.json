@@ -1,0 +1,156 @@
+{
+  "country": 205,
+  "name": "Estonia",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-07-15",
+        "closes": "2027-08-31"
+      }
+    ],
+    "verify": [
+      "Estonia plays a calendar-year season; this file describes the 2027 season",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "est-1",
+      "name": "Estonian Premier League",
+      "source": [
+        "Estonian Premier League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-03-05",
+        "last": "2027-11-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Meistriliiga's 10 clubs play four rounds (36 matches)",
+        "Esiliiga (level 2) is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "est-cup",
+      "name": "Estonian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-03-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "est-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup runs across two calendar years and opens with Esiliiga and lower clubs, which are not in the data; compressed into the 2027 season and dates are approximate"
+      ]
+    },
+    {
+      "id": "est-sc",
+      "name": "Estonian Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Estonian Supercup",
+          "date": "2027-02-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "est-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "est-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "est-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate; played just before the Meistriliiga season starts"
+      ]
+    }
+  ],
+  "excluded": []
+}

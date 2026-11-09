@@ -1,0 +1,1050 @@
+{
+  "country": 208,
+  "name": "France",
+  "researched": "2026-10-27",
+  "notes": [
+    "Ligue 1 McDonald's, Ligue 2 BKT and French National (= the new Ligue 3 Betclic) already hold exactly the 18 real 2026/27 clubs each (Wikipedia season pages plus ligue1.com / liguesdefoot.fr / Orange Sport); nothing moves. Usual sizes: Ligue 1 18 since 2023/24 and Ligue 2 18 since 2024/25 (LFP reductions); the third tier was 18 (2022/23), then 17 (2023/24-2025/26 transition) and is 18 as Ligue 3 from 2026/27 by FFF/LFP decision, so 18.",
+    "The database's 'French National 2' groups are the fourth tier, renamed National 1 for 2026/27 (the old National 3 became National 2). Their letters don't match the FFF's: DB 'French National 2 - A' = real group B (west), DB 'French National 2 - B' = real group A (north/east), DB 'French National 2 - C' = real group C (south/centre). Usual size 16 per group (three groups of 16 since 2024/25).",
+    "French National 2 - C has 17 clubs: the FFF executive committee decided on 18 August 2026, before the first matchday (22 August), to integrate UF Touraine (CNOSF conciliation) into group C as a 17th club, adding four matchdays and one relegation place. I kept 17 as an officially agreed size for this season; if you prefer the usual 16, drop UF Touraine [3205] (the club added last).",
+    "French National 2 - A: FC Girondins de Bordeaux [7036] was excluded by the DNCG (30 June 2026, appeal rejected 15 July) and now plays in the fifth tier, which the database doesn't have; FC Lorient II (in the division since 2025) is the new club. Its 15 real other clubs are already in the DB group. Wasquehal, Beauvais, Grasse and Bobigny (excluded/relegated administratively) weren't in the database. Châteauroux and Stade Briochin (relegated from National) and the promoted clubs are already in the database groups.",
+    "New reserve sides FC Lorient II (23 players) and ESTAC Troyes II (23 players): squads from besoccer's 2026/27 squad pages, checking each player's profile for 2026/27 National 1 appearances; loanees out (Enzo Genton, at Amiens), first-team regulars (Souleymane Isaak Touré, Christ Batola, Idrissa Soukouna) and U19 players with no fourth-tier minutes (Rayann Trulès, Djibril Konaté, Naël Betka) were left out. Lassana Simakha is registered with the Troyes first team but plays for the reserve (3 starts, no Ligue 1 minutes). Squads have only one source (besoccer; Transfermarkt not scraped). Lorient II lists only one goalkeeper (Ilan Pain, all 7 matches); its back-up keeper couldn't be confirmed. Heights/feet are given only where besoccer shows them; all birth dates are exact.",
+    "Reserve rule holds: Lorient II and Troyes II are at level 4 while FC Lorient and ESTAC Troyes play Ligue 1.",
+    "Every existing club in all six leagues already has 23+ players, so no squad additions were needed.",
+    "2026-10-27 review: the user chose the usual 16 for National 2 group C, so UF Touraine is out."
+  ],
+  "leagues": [
+    {
+      "league": "Ligue 1 McDonald's",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+        "https://ligue1.com/en/articles/l1_article_5616-ligue-2-preview-the-most-compelling-season-in-recent-memory"
+      ],
+      "line_up": [
+        {
+          "club": "AJ Auxerre",
+          "db_id": 44
+        },
+        {
+          "club": "AS Monaco",
+          "db_id": 13
+        },
+        {
+          "club": "Angers SCO",
+          "db_id": 142
+        },
+        {
+          "club": "ESTAC Troyes",
+          "db_id": 150
+        },
+        {
+          "club": "FC Lorient",
+          "db_id": 147
+        },
+        {
+          "club": "Havre AC",
+          "db_id": 146
+        },
+        {
+          "club": "LOSC Lille",
+          "db_id": 67
+        },
+        {
+          "club": "Le Mans FC",
+          "db_id": 66
+        },
+        {
+          "club": "OGC Nice",
+          "db_id": 70
+        },
+        {
+          "club": "Olympique Lyonnais",
+          "db_id": 45
+        },
+        {
+          "club": "Olympique de Marseille",
+          "db_id": 14
+        },
+        {
+          "club": "Paris FC",
+          "db_id": 260
+        },
+        {
+          "club": "Paris Saint-Germain",
+          "db_id": 15
+        },
+        {
+          "club": "RC Lens",
+          "db_id": 46
+        },
+        {
+          "club": "RC Strasbourg Alsace",
+          "db_id": 262
+        },
+        {
+          "club": "Stade Brestois 29",
+          "db_id": 171
+        },
+        {
+          "club": "Stade Rennais FC",
+          "db_id": 71
+        },
+        {
+          "club": "Toulouse FC",
+          "db_id": 73
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Ligue 2 BKT",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_2",
+        "https://ligue1.com/fr/articles/l1_article_5343-les-dates-de-reprise-des-clubs-de-ligue-2-bkt-2627"
+      ],
+      "line_up": [
+        {
+          "club": "AS Nancy Lorraine",
+          "db_id": 148
+        },
+        {
+          "club": "AS Saint-Étienne",
+          "db_id": 149
+        },
+        {
+          "club": "Clermont Foot 63",
+          "db_id": 144
+        },
+        {
+          "club": "Dijon FCO",
+          "db_id": 6818
+        },
+        {
+          "club": "En Avant Guingamp",
+          "db_id": 65
+        },
+        {
+          "club": "FC Annecy",
+          "db_id": 328
+        },
+        {
+          "club": "FC Metz",
+          "db_id": 243
+        },
+        {
+          "club": "FC Nantes",
+          "db_id": 69
+        },
+        {
+          "club": "FC Sochaux-Montbéliard",
+          "db_id": 72
+        },
+        {
+          "club": "Grenoble Foot 38",
+          "db_id": 285
+        },
+        {
+          "club": "Montpellier Hérault SC",
+          "db_id": 68
+        },
+        {
+          "club": "Pau FC",
+          "db_id": 295
+        },
+        {
+          "club": "Red Star FC",
+          "db_id": 261
+        },
+        {
+          "club": "Rodez Aveyron Football",
+          "db_id": 286
+        },
+        {
+          "club": "Stade Lavallois MFC",
+          "db_id": 145
+        },
+        {
+          "club": "Stade de Reims",
+          "db_id": 172
+        },
+        {
+          "club": "US Boulogne CO",
+          "db_id": 258
+        },
+        {
+          "club": "USL Dunkerque",
+          "db_id": 259
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "French National",
+      "level": 3,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_3",
+        "https://www.liguesdefoot.fr/en/championnats/2026-2027/national/ligue-3.md",
+        "https://sports.orange.fr/football/national1/article/ligue-3-tout-savoir-sur-la-saison-a-venir-exclu-CNT000002r06CA.html"
+      ],
+      "line_up": [
+        {
+          "club": "AS Cannes",
+          "db_id": 6767
+        },
+        {
+          "club": "Amiens SC",
+          "db_id": 257
+        },
+        {
+          "club": "Bourg en Bresse 01",
+          "db_id": 2394
+        },
+        {
+          "club": "FC Versailles",
+          "db_id": 3295
+        },
+        {
+          "club": "FC Villefranche",
+          "db_id": 3297
+        },
+        {
+          "club": "Football Club Fleury 91",
+          "db_id": 4628
+        },
+        {
+          "club": "Football Club Rouen 1899",
+          "db_id": 7146
+        },
+        {
+          "club": "Le Puy Foot 43",
+          "db_id": 6974
+        },
+        {
+          "club": "Paris 13 Atlético",
+          "db_id": 2461
+        },
+        {
+          "club": "Quevilly-Rouen Metropole",
+          "db_id": 4619
+        },
+        {
+          "club": "SC Aubagne Air Bel",
+          "db_id": 3209
+        },
+        {
+          "club": "SC Bastia",
+          "db_id": 64
+        },
+        {
+          "club": "Stade Malherbe Caen",
+          "db_id": 143
+        },
+        {
+          "club": "US Concarneau",
+          "db_id": 3720
+        },
+        {
+          "club": "US Orléans",
+          "db_id": 3291
+        },
+        {
+          "club": "US Thionville Lusitanos",
+          "db_id": 2722
+        },
+        {
+          "club": "Valenciennes FC",
+          "db_id": 174
+        },
+        {
+          "club": "Vendée FC La Roche",
+          "db_id": 3201
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "French National 2 - A",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_quatri%C3%A8me_division_2026-2027",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://www.footmercato.net/france/national-1/club"
+      ],
+      "line_up": [
+        {
+          "club": "Angoulême Charente FC",
+          "db_id": 3266
+        },
+        {
+          "club": "Aviron Bayonnais",
+          "db_id": 6843
+        },
+        {
+          "club": "Dinan Léhon FC",
+          "db_id": 3690
+        },
+        {
+          "club": "Football Club de Chauray",
+          "db_id": 6862
+        },
+        {
+          "club": "Garde Saint-Ivy Pontivy",
+          "db_id": 3269
+        },
+        {
+          "club": "Le Poiré-sur-Vie VF",
+          "db_id": 6721
+        },
+        {
+          "club": "Olympique Saumur FC",
+          "db_id": 3730
+        },
+        {
+          "club": "SCS Locminé",
+          "db_id": 3721
+        },
+        {
+          "club": "Stade Briochin",
+          "db_id": 7159
+        },
+        {
+          "club": "Tarbes Pyrénées Football",
+          "db_id": 3284
+        },
+        {
+          "club": "US Avranches",
+          "db_id": 3286
+        },
+        {
+          "club": "US Granville",
+          "db_id": 3300
+        },
+        {
+          "club": "US Saint-Malo",
+          "db_id": 3274
+        },
+        {
+          "club": "Vendée Herbiers Football",
+          "db_id": 5582
+        },
+        {
+          "club": "Voltigeurs Châteaubriant",
+          "db_id": 2399
+        },
+        {
+          "club": "FC Lorient II",
+          "db_id": null,
+          "from": "promoted from National 3 in 2025 (reserve side of FC Lorient)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "FC Girondins de Bordeaux",
+          "db_id": 7036,
+          "to_league": null,
+          "why": "excluded by the DNCG on 30 June 2026 (appeal rejected 15 July); plays in the fifth tier (National 2, ex-National 3), not in the database"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FC Lorient II",
+          "short_name": "Lorient II",
+          "sources": [
+            "https://www.besoccer.com/team/squad/lorient-ii",
+            "https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_quatri%C3%A8me_division_2026-2027",
+            "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504"
+          ],
+          "players": [
+            {
+              "name": "Ilan Pain",
+              "birth_date": "2007-01-03",
+              "nationality": "France",
+              "position": "GK",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/ilan-pain-3592856"
+              ]
+            },
+            {
+              "name": "Stevan Siba",
+              "birth_date": "2006-12-31",
+              "nationality": "France",
+              "position": "CB",
+              "other_positions": [
+                "LMF"
+              ],
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-siba-3312955"
+              ]
+            },
+            {
+              "name": "Cyril Borval",
+              "birth_date": "2005-01-30",
+              "nationality": "France",
+              "position": "LB",
+              "other_positions": [
+                "CB"
+              ],
+              "height": 170,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/cyril-borval-3213965"
+              ]
+            },
+            {
+              "name": "Maceo Amougui Montreuil",
+              "birth_date": "2008-01-16",
+              "nationality": "France",
+              "position": "CB",
+              "height": 202,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/m-amougui-3448826"
+              ]
+            },
+            {
+              "name": "Matis Brault",
+              "birth_date": "2003-12-30",
+              "nationality": "France",
+              "position": "RB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-brault-3217762"
+              ]
+            },
+            {
+              "name": "Noah Le Gal",
+              "birth_date": "2007-04-23",
+              "nationality": "France",
+              "position": "LB",
+              "other_positions": [
+                "CB"
+              ],
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/gal-3331370"
+              ]
+            },
+            {
+              "name": "Medinel Zamor",
+              "birth_date": "2008-01-01",
+              "nationality": "Haiti",
+              "position": "LB",
+              "sources": [
+                "https://www.besoccer.com/player/m-zamor-3326907"
+              ]
+            },
+            {
+              "name": "Lucas Leaudais",
+              "birth_date": "2004-09-26",
+              "nationality": "France",
+              "position": "CB",
+              "other_positions": [
+                "LB"
+              ],
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/lucas-leaudais-3271203"
+              ]
+            },
+            {
+              "name": "Izak Akakpo",
+              "birth_date": "2004-02-28",
+              "nationality": "Togo",
+              "position": "CB",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/izak-akakpo-3213000"
+              ]
+            },
+            {
+              "name": "Shaï Nkeng Etame",
+              "birth_date": "2009-06-16",
+              "nationality": "France",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/shai-etame-3602732"
+              ]
+            },
+            {
+              "name": "Antton Mouledous",
+              "birth_date": "2007-04-26",
+              "nationality": "France",
+              "position": "RMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-mouledous-3594155"
+              ]
+            },
+            {
+              "name": "Maguette Samb",
+              "birth_date": "2003-01-03",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-samb-3347145"
+              ]
+            },
+            {
+              "name": "Raphaël Michel",
+              "birth_date": "2008-08-12",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-michel-3448819"
+              ]
+            },
+            {
+              "name": "Tom Neveu",
+              "birth_date": "2008-04-18",
+              "nationality": "France",
+              "position": "CMF",
+              "other_positions": [
+                "DMF"
+              ],
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/t-neveu-3394048"
+              ]
+            },
+            {
+              "name": "Daniel Semedo",
+              "birth_date": "2003-10-25",
+              "nationality": "Portugal",
+              "position": "CMF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/daniel-semedo-3444990"
+              ]
+            },
+            {
+              "name": "Samba Diop",
+              "birth_date": "2003-10-21",
+              "nationality": "Mauritania",
+              "position": "DMF",
+              "sources": [
+                "https://www.besoccer.com/player/s-diop-3132723"
+              ]
+            },
+            {
+              "name": "Samba Diop",
+              "birth_date": "2006-01-06",
+              "nationality": "France",
+              "position": "CMF",
+              "height": 189,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-diop-3363245"
+              ]
+            },
+            {
+              "name": "Sohaib Belarbi",
+              "birth_date": "2005-06-15",
+              "nationality": "France",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-belarbi-3211175"
+              ]
+            },
+            {
+              "name": "Imrane Camara",
+              "birth_date": "2010-03-17",
+              "nationality": "France",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/imrane-camara-3735132"
+              ]
+            },
+            {
+              "name": "Samir Said Haribou",
+              "birth_date": "2007-04-18",
+              "nationality": "France",
+              "position": "CF",
+              "other_positions": [
+                "RMF"
+              ],
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-said-3323827"
+              ]
+            },
+            {
+              "name": "Olan Lamaille-Dacalor",
+              "birth_date": "2009-07-12",
+              "nationality": "France",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/olan-lamaille-3602736"
+              ]
+            },
+            {
+              "name": "Mohamed Ba",
+              "birth_date": "2008-07-14",
+              "nationality": "Mauritania",
+              "position": "CF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/m-ba-3448548"
+              ]
+            },
+            {
+              "name": "Salah-Dine El Mezouari",
+              "birth_date": "2004-06-26",
+              "nationality": "France",
+              "position": "CF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-el-mezouari-3551506"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "French National 2 - B",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_quatri%C3%A8me_division_2026-2027",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://www.footmercato.net/france/national-1/club"
+      ],
+      "line_up": [
+        {
+          "club": "AS Furiani-Agliani",
+          "db_id": 3691
+        },
+        {
+          "club": "Biesheim ASC",
+          "db_id": 6724
+        },
+        {
+          "club": "Entente Feignies Aulnoye",
+          "db_id": 4744
+        },
+        {
+          "club": "FC Chambly Oise",
+          "db_id": 6997
+        },
+        {
+          "club": "FC SR Haguenau",
+          "db_id": 3255
+        },
+        {
+          "club": "Football Club Borgo",
+          "db_id": 2817
+        },
+        {
+          "club": "Football Club Dieppois",
+          "db_id": 2385
+        },
+        {
+          "club": "Football Club Montlouis",
+          "db_id": 2500
+        },
+        {
+          "club": "Racing CFF",
+          "db_id": 6922
+        },
+        {
+          "club": "SAS Epinal",
+          "db_id": 7224
+        },
+        {
+          "club": "St-Pryvé St-Hilaire FC",
+          "db_id": 6873
+        },
+        {
+          "club": "Stadium Racing Colmar",
+          "db_id": 4743
+        },
+        {
+          "club": "US Chantilly",
+          "db_id": 2398
+        },
+        {
+          "club": "US Créteil-Lusitanos",
+          "db_id": 3287
+        },
+        {
+          "club": "US Lusitanos Saint-Maur",
+          "db_id": 3275
+        },
+        {
+          "club": "US Pays du Valois",
+          "db_id": 4889
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "French National 2 - C",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_quatri%C3%A8me_division_2026-2027",
+        "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504",
+        "https://www.fff.fr/article/17198-l-uf-touraine-integree-au-championnat.html",
+        "https://www.footmercato.net/france/national-1/club"
+      ],
+      "line_up": [
+        {
+          "club": "AS Saint-Priest",
+          "db_id": 3276
+        },
+        {
+          "club": "Andrézieux-Bouthéon FC",
+          "db_id": 6840
+        },
+        {
+          "club": "Bourges Football Club",
+          "db_id": 2629
+        },
+        {
+          "club": "Canet Roussillon FC",
+          "db_id": 7106
+        },
+        {
+          "club": "Châteauroux",
+          "db_id": 7093
+        },
+        {
+          "club": "EFC Fréjus Saint-Raphaël",
+          "db_id": 6925
+        },
+        {
+          "club": "GFA Rumilly-Vallières 74",
+          "db_id": 4794
+        },
+        {
+          "club": "GOAL FC",
+          "db_id": 2462
+        },
+        {
+          "club": "Hauts Lyonnais",
+          "db_id": 4625
+        },
+        {
+          "club": "Hyères 83 Football Club",
+          "db_id": 2662
+        },
+        {
+          "club": "Istres FC",
+          "db_id": 7092
+        },
+        {
+          "club": "Limonest Dardilly",
+          "db_id": 2750
+        },
+        {
+          "club": "Lyon - La Duchère",
+          "db_id": 2660
+        },
+        {
+          "club": "Nîmes Olympique",
+          "db_id": 7098
+        },
+        {
+          "club": "Sporting Club Toulon",
+          "db_id": 4742
+        },
+        {
+          "club": "ESTAC Troyes II",
+          "db_id": null,
+          "from": "promoted from National 3 (reserve side of ESTAC Troyes)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Union Foot de Touraine",
+          "db_id": 3205,
+          "to_league": null,
+          "why": "user decision: group keeps its usual 16; Touraine was added as a 17th club"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "ESTAC Troyes II",
+          "short_name": "Troyes II",
+          "sources": [
+            "https://www.besoccer.com/team/squad/troyes-ii",
+            "https://fr.wikipedia.org/wiki/Championnat_de_France_de_football_de_quatri%C3%A8me_division_2026-2027",
+            "https://news.footeo.com/2026/07/16/national-1-et-national-2-decouvrez-les-groupes-complets-pour-la-saison-2026-2027-5504"
+          ],
+          "players": [
+            {
+              "name": "Marc-Anthony N'koumouck",
+              "birth_date": "2006-04-30",
+              "nationality": "France",
+              "position": "GK",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-nkoumouck-3231133"
+              ]
+            },
+            {
+              "name": "Nino Cornuau",
+              "birth_date": "2007-07-05",
+              "nationality": "France",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/n-cornuau-3323352"
+              ]
+            },
+            {
+              "name": "Tom Chupin",
+              "birth_date": "2006-01-04",
+              "nationality": "France",
+              "position": "CB",
+              "height": 184,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/tom-chupin-3213238"
+              ]
+            },
+            {
+              "name": "Koffi Ehola",
+              "birth_date": "2008-05-02",
+              "nationality": "France",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/koffi-ehola-3481956"
+              ]
+            },
+            {
+              "name": "Ilian Ounissi",
+              "birth_date": "2008-03-28",
+              "nationality": "France",
+              "position": "CB",
+              "other_positions": [
+                "RB"
+              ],
+              "height": 189,
+              "sources": [
+                "https://www.besoccer.com/player/i-ounissi-3448808"
+              ]
+            },
+            {
+              "name": "Preston Zenga",
+              "birth_date": "2007-03-13",
+              "nationality": "France",
+              "position": "CB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/p-zenga-3448811"
+              ]
+            },
+            {
+              "name": "Lassana Simakha",
+              "birth_date": "2007-04-12",
+              "nationality": "France",
+              "position": "CB",
+              "other_positions": [
+                "RB"
+              ],
+              "height": 188,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/simakha-3325436"
+              ]
+            },
+            {
+              "name": "Enisio Carneiro",
+              "birth_date": "2007-07-17",
+              "nationality": "France",
+              "position": "RB",
+              "sources": [
+                "https://www.besoccer.com/player/e-carneiro-3406249"
+              ]
+            },
+            {
+              "name": "Romain Murcy",
+              "birth_date": "2006-02-23",
+              "nationality": "France",
+              "position": "DMF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/romain-murcy-3338596"
+              ]
+            },
+            {
+              "name": "Yves Laffet",
+              "birth_date": "2008-04-03",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/y-laffet-3448773"
+              ]
+            },
+            {
+              "name": "Soan Ameline",
+              "birth_date": "2008-05-29",
+              "nationality": "France",
+              "position": "CMF",
+              "other_positions": [
+                "CF"
+              ],
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/ameline-3328046"
+              ]
+            },
+            {
+              "name": "Karamady Gassama",
+              "birth_date": "2006-07-16",
+              "nationality": "France",
+              "position": "DMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/k-gassama-3323362"
+              ]
+            },
+            {
+              "name": "Aïssa Azehaf",
+              "birth_date": "2007-02-26",
+              "nationality": "France",
+              "position": "DMF",
+              "sources": [
+                "https://www.besoccer.com/player/a-azehaf-3448640"
+              ]
+            },
+            {
+              "name": "Amadou Souleymane Diallo",
+              "birth_date": "2006-02-26",
+              "nationality": "Senegal",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/a-diallo-3628002"
+              ]
+            },
+            {
+              "name": "Mathys Ouhab",
+              "birth_date": "2007-02-16",
+              "nationality": "Algeria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-ouhab-3514439"
+              ]
+            },
+            {
+              "name": "Wylan Pierrilus",
+              "birth_date": "2006-01-01",
+              "nationality": "France",
+              "position": "RWF",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/wylan-pierrilus-3213258"
+              ]
+            },
+            {
+              "name": "Amadou Diakite",
+              "birth_date": "2005-05-31",
+              "nationality": "France",
+              "position": "RWF",
+              "height": 177,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/amadou-diakite-3213862"
+              ]
+            },
+            {
+              "name": "Ibrahim Traoré",
+              "birth_date": "2006-03-12",
+              "nationality": "France",
+              "position": "CF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/ibrahim-traore-3231251"
+              ]
+            },
+            {
+              "name": "Anthony N'Gueouya",
+              "birth_date": "2008-05-02",
+              "nationality": "France",
+              "position": "CF",
+              "height": 173,
+              "sources": [
+                "https://www.besoccer.com/player/a-ngueouya-3448785"
+              ]
+            },
+            {
+              "name": "Preston Nsifua Bazola",
+              "birth_date": "2006-09-04",
+              "nationality": "France",
+              "position": "CF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/nsifua-bazola-3328234"
+              ]
+            },
+            {
+              "name": "Khays Guimba-Babot",
+              "birth_date": "2008-05-21",
+              "nationality": "France",
+              "position": "CF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/khays-guimba-babot-3597591"
+              ]
+            },
+            {
+              "name": "Florian Mekue",
+              "birth_date": "2008-04-23",
+              "nationality": "France",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://www.besoccer.com/player/f-mekue-3449065"
+              ]
+            },
+            {
+              "name": "Yanis Kharbouch",
+              "birth_date": "2010-03-20",
+              "nationality": "France",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/y-kharbouch-3662853"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

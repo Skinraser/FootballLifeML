@@ -1,0 +1,851 @@
+{
+  "country": 11,
+  "name": "Iran",
+  "researched": "2026-10-27",
+  "notes": [
+    "Persian Gulf Pro League 2026-27: 18 clubs. It had 16 from 2016-17 to 2025-26; the federation expanded it to 18 for 2026-27 (one club relegated, three promoted), so 18 is the size. Line-up is the database's (soccer365 and Wikipedia agree).",
+    "Azadegan League 2026-27: 16 clubs (16 in each of the last several seasons). In: Foolad Novin Khuzestan (Foolad B, League 2 champions), Naft Masjed Soleyman (runners-up) and Shahin Bandar Ameri (play-off winners), all new to the database. Out to League 2 (not in the database): Damash Gilan, Navad Urmia, Shahrdari Noshahr. Sources: Wikipedia 2026-27 Azadegan League and varzesh3's league table (both list the same 16); soccer365 has the same places but under older names.",
+    "Name matches: 'Kara Gostar Shabestar' (Wikipedia, varzesh3) is the former Mes Soongoun Varzaghan, whose football team was handed over to Karagostar and renamed (soccer365 still calls it Mes Sungun), so the database's Mes Soungoun Varzaghan [9871] is kept. 'Qeshm Island CSC'/'Jazireh Qeshm' = the database's Shenavar Sazi Qeshm [9728]. 'Palayesh Naft Bandar Abbas' = Palayesh Naft BA [9753]. 'Mes Kerman' = Sanat Mes Kerman [9370].",
+    "soccer365 lists Shahin Bandar Ameri's place as 'Khalij Fars Mahshahr': the two clubs have swapped this license before (fa.wikipedia). Its 2026-27 scorers are taken as Shahin's players.",
+    "Foolad Novin is Foolad's reserve side, two levels apart (Pro League vs Azadegan), which the rules allow; the Azadegan League allows reserve teams.",
+    "Squads: Foolad Novin from fa.wikipedia's list as of 26 Mordad 1405 (17 Aug 2026), English spellings from en.wikipedia, plus soccer365 scorer Erfan Heydari. Naft Masjed Soleyman from varzesh3's player list plus soccer365 scorer Yazdan Khorshidpour. Shahin Bandar Ameri: only its six 2026-27 scorers on soccer365 could be confirmed (no squad list found on Wikipedia, fa.wikipedia or varzesh3), so it's thin (6 players).",
+    "Approximate values: birth dates as a bare year are approximate. Naft MIS years come from varzesh3's ages (age 33 = 1993); players with no age were given 1996. Foolad Novin players with no source birth date got 2003 (a reserve side); Shahin's 1997. Positions follow the sources' GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF); varzesh3's 'other' group (Reza Rezaei, Kianoush Mirzaei, Amin Kaabi) and Shahin's non-scorers' positions are CMF placeholders.",
+    "Exact birth dates matched by name and country to players the database already has (e.g. Sajjad Abdoei, Salman Bahrani, Hamid Golzari, Rasoul Manochehri) are moved on import. Very common names (Reza Rezaei) weren't matched.",
+    "2026-10-27: at the user's request, 16 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Persian Gulf Premier League",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://soccer365.ru/competitions/622/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Persian_Gulf_Pro_League"
+      ],
+      "line_up": [
+        {
+          "club": "Aluminium Arak",
+          "db_id": 9868
+        },
+        {
+          "club": "Chadormalu",
+          "db_id": 9698
+        },
+        {
+          "club": "Esteghlal Football Club",
+          "db_id": 9138
+        },
+        {
+          "club": "Esteghlal Khuzestan",
+          "db_id": 9885
+        },
+        {
+          "club": "Fajr Sepasi Shiraz",
+          "db_id": 10035
+        },
+        {
+          "club": "Foolad",
+          "db_id": 10034
+        },
+        {
+          "club": "Gol Gohar Sirjan",
+          "db_id": 9836
+        },
+        {
+          "club": "Kheybar Khorramabad",
+          "db_id": 9174
+        },
+        {
+          "club": "Malavan Bandar-e Anzali",
+          "db_id": 10019
+        },
+        {
+          "club": "Mes Shahr-e Babak Kerman",
+          "db_id": 9872
+        },
+        {
+          "club": "Nassaji",
+          "db_id": 9369
+        },
+        {
+          "club": "Paykan Tehran",
+          "db_id": 10037
+        },
+        {
+          "club": "Persepolis Football Club",
+          "db_id": 9148
+        },
+        {
+          "club": "Sanat Naft Abadan",
+          "db_id": 10032
+        },
+        {
+          "club": "Sepahan FC",
+          "db_id": 9133
+        },
+        {
+          "club": "Shams Azar",
+          "db_id": 9590
+        },
+        {
+          "club": "Tractor",
+          "db_id": 9140
+        },
+        {
+          "club": "Zob Ahan Isfahan",
+          "db_id": 9218
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Azadegan League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Azadegan_League",
+        "https://www.varzesh3.com/football/league/24/",
+        "https://soccer365.ru/competitions/621/"
+      ],
+      "line_up": [
+        {
+          "club": "Ario Eslamshahr",
+          "db_id": 9688
+        },
+        {
+          "club": "Be'sat Kermanshah",
+          "db_id": 9898
+        },
+        {
+          "club": "Fard Alborz",
+          "db_id": 9746
+        },
+        {
+          "club": "Havadar Sport Club",
+          "db_id": 9556
+        },
+        {
+          "club": "Mes Rafsanjan",
+          "db_id": 9832
+        },
+        {
+          "club": "Mes Soungoun Varzaghan",
+          "db_id": 9871
+        },
+        {
+          "club": "Naft va Gaz Gachsaran",
+          "db_id": 9869
+        },
+        {
+          "club": "Niroye Zamini Tehran",
+          "db_id": 9371
+        },
+        {
+          "club": "Palayesh Naft BA",
+          "db_id": 9753
+        },
+        {
+          "club": "Pars Jonoubi Jam Bushehr",
+          "db_id": 9910
+        },
+        {
+          "club": "Saipa Karaj",
+          "db_id": 10033
+        },
+        {
+          "club": "Sanat Mes Kerman",
+          "db_id": 9370
+        },
+        {
+          "club": "Shenavar Sazi Qeshm",
+          "db_id": 9728
+        },
+        {
+          "club": "Foolad Novin Khuzestan",
+          "db_id": null,
+          "from": "League 2 (champions)"
+        },
+        {
+          "club": "Naft Masjed Soleyman",
+          "db_id": null,
+          "from": "League 2 (runners-up)"
+        },
+        {
+          "club": "Shahin Bandar Ameri",
+          "db_id": null,
+          "from": "League 2 (play-off winners)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Damash Gilan",
+          "db_id": 9852,
+          "to_league": null,
+          "why": "relegated to League 2 (not in the database)"
+        },
+        {
+          "club": "Navad Urmia",
+          "db_id": 9931,
+          "to_league": null,
+          "why": "relegated to League 2 (not in the database)"
+        },
+        {
+          "club": "Shahrdari Noshahr",
+          "db_id": 9886,
+          "to_league": null,
+          "why": "relegated to League 2 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Foolad Novin Khuzestan",
+          "short_name": "Foolad B",
+          "sources": [
+            "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86",
+            "https://en.wikipedia.org/wiki/Foolad_Novin_F.C.",
+            "https://soccer365.ru/clubs/35663/"
+          ],
+          "players": [
+            {
+              "name": "Amir Alipour",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Amir Hossein Jalali",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Aghil Kaabi",
+              "birth_date": "1990-07-29",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Ashkan Jalil Tahmasebi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Sajjad Tamimi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Mohammad Khademi",
+              "birth_date": "2006-08-10",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Hossein Bahrami",
+              "birth_date": "1995-05-16",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Sajjad Abdoei",
+              "birth_date": "1995-11-09",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Abbas Alizadeh",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Omid Khaledi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Danial Saedi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Amir Moavi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Hossein Saki",
+              "birth_date": "1997-05-10",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Heydar Heydari",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Mehdi Berihi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Ramin Davoudi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Saeed Alivand",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Alireza Bavieh",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Ayoub Rahbar",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Amir Hossein Khezri",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Reza Ahmadianzadeh",
+              "birth_date": "1995-02-08",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Soheil Tayebi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Mohammad Khorshahi",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            },
+            {
+              "name": "Erfan Heydari",
+              "birth_date": "2001-05-13",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B4%DA%AF%D8%A7%D9%87_%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84_%D9%81%D9%88%D9%84%D8%A7%D8%AF_%D9%86%D9%88%DB%8C%D9%86_%D8%AE%D9%88%D8%B2%D8%B3%D8%AA%D8%A7%D9%86"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Naft Masjed Soleyman",
+          "short_name": "Naft MIS",
+          "sources": [
+            "https://www.varzesh3.com/football/team/300/",
+            "https://soccer365.ru/clubs/12836/"
+          ],
+          "players": [
+            {
+              "name": "Goudarz Davoudi",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Vahid Asgharzadeh",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Sina Bakhtiari Nasab",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Ali Kordani",
+              "birth_date": "1994",
+              "nationality": "Iran",
+              "position": "GK",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Mohammad Shahmohammadi",
+              "birth_date": "1994-07-31",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Milad Ahmadi",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Mohammad Amin Saeidavi",
+              "birth_date": "1991",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Alireza Ebrahimi",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Ali Mohammadi",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Danial Nozari",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Morteza Negahdari",
+              "birth_date": "1994",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Ali Rostami",
+              "birth_date": "2000",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Mohammad Ahmadi",
+              "birth_date": "1999-05-02",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Mehdi Khalaj",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Babak Moradi",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Hamed Pakdel",
+              "birth_date": "1992",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Abbas Asgari",
+              "birth_date": "1990",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Behrouz Barani",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Alireza Monazzemi",
+              "birth_date": "2002-12-14",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Hossein Feyz",
+              "birth_date": "2001-12-29",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Reza Rezaei",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Kianoush Mirzaei",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Amin Kaabi",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            },
+            {
+              "name": "Yazdan Khorshidpour",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://www.varzesh3.com/football/team/300/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shahin Bandar Ameri",
+          "short_name": "Shahin",
+          "sources": [
+            "https://soccer365.ru/clubs/23106/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Azadegan_League"
+          ],
+          "players": [
+            {
+              "name": "Salman Bahrani",
+              "birth_date": "1989-09-29",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Hamid Golzari",
+              "birth_date": "1992-01-30",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Mehdi Tahmasebi",
+              "birth_date": "1997",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Rasoul Manochehri",
+              "birth_date": "2003-02-23",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Reza Bigdeli",
+              "birth_date": "1997",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Seyed Peyman Miri",
+              "birth_date": "1992-11-29",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://soccer365.ru/clubs/23106/"
+              ]
+            },
+            {
+              "name": "Amir Darvishaali",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Parsa Tabatabaei",
+              "birth_date": "1999",
+              "nationality": "Iran",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Javad Taheramini",
+              "birth_date": "2006",
+              "nationality": "Iran",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amir Jokar",
+              "birth_date": "1994",
+              "nationality": "Iran",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mehdi Najafpour",
+              "birth_date": "2006",
+              "nationality": "Iran",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abbas Nozari",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Chaab",
+              "birth_date": "2005",
+              "nationality": "Iran",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Raoufimanesh",
+              "birth_date": "2000",
+              "nationality": "Iran",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahoora Norouzi",
+              "birth_date": "1996",
+              "nationality": "Iran",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamid Nasrbakht",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Soheil Zohrabi",
+              "birth_date": "2000",
+              "nationality": "Iran",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mostafa Shafiei",
+              "birth_date": "2001",
+              "nationality": "Iran",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arman Chadeganipour",
+              "birth_date": "2003",
+              "nationality": "Iran",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mehdi Mahmoudian",
+              "birth_date": "2001",
+              "nationality": "Iran",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Hamidi",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmoud Taheri",
+              "birth_date": "1993",
+              "nationality": "Iran",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

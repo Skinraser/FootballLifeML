@@ -1,0 +1,265 @@
+{
+  "country": 80,
+  "name": "Nigeria",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "nig-1",
+      "name": "Nigeria Premier Football League",
+      "source": [
+        "Nigerian Premier League"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "nig-nl",
+          "places": [
+            17,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "four clubs went down and four came up between 2025/26 and 2026/27 (NNL promoted Sporting Lagos, Inter Lagos, Ranchers Bees and Doma United)",
+        "kick-off reported as 27-30 Aug 2026 and the finish as 28-30 May 2027; the dates here are inside those ranges",
+        "tiebreakers: goal difference first is assumed from the NPFL framework"
+      ]
+    },
+    {
+      "id": "nig-2",
+      "name": "Nigeria National League Conference B",
+      "source": [
+        "Nigerian Second Division B"
+      ],
+      "level": 2,
+      "clubs": 9,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-12",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "nig-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Nigeria National League is the single second tier; the data's 'Second Division A' and 'Second Division B' are its two conferences, both level 2",
+        "the 2025/26 NNL ran as four conferences and abolished the Super 8 play-off: the conference leaders are promoted (four in all) and a Super 4 decides the title; with two conferences in the data, each promotes two",
+        "Nationwide League One below is not in the data, so the pyramid stops here",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "nig-3",
+      "name": "Nigeria National League Conference A",
+      "source": [
+        "Nigerian Second Division A"
+      ],
+      "level": 2,
+      "clubs": 9,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-12",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "nig-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Nigeria National League is the single second tier; the data's 'Second Division A' and 'Second Division B' are its two conferences, both level 2",
+        "the 2025/26 NNL ran as four conferences and abolished the Super 8 play-off: the conference leaders are promoted (four in all) and a Super 4 decides the title; with two conferences in the data, each promotes two",
+        "Nationwide League One below is not in the data, so the pyramid stops here",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "nig-nl",
+      "level": 2,
+      "leagues": [
+        "nig-3",
+        "nig-2"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": false,
+      "verify": [
+        "in reality relegated clubs join the conference of their region; the data has no club locations, so they go to the conference with room"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "nig-fc",
+      "name": "Federation Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-01-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "nig-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "nig-3",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "nig-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Federation Cup also takes amateur and state-league clubs, which aren't in the data; the early rounds are therefore mostly byes",
+        "all round dates are approximate",
+        "semi-finals and final are played at neutral venues (usually Lagos or Abuja)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "NPFL Super Cup / Charity Shield",
+      "reason": "not played every season and no confirmed 2026/27 edition"
+    }
+  ]
+}

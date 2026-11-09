@@ -1,0 +1,657 @@
+{
+  "country": 195,
+  "name": "Azerbaijan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Azeri Premier League 2026-27: 12 clubs, as in every season since 2023-24 (soccer365 2025/26 and 2026/27 tables, Wikipedia). The 12 are exactly the database's 12 (Şəfa promoted as 2025-26 First League champion; Karvan relegated and already in the database's First League). Nothing changes.",
+    "Azeri First League 2026-27: 10 clubs, the usual size (10 in 2023-24, 2024-25, 2025-26 and 2026-27 per soccer365; pfl.az league 53 lists the same 10). In: Gəncəbasar and Xankəndi (new to the database). Out: Cəbrayıl, DİFAİ (Difai Ağsu, in the 2025-26 First League) and Şamaxı-2 are not in the 2026-27 First League; level 3 isn't in the database, so they leave to no league. DİFAİ therefore isn't topped up.",
+    "Squads of Gəncəbasar (23) and Xankəndi (20) are the players named in pfl.az match data (e.g. game 6995, Gəncəbasar 2-1 Xankəndi). pfl.az gives no birth dates or positions; birth dates, positions and heights come from the same-named player the database already has (most as free agents or at other Azerbaijani clubs; they are recognised and moved on import). Emin Məcidzadə and Musa Musazadə move from DİFAİ.",
+    "Approximate (no database match, no date found): Gəncəbasar - Dileyn Açimi (Cameroon) 2001, Rüfət Tahirov 2001, İslam Nəcəfli 2003, Antoni Hunpe (Nigeria) 2000, Paulo Quimbila (Angola) 2000, Derek Osei (Ghana) 2000, Kristupas Padegimas (Lithuania) 2008 - the database has a Kristupas Padegimas born 2008-06-12 at NK Celje; not confirmed to be the same, so only the year is given; Xankəndi - Bəhruz Teymurov 1994 (approximate in the database too), Kristian Kamta (Cameroon) 2000, Mesoma Solomon (Nigeria) 2001, Ramazan Həsənov 2003. Their positions are CMF placeholders. soccer365's Gəncəbasar squad page is last season's and was not used.",
+    "Level 3 (II Liqa) is not in the database.",
+    "2026-10-27: at the user's request, 2 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Azeri Premier League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/477/",
+        "https://en.wikipedia.org/wiki/2026–27_Azerbaijan_Premier_League",
+        "https://soccer365.ru/competitions/477/2025-2026/"
+      ],
+      "line_up": [
+        {
+          "club": "Araz Naxçıvan",
+          "db_id": 5468
+        },
+        {
+          "club": "Kəpəz PFK",
+          "db_id": 5467
+        },
+        {
+          "club": "Neftçi PFK",
+          "db_id": 2241
+        },
+        {
+          "club": "Qarabağ FK",
+          "db_id": 280
+        },
+        {
+          "club": "Qəbələ Futbol Klubu",
+          "db_id": 5457
+        },
+        {
+          "club": "Sabah Futbol Klubu",
+          "db_id": 5509
+        },
+        {
+          "club": "Sumqayıt Futbol Klubu",
+          "db_id": 5469
+        },
+        {
+          "club": "Turan Tovuz",
+          "db_id": 2174
+        },
+        {
+          "club": "Zirə Futbol Klubu",
+          "db_id": 5491
+        },
+        {
+          "club": "İmişli PFK",
+          "db_id": 2804
+        },
+        {
+          "club": "Şamaxı Futbol Klubu",
+          "db_id": 2753
+        },
+        {
+          "club": "Şəfa Futbol Klubu",
+          "db_id": 809
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Azeri First League",
+      "level": 2,
+      "real_clubs": 10,
+      "sources": [
+        "https://soccer365.ru/competitions/476/",
+        "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true",
+        "https://soccer365.ru/competitions/476/2025-2026/",
+        "https://soccer365.ru/competitions/476/2024-2025/",
+        "https://soccer365.ru/competitions/476/2023-2024/",
+        "https://en.wikipedia.org/wiki/Azerbaijan_First_League"
+      ],
+      "line_up": [
+        {
+          "club": "Karvan FK",
+          "db_id": 5090
+        },
+        {
+          "club": "MOİK",
+          "db_id": 4584
+        },
+        {
+          "club": "Mingəçevir Futbol Klubu",
+          "db_id": 2805
+        },
+        {
+          "club": "Sportinq Bakı",
+          "db_id": 2960
+        },
+        {
+          "club": "Səbail Futbol Klubu",
+          "db_id": 5470
+        },
+        {
+          "club": "Zaqatala PFK",
+          "db_id": 5496
+        },
+        {
+          "club": "Şahdağ Qusar FK",
+          "db_id": 810
+        },
+        {
+          "club": "Şimal FK",
+          "db_id": 3002
+        },
+        {
+          "club": "Gəncəbasar FK",
+          "db_id": null
+        },
+        {
+          "club": "Xankəndi FK",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Cəbrayıl Futbol Klubu",
+          "db_id": 2891,
+          "to_league": null,
+          "why": "not in the 2026-27 First League (soccer365, pfl.az); not in the 2025-26 one either"
+        },
+        {
+          "club": "DİFAİ Futbol Klubu",
+          "db_id": 2959,
+          "to_league": null,
+          "why": "in the 2025-26 First League but not in 2026-27 (soccer365, pfl.az); level 3 isn't in the database"
+        },
+        {
+          "club": "Şamaxı-2",
+          "db_id": 7489,
+          "to_league": null,
+          "why": "reserve side not in the 2026-27 First League (soccer365, pfl.az)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Gəncəbasar FK",
+          "short_name": "Gəncəbasar",
+          "sources": [
+            "https://soccer365.ru/clubs/25926/",
+            "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true",
+            "https://pfl.az/api/v1/games/show/6995?withActions=true"
+          ],
+          "players": [
+            {
+              "name": "Səlim Həşimov",
+              "birth_date": "2006-10-09",
+              "nationality": "Azerbaijan",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Samir Məhərrəmli",
+              "birth_date": "2002-07-17",
+              "nationality": "Azerbaijan",
+              "position": "AMF",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Emil Bayramov",
+              "birth_date": "2002-02-18",
+              "nationality": "Azerbaijan",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Dileyn Açimi",
+              "birth_date": "2001",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Dinamin Bağırov",
+              "birth_date": "2006-09-08",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Novruz Rəhimov",
+              "birth_date": "1993-09-03",
+              "nationality": "Azerbaijan",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Tural Rzayev",
+              "birth_date": "1993-08-26",
+              "nationality": "Azerbaijan",
+              "position": "RWF",
+              "height": 173,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Süleyman Əhmədov",
+              "birth_date": "1999-11-25",
+              "nationality": "Azerbaijan",
+              "position": "RB",
+              "height": 168,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Seymur Rəhimov",
+              "birth_date": "2001-03-20",
+              "nationality": "Azerbaijan",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Mahir Həsənov",
+              "birth_date": "2002-01-12",
+              "nationality": "Azerbaijan",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Tuqay Əlizadə",
+              "birth_date": "2002-07-08",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "height": 171,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Nihat Fərəci",
+              "birth_date": "2003-03-30",
+              "nationality": "Azerbaijan",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Emin Məcidzadə",
+              "birth_date": "2004-03-19",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Cavad Kərimov",
+              "birth_date": "2004-07-16",
+              "nationality": "Azerbaijan",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Rüfət Tahirov",
+              "birth_date": "2001",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Sənan Əliyev",
+              "birth_date": "2006-02-06",
+              "nationality": "Azerbaijan",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "İslam Nəcəfli",
+              "birth_date": "2003",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Ülvü Mədətov",
+              "birth_date": "2003-01-06",
+              "nationality": "Azerbaijan",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "İlham Hüseynov",
+              "birth_date": "2005-07-13",
+              "nationality": "Azerbaijan",
+              "position": "LMF",
+              "height": 176,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Antoni Hunpe",
+              "birth_date": "2000",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Kristupas Padegimas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Paulo Quimbila",
+              "birth_date": "2000",
+              "nationality": "Angola",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Derek Osei",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Xankəndi FK",
+          "short_name": "Xankəndi",
+          "sources": [
+            "https://soccer365.ru/clubs/33275/",
+            "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true",
+            "https://pfl.az/api/v1/games/show/6995?withActions=true"
+          ],
+          "players": [
+            {
+              "name": "Bəhruz Teymurov",
+              "birth_date": "1994",
+              "nationality": "Azerbaijan",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Əziz Hüseynov",
+              "birth_date": "1992-03-21",
+              "nationality": "Azerbaijan",
+              "position": "LMF",
+              "height": 176,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Müşfiq Teymurov",
+              "birth_date": "1993-01-15",
+              "nationality": "Azerbaijan",
+              "position": "RMF",
+              "height": 164,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "İlyas Səfərzadə",
+              "birth_date": "1996-01-20",
+              "nationality": "Azerbaijan",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Elməddin Məmmədov",
+              "birth_date": "1995-10-09",
+              "nationality": "Azerbaijan",
+              "position": "GK",
+              "height": 192,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Rəhman Şabanov",
+              "birth_date": "1996-06-24",
+              "nationality": "Azerbaijan",
+              "position": "AMF",
+              "height": 175,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Nihad Tamazov",
+              "birth_date": "1998-05-02",
+              "nationality": "Azerbaijan",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "İbrahim Qədirzadə",
+              "birth_date": "1999-03-21",
+              "nationality": "Azerbaijan",
+              "position": "DMF",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "İzzət Müştaqov",
+              "birth_date": "2000-07-11",
+              "nationality": "Azerbaijan",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Xəzər Mahmudov",
+              "birth_date": "2000-11-23",
+              "nationality": "Azerbaijan",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Vüsal Şabanov",
+              "birth_date": "2002-05-10",
+              "nationality": "Azerbaijan",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Taleh Fərmanov",
+              "birth_date": "2002-08-05",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Ramin Abdullayev",
+              "birth_date": "2002-11-19",
+              "nationality": "Azerbaijan",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Musa Musazadə",
+              "birth_date": "2003-06-08",
+              "nationality": "Azerbaijan",
+              "position": "DMF",
+              "height": 182,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Kənan Baxışov",
+              "birth_date": "2005-05-19",
+              "nationality": "Azerbaijan",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Kristian Kamta",
+              "birth_date": "2000",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Jahari Lawrence",
+              "birth_date": "2002-02-08",
+              "nationality": "Canada",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Səbuhi Qurbanov",
+              "birth_date": "2005-04-08",
+              "nationality": "Azerbaijan",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Mesoma Solomon",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Ramazan Həsənov",
+              "birth_date": "2003",
+              "nationality": "Azerbaijan",
+              "position": "CMF",
+              "sources": [
+                "https://pfl.az/api/v1/games/show/6995?withActions=true",
+                "https://pfl.az/api/v1/tours/get-games?league_id=53&withGames=true"
+              ]
+            },
+            {
+              "name": "Asim İsmayılov",
+              "birth_date": "1998",
+              "nationality": "Azerbaijan",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nəbi Həsənzadə",
+              "birth_date": "1996",
+              "nationality": "Azerbaijan",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

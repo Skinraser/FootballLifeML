@@ -1,0 +1,398 @@
+{
+  "country": 190,
+  "name": "Türkiye",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-11"
+      },
+      {
+        "opens": "2027-01-11",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer window dates are the usual TFF pattern, not this season's circular"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tür-1",
+      "name": "Turkish Super League",
+      "source": [
+        "Turkish Super League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "tür-2",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "18 clubs, bottom 3 relegated (TFF standard format)",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tür-2",
+      "name": "Turkish 1. League",
+      "source": [
+        "Turkish 1. League"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "tür-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "tür-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-01"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "tür-3",
+          "places": [
+            17,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "top 2 up directly, 3rd-6th play off for the third place",
+        "4 relegated to the 2. Lig, matching the 2 group winners and 2 play-off winners coming up",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tür-3r",
+      "name": "Turkish 2. League Red Group",
+      "source": [
+        "Turkish 2. League Red Group"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "tür-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "tür-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner up directly; 2v5 and 3v4 then a one-off final on neutral ground for the second place",
+        "the data has 18 clubs in the Red Group; the real 2026/27 group has 17 after Altınordu withdrew",
+        "no relegation: the 3. Lig isn't in the data",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tür-3w",
+      "name": "Turkish 2. League White Group",
+      "source": [
+        "Turkish 2. League White Group"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "tür-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "tür-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner up directly; 2v5 and 3v4 then a one-off final on neutral ground for the second place",
+        "no relegation: the 3. Lig isn't in the data",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "tür-3",
+      "level": 3,
+      "leagues": [
+        "tür-3r",
+        "tür-3w"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": true,
+      "verify": [
+        "the Red and White groups are drawn, not regional: the TFF holds a public draw (kura cekimi) at Riva before each season, so a club can land in either group. Sharing the clubs out again every season is what the draw does, and the group names carry no region (Red/White, not North/South)"
+      ]
+    }
+  ],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "tür-tk",
+      "name": "Türkiye Kupası",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-11-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-07"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "tür-3r",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "tür-3w",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "tür-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "tür-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "in reality the Süper Lig clubs enter later and there is a group stage between the third round and the last 16; modelled as a straight knockout with everyone in the first round, so the early rounds carry byes",
+        "the amateur and 3. Lig entrants aren't in the data",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tür-sk",
+      "name": "TFF Süper Kupa",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "TFF Süper Kupa",
+          "date": "2026-07-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "tür-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "tür-tk"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "tür-1",
+        "place": 2
+      },
+      "verify": [
+        "played between the Süper Lig champions and the Türkiye Kupası winners; date approximate"
+      ]
+    }
+  ]
+}

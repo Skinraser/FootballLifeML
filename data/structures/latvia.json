@@ -1,0 +1,123 @@
+{
+  "country": 217,
+  "name": "Latvia",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-25"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Latvia plays a calendar-year season (March-November); the 2026 season is over, so the career's first season is 2027",
+      "transfer window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "lat-1",
+      "name": "Virsliga",
+      "source": [
+        "Tonybet Virsliga"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-03-12",
+        "last": "2027-11-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "10 clubs playing each other four times (Virsliga format)",
+        "in reality the last club goes down and the 9th plays off against the First League runner-up; the First League isn't in the data, so nobody goes down",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "lat-cup",
+      "name": "Latvian Football Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-07-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-10-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "lat-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the real cup takes First League and amateur clubs from earlier rounds; they aren't in the data, so the first round is mostly byes",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Latvian Supercup",
+      "reason": "not currently played (last contested in the 2010s)"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "country": 133,
+  "name": "Trinidad and Tobago",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-10"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tri-1",
+      "name": "TT Premier Football League Tier 1",
+      "source": [
+        "TT Premier Football League Tier 1"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "12 clubs, double round robin; the league moved its start earlier in the year to fit the CONCACAF and CFU calendar, so the dates are approximate",
+        "TTPFL Tier 2 is not in the data; promotion and relegation between the tiers had not yet started as of 2025/26, so nothing goes down",
+        "tiebreakers are taken as the usual British-influenced order (goal difference, then goals scored)"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "tri-fa",
+      "name": "Trinidad and Tobago FA Trophy",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-12-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "tri-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the FA Trophy is open to all affiliated clubs (Tier 2, the Super League and school teams as well); only the 12 Tier 1 clubs are in the data, so the first round has byes",
+        "it is usually played between December and March; all round dates are approximate"
+      ]
+    },
+    {
+      "id": "tri-fcc",
+      "name": "First Citizens Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-10-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-11-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "tri-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the league cup is played early in the season (September to November); the 2025 edition had 32 clubs including Tier 2 sides, which aren't in the data, so the first round has byes",
+        "all round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

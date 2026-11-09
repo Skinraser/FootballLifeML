@@ -1,0 +1,125 @@
+{
+  "country": 206,
+  "name": "Faroe Islands",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-07-15",
+        "closes": "2027-08-15"
+      }
+    ],
+    "verify": [
+      "the Faroe Islands play a calendar-year season; this file describes the 2027 season",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "fro-1",
+      "name": "Faroese Premier League",
+      "source": [
+        "Faroese Premier League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-10-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Betri deildin's 10 clubs play three rounds (27 matches)",
+        "the 1. deild (level 2) is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "fro-cup",
+      "name": "Løgmanssteypið",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-07-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-08-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "fro-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes 1. deild and lower clubs, which are not in the data, so the early rounds have byes",
+        "round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Faroe Islands Super Cup",
+      "reason": "not a regular competition in recent seasons"
+    }
+  ]
+}

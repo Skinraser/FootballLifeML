@@ -1,0 +1,439 @@
+{
+  "country": 151,
+  "name": "Peru",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga 1 2026: the database's 18 clubs are exactly the 2026 line-up ('Comerciantes' = Comerciantes Unidos, 'Cristal' = Sporting Cristal, 'Club Atlético Grau' = Atlético Grau, 'ADT' = AD Tarma). Size: Liga 1 had 18 (2019, 2021, 2024, 2026), 20 (2020) and 19 (2022, 2023, 2025) clubs; the odd sizes came from court rulings and extra promotions, and the 2026 season was set at 18 (the 16 staying clubs plus the two promoted, with Binacional disqualified in August 2025), so 18 is used. No fill-in.",
+    "Liga 2 2026 (18 clubs): sizes were 12, 10, 12, 13, 14, 16, 15 in 2019-2025 (the 2024 season was set at 18 but lost clubs to suspensions); the federation set the 2026 tournament at 18 clubs, which is how it started, so 18 is used.",
+    "Liga 2: the database lacks only Sport Huancayo II (Sport Huancayo's reserve side, promoted as 2025 Liga 3 champion), added as a new club with the 22 players of its Wikipedia 2026 squad (4 April 2026). It is a reserve side one level below its first team (Liga 1), so rule 4 holds; the additions format has no field to link it to Sport Huancayo, so that link has to be set on review. Positions are Wikipedia's broad groups mapped to GK / CB / CMF / CF placeholders. The squad has only that one source.",
+    "FC San Marcos started the 2026 Liga 2 (first match 27 March) and withdrew on 16 April 2026; as the season is taken as it started, it stays in the line-up.",
+    "'AD Comerciantes' = Comerciantes FC (Iquitos), 'EGB Tacna' = Bentín Tacna Heroica, 'Club Deportivo Santos FC' = Santos (Nazca), 'Asociación Deportiva Agropecuaria' = ADA (Jaén), 'Pirata Fútbol Club' = Pirata FC (Chongoyape). All Liga 2 clubs in the database have 28+ players, so no squads were topped up.",
+    "Line-ups checked against Wikipedia's 2026 season pages and soccer365.ru (competitions 674 and 675); both agree.",
+    "2026-10-27: 3 more generated players for clubs still under 16 after applying."
+  ],
+  "leagues": [
+    {
+      "league": "Peruvian First Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Liga_1_(Peru)",
+        "https://soccer365.ru/competitions/674/",
+        "https://en.wikipedia.org/wiki/Liga_1_(Peru)"
+      ],
+      "line_up": [
+        {
+          "club": "ADT",
+          "db_id": 11950
+        },
+        {
+          "club": "Alianza Atlético",
+          "db_id": 11851
+        },
+        {
+          "club": "Cienciano",
+          "db_id": 11852
+        },
+        {
+          "club": "Club Alianza Lima",
+          "db_id": 11082
+        },
+        {
+          "club": "Club Atlético Grau",
+          "db_id": 11946
+        },
+        {
+          "club": "Club Deportivo Garcilaso",
+          "db_id": 11949
+        },
+        {
+          "club": "Club Deportivo Moquegua",
+          "db_id": 11674,
+          "from": "Peruvian Second Division"
+        },
+        {
+          "club": "Club Sport Huancayo",
+          "db_id": 12001
+        },
+        {
+          "club": "Comerciantes",
+          "db_id": 12003
+        },
+        {
+          "club": "Cristal",
+          "db_id": 11077
+        },
+        {
+          "club": "Cusco Fútbol Club S.A.",
+          "db_id": 12005
+        },
+        {
+          "club": "Football Club Melgar",
+          "db_id": 11843
+        },
+        {
+          "club": "Fútbol Club Cajamarca",
+          "db_id": 11751,
+          "from": "Peruvian Second Division"
+        },
+        {
+          "club": "Juan Pablo II",
+          "db_id": 11685
+        },
+        {
+          "club": "Los Chankas",
+          "db_id": 12009
+        },
+        {
+          "club": "Sport Boys",
+          "db_id": 11844
+        },
+        {
+          "club": "UTC",
+          "db_id": 11948
+        },
+        {
+          "club": "Universitario",
+          "db_id": 11076
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Peruvian Second Division",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Liga_2_(Peru)",
+        "https://soccer365.ru/competitions/675/",
+        "https://en.wikipedia.org/wiki/Liga_2_(Peru)",
+        "https://www.futbolperuano.com/liga-2/noticias/estos-son-los-18-equipos-que-disputaran-la-liga-2-2026-553448"
+      ],
+      "line_up": [
+        {
+          "club": "AD Comerciantes",
+          "db_id": 11638
+        },
+        {
+          "club": "Alianza Universidad",
+          "db_id": 11999,
+          "from": "Peruvian First Division"
+        },
+        {
+          "club": "Asociación Deportiva Agropecuaria",
+          "db_id": 12008
+        },
+        {
+          "club": "Ayacucho Fútbol Club",
+          "db_id": 12002,
+          "from": "Peruvian First Division"
+        },
+        {
+          "club": "Binacional",
+          "db_id": 12936,
+          "from": "Peruvian First Division"
+        },
+        {
+          "club": "Cantolao",
+          "db_id": 11998
+        },
+        {
+          "club": "Club Deportivo Santos FC",
+          "db_id": 12013
+        },
+        {
+          "club": "César Vallejo",
+          "db_id": 11947
+        },
+        {
+          "club": "EGB Tacna",
+          "db_id": 12014
+        },
+        {
+          "club": "Estudiantil CNI",
+          "db_id": 11761,
+          "from": "Copa Perú"
+        },
+        {
+          "club": "Fútbol Club San Marcos",
+          "db_id": 11675
+        },
+        {
+          "club": "Llacuabamba",
+          "db_id": 12015
+        },
+        {
+          "club": "Mannucci",
+          "db_id": 11951
+        },
+        {
+          "club": "Pirata Fútbol Club",
+          "db_id": 12012
+        },
+        {
+          "club": "Universidad San Martín",
+          "db_id": 12079
+        },
+        {
+          "club": "Unión Comercio",
+          "db_id": 12004
+        },
+        {
+          "club": "Unión Minas",
+          "db_id": 12839,
+          "from": "Copa Perú"
+        },
+        {
+          "club": "Sport Huancayo II",
+          "db_id": null,
+          "from": "Liga 3 (champion 2025)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "Sport Huancayo II",
+          "short_name": "Sport Huancayo II",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo",
+            "https://soccer365.ru/clubs/34637/"
+          ],
+          "players": [
+            {
+              "name": "Edú Ccorahua",
+              "birth_date": "2001-06-21",
+              "nationality": "Peru",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Massimo Sandi",
+              "birth_date": "2002-05-12",
+              "nationality": "Peru",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Juan José Aguilar",
+              "birth_date": "2000-10-10",
+              "nationality": "Colombia",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Juan Barreda",
+              "birth_date": "1993-03-20",
+              "nationality": "Peru",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Axel Chávez",
+              "birth_date": "1998-03-22",
+              "nationality": "Peru",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Pedro Ibáñez",
+              "birth_date": "2001-01-16",
+              "nationality": "Peru",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Eduardo Legario",
+              "birth_date": "2005-04-06",
+              "nationality": "Peru",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Luis Torres",
+              "birth_date": "2004-07-24",
+              "nationality": "Peru",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Alex Acosta",
+              "birth_date": "2000-05-14",
+              "nationality": "Paraguay",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Valentino Balbuena",
+              "birth_date": "2005-09-30",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Diego Carabaño",
+              "birth_date": "1997-10-19",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Diego Cienfuegos",
+              "birth_date": "2006-01-14",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Ciro Contreras",
+              "birth_date": "2004-01-31",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Jeremi Espinoza",
+              "birth_date": "2005-03-17",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "José Meza",
+              "birth_date": "2004-12-27",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Leonardo Villar",
+              "birth_date": "2000-03-18",
+              "nationality": "Peru",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Andy Contreras",
+              "birth_date": "2004-08-04",
+              "nationality": "Peru",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Jhonier Hurtado",
+              "birth_date": "2001-04-21",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Carlos Jiménez",
+              "birth_date": "1998-01-07",
+              "nationality": "Peru",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Juan Martínez",
+              "birth_date": "2005-02-12",
+              "nationality": "Peru",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Jorman Mosquera",
+              "birth_date": "2002-11-21",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            },
+            {
+              "name": "Giussepe Valdeavellano",
+              "birth_date": "2007-03-18",
+              "nationality": "Peru",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Equipo_de_Reservas_del_Club_Sport_Huancayo"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Sport Huancayo II",
+          "sources": [],
+          "players": [
+            {
+              "name": "Jorge Carbajal",
+              "birth_date": "1994",
+              "nationality": "Peru",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Cano",
+              "birth_date": "1993",
+              "nationality": "Peru",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bruno Oyague",
+              "birth_date": "2002",
+              "nationality": "Peru",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

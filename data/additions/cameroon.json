@@ -1,0 +1,571 @@
+{
+  "country": 50,
+  "name": "Cameroon",
+  "researched": "2026-10-27",
+  "notes": [
+    "Elite One 2026/27 (started 17 Oct 2026): 14 clubs. The size was cut from 16 (2024/25) to 14 from 2025/26 by FECAFOOT's championship regulations (four relegated, two promoted at the end of 2024/25), so 14 is the agreed format (2025/26 and 2026/27). French Wikipedia and soccer365.ru list the same 14 clubs.",
+    "Name matches: 'Aigle Royal' = Aigle Royal de la Menoua (Dschang); 'Aigle Royal de Moungo' = Aigle Nkongsamba; 'Stade Rénard de Melong' = Stade Renard; 'Gazelle FC de Garoua' = Gazelle FA de Garoua.",
+    "Relegated after 2025/26: AS Fortuna (Mfou) and Fauve Azur Elite, to Elite Two (not in the database). Promoted: US Abong-Mbang (Union Sportive d'Abong-Mbang) and APEJES FC de Mfou, both new to the database.",
+    "APEJES squad: Global Sports Archive's 2026/27 Elite One squad (30 players, re-read on 2026-10-27). GSA gives only ages, so all birth dates are approximate years (2026 minus age); positions are GSA lines (DF→CB, MF→CMF, FW→CF). Eric Mefoe (29) may be the database's Éric Mefoe of Aigle Royal (1996-11-05); not confirmed. Three APEJES approximate years equal database players' birth years, so the review screen will offer to move them: Jean Daniel Enama (free agent), Francky Manga (Gazelle FC de Garoua) and Joseph Ngadena (Colombe Sportive); plausible but unconfirmed.",
+    "US Abong-Mbang: only one player could be confirmed (Robert Aymard Tamatieu, GSA, age 34, so birth year 1992 is approximate). GSA lists no other player, soccer365 shows no squad and match reports (camfoot.com) name none, so the new club is added with a one-man squad; it needs a squad before it is usable.",
+    "2026-10-27: at the user's request, 21 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Cameroonian Elite One",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_Cameroun_de_football_2026-2027",
+        "https://soccer365.ru/competitions/536/",
+        "https://fr.wikipedia.org/wiki/Championnat_du_Cameroun_de_football_2025-2026"
+      ],
+      "line_up": [
+        {
+          "club": "Colombe Sportive",
+          "db_id": 8100
+        },
+        {
+          "club": "Dynamo Club de Douala",
+          "db_id": 8640
+        },
+        {
+          "club": "Unisport FC de Bafang",
+          "db_id": 8639
+        },
+        {
+          "club": "Cotonsport de Garoua",
+          "db_id": 8638
+        },
+        {
+          "club": "Canon Sportif de Yaoundé",
+          "db_id": 8599
+        },
+        {
+          "club": "Panthère Sportive du Ndé",
+          "db_id": 7837
+        },
+        {
+          "club": "PWD Bamenda",
+          "db_id": 8600
+        },
+        {
+          "club": "Victoria United (CMR)",
+          "db_id": 8834
+        },
+        {
+          "club": "Gazelle FC de Garoua",
+          "db_id": 8424
+        },
+        {
+          "club": "Stade Rénard de Melong",
+          "db_id": 8118
+        },
+        {
+          "club": "Aigle Royal de Moungo",
+          "db_id": 8592
+        },
+        {
+          "club": "Aigle Royal",
+          "db_id": 8969
+        },
+        {
+          "club": "US Abong-Mbang",
+          "db_id": null,
+          "from": "Elite Two (champion 2025/26)"
+        },
+        {
+          "club": "APEJES FC de Mfou",
+          "db_id": null,
+          "from": "Elite Two (promoted 2025/26)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "AS Fortuna Mfou",
+          "db_id": 7839,
+          "to_league": null,
+          "why": "relegated to Elite Two after 2025/26 (not in the database)"
+        },
+        {
+          "club": "Fauve Azur Elite",
+          "db_id": 8296,
+          "to_league": null,
+          "why": "relegated to Elite Two after 2025/26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "US Abong-Mbang",
+          "short_name": "Abong-Mbang",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/us-abong-mbang/66036/squad",
+            "https://fr.wikipedia.org/wiki/Championnat_du_Cameroun_de_football_2026-2027",
+            "https://soccer365.ru/competitions/536/"
+          ],
+          "players": [
+            {
+              "name": "Robert Aymard Tamatieu",
+              "birth_date": "1992",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/robert-aymard-tamatieu/8036410/"
+              ]
+            },
+            {
+              "name": "Andre Darfo",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bienvenu Montapon",
+              "birth_date": "2005",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Dayawa",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salomon Eukome",
+              "birth_date": "1997",
+              "nationality": "Cameroon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Blondon Asongwe",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Christian Ousama",
+              "birth_date": "1996",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Albert Messomo",
+              "birth_date": "1993",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jean Essale",
+              "birth_date": "1994",
+              "nationality": "Cameroon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Landry Njiké",
+              "birth_date": "2005",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gerarld Nivan",
+              "birth_date": "1997",
+              "nationality": "Cameroon",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Yenang",
+              "birth_date": "1995",
+              "nationality": "Cameroon",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ben Mpito",
+              "birth_date": "1995",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rostand Onana",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maina Songue",
+              "birth_date": "2000",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Noumsi",
+              "birth_date": "1997",
+              "nationality": "Cameroon",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Serge Fogning",
+              "birth_date": "1993",
+              "nationality": "Cameroon",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ryan Christanval",
+              "birth_date": "1998",
+              "nationality": "Cameroon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayuk Tcheuna",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Doré",
+              "birth_date": "2001",
+              "nationality": "Cameroon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amido Meye",
+              "birth_date": "1998",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joël Mabom",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "APEJES FC de Mfou",
+          "short_name": "APEJES",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/apejes-fc-de-mfou/17187/squad",
+            "https://fr.wikipedia.org/wiki/Championnat_du_Cameroun_de_football_2026-2027",
+            "https://soccer365.ru/competitions/536/"
+          ],
+          "players": [
+            {
+              "name": "Mohamen Dahirou",
+              "birth_date": "2010",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamen-dahirou/8226108/"
+              ]
+            },
+            {
+              "name": "Roger Ntsama Atangana",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/roger-ntsama-atangana/8226107/"
+              ]
+            },
+            {
+              "name": "Froland Mbiteck Habeyindi",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/froland-mbiteck-habeyindi/8036585/"
+              ]
+            },
+            {
+              "name": "Jean Daniel Enama",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jean-daniel-enama/7984297/"
+              ]
+            },
+            {
+              "name": "Daniel Ebongue Ngonja",
+              "birth_date": "2007",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/daniel-ebongue-ngonja/8227514/"
+              ]
+            },
+            {
+              "name": "Landry Ateba",
+              "birth_date": "2009",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/landry-ateba/8227512/"
+              ]
+            },
+            {
+              "name": "Hakim William Sinkep",
+              "birth_date": "2009",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/hakim-william-sinkep/8227507/"
+              ]
+            },
+            {
+              "name": "Noël Olivier Epouma",
+              "birth_date": "2008",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/noel-olivier-epouma/8225081/"
+              ]
+            },
+            {
+              "name": "Jacques Mezi Effoudou",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jacques-mezi-effoudou/8225079/"
+              ]
+            },
+            {
+              "name": "Rufin Bekono",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/rufin-bekono/7843554/"
+              ]
+            },
+            {
+              "name": "Gaëtan Bekolo Essama",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/gaetan-bekolo-essama/8036532/"
+              ]
+            },
+            {
+              "name": "Eric Mefoe",
+              "birth_date": "1997",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/eric-mefoe/8132162/"
+              ]
+            },
+            {
+              "name": "Marco Bediebe",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/marco-bediebe/8226109/"
+              ]
+            },
+            {
+              "name": "Francky Manga",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/francky-manga/7963574/"
+              ]
+            },
+            {
+              "name": "Tommy Bayiha Nguimbous",
+              "birth_date": "2007",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tommy-bayiha-nguimbous/8227511/"
+              ]
+            },
+            {
+              "name": "Jean Kamga",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jean-kamga/8225073/"
+              ]
+            },
+            {
+              "name": "Howard Bessolo Onana",
+              "birth_date": "2009",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/howard-bessolo-onana/8227515/"
+              ]
+            },
+            {
+              "name": "Joseph Foalem Fotso",
+              "birth_date": "2004",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/joseph-foalem-fotso/8225067/"
+              ]
+            },
+            {
+              "name": "Michel Mba",
+              "birth_date": "2010",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/michel-mba/8156229/"
+              ]
+            },
+            {
+              "name": "Joseph Ngadena",
+              "birth_date": "2006",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/joseph-ngadena/8018733/"
+              ]
+            },
+            {
+              "name": "Bernard Ntem Boukar",
+              "birth_date": "2010",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bernard-ntem-boukar/8227513/"
+              ]
+            },
+            {
+              "name": "Tambi Bechem Agbor",
+              "birth_date": "2005",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tambi-bechem-agbor/8225076/"
+              ]
+            },
+            {
+              "name": "Samuel Madang Bidjanga",
+              "birth_date": "2005",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-madang-bidjanga/8225077/"
+              ]
+            },
+            {
+              "name": "Sofiane Makoun",
+              "birth_date": "2007",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/sofiane-makoun/8227510/"
+              ]
+            },
+            {
+              "name": "Igor Assoumou Ovono",
+              "birth_date": "2003",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/igor-assoumou-ovono/8227503/"
+              ]
+            },
+            {
+              "name": "Francis Blaouwe",
+              "birth_date": "2008",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/francis-blaouwe/8227498/"
+              ]
+            },
+            {
+              "name": "Kylian Ateba",
+              "birth_date": "2010",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kylian-ateba/8227495/"
+              ]
+            },
+            {
+              "name": "Parfait Akono Lang",
+              "birth_date": "1999",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/parfait-akono-lang/8227492/"
+              ]
+            },
+            {
+              "name": "Brice Sadio",
+              "birth_date": "2002",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/brice-sadio/8225065/"
+              ]
+            },
+            {
+              "name": "Aminou Danladi Idi",
+              "birth_date": "2008",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/aminou-danladi-idi/8227518/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

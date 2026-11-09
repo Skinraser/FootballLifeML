@@ -1,0 +1,182 @@
+:host {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 14px;
+  height: 100%;
+}
+
+.panel { min-height: 0; box-sizing: border-box; }
+
+.countries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .totals { font-size: 12px; margin: 2px 4px; }
+  .list { overflow: auto; flex: 1; }
+}
+
+.empty { margin: 12px; }
+.spacer { flex: 1; }
+
+// a country, a club or a player that can be picked
+.country, .pick {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: var(--hover); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  &:disabled { cursor: default; opacity: .75; }
+}
+
+.country.selected { background: var(--accent-soft); }
+
+.name {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  min-width: 0;
+
+  small {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .head, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
+  .scroll { overflow: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+}
+
+.notes {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+
+  h3 { margin: 0 0 6px; font: 700 13px var(--heading); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  li { font-size: 13px; }
+}
+
+.league {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  flex-shrink: 0;
+
+  h4 { margin: 12px 4px 4px; font: 700 12px var(--heading); text-transform: uppercase; letter-spacing: .1em; color: var(--faint); }
+}
+
+.league-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--faint);
+    b { font: 700 22px var(--heading); color: var(--text, inherit); line-height: 1; }
+  }
+}
+
+.rating {
+  min-width: 34px;
+  text-align: center;
+  padding: 3px 6px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.problem { color: var(--danger); margin: 6px 4px; font-size: 13px; }
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 4px;
+
+  span { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 10px;
+
+  &.picked { background: var(--accent-soft); }
+  > button[matButton] { white-space: nowrap; flex-shrink: 0; }
+}
+
+.box {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--accent);
+
+  .picked & { border-color: var(--accent); }
+}
+
+.pos {
+  width: 38px;
+  flex-shrink: 0;
+  font: 700 12px var(--heading);
+  color: var(--muted);
+}
+
+.squad {
+  margin: 0 0 8px 40px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--line);
+
+  .player {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1.4fr) minmax(0, 1fr) 130px 150px;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 13px;
+  }
+  .player.picked { background: var(--accent-soft); border-radius: 6px; }
+  .move {
+    all: unset;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  }
+  .where { grid-column: 2 / -1; margin-top: -2px; font-size: 12px; color: var(--muted); &.bad { color: var(--danger); } }
+  .pname { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

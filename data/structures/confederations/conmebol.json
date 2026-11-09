@@ -1,0 +1,3650 @@
+{
+ "id": "conmebol",
+ "name": "CONMEBOL",
+ "kind": "confederation",
+ "confederation": "CONMEBOL",
+ "reference": "docs/continental/conmebol.md",
+ "regions": [],
+ "rankings": [
+  {
+   "id": "conmebol-club",
+   "name": "Club ranking",
+   "of": "club",
+   "method": "conmebol_club",
+   "seasons": 10,
+   "decimals": 1,
+   "truncate": false,
+   "fixed": "mid_december",
+   "decides": "Pots and seeds of next year's editions (places are fixed per country)",
+   "points": {
+    "lib_champion": 1000,
+    "lib_runner_up": 500,
+    "lib_semi_final": 300,
+    "lib_quarter_final": 200,
+    "lib_round_of_16": 100,
+    "lib_win": 80,
+    "lib_draw": 40,
+    "lib_group_stage": 100,
+    "lib_preliminary": 25,
+    "domestic_champion": 50,
+    "sud_champion": 600,
+    "sud_runner_up": 300,
+    "sud_semi_final": 180,
+    "sud_quarter_final": 120,
+    "sud_round_of_16": 60,
+    "sud_win": 48,
+    "sud_draw": 24,
+    "sud_group_stage": 60,
+    "sud_preliminary": 15,
+    "historical_share": 0.1
+   },
+   "columns": [
+    {
+     "label": "Historical",
+     "weight": 1
+    },
+    {
+     "label": "Performance",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "BRA",
+     "name": "Palmeiras",
+     "values": [
+      1157.6,
+      8671
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Flamengo",
+     "values": [
+      694,
+      8609.1
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "River Plate",
+     "values": [
+      2626.8,
+      6136
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Boca Juniors",
+     "values": [
+      2785.2,
+      4574.8
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Peñarol",
+     "values": [
+      2864.4,
+      3165
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Atlético Mineiro",
+     "values": [
+      447.2,
+      5502
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "São Paulo",
+     "values": [
+      1764.8,
+      3866.7
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Nacional",
+     "values": [
+      2420.4,
+      3100.6
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Racing Club",
+     "values": [
+      522.8,
+      4789.9
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Liga de Quito",
+     "values": [
+      930.4,
+      4237.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Fluminense",
+     "values": [
+      431.2,
+      4537.3
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Athletico Paranaense",
+     "values": [
+      289.2,
+      4227.9
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Internacional",
+     "values": [
+      1118.8,
+      3289.3
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Grêmio",
+     "values": [
+      1224.4,
+      3096.2
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Olimpia",
+     "values": [
+      2080.8,
+      2211.6
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Independiente del Valle",
+     "values": [
+      24,
+      4104.4
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Libertad",
+     "values": [
+      595.6,
+      3412.2
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Estudiantes de La Plata",
+     "values": [
+      1286.8,
+      2618.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Botafogo",
+     "values": [
+      215.2,
+      3501.4
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Cerro Porteño",
+     "values": [
+      1354,
+      2354.7
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Lanús",
+     "values": [
+      286.8,
+      3372.1
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Corinthians",
+     "values": [
+      688,
+      2837.7
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Bolívar",
+     "values": [
+      1031.6,
+      2435
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Independiente",
+     "values": [
+      1875.6,
+      1528.8
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Colo-Colo",
+     "values": [
+      1272,
+      2094.5
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Vélez Sarsfield",
+     "values": [
+      926.8,
+      2334.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Santos",
+     "values": [
+      1176.4,
+      2061.8
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Barcelona SC",
+     "values": [
+      1014,
+      2162.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Cruzeiro",
+     "values": [
+      1252.8,
+      1698.2
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Atlético Nacional",
+     "values": [
+      1039.2,
+      1816.2
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Fortaleza EC",
+     "values": [
+      0,
+      2325.9
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Universitario",
+     "values": [
+      979.6,
+      1267.4
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Defensa y Justicia",
+     "values": [
+      0,
+      2223.4
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Junior",
+     "values": [
+      358,
+      1851
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Universidad Católica",
+     "values": [
+      1116.8,
+      1070.5
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "América de Cali",
+     "values": [
+      1420.8,
+      756.5
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "San Lorenzo",
+     "values": [
+      791.6,
+      1377
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sporting Cristal",
+     "values": [
+      764,
+      1300.1
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Universidad de Chile",
+     "values": [
+      803.6,
+      1082
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Alianza Lima",
+     "values": [
+      468.8,
+      1411
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "The Strongest",
+     "values": [
+      440.8,
+      1424.5
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Emelec",
+     "values": [
+      648.4,
+      1200.8
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Bragantino",
+     "values": [
+      0,
+      1646.9
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Club Guaraní",
+     "values": [
+      448,
+      1076.8
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Independiente Medellín",
+     "values": [
+      226,
+      1280.8
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Talleres de Córdoba",
+     "values": [
+      16,
+      1444.4
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Argentinos Juniors",
+     "values": [
+      318.8,
+      1024.3
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Rosario Central",
+     "values": [
+      422.4,
+      917.3
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Melgar",
+     "values": [
+      40,
+      1269.2
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Táchira",
+     "values": [
+      244,
+      1054
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Deportivo Cali",
+     "values": [
+      824,
+      469.4
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Palestino",
+     "values": [
+      130,
+      1127.1
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Independiente Santa Fe",
+     "values": [
+      442,
+      733.6
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Millonarios",
+     "values": [
+      522.8,
+      609.3
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Jorge Wilstermann",
+     "values": [
+      322,
+      747.7
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Caracas FC",
+     "values": [
+      228,
+      837.1
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Deportes Tolima",
+     "values": [
+      202.8,
+      854.9
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Once Caldas",
+     "values": [
+      354,
+      693
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Newell's Old Boys",
+     "values": [
+      521.2,
+      453.3
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Universidad Católica (Ecuador)",
+     "values": [
+      40,
+      913.8
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Vasco da Gama",
+     "values": [
+      457.6,
+      427.5
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Huracán",
+     "values": [
+      184.4,
+      653.8
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Bahia",
+     "values": [
+      73.6,
+      758.2
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Always Ready",
+     "values": [
+      4,
+      811
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Colón Santa Fe",
+     "values": [
+      28,
+      721.3
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Atlético Goianiense",
+     "values": [
+      4.8,
+      730.8
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Godoy Cruz",
+     "values": [
+      40.8,
+      670.5
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Deportivo Pereira",
+     "values": [
+      0,
+      657.5
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Unión Española",
+     "values": [
+      440.4,
+      212
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "El Nacional",
+     "values": [
+      554.8,
+      84.5
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Huachipato",
+     "values": [
+      48,
+      582.1
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Cobreloa",
+     "values": [
+      626,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Ceará",
+     "values": [
+      0,
+      607.2
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Central Córdoba",
+     "values": [
+      0,
+      600
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "América",
+     "values": [
+      509.2,
+      72.5
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Cienciano",
+     "values": [
+      204.4,
+      349.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Danubio",
+     "values": [
+      162,
+      385.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "América Mineiro",
+     "values": [
+      0,
+      546.7
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Delfín",
+     "values": [
+      0,
+      539.6
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Defensor Sporting",
+     "values": [
+      395.6,
+      143
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Unión La Calera",
+     "values": [
+      0,
+      494.7
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Coquimbo Unido",
+     "values": [
+      12,
+      463.4
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Mushuc Runa",
+     "values": [
+      0,
+      463.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Racing Club (Montevideo)",
+     "values": [
+      24,
+      436.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Liverpool FC",
+     "values": [
+      0,
+      456
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Atlético Bucaramanga",
+     "values": [
+      20,
+      430.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Oriente Petrolero",
+     "values": [
+      300,
+      139
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Arsenal de Sarandí",
+     "values": [
+      231.6,
+      204.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Cuiabá",
+     "values": [
+      0,
+      434.7
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Nacional (Asunción)",
+     "values": [
+      188,
+      242.8
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Unión Santa Fe",
+     "values": [
+      0,
+      422.7
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Nacional Potosí",
+     "values": [
+      0,
+      420.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Metropolitanos",
+     "values": [
+      0,
+      410.2
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Guadalajara",
+     "values": [
+      403.6,
+      5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Montevideo Wanderers",
+     "values": [
+      152,
+      251.6
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Goiás",
+     "values": [
+      121.6,
+      276.3
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Tigre",
+     "values": [
+      96.8,
+      300.4
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Ñublense",
+     "values": [
+      0,
+      387.5
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Sportivo Ameliano",
+     "values": [
+      0,
+      386.1
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Audax Italiano",
+     "values": [
+      52,
+      310.3
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Aucas",
+     "values": [
+      0,
+      360.1
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Estudiantes de Mérida",
+     "values": [
+      108,
+      236.9
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Atlético Tucumán",
+     "values": [
+      0,
+      337.6
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Cerro Largo",
+     "values": [
+      0,
+      324.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Monagas",
+     "values": [
+      0,
+      320.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "San Antonio Bulo Bulo",
+     "values": [
+      0,
+      320
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Belgrano",
+     "values": [
+      0,
+      314.7
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Sportivo Luqueño",
+     "values": [
+      74.8,
+      228.6
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Universidad César Vallejo",
+     "values": [
+      4.8,
+      284.9
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Blooming",
+     "values": [
+      170,
+      117.7
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Tigres",
+     "values": [
+      244,
+      37.5
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Patronato",
+     "values": [
+      0,
+      275.2
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Everton de Viña del Mar",
+     "values": [
+      44,
+      229.9
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo La Guaira",
+     "values": [
+      0,
+      272.3
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Banfield",
+     "values": [
+      123.2,
+      147.9
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Academia Puerto Cabello",
+     "values": [
+      0,
+      262.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "River Plate (Montevideo)",
+     "values": [
+      34.8,
+      223.7
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Deportes Iquique",
+     "values": [
+      8,
+      236
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "La Equidad",
+     "values": [
+      0,
+      243.9
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Cruz Azul",
+     "values": [
+      228,
+      15
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Portuguesa FC (Venezuela)",
+     "values": [
+      218,
+      22.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Lara",
+     "values": [
+      12,
+      222
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Boston River",
+     "values": [
+      0,
+      232.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "São Caetano",
+     "values": [
+      228,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Chapecoense",
+     "values": [
+      9.6,
+      205.2
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Toluca",
+     "values": [
+      96.4,
+      114
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "San José",
+     "values": [
+      88.8,
+      112.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Carabobo",
+     "values": [
+      0,
+      198.5
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Pumas UNAM",
+     "values": [
+      101.6,
+      96
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Guaireña",
+     "values": [
+      0,
+      195.9
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Cobresal",
+     "values": [
+      28,
+      165
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Vitória",
+     "values": [
+      4.8,
+      181.5
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Deportivo Quito",
+     "values": [
+      180.8,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Atlético Grau",
+     "values": [
+      0,
+      178.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Montevideo City Torque",
+     "values": [
+      0,
+      177.7
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Deportivo Garcilaso",
+     "values": [
+      0,
+      175.5
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Deportivo Cuenca",
+     "values": [
+      124,
+      51
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Sol de América",
+     "values": [
+      132,
+      41.4
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Zamora FC",
+     "values": [
+      24,
+      145.5
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Gimnasia La Plata",
+     "values": [
+      60,
+      108.6
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Zulia",
+     "values": [
+      0,
+      168.4
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Cusco",
+     "values": [
+      44,
+      124
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Magallanes",
+     "values": [
+      20,
+      144.8
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Pachuca",
+     "values": [
+      143.6,
+      20
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sport Huancayo",
+     "values": [
+      0,
+      157.4
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Alianza",
+     "values": [
+      0,
+      153.9
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "River Plate (Asunción)",
+     "values": [
+      0,
+      153.3
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "12 de Octubre",
+     "values": [
+      32,
+      117
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Gualberto Villarroel SJ",
+     "values": [
+      0,
+      147
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Petare",
+     "values": [
+      144,
+      0
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Universidad de Concepción",
+     "values": [
+      10.4,
+      129
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Guarani FC",
+     "values": [
+      138,
+      0
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Tacuary",
+     "values": [
+      0,
+      136.8
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Atlas",
+     "values": [
+      104,
+      32.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Bella Vista",
+     "values": [
+      136,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "9 de Octubre",
+     "values": [
+      32,
+      102.9
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Antofagasta",
+     "values": [
+      0,
+      134.7
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Rentistas",
+     "values": [
+      0,
+      132
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Independiente Petrolero",
+     "values": [
+      0,
+      128
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Deportivo Binacional",
+     "values": [
+      0,
+      128
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Sport Recife",
+     "values": [
+      66.4,
+      54.9
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Trinidense",
+     "values": [
+      0,
+      119.7
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Cúcuta Deportivo",
+     "values": [
+      118,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Ayacucho",
+     "values": [
+      0,
+      117.9
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "General Caballero",
+     "values": [
+      0,
+      114.9
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "O'Higgins",
+     "values": [
+      110,
+      4.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Galicia",
+     "values": [
+      100,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Minerven",
+     "values": [
+      100,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Guabirá",
+     "values": [
+      20,
+      78
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Ponte Preta",
+     "values": [
+      69.6,
+      24.6
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Universidad Los Andes Mérida",
+     "values": [
+      90,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Real Tomayapo",
+     "values": [
+      0,
+      89.1
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Rayo Zuliano",
+     "values": [
+      0,
+      89.1
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Santos Laguna",
+     "values": [
+      80,
+      7.5
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Santiago Wanderers",
+     "values": [
+      76.8,
+      7.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Fénix",
+     "values": [
+      32,
+      48
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Juan Aurich",
+     "values": [
+      76,
+      3
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Coritiba",
+     "values": [
+      52,
+      26.7
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Universidad Central",
+     "values": [
+      0,
+      75
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Progreso",
+     "values": [
+      60,
+      12.5
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Monarcas Morelia",
+     "values": [
+      72,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Aragua FC",
+     "values": [
+      0,
+      66.9
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Defensor Lima",
+     "values": [
+      66,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Atlético San Cristóbal",
+     "values": [
+      66,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Unión Atlético Maracaibo",
+     "values": [
+      64,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Unión Huaral",
+     "values": [
+      64,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Marítimo",
+     "values": [
+      64,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Mineros de Guayana",
+     "values": [
+      36,
+      27
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sport Boys",
+     "values": [
+      52,
+      10.5
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "León",
+     "values": [
+      36,
+      25
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Deportivo Municipal de La Paz",
+     "values": [
+      60,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Olmedo",
+     "values": [
+      60,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Águilas Doradas",
+     "values": [
+      14.4,
+      43.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Criciúma",
+     "values": [
+      56,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Universidad San Martín de Porres",
+     "values": [
+      56,
+      0
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Ferro Carril Oeste",
+     "values": [
+      56,
+      0
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Tijuana",
+     "values": [
+      56,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Royal Pari",
+     "values": [
+      0,
+      55.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Real Potosí",
+     "values": [
+      52,
+      1.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Cerro",
+     "values": [
+      36,
+      15.5
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Monterrey",
+     "values": [
+      40,
+      10
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Deportes Concepción",
+     "values": [
+      48,
+      0
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Atlético Colegiales",
+     "values": [
+      48,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Paysandu",
+     "values": [
+      48,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Aurora",
+     "values": [
+      8.8,
+      37.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Universitario de Sucre",
+     "values": [
+      40,
+      5
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "San Luis",
+     "values": [
+      44.8,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "América de Quito",
+     "values": [
+      40,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Sport Boys Warnes",
+     "values": [
+      0,
+      36
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Chiapas F.C.",
+     "values": [
+      36,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Macará",
+     "values": [
+      0,
+      35
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Portugués",
+     "values": [
+      32,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Valencia FC",
+     "values": [
+      32,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Valdez",
+     "values": [
+      32,
+      0
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Necaxa",
+     "values": [
+      32,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "UTC Cajamarca",
+     "values": [
+      12,
+      19.5
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Técnico Universitario",
+     "values": [
+      16,
+      13.5
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "ADT",
+     "values": [
+      0,
+      28.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Universitario de Vinto",
+     "values": [
+      0,
+      28.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Paraná",
+     "values": [
+      28,
+      0
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Plaza Colonia",
+     "values": [
+      0,
+      26.5
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Trujillanos",
+     "values": [
+      4,
+      22
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Platense",
+     "values": [
+      0,
+      25
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Alfonso Ugarte",
+     "values": [
+      24,
+      0
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Quilmes",
+     "values": [
+      24,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Pepeganga",
+     "values": [
+      24,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Santo André",
+     "values": [
+      24,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Boyacá Chicó",
+     "values": [
+      24,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Deportivo Pasto",
+     "values": [
+      4.8,
+      16.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Atlético Palmaflor",
+     "values": [
+      0,
+      21
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Unión San Felipe",
+     "values": [
+      20.8,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Juventude",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "31 de Octubre",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Unión Magdalena",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Defensor Arica",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Chaco Petrolero",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Paulista",
+     "values": [
+      20,
+      0
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Curicó Unido",
+     "values": [
+      0,
+      20
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Deportivo Maldonado",
+     "values": [
+      0,
+      20
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Anzoátegui",
+     "values": [
+      12,
+      4.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Náutico",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Lara FC",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Deportivo Canarias",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Espoli",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Rocha FC",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "León de Huánuco",
+     "values": [
+      16,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Orense",
+     "values": [
+      0,
+      15
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "2 de Mayo",
+     "values": [
+      0,
+      15
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Deportivo Municipal",
+     "values": [
+      0,
+      12.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Santa Cruz",
+     "values": [
+      0,
+      12.3
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Rangers de Talca",
+     "values": [
+      12,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Colegio San Agustín",
+     "values": [
+      12,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Hermanos Colmenárez",
+     "values": [
+      0,
+      10.5
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Club Deportivo Capiatá",
+     "values": [
+      4.8,
+      5
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "LDU Loja",
+     "values": [
+      9.6,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Guayaquil City",
+     "values": [
+      0,
+      9
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Carlos A. Mannucci",
+     "values": [
+      0,
+      9
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Coronel Bolognesi",
+     "values": [
+      8,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Club Universitario de La Paz",
+     "values": [
+      8,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Bangu",
+     "values": [
+      8,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Cortuluá",
+     "values": [
+      8,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Llaneros de Guanare",
+     "values": [
+      0,
+      7.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Avaí",
+     "values": [
+      7.2,
+      0
+     ]
+    },
+    {
+     "code": "United States",
+     "name": "D.C. United",
+     "values": [
+      7.2,
+      0
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Deportivo Santaní",
+     "values": [
+      0,
+      6
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Independiente FBC",
+     "values": [
+      0,
+      6
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Club General Díaz",
+     "values": [
+      0,
+      4.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Rampla Juniors",
+     "values": [
+      0,
+      4.5
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sport Rosario",
+     "values": [
+      0,
+      4.5
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Jaguares de Córdoba",
+     "values": [
+      0,
+      4.5
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Deportes Temuco",
+     "values": [
+      0,
+      4.5
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Litoral",
+     "values": [
+      4,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Atlético Chalaco",
+     "values": [
+      4,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Atlético Torino",
+     "values": [
+      4,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Deportivo Filanbanco",
+     "values": [
+      4,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Fuerza Amarilla",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Patriotas Boyacá",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Comerciantes Unidos",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Atlético Venezuela",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "Club Petrolero",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Estudiantes de Caracas",
+     "values": [
+      0,
+      3
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Puebla",
+     "values": [
+      0,
+      2.5
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Brasília",
+     "values": [
+      2.4,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Alianza Atlético",
+     "values": [
+      2.4,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Sport Áncash",
+     "values": [
+      2.4,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Figueirense",
+     "values": [
+      0,
+      1.5
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Juventud de Las Piedras",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "PER",
+     "name": "Unión Comercio",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Joinville",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Grêmio Barueri",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Atlético Huila",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COL",
+     "name": "Envigado",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Portuguesa",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Everest Guayaquil",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BOL",
+     "name": "La Paz Fútbol Club",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "Mexico",
+     "name": "Estudiantes Tecos",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CHI",
+     "name": "Provincial Osorno",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "Central Español",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "Costa Rica",
+     "name": "Alajuelense",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "Honduras",
+     "name": "Motagua",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "VEN",
+     "name": "Yaracuyanos",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "URU",
+     "name": "El Tanque Sisley",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Independiente Rivadavia",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Deportivo Riestra",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ARG",
+     "name": "Barracas Central",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRA",
+     "name": "Mirassol",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ECU",
+     "name": "Libertad FC",
+     "values": [
+      0,
+      0
+     ]
+    },
+    {
+     "code": "PAR",
+     "name": "Deportivo Recoleta",
+     "values": [
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": [
+    "preliminary points for clubs that reach the group stage",
+    "points for the Sudamericana play-off round and first stage",
+    "the ranking of 15 Dec 2025 (es.wikipedia), which seeds the 2026 editions"
+   ]
+  }
+ ],
+ "competitions": [
+  {
+   "id": "conmebol-wcq",
+   "name": "FIFA World Cup qualification",
+   "short": "World Cup qualifying",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "conmebol-wcq-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "All ten countries in one table, as CONMEBOL always plays it"
+    ]
+   },
+   "stages": [
+    {
+     "id": "conmebol-wcq-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 10,
+     "groups": 1,
+     "meetings": 1,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-09-20",
+      "2028-09-24",
+      "2028-09-28",
+      "2028-10-02",
+      "2028-11-14",
+      "2028-11-18",
+      "2029-03-20",
+      "2029-03-24",
+      "2029-06-05"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 6,
+       "to": "fifa/wc-gs",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 1,
+       "to": "fifa/wc-ipo",
+       "next": false
+      }
+     ],
+     "notes": [
+      "Played over the international windows of 2028 and 2029"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "One round robin rather than CONMEBOL's real home-and-away eighteen rounds, which do not fit the windows of two years"
+   ]
+  },
+  {
+   "id": "copa-america",
+   "name": "Copa América",
+   "short": "Copa América",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "ca-gs",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CONCACAF"
+      ],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "ca-gs",
+        "count": 6
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "All ten CONMEBOL countries and six guests from CONCACAF"
+    ]
+   },
+   "stages": [
+    {
+     "id": "ca-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 16,
+     "groups": 4,
+     "meetings": 1,
+     "pots": 4,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-06-10",
+      "2028-06-14",
+      "2028-06-18"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "ca-qf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ca-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-06-24"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ca-sf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ca-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-06-29"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ca-f",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ca-f",
+     "name": "Final",
+     "kind": "knockout",
+     "clubs": 2,
+     "advance": 1,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2028-07-08"
+     ],
+     "out": [],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "Sixteen teams in four groups is as reported for 2028, not as published by CONMEBOL",
+    "The host had not been announced; the United States is reported"
+   ]
+  },
+  {
+   "id": "lib",
+   "name": "Copa Libertadores",
+   "short": "Libertadores",
+   "kind": "club",
+   "edition": "2026",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [
+       "BRA"
+      ],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "5",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "6",
+        "stage": "lib-s2",
+        "count": 1
+       },
+       {
+        "slot": "7",
+        "stage": "lib-s2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "ARG"
+      ],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "5",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "6",
+        "stage": "lib-s2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CHI",
+       "COL"
+      ],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "lib-s2",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "lib-s2",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "BOL",
+       "ECU",
+       "PAR",
+       "PER",
+       "URU",
+       "VEN"
+      ],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "lib-gs",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "lib-s2",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "lib-s1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "lib",
+      "place": "winner",
+      "stage": "lib-gs",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "sud",
+      "place": "winner",
+      "stage": "lib-gs",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "A club that already has a place passes its berth to the best club not yet qualified; relegated clubs can't enter"
+    ]
+   },
+   "stages": [
+    {
+     "id": "lib-s1",
+     "name": "First stage",
+     "kind": "knockout",
+     "clubs": 6,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "pots",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-s2",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-02-03",
+      "2026-02-10"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "lib-s2",
+     "name": "Second stage",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-s3",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-02-17",
+      "2026-02-24"
+     ],
+     "notes": [
+      "First-stage winners may meet a compatriot"
+     ],
+     "verify": []
+    },
+    {
+     "id": "lib-s3",
+     "name": "Third stage",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-gs",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "sud-gs",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-03-03",
+      "2026-03-10"
+     ],
+     "notes": [
+      "C1–C8, C2–C7, C3–C6, C4–C5; the better-ranked club hosts the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "lib-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 8,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "red_cards",
+      "yellow_cards",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "holder_pot_one"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "lib-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "to": "sud-kpo",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-04-07",
+      "2026-04-14",
+      "2026-04-28",
+      "2026-05-05",
+      "2026-05-19",
+      "2026-05-26"
+     ],
+     "notes": [
+      "Third-stage winners in pot 4 may join a compatriot"
+     ],
+     "verify": [
+      "pot 1 = the holder and the 7 best-ranked direct entrants (inferred from 2026)"
+     ]
+    },
+    {
+     "id": "lib-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-11",
+      "2026-08-18"
+     ],
+     "notes": [
+      "Seeds by group-stage record; the higher seed hosts the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "lib-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-08",
+      "2026-09-15"
+     ],
+     "notes": [
+      "S1 = A v H, S2 = B v G, S3 = C v F, S4 = D v E"
+     ],
+     "verify": []
+    },
+    {
+     "id": "lib-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "lib-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-10-14",
+      "2026-10-21"
+     ],
+     "notes": [
+      "S1 v S4, S2 v S3"
+     ],
+     "verify": []
+    },
+    {
+     "id": "lib-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2026-11-28"
+     ],
+     "venue": "Estadio Centenario, Montevideo",
+     "notes": [
+      "One match at a venue picked in advance"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud",
+   "name": "Copa Sudamericana",
+   "short": "Sudamericana",
+   "kind": "club",
+   "edition": "2026",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [
+       "BRA",
+       "ARG"
+      ],
+      "places": [
+       {
+        "slot": "S1",
+        "stage": "sud-gs",
+        "count": 1
+       },
+       {
+        "slot": "S2",
+        "stage": "sud-gs",
+        "count": 1
+       },
+       {
+        "slot": "S3",
+        "stage": "sud-gs",
+        "count": 1
+       },
+       {
+        "slot": "S4",
+        "stage": "sud-gs",
+        "count": 1
+       },
+       {
+        "slot": "S5",
+        "stage": "sud-gs",
+        "count": 1
+       },
+       {
+        "slot": "S6",
+        "stage": "sud-gs",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CHI",
+       "COL",
+       "BOL",
+       "ECU",
+       "PAR",
+       "PER",
+       "URU",
+       "VEN"
+      ],
+      "places": [
+       {
+        "slot": "S1",
+        "stage": "sud-s1",
+        "count": 1
+       },
+       {
+        "slot": "S2",
+        "stage": "sud-s1",
+        "count": 1
+       },
+       {
+        "slot": "S3",
+        "stage": "sud-s1",
+        "count": 1
+       },
+       {
+        "slot": "S4",
+        "stage": "sud-s1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "The champion gets a Libertadores place, not a Sudamericana one"
+    ]
+   },
+   "stages": [
+    {
+     "id": "sud-s1",
+     "name": "First stage",
+     "kind": "knockout",
+     "clubs": 32,
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "pots",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "sud-gs",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-03-03"
+     ],
+     "notes": [
+      "Each country's 4 clubs play each other; from 2027 over two legs"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 8,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "red_cards",
+      "yellow_cards",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "to": "sud-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "to": "sud-kpo",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-04-07",
+      "2026-04-14",
+      "2026-04-28",
+      "2026-05-05",
+      "2026-05-19",
+      "2026-05-26"
+     ],
+     "notes": [
+      "The Libertadores third-stage losers are in pot 4"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-kpo",
+     "name": "Knockout round play-offs",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "sud-r16",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-07-21",
+      "2026-07-28"
+     ],
+     "notes": [
+      "Sudamericana runners-up (seeds 9–16) against Libertadores thirds (17–24): 9v24, 10v23 …"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "sud-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-08-11",
+      "2026-08-18"
+     ],
+     "notes": [
+      "Seeds by group-stage record; the higher seed hosts the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "sud-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-08",
+      "2026-09-15"
+     ],
+     "notes": [
+      "S1 = A v H, S2 = B v G, S3 = C v F, S4 = D v E"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "sud-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-10-13",
+      "2026-10-20"
+     ],
+     "notes": [
+      "S1 v S4, S2 v S3"
+     ],
+     "verify": []
+    },
+    {
+     "id": "sud-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2026-11-21"
+     ],
+     "venue": "Estadio Metropolitano, Barranquilla",
+     "notes": [
+      "One match at a venue picked in advance"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "recopa",
+   "name": "Recopa Sudamericana",
+   "short": "Recopa",
+   "kind": "super_cup",
+   "edition": "2027",
+   "entry": {
+    "rows": [],
+    "holders": [
+     {
+      "of": "lib",
+      "place": "winner",
+      "stage": "recopa-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "sud",
+      "place": "winner",
+      "stage": "recopa-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": []
+   },
+   "stages": [
+    {
+     "id": "recopa-final",
+     "name": "Recopa",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-02-17",
+      "2027-02-24"
+     ],
+     "notes": [
+      "The Libertadores champion hosts the second leg; no ranking points"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the 2026 Libertadores manual (not read; rules via Wikipedia)"
+ ]
+}

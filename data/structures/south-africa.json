@@ -1,0 +1,260 @@
+{
+  "country": 87,
+  "name": "South Africa",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-22"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (PSL normally runs a long pre-season window to late September and a short January one)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "rsa-1",
+      "name": "South African Premier Soccer League",
+      "source": [
+        "South African Premier Soccer League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rsa-2",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "last place goes down directly; 15th enters the promotion/relegation play-off",
+        "the real play-off is a three-club mini-league between the Premiership's 15th and the Championship's 2nd and 3rd; modelled here as a two-legged decider between 15th and the Championship runner-up",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "rsa-2",
+      "name": "South African National First Division Championship",
+      "source": [
+        "South African National First Division Championship"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rsa-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "rsa-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-06-05",
+          "against": {
+            "league": "rsa-1",
+            "place": 15
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "champion up directly, runner-up into the play-off",
+        "the ABC Motsepe League (level 3) is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "rsa-ko",
+      "name": "Carling Knockout",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-11-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-12-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "rsa-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "Premiership clubs only; round dates are approximate"
+      ]
+    },
+    {
+      "id": "rsa-nedbank",
+      "name": "Nedbank Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-02-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "rsa-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "rsa-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes amateur and ABC Motsepe League qualifiers, which are not in the data",
+        "round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "MTN8",
+      "reason": "only the previous season's top eight Premiership clubs enter, which the entry selections cannot express"
+    }
+  ]
+}

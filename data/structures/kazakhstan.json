@@ -1,0 +1,225 @@
+{
+  "country": 216,
+  "name": "Kazakhstan",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-20"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-25"
+      }
+    ],
+    "verify": [
+      "Kazakhstan plays a calendar-year season (March to November); the 2027 season is modelled",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "kaz-1",
+      "name": "Kazakhstan Premier League",
+      "source": [
+        "Kazakhstan Premier League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-11-07"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "kaz-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Premier League went from 14 to 16 clubs in 2026; with 16 clubs the bottom two go down",
+        "APPROXIMATED: the number relegated has moved with the league's size (one in 2025, three promoted that year). Two down and two up is used to match the 16-club league",
+        "match dates are approximate (early March to early November)"
+      ]
+    },
+    {
+      "id": "kaz-2",
+      "name": "Kazakhstan First League",
+      "source": [
+        "Kazakhstan First League"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-13",
+        "last": "2027-10-31"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "kaz-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two go up; a promotion play-off for a further place has been used in some seasons and is not modelled",
+        "relegation to the Second League is not modelled: that league isn't in the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "kaz-cup",
+      "name": "Kazakhstan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-15",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-29"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "kaz-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "kaz-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the cup also takes Second League and amateur clubs in reality; only the two leagues in the data enter, so the first round has byes",
+        "round dates are approximate; the final is usually in November",
+        "the winner enters the UEFA Conference League qualifying rounds"
+      ]
+    },
+    {
+      "id": "kaz-super",
+      "name": "Kazakhstan Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-03-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "kaz-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "kaz-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "kaz-1",
+        "place": 2
+      },
+      "verify": [
+        "played just before the league season opens; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

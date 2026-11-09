@@ -1,0 +1,405 @@
+{
+  "country": 13,
+  "name": "Japan",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-19",
+        "closes": "2026-09-04"
+      },
+      {
+        "opens": "2027-01-08",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "2026/27 is the J.League's first autumn-spring season; the registration windows move with it and are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "jap-1",
+      "name": "J1 League",
+      "source": [
+        "J1 League"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "jap-2",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "bottom 3 relegated",
+        "first autumn-spring season, 7 Aug 2026 - 6 Jun 2027, with a winter break Dec-Feb",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "jap-2",
+      "name": "J2 League",
+      "source": [
+        "J2 League"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "jap-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "jap-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-13"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "jap-3",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "top 2 up directly, 3rd-6th in the promotion play-off (higher seed advances on a draw, hosts the tie)",
+        "3 relegated, matching the 3 coming up from J3",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "jap-3",
+      "name": "J3 League",
+      "source": [
+        "J3 League"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "jap-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "jap-2",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-13"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "top 2 up directly, 3rd-6th in the promotion play-off",
+        "no relegation: the JFL isn't in the data, so the J3/JFL promotion-relegation series is dropped",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "jap-ec",
+      "name": "Emperor's Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-07-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-07-04",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-07-08",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-08-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-10-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-11-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "jap-3",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "jap-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "jap-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the 47 prefectural representatives and the university champions aren't in the data, so the early rounds carry byes",
+        "the Emperor's Cup runs across the calendar year; with the move to autumn-spring the J.League has said its calendar will shift - dates here are approximate",
+        "all dates other than the season's start and end are approximate",
+        "the first two rounds really fall before this season starts; moved inside the window (approximate)"
+      ]
+    },
+    {
+      "id": "jap-lc",
+      "name": "J.League YBC Levain Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-11-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-17"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-14",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "jap-3",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "jap-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "jap-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all 60 clubs are put in the first round so the bracket resolves; in reality J1 clubs join later",
+        "all three divisions enter; the clubs in the AFC Champions League join at the play-off round, which isn't modelled",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "jap-sc",
+      "name": "FUJIFILM Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "FUJIFILM Super Cup",
+          "date": "2026-08-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "jap-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "jap-ec"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "jap-1",
+        "place": 2
+      },
+      "verify": [
+        "J1 champions against the Emperor's Cup winners; the match moves with the new calendar, date approximate"
+      ]
+    }
+  ]
+}

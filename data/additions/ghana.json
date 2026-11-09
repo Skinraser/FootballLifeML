@@ -1,0 +1,1588 @@
+{
+  "country": 64,
+  "name": "Ghana",
+  "researched": "2026-10-27",
+  "notes": [
+    "Ghanaian Premier Division = Ghana Premier League, 18 clubs (18 every season since 2019/20). 2026/27 line-up per Wikipedia and soccer365 (identical). Promoted: Ashanti Gold SC 04 (the re-formed Obuasi club, 'FC Ashantigold 04'), Debibi United, Port City FC - none is in the database. Relegated after 2025/26: Nations FC, Hohoe United (withdrew, banned three seasons) and Techiman Eleven Wonders; Division One isn't in the database, so they leave with to_league null.",
+    "Squads of the three new clubs and the Swedru All Blacks top-up come from Global Sports Archive's 2026/27 Ghana Premier League squad lists. GSA gives only age, so every birth date is an approximate year (2026 minus the stated age); Kofi Bannor (Ashanti Gold) has no age and was given 2004, the squad's typical year. Positions are GSA's line only, stored as GK / CB (defender) / CMF (midfielder) / CF (attacker) placeholders; the last six Port City players have no position (CMF placeholder). GSA flags Ashanti Gold forward David Junior Gyamfi as Ecuadorian; kept as given though it may be a data error.",
+    "Swedru All Blacks: the 4 GSA players already at the club in the database (Clement Aryee, Clement Tutu, Eric Wiafe Darkwah, Roland Leveh, with ages matching) aren't listed again; 29 are added. Database players Benjamin York, Kwadwo Opoku-Gyamfi, Samuel Boateng Fosu and Tahir Mensah aren't in GSA's 2026/27 list.",
+    "Latif Blessing (Swedru defender, GSA age 20, so ~2006): soccer365 attaches him to the 1996-born former Ghana international, while the database has a free-agent Latif Blessing born 2005-12-28. Neither source confirms which person plays for Swedru, so he is given the approximate year 2006, which won't match either database record; the reviewer may want to link him to the 2005-12-28 free agent.",
+    "Possible same people, not linked: these new players share name and roughly the birth year of a database player (often a free agent or a player of a relegated club), but no source confirms it, so they keep the approximate year and will be added as new players unless the reviewer links them: Fatao Seidu (fc-ashantigold-04, approx 2007) ~ database Fatao Seidu 2006-10-28 at no club; Thomas Kwabena Osae (fc-ashantigold-04, approx 2002) ~ database Thomas Kwabena Osae 2002-10-13 at no club; Richmond Mensah (fc-ashantigold-04, approx 2003) ~ database Richmond Mensah 2003-06-05 at no club; Ibrahim Alhassan (fc-ashantigold-04, approx 2002) ~ database Ibrahim Alhassan 2001-05-22 at no club; Eric Danso Boateng (fc-ashantigold-04, approx 2004) ~ database Eric Danso Boateng 2004-03-23 at no club; Jacob Boazee (fc-ashantigold-04, approx 2002) ~ database Jacob Boazee 2001-12-13 at Basake Holy Stars FC; Albert Yeboah (fc-ashantigold-04, approx 2005) ~ database Albert Yeboah 2005-02-01 at no club; Alhassan Benny (fc-ashantigold-04, approx 2004) ~ database Alhassan Benny 2004-10-23 at no club; Jayson Nettey (debibi-united-fc, approx 2000) ~ database Jayson Nettey 2000-08-18 at Heart of Lions FC; Paul Kwame (debibi-united-fc, approx 1997) ~ database Paul Kwame 1997-10-15 at Hohoe United FC; Victor Oduro (debibi-united-fc, approx 2000) ~ database Victor Oduro 2000-04-25 at Medeama Sporting Club; Maxwell Agyemang (debibi-united-fc, approx 1996) ~ database Maxwell Agyemang 1996-07-21 at Hohoe United FC; Samuel Gyimah (port-city-fc, approx 2001) ~ database Samuel Gyimah 2000-12-19 at no club; Kwabena Adu Meider (port-city-fc, approx 2003) ~ database Kwabena Adu Meider 2003-01-07 at no club; Gideon Waja (port-city-fc, approx 1997) ~ database Gideon Waja 1996-12-15 at no club; Stephen Diyou (port-city-fc, approx 2004) ~ database Stephen Diyou 2003-12-12 at Hohoe United FC; Hamza Zakari (port-city-fc, approx 1994) ~ database Hamza Zakari 1994-07-04 at no club; Daniel Osei Senior (port-city-fc, approx 2002) ~ database Daniel Osei Senior 2002-06-27 at Hohoe United FC; Isaac Mensah (port-city-fc, approx 1996) ~ database Isaac Mensah 1995-12-13 at no club; Emmanuel Intori (port-city-fc, approx 2005) ~ database Emmanuel Intori 2005-03-25 at no club; Francis Gyetuah (port-city-fc, approx 1996) ~ database Francis Gyetuah 1996-08-27 at FC Samartex 1996; David Lartey (swedru-all-blacks-fc, approx 2004) ~ database David Lartey 2003-12-18 at no club; Michael Abrokwa (swedru-all-blacks-fc, approx 2001) ~ database Michael Abrokwa 2001-08-28 at Nations Football Club; Prince Arthur (swedru-all-blacks-fc, approx 2002) ~ database Prince Arthur 2002-01-16 at no club; Kelvin Ampoful (swedru-all-blacks-fc, approx 2002) ~ database Kelvin Ampoful 2001-12-20 at Nations Football Club; Faisal Charwetey (swedru-all-blacks-fc, approx 2003) ~ database Faisal Charwetey 2002-12-03 at Klubi i Futbollit Bylis."
+  ],
+  "leagues": [
+    {
+      "league": "Ghanaian Premier Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League",
+        "https://soccer365.ru/competitions/588/"
+      ],
+      "line_up": [
+        {
+          "club": "Aduana Football Club",
+          "db_id": 7961
+        },
+        {
+          "club": "Asante Kotoko SC",
+          "db_id": 8922
+        },
+        {
+          "club": "Basake Holy Stars FC",
+          "db_id": 8365
+        },
+        {
+          "club": "Bechem United",
+          "db_id": 7984
+        },
+        {
+          "club": "Berekum Chelsea",
+          "db_id": 7836
+        },
+        {
+          "club": "Bibiani Gold Stars FC",
+          "db_id": 8187
+        },
+        {
+          "club": "Dreams FC (GHA)",
+          "db_id": 8114
+        },
+        {
+          "club": "FC Samartex 1996",
+          "db_id": 7985
+        },
+        {
+          "club": "Heart of Lions FC",
+          "db_id": 8940
+        },
+        {
+          "club": "Hearts of Oak SC",
+          "db_id": 7765
+        },
+        {
+          "club": "Karela United FC",
+          "db_id": 8190
+        },
+        {
+          "club": "Medeama Sporting Club",
+          "db_id": 7977
+        },
+        {
+          "club": "Swedru All Blacks United",
+          "db_id": 7974
+        },
+        {
+          "club": "Vision FC",
+          "db_id": 8108
+        },
+        {
+          "club": "Young Apostles FC",
+          "db_id": 8228
+        },
+        {
+          "club": "Ashanti Gold SC 04",
+          "db_id": null,
+          "from": "Division One (promoted)"
+        },
+        {
+          "club": "Debibi United",
+          "db_id": null,
+          "from": "Division One (promoted)"
+        },
+        {
+          "club": "Port City FC",
+          "db_id": null,
+          "from": "Division One (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Hohoe United FC",
+          "db_id": 8461,
+          "to_league": null,
+          "why": "withdrew during 2025/26, relegated and banned for three seasons"
+        },
+        {
+          "club": "Nations Football Club",
+          "db_id": 8188,
+          "to_league": null,
+          "why": "relegated to Division One after 2025/26"
+        },
+        {
+          "club": "Techiman Eleven Wonders",
+          "db_id": 8189,
+          "to_league": null,
+          "why": "relegated to Division One after 2025/26"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Ashanti Gold SC 04",
+          "short_name": "Ashanti Gold",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League",
+            "https://soccer365.ru/competitions/588/",
+            "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+          ],
+          "players": [
+            {
+              "name": "Christian Addai",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/christian-addai/172287/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Fatao Seidu",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fatao-seidu/7876390/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Bismark Onana Baffour",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bismark-onana-baffour/8203503/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Thomas Kwabena Osae",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/thomas-kwabena-osae/7798525/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Issa Ibrahim",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/issa-ibrahim/7732884/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Evans Jnr Sorkai",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/evans-jnr-sorkai/7745980/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Kojo Twumasi",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kojo-twumasi/7955188/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Richmond Mensah",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/richmond-mensah/7987694/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Arthur",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-arthur/7955180/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Alhassan",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ibrahim-alhassan/7892381/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Boateng",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-boateng/7809957/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Albert Amanfo Kwasi",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/albert-amanfo-kwasi/7946884/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Listowell Manu",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/listowell-manu/8210906/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Akwasi Afari",
+              "birth_date": "2010",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/akwasi-afari/7955176/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Evans Antwi",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/evans-antwi/8203505/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Francis Ameyaw",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/francis-ameyaw/7882662/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Edmond Amakye",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/edmond-amakye/7877508/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Farooq Umar",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/farooq-umar/8203443/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Frank Manu",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/frank-manu/433898/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Samuel Fosu Boateng",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-fosu-boateng/8047949/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Eric Danso Boateng",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/eric-danso-boateng/7803615/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Sosu Augustine",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/sosu-augustine/8054646/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Abdul Razak Nuhu",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdul-razak-nuhu/7847088/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Jacob Boazee",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jacob-boazee/7807300/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Albert Yeboah",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/albert-yeboah/7876475/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Gerrard Owusu",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/gerrard-owusu/7955186/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Mohammed Abdul Ganui",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohammed-abdul-ganui/8053643/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Samuel Baah Nuako",
+              "birth_date": "1998",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-baah-nuako/7939088/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Kofi Bannor",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kofi-bannor/8217245/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Victor Oppong",
+              "birth_date": "2010",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/victor-oppong/8203504/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "David Gyamfi",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/david-gyamfi/7798831/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Alhassan Osman",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alhassan-osman/7798886/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Richmond Fosu",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/richmond-fosu/7806417/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Siriinu Huzaifa",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/siriinu-huzaifa/8054631/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Abdul Samed Yakubu",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdul-samed-yakubu/7882656/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Fredrick Twumasi",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fredrick-twumasi/7954457/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Samuel Owusu",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-owusu/7910386/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Zak Musah",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/zak-musah/7952431/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Raphael Kwame Junior Ankamah",
+              "birth_date": "2011",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/raphael-kwame-junior-ankamah/8208598/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "David Junior Gyamfi",
+              "birth_date": "2008",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/david-junior-gyamfi/8203444/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Alhassan Benny",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alhassan-benny/7798293/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            },
+            {
+              "name": "Isaac Mensah",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/isaac-mensah/8203502/",
+                "https://globalsportsarchive.com/en/soccer/team/fc-ashantigold-04/67118/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Debibi United",
+          "short_name": "Debibi",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League",
+            "https://soccer365.ru/competitions/588/",
+            "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+          ],
+          "players": [
+            {
+              "name": "Masawudu Inusah",
+              "birth_date": "1994",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/masawudu-inusah/385678/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Theophilus Boahen",
+              "birth_date": "2001",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/theophilus-boahen/7813056/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Jayson Nettey",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/jayson-nettey/7987186/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Kwame Larbi Henaku",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kwame-larbi-henaku/7811824/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Owusu Michael",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/owusu-michael/7891953/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Kwaku Mensah",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-kwaku-mensah/7946915/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Paul Kwame",
+              "birth_date": "1997",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/paul-kwame/312506/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Thomas Quenin",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/thomas-quenin/8053407/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Isaac Fordjour",
+              "birth_date": "2001",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/isaac-fordjour/7910244/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Bariu Sule",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bariu-sule/7743457/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Felix Junior Koduah",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/felix-junior-koduah/7891952/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Akwasi Agyei",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/akwasi-agyei/7809348/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Bansi Gausa Issaka",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bansi-gausa-issaka/7953450/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Demetrous Sarkodie",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/demetrous-sarkodie/7897808/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Godfred Mawuli Agbada",
+              "birth_date": "2010",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/godfred-mawuli-agbada/8203124/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Yakubu Abudu",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yakubu-abudu/7811800/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Richard Owusu",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/richard-owusu/7798719/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Clement Nketiah",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/clement-nketiah/7989445/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Victor Oduro",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/victor-oduro/374225/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Amosah Derick",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/amosah-derick/7833599/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Bernard Kofi Sie",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bernard-kofi-sie/8053810/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Wisdom Zakari",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/wisdom-zakari/7811790/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Christian Opoku Oduro",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/christian-opoku-oduro/8203129/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Maxwell Agyemang",
+              "birth_date": "1996",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/maxwell-agyemang/7876413/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Kojo Obeng Jnr",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CF",
+              "foot": "Left",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kojo-obeng-jnr/250988/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Eugene Asamoah",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/eugene-asamoah/7811793/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Leslie Aryeetey",
+              "birth_date": "1997",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/leslie-aryeetey/7811681/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Collins Osew Agyei",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/collins-osew-agyei/8053923/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Obed Awuah",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/obed-awuah/8203125/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Kwadwo Antwi",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kwadwo-antwi/7803610/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Alhassan",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ibrahim-alhassan/7812030/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Abdul Fatawu Safiu",
+              "birth_date": "1994",
+              "nationality": "Ghana",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdul-fatawu-safiu/174156/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            },
+            {
+              "name": "Dauda Yahaya Sadam",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/dauda-yahaya-sadam/7835045/",
+                "https://globalsportsarchive.com/en/soccer/team/debibi-united-fc/56579/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Port City FC",
+          "short_name": "Port City",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League",
+            "https://soccer365.ru/competitions/588/",
+            "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+          ],
+          "players": [
+            {
+              "name": "Daniel Amissah",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/daniel-amissah/434087/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Abdul Aziz Karim",
+              "birth_date": "1997",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdul-aziz-karim/7940416/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "John Boakye Sarkodie",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/john-boakye-sarkodie/8135608/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Samir Musah",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samir-musah/8008076/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Michael Abraham",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/michael-abraham/515157/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Yaw Krah",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yaw-krah/7955892/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Alfred Worgbah",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alfred-worgbah/7955860/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Samuel Gyimah",
+              "birth_date": "2001",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-gyimah/7800762/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Issah Adams",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/issah-adams/7886596/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Ibrahim Adams",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ibrahim-adams/7955868/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Ben Ghartey",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ben-ghartey/7818085/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Paul Oduro",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/paul-oduro/8128895/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Kwabena Adu Meider",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kwabena-adu-meider/7817411/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Manuel Ankumah-Ansah",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/manuel-ankumah-ansah/7955871/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Gideon Waja",
+              "birth_date": "1997",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/gideon-waja/115513/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Stephen Diyou",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/stephen-diyou/7796212/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Elijah Kwao",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/elijah-kwao/8055082/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Alex Boateng",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alex-boateng/7955858/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Elliot Afotey",
+              "birth_date": "1992",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/elliot-afotey/7798717/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Hamza Zakari",
+              "birth_date": "1994",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/hamza-zakari/378912/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Daniel Osei Senior",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/daniel-osei-senior/7876419/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Samuel Aryee Baadu",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-aryee-baadu/8055077/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Isaac Mensah",
+              "birth_date": "1996",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/isaac-mensah/52521/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Intori",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-intori/7752656/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Ransford Lartey",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ransford-lartey/7955879/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Francis Gyetuah",
+              "birth_date": "1996",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/francis-gyetuah/7808267/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Dawda Rakibu",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/dawda-rakibu/7887981/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Kwame Mensah",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-kwame-mensah/8055078/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Bernard Quarcoo",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/bernard-quarcoo/240920/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Christopher Baidu",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/christopher-baidu/7812484/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "David Duncan",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/david-duncan/7955862/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Richmond Owusu Bonsu",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/richmond-owusu-bonsu/7883832/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Suraj Ishak",
+              "birth_date": "2001",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/suraj-ishak/8009332/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Hamza Huseini",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/hamza-huseini/8133721/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Abdul Hakim Palas Johnson",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdul-hakim-palas-johnson/8133719/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Yaw Amissah",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/yaw-amissah/8203248/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Owusu Ansah",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/owusu-ansah/8203246/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            },
+            {
+              "name": "Robert Gyamfi",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/robert-gyamfi/8203245/",
+                "https://globalsportsarchive.com/en/soccer/team/port-city-fc/57035/squad"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Swedru All Blacks United",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+          ],
+          "players": [
+            {
+              "name": "Derrick Prince Kofi",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/derrick-prince-kofi/7838863/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Micheal Appiah",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/micheal-appiah/7954547/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Cyril Kojo Quansah",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/cyril-kojo-quansah/8203177/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Zayat Bubakari",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/zayat-bubakari/7815853/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Baffoe Stephen",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/baffoe-stephen/7810699/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Oscar Mensah",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/oscar-mensah/7815654/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "David Lartey",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/david-lartey/8203179/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Latif Blessing",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/latif-blessing/8203181/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Godfred Yartey",
+              "birth_date": "2004",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/godfred-yartey/8208462/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Michael Abrokwa",
+              "birth_date": "2001",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/michael-abrokwa/7809739/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Frank Awere",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/frank-awere/7803650/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Prince Arthur",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/prince-arthur/7870602/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Derrick Assiamah",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/derrick-assiamah/7798720/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Daniel Sowah",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/daniel-sowah/7954515/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Malise Mensah Agblegbe",
+              "birth_date": "2009",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/malise-mensah-agblegbe/8203182/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Kelvin Ampoful",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kelvin-ampoful/7870603/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Sammy Osae Akoto",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/sammy-osae-akoto/515217/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Benjamin Adjei",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/benjamin-adjei/441672/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Kweku Asuandzie Baffoe",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kweku-asuandzie-baffoe/7810704/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Andrews Quainoo",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/andrews-quainoo/7909315/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Ayikabia Solomon Anyork Nereba",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ayikabia-solomon-anyork-nereba/7810709/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Samuel Kofi Osei",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/samuel-kofi-osei/8054483/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Mohammed Musah Salisu",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohammed-musah-salisu/7882960/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "John Andoh",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/john-andoh/7809337/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Emmanuel Essoun",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-essoun/8128714/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "John Ahuma Ocansey",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/john-ahuma-ocansey/7955986/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Vincent Baah",
+              "birth_date": "2006",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/vincent-baah/7883820/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "Faisal Charwetey",
+              "birth_date": "2003",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/faisal-charwetey/7799991/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            },
+            {
+              "name": "William Danquah",
+              "birth_date": "2005",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/william-danquah/7886243/",
+                "https://globalsportsarchive.com/en/soccer/team/swedru-all-blacks-fc/17133/squad"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

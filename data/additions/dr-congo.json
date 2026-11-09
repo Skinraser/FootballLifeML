@@ -1,0 +1,406 @@
+{
+ "country": 55,
+ "name": "DR Congo",
+ "researched": "2026-10-26",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "2026/27 Linafoot Ligue 1 has 26 clubs on Soccerway (two groups of 13; the group split was not published where it could be read, so groups below follow the 2025/26 split).",
+  "Missing from the database: Blessing FC and CS Manika (group A in 2025/26), AS Butras (new, Lubumbashi area), Novakin FC and AS Étoile du Congo (new). No squads are published for them (GSA 0-2 players, Soccerway none), so none is added.",
+  "Not in the 2026/27 list but in the database: JS Groupe Bazano, US Panda B52, US Tshinkunku (group A) and DC Motema Pembe, OC Bukavu Dawa (group B); left in place. Soccerway lists 'Ufalya Simba' under the Anges Verts identity (renamed?), not checked further.",
+  "Squad additions use GSA's 2025/26 Linafoot squads. Most database clubs with fewer than 16 players (Saint-Luc, Lubumbashi Sport, Panda, Tshinkunku, Celeste, Dauphin Noir, Étoile de Kivu, MK Etanchéité, New Jak, New Soger, Anges Verts) have no squad on GSA or Soccerway.",
+  "Level 2 (Ligue 2) is not in the database ('DR Congolese Lower Divisions' is a catch-all): skipped."
+ ],
+ "leagues": [
+  {
+   "league": "DR Congo Premier Division A",
+   "level": 1,
+   "real_clubs": 13,
+   "sources": [
+    "https://www.soccerway.com/dr-congo/ligue-1/",
+    "https://en.wikipedia.org/wiki/2025%E2%80%9326_Linafoot",
+    "https://globalsportsarchive.com/en/soccer/team/tp-mazembe/1061/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": [
+    {
+     "club": "Sa Majesté Sanga Balende",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/sm-sanga-balende/13144/squad"
+     ],
+     "players": [
+      {
+       "name": "Joseph Kubidisa",
+       "birth_date": "1983",
+       "nationality": "DR Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-kubidisa/85310/"
+       ]
+      },
+      {
+       "name": "Ngeleka Katembwe",
+       "birth_date": "1990",
+       "nationality": "DR Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ngeleka-katembwe/85312/"
+       ]
+      },
+      {
+       "name": "Katembwe Kalambayi",
+       "birth_date": "1988",
+       "nationality": "DR Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/katembwe-kalambayi/85311/"
+       ]
+      },
+      {
+       "name": "Tshiamala Kabongo",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tshiamala-kabongo/85317/"
+       ]
+      },
+      {
+       "name": "Tshibangu Mutombo",
+       "birth_date": "1988",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tshibangu-mutombo/85318/"
+       ]
+      },
+      {
+       "name": "Tshitenge Tshitenge",
+       "birth_date": "1986",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tshitenge-tshitenge/85319/"
+       ]
+      },
+      {
+       "name": "Yannick Sateu Nguefack",
+       "birth_date": "1990",
+       "nationality": "Cameroon",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yannick-sateu-nguefack/85320/"
+       ]
+      },
+      {
+       "name": "Mutanda Ndiate",
+       "birth_date": "1994",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mutanda-ndiate/85316/"
+       ]
+      },
+      {
+       "name": "Andy Bikoko",
+       "birth_date": "2000",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/andy-bikoko/443746/"
+       ]
+      },
+      {
+       "name": "Kilicho Masumbuko",
+       "birth_date": "1987",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kilicho-masumbuko/85315/"
+       ]
+      },
+      {
+       "name": "Kanku Bukasa",
+       "birth_date": "1986",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kanku-bukasa/85314/"
+       ]
+      },
+      {
+       "name": "Disosa Masanga",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/disosa-masanga/85313/"
+       ]
+      },
+      {
+       "name": "Jibi Bindanda",
+       "birth_date": "1986",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jibi-bindanda/462052/"
+       ]
+      },
+      {
+       "name": "Stanley Afedzie",
+       "birth_date": "1988",
+       "nationality": "Ghana",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/stanley-afedzie/85329/"
+       ]
+      },
+      {
+       "name": "Oloko Onzaya",
+       "birth_date": "1991",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/oloko-onzaya/85328/"
+       ]
+      },
+      {
+       "name": "Musema Ngowa",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/musema-ngowa/85327/"
+       ]
+      },
+      {
+       "name": "Mulumba Kabwita",
+       "birth_date": "1989",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mulumba-kabwita/85326/"
+       ]
+      },
+      {
+       "name": "Ilunga Mwanza",
+       "birth_date": "1990",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ilunga-mwanza/85325/"
+       ]
+      },
+      {
+       "name": "Bukasa Bakangila",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bukasa-bakangila/85324/"
+       ]
+      },
+      {
+       "name": "Kapesa Bangala",
+       "birth_date": "1988",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kapesa-bangala/85335/"
+       ]
+      },
+      {
+       "name": "Bakodila Mayinga",
+       "birth_date": "1990",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bakodila-mayinga/85331/"
+       ]
+      },
+      {
+       "name": "Lusiela Mande",
+       "birth_date": "1993",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/lusiela-mande/85336/"
+       ]
+      },
+      {
+       "name": "Mangola Kahoze",
+       "birth_date": "1988",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mangola-kahoze/85337/"
+       ]
+      },
+      {
+       "name": "Sedrick Ngulubi",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sedrick-ngulubi/99753/"
+       ]
+      },
+      {
+       "name": "Fernand Kam Olle",
+       "birth_date": "1990",
+       "nationality": "Côte d'Ivoire",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fernand-kam-olle/85333/"
+       ]
+      },
+      {
+       "name": "Jeef Kayembe Mukendi",
+       "birth_date": "1990",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jeef-kayembe-mukendi/85334/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "CS Don Bosco",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/cs-don-bosco/17000/squad"
+     ],
+     "players": [
+      {
+       "name": "Muteba Nyembo",
+       "birth_date": "1996",
+       "nationality": "DR Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/muteba-nyembo/106429/"
+       ]
+      },
+      {
+       "name": "Kabeya Ntumba",
+       "birth_date": "1986",
+       "nationality": "DR Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kabeya-ntumba/106428/"
+       ]
+      },
+      {
+       "name": "Dany Matwemene",
+       "birth_date": "1994",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dany-matwemene/106430/"
+       ]
+      },
+      {
+       "name": "Nestor Mwilambwe",
+       "birth_date": "1993",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nestor-mwilambwe/106433/"
+       ]
+      },
+      {
+       "name": "Ngongo Bulabula",
+       "birth_date": "1994",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ngongo-bulabula/106434/"
+       ]
+      },
+      {
+       "name": "Onedika Katako",
+       "birth_date": "1984",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/onedika-katako/106435/"
+       ]
+      },
+      {
+       "name": "Theo Ilunga",
+       "birth_date": "1987",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/theo-ilunga/106436/"
+       ]
+      },
+      {
+       "name": "Tony Kazembe",
+       "birth_date": "1992",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tony-kazembe/106437/"
+       ]
+      },
+      {
+       "name": "Narlin Landu",
+       "birth_date": "1987",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/narlin-landu/106440/"
+       ]
+      },
+      {
+       "name": "Meschack Tshimanga",
+       "birth_date": "2006",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/meschack-tshimanga/556952/"
+       ]
+      },
+      {
+       "name": "Ousmane Cissé",
+       "birth_date": "1986",
+       "nationality": "Mali",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ousmane-cisse/68155/"
+       ]
+      },
+      {
+       "name": "Tardeli Ngoy",
+       "birth_date": "1996",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tardeli-ngoy/106445/"
+       ]
+      },
+      {
+       "name": "Lassana Diarra",
+       "birth_date": "1990",
+       "nationality": "Mali",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/lassana-diarra/91415/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "league": "DR Congo Premier Division B",
+   "level": 1,
+   "real_clubs": 13,
+   "sources": [
+    "https://www.soccerway.com/dr-congo/ligue-1/",
+    "https://en.wikipedia.org/wiki/2025%E2%80%9326_Linafoot"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

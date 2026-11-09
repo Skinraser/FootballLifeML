@@ -1,0 +1,267 @@
+{
+  "country": 133,
+  "name": "Trinidad and Tobago",
+  "researched": "2026-10-27",
+  "notes": [
+    "TT Premier Football League Tier 1: usual size 12 (2025-26: 12 clubs; 2024-25: 13 with W Connection, who have since left the league). The 2026-27 season had not started by 2026-10-27 (soccer365 still shows 2025/26, which ran 25.10.2025-07.04.2026), so the line-up is the 2025-26 clubs after the first promotion/relegation: Morvant Caledonia AIA (12th, not in the database) relegated, Queen's Park Cricket Club (QPCC) promoted as Tier 2 Division One runner-up because champion TT Police FC is barred by Police FC already being in Tier 1 (Trinidad Express). Cunupia Eagles = 'Eagles FC', Point Fortin = Point Fortin Civic, Jabloteh = San Juan Jabloteh, 1976 FC Phoenix = Tobago's FC Phoenix.",
+    "If the 2026-27 kick-off changes the line-up, this needs a re-check. QPCC's promotion is reported by Trinidad Express; no official TTPFL announcement was found.",
+    "QPCC squad: no squad list could be found (no BeSoccer/soccer365/league roster for the club; Trinidad Express pages block fetching). Only two players confirmed from match reports are listed: Saleem Henry (scored for QPCC in the 2026 Tier 2 season) and Jaden McKree (scored twice for QPCC in the 2025 Tier 2 semi-final run). Both birth years are approximate (2000) and positions are placeholders (CF for both, as scorers). The squad needs filling when a roster is published.",
+    "2026-10-27: at the user's request, 20 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "TT Premier Football League Tier 1",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/719/",
+        "https://www.rsssf.org/tablest/trin2026.html",
+        "https://trinidadexpress.com/sports/local/police-win-league-qpcc-promoted/article_0359d75d-daf0-4ade-b35d-00f1305b030c.html",
+        "https://www.ttt.live/police-fc-clinch-tier-two-title-with-victory-over-qpcc/"
+      ],
+      "line_up": [
+        {
+          "club": "1976 FC Phoenix",
+          "db_id": 10642
+        },
+        {
+          "club": "AC PoS",
+          "db_id": 10898
+        },
+        {
+          "club": "Central FC (TRI)",
+          "db_id": 10664
+        },
+        {
+          "club": "Club Sando",
+          "db_id": 10661
+        },
+        {
+          "club": "Cunupia Eagles FC",
+          "db_id": 10889
+        },
+        {
+          "club": "Defence Force Elite",
+          "db_id": 10335
+        },
+        {
+          "club": "Jabloteh",
+          "db_id": 10361
+        },
+        {
+          "club": "La Horquetta Rangers",
+          "db_id": 10897
+        },
+        {
+          "club": "Point Fortin",
+          "db_id": 10880
+        },
+        {
+          "club": "Police FC (TRI)",
+          "db_id": 10336
+        },
+        {
+          "club": "Trinidad and Tobago Prison Service FC",
+          "db_id": 10890
+        },
+        {
+          "club": "Queen's Park Cricket Club",
+          "db_id": null,
+          "from": "TTPFL Tier 2 Division One (runner-up 2026, promoted)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "Queen's Park Cricket Club",
+          "short_name": "QPCC",
+          "sources": [
+            "https://trinidadexpress.com/sports/local/police-win-league-qpcc-promoted/article_0359d75d-daf0-4ade-b35d-00f1305b030c.html",
+            "https://www.ttt.live/police-fc-clinch-tier-two-title-with-victory-over-qpcc/"
+          ],
+          "players": [
+            {
+              "name": "Saleem Henry",
+              "birth_date": "2000",
+              "nationality": "Trinidad and Tobago",
+              "position": "CF",
+              "sources": [
+                "https://trinidadexpress.com/sports/local/qpcc-put-pressure-on-police-in-tier-2/article_0902d9d0-0afa-42f8-a4e2-22dac40a861c.html"
+              ]
+            },
+            {
+              "name": "Jaden McKree",
+              "birth_date": "2000",
+              "nationality": "Trinidad and Tobago",
+              "position": "CF",
+              "sources": [
+                "https://newsday.co.tt/2025/07/16/jaden-mckree-shines-as-qpcc-malabar-surge-into-ttpfl-tier-two-semis/"
+              ]
+            },
+            {
+              "name": "Jem Douglas",
+              "birth_date": "2002",
+              "nationality": "Trinidad and Tobago",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shackiel Peters",
+              "birth_date": "2003",
+              "nationality": "Trinidad and Tobago",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Akido Garcia",
+              "birth_date": "1997",
+              "nationality": "Trinidad and Tobago",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Daniel Wolfe",
+              "birth_date": "2005",
+              "nationality": "Trinidad and Tobago",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaleem Dillon",
+              "birth_date": "1994",
+              "nationality": "Trinidad and Tobago",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andre Griffith",
+              "birth_date": "2004",
+              "nationality": "Trinidad and Tobago",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Phillip Paul",
+              "birth_date": "1993",
+              "nationality": "Trinidad and Tobago",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dylon London",
+              "birth_date": "1999",
+              "nationality": "Trinidad and Tobago",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Richard Thornhill",
+              "birth_date": "1996",
+              "nationality": "Trinidad and Tobago",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andrew Charles",
+              "birth_date": "1995",
+              "nationality": "Trinidad and Tobago",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Stephen Navarro",
+              "birth_date": "1994",
+              "nationality": "Trinidad and Tobago",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sedale Sitney",
+              "birth_date": "2005",
+              "nationality": "Trinidad and Tobago",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kareem Devenish",
+              "birth_date": "2005",
+              "nationality": "Trinidad and Tobago",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Justin Freitas",
+              "birth_date": "2003",
+              "nationality": "Trinidad and Tobago",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Keion Quashie",
+              "birth_date": "2006",
+              "nationality": "Trinidad and Tobago",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hayden Paul",
+              "birth_date": "1999",
+              "nationality": "Trinidad and Tobago",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kurdell Francois",
+              "birth_date": "2002",
+              "nationality": "Trinidad and Tobago",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Keron Henry",
+              "birth_date": "2001",
+              "nationality": "Trinidad and Tobago",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaron Hudson",
+              "birth_date": "1998",
+              "nationality": "Trinidad and Tobago",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Criston Elcock",
+              "birth_date": "1995",
+              "nationality": "Trinidad and Tobago",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,685 @@
+{
+  "country": 45,
+  "name": "Angola",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026/27 Liga Unitel Girabola, first matchday 21-23 August 2026: 16 clubs. Usual size 16 (every Girabola since 2019/20). Line-up checked against RSSSF (ango2027), soccer365.ru (competition 453) and Correio Kianda match reports; all list the same 16 clubs.",
+    "Clubs out: Luanda City (14th), Redonda FC (15th) and Guelson FC (16th) were relegated after 2025/26 to the Segundona, which is not in the database (to_league null). Clubs in: Recreativo da Caála (Segundona champions), FC Cabinda (Segundona finalist, back after about 14 years) and FC Luanda (won the promotion play-off 1-0 against Sporting de Luanda). None is in the database.",
+    "FC Cabinda (Futebol Clube de Cabinda, founded 1955) is a different club from Sporting Clube de Cabinda: RSSSF, Wikipedia and Correio Kianda call the promoted club FC Cabinda/FC de Cabinda, while soccer365.ru labels it “Sporting de Cabinda” (its old club page). FC Luanda is a different club from the relegated Luanda City (Wikipedia’s link from Luanda City to F.C. Luanda is wrong; FC Luanda came up from the Segundona).",
+    "Squads could not be found: no squad list or match line-up for the three new clubs was reachable (Jornal dos Desportos and ANGOP did not respond, zerozero/ogol block automated access, soccer365 has no current squads for them, Wikipedia’s Caála player list stops at 2020/21). Only goal scorers named in 2026/27 Girabola reports are added: Recreativo da Caála 2 (Benvindo, Félix), FC Luanda 2 (Gelson Cabeto, Baptista), FC Cabinda 0. These clubs need squads from another source before they are usable.",
+    "Approximate values: all four players have the placeholder year 1999 (no age published) and CMF as a placeholder position; nationality Angola is assumed. Benvindo, Félix and Baptista are known by single names in the reports.",
+    "No squad additions: every database club in the line-up has 16 or more players.",
+    "2026-10-27: at the user's request, 62 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Angolan Championship",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.rsssf.org/tablesa/ango2027.html",
+        "https://soccer365.ru/competitions/453/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Girabola",
+        "https://correiokianda.info/sorteio-coloca-petro-e-1-o-de-agosto-frente-a-frente-na-9-a-jornada/",
+        "https://correiokianda.info/entre-estadios-em-obras-e-casas-emprestadas-comeca-o-novo-girabola-2026-2027/"
+      ],
+      "line_up": [
+        {
+          "club": "1º Agosto",
+          "db_id": 8911
+        },
+        {
+          "club": "1º Maio Benguela",
+          "db_id": 8914
+        },
+        {
+          "club": "Académica Lobito",
+          "db_id": 8788
+        },
+        {
+          "club": "Bravos Maquis",
+          "db_id": 7770
+        },
+        {
+          "club": "Desportivo Huíla",
+          "db_id": 8937
+        },
+        {
+          "club": "Desportivo Lunda Sul",
+          "db_id": 8331
+        },
+        {
+          "club": "Interclube",
+          "db_id": 8781
+        },
+        {
+          "club": "Kabuscorp",
+          "db_id": 7803
+        },
+        {
+          "club": "Petro Luanda",
+          "db_id": 8910
+        },
+        {
+          "club": "Recreativo Libolo",
+          "db_id": 7791
+        },
+        {
+          "club": "S. Salvador Kongo",
+          "db_id": 8973
+        },
+        {
+          "club": "Sagrada Esperança",
+          "db_id": 8789
+        },
+        {
+          "club": "Wiliete Benguela",
+          "db_id": 8978
+        },
+        {
+          "club": "Futebol Clube de Cabinda",
+          "db_id": null,
+          "from": "Segundona 2025/26 (finalist)"
+        },
+        {
+          "club": "Clube Recreativo da Caála",
+          "db_id": null,
+          "from": "Segundona 2025/26 (champions)"
+        },
+        {
+          "club": "Futebol Clube de Luanda",
+          "db_id": null,
+          "from": "Segundona 2025/26 (play-off winner over Sporting de Luanda)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Luanda City",
+          "db_id": 8470,
+          "to_league": null,
+          "why": "relegated (14th in 2025/26) to the Segundona (not in the database)"
+        },
+        {
+          "club": "Redonda FC",
+          "db_id": 8544,
+          "to_league": null,
+          "why": "relegated (15th in 2025/26) to the Segundona (not in the database)"
+        },
+        {
+          "club": "Guelson FC",
+          "db_id": 8980,
+          "to_league": null,
+          "why": "relegated (16th in 2025/26) to the Segundona (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Futebol Clube de Cabinda",
+          "short_name": "FC Cabinda",
+          "sources": [
+            "https://www.rsssf.org/tablesa/ango2027.html",
+            "https://en.wikipedia.org/wiki/F.C._Cabinda",
+            "https://correiokianda.info/fc-de-cabinda-regressa-ao-girabola-14-anos-depois/"
+          ],
+          "players": [
+            {
+              "name": "Jaime Mpembele",
+              "birth_date": "1994",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jelson Salomão",
+              "birth_date": "1993",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cirile Aguiar",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Enio Santos",
+              "birth_date": "2004",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Newton Timóteo",
+              "birth_date": "2005",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Paulo Epalanga",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zacarias Carvalho",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rivaldo Antonio",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pedro Figueira",
+              "birth_date": "1998",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jandir Liyun",
+              "birth_date": "1993",
+              "nationality": "Angola",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mavambu Cavalo",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amâncio Trindade",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rodrigo Dudu",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Riaz Miguel",
+              "birth_date": "2004",
+              "nationality": "Angola",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mário Seque",
+              "birth_date": "2002",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Vado Pena",
+              "birth_date": "1993",
+              "nationality": "Angola",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Casimiro Barri",
+              "birth_date": "2001",
+              "nationality": "Angola",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Silvio Simões",
+              "birth_date": "2005",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rabi Santo",
+              "birth_date": "2001",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amiel Kissanga",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaredi Simão",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aldair Trindade",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Clube Recreativo da Caála",
+          "short_name": "Recreativo da Caála",
+          "sources": [
+            "https://www.rsssf.org/tablesa/ango2027.html",
+            "https://en.wikipedia.org/wiki/C.R._Ca%C3%A1la",
+            "https://correiokianda.info/recreativo-da-caala-regressa-ao-girabola-apos-vitoria-sobre-o-ferrovia-do-huambo/"
+          ],
+          "players": [
+            {
+              "name": "Benvindo",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "sources": [
+                "https://correiokianda.info/caala-cilindra-lunda-sul-e-arranca-primeira-vitoria-no-girabola-com-reviravolta/"
+              ]
+            },
+            {
+              "name": "Félix",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "sources": [
+                "https://correiokianda.info/caala-cilindra-lunda-sul-e-arranca-primeira-vitoria-no-girabola-com-reviravolta/"
+              ]
+            },
+            {
+              "name": "Félix Júnior",
+              "birth_date": "2003",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luís Modesto",
+              "birth_date": "1998",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emanuel Chipalavela",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fredy Caetano",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hermes Fonseca",
+              "birth_date": "2001",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rivaldo Nteka",
+              "birth_date": "1994",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bonifácio Madureira",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hélder Lutumba",
+              "birth_date": "1998",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Inocêncio Nzanza",
+              "birth_date": "2002",
+              "nationality": "Angola",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "João Kylla",
+              "birth_date": "1993",
+              "nationality": "Angola",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Silvio João",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Daniel Liyun",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adilson Epalanga",
+              "birth_date": "2002",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ruben Mbele",
+              "birth_date": "2005",
+              "nationality": "Angola",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Geremias João",
+              "birth_date": "2003",
+              "nationality": "Angola",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdoul Horácio",
+              "birth_date": "2005",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salomão Nzanza",
+              "birth_date": "2005",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Déo Barbosa",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Valdemar Mendes",
+              "birth_date": "2003",
+              "nationality": "Angola",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Docas Cruz",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Futebol Clube de Luanda",
+          "short_name": "FC Luanda",
+          "sources": [
+            "https://www.rsssf.org/tablesa/ango2027.html",
+            "https://correiokianda.info/fc-de-luanda-conquista-inedita-ascensao-ao-girabola-apos-91-anos-de-historia/"
+          ],
+          "players": [
+            {
+              "name": "Gelson Cabeto",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "sources": [
+                "https://correiokianda.info/1-o-de-agosto-assume-lideranca-do-girabola-a-condicao-apos-vencer-fc-luanda/"
+              ]
+            },
+            {
+              "name": "Baptista",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "sources": [
+                "https://correiokianda.info/interclube-mantem-arranque-perfeito-e-junta-se-aos-lideres-do-girabola/",
+                "https://correiokianda.info/petro-procura-novo-triunfo-no-girabola-diante-da-academica-do-lobito/"
+              ]
+            },
+            {
+              "name": "Alfredo Gaspar",
+              "birth_date": "1996",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luís Balsa",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anderson Carmo",
+              "birth_date": "2002",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ricardo Muhango",
+              "birth_date": "2003",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tony Miguel",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "André Keliano",
+              "birth_date": "1998",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ieltsin Carmo",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zamorano Lubambi",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jelson Kissanga",
+              "birth_date": "1997",
+              "nationality": "Angola",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tomásio Balsa",
+              "birth_date": "2000",
+              "nationality": "Angola",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Paciência",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Miguel Manuel",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lázio Lucoquessa",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alvaro Bastos",
+              "birth_date": "2004",
+              "nationality": "Angola",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alielson Luvambo",
+              "birth_date": "1994",
+              "nationality": "Angola",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Manuel",
+              "birth_date": "2004",
+              "nationality": "Angola",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduardo Boyo",
+              "birth_date": "2006",
+              "nationality": "Angola",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "António Kaká",
+              "birth_date": "1994",
+              "nationality": "Angola",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Muanda Miranda",
+              "birth_date": "1999",
+              "nationality": "Angola",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Giovani Luwawu",
+              "birth_date": "1995",
+              "nationality": "Angola",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

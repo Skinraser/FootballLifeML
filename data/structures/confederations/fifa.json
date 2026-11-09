@@ -1,0 +1,2068 @@
+{
+ "id": "fifa",
+ "name": "FIFA",
+ "kind": "world",
+ "reference": "docs/continental-competitions.md",
+ "regions": [],
+ "rankings": [
+  {
+   "id": "fifa-men",
+   "name": "FIFA/Coca-Cola Men's World Ranking",
+   "of": "national_team",
+   "method": "fifa_sum",
+   "decimals": 2,
+   "truncate": false,
+   "fixed": "each_release",
+   "decides": "Pots and seeds of World Cup and qualifying draws",
+   "points": {
+    "scale": 600,
+    "win": 1,
+    "draw": 0.5,
+    "shootout_win": 0.75,
+    "shootout_loss": 0.5,
+    "friendly_outside_window": 5,
+    "friendly": 10,
+    "nations_league_group": 15,
+    "nations_league_finals": 25,
+    "qualifier": 25,
+    "continental_finals_group": 35,
+    "continental_finals_quarter_final": 40,
+    "world_cup_group": 50,
+    "world_cup_quarter_final": 60
+   },
+   "columns": [
+    {
+     "label": "Points",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "ESP",
+     "values": [
+      2011.57
+     ]
+    },
+    {
+     "code": "ARG",
+     "values": [
+      1972.8
+     ]
+    },
+    {
+     "code": "FRA",
+     "values": [
+      1958.86
+     ]
+    },
+    {
+     "code": "ENG",
+     "values": [
+      1925.59
+     ]
+    },
+    {
+     "code": "POR",
+     "values": [
+      1807.69
+     ]
+    },
+    {
+     "code": "BRA",
+     "values": [
+      1806.51
+     ]
+    },
+    {
+     "code": "MAR",
+     "values": [
+      1805.34
+     ]
+    },
+    {
+     "code": "BEL",
+     "values": [
+      1779.17
+     ]
+    },
+    {
+     "code": "NED",
+     "values": [
+      1778.61
+     ]
+    },
+    {
+     "code": "MEX",
+     "values": [
+      1738.48
+     ]
+    },
+    {
+     "code": "COL",
+     "values": [
+      1735.8
+     ]
+    },
+    {
+     "code": "SUI",
+     "values": [
+      1725.39
+     ]
+    },
+    {
+     "code": "GER",
+     "values": [
+      1717.52
+     ]
+    },
+    {
+     "code": "CRO",
+     "values": [
+      1714.74
+     ]
+    },
+    {
+     "code": "ITA",
+     "values": [
+      1713.04
+     ]
+    },
+    {
+     "code": "USA",
+     "values": [
+      1705.47
+     ]
+    },
+    {
+     "code": "JPN",
+     "values": [
+      1684.75
+     ]
+    },
+    {
+     "code": "SEN",
+     "values": [
+      1648.84
+     ]
+    },
+    {
+     "code": "NOR",
+     "values": [
+      1637.89
+     ]
+    },
+    {
+     "code": "URU",
+     "values": [
+      1635.54
+     ]
+    },
+    {
+     "code": "DEN",
+     "values": [
+      1619.62
+     ]
+    },
+    {
+     "code": "AUT",
+     "values": [
+      1600.66
+     ]
+    },
+    {
+     "code": "IRN",
+     "values": [
+      1597.31
+     ]
+    },
+    {
+     "code": "ECU",
+     "values": [
+      1587.07
+     ]
+    },
+    {
+     "code": "EGY",
+     "values": [
+      1585.86
+     ]
+    },
+    {
+     "code": "AUS",
+     "values": [
+      1580.52
+     ]
+    },
+    {
+     "code": "CAN",
+     "values": [
+      1575.31
+     ]
+    },
+    {
+     "code": "ALG",
+     "values": [
+      1574.77
+     ]
+    },
+    {
+     "code": "CIV",
+     "values": [
+      1569.32
+     ]
+    },
+    {
+     "code": "NGA",
+     "values": [
+      1567.97
+     ]
+    },
+    {
+     "code": "TUR",
+     "values": [
+      1563.54
+     ]
+    },
+    {
+     "code": "KOR",
+     "values": [
+      1562.49
+     ]
+    },
+    {
+     "code": "PAR",
+     "values": [
+      1552.3
+     ]
+    },
+    {
+     "code": "SWE",
+     "values": [
+      1543.8
+     ]
+    },
+    {
+     "code": "RUS",
+     "values": [
+      1537.45
+     ]
+    },
+    {
+     "code": "UKR",
+     "values": [
+      1535.27
+     ]
+    },
+    {
+     "code": "POL",
+     "values": [
+      1514.58
+     ]
+    },
+    {
+     "code": "HUN",
+     "values": [
+      1511.24
+     ]
+    },
+    {
+     "code": "WAL",
+     "values": [
+      1510.37
+     ]
+    },
+    {
+     "code": "COD",
+     "values": [
+      1506.37
+     ]
+    },
+    {
+     "code": "GRE",
+     "values": [
+      1498.71
+     ]
+    },
+    {
+     "code": "CMR",
+     "values": [
+      1485.3
+     ]
+    },
+    {
+     "code": "SCO",
+     "values": [
+      1483.57
+     ]
+    },
+    {
+     "code": "SRB",
+     "values": [
+      1482.24
+     ]
+    },
+    {
+     "code": "SVK",
+     "values": [
+      1477.34
+     ]
+    },
+    {
+     "code": "PAN",
+     "values": [
+      1476.97
+     ]
+    },
+    {
+     "code": "MLI",
+     "values": [
+      1474.14
+     ]
+    },
+    {
+     "code": "RSA",
+     "values": [
+      1468.88
+     ]
+    },
+    {
+     "code": "VEN",
+     "values": [
+      1465.87
+     ]
+    },
+    {
+     "code": "CHI",
+     "values": [
+      1458.97
+     ]
+    },
+    {
+     "code": "CZE",
+     "values": [
+      1457.12
+     ]
+    },
+    {
+     "code": "SVN",
+     "values": [
+      1452.48
+     ]
+    },
+    {
+     "code": "PER",
+     "values": [
+      1450.95
+     ]
+    },
+    {
+     "code": "CRC",
+     "values": [
+      1444.85
+     ]
+    },
+    {
+     "code": "KSA",
+     "values": [
+      1443.17
+     ]
+    },
+    {
+     "code": "IRL",
+     "values": [
+      1438.62
+     ]
+    },
+    {
+     "code": "BIH",
+     "values": [
+      1429.32
+     ]
+    },
+    {
+     "code": "ROU",
+     "values": [
+      1428.88
+     ]
+    },
+    {
+     "code": "UZB",
+     "values": [
+      1416.61
+     ]
+    },
+    {
+     "code": "QAT",
+     "values": [
+      1416.47
+     ]
+    },
+    {
+     "code": "TUN",
+     "values": [
+      1415.38
+     ]
+    },
+    {
+     "code": "BFA",
+     "values": [
+      1407.8
+     ]
+    },
+    {
+     "code": "IRQ",
+     "values": [
+      1400.91
+     ]
+    },
+    {
+     "code": "NIR",
+     "values": [
+      1383.86
+     ]
+    },
+    {
+     "code": "UAE",
+     "values": [
+      1376.95
+     ]
+    },
+    {
+     "code": "ALB",
+     "values": [
+      1375.78
+     ]
+    },
+    {
+     "code": "HON",
+     "values": [
+      1375.4
+     ]
+    },
+    {
+     "code": "CPV",
+     "values": [
+      1373.58
+     ]
+    },
+    {
+     "code": "JAM",
+     "values": [
+      1361.97
+     ]
+    },
+    {
+     "code": "GHA",
+     "values": [
+      1361.27
+     ]
+    },
+    {
+     "code": "MKD",
+     "values": [
+      1350.91
+     ]
+    },
+    {
+     "code": "JOR",
+     "values": [
+      1350.88
+     ]
+    },
+    {
+     "code": "ISL",
+     "values": [
+      1349.42
+     ]
+    },
+    {
+     "code": "GEO",
+     "values": [
+      1345.88
+     ]
+    },
+    {
+     "code": "FIN",
+     "values": [
+      1340.73
+     ]
+    },
+    {
+     "code": "KVX",
+     "values": [
+      1328.14
+     ]
+    },
+    {
+     "code": "ISR",
+     "values": [
+      1325.52
+     ]
+    },
+    {
+     "code": "BOL",
+     "values": [
+      1322.19
+     ]
+    },
+    {
+     "code": "MNE",
+     "values": [
+      1315.49
+     ]
+    },
+    {
+     "code": "CUW",
+     "values": [
+      1304.98
+     ]
+    },
+    {
+     "code": "OMA",
+     "values": [
+      1302.77
+     ]
+    },
+    {
+     "code": "GUI",
+     "values": [
+      1296.67
+     ]
+    },
+    {
+     "code": "ANG",
+     "values": [
+      1281.79
+     ]
+    },
+    {
+     "code": "HAI",
+     "values": [
+      1280.91
+     ]
+    },
+    {
+     "code": "GAB",
+     "values": [
+      1280.12
+     ]
+    },
+    {
+     "code": "SYR",
+     "values": [
+      1279.94
+     ]
+    },
+    {
+     "code": "UGA",
+     "values": [
+      1278.26
+     ]
+    },
+    {
+     "code": "NZL",
+     "values": [
+      1277.02
+     ]
+    },
+    {
+     "code": "BEN",
+     "values": [
+      1266.01
+     ]
+    },
+    {
+     "code": "BUL",
+     "values": [
+      1262.57
+     ]
+    },
+    {
+     "code": "ZAM",
+     "values": [
+      1260.61
+     ]
+    },
+    {
+     "code": "PLE",
+     "values": [
+      1253.75
+     ]
+    },
+    {
+     "code": "THA",
+     "values": [
+      1251.42
+     ]
+    },
+    {
+     "code": "BLR",
+     "values": [
+      1249.6
+     ]
+    },
+    {
+     "code": "GUA",
+     "values": [
+      1245.1
+     ]
+    },
+    {
+     "code": "CHN",
+     "values": [
+      1241.9
+     ]
+    },
+    {
+     "code": "BHR",
+     "values": [
+      1240.3
+     ]
+    },
+    {
+     "code": "MOZ",
+     "values": [
+      1238.23
+     ]
+    },
+    {
+     "code": "VIE",
+     "values": [
+      1231.29
+     ]
+    },
+    {
+     "code": "TJK",
+     "values": [
+      1218.88
+     ]
+    },
+    {
+     "code": "LUX",
+     "values": [
+      1218.8
+     ]
+    },
+    {
+     "code": "SLV",
+     "values": [
+      1212.4
+     ]
+    },
+    {
+     "code": "EQG",
+     "values": [
+      1200.39
+     ]
+    },
+    {
+     "code": "KGZ",
+     "values": [
+      1199.73
+     ]
+    },
+    {
+     "code": "TRI",
+     "values": [
+      1198.85
+     ]
+    },
+    {
+     "code": "MAD",
+     "values": [
+      1197.24
+     ]
+    },
+    {
+     "code": "COM",
+     "values": [
+      1192.28
+     ]
+    },
+    {
+     "code": "ARM",
+     "values": [
+      1183.26
+     ]
+    },
+    {
+     "code": "GAM",
+     "values": [
+      1182.64
+     ]
+    },
+    {
+     "code": "MTN",
+     "values": [
+      1176.05
+     ]
+    },
+    {
+     "code": "NIG",
+     "values": [
+      1172.93
+     ]
+    },
+    {
+     "code": "LBN",
+     "values": [
+      1170.3
+     ]
+    },
+    {
+     "code": "LBY",
+     "values": [
+      1168.89
+     ]
+    },
+    {
+     "code": "KEN",
+     "values": [
+      1168.67
+     ]
+    },
+    {
+     "code": "TAN",
+     "values": [
+      1166.82
+     ]
+    },
+    {
+     "code": "IDN",
+     "values": [
+      1166.5
+     ]
+    },
+    {
+     "code": "KAZ",
+     "values": [
+      1166.26
+     ]
+    },
+    {
+     "code": "SDN",
+     "values": [
+      1156.74
+     ]
+    },
+    {
+     "code": "RWA",
+     "values": [
+      1156.16
+     ]
+    },
+    {
+     "code": "TOG",
+     "values": [
+      1153.04
+     ]
+    },
+    {
+     "code": "PRK",
+     "values": [
+      1151.05
+     ]
+    },
+    {
+     "code": "EST",
+     "values": [
+      1147.12
+     ]
+    },
+    {
+     "code": "NAM",
+     "values": [
+      1146.48
+     ]
+    },
+    {
+     "code": "GNB",
+     "values": [
+      1144.03
+     ]
+    },
+    {
+     "code": "CYP",
+     "values": [
+      1142.43
+     ]
+    },
+    {
+     "code": "FRO",
+     "values": [
+      1140.1
+     ]
+    },
+    {
+     "code": "AZE",
+     "values": [
+      1138.96
+     ]
+    },
+    {
+     "code": "SUR",
+     "values": [
+      1138.46
+     ]
+    },
+    {
+     "code": "ZIM",
+     "values": [
+      1128.05
+     ]
+    },
+    {
+     "code": "SLE",
+     "values": [
+      1123.2
+     ]
+    },
+    {
+     "code": "MWI",
+     "values": [
+      1121.84
+     ]
+    },
+    {
+     "code": "CGO",
+     "values": [
+      1102.46
+     ]
+    },
+    {
+     "code": "MAS",
+     "values": [
+      1102.09
+     ]
+    },
+    {
+     "code": "KUW",
+     "values": [
+      1098.64
+     ]
+    },
+    {
+     "code": "DOM",
+     "values": [
+      1096.58
+     ]
+    },
+    {
+     "code": "PHI",
+     "values": [
+      1095.85
+     ]
+    },
+    {
+     "code": "NCA",
+     "values": [
+      1090.8
+     ]
+    },
+    {
+     "code": "IND",
+     "values": [
+      1086.43
+     ]
+    },
+    {
+     "code": "TKM",
+     "values": [
+      1078.65
+     ]
+    },
+    {
+     "code": "BDI",
+     "values": [
+      1076.75
+     ]
+    },
+    {
+     "code": "BOT",
+     "values": [
+      1073.85
+     ]
+    },
+    {
+     "code": "GUY",
+     "values": [
+      1071.38
+     ]
+    },
+    {
+     "code": "LVA",
+     "values": [
+      1069.33
+     ]
+    },
+    {
+     "code": "YEM",
+     "values": [
+      1067.53
+     ]
+    },
+    {
+     "code": "CTA",
+     "values": [
+      1065.15
+     ]
+    },
+    {
+     "code": "LBR",
+     "values": [
+      1064.58
+     ]
+    },
+    {
+     "code": "ETH",
+     "values": [
+      1064.46
+     ]
+    },
+    {
+     "code": "LTU",
+     "values": [
+      1059.28
+     ]
+    },
+    {
+     "code": "SIN",
+     "values": [
+      1058.95
+     ]
+    },
+    {
+     "code": "LES",
+     "values": [
+      1053.09
+     ]
+    },
+    {
+     "code": "SKN",
+     "values": [
+      1041.42
+     ]
+    },
+    {
+     "code": "SOL",
+     "values": [
+      1035.95
+     ]
+    },
+    {
+     "code": "HKG",
+     "values": [
+      1035.23
+     ]
+    },
+    {
+     "code": "FIJ",
+     "values": [
+      1033.44
+     ]
+    },
+    {
+     "code": "PUR",
+     "values": [
+      1032.97
+     ]
+    },
+    {
+     "code": "NCL",
+     "values": [
+      1026.01
+     ]
+    },
+    {
+     "code": "TAH",
+     "values": [
+      1016.32
+     ]
+    },
+    {
+     "code": "MDA",
+     "values": [
+      1015.57
+     ]
+    },
+    {
+     "code": "MYA",
+     "values": [
+      1008.08
+     ]
+    },
+    {
+     "code": "MLT",
+     "values": [
+      1006.8
+     ]
+    },
+    {
+     "code": "VAN",
+     "values": [
+      1005.9
+     ]
+    },
+    {
+     "code": "ATG",
+     "values": [
+      992.54
+     ]
+    },
+    {
+     "code": "CUB",
+     "values": [
+      990.46
+     ]
+    },
+    {
+     "code": "SWZ",
+     "values": [
+      979.01
+     ]
+    },
+    {
+     "code": "LCA",
+     "values": [
+      975.85
+     ]
+    },
+    {
+     "code": "VIN",
+     "values": [
+      974.89
+     ]
+    },
+    {
+     "code": "PNG",
+     "values": [
+      969.14
+     ]
+    },
+    {
+     "code": "AFG",
+     "values": [
+      968.07
+     ]
+    },
+    {
+     "code": "GRN",
+     "values": [
+      967.71
+     ]
+    },
+    {
+     "code": "SSD",
+     "values": [
+      959.91
+     ]
+    },
+    {
+     "code": "BER",
+     "values": [
+      951.28
+     ]
+    },
+    {
+     "code": "MSR",
+     "values": [
+      939.13
+     ]
+    },
+    {
+     "code": "MDV",
+     "values": [
+      935.93
+     ]
+    },
+    {
+     "code": "BRB",
+     "values": [
+      934.52
+     ]
+    },
+    {
+     "code": "AND",
+     "values": [
+      927.53
+     ]
+    },
+    {
+     "code": "TPE",
+     "values": [
+      923.78
+     ]
+    },
+    {
+     "code": "CAM",
+     "values": [
+      920.83
+     ]
+    },
+    {
+     "code": "NEP",
+     "values": [
+      914.54
+     ]
+    },
+    {
+     "code": "MRI",
+     "values": [
+      906.24
+     ]
+    },
+    {
+     "code": "BLZ",
+     "values": [
+      900.38
+     ]
+    },
+    {
+     "code": "CHA",
+     "values": [
+      896.85
+     ]
+    },
+    {
+     "code": "BAN",
+     "values": [
+      893.46
+     ]
+    },
+    {
+     "code": "ERI",
+     "values": [
+      890.97
+     ]
+    },
+    {
+     "code": "SRI",
+     "values": [
+      890.64
+     ]
+    },
+    {
+     "code": "ARU",
+     "values": [
+      889.53
+     ]
+    },
+    {
+     "code": "DMA",
+     "values": [
+      884.58
+     ]
+    },
+    {
+     "code": "COK",
+     "values": [
+      880.25
+     ]
+    },
+    {
+     "code": "LAO",
+     "values": [
+      880.17
+     ]
+    },
+    {
+     "code": "SAM",
+     "values": [
+      876.41
+     ]
+    },
+    {
+     "code": "MNG",
+     "values": [
+      874.47
+     ]
+    },
+    {
+     "code": "ASA",
+     "values": [
+      871.61
+     ]
+    },
+    {
+     "code": "BHU",
+     "values": [
+      870.81
+     ]
+    },
+    {
+     "code": "MAC",
+     "values": [
+      858.03
+     ]
+    },
+    {
+     "code": "STP",
+     "values": [
+      855.1
+     ]
+    },
+    {
+     "code": "DJI",
+     "values": [
+      853.58
+     ]
+    },
+    {
+     "code": "BRU",
+     "values": [
+      849.56
+     ]
+    },
+    {
+     "code": "PAK",
+     "values": [
+      839.03
+     ]
+    },
+    {
+     "code": "CAY",
+     "values": [
+      836.15
+     ]
+    },
+    {
+     "code": "TGA",
+     "values": [
+      835.64
+     ]
+    },
+    {
+     "code": "SOM",
+     "values": [
+      832.14
+     ]
+    },
+    {
+     "code": "GIB",
+     "values": [
+      829.49
+     ]
+    },
+    {
+     "code": "TLS",
+     "values": [
+      823.16
+     ]
+    },
+    {
+     "code": "GUM",
+     "values": [
+      819.54
+     ]
+    },
+    {
+     "code": "TCA",
+     "values": [
+      806.26
+     ]
+    },
+    {
+     "code": "SEY",
+     "values": [
+      795.63
+     ]
+    },
+    {
+     "code": "VIR",
+     "values": [
+      794.75
+     ]
+    },
+    {
+     "code": "LIE",
+     "values": [
+      790.18
+     ]
+    },
+    {
+     "code": "BAH",
+     "values": [
+      771.83
+     ]
+    },
+    {
+     "code": "VGB",
+     "values": [
+      752.75
+     ]
+    },
+    {
+     "code": "AIA",
+     "values": [
+      736.67
+     ]
+    },
+    {
+     "code": "SMR",
+     "values": [
+      715.93
+     ]
+    }
+   ],
+   "verify": [
+    "that knockout-round losses at final tournaments take no points away",
+    "the official release of 7 October 2026 (inside.fifa.com); the next is due 18 November 2026"
+   ]
+  }
+ ],
+ "competitions": [
+  {
+   "id": "wc",
+   "name": "FIFA World Cup",
+   "short": "World Cup",
+   "kind": "national_team",
+   "edition": "2030",
+   "entry": {
+    "rows": [],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "The whole field comes through the confederations' qualifying and the play-off tournament",
+     "Hosts: Spain, Portugal and Morocco, with one match each in Uruguay, Argentina and Paraguay"
+    ]
+   },
+   "stages": [
+    {
+     "id": "wc-ipo",
+     "name": "Play-off tournament",
+     "kind": "knockout",
+     "clubs": 6,
+     "advance": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "wc-gs",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-03-24"
+     ],
+     "notes": [
+      "The two best-ranked teams go straight to the two finals; the other four play semi-finals"
+     ],
+     "verify": []
+    },
+    {
+     "id": "wc-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 48,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 12,
+     "meetings": 1,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "confederations_apart"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "wc-r32",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "best": 8,
+       "to": "wc-r32",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-06-13",
+      "2030-06-18",
+      "2030-06-23"
+     ],
+     "notes": [
+      "Pots by the FIFA ranking, the hosts in pot 1"
+     ],
+     "verify": [
+      "the 2030 tiebreakers (these are 2026's)"
+     ]
+    },
+    {
+     "id": "wc-r32",
+     "name": "Round of 32",
+     "kind": "knockout",
+     "clubs": 32,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "wc-r16",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-06-28"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "wc-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "wc-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-07-03"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "wc-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "wc-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-07-08"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "wc-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "wc-final",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "wc-third",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2030-07-13"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "wc-third",
+     "name": "Third place",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2030-07-20"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "wc-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2030-07-21"
+     ],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "the 2030 places per confederation (FIFA hasn't announced them; these are 2026's, and CONCACAF says it has 6 + 1 play-off)",
+    "whether the six hosts qualify automatically",
+    "the dates (June–July 2030)",
+    "June-July 2030 is the calendar's window; the match days in between are spread over it",
+    "The three hosts really qualify automatically; here they play their confederation's qualifying like everyone else"
+   ]
+  },
+  {
+   "id": "cwc",
+   "name": "FIFA Club World Cup",
+   "short": "Club World Cup",
+   "kind": "club",
+   "edition": "2029",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [
+       "UEFA"
+      ],
+      "places": [
+       {
+        "slot": "Champions League winners 2026–2029",
+        "stage": "cwc-gs",
+        "count": 4
+       },
+       {
+        "slot": "ranking",
+        "stage": "cwc-gs",
+        "count": 8
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CONMEBOL"
+      ],
+      "places": [
+       {
+        "slot": "Libertadores winners 2026–2029",
+        "stage": "cwc-gs",
+        "count": 4
+       },
+       {
+        "slot": "ranking",
+        "stage": "cwc-gs",
+        "count": 2
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "AFC"
+      ],
+      "places": [
+       {
+        "slot": "winners and ranking",
+        "stage": "cwc-gs",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CAF"
+      ],
+      "places": [
+       {
+        "slot": "winners and ranking",
+        "stage": "cwc-gs",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "CONCACAF"
+      ],
+      "places": [
+       {
+        "slot": "Champions Cup winners 2025–2028",
+        "stage": "cwc-gs",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "OFC"
+      ],
+      "places": [
+       {
+        "slot": "winner or ranking",
+        "stage": "cwc-gs",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [
+       "HOST"
+      ],
+      "places": [
+       {
+        "slot": "host club",
+        "stage": "cwc-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "As in 2025: at most 2 clubs per country, unless more are champions"
+    ]
+   },
+   "stages": [
+    {
+     "id": "cwc-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 8,
+     "meetings": 1,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "h2h_points",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "confederations_apart",
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "cwc-r16",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cwc-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cwc-qf",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cwc-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cwc-sf",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cwc-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cwc-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cwc-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "the 2029 format and host (reports of 48 clubs)",
+    "the tiebreakers (these are 2025's, roughly)"
+   ]
+  },
+  {
+   "id": "ic",
+   "name": "FIFA Intercontinental Cup",
+   "short": "Intercontinental",
+   "kind": "club",
+   "edition": "2026",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [
+       "OFC"
+      ],
+      "places": [
+       {
+        "slot": "OFC Champions League winner",
+        "stage": "ic-r1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "afc/acle",
+      "place": "winner",
+      "stage": "ic-r1",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "caf/cl",
+      "place": "winner",
+      "stage": "ic-aap",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "conmebol/lib",
+      "place": "winner",
+      "stage": "ic-derby",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "concacaf/ccc",
+      "place": "winner",
+      "stage": "ic-derby",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "uefa/ucl",
+      "place": "winner",
+      "stage": "ic-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": []
+   },
+   "stages": [
+    {
+     "id": "ic-r1",
+     "name": "First round",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ic-aap",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": [
+      "date and venue"
+     ]
+    },
+    {
+     "id": "ic-aap",
+     "name": "African–Asian–Pacific Cup",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ic-challenger",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": [
+      "date and venue"
+     ]
+    },
+    {
+     "id": "ic-derby",
+     "name": "Derby of the Americas",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ic-challenger",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-12-09"
+     ],
+     "venue": "Jassim bin Hamad Stadium, Al Rayyan",
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ic-challenger",
+     "name": "Challenger Cup",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ic-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-12-12"
+     ],
+     "venue": "Qatar",
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ic-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2026-12-16"
+     ],
+     "venue": "Ahmad bin Ali Stadium, Al Rayyan",
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "national teams aren't in the database yet",
+  "the confederations' own national team cups (EURO, AFCON, Asian Cup, Gold Cup, Copa América, Nations Leagues) and World Cup qualifiers aren't set up yet"
+ ]
+}

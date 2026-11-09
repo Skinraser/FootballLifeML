@@ -1,0 +1,861 @@
+{
+  "country": 76,
+  "name": "Morocco",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: Botola Pro has had 16 clubs every season of the last several (2021-22 to 2026-27); Botola Pro 2 likewise 16 (Wikipedia Botola Pro 2 article: 16 clubs, 2-3 relegations a season with no size change). Both 2026-27 line-ups are full, so no fill-ins.",
+    "Botola Pro 2026-27: the 16 clubs (soccer365 2026/2027 table, Wikipedia 2026-27 Botola Pro, LNFP club list) are exactly the database's 16 'Moroccan Premier Division' clubs (UTS Rabat = US Touarga [8953], KACM = KAC Marrakech, RCA Zemamra = Renaissance Zemamra). Nothing in, nothing out.",
+    "Botola Pro 2 2026-27 (soccer365, Wikipedia 2026-27 Botola Pro 2, LNFP club list): 14 database clubs stay, Ittihad Khemisset and Olympique Club Khouribga come up from the National Amateur and are new to the database (the earlier note that the database had them as 'IZ Khemisset'/'OC Khouribga' was wrong: no such clubs exist in the database). Raja Club de Béni Mellal and RAC Casablanca were relegated to the National Amateur (not in the database). US Bejaad = 'Union Sportive de Bejaad' [8565] (soccer365 'Беджаад', Wikipedia 'US Boujaad').",
+    "OC Khouribga squad (24): soccer365's current squad page; 16 of them are also in GlobalSportsArchive's 2026/27 Botola 2 squad. GlobalSportsArchive lists 22 more names (Hamza Smouni, Zakaria Al Ayoud, Najib Koumya, Omar Tahaloucht, Oussama Laghrib, Abdellah Benali, Oussama Mezkouri, Abdelilah Amimi, Mehdi Ijjay, Hakim Tahouri, Oualid Bahi, Salah Damine, Yassine Tayeb, Said Grada, Youssef Sektioui, Radwan Touami, Mohamed Lahlali, Ayoub Kaadaoui, Ayoub Tallib Rabbih, Mustapha El Youssfi, Nabil Bouizi, Reda Mountahi); many are 35-39 and look like players carried over from earlier seasons, so they were left out as unconfirmed. Positions are soccer365's broad groups (defender as CB, midfielder as CMF, forward as CF).",
+    "OC Khouribga approximate birth years: Chams Eddine Tadili 1995 and Youssef Oubouzid 1995 (no date or age published; squad's typical year), Anwar Satila 2003, Zakaria Essafi 2000, Mohamed Hamza Hajjar 1998, Saad Al Mir 2001 (soccer365 shows 1 January dates or none, which look like placeholders; years from the stated ages). The database has a Zakaria Essafi 2000-08-05, a Mohamed Hamza Hajjar 1998-07-06 and a Saad El Mir 2001-07-24 (at RAC Casablanca); no source confirms they are the same people, so their dates were not used and duplicates may appear on import.",
+    "Players moving in from other clubs of the database (same name and birth date): Anas Ouerdani (from Stade Marocain), Mohamed Akid (from JS Soualem), Adnan Mourchidi (from JS Massira; soccer365 spells him Adnane), Hamza Asrir, Richmond Antwi and Kwame Opoku (database has them at clubs abroad).",
+    "Ittihad Khemisset squad is thin (5): no current squad is published anywhere reachable (soccer365 and GlobalSportsArchive have only 0-2 names, Transfermarkt not scraped, Sofascore/FotMob/zerozero blocked). Players: BeSoccer's 2026-27 squad (Oussama Al Aiz, Hamza Kalai, Ahmed Chentouf, with dates) and GlobalSportsArchive's 2026/27 squad (Fru Anye ~1995 and Anouar Azizi ~1993, years from stated ages). The database has an Anouar Azizi 1993-05-28 at Kénitra AC and a free-agent Hamza Kalai 1994-01-01 (approximate); neither is confirmed to be the same person. Ahmed Chentouf's BeSoccer date matches the database's player at IR Tanger, so he is moved. Re-run with web search to complete this squad.",
+    "Squad top-ups: Club Jeunesse Ben Guerir +1 (Hamid Boukhriss, soccer365 and GlobalSportsArchive); still 9. GlobalSportsArchive also lists Jesús Mansogo (Equatorial Guinea, 29), very likely the database's Jesús Nguema 1997-08-10 already at the club, so he was not added. US Bejaad +1 (Ahmed Aboulfath 1997-08-01, BeSoccer, moved from US Touarga); still 8. Stade Marocain: no new current players found (BeSoccer and soccer365 only list Ayoub Chabboud, Zakaria Driouech and Issam Erraki, whom the database has); it drops to 10 with Anas Ouerdani moving to Khouribga. These three clubs remain under 16; no reachable source publishes their 2026-27 squads.",
+    "2026-10-27: at the user's request, 37 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players.",
+    "2026-10-27: 1 more generated players for clubs still under 16 after applying."
+  ],
+  "leagues": [
+    {
+      "league": "Moroccan Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/660/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Botola_Pro",
+        "https://www.lnfp.ma/"
+      ],
+      "line_up": [
+        {
+          "club": "AS Forces Armées Royales",
+          "db_id": 7759
+        },
+        {
+          "club": "Amal Tiznit",
+          "db_id": 8087
+        },
+        {
+          "club": "Club Omnisport de Meknès",
+          "db_id": 8773
+        },
+        {
+          "club": "Difaa Hassani Jadidi",
+          "db_id": 7757
+        },
+        {
+          "club": "Fath Union Sport Rabat",
+          "db_id": 8767
+        },
+        {
+          "club": "HUS Agadir",
+          "db_id": 8769
+        },
+        {
+          "club": "Ittihad Riadi de Tanger",
+          "db_id": 8780
+        },
+        {
+          "club": "KAC Marrakech",
+          "db_id": 7997
+        },
+        {
+          "club": "MA Tétouan",
+          "db_id": 8778
+        },
+        {
+          "club": "MAS Fès",
+          "db_id": 8768
+        },
+        {
+          "club": "RS Berkane",
+          "db_id": 7780
+        },
+        {
+          "club": "Raja Club Athletic",
+          "db_id": 7793
+        },
+        {
+          "club": "Renaissance Zemamra",
+          "db_id": 8271
+        },
+        {
+          "club": "US Touarga",
+          "db_id": 8953
+        },
+        {
+          "club": "Widad Sportive Témara",
+          "db_id": 8093
+        },
+        {
+          "club": "Wydad Athletic Club",
+          "db_id": 7753
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Moroccan First Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/661/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Botola_Pro_2",
+        "https://www.lnfp.ma/"
+      ],
+      "line_up": [
+        {
+          "club": "Chabab Atlas Khénifra",
+          "db_id": 7864
+        },
+        {
+          "club": "Club Jeunesse Ben Guerir",
+          "db_id": 8089
+        },
+        {
+          "club": "JS Massira",
+          "db_id": 8777
+        },
+        {
+          "club": "JS Soualem",
+          "db_id": 8091
+        },
+        {
+          "club": "Kénitra Athletic Club",
+          "db_id": 8919
+        },
+        {
+          "club": "Mouloudia Club d'Oujda",
+          "db_id": 8933
+        },
+        {
+          "club": "Olympique Club de Safi",
+          "db_id": 8952
+        },
+        {
+          "club": "Olympique Dcheira",
+          "db_id": 8092
+        },
+        {
+          "club": "SC Chabab Mohammedia",
+          "db_id": 8774
+        },
+        {
+          "club": "Stade Marocain",
+          "db_id": 8779
+        },
+        {
+          "club": "USM Oujda",
+          "db_id": 7865
+        },
+        {
+          "club": "Union Sportive de Bejaad",
+          "db_id": 8565
+        },
+        {
+          "club": "Wydad Fès",
+          "db_id": 7833
+        },
+        {
+          "club": "Yacoub Mansour",
+          "db_id": 8462
+        },
+        {
+          "club": "Ittihad Zemmouri de Khémisset",
+          "db_id": null,
+          "from": "National Amateur (not in the database)"
+        },
+        {
+          "club": "Olympique Club de Khouribga",
+          "db_id": null,
+          "from": "National Amateur (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "RAC Casablanca",
+          "db_id": 8775,
+          "to_league": null,
+          "why": "relegated to the National Amateur after 2025-26 (not in the database)"
+        },
+        {
+          "club": "Raja Club de Béni Mellal",
+          "db_id": 8776,
+          "to_league": null,
+          "why": "relegated to the National Amateur after 2025-26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Ittihad Zemmouri de Khémisset",
+          "short_name": "IZ Khémisset",
+          "sources": [
+            "https://soccer365.ru/clubs/8876/",
+            "https://www.besoccer.com/team/squad/ittihad-khemisset",
+            "https://globalsportsarchive.com/en/soccer/team/iz-khemisset/16632/squad"
+          ],
+          "players": [
+            {
+              "name": "Fru Anye",
+              "birth_date": "1995",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/fru-anye/99118/"
+              ]
+            },
+            {
+              "name": "Oussama Al Aiz",
+              "birth_date": "2001-01-26",
+              "nationality": "Morocco",
+              "position": "CB",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/o-al-aiz-986626"
+              ]
+            },
+            {
+              "name": "Hamza Kalai",
+              "birth_date": "1993-12-31",
+              "nationality": "Morocco",
+              "position": "DMF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/h-kalai-475858"
+              ]
+            },
+            {
+              "name": "Ahmed Chentouf",
+              "birth_date": "1996-12-05",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://www.besoccer.com/player/a-chentouf-356815"
+              ]
+            },
+            {
+              "name": "Anouar Azizi",
+              "birth_date": "1993",
+              "nationality": "Morocco",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/anouar-azizi/79949/"
+              ]
+            },
+            {
+              "name": "Bilal Hariri",
+              "birth_date": "2001",
+              "nationality": "Morocco",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "El Gaadaoui",
+              "birth_date": "1996",
+              "nationality": "Morocco",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Idrysy",
+              "birth_date": "2002",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Naoufal Saïss",
+              "birth_date": "2004",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salah Akhazzane",
+              "birth_date": "2006",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elyes Ghatas",
+              "birth_date": "1994",
+              "nationality": "Morocco",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamza Ouad",
+              "birth_date": "1997",
+              "nationality": "Morocco",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adam Moukhliss",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Othman Ayari",
+              "birth_date": "2006",
+              "nationality": "Morocco",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adam Doghmi",
+              "birth_date": "2006",
+              "nationality": "Morocco",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdellah Bouriga",
+              "birth_date": "1995",
+              "nationality": "Morocco",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aymen Bakali",
+              "birth_date": "1996",
+              "nationality": "Morocco",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Solaymane Jr",
+              "birth_date": "2004",
+              "nationality": "Morocco",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mehdi Aina",
+              "birth_date": "1994",
+              "nationality": "Morocco",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aymane Lahyane",
+              "birth_date": "1993",
+              "nationality": "Morocco",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Boukriss",
+              "birth_date": "2001",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charaf Zakaria",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Olympique Club de Khouribga",
+          "short_name": "OC Khouribga",
+          "sources": [
+            "https://soccer365.ru/clubs/7796/",
+            "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+          ],
+          "players": [
+            {
+              "name": "Chams Eddine Tadili",
+              "birth_date": "1995",
+              "nationality": "Morocco",
+              "position": "GK",
+              "sources": [
+                "https://soccer365.ru/players/2504261/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Akid",
+              "birth_date": "1992-09-04",
+              "nationality": "Morocco",
+              "position": "GK",
+              "height": 180,
+              "sources": [
+                "https://soccer365.ru/players/2219359/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Najib El Mouatani",
+              "birth_date": "1994-08-13",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://soccer365.ru/players/2218984/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Youssef Oggadi",
+              "birth_date": "1988-12-28",
+              "nationality": "Morocco",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://soccer365.ru/players/2218988/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Anwar Satila",
+              "birth_date": "2003",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://soccer365.ru/players/2441856/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Cheick Amal Gnoumou",
+              "birth_date": "2002-07-23",
+              "nationality": "Burkina Faso",
+              "position": "CB",
+              "sources": [
+                "https://soccer365.ru/players/2470957/"
+              ]
+            },
+            {
+              "name": "Adnan Mourchidi",
+              "birth_date": "1991-10-20",
+              "nationality": "Morocco",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://soccer365.ru/players/2362677/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Aimen El Aouani",
+              "birth_date": "2000-02-02",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2438164/"
+              ]
+            },
+            {
+              "name": "Zakaria Essafi",
+              "birth_date": "2000",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2455703/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Hamza Hajjar",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2356034/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Hamza Asrir",
+              "birth_date": "1993-05-12",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2355377/"
+              ]
+            },
+            {
+              "name": "Amine Louani",
+              "birth_date": "1995-01-10",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2227667/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Abderrahim Errais",
+              "birth_date": "1998-01-26",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://soccer365.ru/players/2411705/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Oussama Chouaibi",
+              "birth_date": "1993-12-29",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "height": 171,
+              "sources": [
+                "https://soccer365.ru/players/2399878/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Anwar Kebbass",
+              "birth_date": "1999-05-02",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2469801/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Yassine Abdelali",
+              "birth_date": "1998-07-13",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://soccer365.ru/players/2250574/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Nilmar Treika Mondesir Blé",
+              "birth_date": "1992-02-26",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2214930/"
+              ]
+            },
+            {
+              "name": "Youssef Oubouzid",
+              "birth_date": "1995",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2459742/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Anas Ouerdani",
+              "birth_date": "1994-09-07",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2455702/"
+              ]
+            },
+            {
+              "name": "Saad Al Mir",
+              "birth_date": "2001",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/players/2431152/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Richmond Antwi",
+              "birth_date": "2000-08-07",
+              "nationality": "Ghana",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://soccer365.ru/players/2451200/"
+              ]
+            },
+            {
+              "name": "Hamza El Fatouaki",
+              "birth_date": "1995-06-27",
+              "nationality": "Morocco",
+              "position": "CF",
+              "sources": [
+                "https://soccer365.ru/players/2431155/",
+                "https://globalsportsarchive.com/en/soccer/team/oc-khouribga/16630/squad"
+              ]
+            },
+            {
+              "name": "Kwame Opoku",
+              "birth_date": "1999-05-08",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://soccer365.ru/players/2398245/"
+              ]
+            },
+            {
+              "name": "Abdul Razak Feston",
+              "birth_date": "1991-09-05",
+              "nationality": "Burundi",
+              "position": "CF",
+              "sources": [
+                "https://soccer365.ru/players/2288485/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Club Jeunesse Ben Guerir",
+          "sources": [
+            "https://soccer365.ru/clubs/13206/",
+            "https://globalsportsarchive.com/en/soccer/team/cj-ben-guerir/44759/squad"
+          ],
+          "players": [
+            {
+              "name": "Hamid Boukhriss",
+              "birth_date": "1992-03-23",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "height": 186,
+              "sources": [
+                "https://soccer365.ru/players/2361309/",
+                "https://globalsportsarchive.com/en/soccer/athlete/hamid-boukhriss/370967/"
+              ]
+            },
+            {
+              "name": "Karim Othmane",
+              "birth_date": "1994",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marwane Faris",
+              "birth_date": "2005",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Azenked",
+              "birth_date": "2004",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayman Kerzazi",
+              "birth_date": "1993",
+              "nationality": "Morocco",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayoub Fahli",
+              "birth_date": "2002",
+              "nationality": "Morocco",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bilal Sayaih",
+              "birth_date": "2000",
+              "nationality": "Morocco",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "El Zila",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Union Sportive de Bejaad",
+          "sources": [
+            "https://www.besoccer.com/team/squad/us-boujaad"
+          ],
+          "players": [
+            {
+              "name": "Ahmed Aboulfath",
+              "birth_date": "1997-08-01",
+              "nationality": "Morocco",
+              "position": "RWF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/ahmed-aboulfath-3725510"
+              ]
+            },
+            {
+              "name": "Youness Alouan",
+              "birth_date": "2006",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdou Babassa",
+              "birth_date": "2000",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rabie Zamrat",
+              "birth_date": "2002",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abderrahman Ninir",
+              "birth_date": "2005",
+              "nationality": "Morocco",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Faraji Benjdida",
+              "birth_date": "1996",
+              "nationality": "Morocco",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Bourabia",
+              "birth_date": "1997",
+              "nationality": "Morocco",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Soufiane Qasmi",
+              "birth_date": "2005",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tarik Ghazzani",
+              "birth_date": "1995",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Stade Marocain",
+          "sources": [],
+          "players": [
+            {
+              "name": "Youness Aoufi",
+              "birth_date": "2002",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Othmane Ed-Dyb",
+              "birth_date": "1999",
+              "nationality": "Morocco",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Issam Fatine",
+              "birth_date": "2005",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mimoun Najeh",
+              "birth_date": "1993",
+              "nationality": "Morocco",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mouad Benchaoui",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Union Sportive de Bejaad",
+          "sources": [],
+          "players": [
+            {
+              "name": "Smaïl Moutouali",
+              "birth_date": "1997",
+              "nationality": "Morocco",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

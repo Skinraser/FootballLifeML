@@ -1,0 +1,177 @@
+{
+  "country": 8,
+  "name": "Hong Kong",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "hkg-1",
+      "name": "Hong Kong Premier League",
+      "source": [
+        "Hong Kong Premier League"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-12",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "relegation to the Hong Kong First Division is licence-dependent and that division is not in the data, so the Premier League is the bottom of the pyramid here",
+        "with 11 clubs the league plays 20 matches; match days are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "hkg-ss",
+      "name": "Hong Kong Senior Shield",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2026-09-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-11-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-12-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "hkg-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "with 11 clubs the Senior Shield plays a preliminary round and then the quarter-finals; modelled as a first round with byes followed by the quarter-finals",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "hkg-fa",
+      "name": "Hong Kong FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2027-02-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "hkg-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the FA Cup is played at the end of the season by the Premier League clubs; modelled as a first round with byes followed by the quarter-finals",
+        "all round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Sapling Cup",
+      "reason": "The Sapling Cup is an under-22 development competition played in groups by the Premier League clubs' young sides; it is not a senior knockout cup and its group format is not expressible here."
+    }
+  ]
+}

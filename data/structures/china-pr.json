@@ -1,0 +1,223 @@
+{
+  "country": 7,
+  "name": "China PR",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-03-15"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Chinese football runs on the calendar year; the 2026 season is over by October 2026, so this describes the 2027 season",
+      "registration windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "chn-1",
+      "name": "Chinese Super League",
+      "source": [
+        "Chinese Super League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-27",
+        "last": "2027-11-27"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "chn-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "bottom two relegated, no relegation play-off in the current format",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "chn-2",
+      "name": "Chinese National First Division",
+      "source": [
+        "Chinese National First Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-11-20"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "chn-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "China League Two (level 3) is not in the data, so League One is the bottom of the pyramid and relegates nobody",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "chi-fa",
+      "name": "Chinese FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "chn-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "chn-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also has amateur and League Two clubs in earlier rounds; they are not in the data",
+        "round dates approximate; single-leg semi-finals and final are an approximation"
+      ]
+    },
+    {
+      "id": "chi-sc",
+      "name": "Chinese FA Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "chn-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "chi-fa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "chn-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate (played just before the league season)"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

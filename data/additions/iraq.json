@@ -1,0 +1,106 @@
+{
+  "country": 12,
+  "name": "Iraq",
+  "researched": "2026-10-27",
+  "notes": [
+    "Iraq Stars League 2026-27: 20 clubs (20 in 2023-24, 2024-25, 2025-26 and 2026-27; the IFA plans to cut it to 18 from 2027-28 by relegating four this season, which doesn't change this season). The line-up is exactly the database's: Al-Jolan (the database's 'Golan SC'), Ghaz Al-Shamal and Karbala were promoted; Amanat Baghdad, Al-Najaf and Al-Qasim relegated to the Premier Division, which the database no longer has. Checked against soccer365 (20 clubs incl. Al-Jolan) and Wikipedia.",
+    "No Stars League club has fewer than 16 players, so no squads were added.",
+    "The Iraqi Premier Division League (level 2) was removed from the database, so it isn't covered here."
+  ],
+  "leagues": [
+    {
+      "league": "Iraqi Stars League",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://soccer365.ru/competitions/623/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Iraq_Stars_League"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Gharraf Sport Club",
+          "db_id": 9722
+        },
+        {
+          "club": "Al-Kahrabaa",
+          "db_id": 9168
+        },
+        {
+          "club": "Al-Karkh",
+          "db_id": 9282
+        },
+        {
+          "club": "Al-Karma Sports Club",
+          "db_id": 9700
+        },
+        {
+          "club": "Al-Mina'a Sports Club",
+          "db_id": 10077
+        },
+        {
+          "club": "Al-Naft Sports Club",
+          "db_id": 10080
+        },
+        {
+          "club": "Al-Quwa Al-Jawiya",
+          "db_id": 9150
+        },
+        {
+          "club": "Al-Shorta Sports Club",
+          "db_id": 9142
+        },
+        {
+          "club": "Al-Talaba Sports Club",
+          "db_id": 9283
+        },
+        {
+          "club": "Al-Zawra'a Sports Club",
+          "db_id": 9281
+        },
+        {
+          "club": "Diyala Sports Club",
+          "db_id": 10054
+        },
+        {
+          "club": "Duhok Sport Club",
+          "db_id": 9302
+        },
+        {
+          "club": "Erbil Sport Club",
+          "db_id": 9303
+        },
+        {
+          "club": "Gaz Al-Shamal SC",
+          "db_id": 9936
+        },
+        {
+          "club": "Golan SC",
+          "db_id": 10296
+        },
+        {
+          "club": "Karbala Sports Club",
+          "db_id": 10055
+        },
+        {
+          "club": "Mosul Sport Club",
+          "db_id": 9373
+        },
+        {
+          "club": "Naft Missan Sports Club",
+          "db_id": 9894
+        },
+        {
+          "club": "Newroz Sports Club",
+          "db_id": 9914
+        },
+        {
+          "club": "Zakho Sport Club",
+          "db_id": 9372
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

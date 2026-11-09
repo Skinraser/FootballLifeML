@@ -1,0 +1,660 @@
+{
+  "country": 9,
+  "name": "India",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026/27 Indian Super League, started 10 October 2026. Sources: soccer365.ru (competition 1157, 2026/2027: 13 clubs), The Bridge/PTI (20 Aug 2026), Chase Your Sport (9 Sep 2026), Wikipedia (2025-26 Indian Football League, Churchill Brothers).",
+    "Indian National Division: usual size 14. The league had 12 (2023-24), 13 (2024-25) and 14 (2025-26) clubs, and 2026-27 was set up for 14 with promotion and relegation (Mohammedan relegated, IFL champions Diamond Harbour promoted; all 14 clubs were due to pay the participation fee). It started with 13 because Diamond Harbour missed the fee deadline and was left out; the AIFF simply went ahead with 13, which is a vacancy, not an agreed format change. So 14 is used.",
+    "Changes: Jamshedpur FC withdrew (31 July 2026) and Tata Steel sold the club company with its ISL licence to Churchill Brothers, who play in the ISL as Churchill Brothers; Jamshedpur leaves to no league and Churchill Brothers is added as a new club (it had been relegated from the second tier in 2025 after withdrawing). MHDN FC (Mohammedan) relegated to the IFL (not in the database).",
+    "Fill-in: Diamond Harbour's vacant place goes to Shillong Lajong, 2nd in the 2025-26 Indian Football League final table (Diamond Harbour 29 pts, Shillong Lajong 28, Sreenidi Deccan 26; Wikipedia). In reality Lajong play the 2026-27 IFL.",
+    "Churchill Brothers squad (30): Wikipedia's current squad, which matches Khel Now's 11 Oct 2026 squad list. Birth dates and spellings from the database where it already has the player (several are free agents there; Gaurav Bora is at MHDN FC, Vincy Barreto at Jamshedpur, Dramane Salou at Dinamo Samarqand, Anuj Kumar at Odisha, so they would move). 'Abdul Kadir' (2000-07-15) is the database's name for Sayad Bin Abdul Kadir. Lalremruata: the database has two Indian players of that name; 2002-04-21 was chosen because soccer365's Churchill list has 'L. Ralte' born that day (unconfirmed). Positions mostly from the database; the Wikipedia/Khel Now roles are broad.",
+    "Shillong Lajong squad (21): the 2026/27 first team and youth group on starting11.com (surnames only), with full names from ESPN's 2025-26 squad and birth dates from the database. Approximate birth years (from stated ages): Lakpa Lama 2007, Overkindness Lyngdoh Mawnai 2001, Everbrightson Mylliempdah 2002 (ESPN: born December 2002), Abelson Jachi 2002 (no age found, squad's typical year), Gladdy Kharbuli 2004, Lamlallian Vaiphei 2006. Left out because they couldn't be identified: 'Arthur' (defender, 26), 'Tche' (forward, 23), 'L.' (midfielder, 20); 'Lawphniaw' (forward) is taken as a duplicate of Manbhakupar Iawphniaw.",
+    "All 12 continuing clubs have 25+ players in the database; no squad top-ups needed.",
+    "2026-10-27: at the user's request, 1 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Indian National Division",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://soccer365.ru/competitions/1157/",
+        "https://thebridge.in/football/isl-2026-27-october-start-13-teams-57313",
+        "https://www.chaseyoursport.com/football/isl-2026-27-everything-you-need-to-know/13287",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Indian_Football_League"
+      ],
+      "line_up": [
+        {
+          "club": "Bengal",
+          "db_id": 9274
+        },
+        {
+          "club": "Bengaluru",
+          "db_id": 9945
+        },
+        {
+          "club": "Chennai",
+          "db_id": 9950
+        },
+        {
+          "club": "Goa",
+          "db_id": 9948
+        },
+        {
+          "club": "Guwahati",
+          "db_id": 9946
+        },
+        {
+          "club": "Inter Kashi",
+          "db_id": 9715
+        },
+        {
+          "club": "Kerala",
+          "db_id": 9947
+        },
+        {
+          "club": "Kolkata",
+          "db_id": 9158
+        },
+        {
+          "club": "Mumbai",
+          "db_id": 9949
+        },
+        {
+          "club": "Odisha",
+          "db_id": 9953
+        },
+        {
+          "club": "Punjab FC",
+          "db_id": 9951
+        },
+        {
+          "club": "Sporting Club Delhi",
+          "db_id": 9796
+        },
+        {
+          "club": "Churchill Brothers",
+          "db_id": null,
+          "from": "took over Jamshedpur FC's ISL licence"
+        },
+        {
+          "club": "Shillong Lajong",
+          "db_id": null,
+          "from": "fill-in: 2nd in the 2025-26 Indian Football League"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Jamshedpur",
+          "db_id": 9952,
+          "to_league": null,
+          "why": "withdrew from the ISL in July 2026; its licence passed to Churchill Brothers"
+        },
+        {
+          "club": "MHDN FC",
+          "db_id": 10031,
+          "to_league": null,
+          "why": "relegated to the Indian Football League after 2025-26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Churchill Brothers",
+          "short_name": "Churchill",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+            "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+            "https://soccer365.ru/clubs/11321/"
+          ],
+          "players": [
+            {
+              "name": "Abdul Kadir",
+              "birth_date": "2000-07-15",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Joseph Okoro",
+              "birth_date": "2001-02-17",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "height": 188,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Dramane Salou",
+              "birth_date": "1998-05-22",
+              "nationality": "Burkina Faso",
+              "position": "DMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Wahengbam Angousana",
+              "birth_date": "1996-02-02",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            },
+            {
+              "name": "Stendly Fernandes",
+              "birth_date": "2000-04-22",
+              "nationality": "India",
+              "position": "RWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "Kingslee Fernandes",
+              "birth_date": "1998-01-26",
+              "nationality": "India",
+              "position": "CMF",
+              "other_positions": [
+                "RB"
+              ],
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Wayde Lekay",
+              "birth_date": "1997-05-09",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Sebastián Gutiérrez",
+              "birth_date": "1997-09-29",
+              "nationality": "Colombia",
+              "position": "AMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "Provat Lakra",
+              "birth_date": "1997-08-12",
+              "nationality": "India",
+              "position": "RB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Alexandre Yeoule",
+              "birth_date": "1995-12-23",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://khelnow.com/football/player/alexandre-primael-yeoule-25559"
+              ]
+            },
+            {
+              "name": "Lalremruata",
+              "birth_date": "2002-04-21",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "Gaurav Kankonkar",
+              "birth_date": "1996-11-17",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "John Okoli",
+              "birth_date": "1997-07-03",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Maibam Deny",
+              "birth_date": "2002-11-06",
+              "nationality": "India",
+              "position": "RB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Melroy Assisi",
+              "birth_date": "1998-12-28",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Trijoy Dias",
+              "birth_date": "1999-09-03",
+              "nationality": "India",
+              "position": "LMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Parag Shrivas",
+              "birth_date": "1997-06-09",
+              "nationality": "India",
+              "position": "RB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "Anuj Kumar",
+              "birth_date": "1998-07-24",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Phijam Sanathoi Meetei",
+              "birth_date": "2003-03-01",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://us.soccerway.com/player/meetei-phijam-sanathoi/G4xmUpxO/"
+              ]
+            },
+            {
+              "name": "Richard Costa",
+              "birth_date": "1992-01-05",
+              "nationality": "India",
+              "position": "DMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Gaurav Bora",
+              "birth_date": "1998-07-13",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Vincy Barreto",
+              "birth_date": "1999-12-08",
+              "nationality": "India",
+              "position": "RWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Lalbiakhlua",
+              "birth_date": "2001-07-12",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad"
+              ]
+            },
+            {
+              "name": "Anil Gaonkar",
+              "birth_date": "1997-05-27",
+              "nationality": "India",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://khelnow.com/football/indian-football-isl-2026-27-churchill-brothers-complete-squad",
+                "https://soccer365.ru/clubs/11321/"
+              ]
+            },
+            {
+              "name": "Freddy Lalrinkima",
+              "birth_date": "2004-08-06",
+              "nationality": "India",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            },
+            {
+              "name": "Pasang Dorjee Tamang",
+              "birth_date": "2004-06-14",
+              "nationality": "India",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa",
+                "https://us.soccerway.com/player/pasang-dorjee/dQ6hrgCl/"
+              ]
+            },
+            {
+              "name": "Niraj Kumar",
+              "birth_date": "2002-11-16",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            },
+            {
+              "name": "Felixson Fernandes",
+              "birth_date": "2003-01-28",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            },
+            {
+              "name": "Dattaraj Goankar",
+              "birth_date": "2001-01-11",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            },
+            {
+              "name": "Moses Lalrinzuala",
+              "birth_date": "2001-12-27",
+              "nationality": "India",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Churchill_Brothers_FC_Goa"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shillong Lajong",
+          "short_name": "Lajong",
+          "sources": [
+            "https://starting11.com/shillong-lajong/squad",
+            "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025",
+            "https://en.wikipedia.org/wiki/Shillong_Lajong_FC"
+          ],
+          "players": [
+            {
+              "name": "Siwel Rymbai",
+              "birth_date": "1998-09-04",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Ranit Sarkar",
+              "birth_date": "2004-11-09",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Lakpa Lama",
+              "birth_date": "2007",
+              "nationality": "India",
+              "position": "GK",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Kitboklang Khyriem",
+              "birth_date": "2002-11-04",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Ephraim Lalremtluanga",
+              "birth_date": "2001-10-09",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Dequinha",
+              "birth_date": "1998-10-30",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://sk.soccerway.com/hrac/dequinha/fF1UVZBj",
+                "https://noticias-do-brasil.news/esportes/futebol/dequinha-deixa-itabaiana-e-acerta-com-clube-indiano.html"
+              ]
+            },
+            {
+              "name": "Kenstar Kharshong",
+              "birth_date": "1999-05-03",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Overkindness Lyngdoh Mawnai",
+              "birth_date": "2001",
+              "nationality": "India",
+              "position": "CB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Samuel Muansang",
+              "birth_date": "2007-06-07",
+              "nationality": "India",
+              "position": "RB",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Everbrightson Mylliempdah",
+              "birth_date": "2002",
+              "nationality": "India",
+              "position": "CF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025",
+                "https://espndeportes.espn.com/futbol/jugador/_/id/376136/everbrightson-mylliempdah"
+              ]
+            },
+            {
+              "name": "Damait Lyngdoh",
+              "birth_date": "2003-10-07",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Phrangki Buam",
+              "birth_date": "2000-12-16",
+              "nationality": "India",
+              "position": "LWF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Manbhakupar Iawphniaw",
+              "birth_date": "2000-08-20",
+              "nationality": "India",
+              "position": "RWF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Abelson Jachi",
+              "birth_date": "2002",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Figo Syndai",
+              "birth_date": "2001-09-09",
+              "nationality": "India",
+              "position": "LWF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Abhay Gurung",
+              "birth_date": "2002-11-27",
+              "nationality": "India",
+              "position": "LWF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Treimiki Lamurong",
+              "birth_date": "2004-12-27",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Bless Vashum",
+              "birth_date": "2006-03-22",
+              "nationality": "India",
+              "position": "AMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Gladdy Kharbuli",
+              "birth_date": "2004",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Lamlallian Vaiphei",
+              "birth_date": "2006",
+              "nationality": "India",
+              "position": "CMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Wadajied Ryngkhlem",
+              "birth_date": "2004-01-12",
+              "nationality": "India",
+              "position": "AMF",
+              "sources": [
+                "https://starting11.com/shillong-lajong/squad",
+                "https://www.espn.com/soccer/team/squad/_/id/18898/season/2025"
+              ]
+            },
+            {
+              "name": "Jirjar Sharma",
+              "birth_date": "2006",
+              "nationality": "India",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

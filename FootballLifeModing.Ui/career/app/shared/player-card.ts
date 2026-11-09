@@ -1,0 +1,192 @@
+import { Component, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { Notify } from '@ui/core/notify';
+import { ratingClass } from '@ui/shared/data-list';
+import { CareerApi } from '../core/career-api';
+import { CareerState } from '../core/career-state';
+import { money, status } from '../core/format';
+import { PlayerCard } from '../core/models';
+import { confirm, firstValue, openCareerDialog } from './dialogs';
+import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
+
+/**
+ * One player: who he is, his abilities, positions and skills, his worth, and what you can do:
+ * shortlist him and make an offer, or let him go if he's yours.
+ */
+@Component({
+  selector: 'fl-player-card',
+  imports: [MatButtonModule],
+  template: `
+    @if (card(); as p) {
+      <div class="head">
+        <span class="rating big" [class]="rating(p.level)">{{ p.level }}</span>
+        <div>
+          <h2 class="title">{{ p.name }}</h2>
+          <div class="muted">{{ p.position }} · {{ p.age }} years · {{ p.nation ?? 'No nationality' }} · {{ p.height }} cm · {{ p.foot }} foot</div>
+          <div class="muted">{{ p.retired ? 'Retired' : p.club ?? 'Free agent' }}</div>
+        </div>
+      </div>
+      @if (p.unavailable) { <p class="note out">{{ p.unavailable }}</p> }
+      <div class="tiles">
+        <div class="tile"><span>Value</span><b>{{ money(p.value) }}</b></div>
+        <div class="tile"><span>Wage / week</span><b>{{ money(p.wage) }}</b></div>
+        <div class="tile"><span>Apps · rating</span><b>{{ p.apps }} · {{ p.rating?.toFixed(2) ?? '–' }}</b></div>
+        <div class="tile"><span>Goals / assists</span><b>{{ p.goals }} / {{ p.assists }}</b></div>
+        <div class="tile"><span>Fitness · form</span><b>{{ p.fitness }}% · {{ p.form.toFixed(1) }}</b></div>
+        @if (p.potential) {
+          <div class="tile good"><span>Potential</span><b>{{ p.potential }}</b>
+            @if (p.levelChange) { <small>{{ p.levelChange > 0 ? '+' : '' }}{{ p.levelChange }} this season</small> }</div>
+        }
+      </div>
+
+      @if (p.contract; as k) {
+        <dl class="kv contract">
+          <dt>Contract</dt><dd>until {{ k.ends }} · {{ status(k.status) }}</dd>
+          @if (k.releaseClause) { <dt>Release clause</dt><dd>{{ money(k.releaseClause) }}</dd> }
+        </dl>
+      }
+
+      @if (p.retired) {
+        <p class="note">He has retired.</p>
+      } @else {
+        <!-- the deals are talked over in their own dialog (negotiation-dialog), which keeps the
+             numbers, the answers and the buttons that act on them in one place; the card is what
+             he is, not a form -->
+        <div class="actions">
+          @if (!p.yours) {
+            <button matButton="filled" [disabled]="!!p.unavailable" (click)="talk('sign')">Make an offer</button>
+            <button matButton="tonal" (click)="shortlist(!p.shortlisted)">{{ p.shortlisted ? 'Unshortlist' : 'Shortlist' }}</button>
+            @if (p.clubId) { <button matButton (click)="talk('loan-in')">Loan him</button> }
+          } @else {
+            @if (p.terms) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
+            <button matButton="tonal" (click)="talk('loan-out')">Loan out</button>
+            <button matButton class="danger-button" (click)="release()">Release</button>
+          }
+        </div>
+        <p class="muted small">{{ hint(p) }}</p>
+      }
+
+      <h3 class="section">Abilities</h3>
+      <div class="abilities">
+        @for (a of p.abilities; track a.label) {
+          <div class="ability"><span>{{ a.label }}</span><span class="rating" [class]="rating(a.value)">{{ a.value }}</span></div>
+        }
+      </div>
+      <h3 class="section">Positions</h3>
+      <div class="positions">
+        @for (x of p.positions; track x.label) {
+          <span class="chip" [class.good]="x.value === 2 || x.label === p.position" [class.warn]="x.value === 1 && x.label !== p.position">{{ x.label }}</span>
+        }
+      </div>
+      @if (p.skills.length) {
+        <h3 class="section">Skills</h3>
+        <div class="positions">@for (s of p.skills; track s) { <span class="chip">{{ s }}</span> }</div>
+      }
+    } @else {
+      <p class="empty-state">Choose a player.</p>
+    }
+  `,
+  styles: `
+    :host { display: block; }
+    .head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .rating.big { min-width: 54px; height: 54px; font-size: 28px; border-radius: 12px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .contract { margin-top: 12px; }
+    .out { color: var(--danger); margin: 0 0 12px; }
+    .small { font-size: 12px; }
+    .section { font: 700 14px var(--heading); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 18px 0 8px; }
+    .abilities { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+    .ability { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 2px 0; }
+    .positions { display: flex; flex-wrap: wrap; gap: 6px; }
+  `,
+})
+export class PlayerCardView {
+  private readonly api = inject(CareerApi);
+  private readonly notify = inject(Notify);
+  private readonly dialog = inject(MatDialog);
+  private readonly state = inject(CareerState);
+
+  readonly playerId = input<number | null>(null);
+  /** Bumped by the page to load the card again. */
+  readonly version = input(0);
+  /** He joined, left, or was shortlisted. */
+  readonly changed = output<void>();
+
+  protected readonly card = signal<PlayerCard | null>(null);
+  protected readonly money = money;
+  protected readonly rating = (v: number) => 'rating ' + ratingClass(v);
+  protected readonly status = status;
+
+  constructor() {
+    effect(() => {
+      const id = this.playerId();
+      this.version();
+      untracked(() => void this.load(id));
+    });
+  }
+
+  private async load(id: number | null) {
+    if (id === null) {
+      this.card.set(null);
+      return;
+    }
+    await this.notify.guard(async () => this.card.set(await this.api.player(id)));
+  }
+
+  /** The sentence under the buttons: what the talks would open on, in his terms. */
+  protected hint(p: PlayerCard) {
+    if (!p.yours) {
+      const fee = p.clubId ? `His club would want about ${money(p.asking)}.` : 'A free agent: he joins for no fee.';
+      return p.terms
+        ? `${fee} He'd join as a ${status(p.terms.status)} player for ${money(p.terms.wage)} a week.`
+        : fee;
+    }
+    if (!p.terms) return 'He is yours.';
+    const k = p.contract ? `, which runs to ${p.contract.ends}` : '';
+    return `He asks ${money(p.terms.wage)} a week, and will add up to ${p.terms.maxYears} `
+      + `season${p.terms.maxYears === 1 ? '' : 's'} to the deal he has${k}.`;
+  }
+
+  /** Opens the talks over this player, and loads him again if anything was agreed. */
+  protected async talk(kind: TalkKind) {
+    const p = this.card();
+    if (!p) return;
+    const budget = kind === 'sign' ? await this.api.home().then(h => h.finances?.transferBudget ?? null).catch(() => null) : null;
+    const ref = openCareerDialog<NegotiationDialog, TalkData, boolean>(
+      this.dialog, NegotiationDialog, { kind, card: p, yourClub: this.state.info()?.club ?? null, budget });
+    if (await firstValue(ref.afterClosed())) {
+      await this.load(p.id);
+      await this.state.refresh();
+      this.changed.emit();
+    }
+  }
+
+  protected async shortlist(on: boolean) {
+    const p = this.card();
+    if (!p) return;
+    await this.notify.guard(async () => {
+      await this.api.setShortlisted(p.id, on);
+      await this.load(p.id);
+      this.changed.emit();
+    });
+  }
+
+  protected async release() {
+    const p = this.card();
+    if (!p) return;
+    const yes = await confirm(this.dialog, {
+      title: `Release ${p.name}?`,
+      text: `He leaves the club today and becomes a free agent. His wages of ${money(p.wage)} a week come off the bill, `
+        + 'and you get no fee for him.',
+      confirm: 'Release him', cancel: 'Keep him', danger: true,
+    });
+    if (!yes) return;
+    await this.notify.guard(async () => {
+      await this.api.release(p.id);
+      this.notify.info(`${p.name} has left the club`);
+      await this.load(p.id);
+      this.changed.emit();
+    });
+  }
+}

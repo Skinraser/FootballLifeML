@@ -1,0 +1,1504 @@
+{
+  "country": 65,
+  "name": "Guinea",
+  "researched": "2026-10-27",
+  "notes": [
+    "Ligue 1 has 14 clubs, the usual size (14 every season since 2017/18; 2026/27 would be the 10th at 14 per French Wikipedia).",
+    "Ligue 1 2026/27 has NOT started yet (French Wikipedia marks it 'à venir', planned from October 2026; soccer365.ru and Soccerway still show 2025/26). Twelve places are settled: the 2025/26 clubs minus the relegated Renaissance FC and Loubha FC. The database lacks AFA Guinée (AS Forces Armées de Guinée, 7th in 2025/26), and Loubha FC leaves (Ligue 2 is not in the database).",
+    "The two promoted places are not decided: Guinea's Ligue 2 runs a season behind and is still being played (9th matchday on 25 Oct 2026, guineematin.com). Following the fill-in rule, the two places go to the best Ligue 2 clubs by the current table: FC Satellite (leader) and Kaloum FC (2nd, 4 points behind, after 9 matchdays). These two are PROVISIONAL; replace them with the real promoted clubs once Ligue 2 ends. No current squad of either could be found, so both are added without players.",
+    "Name matches: 'AS Ashanti Golden Boys' = AngloGold Ashanti Golden Boys de Siguiri (AAGB); 'AS Mineurs Sangarédi' = ASM Sangarédi; 'AS Kaloum' = AS Kaloum Star; 'RCC Kamsar' = Renaissance Caïman Club de Kamsar.",
+    "Squads: the only named source found is Global Sports Archive's 2025/26 Ligue 1 squads (no 2026/27 squads exist yet). They are thin, so most clubs stay under 16: AS Ashanti Golden Boys 16, AS Mineurs Sangarédi 9, CI Kamsar 16, Guinée Foot Elite 2 (GSA lists nobody), Karfamoriah FC 4, Wakriya AC 7, RCC Kamsar 2; AFA Guinée is added with one player. soccer365.ru squads give only initials, and BeSoccer and Soccerway could not be read, so more could not be added.",
+    "All birth dates added here are approximate years (2026 minus GSA's age; 2001 where GSA gives no age). Positions are GSA lines (DF→CB, MF→CMF, FW→CF).",
+    "Same-named database players not treated as the same person: AS Kaloum's Étienne Bongono (28; database: AS Mineurs Sangarédi, 1998-01-02) and CI Kamsar's Serge Diguel (37; database: Loubha FC, 1989-06-26) are very likely the same men, as are the many common names (Mohamed Camara, Ousmane Camara, ...); check on review. Approximate years that equal a database player's year make the review screen offer a move: Serge Diguel (Loubha FC), Salifou Camara and Moussa Condé (Hafia FC), Naby Bangoura (free agent) are plausible; Mohamed Bangoura (AS Kaloum, 30) clashes with namesakes at Hohoe United (Ghana, 1996) and FC Besa Biel (1995) whichever year is used - do not move those. To avoid wrong matches with foreign-based namesakes, AS Kaloum's Mohamed Camara (21), Mohamed Cissé (25) and Naby Sylla (28) get the other year their age allows (2004, 2000, 1997). GSA's 'Mohamed Madani Diarra' (Ashanti) is taken to be the database's Mahamed Madani Diarra and left out.",
+    "2026-10-27: at the user's request, 121 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players.",
+    "2026-10-27: 3 more generated players for clubs still under 16 after applying."
+  ],
+  "leagues": [
+    {
+      "league": "Guinean Ligue 1",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_Guin%C3%A9e_de_football_2026-2027",
+        "https://fr.wikipedia.org/wiki/Championnat_de_Guin%C3%A9e_de_football_2025-2026",
+        "https://soccer365.ru/competitions/1078/",
+        "https://guineematin.com/2026/10/27/ligue-2-le-kfc-et-la-flamme-olympique-se-neutralisent-a-coleah/"
+      ],
+      "line_up": [
+        {
+          "club": "Horoya AC",
+          "db_id": 8680
+        },
+        {
+          "club": "Hafia FC",
+          "db_id": 8799
+        },
+        {
+          "club": "CI Kamsar",
+          "db_id": 8801
+        },
+        {
+          "club": "AS Kaloum",
+          "db_id": 7996
+        },
+        {
+          "club": "Milo FC de Kankan",
+          "db_id": 8800
+        },
+        {
+          "club": "Wakriya AC",
+          "db_id": 8160
+        },
+        {
+          "club": "AS Mineurs Sangarédi",
+          "db_id": 8215
+        },
+        {
+          "club": "AS Ashanti Golden Boys",
+          "db_id": 7927
+        },
+        {
+          "club": "RCC Kamsar",
+          "db_id": 8217
+        },
+        {
+          "club": "Karfamoriah FC",
+          "db_id": 8537
+        },
+        {
+          "club": "Guinée Foot Elite",
+          "db_id": 8168
+        },
+        {
+          "club": "AFA Guinée",
+          "db_id": null
+        },
+        {
+          "club": "Satellite FC",
+          "db_id": null,
+          "from": "Ligue 2 (fill-in: leader of the running Ligue 2 table)"
+        },
+        {
+          "club": "Kaloum FC",
+          "db_id": null,
+          "from": "Ligue 2 (fill-in: 2nd in the running Ligue 2 table)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Loubha FC",
+          "db_id": 8216,
+          "to_league": null,
+          "why": "relegated to Ligue 2 after 2025/26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "AFA Guinée",
+          "short_name": "AFA",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/as-forces-armees-de-guinee/15596/squad",
+            "https://fr.wikipedia.org/wiki/Championnat_de_Guin%C3%A9e_de_football_2026-2027",
+            "https://soccer365.ru/competitions/1078/"
+          ],
+          "players": [
+            {
+              "name": "Naby Laye Bangoura",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/naby-laye-bangoura/7920425/"
+              ]
+            },
+            {
+              "name": "Gaoussou Coulibaly",
+              "birth_date": "2002",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Moreira",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Naby Traoré",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdoulaye Haba",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mady Bayo",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mammadou Sylla",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eli Fofana",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alpha Soumah",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Herba Buaro",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Diané",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sekou Camara",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sekou Cissé",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mussa Traoré",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bakary Camara",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sekouna Traoré",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josias Bangoura",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdoulaye Soumah",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cheick Kalabane",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Facinet Soumah",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nyankoye Camara",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sory Bangoura",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Satellite FC",
+          "short_name": "Satellite",
+          "sources": [
+            "https://guineematin.com/2026/10/27/ligue-2-le-kfc-et-la-flamme-olympique-se-neutralisent-a-coleah/",
+            "https://guineematin.com/2026/09/26/ligue-2-satellite-fc-et-gangan-fc-se-neutralisent-a-coleah-0-0/"
+          ],
+          "players": [
+            {
+              "name": "Siaka Soumah",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Idrissa Kouyaté",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oumar Sangaré",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alsény Diarra",
+              "birth_date": "2002",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sékou Kalabane",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sékou Condé",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alpha Naïte",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mady Sow",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Haïdara",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Cherif",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "M'Bemba Sylla",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Karamoko Katty",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wowo Soumah",
+              "birth_date": "2002",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamidou Janneh",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aboubacar Kourouma",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Youla",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oumar Kaba",
+              "birth_date": "2002",
+              "nationality": "Guinea",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sahmkou Koné",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Conté",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mômô Camara",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amadou Koita",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aboubacar Guirassy",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Kaloum FC",
+          "short_name": "Kaloum FC",
+          "sources": [
+            "https://guineematin.com/2026/10/27/ligue-2-le-kfc-et-la-flamme-olympique-se-neutralisent-a-coleah/",
+            "https://guineematin.com/2026/10/01/ligue-2-kaloum-fc-bat-gangan-fc-et-prend-la-tete-du-championnat/"
+          ],
+          "players": [
+            {
+              "name": "Aliou Bangoura",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Karim Kourouma",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Papi Camara",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Selu Soumah",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Diallo",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alhassane Seck",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamadouba Bah",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zakha Camara",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ismaël Buaro",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamadou Doumbouya",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamadou Cherif",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Seydouba Guirassy",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ousté Mara",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alya Camara",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Bangoura",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kaba Diallo",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fodé Kaba",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Algassime Camara",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alpha Guirassy",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sadio Camara",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamoudou Touré",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Diawara",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "AS Kaloum",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/as-kaloum/15591/squad"
+          ],
+          "players": [
+            {
+              "name": "Ousmane Camara",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ousmane-camara/214424/"
+              ]
+            },
+            {
+              "name": "Mohamed Camara",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-camara/7950086/"
+              ]
+            },
+            {
+              "name": "Mohamed Bangoura",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-bangoura/214426/"
+              ]
+            },
+            {
+              "name": "Salif Sylla",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/salif-sylla/170612/"
+              ]
+            },
+            {
+              "name": "Adama Ballo",
+              "birth_date": "1996",
+              "nationality": "Mali",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/adama-ballo/186095/"
+              ]
+            },
+            {
+              "name": "Amara Traoré",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/amara-traore/214427/"
+              ]
+            },
+            {
+              "name": "Mohamed Diané",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-diane/214430/"
+              ]
+            },
+            {
+              "name": "Mohamed Kourouma",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-kourouma/214431/"
+              ]
+            },
+            {
+              "name": "Ibrahima Soumah",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/ibrahima-soumah/106270/"
+              ]
+            },
+            {
+              "name": "Mohamed Cissé",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-cisse/583090/"
+              ]
+            },
+            {
+              "name": "Salifou Baga Bangoura",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/salifou-baga-bangoura/106271/"
+              ]
+            },
+            {
+              "name": "Alsény Camara Agogo",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alseny-camara-agogo/85359/"
+              ]
+            },
+            {
+              "name": "Naby Sylla",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/naby-sylla/214435/"
+              ]
+            },
+            {
+              "name": "Mohamed Soumah",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-soumah/214433/"
+              ]
+            },
+            {
+              "name": "Etienne Bongono",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/etienne-bongono/214432/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "AS Ashanti Golden Boys",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/ashanti-golden-boys-de-siguiri/15600/squad"
+          ],
+          "players": [
+            {
+              "name": "Nouhan Condé",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/nouhan-conde/66514/"
+              ]
+            },
+            {
+              "name": "Alpha Oumar Sow",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/alpha-oumar-sow/344228/"
+              ]
+            },
+            {
+              "name": "Naby Bangoura",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/naby-bangoura/90016/"
+              ]
+            },
+            {
+              "name": "Mamady Diawara",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mamady-diawara/229001/"
+              ]
+            },
+            {
+              "name": "Tidiane Condé",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/tidiane-conde/7950090/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "AS Mineurs Sangarédi",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/as-mineurs-de-sangaredi/12818/squad"
+          ],
+          "players": [
+            {
+              "name": "Lancé Camara",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/lance-camara/8161288/"
+              ]
+            },
+            {
+              "name": "Salifou Camara",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/salifou-camara/7950091/"
+              ]
+            },
+            {
+              "name": "Jean Kamano",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ismael Bangoura",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kabinet Fofana",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Louis Cissé",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kadjaly Sylla",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Badara Camara",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Bongono",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CI Kamsar",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/ci-kamsar/12813/squad"
+          ],
+          "players": [
+            {
+              "name": "Abdoulaye Camara",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdoulaye-camara/230319/"
+              ]
+            },
+            {
+              "name": "Adama Kéïta",
+              "birth_date": "1990",
+              "nationality": "Mali",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/adama-keita/90177/"
+              ]
+            },
+            {
+              "name": "Serge Diguel",
+              "birth_date": "1989",
+              "nationality": "Chad",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/serge-diguel/89306/"
+              ]
+            },
+            {
+              "name": "Abdoulaye Naby Camara",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/abdoulaye-naby-camara/230317/"
+              ]
+            },
+            {
+              "name": "Mamadou Kouyaté",
+              "birth_date": "1995",
+              "nationality": "Mali",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mamadou-kouyate/85358/"
+              ]
+            },
+            {
+              "name": "Moussa Condé",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/moussa-conde/443835/"
+              ]
+            },
+            {
+              "name": "Mohamed Lala Keïta",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-lala-keita/589144/"
+              ]
+            },
+            {
+              "name": "Mohamed Saliou Soumah",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/mohamed-saliou-soumah/7950914/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Karfamoriah FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/karfamoriah-fc/60162/squad"
+          ],
+          "players": [
+            {
+              "name": "Vitalis Esmel",
+              "birth_date": "2004",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/vitalis-esmel/8135974/"
+              ]
+            },
+            {
+              "name": "Ibrahim Keita",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gaston Cissé",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Banfa Keita",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michel Camara",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Babacar Koita",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mbemba Sylla",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lamine Traoré",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mathias Berete",
+              "birth_date": "2003",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oumar Souaré",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Idrissa Bangoura",
+              "birth_date": "2005",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sory Keïta",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lass Keïta",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Wakriya AC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/wakriya-ac-de-boke/28703/squad"
+          ],
+          "players": [
+            {
+              "name": "Victor Kantabadouno",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/victor-kantabadouno/344233/"
+              ]
+            },
+            {
+              "name": "Djiba Cissé",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamadou Condé",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Camara",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salif Keira",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bafodé Chérif",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Babacar Pogba",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kaba Camara",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amil Soumah",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aguibou Diawara",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "RCC Kamsar",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/renaissance-caiman-club/60163/squad"
+          ],
+          "players": [
+            {
+              "name": "Cheick Bourhane Camara",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/cheick-bourhane-camara/8032612/"
+              ]
+            },
+            {
+              "name": "Almamy Cissé",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sékou Soumah",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elhadj Oularé",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Boubacar Cisse",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moustapha Leno",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamoudou Bongono",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Leno",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Billy Bah",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Keïta",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aboubacar Diallo",
+              "birth_date": "1993",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alhassane Konaté",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aliou Yansané",
+              "birth_date": "2000",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ousmane N'Diaye",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Seni Keïta",
+              "birth_date": "1999",
+              "nationality": "Guinea",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Guinée Foot Elite",
+          "sources": [],
+          "players": [
+            {
+              "name": "Cheick Magnora",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Guirassy",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Djibril Condé",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mômô Bangoura",
+              "birth_date": "1995",
+              "nationality": "Guinea",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sekou Kouyaté",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahima Kanté",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amara Sillah",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mamadou Conte",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Raymond Camara",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mourana Camara",
+              "birth_date": "2004",
+              "nationality": "Guinea",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Chérif Dansoko",
+              "birth_date": "1997",
+              "nationality": "Guinea",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Djibril Mara",
+              "birth_date": "1998",
+              "nationality": "Guinea",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yamoussa Kanté",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lounseny Sow",
+              "birth_date": "2006",
+              "nationality": "Guinea",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "AS Mineurs Sangarédi",
+          "sources": [],
+          "players": [
+            {
+              "name": "Soriba Sovogui",
+              "birth_date": "1994",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CI Kamsar",
+          "sources": [],
+          "players": [
+            {
+              "name": "Moussa Kalissa",
+              "birth_date": "2001",
+              "nationality": "Guinea",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kouakou Camara",
+              "birth_date": "1996",
+              "nationality": "Guinea",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

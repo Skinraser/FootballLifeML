@@ -1,0 +1,360 @@
+{
+  "country": 237,
+  "name": "Sweden",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: the 2026 calendar-year season at its start. All four leagues already match it club for club, except IFK Haninge, which the database still has in Swedish First Division North but which was relegated to Division 2 after finishing 14th in 2025 Ettan Norra (leaving, to no league in the database).",
+    "Sizes: Allsvenskan 16 and Superettan 16 (every season since 2008/2000), Ettan Norra and Södra 16 each (2025 and 2026 both 16 per group); no short or enlarged league in 2026.",
+    "Changes checked: Allsvenskan in Västerås SK, Kalmar FF, Örgryte IS / out IFK Norrköping, IFK Värnamo, Östers IF; Superettan in Nordic United, Ljungskile SK, Norrby IF / out Utsiktens BK, Trelleborgs FF, Umeå FC; Ettan Norra in Umeå FC, Piteå IF, FC Järfälla, FBK Karlstad; Ettan Södra in Trelleborgs FF, Utsiktens BK, Tvååkers IF (play-off), Laholms FK, Kristianstad FC, Åtvidabergs FF. The database already had every one of these clubs in its new league.",
+    "AFC Malmö is listed as Ariana FC in some sources; Hammarby TFF appears as Hammarby Talang; FC Stockholm as Stockholm Internazionale.",
+    "No new clubs; every line-up club has at least 20 players in the database, so no squad additions.",
+    "soccer365.ru could not be fetched for Ettan; the Ettan line-ups rest on Wikipedia's 2025 Ettan tables plus FotMob, ForzaPitch and SVT Text 2026 tables."
+  ],
+  "leagues": [
+    {
+      "league": "Swedish Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Allsvenskan",
+        "https://en.wikipedia.org/wiki/2026_Superettan"
+      ],
+      "line_up": [
+        {
+          "club": "AIK",
+          "db_id": 2271
+        },
+        {
+          "club": "BK Häcken",
+          "db_id": 2272
+        },
+        {
+          "club": "Degerfors IF",
+          "db_id": 2273
+        },
+        {
+          "club": "Djurgårdens IF",
+          "db_id": 2274
+        },
+        {
+          "club": "GAIS",
+          "db_id": 3312
+        },
+        {
+          "club": "Halmstads BK",
+          "db_id": 2278
+        },
+        {
+          "club": "Hammarby IF",
+          "db_id": 2279
+        },
+        {
+          "club": "IF Brommapojkarna",
+          "db_id": 3313
+        },
+        {
+          "club": "IF Elfsborg",
+          "db_id": 321
+        },
+        {
+          "club": "IFK Göteborg",
+          "db_id": 2310
+        },
+        {
+          "club": "IK Sirius FK",
+          "db_id": 3315
+        },
+        {
+          "club": "Kalmar FF",
+          "db_id": 2329,
+          "from": "Swedish First Division Elite"
+        },
+        {
+          "club": "Malmö FF",
+          "db_id": 179
+        },
+        {
+          "club": "Mjällby AIF",
+          "db_id": 2343
+        },
+        {
+          "club": "Västerås SK FK",
+          "db_id": 2347,
+          "from": "Swedish First Division Elite"
+        },
+        {
+          "club": "Örgryte IS",
+          "db_id": 2349,
+          "from": "Swedish First Division Elite"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swedish First Division Elite",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Superettan",
+        "https://en.wikipedia.org/wiki/2026_Allsvenskan",
+        "https://en.wikipedia.org/wiki/2025_Ettan"
+      ],
+      "line_up": [
+        {
+          "club": "Falkenbergs FF",
+          "db_id": 2275
+        },
+        {
+          "club": "GIF Sundsvall",
+          "db_id": 2276
+        },
+        {
+          "club": "Helsingborgs IF",
+          "db_id": 2280
+        },
+        {
+          "club": "IFK Norrköping FK",
+          "db_id": 2319,
+          "from": "Swedish Premier Division"
+        },
+        {
+          "club": "IFK Värnamo",
+          "db_id": 3622,
+          "from": "Swedish Premier Division"
+        },
+        {
+          "club": "IK Brage",
+          "db_id": 2323
+        },
+        {
+          "club": "IK Oddevold",
+          "db_id": 2324
+        },
+        {
+          "club": "Landskrona BoIS",
+          "db_id": 2339
+        },
+        {
+          "club": "Ljungskile SK",
+          "db_id": 3319,
+          "from": "Swedish First Division South"
+        },
+        {
+          "club": "Nordic United FC",
+          "db_id": 7348,
+          "from": "Swedish First Division North"
+        },
+        {
+          "club": "Norrby IF",
+          "db_id": 3318,
+          "from": "Swedish First Division South"
+        },
+        {
+          "club": "Sandvikens IF",
+          "db_id": 2344
+        },
+        {
+          "club": "Varbergs BoIS FC",
+          "db_id": 3632
+        },
+        {
+          "club": "Örebro SK",
+          "db_id": 2348
+        },
+        {
+          "club": "Östers IF",
+          "db_id": 2350,
+          "from": "Swedish Premier Division"
+        },
+        {
+          "club": "Östersunds FK",
+          "db_id": 457
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swedish First Division North",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025_Ettan",
+        "https://www.fotmob.com/leagues/169/fixtures/ettan-norra",
+        "https://forzapitch.com/leagues/svezia/ettan-norra",
+        "https://www.svt.se/text-tv/346",
+        "https://forzapitch.com/leagues/svezia/ettan-sodra"
+      ],
+      "line_up": [
+        {
+          "club": "Assyriska FF",
+          "db_id": 3310
+        },
+        {
+          "club": "Athletic FC Eskilstuna",
+          "db_id": 7347
+        },
+        {
+          "club": "Enköpings SK FK",
+          "db_id": 3311
+        },
+        {
+          "club": "FBK Karlstad",
+          "db_id": 7727,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "FC Arlanda",
+          "db_id": 5675
+        },
+        {
+          "club": "FC Järfälla",
+          "db_id": 7723,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "FC Stockholm",
+          "db_id": 7349
+        },
+        {
+          "club": "Gefle IF FF",
+          "db_id": 2277
+        },
+        {
+          "club": "Hammarby TFF",
+          "db_id": 5561
+        },
+        {
+          "club": "IF Karlstad Fotboll",
+          "db_id": 3316
+        },
+        {
+          "club": "IFK Stocksund",
+          "db_id": 7350
+        },
+        {
+          "club": "Karlbergs BK",
+          "db_id": 6094
+        },
+        {
+          "club": "Piteå IF",
+          "db_id": 7713,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "Sollentuna FK",
+          "db_id": 5591
+        },
+        {
+          "club": "Umeå FC",
+          "db_id": 2346,
+          "from": "Swedish First Division Elite"
+        },
+        {
+          "club": "Vasalund IF",
+          "db_id": 6557
+        }
+      ],
+      "leaving": [
+        {
+          "club": "IFK Haninge",
+          "db_id": 7346,
+          "to_league": null,
+          "why": "finished 14th in 2025 Ettan Norra and was relegated to Division 2 (not in the database)"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swedish First Division South",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025_Ettan",
+        "https://www.fotmob.com/leagues/169/fixtures/ettan-norra",
+        "https://forzapitch.com/leagues/svezia/ettan-norra",
+        "https://www.svt.se/text-tv/346",
+        "https://forzapitch.com/leagues/svezia/ettan-sodra"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Malmö",
+          "db_id": 7352
+        },
+        {
+          "club": "BK Olympic",
+          "db_id": 3615
+        },
+        {
+          "club": "Eskilsminne IF",
+          "db_id": 6095
+        },
+        {
+          "club": "FC Rosengård 1917",
+          "db_id": 4402
+        },
+        {
+          "club": "FC Trollhättan",
+          "db_id": 3631
+        },
+        {
+          "club": "Hässleholms IF",
+          "db_id": 6093
+        },
+        {
+          "club": "Jönköpings Södra IF",
+          "db_id": 5676
+        },
+        {
+          "club": "Kristianstad FC",
+          "db_id": 7721,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "Laholms FK",
+          "db_id": 7722,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "Lunds BK",
+          "db_id": 3317
+        },
+        {
+          "club": "Skövde AIK",
+          "db_id": 3320
+        },
+        {
+          "club": "Trelleborgs FF",
+          "db_id": 2345,
+          "from": "Swedish First Division Elite"
+        },
+        {
+          "club": "Tvååkers IF",
+          "db_id": 7712,
+          "from": "Division 2 (not in the database)"
+        },
+        {
+          "club": "Utsiktens BK",
+          "db_id": 5562,
+          "from": "Swedish First Division Elite"
+        },
+        {
+          "club": "Ängelholms FF",
+          "db_id": 4400
+        },
+        {
+          "club": "Åtvidabergs FF",
+          "db_id": 7714,
+          "from": "Division 2 (not in the database)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "country": 87,
+  "name": "South Africa",
+  "researched": "2026-10-27",
+  "notes": [
+    "Premiership 2026-27: usual size 16 (16 in 2023-24, 2024-25, 2025-26 and 2026-27). The database line-up already matches the real one (Kruger United and Milford promoted, Magesi and Orbit College relegated); no change.",
+    "National First Division (Motsepe Foundation Championship) 2026-27: usual size 16 (16 in every recent season). Clubs out: Baroka FC and Black Leopards (relegated to the amateur ABC Motsepe League, not in the database). Clubs in: Hope FC (Belhar) and NWU Soccer Institute, both promoted from the SAFA Second Division and both missing from the database (the earlier file's claim that they were in other database leagues was wrong: the database has no other South African clubs). Casric Stars [8415] plays this season as Real Native (renamed). Checked against Wikipedia and soccer365.ru, which agree on all 16 clubs; no fill-ins needed.",
+    "Squads of Hope FC (30) and NWU Soccer Institute (28) are BeSoccer's 2026-27 first-team squads, with full names from each player's BeSoccer profile. Many Hope FC players are already in the database at other clubs (Keagan Dolly, Lyle Lakay, Brandon Theron, Siyabonga Nhlapo, Taahir Goedeman, Dejean Ah Shene, Bontle Molefe, Tyler Cicero, Xhosa Manyana, Selwyn Stevens, Pheko Phago); they are listed with the database's name spelling and their BeSoccer birth date, so the import recognises and moves them.",
+    "Approximate birth dates (year only): Hope FC - Moses Mphekgoane, Dilorenzo Lombard, Clyde Combi, Jalyle Williams, Marc Jonas, Nande Witbooi, Tauric Gamildien, Manelisi Ralasi, Thamsanqa Magwaza (no date published; 2002 used as the squad's typical year) and Cee-Jay Bezuidenhout (BeSoccer gives 1 January 2005, kept as 2005). Same-named database players exist for Moses Mphekgoane (Orlando Pirates), Clyde Combi (Baroka), Tauriq Gamildien (Stellenbosch), Thamsanqa Magwaza (Sekhukhune) and Dilorenzo Lombard (free agent), but no source confirms they are the same people, so their database birth dates were not used; the reviewer may merge them.",
+    "NWU Soccer Institute: BeSoccer has no birth date for any player except Lincoln Vyver (its age column shows a flat 26/28 for everyone, which is a placeholder); all others get 2003 as an approximate year (a university side). Same-named database players Kabelo Moagi (Orlando Pirates, 2004) and Lucky Letwaba (University of Pretoria, 2003) were not assumed to be the same people. Positions are BeSoccer's group (defender -> CB, midfielder -> CMF, forward -> CF); Edward Dintwe has no position (CF placeholder, listed among forwards).",
+    "No line-up club has fewer than 16 players in the database, so no squad top-ups were needed."
+  ],
+  "leagues": [
+    {
+      "league": "South African Premier Soccer League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_South_African_Premiership",
+        "https://soccer365.ru/competitions/706/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_South_African_Premiership"
+      ],
+      "line_up": [
+        {
+          "club": "AmaZulu FC",
+          "db_id": 7916
+        },
+        {
+          "club": "Chippa United",
+          "db_id": 8843
+        },
+        {
+          "club": "Durban City",
+          "db_id": 8833
+        },
+        {
+          "club": "Golden Arrows",
+          "db_id": 8000
+        },
+        {
+          "club": "Kaizer Chiefs",
+          "db_id": 8290
+        },
+        {
+          "club": "Kruger United",
+          "db_id": 8495
+        },
+        {
+          "club": "Marumo Gallants",
+          "db_id": 8500
+        },
+        {
+          "club": "Milford FC",
+          "db_id": 8876
+        },
+        {
+          "club": "Orlando Pirates",
+          "db_id": 8292
+        },
+        {
+          "club": "Polokwane City",
+          "db_id": 8865
+        },
+        {
+          "club": "Richards Bay",
+          "db_id": 8894
+        },
+        {
+          "club": "Sekhukhune United",
+          "db_id": 8303
+        },
+        {
+          "club": "Siwelele FC",
+          "db_id": 8548
+        },
+        {
+          "club": "Stellenbosch FC",
+          "db_id": 8885
+        },
+        {
+          "club": "Mamelodi Sundowns",
+          "db_id": 8291
+        },
+        {
+          "club": "TS Galaxy",
+          "db_id": 8304
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "South African National First Division Championship",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_National_First_Division",
+        "https://soccer365.ru/competitions/1074/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_National_First_Division"
+      ],
+      "line_up": [
+        {
+          "club": "Cape Town City",
+          "db_id": 8884
+        },
+        {
+          "club": "Real Native (Casric Stars)",
+          "db_id": 8415
+        },
+        {
+          "club": "Gomora United",
+          "db_id": 8547
+        },
+        {
+          "club": "Highbury FC",
+          "db_id": 8862
+        },
+        {
+          "club": "Hungry Lions",
+          "db_id": 8867
+        },
+        {
+          "club": "Leicesterford City",
+          "db_id": 8550
+        },
+        {
+          "club": "Lerumo Lions",
+          "db_id": 8554
+        },
+        {
+          "club": "Magesi FC",
+          "db_id": 8859,
+          "from": "relegated from the Premiership"
+        },
+        {
+          "club": "Midlands Wanderers",
+          "db_id": 8546
+        },
+        {
+          "club": "Orbit College",
+          "db_id": 8874,
+          "from": "relegated from the Premiership"
+        },
+        {
+          "club": "The Bees",
+          "db_id": 8549
+        },
+        {
+          "club": "University of Pretoria",
+          "db_id": 8836
+        },
+        {
+          "club": "Upington City",
+          "db_id": 8349
+        },
+        {
+          "club": "Venda FC",
+          "db_id": 8907
+        },
+        {
+          "club": "Hope FC",
+          "db_id": null,
+          "from": "promoted from the SAFA Second Division (ABC Motsepe League)"
+        },
+        {
+          "club": "NWU Soccer Institute",
+          "db_id": null,
+          "from": "promoted from the SAFA Second Division (ABC Motsepe League)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Baroka Football Club",
+          "db_id": 8842,
+          "to_league": null,
+          "why": "relegated to the ABC Motsepe League (SAFA Second Division, not in the database) after 2025-26"
+        },
+        {
+          "club": "Black Leopards",
+          "db_id": 8828,
+          "to_league": null,
+          "why": "relegated to the ABC Motsepe League (SAFA Second Division, not in the database) after 2025-26"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Hope FC",
+          "short_name": "Hope",
+          "sources": [
+            "https://www.besoccer.com/team/squad/hope-fc",
+            "https://en.wikipedia.org/wiki/Hope_F.C.",
+            "https://soccer365.ru/clubs/35517/"
+          ],
+          "players": [
+            {
+              "name": "Dejean Ah Shene",
+              "birth_date": "2004-10-08",
+              "nationality": "South Africa",
+              "position": "GK",
+              "height": 195,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/d-shene-3621608",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Leathan Croats",
+              "birth_date": "2001-03-21",
+              "nationality": "South Africa",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/l-croats-923677",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Bontle Molefe",
+              "birth_date": "2003-01-06",
+              "nationality": "South Africa",
+              "position": "GK",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/bontle-molefe-969749",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Brandon Theron",
+              "birth_date": "1993-06-05",
+              "nationality": "South Africa",
+              "position": "CB",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/b-theron-300779",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Lyle Lakay",
+              "birth_date": "1991-08-17",
+              "nationality": "South Africa",
+              "position": "CB",
+              "height": 180,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/lyle-lakay-208392",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Dean Solomons",
+              "birth_date": "1999-02-22",
+              "nationality": "South Africa",
+              "position": "CB",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/d-solomons-429363",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Tyler Cicero",
+              "birth_date": "2006-01-02",
+              "nationality": "South Africa",
+              "position": "LB",
+              "sources": [
+                "https://www.besoccer.com/player/t-cicero-3404406",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Xhosa Manyana",
+              "birth_date": "2006-01-09",
+              "nationality": "South Africa",
+              "position": "RB",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/x-manyama-3404416",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Moses Mphekgoane",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/m-mphekgoane-3658864",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Dilorenzo Lombard",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/d-lombard-3881595",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Siyabonga Nhlapo",
+              "birth_date": "1988-12-23",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/siyabonga-nhlapo-208415",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Miguel Timm",
+              "birth_date": "1992-01-31",
+              "nationality": "South Africa",
+              "position": "DMF",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-timm-375612",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Clyde Combi",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/clyde-combi-3635497",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Samkelo Zwane",
+              "birth_date": "2002-02-27",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-zwane-3332914",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Taahir Goedeman",
+              "birth_date": "1999-12-05",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/t-goedeman-963830",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Masilake Phohlongo",
+              "birth_date": "1997-05-05",
+              "nationality": "South Africa",
+              "position": "AMF",
+              "height": 161,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/masilakephohlongo-342081",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Jalyle Williams",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/j-williams-3881597",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Cole Schoeman",
+              "birth_date": "2000-08-07",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/c-schoeman-3532744",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Marc Jonas",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-jonas-3881598",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Nande Witbooi",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/n-witbooi-3881599",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Keagan Dolly",
+              "birth_date": "1993-01-22",
+              "nationality": "South Africa",
+              "position": "LWF",
+              "height": 170,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/keagan-dolly-208360",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Craig Martin",
+              "birth_date": "1993-10-04",
+              "nationality": "South Africa",
+              "position": "RWF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/c-martin-641567",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Ruzaigh Gamildien",
+              "birth_date": "1989-04-04",
+              "nationality": "South Africa",
+              "position": "CF",
+              "height": 170,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/ruzich-gamildien-175877",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Naledi Hlongwane",
+              "birth_date": "2005-07-27",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/n-hlongwane-3644517",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Tauric Gamildien",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/tauric-gamildien-3624500",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Cee-Jay Bezuidenhout",
+              "birth_date": "2005",
+              "nationality": "South Africa",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/c-bezuidenhout-3649897",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Manelisi Ralasi",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-ralasi-3881596",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Thamsanqa Magwaza",
+              "birth_date": "2002",
+              "nationality": "South Africa",
+              "position": "RWF",
+              "sources": [
+                "https://www.besoccer.com/player/t-magwaza-3538060",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Selwyn Stevens",
+              "birth_date": "2008-02-15",
+              "nationality": "South Africa",
+              "position": "RWF",
+              "height": 164,
+              "sources": [
+                "https://www.besoccer.com/player/s-stevens-3675933",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            },
+            {
+              "name": "Pheko Phago",
+              "birth_date": "2004-10-16",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/p-phago-3776561",
+                "https://www.besoccer.com/team/squad/hope-fc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NWU Soccer Institute",
+          "short_name": "NWU",
+          "sources": [
+            "https://www.besoccer.com/team/squad/nwu-students",
+            "https://soccer365.ru/clubs/35518/"
+          ],
+          "players": [
+            {
+              "name": "Lincoln Vyver",
+              "birth_date": "2001-03-02",
+              "nationality": "South Africa",
+              "position": "GK",
+              "height": 182,
+              "sources": [
+                "https://www.besoccer.com/player/l-vyver-1025015",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Khumoetsile Moses",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/k-moses-3881667",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Lungelo Sithole",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/l-sithole-3881734",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Lucas Seromo",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/l-seromo-3881683",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Aphele Sibisi",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/a-sibisi-3881684",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Sanele Bixa",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/s-bixa-3655208",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Oupa Maehetja",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/o-maehetja-3881674",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Xolani Masethi",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/x-masethi-3881675",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Kabelo Moagi",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/k-moagi-3881678",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Onkarabile Moswane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/o-moswane-3881680",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Siyabonga Shelembe",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/s-shelembe-3881742",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Thikho Magada",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "LMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-magada-3786065",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Ranonyane Mmutlane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-mmutlane-3881666",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Sive Pitolo",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/s-pitolo-3881668",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Bokamoso Ramoshoane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/b-ramoshoane-3881669",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Thapelo Letsholonyane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-letsholonyane-3881673",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Vincent Moropene",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/v-moropene-3881695",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Onalenna Masindi",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/o-masindi-3904436",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Lucky Letwaba",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/l-letwaba-3783620",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Momelezi Mngathi",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-mngathi-3881743",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Minenhle Makhathini",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-makhathini-3883930",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Pule Khasane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/p-khasane-920985",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Piwokuhle Mareledwane",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/p-mareledwane-3655203",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Reatlegile Kgosithebe",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/r-kgosithebe-3881665",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Boitshoko Sekai",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/b-sekai-3881670",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Philane Masondo",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/p-masondo-3881677",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Matswetlane Ntsala",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-ntsala-3881682",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            },
+            {
+              "name": "Edward Dintwe",
+              "birth_date": "2003",
+              "nationality": "South Africa",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/e-dintwe-3881697",
+                "https://www.besoccer.com/team/squad/nwu-students"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

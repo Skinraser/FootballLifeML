@@ -1,0 +1,1391 @@
+{
+ "country": 59,
+ "name": "Equatorial Guinea",
+ "researched": "2026-10-26",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "Latest known season is 2025/26 (Liga Nacional, two regional groups of 12 on GSA); no 2026/27 data found. Squad additions use GSA's 2025/26 squads.",
+  "Continental group, missing from the database: CD Evinayong, Bata City Sport, Akurenam FC, Sporting de Guinea Ecuatorial, Real Sociedad FC. Insular group, missing: ADAMM, UD Santa María, Real Teka de Lampert CF, San Francisco CF. None has a published squad (0-2 players), so none is added. Inter Litoral Academy (database, Continental) is not in the 2025/26 group.",
+  "Sony Elá Nguema's GSA squad dates from 2017, so it was not used. 'Equatoguinean Lower Divisions' is a catch-all: not researched."
+ ],
+ "leagues": [
+  {
+   "league": "Premier Division - Continental",
+   "level": 1,
+   "real_clubs": 12,
+   "sources": [
+    "https://globalsportsarchive.com/en/soccer/team/akonangui-fc/15512/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": [
+    {
+     "club": "Fundación Bata",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/fundacion-bata/33316/squad"
+     ],
+     "players": [
+      {
+       "name": "Landelino",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/landelino/8051661/"
+       ]
+      },
+      {
+       "name": "Gustave Guirlele",
+       "birth_date": "2002",
+       "nationality": "Cameroon",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/gustave-guirlele/8051679/"
+       ]
+      },
+      {
+       "name": "Onésimo Ndumu",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/onesimo-ndumu/8051670/"
+       ]
+      },
+      {
+       "name": "Pablo Obama",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pablo-obama/8051671/"
+       ]
+      },
+      {
+       "name": "Badara Alou Coulibaly",
+       "birth_date": "1996",
+       "nationality": "Mali",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/badara-alou-coulibaly/8051673/"
+       ]
+      },
+      {
+       "name": "Samuel Billong",
+       "birth_date": "2000",
+       "nationality": "Cameroon",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samuel-billong/8051675/"
+       ]
+      },
+      {
+       "name": "Santos Ondo",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/santos-ondo/8051665/"
+       ]
+      },
+      {
+       "name": "Carlos Daniel",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/carlos-daniel/8051663/"
+       ]
+      },
+      {
+       "name": "Zoumana Sidibé",
+       "birth_date": "1991-08-20",
+       "nationality": "Mali",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/zoumana-sidibe/241484/"
+       ]
+      },
+      {
+       "name": "Miguel Ángel Leal",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/miguel-angel-leal/8051669/"
+       ]
+      },
+      {
+       "name": "Ismael Obama",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ismael-obama/8051666/"
+       ]
+      },
+      {
+       "name": "Hilario Cirilo Ondo",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/hilario-cirilo-ondo/8051668/"
+       ]
+      },
+      {
+       "name": "Verratti",
+       "birth_date": "1996",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/verratti/205199/"
+       ]
+      },
+      {
+       "name": "Wenceslao Nguema",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/wenceslao-nguema/7954406/"
+       ]
+      },
+      {
+       "name": "Gerardo",
+       "birth_date": "2001",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/gerardo/592262/"
+       ]
+      },
+      {
+       "name": "Juste Aldo Mantouari",
+       "birth_date": "2002",
+       "nationality": "Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juste-aldo-mantouari/8051685/"
+       ]
+      },
+      {
+       "name": "Pedro Martín",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pedro-martin/565870/"
+       ]
+      },
+      {
+       "name": "Uche John",
+       "birth_date": "1999",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/uche-john/8051680/"
+       ]
+      },
+      {
+       "name": "Eugene Onana",
+       "birth_date": "1998",
+       "nationality": "Cameroon",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eugene-onana/8051677/"
+       ]
+      },
+      {
+       "name": "Antonio Melchor",
+       "birth_date": "2007",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/antonio-melchor/7954404/"
+       ]
+      },
+      {
+       "name": "Andrés Savio",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/andres-savio/8051667/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "15 de Agosto de Akonibe",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/fc-15-de-agosto/35076/squad"
+     ],
+     "players": [
+      {
+       "name": "Jhonny Andonis",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jhonny-andonis/592261/"
+       ]
+      },
+      {
+       "name": "Caroff Sogbossi",
+       "birth_date": "1994-12-08",
+       "nationality": "Benin",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/caroff-sogbossi/8140168/"
+       ]
+      },
+      {
+       "name": "Leoncio Moro",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/leoncio-moro/7954352/"
+       ]
+      },
+      {
+       "name": "Prince Obongo",
+       "birth_date": "1997",
+       "nationality": "Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/prince-obongo/354493/"
+       ]
+      },
+      {
+       "name": "Miguel Ángel Okué",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/miguel-angel-okue/8143290/"
+       ]
+      },
+      {
+       "name": "Oba",
+       "birth_date": "1996",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/oba/205205/"
+       ]
+      },
+      {
+       "name": "Pedro",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pedro/8020188/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Akonangui Fútbol Club",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/akonangui-fc/15512/squad"
+     ],
+     "players": [
+      {
+       "name": "Ramón",
+       "birth_date": "2001",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ramon/7946594/"
+       ]
+      },
+      {
+       "name": "Rubén Darío",
+       "birth_date": "1994-01-08",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ruben-dario/51093/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Club Deportivo Mongomo",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/cd-mongomo/13377/squad"
+     ],
+     "players": [
+      {
+       "name": "Cambio",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/cambio/125064/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "EDSA",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/edsa/65418/squad"
+     ],
+     "players": [
+      {
+       "name": "Feliciano Edu",
+       "birth_date": "2009",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/feliciano-edu/7954407/"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "league": "Premier Division - Insular",
+   "level": 1,
+   "real_clubs": 12,
+   "sources": [
+    "https://globalsportsarchive.com/en/soccer/team/cano-sport-academy/33318/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": [
+    {
+     "club": "Cano Sport Academy",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/cano-sport-academy/33318/squad"
+     ],
+     "players": [
+      {
+       "name": "Melchor",
+       "birth_date": "2008",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/melchor/7954410/"
+       ]
+      },
+      {
+       "name": "Nasty",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nasty/229340/"
+       ]
+      },
+      {
+       "name": "Marcos Ondo",
+       "birth_date": "2000-08-13",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marcos-ondo/335573/"
+       ]
+      },
+      {
+       "name": "Jorge Mosera",
+       "birth_date": "2002",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jorge-mosera/335574/"
+       ]
+      },
+      {
+       "name": "José Ondo",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-ondo/7954349/"
+       ]
+      },
+      {
+       "name": "Bonifacio Nzé",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bonifacio-nze/7954405/"
+       ]
+      },
+      {
+       "name": "Dalin",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dalin/205200/"
+       ]
+      },
+      {
+       "name": "Armando Mañé",
+       "birth_date": "1991-09-19",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/armando-mane/538080/"
+       ]
+      },
+      {
+       "name": "Deogracias Biribé",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/deogracias-biribe/335576/"
+       ]
+      },
+      {
+       "name": "Benjamín",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/benjamin/215634/"
+       ]
+      },
+      {
+       "name": "Rubio",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rubio/229344/"
+       ]
+      },
+      {
+       "name": "Eworo",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eworo/229343/"
+       ]
+      },
+      {
+       "name": "Pío",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pio/229342/"
+       ]
+      },
+      {
+       "name": "Amor",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/amor/205206/"
+       ]
+      },
+      {
+       "name": "Antonio Esimi",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/antonio-esimi/7954350/"
+       ]
+      },
+      {
+       "name": "Justo Eworo",
+       "birth_date": "2007",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/justo-eworo/7954354/"
+       ]
+      },
+      {
+       "name": "Enrique Iyanga",
+       "birth_date": "2008",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/enrique-iyanga/7954355/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Leones Vegetarianos",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/leones-vegetarianos-fc/15521/squad"
+     ],
+     "players": [
+      {
+       "name": "José",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose/236206/"
+       ]
+      },
+      {
+       "name": "Deogracias",
+       "birth_date": "1991",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/deogracias/236207/"
+       ]
+      },
+      {
+       "name": "Raphaël Dje Bi Ta",
+       "birth_date": "1984",
+       "nationality": "Côte d'Ivoire",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/raphael-dje-bi-ta/236208/"
+       ]
+      },
+      {
+       "name": "Ildefonso",
+       "birth_date": "1995-09-30",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ildefonso/236209/"
+       ]
+      },
+      {
+       "name": "Ekanza Aka",
+       "birth_date": "1991",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ekanza-aka/67086/"
+       ]
+      },
+      {
+       "name": "Endrique",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/endrique/236211/"
+       ]
+      },
+      {
+       "name": "Bonini",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bonini/8162485/"
+       ]
+      },
+      {
+       "name": "Rafael",
+       "birth_date": "2001-03-26",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rafael/237987/"
+       ]
+      },
+      {
+       "name": "Martín Nguema",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/martin-nguema/344622/"
+       ]
+      },
+      {
+       "name": "Pablo",
+       "birth_date": "1994-06-22",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pablo/236214/"
+       ]
+      },
+      {
+       "name": "Jacinto",
+       "birth_date": "1994",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jacinto/236213/"
+       ]
+      },
+      {
+       "name": "Honorato",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/honorato/236212/"
+       ]
+      },
+      {
+       "name": "Alfonso",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/alfonso/236210/"
+       ]
+      },
+      {
+       "name": "François-Xavier Koufana",
+       "birth_date": "1988",
+       "nationality": "Cameroon",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/francois-xavier-koufana/233873/"
+       ]
+      },
+      {
+       "name": "José Manuel Ela",
+       "birth_date": "1992",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-manuel-ela/106463/"
+       ]
+      },
+      {
+       "name": "Landry Mpondo",
+       "birth_date": "1994",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/landry-mpondo/107760/"
+       ]
+      },
+      {
+       "name": "José Ángel Efa",
+       "birth_date": "1992",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-angel-efa/335577/"
+       ]
+      },
+      {
+       "name": "Minkadi Kukiele",
+       "birth_date": "1990",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/minkadi-kukiele/236216/"
+       ]
+      },
+      {
+       "name": "Jesus",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jesus/236215/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Diablo Rojo de Niefang",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/diablo-rojo-de-niefang-fc/69453/squad"
+     ],
+     "players": [
+      {
+       "name": "Víctor Nsue",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/victor-nsue/8059100/"
+       ]
+      },
+      {
+       "name": "Juan Pedro",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juan-pedro/592260/"
+       ]
+      },
+      {
+       "name": "Genaro Ndong",
+       "birth_date": "2007",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/genaro-ndong/7954408/"
+       ]
+      },
+      {
+       "name": "Montero",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/montero/229341/"
+       ]
+      },
+      {
+       "name": "Raúl Constantino",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/raul-constantino/589147/"
+       ]
+      },
+      {
+       "name": "Doualla",
+       "birth_date": "1987",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/doualla/51084/"
+       ]
+      },
+      {
+       "name": "Patrick Massé",
+       "birth_date": "1989",
+       "nationality": "Cameroon",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-masse/107756/"
+       ]
+      },
+      {
+       "name": "Celestino Eneme",
+       "birth_date": "2007",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/celestino-eneme/8003299/"
+       ]
+      },
+      {
+       "name": "José Luis Nsue",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-luis-nsue/8059104/"
+       ]
+      },
+      {
+       "name": "José Esono",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-esono/8059113/"
+       ]
+      },
+      {
+       "name": "Jeancy Fila",
+       "birth_date": "2008",
+       "nationality": "Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jeancy-fila/7953541/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Deportivo Unidad",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/cd-unidad/13385/squad"
+     ],
+     "players": [
+      {
+       "name": "Magno",
+       "birth_date": "1999",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/magno/171116/"
+       ]
+      },
+      {
+       "name": "Atom",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/atom/229346/"
+       ]
+      },
+      {
+       "name": "Cosme",
+       "birth_date": "1990",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/cosme/92516/"
+       ]
+      },
+      {
+       "name": "Marcelo",
+       "birth_date": "1992",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marcelo/189424/"
+       ]
+      },
+      {
+       "name": "Marcelo Elá",
+       "birth_date": "1991",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marcelo-ela/87004/"
+       ]
+      },
+      {
+       "name": "Pogba",
+       "birth_date": "2000-07-16",
+       "nationality": "São Tomé and Príncipe",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pogba/219201/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Malabo United FC",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/malabo-united-fc/67585/squad"
+     ],
+     "players": [
+      {
+       "name": "Salvador",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/salvador/8059119/"
+       ]
+      },
+      {
+       "name": "Mbele",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mbele/51063/"
+       ]
+      },
+      {
+       "name": "Marcelino Diosdado",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marcelino-diosdado/8020187/"
+       ]
+      },
+      {
+       "name": "Cedrigo Esono",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/cedrigo-esono/7954357/"
+       ]
+      },
+      {
+       "name": "Raimundo Ndong",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/raimundo-ndong/8059111/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "The Panther",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/the-panthers-cf/13380/squad"
+     ],
+     "players": [
+      {
+       "name": "Pedro Ndong",
+       "birth_date": "1990",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pedro-ndong/86989/"
+       ]
+      },
+      {
+       "name": "Serge Bobion",
+       "birth_date": "1990",
+       "nationality": "Cameroon",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/serge-bobion/86990/"
+       ]
+      },
+      {
+       "name": "Domingo",
+       "birth_date": "1982",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/domingo/86991/"
+       ]
+      },
+      {
+       "name": "Rafael Djebtah",
+       "birth_date": "1987",
+       "nationality": "Côte d'Ivoire",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rafael-djebtah/86992/"
+       ]
+      },
+      {
+       "name": "Reginaldo",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/reginaldo/86993/"
+       ]
+      },
+      {
+       "name": "Bourema Togola",
+       "birth_date": "1995",
+       "nationality": "Mali",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bourema-togola/86994/"
+       ]
+      },
+      {
+       "name": "Hechos",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/hechos/86973/"
+       ]
+      },
+      {
+       "name": "Víctor Micolta",
+       "birth_date": "1986",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/victor-micolta/87005/"
+       ]
+      },
+      {
+       "name": "Manuel",
+       "birth_date": "1989",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/manuel/87003/"
+       ]
+      },
+      {
+       "name": "Mamadou Salifou",
+       "birth_date": "1989",
+       "nationality": "Ghana",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mamadou-salifou/87002/"
+       ]
+      },
+      {
+       "name": "Joaquín",
+       "birth_date": "1995-01-22",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joaquin/87001/"
+       ]
+      },
+      {
+       "name": "Claudio",
+       "birth_date": "1981",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/claudio/87000/"
+       ]
+      },
+      {
+       "name": "Ousmane Camara",
+       "birth_date": "1990",
+       "nationality": "Mali",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ousmane-camara/86999/"
+       ]
+      },
+      {
+       "name": "Mohamed Bouaké",
+       "birth_date": "1991",
+       "nationality": "Côte d'Ivoire",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mohamed-bouake/86998/"
+       ]
+      },
+      {
+       "name": "Mohamed Berthé",
+       "birth_date": "1987",
+       "nationality": "Mali",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mohamed-berthe/86997/"
+       ]
+      },
+      {
+       "name": "Ayara Samoudini",
+       "birth_date": "1986",
+       "nationality": "Togo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ayara-samoudini/86996/"
+       ]
+      },
+      {
+       "name": "Fernely",
+       "birth_date": "1988",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fernely/86995/"
+       ]
+      },
+      {
+       "name": "Pedro Bonas",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pedro-bonas/87012/"
+       ]
+      },
+      {
+       "name": "Nito",
+       "birth_date": "1986",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nito/87011/"
+       ]
+      },
+      {
+       "name": "Jonnathan",
+       "birth_date": "1992",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jonnathan/87010/"
+       ]
+      },
+      {
+       "name": "Facundo",
+       "birth_date": "1996",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/facundo/87009/"
+       ]
+      },
+      {
+       "name": "Benjamín",
+       "birth_date": "1994",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/benjamin/87007/"
+       ]
+      },
+      {
+       "name": "Komlan Atoko",
+       "birth_date": "1995",
+       "nationality": "Togo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/komlan-atoko/87006/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "CSD Ebenezer",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/csd-ebenezer/66163/squad"
+     ],
+     "players": [
+      {
+       "name": "Miguel Ángel Nkogo",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/miguel-angel-nkogo/8139409/"
+       ]
+      },
+      {
+       "name": "Yves Kéou",
+       "birth_date": "1998",
+       "nationality": "Cameroon",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yves-keou/8139412/"
+       ]
+      },
+      {
+       "name": "Miguel Santos",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/miguel-santos/8139416/"
+       ]
+      },
+      {
+       "name": "Celestino Esono",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/celestino-esono/8139417/"
+       ]
+      },
+      {
+       "name": "Ezequiel Mba Nzambi",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ezequiel-mba-nzambi/8139415/"
+       ]
+      },
+      {
+       "name": "Tito Bimem",
+       "birth_date": "2002",
+       "nationality": "Gabon",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/tito-bimem/8139414/"
+       ]
+      },
+      {
+       "name": "Frank Evra Nguemen",
+       "birth_date": "2004",
+       "nationality": "Cameroon",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/frank-evra-nguemen/8139413/"
+       ]
+      },
+      {
+       "name": "Remigio Nsue",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/remigio-nsue/8139411/"
+       ]
+      },
+      {
+       "name": "Juan Eló",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juan-elo/8139410/"
+       ]
+      },
+      {
+       "name": "Manuel Bololo",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/manuel-bololo/8139425/"
+       ]
+      },
+      {
+       "name": "Martín Owono",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/martin-owono/8139426/"
+       ]
+      },
+      {
+       "name": "José Esono",
+       "birth_date": "2002",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jose-esono/8139424/"
+       ]
+      },
+      {
+       "name": "Luis Okuru",
+       "birth_date": "2007",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/luis-okuru/8139423/"
+       ]
+      },
+      {
+       "name": "Isidoro",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/isidoro/8139422/"
+       ]
+      },
+      {
+       "name": "Manuel Pelayo",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/manuel-pelayo/8139421/"
+       ]
+      },
+      {
+       "name": "Emilio Ndong",
+       "birth_date": "2006",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emilio-ndong/8139420/"
+       ]
+      },
+      {
+       "name": "Juan Daniel",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juan-daniel/8139419/"
+       ]
+      },
+      {
+       "name": "Mansueto",
+       "birth_date": "1997",
+       "nationality": "Equatorial Guinea",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mansueto/574616/"
+       ]
+      },
+      {
+       "name": "Juan Carlos Muendji",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/juan-carlos-muendji/7954351/"
+       ]
+      },
+      {
+       "name": "Abel Esono",
+       "birth_date": "2000",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abel-esono/8139442/"
+       ]
+      },
+      {
+       "name": "Silvestre Mba",
+       "birth_date": "1998",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/silvestre-mba/8139443/"
+       ]
+      },
+      {
+       "name": "Guillermo Nsue",
+       "birth_date": "2005",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/guillermo-nsue/8139444/"
+       ]
+      },
+      {
+       "name": "Romualdo Eloso",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/romualdo-eloso/8139445/"
+       ]
+      },
+      {
+       "name": "Marciano Nzang",
+       "birth_date": "2003",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marciano-nzang/8139446/"
+       ]
+      },
+      {
+       "name": "Calvin Moussali",
+       "birth_date": "2005",
+       "nationality": "Gabon",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/calvin-moussali/8139447/"
+       ]
+      },
+      {
+       "name": "Prince Cedrick Obiang",
+       "birth_date": "2002",
+       "nationality": "Gabon",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/prince-cedrick-obiang/8139448/"
+       ]
+      },
+      {
+       "name": "Roberto Asumu",
+       "birth_date": "2004",
+       "nationality": "Equatorial Guinea",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/roberto-asumu/8139449/"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

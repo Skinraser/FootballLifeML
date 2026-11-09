@@ -1,0 +1,155 @@
+{
+  "country": 77,
+  "name": "Mozambique",
+  "season": {
+    "starts": "2027-03-01",
+    "ends": "2027-12-12",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-10"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Mozambique plays a calendar-year season; the 2026 Moçambola started on 1 May 2026 after several delays, so the 2027 dates are approximate",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "moz-1",
+      "name": "Mozambican Premier Division",
+      "source": [
+        "Mozambican Premier Division"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-20",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Moçambola has 14 clubs; in 2026 away clubs play two matches per trip to save travel costs, which the fixture model cannot express",
+        "the bottom clubs really go down to the provincial second level, which is not in the data, so nobody goes down",
+        "match days approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "moz-tc",
+      "name": "Taça de Moçambique",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "moz-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "provincial and second-level clubs also take part; they are not in the data, so the first round is mostly byes",
+        "all dates approximate; the final is usually played in November"
+      ]
+    },
+    {
+      "id": "moz-sc",
+      "name": "Supertaça de Moçambique",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-03-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "moz-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "moz-tc"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "moz-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion against the cup winner, played before the league starts; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "groups": []
+}

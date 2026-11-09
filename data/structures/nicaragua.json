@@ -1,0 +1,161 @@
+{
+  "country": 127,
+  "name": "Nicaragua",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-08-31"
+      },
+      {
+        "opens": "2026-12-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "Liga Primera runs an Apertura (August-November) and a Clausura (January-May)",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "nic-1",
+      "name": "Primera Division Nicaraguense",
+      "source": [
+        "Primera Division Nicaraguense"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2026-08-08",
+              "last": "2026-11-22"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                4
+              ],
+              "format": "legs2",
+              "final": "2026-12-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-04-25"
+            },
+            "playoff": {
+              "name": "Play-offs",
+              "places": [
+                1,
+                4
+              ],
+              "format": "legs2",
+              "final": "2027-05-16"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Segunda División isn't in the data, so the pyramid stops here and nobody goes down; in reality the bottom club of the aggregate table goes down and the 8th v 9th play-off loser with it",
+        "match dates are approximate",
+        "each tournament ends in a top-four play-off: two-legged semi-finals and a final (Wikipedia, Liga Primera)"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "nic-cup",
+      "name": "Copa Nicaragua",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "nic-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "Copa Nicaragua is not played every season and its field changes; modelled with the 10 Liga Primera clubs, six of whom get a bye in the first round",
+        "the Segunda División clubs that normally enter aren't in the data",
+        "round dates are approximate"
+      ]
+    }
+  ]
+}

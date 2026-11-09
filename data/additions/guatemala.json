@@ -1,0 +1,1474 @@
+{
+  "country": 119,
+  "name": "Guatemala",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga Nacional 2026-27 (Apertura 2026): 12 clubs, the usual size (12 every season for well over a decade). Checked against soccer365.ru (competition 444), ESPN's gua.1 team list and es.wikipedia. Out: CD Achuapa (last, relegated) and Atlético Mictlán (relegated) to the Primera División; in: Deportivo San Pedro and CSD Suchitepéquez, both from the database's Primera División by db_id. No fill-in.",
+    "Primera División (Primera División de Ascenso Guatemala) 2026-27: 20 clubs in two groups of 10, the usual size since 2019-20 (also 20 in 2025-26). Line-up from es.wikipedia Torneo Apertura 2026 Primera División (Guatemala), confirmed by Prensa Libre's group tables after matchday 16 and the league site's club list. Group A: Aguacatán, Amatitlán, Chichicasteco, Coatepeque, Gomerano, Huehuetecos, Iztapa, Juventud Copalera, Quiché, Santa Lucía. Group B: Achuapa, AFF Guatemala, Mictlán, Champ's Guatemala, Chiquimulilla, Fraijanes, Nueva Santa Rosa, Sacachispas, San Benito, Sayaxché.",
+    "Primera División moves: San Pedro and Suchitepéquez promoted; Chimaltenango, Nueva Concepción and Carchá relegated to the Segunda División (Emisoras Unidas, 12 April 2026); CSD Ipala's place went to Champ's Guatemala (administrative entry/exit in the Wikipedia season page); Amatitlán, Fraijanes and Sayaxché promoted from the Segunda División; Achuapa and Mictlán down from the Liga Nacional. Wikipedia also lists 'C&F' among clubs promoted to the Liga Nacional, but no Liga Nacional line-up has it; ignored.",
+    "NOT DONE: squads for the 4 new Primera División clubs (Deportivo Amatitlán, Champ's Guatemala, Deportivo Fraijanes, CSD Sayaxché) — no published current squad lists were found (no ESPN/FotMob/soccer365 coverage of the second level; the league site has no rosters and asks AI crawlers not to collect it); they are listed with empty squads. Also not done: top-ups for the Primera División clubs under 16 players (Aguacatán 2, AFF Guatemala 13, Chichicasteco 8, Gomerano 13, Santa Lucía 15, Huehuetecos 13, Juventud Copalera 10, Nueva Santa Rosa 11, Quiché 9, San Benito 11).",
+    "2026-10-27: at the user's request, 143 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Liga Nacional de Guatemala",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/444/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/gua.1/teams",
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_(Guatemala)",
+        "https://agn.gt/achuapa-es-el-primer-descendido-del-clausura-2026/"
+      ],
+      "line_up": [
+        {
+          "club": "Antigua GFC",
+          "db_id": 10716
+        },
+        {
+          "club": "Aurora FC",
+          "db_id": 10338
+        },
+        {
+          "club": "CD Guastatoya",
+          "db_id": 10915
+        },
+        {
+          "club": "CD Malacateco",
+          "db_id": 10911
+        },
+        {
+          "club": "CD Marquense",
+          "db_id": 10722
+        },
+        {
+          "club": "CSD Cobán Imperial",
+          "db_id": 10646
+        },
+        {
+          "club": "CSD Comunicaciones",
+          "db_id": 10330
+        },
+        {
+          "club": "CSD Municipal Guatemala",
+          "db_id": 10331
+        },
+        {
+          "club": "CSD Xelajú MC",
+          "db_id": 10713
+        },
+        {
+          "club": "Deportivo Mixco",
+          "db_id": 10914
+        },
+        {
+          "club": "Deportivo San Pedro",
+          "db_id": 10917,
+          "from": "Primera División de Ascenso Guatemala (promoted 2025-26)"
+        },
+        {
+          "club": "CSD Suchitepéquez",
+          "db_id": 10719,
+          "from": "Primera División de Ascenso Guatemala (promoted 2025-26)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "CD Achuapa",
+          "db_id": 10720,
+          "to_league": "Primera División de Ascenso Guatemala",
+          "why": "relegated (Clausura 2026)"
+        },
+        {
+          "club": "Atlético Mictlán",
+          "db_id": 10908,
+          "to_league": "Primera División de Ascenso Guatemala",
+          "why": "relegated"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Primera División de Ascenso Guatemala",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)",
+        "https://www.prensalibre.com/deportes/futbol-nacional/torneo-apertura-2026-tabla-de-posiciones-de-los-grupos-a-y-b-de-la-primera-division-despues-de-la-fecha-16/",
+        "https://primeradivision-gt.com/",
+        "https://emisorasunidas.com/deportes/2026/04/12/primera-division-emociones-en-el-cierre-de-la-fase-regular/"
+      ],
+      "line_up": [
+        {
+          "club": "Aguacatan FC",
+          "db_id": 10582
+        },
+        {
+          "club": "Chichicasteco FC",
+          "db_id": 10585
+        },
+        {
+          "club": "Coatepeque FC",
+          "db_id": 10912
+        },
+        {
+          "club": "Deportivo Gomerano",
+          "db_id": 10918
+        },
+        {
+          "club": "Huehuetecos FC",
+          "db_id": 10938
+        },
+        {
+          "club": "CD Iztapa",
+          "db_id": 10926
+        },
+        {
+          "club": "Juventud Copalera",
+          "db_id": 10497
+        },
+        {
+          "club": "Quiche FC",
+          "db_id": 10957
+        },
+        {
+          "club": "FC Santa Lucia",
+          "db_id": 10721
+        },
+        {
+          "club": "CD Achuapa",
+          "db_id": 10720,
+          "from": "Liga Nacional de Guatemala (relegated)"
+        },
+        {
+          "club": "Atlético Mictlán",
+          "db_id": 10908,
+          "from": "Liga Nacional de Guatemala (relegated)"
+        },
+        {
+          "club": "AFF Guatemala",
+          "db_id": 10535
+        },
+        {
+          "club": "CSD Chiquimulilla",
+          "db_id": 10534
+        },
+        {
+          "club": "Nueva Santa Rosa CDF",
+          "db_id": 10583
+        },
+        {
+          "club": "CSD Sacachispas",
+          "db_id": 10718
+        },
+        {
+          "club": "San Benito FC",
+          "db_id": 10462
+        },
+        {
+          "club": "Deportivo Amatitlán",
+          "db_id": null,
+          "from": "group A, promoted from the Segunda División (not in the database)"
+        },
+        {
+          "club": "Champ's Guatemala",
+          "db_id": null,
+          "from": "group B, took over CSD Ipala's place (not in the database)"
+        },
+        {
+          "club": "Deportivo Fraijanes",
+          "db_id": null,
+          "from": "group B, promoted from the Segunda División (not in the database)"
+        },
+        {
+          "club": "CSD Sayaxché",
+          "db_id": null,
+          "from": "group B, promoted from the Segunda División (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Deportivo San Pedro",
+          "db_id": 10917,
+          "to_league": "Liga Nacional de Guatemala",
+          "why": "promoted"
+        },
+        {
+          "club": "CSD Suchitepéquez",
+          "db_id": 10719,
+          "to_league": "Liga Nacional de Guatemala",
+          "why": "promoted"
+        },
+        {
+          "club": "Chimaltenango FC",
+          "db_id": 10967,
+          "to_league": null,
+          "why": "relegated to the Segunda División (not in the database)"
+        },
+        {
+          "club": "CD Nueva Concepción",
+          "db_id": 10916,
+          "to_league": null,
+          "why": "relegated to the Segunda División (not in the database)"
+        },
+        {
+          "club": "CSD Carchá",
+          "db_id": 10715,
+          "to_league": null,
+          "why": "relegated to the Segunda División (not in the database)"
+        },
+        {
+          "club": "CSD Ipala",
+          "db_id": 10584,
+          "to_league": null,
+          "why": "place taken over by Champ's Guatemala for 2026-27"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Deportivo Amatitlán",
+          "short_name": "Amatitlán",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)"
+          ],
+          "players": [
+            {
+              "name": "José Ruano",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Allen Gálvez",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gerson Grajeda",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fredy Archila",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Braulio Reyes",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Figueroa",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Orellana",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edgar Álvarez",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abel Barrios",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kenwi González",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Antony Garcia",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin León",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diego Tinoco",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Cid",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Estuardo Aguilar",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alan Ruano",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Palencia",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin Soto",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Baltazar",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristian Gomez",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nelson Priego",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yordin Ramírez",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Champ's Guatemala",
+          "short_name": "Champ's",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)"
+          ],
+          "players": [
+            {
+              "name": "Ceryi Padilla",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "King Aragón",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "César Girón",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Víctor Liquez",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elvis Cabrera",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andy Ticurú",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Palma",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin Ortíz",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edy Pineda",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduardo Mazariegos",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Matthew Méndez",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Benedicto Barrios",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pablo Trujillo",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Quiñonez",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Steven Rodríguez",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abel Pacay",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rubio Soto",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abel Elington",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson Méndez",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilfred Cruz",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rony Tatuaca",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Richard Ubico",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Deportivo Fraijanes",
+          "short_name": "Fraijanes",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)"
+          ],
+          "players": [
+            {
+              "name": "Bryan Armas",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eliseo Sacú",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Rivera",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Manfred Andrade",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson Domínguez",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Raúl Ramos",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oseas Motta",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nelson Sagastume",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alan Pozuelos",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Galindo",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Yaquían",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Víctor Castañeda",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Madrid",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oscar Kunze",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Morales",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alan Barrientos",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilmer Hernández",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marcelo Pineda",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Orlando Salamá",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elder Méndez",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Ordóñez",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Deiveth Mejía",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CSD Sayaxché",
+          "short_name": "Sayaxché",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)"
+          ],
+          "players": [
+            {
+              "name": "Jonathan Monterroso",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rubén Navas",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Monterroso",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jefry Cano",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Francisco Dávila",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Flores",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Pozuelos",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "André Urizar",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilder Bordón",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denzel Morales",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nixson Ubico",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Enmanuel Archila",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Herrarte",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Esnaydi Castellanos",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lusvin Álvarez",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mauro Lemus",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elder Rodríguez",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Sequén",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Junior Herrarte",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julio Racancoj",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alejandro Sequén",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ditter Garcia",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Aguacatan FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Juan Castañón",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edín López",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Bol",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaime Rivas",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kervin Domínguez",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maik Franco",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Bantes",
+              "birth_date": "1994",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Axel Ramírez",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tobit Monterroso",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eleazar Macal",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wagner Leal",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jared Rivera",
+              "birth_date": "1993",
+              "nationality": "Guatemala",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Francisco Mancilla",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson León",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Chichicasteco FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Olger Artola",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elder Yanes",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julio Melgar",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Sarg",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eddison Carbonell",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edín Valenzuela",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nelson Chávez",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Grajeda",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Deportivo Gomerano",
+          "sources": [],
+          "players": [
+            {
+              "name": "David Cugua",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fredy Samayoa",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gustavo Soch",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Huehuetecos FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Franklin Hernández",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Linares",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Junior Mayen",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Juventud Copalera",
+          "sources": [],
+          "players": [
+            {
+              "name": "Eder Soto",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elsar Grajeda",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anthony Lalín",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Lezcano",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "William Corado",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osman Paredes",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Quiche FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Kener Barros",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Olger León",
+              "birth_date": "2004",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Artola",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jonathan Meneses",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rigoberto Luna",
+              "birth_date": "2001",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denilson Miranda",
+              "birth_date": "2002",
+              "nationality": "Guatemala",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elder Winter",
+              "birth_date": "2006",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "FC Santa Lucia",
+          "sources": [],
+          "players": [
+            {
+              "name": "Luis Ramirez",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "AFF Guatemala",
+          "sources": [],
+          "players": [
+            {
+              "name": "Irvin Vásquez",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Randall León",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oscar Gálvez",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Nueva Santa Rosa CDF",
+          "sources": [],
+          "players": [
+            {
+              "name": "Raul Chajón",
+              "birth_date": "1997",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson Palma",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elvi Herrarte",
+              "birth_date": "2003",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eldrid Cifuentes",
+              "birth_date": "1999",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hárim Ruiz",
+              "birth_date": "1998",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "San Benito FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Antony León",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nery Castrillo",
+              "birth_date": "2005",
+              "nationality": "Guatemala",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ceryi Cuque",
+              "birth_date": "2000",
+              "nationality": "Guatemala",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dany Payeras",
+              "birth_date": "1996",
+              "nationality": "Guatemala",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andrés Juárez",
+              "birth_date": "1995",
+              "nationality": "Guatemala",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

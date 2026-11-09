@@ -1,0 +1,277 @@
+{
+  "country": 152,
+  "name": "Uruguay",
+  "season": {
+    "starts": "2027-01-25",
+    "ends": "2027-12-24",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-20"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-25"
+      }
+    ],
+    "verify": [
+      "Uruguay plays a calendar-year season (February-December); the 2027 season is used",
+      "transfer windows approximate",
+      "the season ends on 2027-12-24 rather than 2027-12-19: a play-off final on 2027-12-19 has to fall inside the season, or the country is settled before it is played"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "uru-1",
+      "name": "Uruguayan First Division",
+      "source": [
+        "Uruguayan First Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-02-06",
+              "last": "2027-06-20"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-08-07",
+              "last": "2027-11-28"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-02-06",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "uru-2",
+          "places": [
+            14,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "three clubs go down, by the two-season average table (Plaza Colonia, Miramar Misiones and River Plate in 2025); the average is not expressible, so the annual table's bottom three go",
+        "match days approximate",
+        "the Liga AUF Uruguaya plays an Apertura and a Clausura, with relegation read from one table over the year",
+        "the Apertura and Clausura winners meet in a single-match semi-final and the winner plays the annual table's leader in a two-legged final (Wikipedia, Liga AUF Uruguaya)",
+        "the Torneo Intermedio between the two tournaments is not modelled"
+      ],
+      "champion": {
+        "name": "Championship play-off",
+        "from": "winners",
+        "annual": 1,
+        "format": "final2",
+        "final": "2027-12-19"
+      }
+    },
+    {
+      "id": "uru-2",
+      "name": "Uruguayan Second Professional Division",
+      "source": [
+        "Uruguayan Second Professional Division"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-05",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "uru-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "uru-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-12-19"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "top two go up plus the winner of a play-off between the clubs placed 3rd to 6th",
+        "relegation to the Primera División Amateur is left out: it is not in the data",
+        "the season runs March-December; match days approximate",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-12-19, 2 round(s) a week apart after the last match on 2027-12-05"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "uru-cu",
+      "name": "Copa AUF Uruguay",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-08-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-09-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-10-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-11-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-12-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "uru-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "uru-2",
+          "selection": "highest",
+          "count": 8
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all 16 First Division clubs and the eight best Second Division clubs of the annual table take part, plus 16 amateur (OFI) clubs that are not in the data",
+        "the real first phase is six groups of four; modelled as a straight knockout round",
+        "the winner takes Uruguay's fourth Copa Libertadores place",
+        "dates approximate: the competition starts in August and runs to December"
+      ]
+    },
+    {
+      "id": "uru-sc",
+      "name": "Supercopa Uruguaya",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "uru-1",
+          "place": 1
+        },
+        {
+          "kind": "league_place",
+          "league": "uru-1",
+          "place": 2
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "uru-1",
+        "place": 3
+      },
+      "verify": [
+        "really the league champion against the Torneo Intermedio winner; the Intermedio is not expressible, so the league runner-up takes that place",
+        "played at the start of the season; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Torneo Intermedio",
+      "reason": "a mid-season two-group tournament inside the First Division; not a separate competition the structure can hold"
+    },
+    {
+      "source": "Copa de la Liga AUF",
+      "reason": "a January pre-season tournament in groups, not a knockout cup"
+    }
+  ],
+  "groups": []
+}

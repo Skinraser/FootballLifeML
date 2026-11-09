@@ -1,0 +1,284 @@
+{
+  "country": 127,
+  "name": "Nicaragua",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga Primera 2026-27 (Apertura 2026, started July 2026): 10 clubs; usual size 10 (2024-25, 2025-26 and 2026-27 all 10). San Marcos FC (Segunda División champion, Apertura 2025 and Clausura 2026) promoted; Real Madriz FC relegated (last in the 2025-26 aggregate table); UNAN Managua kept its place by beating Matiguás FC 3-1 in the playoff.",
+    "The database has no second level for Nicaragua, so Real Madriz leaves to no league and San Marcos FC is a new club (the earlier research's 'Segunda división' and 'Liga de Ascenso' leagues are not in this database).",
+    "San Marcos FC squad: 22 players from the club's Wikipedia squad list (as of October 2026); no second squad source found. All birth dates are approximate years (none published); positions: the two GKs and the listed DFs (as CB) and MF Harry Rivas (CMF) are from the list, the others are the CMF placeholder. The GK Denis Espinoza may be the veteran Denis Espinoza (1983-08-25) the database has at Walter Ferretti; not confirmed, so he is given as a separate approximate entry (1995) - check on review."
+  ],
+  "leagues": [
+    {
+      "league": "Primera Division Nicaraguense",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_Primera_de_Nicaragua",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_Primera_de_Nicaragua",
+        "https://www.sportytrader.com/en/results-live/diriangen-fc-san-marcos-fc-8624863/",
+        "https://www.sportytrader.com/en/results-live/san-marcos-fc-managua-fc-8624877/"
+      ],
+      "line_up": [
+        {
+          "club": "ART Municipal Jalapa",
+          "db_id": 10698
+        },
+        {
+          "club": "CD Walter Ferretti",
+          "db_id": 10696
+        },
+        {
+          "club": "Club Sport Sébaco",
+          "db_id": 10419
+        },
+        {
+          "club": "Diriangén FC",
+          "db_id": 10697
+        },
+        {
+          "club": "Managua FC",
+          "db_id": 10903
+        },
+        {
+          "club": "Matagalpa FC",
+          "db_id": 10782
+        },
+        {
+          "club": "Rancho Santana FC",
+          "db_id": 10421
+        },
+        {
+          "club": "Real Estelí FC",
+          "db_id": 10694
+        },
+        {
+          "club": "UNAN Managua FC",
+          "db_id": 10775
+        },
+        {
+          "club": "San Marcos FC",
+          "db_id": null,
+          "from": "Segunda División (2025-26 champion, not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Real Madriz FC",
+          "db_id": 10699,
+          "to_league": null,
+          "why": "relegated to the Segunda División (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "San Marcos FC",
+          "short_name": "San Marcos",
+          "sources": [
+            "https://en.wikipedia.org/wiki/FC_San_Marcos"
+          ],
+          "players": [
+            {
+              "name": "Denis Espinoza",
+              "birth_date": "1995",
+              "nationality": "Nicaragua",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Hernan Benitez",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Jhon Quiñónes",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Erick Velasquez",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Jeremias Aaron Hurtado",
+              "birth_date": "2002",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Angel Osorno",
+              "birth_date": "2001",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Erick Alcázar",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Alan Mercado",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "David Rodriguez",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Wilder Wilson",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Julio Sánchez",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Harry Rivas",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Eduardo Hernandez",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Freddy Ortiz",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Jurgen Berge",
+              "birth_date": "2001",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Ramon Morales",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Giovanni Romero",
+              "birth_date": "2000",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Eyner Calero",
+              "birth_date": "2003",
+              "nationality": "Nicaragua",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Joarlyn Caldera",
+              "birth_date": "2002",
+              "nationality": "Nicaragua",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Esteban Molina",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Ángel Olier",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            },
+            {
+              "name": "Robinson Paterson",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_San_Marcos"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

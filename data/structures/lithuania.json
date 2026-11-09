@@ -1,0 +1,239 @@
+{
+  "country": 219,
+  "name": "Lithuania",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-25"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-08-10"
+      }
+    ],
+    "verify": [
+      "Lithuania plays a calendar-year season (late February to November); the 2027 season is modelled",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "lit-1",
+      "name": "TOPsport A lyga",
+      "source": [
+        "TOPsport A lyga"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-02-26",
+        "last": "2027-11-07"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "lit-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs playing each other four times (36 rounds)",
+        "the last club goes down directly; the 9th plays a promotion/relegation play-off against the Pirma lyga runner-up, modelled through the Pirma lyga's play-off 'against'",
+        "match dates are approximate (late February to early November)"
+      ]
+    },
+    {
+      "id": "lit-2",
+      "name": "Lithuanian I League",
+      "source": [
+        "Lithuanian I League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-13",
+        "last": "2027-10-31"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "lit-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "lit-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-11-21",
+          "against": {
+            "league": "lit-1",
+            "place": 9
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Pirma lyga: the champion goes up directly, the runner-up plays the A lyga's 9th over two legs",
+        "relegation to the II lyga is not modelled: that league isn't in the data",
+        "play-off and match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "lit-cup",
+      "name": "LFF Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-10-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "lit-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "lit-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real LFF taurė also takes II lyga and regional clubs over earlier rounds that start the previous autumn; only the two leagues in the data enter, so the first round has byes",
+        "round dates are approximate; the final is usually played in the autumn",
+        "the winner enters the UEFA Conference League qualifying rounds"
+      ]
+    },
+    {
+      "id": "lit-super",
+      "name": "LFF Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "lit-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "lit-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "lit-1",
+        "place": 2
+      },
+      "verify": [
+        "played before the A lyga season opens; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

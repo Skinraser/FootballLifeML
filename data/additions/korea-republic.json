@@ -1,0 +1,159 @@
+{
+  "country": 16,
+  "name": "Korea Republic",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season used: 2026 (calendar year), as it started in late February/March 2026.",
+    "K League 1: usual size 12 (every season since 2014). 2026 = 2025 minus Suwon FC and Daegu FC (relegated) plus Incheon United (K League 2 champions) and Bucheon FC 1995 (promotion play-off winners). Matches the database exactly.",
+    "K League 2: 17 clubs is an officially agreed size. The K League approved Gimhae FC 2008, Paju Frontier and Yongin FC as new members in August 2025, growing the league from 14 (2025) to 17; it had grown step by step by the same kind of membership decisions (10 in 2021, 11 in 2022, 13 in 2023-24, 14 in 2025). 2026 = 2025 minus Incheon and Bucheon plus Suwon FC, Daegu FC and the three new members. Matches the database exactly. There was no relegation to the K3 League (promotion/relegation with K3 starts in 2027).",
+    "Every K League 1/2 club has 29+ players in the database, so no squad additions; no new clubs, nothing leaves.",
+    "The Korean K3 League was deleted from the database by the user during this recheck, so it isn't covered (the K3 research done before the deletion was dropped)."
+  ],
+  "leagues": [
+    {
+      "league": "Hana Bank K League 1",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_K_League_1",
+        "https://www.kleague.com/"
+      ],
+      "line_up": [
+        {
+          "club": "Bucheon FC 1995",
+          "db_id": 10141
+        },
+        {
+          "club": "Daejeon Hana Citizen FC",
+          "db_id": 9118
+        },
+        {
+          "club": "FC Anyang",
+          "db_id": 10146
+        },
+        {
+          "club": "FC Pohang Steelers",
+          "db_id": 9131
+        },
+        {
+          "club": "FC Seoul",
+          "db_id": 9276
+        },
+        {
+          "club": "Gangwon FC",
+          "db_id": 10139
+        },
+        {
+          "club": "Gimcheon Sangmu FC",
+          "db_id": 10256
+        },
+        {
+          "club": "Gwangju FC",
+          "db_id": 9157
+        },
+        {
+          "club": "Incheon United FC",
+          "db_id": 10118
+        },
+        {
+          "club": "Jeju United FC",
+          "db_id": 9225
+        },
+        {
+          "club": "Jeonbuk",
+          "db_id": 9130
+        },
+        {
+          "club": "Ulsan HD FC",
+          "db_id": 9144
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Hana Bank K League 2",
+      "level": 2,
+      "real_clubs": 17,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_K_League_2",
+        "https://www.dailian.co.kr/news/view/1534572/",
+        "https://v.daum.net/v/20250811162911173"
+      ],
+      "line_up": [
+        {
+          "club": "Ansan Greeners FC",
+          "db_id": 10152
+        },
+        {
+          "club": "Busan IPARK FC",
+          "db_id": 9275
+        },
+        {
+          "club": "Cheonan City FC",
+          "db_id": 10138
+        },
+        {
+          "club": "Chungbuk Cheongju FC",
+          "db_id": 10142
+        },
+        {
+          "club": "Chungnam Asan FC",
+          "db_id": 9366
+        },
+        {
+          "club": "Daegu FC",
+          "db_id": 10116
+        },
+        {
+          "club": "Gimhae FC 2008",
+          "db_id": 10137
+        },
+        {
+          "club": "Gimpo Citizen FC",
+          "db_id": 10147
+        },
+        {
+          "club": "Gyeongnam FC",
+          "db_id": 10120
+        },
+        {
+          "club": "Hwaseong FC",
+          "db_id": 10148
+        },
+        {
+          "club": "Jeonnam Dragons FC",
+          "db_id": 9223
+        },
+        {
+          "club": "Paju Frontier FC",
+          "db_id": 10145
+        },
+        {
+          "club": "Seongnam FC",
+          "db_id": 9797
+        },
+        {
+          "club": "Seoul E-Land FC",
+          "db_id": 10149
+        },
+        {
+          "club": "Suwon FC",
+          "db_id": 10117
+        },
+        {
+          "club": "Suwon Samsung Bluewings",
+          "db_id": 9224
+        },
+        {
+          "club": "Yongin Football Club",
+          "db_id": 10263
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

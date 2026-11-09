@@ -1,0 +1,19 @@
+{
+  "country": 105,
+  "name": "Aruba",
+  "researched": "2026-10-26",
+  "notes": [
+    "Aruba's top level (Division di Honor) is not in the database, so it is skipped. Division Uno (level 2) is in the database with 2 clubs (SV Jong Aruba, SV Sporting); its 2026-27 membership and squads could not be researched.",
+    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+  ],
+  "leagues": [
+    {
+      "league": "Aruban Division Uno",
+      "level": 2,
+      "real_clubs": 2,
+      "sources": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

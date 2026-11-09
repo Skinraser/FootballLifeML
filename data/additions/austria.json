@@ -1,0 +1,1654 @@
+{
+  "country": 194,
+  "name": "Austria",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026/27 as it started (Bundesliga 1 Aug 2026, Regionalliga 31 Jul 2026). Line-ups checked against soccer365.ru (competitions 474, 473, 442) and Wikipedia / tips.at / ligaportal.",
+    "Bundesliga 12 and 2. Liga 16: sizes unchanged for many seasons (12 since 2018/19; 2. Liga 16 since 2018/19). Database line-ups already match 2026/27 (Austria Lustenau up as 2025/26 2. Liga champions, Blau-Weiß Linz down; Voitsberg and Wacker Innsbruck up; Austria Klagenfurt forcibly relegated after insolvency and SV Stripfing withdrew mid-2025/26, so Bregenz stayed up). No changes.",
+    "Third tier from 2026/27: the ÖFB reorganised the Regionalliga into four groups of 16 (East, North = Upper Austria + Salzburg, South = Carinthia + Styria, West = Tyrol + Vorarlberg), replacing East/Mitte/West (2025/26: 16/16/~18). The database has three level-3 leagues: 'Austrian Regional League East' = East; 'Austrian Regional League Central' = South (16, played as two groups of 8 in the first phase: Styria A / Carinthia B); 'Austrian Regional League West' holds both North and West, so real_clubs = 16 + 16 = 32.",
+    "Regionalliga North started with 15 clubs: Salzburg had to supply 8, but SK Bischofshofen lost its licence (no ground) in May 2026 and the Salzburger Liga's 3rd-placed SV Bürmoos declined the free place. Per the fill rule (best club of the level below by last season's final table not already promoted: Grödig 1st and Hallein 2nd were promoted) the fill-in is SV Bürmoos (3rd, Salzburger Liga 2025/26). In reality Bürmoos plays the Salzburger Liga in 2026/27.",
+    "Leaving: ASKÖ Oedt (Central/Mitte) withdrew voluntarily in May 2026 to the OÖ Landesliga, not in the database. No other club leaves; East unchanged.",
+    "New clubs: SV Ried II (Junge Wikinger, North), Wolfsberger AC Amateure and TSV Hartberg Amateure (South; Wikipedia calls it 'Eggendorf/Hartberg Amateure', soccer365 'Hartberg (Am)'), SV Bürmoos (fill-in).",
+    "Ried II: squad from svried.at Junge Wikinger list plus besoccer 2026-27. Players who also hold Ried first-team numbers and sit at SV Ried in the database (Alessandro Goiginger, Conrad Scholl, Sefiwu Abubakar, Raphael Pesu, Nermin Mesić, Leonit Zeqiri, and besoccer's Felix Wimmer, Fabian Lechner, Joris Boguo, Tino Kusanović, Pape Niama Sissoko) were left at the first team. Benaja Frey uses the database's spelling. Simon Holzer (GK, 2008-06-17) is on the Junge Wikinger list but the database has him at Union Gurten; left out pending review. Approximate birth years: Leon Gruber 1996 (besoccer age 30); Edin Shabani, Tobias Kriechhammer, Valentin Holzer, Gregor Indrist, Eliah Murnig 2008 (squad typical, U19 players); positions of Valentin Holzer, Gregor Indrist, Eliah Murnig, Daniel Frauscher are CMF placeholders.",
+    "WAC Amateure: besoccer 2026-27 squad; most players sit at Wolfsberger AC in the database and will move. David Djuric, Adama Dramé, Sankara Karamoko (first-team players) and Tochukwu Raymond (moved on) left out. Stefan Maierhofer and Mickael Dosso use the database's birth dates (2007-10-31, 2005-02-26) where besoccer differs (2007-10-30, 2005-08-23).",
+    "Hartberg Amateure: besoccer 2026-27 squad (18 listed). Seven players besoccer also lists there but the database has at TSV Hartberg's first team (Harald Postl, Florian Gerstl, Paul Bratschko, Jonas Karner, Emir Redžić, David Korherr, Chilohem Onuoha) were left at the first team. David Burger (database: Sturm Graz), Danny Krause (database: WAC) and Paul Mayr (database: Austria Vienna, same birth date) are listed and would move; single source (besoccer).",
+    "SV Bürmoos: 22 players from besoccer 2026-27 plus Jordi-Lewis Sanchez (summer signing per ligaportal; birth year 2002 and CMF are approximate placeholders, nationality assumed Austria).",
+    "FC Liefering: squad additions from the earlier research kept (FotMob + Wikipedia).",
+    "2026-10-27: at the user's request, 4 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Austrian Premier Division",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Austrian_Football_Bundesliga",
+        "https://soccer365.ru/competitions/474/"
+      ],
+      "line_up": [
+        {
+          "club": "FK Austria Vienna",
+          "db_id": 1054
+        },
+        {
+          "club": "Fussballclub RB Salzburg",
+          "db_id": 175
+        },
+        {
+          "club": "Grazer AK 1902",
+          "db_id": 2215
+        },
+        {
+          "club": "LASK",
+          "db_id": 214
+        },
+        {
+          "club": "SC Austria Lustenau",
+          "db_id": 389,
+          "from": "Austrian First Division (2025/26 champions)"
+        },
+        {
+          "club": "SCR Altach",
+          "db_id": 957
+        },
+        {
+          "club": "Sportklub Rapid",
+          "db_id": 1069
+        },
+        {
+          "club": "Sportklub Sturm Graz",
+          "db_id": 215
+        },
+        {
+          "club": "Sportvereinigung Ried",
+          "db_id": 1085
+        },
+        {
+          "club": "TSV Hartberg",
+          "db_id": 946
+        },
+        {
+          "club": "WSG Tirol",
+          "db_id": 2218
+        },
+        {
+          "club": "Wolfsberger AC",
+          "db_id": 1465
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Austrian First Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.tips.at/nachrichten/oesterreich/oesterreich-welt/724071-fix-diese-teams-spielen-in-der-saison-2026-27-in-der-2-liga-in-oesterreich",
+        "https://soccer365.ru/competitions/473/",
+        "https://en.wikipedia.org/wiki/2._Liga_(Austria)"
+      ],
+      "line_up": [
+        {
+          "club": "ASK Voitsberg",
+          "db_id": 953,
+          "from": "Regionalliga Mitte 2025/26 champions"
+        },
+        {
+          "club": "Admira/Wacker",
+          "db_id": 1439
+        },
+        {
+          "club": "FAC Wien",
+          "db_id": 941
+        },
+        {
+          "club": "FC Blau-Weiß Linz",
+          "db_id": 949,
+          "from": "relegated from the Bundesliga"
+        },
+        {
+          "club": "FC Hertha Wels",
+          "db_id": 2884
+        },
+        {
+          "club": "FC Liefering",
+          "db_id": 7611
+        },
+        {
+          "club": "FC Wacker Innsbruck",
+          "db_id": 5157,
+          "from": "Regionalliga West 2025/26 champions"
+        },
+        {
+          "club": "First Vienna FC",
+          "db_id": 352
+        },
+        {
+          "club": "SKN St. Pölten",
+          "db_id": 1093
+        },
+        {
+          "club": "SKU Amstetten",
+          "db_id": 5145
+        },
+        {
+          "club": "SV Austria Salzburg",
+          "db_id": 1484
+        },
+        {
+          "club": "SV Kapfenberg",
+          "db_id": 945
+        },
+        {
+          "club": "Schwarz Weiß Bregenz",
+          "db_id": 5533
+        },
+        {
+          "club": "Sportklub Rapid II",
+          "db_id": 5170
+        },
+        {
+          "club": "Sportklub Sturm Graz II",
+          "db_id": 5146
+        },
+        {
+          "club": "Young Violets Austria",
+          "db_id": 2197
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "FC Liefering",
+          "sources": [
+            "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+            "https://en.wikipedia.org/wiki/FC_Liefering"
+          ],
+          "players": [
+            {
+              "name": "Benjamin Ožegović",
+              "birth_date": "1999-08-09",
+              "nationality": "Austria",
+              "position": "GK",
+              "height": 184,
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Teo Hupfauf",
+              "birth_date": "2010-01-16",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Rafael Feldinger",
+              "birth_date": "2008-08-12",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Jakob Pokorny",
+              "birth_date": "2008-02-23",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Emil Ganser",
+              "birth_date": "2008-03-05",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Ifeanyichukwu Onwuzulike",
+              "birth_date": "2010-01-12",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Nico Masching",
+              "birth_date": "2008-10-02",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Dovas Grudzinskas",
+              "birth_date": "2008-09-17",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Josh O'Dwyer",
+              "birth_date": "2010-03-17",
+              "nationality": "Republic of Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Christoph Schaider",
+              "birth_date": "2008-11-15",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Riquelme",
+              "birth_date": "2006-01-07",
+              "nationality": "Brazil",
+              "position": "DMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Said Nišić",
+              "birth_date": "2008-05-05",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Oghenetejiri Adejenughure",
+              "birth_date": "2007-02-04",
+              "nationality": "Austria",
+              "position": "CF",
+              "height": 185,
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Filip Aleksić",
+              "birth_date": "2009-06-10",
+              "nationality": "Austria",
+              "position": "LWF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Yuri Leles",
+              "birth_date": "2007-04-17",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Jakob Werner",
+              "birth_date": "2008-03-14",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering",
+                "https://en.wikipedia.org/wiki/FC_Liefering"
+              ]
+            },
+            {
+              "name": "Johannes Moser",
+              "birth_date": "2008-01-16",
+              "nationality": "Austria",
+              "position": "RWF",
+              "sources": [
+                "https://www.fotmob.com/teams/1915/squad/fc-liefering"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Austrian Regional League East",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Austrian_Regional_League",
+        "https://soccer365.ru/competitions/442/"
+      ],
+      "line_up": [
+        {
+          "club": "FC Marchfeld Donauauen",
+          "db_id": 2209
+        },
+        {
+          "club": "FCM Traiskirchen",
+          "db_id": 1376
+        },
+        {
+          "club": "Favoritner Athletik Club",
+          "db_id": 5173
+        },
+        {
+          "club": "Kremser SC",
+          "db_id": 3036
+        },
+        {
+          "club": "Mattersburger SV 2020",
+          "db_id": 3194
+        },
+        {
+          "club": "SC Wiener Viktoria",
+          "db_id": 1194
+        },
+        {
+          "club": "SC/ESV Parndorf",
+          "db_id": 5158
+        },
+        {
+          "club": "SR Donaufeld",
+          "db_id": 5199
+        },
+        {
+          "club": "SV Gloggnitz",
+          "db_id": 1447
+        },
+        {
+          "club": "SV Oberwart",
+          "db_id": 4398
+        },
+        {
+          "club": "SV Wienerberg 1921",
+          "db_id": 5193
+        },
+        {
+          "club": "Sportverein Horn",
+          "db_id": 5190
+        },
+        {
+          "club": "Sportverein Leobendorf",
+          "db_id": 5189
+        },
+        {
+          "club": "Sportvereinigung Donau",
+          "db_id": 5164
+        },
+        {
+          "club": "USV Scheiblingkirchen",
+          "db_id": 1469
+        },
+        {
+          "club": "Wiener Sport-Club",
+          "db_id": 1442
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Austrian Regional League Central",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Austrian_Regional_League",
+        "https://soccer365.ru/competitions/442/",
+        "https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_2025/26"
+      ],
+      "line_up": [
+        {
+          "club": "ATSV Wolfsberg",
+          "db_id": 952
+        },
+        {
+          "club": "ATUS Velden",
+          "db_id": 1611
+        },
+        {
+          "club": "Deutschlandsberger SC",
+          "db_id": 1119
+        },
+        {
+          "club": "Fußballclub Gleisdorf 09",
+          "db_id": 5174
+        },
+        {
+          "club": "SK Austria Klagenfurt",
+          "db_id": 1499,
+          "from": "Austrian First Division (forced relegation after insolvency, 2025/26)"
+        },
+        {
+          "club": "SV Allerheiligen",
+          "db_id": 5176
+        },
+        {
+          "club": "SV Donau Klagenfurt",
+          "db_id": 1651
+        },
+        {
+          "club": "SVG Bleiburg",
+          "db_id": 947
+        },
+        {
+          "club": "Sportclub Kalsdorf",
+          "db_id": 5159
+        },
+        {
+          "club": "Sportclub Weiz",
+          "db_id": 5177
+        },
+        {
+          "club": "Sportklub Treibach",
+          "db_id": 1125
+        },
+        {
+          "club": "Sportverein Lafnitz",
+          "db_id": 1475
+        },
+        {
+          "club": "Sportverein Tillmitsch",
+          "db_id": 1779
+        },
+        {
+          "club": "VST Völkermarkt",
+          "db_id": 1122
+        },
+        {
+          "club": "Wolfsberger AC Amateure",
+          "db_id": null,
+          "from": "Regionalliga Mitte 2025/26 (11th)"
+        },
+        {
+          "club": "TSV Hartberg Amateure",
+          "db_id": null,
+          "from": "Landesliga Steiermark (Eggendorf/Hartberg Amateure)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Arbeiter Sport Klub Oedt",
+          "db_id": 1717,
+          "to_league": null,
+          "why": "Upper Austrian club; withdrew voluntarily from the Regionalliga in May 2026 and plays in the OÖ Landesliga (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Wolfsberger AC Amateure",
+          "short_name": "WAC Amateure",
+          "sources": [
+            "https://www.besoccer.com/team/squad/wolfsberger-ac-ii",
+            "https://soccer365.ru/competitions/442/",
+            "https://en.wikipedia.org/wiki/Austrian_Regional_League"
+          ],
+          "players": [
+            {
+              "name": "David Skubl",
+              "birth_date": "2001-09-18",
+              "nationality": "Austria",
+              "position": "GK",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/d-skubl-692941"
+              ]
+            },
+            {
+              "name": "Elias Müller",
+              "birth_date": "2005-08-31",
+              "nationality": "Austria",
+              "position": "GK",
+              "height": 185,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/e-muller-994050"
+              ]
+            },
+            {
+              "name": "Julian Vogt",
+              "birth_date": "2008-05-22",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/j-vogt-3309944"
+              ]
+            },
+            {
+              "name": "Lorent Ademi",
+              "birth_date": "2006-01-25",
+              "nationality": "Austria",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/l-ademi-976575"
+              ]
+            },
+            {
+              "name": "Armin Zukic",
+              "birth_date": "2007-01-29",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/a-zukic-3185103"
+              ]
+            },
+            {
+              "name": "Austin Uzondu",
+              "birth_date": "2005-10-25",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/a-uzondu-3599137"
+              ]
+            },
+            {
+              "name": "Cüneyd Parlak",
+              "birth_date": "2007-01-15",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/c-parlak-3185098"
+              ]
+            },
+            {
+              "name": "Fabio Orieschnig",
+              "birth_date": "2009-07-28",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/f-orieschnig-3446113"
+              ]
+            },
+            {
+              "name": "Peter Spannring",
+              "birth_date": "2008-07-07",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/p-spannring-3309940"
+              ]
+            },
+            {
+              "name": "Stefan Maierhofer",
+              "birth_date": "2007-10-31",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/s-maierhofer-3189310"
+              ]
+            },
+            {
+              "name": "Michael Schweiger",
+              "birth_date": "2005-08-25",
+              "nationality": "Austria",
+              "position": "DMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-schweiger-973603"
+              ]
+            },
+            {
+              "name": "Marcel Fritzer",
+              "birth_date": "2004-03-05",
+              "nationality": "Austria",
+              "position": "DMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-fritzer-973055"
+              ]
+            },
+            {
+              "name": "Niklas Ramsbacher",
+              "birth_date": "2007-07-24",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/n-ramsbacher-3185099"
+              ]
+            },
+            {
+              "name": "Marvin Antonitsch",
+              "birth_date": "2007-07-13",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-antonitsch-3185110"
+              ]
+            },
+            {
+              "name": "Aboubacar Drabo",
+              "birth_date": "2005-12-22",
+              "nationality": "Mali",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/aboubacar-drabo-3528815"
+              ]
+            },
+            {
+              "name": "Jannik De Raaij",
+              "birth_date": "2007-11-16",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/j-de-raaij-3855445"
+              ]
+            },
+            {
+              "name": "Philipp Dezulovic",
+              "birth_date": "2009-08-13",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/p-dezulovic-3461251"
+              ]
+            },
+            {
+              "name": "Veljko Vukojević",
+              "birth_date": "2006-08-22",
+              "nationality": "Serbia",
+              "position": "LWF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/veljko-vukojevic-3272486"
+              ]
+            },
+            {
+              "name": "Mickael Dosso",
+              "birth_date": "2005-02-26",
+              "nationality": "Côte d'Ivoire",
+              "position": "LWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/mickael-dosso-885672"
+              ]
+            },
+            {
+              "name": "Sebastian Herrnhofer",
+              "birth_date": "2008-10-06",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/s-herrnhofer-3309934"
+              ]
+            },
+            {
+              "name": "Moritz Korak",
+              "birth_date": "2008-05-08",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-korak-3309937"
+              ]
+            },
+            {
+              "name": "Adin Omeragic",
+              "birth_date": "2007-12-12",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-omeragic-3185096"
+              ]
+            },
+            {
+              "name": "Yasser Dermane",
+              "birth_date": "2006-11-21",
+              "nationality": "Togo",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/y-dermane-3793742"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TSV Hartberg Amateure",
+          "short_name": "Hartberg Am.",
+          "sources": [
+            "https://www.besoccer.com/team/squad/tsc-hartberg-ii",
+            "https://soccer365.ru/competitions/442/",
+            "https://en.wikipedia.org/wiki/Austrian_Regional_League"
+          ],
+          "players": [
+            {
+              "name": "Paul Mayr",
+              "birth_date": "2008-03-29",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/p-mayr-3315901",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Florian Halbauer",
+              "birth_date": "2010-06-11",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/f-halbauer-3895422",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Fabian Trummer",
+              "birth_date": "2005-02-15",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/f-trummer-1012280",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "David Burger",
+              "birth_date": "2005-09-14",
+              "nationality": "Austria",
+              "position": "CB",
+              "height": 189,
+              "sources": [
+                "https://www.besoccer.com/player/d-burger-994072",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Jonas Gmeindl",
+              "birth_date": "2004-03-06",
+              "nationality": "Austria",
+              "position": "LB",
+              "height": 183,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/j-gmeindl-3291068",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Christoph Prasch",
+              "birth_date": "2005-07-20",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/c-prasch-3455209",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Armin Valjevac",
+              "birth_date": "2007-08-19",
+              "nationality": "Austria",
+              "position": "CB",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/a-valjevac-3148068",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Erik Schellenberger",
+              "birth_date": "2005-07-28",
+              "nationality": "Hungary",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/e-schellenberger-3479497",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Matthias Schragl",
+              "birth_date": "2006-04-28",
+              "nationality": "Austria",
+              "position": "CMF",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/m-schragl-3137235",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Simon Freund",
+              "birth_date": "2005-03-03",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/s-freund-3405711",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Jakob Mauerhofer",
+              "birth_date": "2006-11-22",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/j-mauerhofer-3479554",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Raphael Pohl",
+              "birth_date": "2006-02-08",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/r-pohl-3455439",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Marcel Laschet",
+              "birth_date": "2006-10-26",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-laschet-3479580",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Danny Krause",
+              "birth_date": "2004-06-11",
+              "nationality": "Germany",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/d-krause-973517",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Tim Karner",
+              "birth_date": "2008-05-01",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-karner-3309642",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Tim Mauerhofer",
+              "birth_date": "2008-07-15",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/t-mauerhofer-3629988",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Johannes Strobl",
+              "birth_date": "2008-07-12",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/johannes-strobl-3757994",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Matthias Postl",
+              "birth_date": "2005-09-29",
+              "nationality": "Austria",
+              "position": "CF",
+              "height": 185,
+              "sources": [
+                "https://www.besoccer.com/player/m-postl-3434096",
+                "https://www.besoccer.com/team/squad/tsc-hartberg-ii"
+              ]
+            },
+            {
+              "name": "Patrick Nyikos",
+              "birth_date": "2005",
+              "nationality": "Austria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Matteo Rechberger",
+              "birth_date": "2004",
+              "nationality": "Austria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Benedikt Bickel",
+              "birth_date": "2004",
+              "nationality": "Austria",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ricardo Köchl",
+              "birth_date": "2002",
+              "nationality": "Austria",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Austrian Regional League West",
+      "level": 3,
+      "real_clubs": 32,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Austrian_Regional_League",
+        "https://soccer365.ru/competitions/442/",
+        "https://www.ligaportal.at/sbg/salzburger-liga/51778-salzburger-liga-im-rueckblick-die-tops-und-flops-der-saison-2025-26",
+        "https://www.sn.at/sport/fussball/unterhaus/aufstiegsverzicht-statt-harakiri-topteam-der-salzburger-liga-will-noch-nicht-in-die-regionalliga-art-652711"
+      ],
+      "line_up": [
+        {
+          "club": "FC Dornbirn",
+          "db_id": 5165,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "FC Lustenau",
+          "db_id": 956,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Fussballclub Kitzbühel",
+          "db_id": 1152,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Fussballclub Kufstein",
+          "db_id": 958,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Fussballclub Lauterach",
+          "db_id": 5171,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Fussballclub Wolfurt",
+          "db_id": 1169,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "SCR Altach Juniors",
+          "db_id": 5188,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "SK St. Johann",
+          "db_id": 1157,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "SVG Reichenau",
+          "db_id": 1500,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Sportclub Imst",
+          "db_id": 1359,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Sportclub Röthis",
+          "db_id": 1179,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Sportclub Schwaz",
+          "db_id": 1156,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Sportverein Fügen",
+          "db_id": 1343,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "Sportverein Lochau",
+          "db_id": 1164,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "VfB Hohenems",
+          "db_id": 963,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "WSG Tirol Juniors",
+          "db_id": 2219,
+          "from": "Regionalliga West group"
+        },
+        {
+          "club": "FC Pinzgau Saalfelden",
+          "db_id": 1139,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "LASK Amateure OÖ",
+          "db_id": 2767,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "SPG Wallern/St.Marienkir.",
+          "db_id": 2225,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "SU Bad Leonfelden",
+          "db_id": 1725,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "SV Bad Schallerbach",
+          "db_id": 1134,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "SV Seekirchen",
+          "db_id": 5151,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "Sportklub Vorwärts Steyr",
+          "db_id": 1078,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "Sportverein Grödig",
+          "db_id": 1096,
+          "from": "Regionalliga Nord group (promoted from the Salzburger Liga 2025/26)"
+        },
+        {
+          "club": "Sportverein Kuchl",
+          "db_id": 1273,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "Sportverein Wals-Grünau",
+          "db_id": 1282,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "TSV St. Johann",
+          "db_id": 1137,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "UFC Hallein",
+          "db_id": 2452,
+          "from": "Regionalliga Nord group (promoted from the Salzburger Liga 2025/26)"
+        },
+        {
+          "club": "Union Dietach",
+          "db_id": 1423,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "Union Gurten",
+          "db_id": 1268,
+          "from": "Regionalliga Nord group"
+        },
+        {
+          "club": "SV Ried II",
+          "db_id": null,
+          "from": "Regionalliga Nord group (Junge Wikinger, Regionalliga Mitte 2025/26)"
+        },
+        {
+          "club": "SV Bürmoos",
+          "db_id": null,
+          "from": "fill-in: 3rd in the Salzburger Liga 2025/26, best club not promoted"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "SV Ried II",
+          "short_name": "Junge Wikinger",
+          "sources": [
+            "https://www.svried.at/teams/junge-wikinger/kader/",
+            "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+            "https://www.tips.at/nachrichten/ried/sport/725327-union-gurten-und-junge-wikinger-verabschieden-sich-mit-heimsiegen-aus-der-regionalliga-mitte"
+          ],
+          "players": [
+            {
+              "name": "Benaja Frey",
+              "birth_date": "2008-08-04",
+              "nationality": "Germany",
+              "position": "GK",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/b-frey-3347000"
+              ]
+            },
+            {
+              "name": "Danilo Matovic",
+              "birth_date": "2009-09-28",
+              "nationality": "Serbia",
+              "position": "GK",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/d-matovic-3445945"
+              ]
+            },
+            {
+              "name": "Ante Antosovic",
+              "birth_date": "2008-11-11",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/a-antosovic-3309633"
+              ]
+            },
+            {
+              "name": "Martin Kreuzriegler",
+              "birth_date": "1994-01-10",
+              "nationality": "Austria",
+              "position": "CB",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/m-kreuzriegler-287598"
+              ]
+            },
+            {
+              "name": "Julian Peric",
+              "birth_date": "2008-11-23",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/j-peric-3309605"
+              ]
+            },
+            {
+              "name": "Simon Schwaiger",
+              "birth_date": "2008-11-21",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/s-schwaiger-3309599"
+              ]
+            },
+            {
+              "name": "Timon Spiegl",
+              "birth_date": "2007-10-06",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/t-spiegl-3185141"
+              ]
+            },
+            {
+              "name": "Yannick Steingreß",
+              "birth_date": "2008-10-28",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/y-steingreb-3309602"
+              ]
+            },
+            {
+              "name": "Michael Viehböck",
+              "birth_date": "2008-12-01",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/m-viehbock-3309607"
+              ]
+            },
+            {
+              "name": "Elias Krain",
+              "birth_date": "2008-07-24",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/e-krain-3309592"
+              ]
+            },
+            {
+              "name": "Bernd Gschweidl",
+              "birth_date": "1995-09-08",
+              "nationality": "Austria",
+              "position": "CF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/player/b-gschweidl-214130"
+              ]
+            },
+            {
+              "name": "Daniel Frauscher",
+              "birth_date": "2008-06-14",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii"
+              ]
+            },
+            {
+              "name": "Leon Gruber",
+              "birth_date": "1996",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/l-gruber-3769284"
+              ]
+            },
+            {
+              "name": "Edin Shabani",
+              "birth_date": "2008",
+              "nationality": "North Macedonia",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/e-shabani-3446038"
+              ]
+            },
+            {
+              "name": "Tobias Kriechhammer",
+              "birth_date": "2008",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/",
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/t-kriechhammer-3446048"
+              ]
+            },
+            {
+              "name": "Valentin Holzer",
+              "birth_date": "2008",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/"
+              ]
+            },
+            {
+              "name": "Gregor Indrist",
+              "birth_date": "2008",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/"
+              ]
+            },
+            {
+              "name": "Eliah Murnig",
+              "birth_date": "2008",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.svried.at/teams/junge-wikinger/kader/"
+              ]
+            },
+            {
+              "name": "Niklas Dötzlhofer",
+              "birth_date": "2009-01-02",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/n-dotzlhofer-3309603"
+              ]
+            },
+            {
+              "name": "Tobias Sturm",
+              "birth_date": "2009-05-25",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/t-sturm-3446042"
+              ]
+            },
+            {
+              "name": "Vito Filip Lang",
+              "birth_date": "2009-02-09",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/v-lang-3445956"
+              ]
+            },
+            {
+              "name": "Simon Brenner",
+              "birth_date": "2009-01-29",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/s-brenner-3446030"
+              ]
+            },
+            {
+              "name": "Michael Awolola",
+              "birth_date": "2010-04-05",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/neuhofen-ried-ii",
+                "https://www.besoccer.com/player/m-awolola-3593701"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SV Bürmoos",
+          "short_name": "Bürmoos",
+          "sources": [
+            "https://www.besoccer.com/team/squad/sv-burmoos",
+            "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
+          ],
+          "players": [
+            {
+              "name": "Maximilian Eder",
+              "birth_date": "2007-07-05",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/m-eder-3254089",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Marco Maier",
+              "birth_date": "2004-03-27",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/m-maier-3361460",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Jakob Satzinger",
+              "birth_date": "2008-08-05",
+              "nationality": "Austria",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/j-satzinger-3481375",
+                "https://www.besoccer.com/team/squad/sv-burmoos",
+                "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
+              ]
+            },
+            {
+              "name": "Valentino Jovic",
+              "birth_date": "1998-05-17",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "GK",
+              "height": 192,
+              "sources": [
+                "https://www.besoccer.com/player/v-jovic-290437",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Stefan Permanschlager",
+              "birth_date": "1995-05-12",
+              "nationality": "Austria",
+              "position": "CB",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/stefan-permanschlager-626190",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Raphael Staguller",
+              "birth_date": "2003-12-19",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/raphael-staguller-3291744",
+                "https://www.besoccer.com/team/squad/sv-burmoos",
+                "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
+              ]
+            },
+            {
+              "name": "Eric Wagner",
+              "birth_date": "2000-04-01",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/eric-wagner-782278",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Tobias Mösl",
+              "birth_date": "2002-04-12",
+              "nationality": "Austria",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/t-mosl-3350964",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Josef Urban",
+              "birth_date": "1997-02-17",
+              "nationality": "Germany",
+              "position": "RB",
+              "sources": [
+                "https://www.besoccer.com/player/josef-urban-781931",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Patrick Probst",
+              "birth_date": "2000-02-01",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/p-probst-869880",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Michael Switil",
+              "birth_date": "1997-03-22",
+              "nationality": "Austria",
+              "position": "DMF",
+              "height": 177,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/m-switil-287648",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Hasan Avdic",
+              "birth_date": "1997-05-01",
+              "nationality": "Austria",
+              "position": "DMF",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/hasan-avdic-781840",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Stephan Dorfmayr",
+              "birth_date": "2004-02-24",
+              "nationality": "Austria",
+              "position": "AMF",
+              "other_positions": [
+                "CF"
+              ],
+              "height": 174,
+              "sources": [
+                "https://www.besoccer.com/player/stephan-dorfmayr-890697",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Nedim Suljic",
+              "birth_date": "2004-08-08",
+              "nationality": "Austria",
+              "position": "RMF",
+              "sources": [
+                "https://www.besoccer.com/player/n-suljic-911039",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Daniel Peterka",
+              "birth_date": "2002-11-24",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/d-peterka-907322",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Ivaylo Bogomilov",
+              "birth_date": "2004-07-22",
+              "nationality": "Bulgaria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/ivaylo-bogomilov-3674751",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Manfred Pabinger",
+              "birth_date": "1994-12-21",
+              "nationality": "Austria",
+              "position": "LMF",
+              "sources": [
+                "https://www.besoccer.com/player/manfred-pabinger-781932",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Philip Kirchtag",
+              "birth_date": "1998-03-03",
+              "nationality": "Austria",
+              "position": "RWF",
+              "sources": [
+                "https://www.besoccer.com/player/philip-kirchtag-837633",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Zaid Almofashi",
+              "birth_date": "2008-01-10",
+              "nationality": "Syria",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/z-almofashi-3628905",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Manuel Jung",
+              "birth_date": "1993-08-01",
+              "nationality": "Germany",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-jung-525336",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Melvis Memic",
+              "birth_date": "2001-02-13",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/m-memic-718275",
+                "https://www.besoccer.com/team/squad/sv-burmoos"
+              ]
+            },
+            {
+              "name": "Almir Omanovic",
+              "birth_date": "2001-11-05",
+              "nationality": "Austria",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/a-omanovic-3447139",
+                "https://www.besoccer.com/team/squad/sv-burmoos",
+                "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
+              ]
+            },
+            {
+              "name": "Jordi-Lewis Sanchez",
+              "birth_date": "2002",
+              "nationality": "Austria",
+              "position": "CMF",
+              "sources": [
+                "https://www.ligaportal.at/sbg/salzburger-liga/51882-vom-charmanten-aussenseiter-zum-titelfavoriten-buermoos-will-im-jubilaeumsjahr-glaenzen"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "country": 42,
+  "name": "Turkmenistan",
+  "season": {
+    "starts": "2027-03-15",
+    "ends": "2027-11-30",
+    "windows": [
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-03-20"
+      },
+      {
+        "opens": "2027-06-15",
+        "closes": "2027-07-15"
+      }
+    ],
+    "verify": [
+      "Turkmenistan plays a calendar-year season, April-November (the 2026 season started on 4 April)",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tur-1",
+      "name": "Turkmenistani Higher League",
+      "source": [
+        "Turkmenistani Higher League"
+      ],
+      "level": 1,
+      "clubs": 8,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-04-02",
+        "last": "2027-11-20"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "8 clubs play each other four times (28 match days), April to November",
+        "promotion from the First League happens by invitation rather than by result, and the First League is not in the data, so nobody goes down",
+        "match days approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "tur-cup",
+      "name": "Turkmenistan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-06",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-05-20"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-07-15",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-07-29"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "tur-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all 8 Higher League clubs enter at the quarter-finals (the 2026 edition started there on 6 May)",
+        "two legs in the quarter-finals and semi-finals, a single final; to verify",
+        "dates approximate"
+      ]
+    },
+    {
+      "id": "tur-sc",
+      "name": "Turkmenistan Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-03-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "tur-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "tur-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "tur-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion against the cup winner, played before the season starts; the date is approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "groups": []
+}

@@ -1,0 +1,175 @@
+{
+  "country": 199,
+  "name": "Bulgaria",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: First League 14. It had 16 clubs from 2021/22 to 2025/26 and was cut to 14 from 2026/27 by the league's agreed format change: three clubs went down directly in 2025/26, one came up, and Septemvri kept its place in the play-off against Yantra. Second League 18. Wikipedia tables: 18 in 2023/24, 20 in 2024/25 and 18 drawn for 2025/26 (17 played after Krumovgrad withdrew). The 2026/27 table and stadium list, Soccerway's fixtures and the league article's infobox ('18, 16 from 2027-28') all give 18, so 18 is taken as the usual size. No fill-ins.",
+    "Both line-ups already match the database (Dunav Ruse promoted; Beroe, Dobrudzha, Montana relegated; Nesebar and Rilski Sportist up from the Third League; Sevlievo, Minyor Pernik and Belasitsa down). Every club has 16 or more players, so there are no squad additions. CSKA Sofia II and Ludogorets II play one level below their first teams, as the rules allow.",
+    "Unconfirmed: the 2026-27 Wikipedia article's introduction says 20 teams and lists Chernomorets Balchik and Lokomotiv Mezdra as having declined promotion. If 20 had been the agreed size, the two empty places would go to the best non-promoted Third League clubs of 2025/26. This file keeps the usual 18 (above), so nothing is filled; worth a check against soccer365. The earlier file's Third League entries are dropped because those leagues are not in the database any more."
+  ],
+  "leagues": [
+    {
+      "league": "Bulgarian First League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_First_Professional_Football_League_(Bulgaria)",
+        "https://ca.soccerway.com/bulgaria/parva-liga"
+      ],
+      "line_up": [
+        {
+          "club": "Arda 1924 Kardzhali",
+          "db_id": 6429
+        },
+        {
+          "club": "Botev Plovdiv",
+          "db_id": 3331
+        },
+        {
+          "club": "Botev Vratsa",
+          "db_id": 3328
+        },
+        {
+          "club": "CSKA 1948 Sofia",
+          "db_id": 3343
+        },
+        {
+          "club": "CSKA Sofia",
+          "db_id": 3341
+        },
+        {
+          "club": "Cherno More Varna",
+          "db_id": 965
+        },
+        {
+          "club": "Dunav Ruse",
+          "db_id": 3334,
+          "from": "Bulgarian Second League (champions 2025/26)"
+        },
+        {
+          "club": "Levski Sofia",
+          "db_id": 3710
+        },
+        {
+          "club": "Lokomotiv 1929 Sofia",
+          "db_id": 3762
+        },
+        {
+          "club": "Lokomotiv Plovdiv",
+          "db_id": 3732
+        },
+        {
+          "club": "Ludogorets Razgrad",
+          "db_id": 283
+        },
+        {
+          "club": "Septemvri Sofia",
+          "db_id": 491
+        },
+        {
+          "club": "Slavia Sofia",
+          "db_id": 3765
+        },
+        {
+          "club": "Spartak 1918 Varna",
+          "db_id": 3332
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Bulgarian Second League",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Second_Professional_Football_League_(Bulgaria)",
+        "https://ca.soccerway.com/bulgaria/vtora-liga",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Second_Professional_Football_League_(Bulgaria)"
+      ],
+      "line_up": [
+        {
+          "club": "Beroe Stara Zagora",
+          "db_id": 3709,
+          "from": "Bulgarian First League (relegated 2025/26)"
+        },
+        {
+          "club": "CSKA Sofia II",
+          "db_id": 3340
+        },
+        {
+          "club": "Chernomorets 1919 Burgas",
+          "db_id": 3339
+        },
+        {
+          "club": "Dobrudzha 1919 Dobrich",
+          "db_id": 3329,
+          "from": "Bulgarian First League (relegated 2025/26)"
+        },
+        {
+          "club": "Etar Veliko Tarnovo",
+          "db_id": 6426
+        },
+        {
+          "club": "Fratria",
+          "db_id": 2919
+        },
+        {
+          "club": "Hebar Pazardzhik",
+          "db_id": 6422
+        },
+        {
+          "club": "Lokomotiv Gorna",
+          "db_id": 3711
+        },
+        {
+          "club": "Ludogorets II",
+          "db_id": 3337
+        },
+        {
+          "club": "Marek 1915 Dupnitsa",
+          "db_id": 974
+        },
+        {
+          "club": "Montana 1921",
+          "db_id": 3763,
+          "from": "Bulgarian First League (relegated 2025/26)"
+        },
+        {
+          "club": "Nesebar",
+          "db_id": 7468,
+          "from": "Third League (promoted 2025/26)"
+        },
+        {
+          "club": "Pirin Blagoevgrad",
+          "db_id": 3764
+        },
+        {
+          "club": "Rilski Sportist Samokov",
+          "db_id": 7458,
+          "from": "Third League (promoted 2025/26)"
+        },
+        {
+          "club": "Spartak Pleven",
+          "db_id": 3330
+        },
+        {
+          "club": "Sportist Svoge",
+          "db_id": 6424
+        },
+        {
+          "club": "Vihren Sandanski",
+          "db_id": 6425
+        },
+        {
+          "club": "Yantra 2019 Gabrovo",
+          "db_id": 6423
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

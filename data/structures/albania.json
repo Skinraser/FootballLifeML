@@ -1,0 +1,257 @@
+{
+  "country": 191,
+  "name": "Albania",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "alb-1",
+      "name": "Kategoria Superiore",
+      "source": [
+        "Albanian Superleague"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "alb-2",
+          "places": [
+            9,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs play each other four times (36 matches), then only the top four play on: a championship round of one more round among themselves. 5th to 10th play no more, and the regular season's table is where they finish.",
+        "the points taken into the championship round are HALVED (en.wikipedia.org/wiki/Kategoria_Superiore)",
+        "the bottom two go down; the 8th plays the Kategoria e Pare play-off winner for its place (written on Kategoria e Pare)",
+        "sources disagree: the English Wikipedia article says 27 matches, a top six and the 9th in the play-off, while the German article and Sportmonks say 36 matches, a top four and the 8th. The second reading is the one used here.",
+        "match dates approximate: 39 matchdays between the first and last date means midweeks"
+      ],
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "halved"
+      }
+    },
+    {
+      "id": "alb-2",
+      "name": "Kategoria e Pare",
+      "source": [
+        "Albanian First Category"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-29",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "alb-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "alb-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "knockout",
+          "final": "2027-06-05",
+          "against": {
+            "league": "alb-1",
+            "place": 8
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two are promoted directly; 3rd-6th play off and the winner meets the Kategoria Superiore's 8th for a fourth place (reported for 2026/27 by Balkanweb)",
+        "the play-off is a seeded knockout: 3rd-6th in the semi-finals, a final between the winners, then the winner of that against the Superiore's 8th",
+        "33 rounds (each pair three times) is assumed from recent seasons",
+        "Kategoria e Dyte below is not in the data, so the pyramid stops here",
+        "match days are approximate",
+        "the play-off's final moved from 2027-05-29 to 2027-06-05: it is 3 rounds a week apart, so the first of them has to fall after 2027-05-15, the league's last match"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "alb-ku",
+      "name": "Kupa e Shqipërisë",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-02",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-02-10"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-14"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "alb-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "alb-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Kategoria e Dyte clubs, which aren't in the data; the early rounds are therefore mostly byes",
+        "all round dates are approximate; the final is played at the Air Albania Stadium, Tirana",
+        "the quarter-finals and semi-finals are two-legged; the first round is a single match"
+      ]
+    },
+    {
+      "id": "alb-sk",
+      "name": "Superkupa e Shqipërisë",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Superkupa",
+          "date": "2026-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "alb-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "alb-ku"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "alb-1",
+        "place": 2
+      },
+      "verify": [
+        "the date is approximate: the Superkupa is played shortly before the league season starts"
+      ]
+    }
+  ],
+  "excluded": []
+}

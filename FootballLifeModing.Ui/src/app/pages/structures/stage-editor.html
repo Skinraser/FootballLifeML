@@ -1,0 +1,182 @@
+@let s = stage();
+<div class="title-row">
+  <h2>{{ competition().short || competition().name }} {{ s.name }}</h2>
+  <span class="chip">{{ s.clubs ?? 'varies' }} clubs</span>
+</div>
+
+<datalist id="stage-targets">
+  @for (t of targets(); track t.id) { <option [value]="t.id">{{ t.name }}</option> }
+</datalist>
+
+<mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)" animationDuration="0" mat-stretch-tabs="false" data-editor>
+
+  <mat-tab label="Format">
+    <div class="tab narrow">
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Name</mat-label>
+          <input matInput [ngModel]="s.name" (ngModelChange)="set(s, 'name', $event)" /></mat-form-field>
+        <mat-form-field class="id"><mat-label>Id</mat-label>
+          <input matInput [value]="s.id" (change)="rename($any($event.target).value)" /></mat-form-field>
+      </div>
+      @if (idError()) { <p class="warning">{{ idError() }}</p> }
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Kind</mat-label>
+          <mat-select [value]="s.kind" (selectionChange)="setKind($event.value)">
+            @for (k of data().catalog.stageKinds; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+          </mat-select></mat-form-field>
+        <mat-form-field class="medium"><mat-label>Path</mat-label>
+          <input matInput [ngModel]="s.path ?? ''" (ngModelChange)="set(s, 'path', $event.trim() || null)" placeholder="champions, league…" /></mat-form-field>
+        @if (body().regions.length) {
+          <mat-form-field class="medium"><mat-label>Region</mat-label>
+            <mat-select [value]="s.region" (selectionChange)="set(s, 'region', $event.value)">
+              <mat-option [value]="null">All</mat-option>
+              @for (r of body().regions; track r.id) { <mat-option [value]="r.id">{{ r.name }}</mat-option> }
+            </mat-select></mat-form-field>
+        }
+      </div>
+      <div class="line">
+        <mat-form-field class="small"><mat-label>Clubs</mat-label>
+          <input matInput type="number" min="2" [ngModel]="s.clubs" (ngModelChange)="set(s, 'clubs', num($event, 2, true))" placeholder="varies" /></mat-form-field>
+        @if (!isTable()) {
+          <mat-form-field class="small"><mat-label>Go through</mat-label>
+            <input matInput type="number" min="1" [ngModel]="s.advance" (ngModelChange)="set(s, 'advance', num($event, 1, true))" placeholder="half" /></mat-form-field>
+        }
+      </div>
+      <p class="muted described">Leave the clubs empty when the size depends on the entries (rounds with byes). "Go through" is only needed when it isn't half the clubs.</p>
+
+      @if (isTable()) {
+        <div class="line">
+          @if (s.kind === 'groups' || s.groups) {
+            <mat-form-field class="small"><mat-label>{{ s.kind === 'groups' ? 'Groups' : 'Tables' }}</mat-label>
+              <input matInput type="number" min="1" [ngModel]="s.groups" (ngModelChange)="set(s, 'groups', num($event, 1, true))" /></mat-form-field>
+          }
+          @if (s.kind === 'groups') {
+            <mat-form-field class="medium"><mat-label>Each pair meets</mat-label>
+              <mat-select [value]="s.meetings" (selectionChange)="set(s, 'meetings', $event.value)">
+                <mat-option [value]="1">Once</mat-option><mat-option [value]="2">Twice</mat-option>
+              </mat-select></mat-form-field>
+          } @else {
+            <mat-form-field class="small"><mat-label>Matches each</mat-label>
+              <input matInput type="number" min="1" [ngModel]="s.matches" (ngModelChange)="set(s, 'matches', num($event, 1, true))" /></mat-form-field>
+            @if (!s.groups) { <button matButton (click)="set(s, 'groups', 2)">Split into tables</button> }
+          }
+          <mat-form-field class="small"><mat-label>Pots</mat-label>
+            <input matInput type="number" min="1" [ngModel]="s.pots" (ngModelChange)="set(s, 'pots', num($event, 1, true))" /></mat-form-field>
+        </div>
+        <mat-form-field class="full"><mat-label>Points, when not 3 / 1 / 0</mat-label>
+          <input matInput [value]="pointsText()" (change)="setPoints($any($event.target).value)" placeholder="win=3, shootout_win=2, shootout_loss=1" /></mat-form-field>
+      } @else {
+        <div class="line">
+          <mat-form-field class="medium"><mat-label>Legs</mat-label>
+            <mat-select [value]="s.legs" (selectionChange)="set(s, 'legs', $event.value)">
+              <mat-option [value]="1">One match</mat-option><mat-option [value]="2">Two legs</mat-option>
+            </mat-select></mat-form-field>
+        </div>
+        <p class="muted">When it's level:</p>
+        <mat-checkbox [checked]="s.awayGoals" (change)="set(s, 'awayGoals', $event.checked)">Away goals count</mat-checkbox>
+        <mat-checkbox [checked]="s.extraTime" (change)="set(s, 'extraTime', $event.checked)">Extra time</mat-checkbox>
+        <mat-checkbox [checked]="s.penalties" (change)="set(s, 'penalties', $event.checked)">Penalties</mat-checkbox>
+        <mat-checkbox [checked]="s.neutral" (change)="set(s, 'neutral', $event.checked)">At a neutral venue</mat-checkbox>
+      }
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Draw and order">
+    <div class="tab narrow">
+      <mat-form-field class="full"><mat-label>Draw</mat-label>
+        <mat-select [value]="s.draw" (selectionChange)="set(s, 'draw', $event.value)">
+          <mat-option value="">Not set</mat-option>
+          @for (d of data().catalog.draws; track d.key) { <mat-option [value]="d.key">{{ d.label }}</mat-option> }
+        </mat-select></mat-form-field>
+      <h3>Restrictions</h3>
+      @for (r of data().catalog.drawRules; track r.key) {
+        <mat-checkbox [checked]="s.drawRules.includes(r.key)" (change)="toggleRule(r.key, $event.checked)">
+          {{ r.label }} <span class="muted">· {{ r.description }}</span></mat-checkbox>
+      }
+
+      @if (isTable()) {
+        <h3>Tiebreakers</h3>
+        <div class="rules">
+          @for (t of tiebreakers(); track t.key; let i = $index) {
+            <div class="rule">
+              <span class="n">{{ i + 1 }}</span>
+              <div class="text"><b>{{ t.label }}</b><span class="muted">{{ t.description }}</span></div>
+              <button matButton class="icon" (click)="moveTiebreaker(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
+              <button matButton class="icon" (click)="moveTiebreaker(i, 1)" [disabled]="i === tiebreakers().length - 1" aria-label="Move down">↓</button>
+              <button matButton class="icon" (click)="removeTiebreaker(i)" aria-label="Remove">✕</button>
+            </div>
+          }
+        </div>
+        <div class="line">
+          <mat-form-field class="grow"><mat-label>Add a rule</mat-label>
+            <mat-select [(ngModel)]="tiebreakerToAdd">
+              @for (t of availableTiebreakers(); track t.key) { <mat-option [value]="t.key">{{ t.label }}</mat-option> }
+            </mat-select></mat-form-field>
+          <button matButton="tonal" (click)="addTiebreaker()" [disabled]="!tiebreakerToAdd">Add</button>
+        </div>
+      }
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Clubs in and out">
+    <div class="tab">
+      <h3>Coming in</h3>
+      @if (input(); as i) {
+        <p>{{ i.parts.length ? i.parts.join(', ') : 'Nobody yet' }}@if (i.open) { , plus clubs from a stage whose size varies }</p>
+        @if (s.clubs != null && !i.open && i.known !== s.clubs) { <p class="warning">{{ i.known }} come in, but it's set to {{ s.clubs }}.</p> }
+      }
+      <p class="muted described">Clubs come in from the competition's access list, its title holders and extra places, and from other stages' winners, losers or places.</p>
+
+      <h3>Going on</h3>
+      @for (f of s.out; track $index; let i = $index) {
+        <div class="flow">
+          <mat-form-field subscriptSizing="dynamic" class="who"><mat-label>Who</mat-label>
+            <mat-select [value]="f.who" (selectionChange)="set(f, 'who', $event.value)">
+              @if (isTable()) { <mat-option value="places">Places</mat-option> }
+              @else { <mat-option value="winners">Winners</mat-option><mat-option value="losers">Losers</mat-option> }
+            </mat-select></mat-form-field>
+          @if (f.who === 'places') {
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>From</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.places[0]" (ngModelChange)="set(f, 'places', [num($event, 1)!, f.places[1]])" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>To</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.places[1]" (ngModelChange)="set(f, 'places', [f.places[0], num($event, 1)!])" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Best</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.best" (ngModelChange)="set(f, 'best', num($event, 1, true))" placeholder="all" /></mat-form-field>
+          }
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Go to stage</mat-label>
+            <input matInput list="stage-targets" [ngModel]="f.to" (ngModelChange)="set(f, 'to', $event.trim())" /></mat-form-field>
+          <mat-checkbox [checked]="f.next" (change)="set(f, 'next', $event.checked)">Next edition</mat-checkbox>
+          <button matButton class="icon" (click)="removeFlow(i)" aria-label="Remove">✕</button>
+        </div>
+      } @empty { <p class="muted">Nobody goes on: the end of the competition.</p> }
+      <div class="line">
+        @if (isTable()) { <button matButton="tonal" (click)="addFlow('places')">Add places</button> }
+        @else {
+          <button matButton="tonal" (click)="addFlow('winners')">Add winners</button>
+          <button matButton="tonal" (click)="addFlow('losers')">Add losers</button>
+        }
+      </div>
+      <p class="muted described">"Best" keeps only the best clubs in those places across all groups (best runners-up, best third-placed). Stages of other confederations are named like uefa/ucl-q1.</p>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Dates and notes">
+    <div class="tab narrow">
+      <h3>Dates of this edition</h3>
+      @for (d of s.dates; track $index; let i = $index) {
+        <div class="line">
+          <mat-form-field subscriptSizing="dynamic"><mat-label>{{ s.kind === 'knockout' || s.kind === 'final' ? 'Leg ' + (i + 1) : 'Matchday ' + (i + 1) }}</mat-label>
+            <input matInput type="date" [value]="d" (change)="setDate(i, $any($event.target).value)" /></mat-form-field>
+          <button matButton class="icon" (click)="removeDate(i)" aria-label="Remove date">✕</button>
+        </div>
+      }
+      <button matButton="tonal" (click)="addDate()">Add a date</button>
+      <mat-form-field class="full top"><mat-label>Venue</mat-label>
+        <input matInput [ngModel]="s.venue ?? ''" (ngModelChange)="set(s, 'venue', $event.trim() || null)" /></mat-form-field>
+      <h3>Notes</h3>
+      <app-text-list [items]="s.notes" label="Add a note" (changed)="changed.emit()" />
+      <h3>To verify</h3>
+      <app-text-list [items]="s.verify" label="Something to check" empty="Nothing to verify." (changed)="changed.emit()" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

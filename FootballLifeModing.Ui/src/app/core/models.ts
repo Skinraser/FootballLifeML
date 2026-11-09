@@ -1,0 +1,543 @@
+// The shapes the .NET API sends (FootballLifeModing.Api/ApiHost.cs), camelCased.
+
+export interface Counts {
+  nations: number;
+  competitions: number;
+  clubs: number;
+  players: number;
+  freeAgents: number;
+  edits: number;
+}
+
+export interface DatabaseInfo {
+  path: string;
+  counts: Counts;
+  imported: string | null;
+  issueKinds: { kind: string; count: number }[];
+  defaults: { newLife: string | null; nationsFile: string };
+}
+
+export interface ImportState {
+  running: boolean;
+  error: string | null;
+  result: { parts: number; nations: number; competitions: number; clubs: number; players: number; issues: number; took: string } | null;
+  log: string[];
+}
+
+export interface ImportIssue {
+  id: number;
+  kind: string;
+  entity: string;
+  entityId: number | null;
+  message: string;
+}
+
+export type FieldKind = 'text' | 'int' | 'date' | 'bool' | 'choice' | 'ref';
+
+export interface FieldDef {
+  column: string;
+  label: string;
+  group: string;
+  kind: FieldKind;
+  min: number;
+  max: number;
+  nullable: boolean;
+  readOnly: boolean;
+  choices: string[] | null;
+  refEntity: string | null;
+}
+
+export interface EntitySchema {
+  name: string;
+  title: string;
+  fields: FieldDef[];
+}
+
+export type Value = string | number | null;
+
+export interface RecordData {
+  id: number;
+  entity: string;
+  title: string;
+  values: Record<string, Value>;
+  refNames: Record<string, string | null>;
+}
+
+export interface RefOption {
+  id: number | null;
+  name: string;
+}
+
+export interface NationItem {
+  id: number;
+  gameId: number;
+  name: string;
+  code: string | null;
+  confederationName: string;
+  clubs: number;
+  players: number;
+}
+
+export interface CompetitionItem {
+  id: number;
+  name: string;
+  sourceName: string;
+  nationId: number;
+  nation: string;
+  clubs: number;
+  players: number;
+  /** Made-up players in the league's clubs. */
+  madeUp: number;
+  structureId: string | null;
+  /** Why the league can't be played as it is (too few clubs, or clubs too small); empty when it can. */
+  problems: string[];
+}
+
+export interface ClubItem {
+  id: number;
+  name: string;
+  nation: string;
+  league: string | null;
+  players: number;
+  /** Made-up players in the squad. */
+  madeUp: number;
+}
+
+export interface PlayerItem {
+  id: number;
+  name: string;
+  birthDate: string;
+  age: number;
+  position: string;
+  club: string | null;
+  nation: string | null;
+  level: number;
+  madeUp: boolean;
+}
+
+export interface EditLogItem {
+  id: number;
+  at: string;
+  origin: string;
+  entity: string;
+  entityId: number;
+  entityName: string | null;
+  field: string;
+  oldValue: string | null;
+  newValue: string | null;
+  undone: boolean;
+}
+
+// ---- league structures (FootballLifeModing.Career/Structures) ----
+
+export interface TransferWindow { opens: string; closes: string; }
+export interface Movement { to: string; places: number[]; group?: string | null; in?: string | null; }
+export interface PlayoffOpponent { league: string; place: number; /** A group of that league whose table the place is read from. */ group?: string | null; }
+export interface StageSource {
+  league: string | null; group: string | null; places: number[];
+  stage: string | null; of: string | null;
+}
+
+export interface PlayoffStage {
+  id: string; name: string; legs: number; date: string | null;
+  from: StageSource[]; winnersTo: string | null; losersTo: string | null;
+}
+
+export interface Playoff {
+  for: string; to: string; places: number[]; format: string;
+  /** The rounds written out, each saying where its winners and its losers go. */
+  stages?: PlayoffStage[];
+  /** seeded or drawn. */
+  seeding?: string;
+  final?: string | null; against?: PlayoffOpponent | null;
+  /** The group whose table the places are read off, rather than the league's own. */
+  group?: string | null;
+  /** The league that group belongs to, when it is not this one. */
+  in?: string | null;
+  /** Further runs of places joining the same bracket, from other groups or leagues. */
+  join?: GroupEntry[];
+}
+
+/** Clubs another league sends into a group: the places of its regular table, inclusive. */
+export interface PhaseJoin { league: string; places: number[]; }
+
+export interface PhaseGroup {
+  name: string;
+  places: number[];
+  rounds: number;
+  /** Clubs of another league that play this group too; empty for a group of this league alone. */
+  join: PhaseJoin[];
+  /** Only the matches among this group's own clubs count towards what it carries in. */
+  among?: boolean;
+  /** Its own carry rule, where it differs from the stage's; null leaves it to the stage. */
+  carry?: string | null;
+}
+
+export interface SeasonTournament { name: string; rounds: number; dates: { first: string; last: string }; }
+
+/** Where a group of a stage takes its clubs from: a run of places, of this league or another. */
+export interface GroupEntry { league: string | null; group: string | null; places: number[] }
+
+export interface StageGroup {
+  name: string;
+  rounds: number;
+  /** Empty in the first stage, which deals the league's own clubs into its groups. */
+  from: GroupEntry[];
+  /** Only the matches among this group's own clubs count towards what it carries in. */
+  among?: boolean;
+  /** Its own carry rule, where it differs from the stage's; null leaves it to the stage. */
+  carry?: string | null;
+}
+
+export interface SeasonStage {
+  name: string;
+  carry: string;
+  groups: StageGroup[];
+  dates: { first: string; last: string };
+}
+
+/** A season that isn't one round robin: a split, two tournaments, or stages written out. */
+export interface SeasonPhases {
+  kind: 'split' | 'tournaments' | 'stages';
+  groups: PhaseGroup[];
+  carry: string;
+  tournaments: SeasonTournament[];
+  stages: SeasonStage[];
+  table: string;
+}
+
+export interface LeagueStructure {
+  id: string;
+  name: string;
+  source: string[];
+  level: number;
+  clubs: number;
+  rounds: number;
+  phases?: SeasonPhases | null;
+  dates: { first: string; last: string };
+  points: { win: number; draw: number; loss: number };
+  tiebreakers: string[];
+  promotion: Movement[];
+  playoffs: Playoff[];
+  relegation: Movement[];
+  bottom: boolean;
+  /** The region this league is the league of, where its level is one league per region. */
+  region?: string | null;
+  verify: string[];
+}
+
+export interface LeagueGroup {
+  id: string;
+  level: number;
+  leagues: string[];
+  allocation: string;
+  feeders: Record<string, string[]>;
+  keepSizes: boolean;
+  verify: string[];
+}
+
+export interface CupRound {
+  id: string;
+  name: string;
+  date: string;
+  legs: number;
+  secondDate?: string | null;
+  ifLevel: string;
+  venue: string;
+  draw: string;
+}
+
+export interface CupEntry { round: string; league: string; selection: string; count?: number | null; }
+export interface CupSlot { kind: 'league_place' | 'cup_winner'; league?: string | null; place?: number | null; cup?: string | null; }
+
+export interface CupStructure {
+  id: string;
+  name: string;
+  kind: 'knockout' | 'single_match';
+  rounds: CupRound[];
+  entries: CupEntry[];
+  participants: CupSlot[];
+  fallback?: CupSlot | null;
+  verify: string[];
+}
+
+export interface CupRoundPreview { round: string; name: string; entering: number; clubs: number; matches: number; byes: number; through: number; }
+
+export interface CountryStructure {
+  country: number;
+  name: string;
+  season: { starts: string; ends: string; windows: TransferWindow[]; verify: string[] };
+  leagues: LeagueStructure[];
+  groups: LeagueGroup[];
+  /** The regions the lower leagues are split along, and the clubs of each. */
+  regions: ClubRegion[];
+  cups: CupStructure[];
+  excluded: { source: string; reason: string }[];
+}
+
+/** A region of a country and its clubs: which league of a split level a club belongs to. */
+export interface ClubRegion { id: string; name: string; clubs: string[]; verify: string[]; }
+
+export interface StructureProblem { leagueId: string | null; message: string; }
+
+export interface CountryData {
+  structure: CountryStructure | null;
+  file: string | null;
+  sources: { name: string; clubs: number; strength: number; clubList: { name: string; strength: number }[] }[];
+  problems: StructureProblem[];
+  cupPreviews: Record<string, CupRoundPreview[]>;
+  leaguePreviews: Record<string, LeagueGroupPreview[]>;
+  playoffPreviews: Record<string, PlayoffStagePreview[]>;
+}
+
+/** One round of one play-off, as its file will play it. */
+export interface PlayoffStagePreview {
+  playoff: string;
+  stage: string;
+  from: string;
+  clubs: number;
+  legs: number;
+  date: string | null;
+  winners: string;
+  losers: string;
+  note: string | null;
+}
+
+/** One group of one stage of a league's season, as its file will play it. */
+export interface LeagueGroupPreview {
+  stage: number;
+  stageName: string;
+  group: string;
+  from: string;
+  clubs: number;
+  rounds: number;
+  matches: number;
+  perClub: number;
+  first: string | null;
+  last: string | null;
+  note: string | null;
+}
+
+export interface CountryRow {
+  gameId: number;
+  name: string;
+  confederation: string;
+  clubs: number;
+  leagues: number;
+  state: 'not-started' | 'in-progress' | 'complete';
+  problems: number | null;
+}
+
+export interface TiebreakerInfo { key: string; label: string; description: string; }
+export interface PlayoffFormat { key: string; label: string; teams: number; description: string; }
+
+export interface Choice { key: string; label: string; description: string; }
+
+export interface StructureCatalog {
+  tiebreakers: TiebreakerInfo[];
+  presets: { name: string; keys: string[] }[];
+  playoffFormats: PlayoffFormat[];
+  phaseKinds: Choice[];
+  phaseCarries: Choice[];
+  phaseTables: Choice[];
+  cupKinds: Choice[];
+  cupLevelRules: Choice[];
+  cupSelections: Choice[];
+  cupVenues: Choice[];
+  cupDraws: Choice[];
+}
+
+// ---- confederations and FIFA (FootballLifeModing.Career/Structures/BodyStructure.cs) ----
+
+export interface BodyRow { id: string; name: string; kind: string; competitions: number; problems: number; verify: number; }
+
+export interface RankingDef {
+  id: string;
+  name: string;
+  of: string;
+  method: string;
+  region: string | null;
+  seasons: number | null;
+  decimals: number | null;
+  truncate: boolean;
+  fixed: string;
+  decides: string;
+  points: Record<string, number>;
+  /** The table as the body publishes it: its columns (oldest season first, each weighted) and rows. */
+  columns: { label: string; weight: number }[];
+  table: RankingRow[];
+  verify: string[];
+}
+
+export interface RankingRow {
+  /** The association, or the association a club or league belongs to. */
+  code: string;
+  /** The club or league, in a ranking of clubs or leagues. */
+  name?: string | null;
+  values: (number | null)[];
+  /** The published total, used only when no values are known. */
+  total?: number | null;
+}
+
+export interface SlotPlace { slot: string; stage: string; count: number; }
+export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; }
+export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; note: string; }
+
+export interface EntryRules {
+  ranking: string | null;
+  rows: AccessRow[];
+  holders: HolderEntry[];
+  extra: { name: string; count: number; stage: string; rule: string }[];
+  members: { code: string; only: string[]; note: string }[];
+  notes: string[];
+}
+
+export interface Flow { who: string; places: number[]; best: number | null; to: string; next: boolean; }
+
+export interface StageDef {
+  id: string;
+  name: string;
+  kind: string;
+  region: string | null;
+  path: string | null;
+  clubs: number | null;
+  advance: number | null;
+  legs: number;
+  extraTime: boolean;
+  awayGoals: boolean;
+  penalties: boolean;
+  neutral: boolean;
+  groups: number | null;
+  meetings: number | null;
+  matches: number | null;
+  pots: number | null;
+  points: Record<string, number>;
+  tiebreakers: string[];
+  draw: string;
+  drawRules: string[];
+  out: Flow[];
+  dates: string[];
+  venue: string | null;
+  notes: string[];
+  verify: string[];
+}
+
+export interface CompetitionDef {
+  id: string;
+  name: string;
+  short: string;
+  kind: string;
+  edition: string;
+  entry: EntryRules;
+  stages: StageDef[];
+  verify: string[];
+}
+
+export interface BodyStructure {
+  id: string;
+  name: string;
+  kind: string;
+  confederation: string | null;
+  reference: string;
+  regions: { id: string; name: string; members: string[] }[];
+  rankings: RankingDef[];
+  competitions: CompetitionDef[];
+  verify: string[];
+}
+
+export interface BodyProblem { competitionId: string | null; stageId: string | null; message: string; }
+export interface StageInput { known: number; open: boolean; parts: string[]; }
+
+export interface BodyData {
+  structure: BodyStructure;
+  file: string;
+  problems: BodyProblem[];
+  inputs: Record<string, StageInput>;
+  /** Association names by code. */
+  nations: Record<string, string>;
+  /** Other bodies' competitions and stages ("uefa/ucl"), for holders and flows that cross over. */
+  references: { competitions: { id: string; name: string }[]; stages: { id: string; name: string }[] };
+  catalog: {
+    stageKinds: Choice[];
+    draws: Choice[];
+    drawRules: Choice[];
+    rankingMethods: Choice[];
+    competitionKinds: Choice[];
+    tiebreakers: TiebreakerInfo[];
+  };
+}
+
+export interface BodyCheck { problems: BodyProblem[]; inputs: Record<string, StageInput>; }
+
+// ---- additions: clubs and players found on the web (docs/additions.md) ----
+
+export type AdditionStatusName = 'pending' | 'added' | 'moved' | 'rejected' | 'exists' | 'invalid';
+
+export interface AdditionsRow {
+  file: string;
+  /** Set when the file can't be read (research may still be writing it). */
+  error?: string;
+  country?: number;
+  name?: string;
+  researched?: string;
+  leagues?: number;
+  notes?: number;
+  leagueProblems?: number;
+  clubs?: Partial<Record<AdditionStatusName, number>>;
+  players?: Partial<Record<AdditionStatusName, number>>;
+}
+
+export interface PlannedPlayer {
+  key: string;
+  name: string;
+  birthDate: string;
+  position: string;
+  nationality: string;
+  age: number;
+  status: AdditionStatusName;
+  problem: string | null;
+  /** The database's player of the same name and birth date at another club, who can be moved here. */
+  existingId: number | null;
+}
+
+export interface PlannedClub {
+  key: string;
+  name: string;
+  status: AdditionStatusName;
+  problem: string | null;
+  sources: string[];
+  players: PlannedPlayer[];
+}
+
+export interface PlannedSquad {
+  club: string;
+  clubId: number | null;
+  problem: string | null;
+  sources: string[];
+  players: PlannedPlayer[];
+}
+
+export interface PlannedLeague {
+  league: string;
+  level: number;
+  realClubs: number;
+  clubsInData: number;
+  problem: string | null;
+  /** The level added players get: the league's average from rated players. */
+  estimateLevel: number;
+  sources: string[];
+  clubs: PlannedClub[];
+  squads: PlannedSquad[];
+  /** The league isn't in the database yet: accepting a club or a move creates it. */
+  new?: boolean;
+  /** Clubs the database has elsewhere that move into this league; problem says where they are now. */
+  moves?: PlannedClub[];
+}
+
+export interface AdditionsPlan {
+  country: number;
+  name: string;
+  researched: string;
+  notes: string[];
+  leagues: PlannedLeague[];
+}

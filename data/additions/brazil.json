@@ -1,0 +1,1574 @@
+{
+  "country": 146,
+  "name": "Brazil",
+  "researched": "2026-10-27",
+  "notes": [
+    "Calendar-year season: the 2026 season as it started (Série A from 29 Jan, Série B from 21 Mar, Série C from 4 Apr 2026). No withdrawals or exclusions before the start; no fill-ins needed.",
+    "Usual sizes: Série A, B and C have had 20 clubs every season since 2006 (A), 2006 (B) and 2021 (C); all three started 2026 with 20.",
+    "Série A 2026 = the database's 20 clubs exactly (Athletico Paranaense, Chapecoense, Coritiba and Remo up from 2025 Série B; Ceará, Fortaleza, Juventude, Sport down). Série B 2026 = the database's 20 clubs exactly (Náutico, Ponte Preta, Londrina, São Bernardo up from Série C; Amazonas, Ferroviária, Paysandu, Volta Redonda down). Checked against Wikipedia and soccer365.",
+    "Série C 2026: ABC, CSA, Retrô and Tombense were relegated from 2025 Série C and play 2026 Série D, which isn't in the database (to_league null). The four 2025 Série D semi-finalists Barra (SC), Inter de Limeira, Maranhão and Santa Cruz were promoted; none is in the database (the Fourth Division the earlier research mentioned is gone), so they're added as new clubs.",
+    "New-club squads are FotMob's current squad pages (fetched 2026-10-27), cross-checked against the Wikipedia current-squad lists (Santa Cruz updated 4 Oct 2026, Barra updated 29 Mar 2026) and soccer365 squad pages; Inter de Limeira's Wikipedia list is from 2025 and Maranhão's page has no squad, so those two rest on FotMob plus soccer365's 2026 entries. Birth dates are FotMob's (exact).",
+    "Maranhão's squad has 23 players: FotMob lists only 23 after its season ended (eliminated in the Série C first phase); I found no fuller 2026 list with birth dates.",
+    "Approximate (placeholder) positions, where FotMob gives only the line (goalkeeper/defender/midfielder/attacker): defenders entered as CB, midfielders as CMF, attackers as CF for João Vinícius (Barra), Kauan Alves Zunto (Barra), Kayque (Barra), Thiago Diniz (Barra), Vitão (Barra), Elvinho (Barra), Felipe Faria Dionisio (Barra), Krystian Gustavo da Silva Cubas (Barra), Nikolas (Barra), Warley (Barra), Betinho (Barra), Matheuzinho (Barra), Nicolás (Barra), Léo Paraíso (Inter de Limeira), Lucas Santos (Inter de Limeira), Claudinho (Inter de Limeira), Freitas (Inter de Limeira), Romarinho (Inter de Limeira), Richard (Inter de Limeira), Luís Felipe Gabriel Almeida (Maranhão), Rodrigo Neguaba (Maranhão), Edson Fernando Diniz Santos Júnior (Maranhão), Lucão (Maranhão), Lucas dos Santos Conceição (Maranhão), Railson Carvalho dos Santos (Maranhão), Jorge Rocha (Maranhão), Emerson Freitas (Maranhão), Pedro Lucas Oliveira Melo (Maranhão), Erverson (Maranhão), Francisco Joelson Ferreira (Maranhão), Kleberson Cícero Fraga dos Santos (Maranhão), Pedro Henrique Oliveira Mouzinho (Maranhão), André Luiz da Conceição Araújo (Maranhão), Rafael Teixeira do Nascimento (Maranhão), Luis Gustavo Santos (Maranhão), Dênis (Santa Cruz), Jeferson Bahia (Santa Cruz), Matheus Vinicius da Silva (Santa Cruz), William Alves (Santa Cruz), Antonilton Batista dos Santos (Santa Cruz), João Pedro (Santa Cruz), Lucas Fabiel Bezerra Leite (Santa Cruz), Pedro Favela (Santa Cruz), Ryan do Nascimento Soares Félix (Santa Cruz), Willian Pontes (Santa Cruz), Jhoninha (Santa Cruz), Léo (Santa Cruz), Vinícius Oliveira Melo da Hora (Santa Cruz).",
+    "Matheus Kayser (Barra) is listed by FotMob among the goalkeepers with a stray 'ST' tag; entered as GK.",
+    "All existing clubs of the three levels have 16+ players in the database, so no squad_additions."
+  ],
+  "leagues": [
+    {
+      "league": "Brazilian National First Division",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+        "https://soccer365.ru/competitions/419/"
+      ],
+      "line_up": [
+        {
+          "club": "Athletico Paranaense",
+          "db_id": 11064,
+          "from": "Brazilian National Second Division (promoted, 2025 Série B)"
+        },
+        {
+          "club": "Atlético Mineiro",
+          "db_id": 11041
+        },
+        {
+          "club": "Botafogo",
+          "db_id": 11042
+        },
+        {
+          "club": "Chapecoense",
+          "db_id": 11117,
+          "from": "Brazilian National Second Division (promoted, 2025 Série B)"
+        },
+        {
+          "club": "Clube do Remo",
+          "db_id": 11122,
+          "from": "Brazilian National Second Division (promoted, 2025 Série B)"
+        },
+        {
+          "club": "Corinthians",
+          "db_id": 11043
+        },
+        {
+          "club": "Coritiba",
+          "db_id": 11065,
+          "from": "Brazilian National Second Division (promoted, 2025 Série B)"
+        },
+        {
+          "club": "Cruzeiro",
+          "db_id": 11031
+        },
+        {
+          "club": "Esporte Clube Bahia SAF",
+          "db_id": 11087
+        },
+        {
+          "club": "Esporte Clube Vitória",
+          "db_id": 11067
+        },
+        {
+          "club": "Flamengo",
+          "db_id": 11044
+        },
+        {
+          "club": "Fluminense Football Club",
+          "db_id": 11045
+        },
+        {
+          "club": "Grêmio",
+          "db_id": 11046
+        },
+        {
+          "club": "Mirassol Futebol Clube",
+          "db_id": 11136
+        },
+        {
+          "club": "Palmeiras",
+          "db_id": 11028
+        },
+        {
+          "club": "Red Bull Bragantino",
+          "db_id": 11089
+        },
+        {
+          "club": "Santos Futebol Clube",
+          "db_id": 11048
+        },
+        {
+          "club": "Sport Club Internacional",
+          "db_id": 11047
+        },
+        {
+          "club": "São Paulo Futebol Clube",
+          "db_id": 11049
+        },
+        {
+          "club": "Vasco",
+          "db_id": 11027
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Brazilian National Second Division",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_B",
+        "https://soccer365.ru/competitions/420/"
+      ],
+      "line_up": [
+        {
+          "club": "América Futebol Clube SAF (MG)",
+          "db_id": 11085
+        },
+        {
+          "club": "Athletic Club SAF (MG)",
+          "db_id": 11138
+        },
+        {
+          "club": "Atlético Goianiense",
+          "db_id": 11086
+        },
+        {
+          "club": "Avaí Futebol Clube",
+          "db_id": 11166
+        },
+        {
+          "club": "Botafogo Futebol Clube (SP)",
+          "db_id": 11206
+        },
+        {
+          "club": "Ceará Sporting Club",
+          "db_id": 11088,
+          "from": "Brazilian National First Division (relegated, 2025 Série A)"
+        },
+        {
+          "club": "Clube Náutico Capibaribe",
+          "db_id": 11898,
+          "from": "Brazilian National Third Division (promoted, 2025 Série C)"
+        },
+        {
+          "club": "Clube de Regatas Brasil",
+          "db_id": 11091
+        },
+        {
+          "club": "Criciúma Esporte Clube",
+          "db_id": 11896
+        },
+        {
+          "club": "Cuiabá Esporte Clube SAF",
+          "db_id": 11893
+        },
+        {
+          "club": "Esporte Clube Juventude",
+          "db_id": 11120,
+          "from": "Brazilian National First Division (relegated, 2025 Série A)"
+        },
+        {
+          "club": "Fortaleza",
+          "db_id": 11121,
+          "from": "Brazilian National First Division (relegated, 2025 Série A)"
+        },
+        {
+          "club": "Goiás Esporte Clube",
+          "db_id": 11066
+        },
+        {
+          "club": "Grêmio Novorizontino SAF",
+          "db_id": 11425
+        },
+        {
+          "club": "Londrina",
+          "db_id": 12080,
+          "from": "Brazilian National Third Division (promoted, 2025 Série C)"
+        },
+        {
+          "club": "Operário Ferroviário Esporte Clube",
+          "db_id": 11131
+        },
+        {
+          "club": "Ponte Preta",
+          "db_id": 11900,
+          "from": "Brazilian National Third Division (promoted, 2025 Série C)"
+        },
+        {
+          "club": "Sport Club do Recife",
+          "db_id": 11902,
+          "from": "Brazilian National First Division (relegated, 2025 Série A)"
+        },
+        {
+          "club": "São Bernardo",
+          "db_id": 11816,
+          "from": "Brazilian National Third Division (promoted, 2025 Série C)"
+        },
+        {
+          "club": "Vila Nova Futebol Clube",
+          "db_id": 11172
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Brazilian National Third Division",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_C",
+        "https://soccer365.ru/competitions/527/",
+        "https://www.tnh1.com.br/noticia/nid/serie-d-2026-definidos-os-96-clubes-classificados-confira-lista/"
+      ],
+      "line_up": [
+        {
+          "club": "Amazonas",
+          "db_id": 11137,
+          "from": "Brazilian National Second Division (relegated, 2025 Série B)"
+        },
+        {
+          "club": "Anápolis Futebol Clube",
+          "db_id": 11821
+        },
+        {
+          "club": "Associação Desportiva Confiança SAF",
+          "db_id": 11840
+        },
+        {
+          "club": "Botafogo Futebol Clube SAF (PB)",
+          "db_id": 11827
+        },
+        {
+          "club": "Brusque",
+          "db_id": 11835
+        },
+        {
+          "club": "Caxias",
+          "db_id": 11831
+        },
+        {
+          "club": "Ferroviária",
+          "db_id": 11134,
+          "from": "Brazilian National Second Division (relegated, 2025 Série B)"
+        },
+        {
+          "club": "Figueirense",
+          "db_id": 11836
+        },
+        {
+          "club": "Floresta Esporte Clube",
+          "db_id": 11441
+        },
+        {
+          "club": "Guarani Futebol Clube",
+          "db_id": 11897
+        },
+        {
+          "club": "Itabaiana",
+          "db_id": 11841
+        },
+        {
+          "club": "Ituano Futebol Clube",
+          "db_id": 11168
+        },
+        {
+          "club": "Maringá",
+          "db_id": 11426
+        },
+        {
+          "club": "Paysandu Sport Club",
+          "db_id": 11899,
+          "from": "Brazilian National Second Division (relegated, 2025 Série B)"
+        },
+        {
+          "club": "Volta Redonda",
+          "db_id": 11123,
+          "from": "Brazilian National Second Division (relegated, 2025 Série B)"
+        },
+        {
+          "club": "Ypiranga Futebol Clube (RS)",
+          "db_id": 11895
+        },
+        {
+          "club": "Barra Futebol Clube (SC)",
+          "db_id": null,
+          "from": "2025 Série D semi-finalist (Série D not in the database)"
+        },
+        {
+          "club": "Associação Atlética Internacional (Limeira)",
+          "db_id": null,
+          "from": "2025 Série D semi-finalist (Série D not in the database)"
+        },
+        {
+          "club": "Maranhão Atlético Clube",
+          "db_id": null,
+          "from": "2025 Série D semi-finalist (Série D not in the database)"
+        },
+        {
+          "club": "Santa Cruz Futebol Clube",
+          "db_id": null,
+          "from": "2025 Série D semi-finalist (Série D not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "ABC Futebol Clube",
+          "db_id": 11165,
+          "to_league": null,
+          "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
+        },
+        {
+          "club": "Centro Sportivo Alagoano",
+          "db_id": 11167,
+          "to_league": null,
+          "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
+        },
+        {
+          "club": "Retrô",
+          "db_id": 11449,
+          "to_league": null,
+          "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
+        },
+        {
+          "club": "Tombense Futebol Clube",
+          "db_id": 11891,
+          "to_league": null,
+          "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Barra Futebol Clube (SC)",
+          "short_name": "Barra",
+          "sources": [
+            "https://www.fotmob.com/teams/1320333/squad/barra-fc",
+            "https://soccer365.ru/clubs/23074/",
+            "https://en.wikipedia.org/wiki/Barra_Futebol_Clube_(SC)"
+          ],
+          "players": [
+            {
+              "name": "Gustavo Dalmina",
+              "birth_date": "2007-08-02",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Matheus Kayser",
+              "birth_date": "1994-12-29",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 194,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Tiago Borghesan",
+              "birth_date": "2008-03-09",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Volpi",
+              "birth_date": "1997-07-11",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 186,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Da Rocha",
+              "birth_date": "2004-12-13",
+              "nationality": "Brazil",
+              "position": "LB",
+              "height": 185,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Guilherme Lazaroni",
+              "birth_date": "1992-11-18",
+              "nationality": "Brazil",
+              "position": "LB",
+              "height": 182,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Jean Pierre",
+              "birth_date": "1993-09-30",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "João Vinícius",
+              "birth_date": "2004-08-20",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Kauan Alves Zunto",
+              "birth_date": "2007-01-30",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Kayque",
+              "birth_date": "2004-04-20",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Léo Duarte",
+              "birth_date": "1999-03-23",
+              "nationality": "Brazil",
+              "position": "RB",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Thiago Diniz",
+              "birth_date": "2008-03-06",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Vavá",
+              "birth_date": "1993-08-01",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Vitão",
+              "birth_date": "1995-04-08",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Elvinho",
+              "birth_date": "1992-01-29",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Felipe Faria Dionisio",
+              "birth_date": "2008-03-25",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Gaudêncio",
+              "birth_date": "2003-02-10",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Krystian Gustavo da Silva Cubas",
+              "birth_date": "2006-04-14",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Marquinho",
+              "birth_date": "2002-04-05",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "height": 181,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Nikolas",
+              "birth_date": "2006-08-06",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 173,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Warley",
+              "birth_date": "1999-12-27",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Betinho",
+              "birth_date": "2002-12-05",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Cléo Silva",
+              "birth_date": "1989-11-21",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 173,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Gabriel Silva",
+              "birth_date": "1999-03-08",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "height": 177,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Lucas Vargas",
+              "birth_date": "2005-01-04",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Matheuzinho",
+              "birth_date": "2006-12-18",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Nicolás",
+              "birth_date": "2001-06-04",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Renan Bernabé",
+              "birth_date": "2003-11-01",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            },
+            {
+              "name": "Vinicius Popó",
+              "birth_date": "2001-02-25",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 179,
+              "sources": [
+                "https://www.fotmob.com/teams/1320333/squad/barra-fc"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Associação Atlética Internacional (Limeira)",
+          "short_name": "Inter de Limeira",
+          "sources": [
+            "https://www.fotmob.com/teams/581840/squad/inter-de-limeira",
+            "https://soccer365.ru/clubs/13734/"
+          ],
+          "players": [
+            {
+              "name": "Pedro Nagel Palandi",
+              "birth_date": "2002-10-14",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Renan Bragança",
+              "birth_date": "1997-11-14",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Alemão",
+              "birth_date": "1990-10-18",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Gabriel Dias",
+              "birth_date": "1994-05-10",
+              "nationality": "Brazil",
+              "position": "RB",
+              "height": 183,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Heitor",
+              "birth_date": "1998-02-19",
+              "nationality": "Brazil",
+              "position": "LB",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "João Victor",
+              "birth_date": "2002-04-06",
+              "nationality": "Brazil",
+              "position": "LB",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Léo Paraíso",
+              "birth_date": "2000-02-28",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Lucas Santos",
+              "birth_date": "1993-06-21",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 181,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Nassom",
+              "birth_date": "2003-02-10",
+              "nationality": "Brazil",
+              "position": "LB",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Robson",
+              "birth_date": "1993-04-06",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Vidal",
+              "birth_date": "1996-08-23",
+              "nationality": "Brazil",
+              "position": "RB",
+              "height": 174,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Yan Silva",
+              "birth_date": "1996-02-19",
+              "nationality": "Brazil",
+              "position": "RB",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Juan Tavares",
+              "birth_date": "2002-04-25",
+              "nationality": "Brazil",
+              "position": "LB",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Claudinho",
+              "birth_date": "2000-11-18",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Emerson Santos",
+              "birth_date": "1992-02-27",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Fabrício Dias",
+              "birth_date": "2004-08-26",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Freitas",
+              "birth_date": "2004-03-19",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 170,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Gabriel Santiago",
+              "birth_date": "2000-02-05",
+              "nationality": "Brazil",
+              "position": "AMF",
+              "height": 170,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Gustavo Bochecha",
+              "birth_date": "1996-06-08",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 173,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Lucas Buchecha",
+              "birth_date": "2000-09-05",
+              "nationality": "Brazil",
+              "position": "AMF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Marco Antônio",
+              "birth_date": "1997-10-01",
+              "nationality": "Brazil",
+              "position": "LMF",
+              "height": 172,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Romarinho",
+              "birth_date": "1994-06-20",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Ronaldo Henrique",
+              "birth_date": "1994-06-27",
+              "nationality": "Brazil",
+              "position": "RMF",
+              "height": 177,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Adryel Silva de Almeida",
+              "birth_date": "2003-10-12",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Felipe Saraiva",
+              "birth_date": "1998-03-09",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "height": 172,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Getúlio",
+              "birth_date": "1997-06-10",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 185,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Miguel Bianconi",
+              "birth_date": "1992-05-14",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 191,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Rafael Oller",
+              "birth_date": "1995-02-24",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Richard",
+              "birth_date": "2001-12-20",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Robinho",
+              "birth_date": "1998-10-20",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            },
+            {
+              "name": "Vitor Leque",
+              "birth_date": "2001-01-19",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "sources": [
+                "https://www.fotmob.com/teams/581840/squad/inter-de-limeira"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maranhão Atlético Clube",
+          "short_name": "Maranhão",
+          "sources": [
+            "https://www.fotmob.com/teams/197781/squad/maranhao",
+            "https://soccer365.ru/clubs/14839/"
+          ],
+          "players": [
+            {
+              "name": "Cauê Assunção da Silva",
+              "birth_date": "2004-02-01",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Jean",
+              "birth_date": "1992-04-28",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 194,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Victor Guilherme Mota de Jesus",
+              "birth_date": "2000-05-02",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Iran Sidny",
+              "birth_date": "1995-11-29",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Luís Felipe Gabriel Almeida",
+              "birth_date": "2006-08-20",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Rodrigo Neguaba",
+              "birth_date": "1999-05-20",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Edson Fernando Diniz Santos Júnior",
+              "birth_date": "2000-11-25",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Lucão",
+              "birth_date": "2000-07-24",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 197,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Lucas dos Santos Conceição",
+              "birth_date": "1997-08-20",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Railson Carvalho dos Santos",
+              "birth_date": "1999-12-23",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Jorge Rocha",
+              "birth_date": "1997-12-09",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Emerson Freitas",
+              "birth_date": "1999-05-10",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Pedro Lucas Oliveira Melo",
+              "birth_date": "2007-05-29",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Maurício Maranhao",
+              "birth_date": "1998-12-14",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 176,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Erverson",
+              "birth_date": "1998-01-18",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 186,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Felipe",
+              "birth_date": "2000-04-23",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Francisco Joelson Ferreira",
+              "birth_date": "1998-09-14",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Kleberson Cícero Fraga dos Santos",
+              "birth_date": "2003-01-22",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Pedro Henrique Oliveira Mouzinho",
+              "birth_date": "2005-05-02",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Pimentinha",
+              "birth_date": "1987-09-13",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 165,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "André Luiz da Conceição Araújo",
+              "birth_date": "1995-01-18",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Rafael Teixeira do Nascimento",
+              "birth_date": "2001-03-24",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            },
+            {
+              "name": "Luis Gustavo Santos",
+              "birth_date": "2000-09-15",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/197781/squad/maranhao"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Santa Cruz Futebol Clube",
+          "short_name": "Santa Cruz",
+          "sources": [
+            "https://www.fotmob.com/teams/9920/squad/santa-cruz",
+            "https://soccer365.ru/clubs/7463/",
+            "https://en.wikipedia.org/wiki/Santa_Cruz_Futebol_Clube"
+          ],
+          "players": [
+            {
+              "name": "Gabriel Souza",
+              "birth_date": "2004-08-03",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Rokenedy",
+              "birth_date": "2002-08-16",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Thiago Coelho",
+              "birth_date": "1995-05-26",
+              "nationality": "Brazil",
+              "position": "GK",
+              "height": 186,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Alex Ruan",
+              "birth_date": "1993-02-05",
+              "nationality": "Brazil",
+              "position": "LB",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Dênis",
+              "birth_date": "2005-12-24",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 192,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Edson",
+              "birth_date": "1999-04-18",
+              "nationality": "Brazil",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Gabriel Rodrigues",
+              "birth_date": "1999-12-27",
+              "nationality": "Brazil",
+              "position": "LMF",
+              "height": 169,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Jeferson Bahia",
+              "birth_date": "1992-05-28",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Matheus Vinicius da Silva",
+              "birth_date": "1999-03-08",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Thiago Ennes",
+              "birth_date": "1996-03-05",
+              "nationality": "Brazil",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "William Alves",
+              "birth_date": "1987-04-29",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Andrey",
+              "birth_date": "1998-02-15",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Antonilton Batista dos Santos",
+              "birth_date": "2002-11-22",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Arilson",
+              "birth_date": "1993-11-30",
+              "nationality": "Brazil",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Eurico",
+              "birth_date": "1994-04-16",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Fabinho",
+              "birth_date": "1986-11-19",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "João Pedro",
+              "birth_date": "1998-10-02",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Léo Costa",
+              "birth_date": "1995-11-12",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Lucas Fabiel Bezerra Leite",
+              "birth_date": "2006-03-05",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Matheus Melo",
+              "birth_date": "1999-03-11",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Patrick Allan",
+              "birth_date": "1994-12-24",
+              "nationality": "Brazil",
+              "position": "AMF",
+              "height": 168,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Pedro Favela",
+              "birth_date": "1999-07-10",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Régis",
+              "birth_date": "1992-11-30",
+              "nationality": "Brazil",
+              "position": "AMF",
+              "height": 170,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Ryan do Nascimento Soares Félix",
+              "birth_date": "2007-08-02",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Silva",
+              "birth_date": "1995-09-07",
+              "nationality": "Brazil",
+              "position": "DMF",
+              "height": 183,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Willian Pontes",
+              "birth_date": "1998-11-28",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 170,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Zé Mário",
+              "birth_date": "1992-02-20",
+              "nationality": "Brazil",
+              "position": "LMF",
+              "other_positions": [
+                "LB"
+              ],
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Alex Sandro",
+              "birth_date": "1995-08-20",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Ariel Nahuelpán",
+              "birth_date": "1987-10-15",
+              "nationality": "Argentina",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Cassiano",
+              "birth_date": "2001-05-16",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Eron",
+              "birth_date": "1998-07-16",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Everaldo",
+              "birth_date": "1994-05-28",
+              "nationality": "Brazil",
+              "position": "LMF",
+              "height": 172,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Jhoninha",
+              "birth_date": "2001-12-29",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Léo",
+              "birth_date": "2006-07-15",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Matheus Cadorini",
+              "birth_date": "2002-09-01",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 192,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Renato",
+              "birth_date": "1990-01-19",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Robinho",
+              "birth_date": "1995-01-19",
+              "nationality": "Brazil",
+              "position": "RWF",
+              "height": 166,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Ronald",
+              "birth_date": "1997-02-05",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "height": 160,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Tiago Marques",
+              "birth_date": "1988-03-03",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 192,
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            },
+            {
+              "name": "Vinícius Oliveira Melo da Hora",
+              "birth_date": "2005-07-22",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/teams/9920/squad/santa-cruz"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

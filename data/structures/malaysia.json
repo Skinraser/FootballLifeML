@@ -1,0 +1,218 @@
+{
+  "country": 21,
+  "name": "Malaysia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mys-1",
+      "name": "Malaysia Super League",
+      "source": [
+        "Malaysian Super League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "cut from 13 to 12 clubs for 2026/27 on licensing grounds; the season runs August 2026 to 23 May 2027",
+        "relegation is to the Malaysia A1 Semi-Pro League, which isn't in the data, so the pyramid stops here and nobody is relegated",
+        "match days are approximate apart from the 23 May 2027 finish"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "mys-fa",
+      "name": "Malaysia FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-21",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-11-04"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-12-09",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-12-16"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-01-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "mys-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the FA Cup also takes A1 Semi-Pro League and amateur clubs, which aren't in the data; the first round therefore has byes",
+        "reported to begin 1-2 September 2026 with the final on 16 January 2027; the rounds in between are approximate"
+      ]
+    },
+    {
+      "id": "mys-mc",
+      "name": "Malaysia Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-01-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-17"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-28"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "mys-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Malaysia Cup opens with a group stage before the knockout rounds; groups aren't expressible, so it is modelled as a pure knockout of the Super League clubs",
+        "reported to run from 22-24 January 2027 with the final on 30 May 2027; the rounds in between are approximate"
+      ]
+    },
+    {
+      "id": "mys-cs",
+      "name": "Malaysia Charity Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Charity Shield",
+          "date": "2026-07-31",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "mys-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "mys-mc"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "mys-1",
+        "place": 2
+      },
+      "verify": [
+        "the date is approximate: the Charity Shield is played just before the league season starts"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "MFL Challenge Cup",
+      "reason": "a cup for A1 Semi-Pro League clubs and Super League reserve sides, which aren't in the data"
+    }
+  ]
+}

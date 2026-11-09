@@ -1,0 +1,322 @@
+{
+  "country": 150,
+  "name": "Paraguay",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-28"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-25"
+      }
+    ],
+    "verify": [
+      "Paraguay plays a calendar-year season of Apertura and Clausura; the 2027 season is modelled as one table",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "par-1",
+      "name": "Paraguay First Division Primera División",
+      "source": [
+        "Paraguay First Division Primera División"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-22",
+              "last": "2027-06-06"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-07-16",
+              "last": "2027-11-28"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-01-22",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "par-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "relegation is really by promedio (points per match over three seasons), not the season table; the bottom two go down",
+        "match dates are approximate",
+        "an Apertura and a Clausura of 22 rounds each over the same 12 clubs"
+      ]
+    },
+    {
+      "id": "par-2",
+      "name": "Paraguay Second Division Intermedia",
+      "source": [
+        "Paraguay Second Division Intermedia"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-06",
+        "last": "2027-11-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "par-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "par-3",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Intermedia really relegates three, to Primera B Metropolitana and Primera B Nacional; only the Metropolitana is in the data, so relegation is trimmed to two to match what comes up",
+        "match dates are approximate"
+      ]
+    },
+    {
+      "id": "par-3",
+      "name": "Paraguay Primera B Metropolitana",
+      "source": [
+        "Paraguay Primera B Metropolitana"
+      ],
+      "level": 3,
+      "clubs": 17,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-13",
+        "last": "2027-11-07"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "par-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "par-2",
+          "places": [
+            2,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-11-28"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the champion goes up; the runner-up really plays off against the Primera B Nacional runner-up, which isn't in the data, so the play-off is modelled as 2nd v 3rd over two legs",
+        "relegation to Primera C is outside the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "par-cp",
+      "name": "Copa Paraguay",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-03-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-08-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "par-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "par-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "par-3",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Copa Paraguay also takes the Primera B Nacional, Primera C and the interior (UFI) clubs, which aren't in the data; the 45 clubs of the three leagues enter at the first round and the rest of the bracket is byes",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "par-sc",
+      "name": "Supercopa Paraguay",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "par-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "par-cp"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "par-1",
+        "place": 2
+      },
+      "verify": [
+        "the league champion against the Copa Paraguay winner, played at the start of the year; date approximate"
+      ]
+    }
+  ]
+}

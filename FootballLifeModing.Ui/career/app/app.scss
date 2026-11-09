@@ -1,0 +1,375 @@
+// Touchline's frame. A fixed rail down the left; a top bar, the screen and a bottom bar to the
+// right of it. The rail and the two bars are the darker navy; the screen is the page.
+
+:host {
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--hints-h);
+  grid-template-areas:
+    'rail top'
+    'rail content'
+    'rail hints';
+  height: 100vh;
+  background: var(--bar);
+}
+
+// a career that hasn't started has no rail and no bars: the start screen is the whole window,
+// and it draws its own step bar across the top
+:host:has(.content.bare) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'content';
+  grid-template-rows: minmax(0, 1fr);
+}
+
+// ------------------------------------------------------------------ the rail
+
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 18px 0 16px;
+  background: var(--bar);
+  // the spectrum down the edge of the screen, with the design's own stops
+  border-right: 3px solid transparent;
+  border-image: linear-gradient(180deg, var(--spectrum)) 1;
+  overflow: hidden auto;
+}
+
+.rail .club {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px 18px;
+  color: var(--bar-text);
+  text-decoration: none;
+
+  span { min-width: 0; }
+  b { display: block; font: italic 800 19px/1.05 'Barlow', sans-serif; color: var(--bar-text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  small { display: block; margin-top: 3px; font-size: 13px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  &:hover b { color: var(--accent); }
+}
+
+.rail .sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 14px;
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 10px;
+    padding: 9px 14px;
+    color: var(--text-2);
+    text-decoration: none;
+    font: italic 800 15px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: nowrap;
+
+    svg { width: 18px; height: 18px; flex: none; color: var(--faint); }
+    &:hover { background: rgba(255, 255, 255, .05); color: var(--bar-text); }
+
+    // the current screen: a white tab, a red tongue on its left and a notch cut from its right
+    &.active {
+      background: #f2f5fc;
+      color: #0e1a45;
+      font-weight: 900;
+      box-shadow: inset 4px 0 0 var(--loss);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+
+      svg { color: #0e1a45; }
+    }
+
+    // a screen that belongs under the one above it
+    &.child {
+      padding-left: 34px;
+      font-size: 13px;
+
+      svg { width: 15px; height: 15px; }
+    }
+
+    .badge {
+      margin-left: auto;
+      padding: 1px 6px;
+      background: var(--loss);
+      color: #fff;
+      font: 800 11px 'Barlow', sans-serif;
+      font-style: normal;
+    }
+  }
+}
+
+.rail .grow { flex: 1; min-height: 14px; }
+
+.rail .card {
+  padding: 12px;
+  margin: 0 14px;
+  border: 1px solid var(--bar-line);
+  background: var(--bar-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    padding-left: 9px;
+    box-shadow: inset 3px 0 0 var(--loss);
+    font: italic 800 12px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--bar-text);
+  }
+
+  .label {
+    display: block;
+    font: 400 11px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--faint);
+  }
+
+  .value {
+    margin: 0;
+    padding: 9px 10px;
+    background: var(--bar-3);
+    border: 1px solid var(--bar-line);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--bar-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.off { color: var(--faint); font-weight: 400; font-style: italic; }
+  }
+
+  .row { display: flex; gap: 6px; }
+
+  .icon {
+    width: 40px;
+    height: 36px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    background: var(--panel-2);
+    color: var(--bar-text);
+    cursor: pointer;
+
+    svg { width: 15px; height: 15px; }
+    &:hover:not(:disabled) { color: var(--accent); border-color: var(--accent-line); }
+    &:disabled { opacity: .4; cursor: default; }
+  }
+
+  .link-btn {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    height: 36px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel-2);
+    color: var(--bar-text);
+    text-decoration: none;
+    font: italic 900 11px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+
+    &:hover { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+  }
+}
+
+.rail .minor {
+  display: flex;
+  flex-direction: column;
+  margin: 12px 14px 0;
+
+  a { display: flex; gap: 10px; align-items: center; padding: 8px 6px; font-size: 13px;
+    color: var(--text-2); text-decoration: none; }
+  a:hover { color: var(--accent); }
+  svg { width: 14px; height: 14px; color: var(--faint); }
+}
+
+.rail .wordmark {
+  margin: 12px 14px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--bar-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  b { font: italic 900 16px 'Barlow', sans-serif; letter-spacing: .24em; color: var(--bar-text); text-transform: uppercase; }
+  small { font-size: 11px; color: var(--faint); }
+}
+
+// --------------------------------------------------------------- the top bar
+
+.top {
+  grid-area: top;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--bar-top);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.top .facts { display: flex; gap: 8px; }
+
+.top .fact {
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bar-2);
+  text-decoration: none;
+  color: inherit;
+
+  span { display: block; font: 400 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); }
+  b { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-weight: 800; font-size: 14px;
+    color: var(--bar-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  b.accent { color: var(--accent); }
+  i { width: 14px; height: 14px; border-radius: 50%; background: var(--draw); box-shadow: inset 0 0 0 1.5px #fff; }
+  i.home { background: #12663a; }
+}
+
+a.fact:hover { border-color: var(--accent-line); }
+
+// the wordmark sits in the middle of the bar, over everything
+.top .brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: italic 900 18px 'Barlow', sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--bar-text);
+  pointer-events: none;
+
+  .mark {
+    width: 34px;
+    height: 26px;
+    background: #dce3f5;
+    clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
+  }
+}
+
+.top .tools { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.top .bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong);
+  background: var(--bar-2);
+  color: var(--bar-text);
+
+  svg { width: 18px; height: 18px; }
+  &:hover { color: var(--accent); border-color: var(--accent-line); }
+
+  .badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    padding: 1px 5px;
+    background: var(--loss);
+    color: #fff;
+    font: 800 10px 'Barlow', sans-serif;
+  }
+}
+
+.top .pad {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bar-2);
+  font-size: 12px;
+  color: var(--faint);
+
+  i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+  &.connected i { background: var(--good); box-shadow: 0 0 0 3px rgba(61, 213, 109, .2); }
+}
+
+.top .grow { flex: 1; }
+
+// ----------------------------------------------------------------- the page
+
+.content {
+  grid-area: content;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow: auto;
+}
+
+.content.bare { grid-area: content; padding: 0; }
+
+// ------------------------------------------------------------ the bottom bar
+//
+// The design calls this the save bar. The career has no revert and saves itself, so the slot
+// its three buttons occupy holds the one action that moves the career on, and the line to its
+// left says what the pad's buttons do here.
+
+.hints {
+  grid-area: hints;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--bar);
+  font-size: 13px;
+  color: var(--muted);
+
+  // the spectrum again, closing the frame
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--spectrum));
+  }
+
+  .hint { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .grow { flex: 1; }
+  .muted { color: var(--faint); }
+  .keys { font-size: 12px; }
+}
+
+.hints .go {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  background: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent-lip);
+  color: var(--accent-ink);
+  font: italic 900 15px 'Barlow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { background: var(--accent-2); }
+  &:disabled { opacity: .55; cursor: default; }
+
+  .pad-btn { background: rgba(0, 0, 0, .22); color: inherit; font-style: normal; }
+}
+
+@media (max-width: 1180px) {
+  .top .brand { display: none; }
+}

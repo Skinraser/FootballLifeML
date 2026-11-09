@@ -1,0 +1,887 @@
+{
+  "country": 200,
+  "name": "Croatia",
+  "researched": "2026-10-26",
+  "notes": [
+    "SuperSport HNL 2026-27 (10 clubs): all in the database (Croatian First League). Vukovar 1991 was relegated and is correctly in the Second League.",
+    "Prva NL 2026-27 has 16 clubs: the database's 15 plus Dinamo Zagreb's reserve side (NK Dinamo Zagreb 2 / GNK Dinamo Zagreb II), added here. Its squad (Wikipedia, as of 11 Sep 2026) is made of players the database already has, mostly under GNK Dinamo Zagreb (79 players). Each one matches by name and birth date, so accepting moves him to the B team. Reject individual players to keep them at the first team. Two were left out: Petar Lončarević (GK, no birth date found) and Aimar Rodriguez (ESP MF, no birth date found; the database's Aimar Rodriguez is a different, Panamanian player).",
+    "SuperSport Druga NL (3rd level) 2026-27 has 16 clubs, all in the database's Croatian Third League. The database also lists HNK Đakovo Croatia and NK Lokomotiva Rijeka there, but neither plays in the 2026-27 Druga NL (left as is).",
+    "Druga NL squad additions (NK Koprivnica, NK Uljanik Pula, NK Slavonija Požega) come from the HNS semafor club pages (official 2026/27 registrations with SuperSport Druga NL appearances, as of 27 Oct 2026) and the semafor player pages (full birth dates, birthplaces). Included: registered goalkeepers and outfield players with at least 2 league appearances or 90 minutes (plus Lovro Černušak and Jakov Matoković, 45 min each, at Požega). Left out as fringe (1 short appearance or none): Koprivnica's Matija Kovač; Uljanik's Roko Anić, Paul Antić, Toni Brajković, Mateo Maras, Mutari Momoh, Petar Grgić; Požega's Patrik Čakalić, Josip Gašparović, Mihael Kapraljević, Roko Raguž, Donnat Tomas.",
+    "Many of these players are dual-registered/loaned youngsters whose parent club the database already has (Koprivnica: NK Slaven Belupo; Uljanik: NK Istra 1961) or are listed at old clubs. They are given with the database's exact name and birth date, so the review screen offers to move them; reject them to keep them at the parent club. Names follow the database where it differs from semafor (Joseph Calusic = semafor 'Joseph Anthony Calusic'; Lovro Loncaric = 'Lovro Lončarić'). For these, position/nationality/height are the database's.",
+    "Approximate values (semafor marks only goalkeeper v outfield player): positions are CMF placeholders for Romeo Matić (NK Koprivnica), Noa Berić (NK Uljanik Pula), Marino Mihočević (NK Uljanik Pula), Andrej Pekica (NK Uljanik Pula), Teo Žiković (NK Uljanik Pula), Lovro Černušak (NK Slavonija Požega), Jakov Matoković (NK Slavonija Požega), Matej Perić (NK Slavonija Požega), Luka Romić (NK Slavonija Požega), Sebastian Šokić (NK Slavonija Požega). Nationality is assumed Croatia for new players born in Croatia, and for Romeo Matić (born Bad Nauheim, Germany: nationality uncertain). Birth dates are all exact (semafor).",
+    "Teo Žiković (Uljanik, semafor born 2008-02-05) is added as new; the database has a Teo Žiković born 2006-06-14 at NK Istra 1961 which may be the same person with a wrong birth date.",
+    "Database players at these clubs who are not on their 2026/27 semafor registrations (probably left): NK Koprivnica: Luka Liklin, Hrvoje Kudumija, Lovro Lazar, Filip Štritar, Ivan Vrkić, Mihael Perić (Jakov Krstanović is registered but semafor lists him now at NK Podravina). NK Uljanik Pula: Ivan Giljanović, Daniel Duvnjak, David Terlević (Marko Cukon now NK Buje, Loren Maružin now NK Pazinka-Pazin, after early-season games). NK Slavonija Požega: Ivan Petković, Lovro Matoš."
+  ],
+  "leagues": [
+    {
+      "league": "Croatian First League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Croatian_Football_League"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Croatian Second League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.betexplorer.com/football/croatia/prva-nl/results/",
+        "https://www.index.hr/sport/clanak/dinamo-prijavio-b-ekipu-u-drugu-ligu-hajduk-nije/2725032.aspx"
+      ],
+      "missing_clubs": [
+        {
+          "name": "GNK Dinamo Zagreb II",
+          "short_name": "Dinamo II",
+          "sources": [
+            "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II",
+            "https://www.betexplorer.com/football/croatia/prva-nl/results/"
+          ],
+          "players": [
+            {
+              "name": "Tai Žnuderl",
+              "birth_date": "2007-01-21",
+              "nationality": "Slovenia",
+              "position": "GK",
+              "height": 201,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Noa Mikić",
+              "birth_date": "2007-01-27",
+              "nationality": "Croatia",
+              "position": "RB",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Nikolas Šimić",
+              "birth_date": "2007-07-12",
+              "nationality": "Croatia",
+              "position": "LB",
+              "height": 186,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Borna Orlić",
+              "birth_date": "2006-09-16",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 189,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Krešimir Radoš",
+              "birth_date": "2008-01-14",
+              "nationality": "Croatia",
+              "position": "DMF",
+              "height": 194,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Mislav Ćutuk",
+              "birth_date": "2007-01-25",
+              "nationality": "Croatia",
+              "position": "CF",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Tomas Baković",
+              "birth_date": "2007-03-29",
+              "nationality": "Croatia",
+              "position": "DMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Sven Šunta",
+              "birth_date": "2007-05-07",
+              "nationality": "Slovenia",
+              "position": "AMF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Patrik Horvat",
+              "birth_date": "2008-05-10",
+              "nationality": "Croatia",
+              "position": "LWF",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Petar Šimun Žaja",
+              "birth_date": "2008-03-27",
+              "nationality": "Croatia",
+              "position": "LB",
+              "height": 190,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Josip Brundić",
+              "birth_date": "2007-05-05",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Nikola Radnić",
+              "birth_date": "2008-06-10",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Noah Nsoki",
+              "birth_date": "2007-02-20",
+              "nationality": "France",
+              "position": "AMF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Leonardo Perković",
+              "birth_date": "2007-07-04",
+              "nationality": "Croatia",
+              "position": "RWF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Šimun Begović",
+              "birth_date": "2007-01-20",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 189,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Ayoub Makhfaoui",
+              "birth_date": "2007-04-10",
+              "nationality": "France",
+              "position": "LWF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Kaloyan Bozhkov",
+              "birth_date": "2008-02-01",
+              "nationality": "Bulgaria",
+              "position": "DMF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Antonio Ćaćić",
+              "birth_date": "2006-06-02",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Egor Molchan",
+              "birth_date": "2008-08-13",
+              "nationality": "Belarus",
+              "position": "AMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Gabrijel Šivalec",
+              "birth_date": "2008-05-05",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 171,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Sven Lovrić",
+              "birth_date": "2007-11-27",
+              "nationality": "Croatia",
+              "position": "LB",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Fuzy Taylor",
+              "birth_date": "2008-06-02",
+              "nationality": "Ghana",
+              "position": "DMF",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Jona Benkotić",
+              "birth_date": "2009-03-20",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 189,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Lautaro Ultra",
+              "birth_date": "2007-05-21",
+              "nationality": "Uruguay",
+              "position": "CMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Fran Kasumović",
+              "birth_date": "2007-06-16",
+              "nationality": "Croatia",
+              "position": "RB",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            },
+            {
+              "name": "Karlo Zulfić",
+              "birth_date": "2007-11-13",
+              "nationality": "Croatia",
+              "position": "RWF",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Croatian Third League",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.betexplorer.com/football/croatia/druga-nl/results/",
+        "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "NK Koprivnica",
+          "sources": [
+            "https://semafor.hns.family/klubovi/915/nk-koprivnica/",
+            "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
+          ],
+          "players": [
+            {
+              "name": "Teo Kolar",
+              "birth_date": "2007-01-24",
+              "nationality": "Croatia",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://semafor.hns.family/igraci/399835/teo-kolar/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Gabrijel Podhraški",
+              "birth_date": "2008-03-16",
+              "nationality": "Croatia",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://semafor.hns.family/igraci/421046/gabrijel-podhraski/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Josip Sušilović",
+              "birth_date": "2009-10-01",
+              "nationality": "Croatia",
+              "position": "GK",
+              "sources": [
+                "https://semafor.hns.family/igraci/424639/josip-susilovic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Ante Bilobrk",
+              "birth_date": "2007-02-10",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 194,
+              "sources": [
+                "https://semafor.hns.family/igraci/393785/ante-bilobrk/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Joseph Calusic",
+              "birth_date": "2004-03-13",
+              "nationality": "Australia",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://semafor.hns.family/igraci/1234038/joseph-anthony-calusic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Joseph Essomba Essomba",
+              "birth_date": "2004-07-10",
+              "nationality": "Cameroon",
+              "position": "RWF",
+              "height": 174,
+              "sources": [
+                "https://semafor.hns.family/igraci/1188422/joseph-essomba-essomba/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Benjamin Gibanjek",
+              "birth_date": "2004-03-17",
+              "nationality": "Croatia",
+              "position": "RMF",
+              "height": 174,
+              "sources": [
+                "https://semafor.hns.family/igraci/208121/benjamin-gibanjek/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Hrvoje Ivanda",
+              "birth_date": "2007-03-14",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 191,
+              "sources": [
+                "https://semafor.hns.family/igraci/378322/hrvoje-ivanda/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Jan Katić",
+              "birth_date": "2006-09-12",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://semafor.hns.family/igraci/327479/jan-katic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Lovro Loncaric",
+              "birth_date": "2003-10-15",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://semafor.hns.family/igraci/188613/lovro-loncaric/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Patrik Marić",
+              "birth_date": "2007-07-27",
+              "nationality": "Croatia",
+              "position": "LWF",
+              "height": 183,
+              "sources": [
+                "https://semafor.hns.family/igraci/327293/patrik-maric/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Stefan Markovski",
+              "birth_date": "2007-07-28",
+              "nationality": "North Macedonia",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/1206852/stefan-markovski/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Romeo Matić",
+              "birth_date": "2005-10-31",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/1224164/romeo-matic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Matthew Palmer",
+              "birth_date": "2007-04-11",
+              "nationality": "South Africa",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://semafor.hns.family/igraci/1233950/matthew-palmer/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Vito Papac",
+              "birth_date": "2008-10-23",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 195,
+              "sources": [
+                "https://semafor.hns.family/igraci/417408/vito-papac/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Vid Peša",
+              "birth_date": "2007-01-15",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 174,
+              "sources": [
+                "https://semafor.hns.family/igraci/384423/vid-pesa/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Marko Petrović",
+              "birth_date": "2006-04-06",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://semafor.hns.family/igraci/232206/marko-petrovic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Losika Ratshukudu",
+              "birth_date": "2006-02-01",
+              "nationality": "Botswana",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://semafor.hns.family/igraci/1233684/losika-ratshukudu/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Andro Sokač",
+              "birth_date": "2007-09-20",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/332106/andro-sokac/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Sven Šušković",
+              "birth_date": "2007-10-03",
+              "nationality": "Croatia",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://semafor.hns.family/igraci/395334/sven-suskovic/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            },
+            {
+              "name": "Lukas Zahora",
+              "birth_date": "2006-11-20",
+              "nationality": "Croatia",
+              "position": "RWF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/417123/lukas-zahora/",
+                "https://semafor.hns.family/klubovi/915/nk-koprivnica/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "NK Uljanik Pula",
+          "sources": [
+            "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/",
+            "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
+          ],
+          "players": [
+            {
+              "name": "Luka Jelić",
+              "birth_date": "2007-10-22",
+              "nationality": "Slovenia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://semafor.hns.family/igraci/1236768/luka-jelic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Matija Škibola",
+              "birth_date": "2009-10-15",
+              "nationality": "Croatia",
+              "position": "GK",
+              "sources": [
+                "https://semafor.hns.family/igraci/398270/matija-skibola/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Petar Banović",
+              "birth_date": "2008-11-03",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/385033/petar-banovic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Noa Berić",
+              "birth_date": "2008-03-18",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/395636/noa-beric/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Leonardo Draguzet",
+              "birth_date": "2007-09-18",
+              "nationality": "Croatia",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/354238/leonardo-draguzet/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Nikola Gavrić",
+              "birth_date": "1995-03-17",
+              "nationality": "Croatia",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://semafor.hns.family/igraci/86512/nikola-gavric/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Ognjen Kersan",
+              "birth_date": "2008-01-27",
+              "nationality": "Croatia",
+              "position": "RWF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/387333/ognjen-kersan/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Marino Mihočević",
+              "birth_date": "2007-10-27",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/418043/marino-mihocevic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Marcel Pejić",
+              "birth_date": "2004-06-03",
+              "nationality": "Croatia",
+              "position": "DMF",
+              "height": 182,
+              "sources": [
+                "https://semafor.hns.family/igraci/1236787/marcel-pejic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Andrej Pekica",
+              "birth_date": "2008-03-12",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/420138/andrej-pekica/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Diego Alexander Rossi",
+              "birth_date": "2005-05-19",
+              "nationality": "Puerto Rico",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://semafor.hns.family/igraci/1224534/diego-alexander-rossi/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Ebou Sama",
+              "birth_date": "2008-02-01",
+              "nationality": "Gambia",
+              "position": "CF",
+              "sources": [
+                "https://semafor.hns.family/igraci/1233775/ebou-sama/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/",
+                "https://www.fotmob.com/players/1932630/ebou-sama"
+              ]
+            },
+            {
+              "name": "Ivano Švraka",
+              "birth_date": "2008-03-09",
+              "nationality": "Croatia",
+              "position": "RB",
+              "height": 190,
+              "sources": [
+                "https://semafor.hns.family/igraci/381948/ivano-svraka/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Emanuel Valenta",
+              "birth_date": "1994-08-12",
+              "nationality": "Croatia",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://semafor.hns.family/igraci/120803/emanuel-valenta/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Ivan Zgrablić",
+              "birth_date": "1991-03-15",
+              "nationality": "Croatia",
+              "position": "CB",
+              "sources": [
+                "https://semafor.hns.family/igraci/86225/ivan-zgrablic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/",
+                "https://en.wikipedia.org/wiki/Ivan_Zgrabli%C4%87"
+              ]
+            },
+            {
+              "name": "Jakov Žiković",
+              "birth_date": "2008-10-26",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 190,
+              "sources": [
+                "https://semafor.hns.family/igraci/389676/jakov-zikovic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            },
+            {
+              "name": "Teo Žiković",
+              "birth_date": "2008-02-05",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/389522/teo-zikovic/",
+                "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "NK Slavonija Požega",
+          "sources": [
+            "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/",
+            "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
+          ],
+          "players": [
+            {
+              "name": "Šimun Obućina",
+              "birth_date": "2008-10-01",
+              "nationality": "Croatia",
+              "position": "GK",
+              "sources": [
+                "https://semafor.hns.family/igraci/416461/simun-obucina/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Gabriel Poleti",
+              "birth_date": "2007-07-22",
+              "nationality": "Croatia",
+              "position": "GK",
+              "sources": [
+                "https://semafor.hns.family/igraci/398708/gabriel-poleti/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Mato Vasić",
+              "birth_date": "1995-12-04",
+              "nationality": "Croatia",
+              "position": "GK",
+              "sources": [
+                "https://semafor.hns.family/igraci/110196/mato-vasic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Lovro Černušak",
+              "birth_date": "2009-03-21",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/432396/lovro-cernusak/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Drago Marković",
+              "birth_date": "2008-04-17",
+              "nationality": "Croatia",
+              "position": "CF",
+              "sources": [
+                "https://semafor.hns.family/igraci/378646/drago-markovic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/",
+                "https://www.fotmob.com/players/1832501/drago-markovic"
+              ]
+            },
+            {
+              "name": "Jakov Matoković",
+              "birth_date": "2009-12-21",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/419742/jakov-matokovic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Matej Perić",
+              "birth_date": "2006-01-23",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/378899/matej-peric/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Filip Prološčić",
+              "birth_date": "2006-10-03",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/399880/filip-proloscic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/",
+                "https://www.fotmob.com/players/1826745/filip-proloscic"
+              ]
+            },
+            {
+              "name": "Luka Romić",
+              "birth_date": "2007-04-27",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/398707/luka-romic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            },
+            {
+              "name": "Sebastian Šokić",
+              "birth_date": "2007-12-15",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "sources": [
+                "https://semafor.hns.family/igraci/445449/sebastian-sokic/",
+                "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "country": 220,
+  "name": "Luxembourg",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (FLF registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "lux-1",
+      "name": "Luxembourg National Division",
+      "source": [
+        "Luxembourg National Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "lux-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "BGL Ligue: 16 clubs, double round-robin, 1 Aug 2026 - 23 May 2027",
+        "15th and 16th go down directly; 13th and 14th play the barrage against the Division of Honour's 4th and 3rd"
+      ]
+    },
+    {
+      "id": "lux-2",
+      "name": "Luxembourg Division of Honour",
+      "source": [
+        "Luxembourg Division of Honour"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "lux-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "lux-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final1",
+          "final": "2027-06-06",
+          "against": {
+            "league": "lux-1",
+            "place": 14
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "lux-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final1",
+          "final": "2027-06-06",
+          "against": {
+            "league": "lux-1",
+            "place": 13
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the 1. Division (level 3) is not in the data, so nobody is relegated",
+        "top two promoted directly; 3rd and 4th each play a one-match barrage against the National Division's 14th and 13th",
+        "the barrage is played on neutral ground, which the file does not say"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "lux-cup",
+      "name": "Luxembourg Cup (Coupe de Luxembourg)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-10-04",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-11-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-30",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "lux-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "lux-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Coupe de Luxembourg runs from a first round of lower-division clubs; with two leagues in the data all 32 clubs enter at the round of 32",
+        "round dates are approximate; the final is played at the Stade de Luxembourg in late May"
+      ]
+    }
+  ],
+  "excluded": [],
+  "verify": []
+}

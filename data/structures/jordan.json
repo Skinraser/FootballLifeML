@@ -1,0 +1,158 @@
+{
+  "country": 14,
+  "name": "Jordan",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-20",
+        "closes": "2026-09-10"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates approximate (JFA pattern)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "jor-1",
+      "name": "Jordanian Pro League",
+      "source": [
+        "Jordanian Premier Division"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the data has 10 clubs (the real league has more); three rounds so the season is a sensible length",
+        "in reality the bottom two go down to the Jordanian First Division, which isn't in the data, so nobody goes down",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "jor-cup",
+      "name": "Jordan FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-10-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "jor-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the real cup takes the First Division clubs too; they aren't in the data, so the first round is mostly byes",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "jor-sc",
+      "name": "Jordan Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-08-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "jor-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "jor-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "jor-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v FA Cup winner; date approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Jordan Shield Cup",
+      "reason": "a group stage followed by knockout rounds among the same ten Pro League clubs; a group phase isn't expressible in the cup format"
+    }
+  ]
+}

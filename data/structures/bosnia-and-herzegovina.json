@@ -1,0 +1,326 @@
+{
+  "country": 198,
+  "name": "Bosnia and Herzegovina",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer-window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bos-1",
+      "name": "Bosnian Premier League",
+      "source": [
+        "Bosnian Premier League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bos-2",
+          "places": [
+            9,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Premijer liga really has 12 clubs; the data has 10, so it plays a quadruple round robin here",
+        "bottom two go down, one to each entity league (the club returns to the entity league it came from)",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "bos-2f",
+      "name": "Federation of BiH First League",
+      "source": [
+        "Federation of BiH First League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bos-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 2 in Bosnia is two parallel entity leagues; each promotes its champion",
+        "the cantonal second leagues below are not in the data, so nobody is relegated",
+        "match dates approximate"
+      ],
+      "region": "fbih"
+    },
+    {
+      "id": "bos-2s",
+      "name": "Republic of Srpska First League",
+      "source": [
+        "Republic of Srpska First League"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bos-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 2 in Bosnia is two parallel entity leagues; each promotes its champion",
+        "the Second League of the RS below is not in the data, so nobody is relegated",
+        "match dates approximate"
+      ],
+      "region": "rs"
+    }
+  ],
+  "groups": [
+    {
+      "id": "bos-2",
+      "level": 2,
+      "leagues": [
+        "bos-2f",
+        "bos-2s"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": true,
+      "verify": [
+        "in reality a relegated club goes to its own entity's league; modelled by league history"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "bos-kup",
+      "name": "Kup Bosne i Hercegovine",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-11-04",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-17"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-05-19"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "bos-2f",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "bos-2s",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "bos-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup draws in entity qualifying rounds with lower-level clubs; only the rounds the leagues in the data enter are listed",
+        "round dates approximate; the final is over two legs"
+      ]
+    }
+  ],
+  "excluded": [],
+  "regions": [
+    {
+      "id": "fbih",
+      "name": "Federation of Bosnia and Herzegovina",
+      "clubs": [
+        "FK Budućnost Banovići",
+        "FK Igman Konjic",
+        "FK Radnik Hadžići",
+        "FK Rudar Kakanj",
+        "FK Sarajevo",
+        "FK Sloboda Tuzla",
+        "FK Velež Mostar",
+        "FK Željezničar Sarajevo",
+        "HNK Tomislav",
+        "HNK Čapljina",
+        "HŠK Posušje",
+        "HŠK Zrinjski Mostar",
+        "NK Bratstvo Gračanica",
+        "NK GOŠK Gabela",
+        "NK Jedinstvo Bihać",
+        "NK Stupčanica Olovo",
+        "NK TOŠK Tešanj",
+        "NK Travnik",
+        "NK Vitez",
+        "NK Zvijezda Gradačac",
+        "NK Čelik Zenica",
+        "NK Široki Brijeg"
+      ],
+      "verify": [
+        "the entity a club plays in is fixed: its first league is the Federation's, and a club of the Premier League returns to the entity it is from"
+      ]
+    },
+    {
+      "id": "rs",
+      "name": "Republika Srpska",
+      "clubs": [
+        "FK BSK Banja Luka",
+        "FK Borac Banja Luka",
+        "FK Drina Zvornik",
+        "FK Famos Vojkovići",
+        "FK Kozara Gradiška",
+        "FK Laktaši",
+        "FK Leotar Trebinje",
+        "FK Majevica",
+        "FK Omarska",
+        "FK Potkozarje",
+        "FK Radnik Bijeljina",
+        "FK Romanija Pale",
+        "FK Rudar Prijedor",
+        "FK Sloga Meridian Doboj",
+        "FK Sutjeska Foča",
+        "FK Velež Nevesinje",
+        "FK Zvijezda 09",
+        "Slavija"
+      ],
+      "verify": []
+    }
+  ]
+}

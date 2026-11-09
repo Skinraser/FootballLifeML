@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FL26 Career — screen designs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   FL26 career — the screens, inside the shell that is already built.
+   The chrome here matches the app as it stands (docs/ui-redesign.md); what is
+   being proposed is everything between the bars.
+   ========================================================================== */
+
+:root {
+  --chrome: #0a0c10;
+  --chrome-2: #151a22;
+  --chrome-line: rgba(255,255,255,.09);
+  --chrome-text: #f3f6f9;
+  --chrome-muted: #8a95a5;
+
+  --accent: #c8ff3d;
+  --on-accent: #0e1400;
+  --accent-wash: rgba(200,255,61,.22);
+  --accent-dark: #5c7a00;
+
+  --heading: 'Barlow Condensed', 'Inter', sans-serif;
+  --body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --hints-h: 44px;
+
+  --pad-a: #22c55e; --pad-b: #ef4444; --pad-x: #3b82f6; --pad-y: #eab308;
+}
+
+.stage {
+  --bg: #eff2f5;
+  --panel: #ffffff;
+  --panel-2: #f3f5f8;
+  --line: #e4e8ed;
+  --line-strong: #cfd6de;
+  --text: #0e1116;
+  --muted: #5a6472;
+  --faint: #8b95a3;
+  --win: #15a34a; --loss: #dc2626; --draw: #94a3b8; --warn: #d97706;
+  --card-shadow: 0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.07);
+  --zone-1: #15803d; --zone-2: #2563eb; --zone-3: #7c3aed; --zone-4: #c2410c; --zone-5: #dc2626;
+}
+.stage.dark {
+  --bg: #0e1217; --panel: #171c24; --panel-2: #1e242e; --line: #262d38; --line-strong: #39434f;
+  --text: #edf1f5; --muted: #949fae; --faint: #6b7585;
+  --win: #4ade80; --loss: #f87171; --warn: #fbbf24;
+  --card-shadow: 0 1px 2px rgba(0,0,0,.4);
+  --zone-1: #34d399; --zone-2: #60a5fa; --zone-3: #a78bfa; --zone-4: #fb923c; --zone-5: #f87171;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { font: 15px/1.45 var(--body); font-variant-numeric: tabular-nums; background: var(--chrome); color: var(--chrome-text); -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ------------------------------------------------------------ the chrome */
+
+.identity { display: flex; align-items: center; gap: 16px; flex: none; height: 64px; padding: 0 28px;
+  background: var(--chrome); border-bottom: 1px solid var(--chrome-line); }
+.club { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.club b { display: block; font: 700 30px/1 var(--heading); text-transform: uppercase; letter-spacing: .01em; }
+.club small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--chrome-muted); }
+.identity .spacer { flex: 1; }
+.date { text-align: right; line-height: 1.1; }
+.date b { display: block; font: 700 21px/1 var(--heading); text-transform: uppercase; letter-spacing: .02em; }
+.date small { display: block; margin-top: 3px; font-size: 12px; color: var(--chrome-muted); }
+.icon-btn { position: relative; display: inline-grid; place-items: center; width: 42px; height: 42px;
+  border: 0; border-radius: 12px; background: var(--chrome-2); color: var(--chrome-muted); cursor: pointer; }
+.icon-btn:hover { color: var(--chrome-text); }
+.icon-btn svg { width: 19px; height: 19px; }
+.icon-btn .count { position: absolute; top: -4px; right: -4px; min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 10px; display: grid; place-items: center; font: 700 11px var(--body); color: var(--on-accent); background: var(--accent); }
+.padlight { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--chrome-muted); }
+.padlight i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 9px var(--accent); }
+.continue { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px 0 11px; border: 0;
+  border-radius: 12px; font: 700 18px var(--heading); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--on-accent); background: var(--accent); cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(200,255,61,.35), 0 6px 22px rgba(200,255,61,.18); }
+.continue:hover { filter: brightness(1.07); }
+.continue .pad-btn { background: rgba(0,0,0,.22); color: #fff; }
+
+.sections { display: flex; align-items: stretch; flex: none; height: 48px; padding: 0 28px;
+  background: var(--chrome); border-bottom: 1px solid var(--chrome-line); }
+.sections button { position: relative; padding: 0 15px; margin-right: 15px; border: 0; background: none; cursor: pointer;
+  font: 700 17px var(--heading); text-transform: uppercase; letter-spacing: .045em; color: var(--chrome-muted); transition: color .12s; }
+.sections button:hover { color: var(--chrome-text); }
+.sections button.on { color: var(--accent); }
+.sections button.on::after { content: ''; position: absolute; left: 15px; right: 15px; bottom: -1px; height: 3px;
+  border-radius: 3px 3px 0 0; background: var(--accent); }
+
+/* the group's screens: still chrome, quieter than the group above it */
+.subsections { display: flex; align-items: center; gap: 2px; flex: none; height: 34px; padding: 0 28px;
+  background: var(--chrome); border-bottom: 1px solid var(--chrome-line); }
+.subsections button { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 100%;
+  padding: 0 12px; border: 0; background: none; cursor: pointer; color: var(--chrome-muted);
+  font: 600 12.5px var(--body); transition: color .12s; }
+.subsections button:hover { color: var(--chrome-text); }
+.subsections button.on { color: var(--chrome-text); }
+.subsections button.on::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; background: var(--accent); }
+.subsections .count { display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 5px;
+  border-radius: 9px; font: 700 10.5px var(--body); color: var(--on-accent); background: var(--accent); }
+
+.chip-pad { display: inline-grid; place-items: center; align-self: center; height: 21px; min-width: 21px; padding: 0 7px;
+  border-radius: 6px; font: 700 11px var(--body); letter-spacing: .04em; color: var(--chrome-muted);
+  background: var(--chrome-2); border: 1px solid var(--chrome-line); }
+.sections .chip-pad:first-child { margin-right: 14px; }
+
+.hints { display: flex; align-items: center; gap: 22px; flex: none; height: var(--hints-h); padding: 0 28px;
+  background: var(--chrome); border-top: 1px solid var(--chrome-line); font-size: 13px; color: var(--chrome-muted); }
+.hint { display: inline-flex; align-items: center; gap: 8px; }
+.hints .spacer { flex: 1; }
+.pad-btn { display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 6px; border-radius: 6px;
+  font: 700 11px var(--body); color: #0b0e13; background: #cbd5e1; }
+.pad-btn.a { background: var(--pad-a); color: #04210f; }
+.pad-btn.b { background: var(--pad-b); color: #fff; }
+.pad-btn.x { background: var(--pad-x); color: #fff; }
+.pad-btn.y { background: var(--pad-y); color: #241b00; }
+.mock { display: flex; align-items: center; gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #566070; }
+.mock .sw { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--chrome-2); }
+.mock .sw button { padding: 4px 10px; border: 0; border-radius: 6px; cursor: pointer; font: 600 11px var(--body);
+  letter-spacing: .04em; color: var(--chrome-muted); background: none; }
+.mock .sw button.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+/* ------------------------------------------------------------- the stage */
+
+.stage { flex: 1; min-height: 0; overflow: hidden; background: var(--bg); color: var(--text);
+  padding: 20px 28px; display: grid; grid-template-rows: auto minmax(0,1fr); gap: 14px; align-content: start; }
+.stage.no-tabs { grid-template-rows: minmax(0,1fr); }
+
+.tabs { display: flex; align-items: center; gap: 5px; }
+.tabs .chip-pad { color: var(--faint); background: var(--panel-2); border-color: var(--line); }
+.tabs button { padding: 8px 17px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14px var(--body);
+  color: var(--muted); background: transparent; transition: background .12s, color .12s; }
+.tabs button:hover { background: var(--panel-2); color: var(--text); }
+.tabs button.on { color: var(--on-accent); background: var(--accent); font-weight: 700; }
+.tabs .spacer { flex: 1; }
+
+.card { background: var(--panel); border-radius: 14px; padding: 20px; box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column; min-height: 0; }
+.card.scroll { overflow: auto; }
+.card.tight { padding: 16px 18px; }
+.card.flush { padding: 20px 0; }
+.card.flush > .card-head, .card.flush > .pad-x { padding: 0 20px; }
+
+.card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; min-height: 22px; }
+.card-head .spacer { flex: 1; }
+.label { font: 600 11px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); margin: 0; }
+.sub-label { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); margin: 22px 0 10px; }
+.pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 600 11px var(--body); letter-spacing: .04em;
+  background: var(--panel-2); color: var(--muted); }
+.pill.good { background: var(--accent-wash); color: var(--accent-dark); }
+.pill.warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+.pill.bad { background: color-mix(in srgb, var(--loss) 12%, transparent); color: var(--loss); }
+.stage.dark .pill.good { color: var(--accent); }
+
+.btn { padding: 9px 16px; border: 0; border-radius: 10px; cursor: pointer; font: 600 13.5px var(--body);
+  color: var(--text); background: var(--panel-2); transition: background .12s; }
+.btn:hover { background: var(--line); }
+.btn.primary { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.quiet { background: transparent; color: var(--muted); }
+.btn.quiet:hover { background: var(--panel-2); color: var(--text); }
+.btn.danger { background: transparent; color: var(--loss); }
+.btn.danger:hover { background: color-mix(in srgb, var(--loss) 10%, transparent); }
+.btn.sm { padding: 6px 12px; font-size: 12.5px; }
+
+/* --------------------------------------------------------------- figures */
+
+.grid { display: grid; gap: 14px; min-height: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px,1fr)); gap: 10px; }
+.tile { padding: 12px 14px 13px; border-radius: 10px; background: var(--panel-2); }
+.tile span { display: block; font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
+.tile b { display: block; margin-top: 5px; font: 700 27px/1 var(--heading); letter-spacing: .01em; }
+.tile small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.tile.bad b { color: var(--loss); }
+.tile.good b { color: var(--accent-dark); }
+.stage.dark .tile.good b { color: var(--accent); }
+
+.meter { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.meter.low i { background: var(--loss); }
+.meter.ink i { background: var(--text); }
+
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; margin: 14px 0 0; }
+.kv dt { color: var(--muted); font-size: 13.5px; }
+.kv dd { margin: 0; text-align: right; font-weight: 600; font-size: 13.5px; }
+
+.crest { display: inline-grid; place-items: center; flex: none; width: var(--s,22px); height: var(--s,22px);
+  border-radius: 50%; font: 700 calc(var(--s,22px) * .39) var(--heading); color: #fff; letter-spacing: -.02em;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35); }
+
+.res { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px;
+  font: 700 12px var(--heading); color: #fff; background: var(--draw); }
+.res.W { background: var(--win); } .res.L { background: var(--loss); }
+.form-row { display: inline-flex; gap: 4px; }
+
+.rating { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding: 0 5px; border-radius: 7px;
+  font: 700 14px var(--heading); color: #fff; }
+.r40 { background: #b91c1c; } .r50 { background: #c2410c; } .r60 { background: #ca8a04; }
+.r70 { background: #4d7c0f; } .r80 { background: #15803d; } .r90 { background: #047857; }
+</style>
+<style>
+/* ======================================================= tables and lists */
+
+table.t { width: 100%; border-collapse: collapse; }
+table.t th { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint);
+  text-align: left; padding: 0 8px 9px; }
+table.t th.n, table.t td.n { text-align: right; }
+table.t th.c, table.t td.c { text-align: center; }
+table.t td { padding: 0 8px; height: 44px; border-top: 1px solid var(--line); font-size: 14.5px; }
+table.t tbody tr:hover td { background: var(--panel-2); }
+table.t td.pos { width: 40px; color: var(--muted); font: 700 15px var(--heading); }
+table.t td.pts { font: 700 19px var(--heading); width: 52px; text-align: right; }
+table.t .club-in { display: flex; align-items: center; gap: 11px; min-width: 0; }
+table.t .club-in span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.t tr.you td { background: var(--accent-wash); }
+table.t tr.you td.club { font-weight: 700; }
+table.t tr.you td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+table.t tr.you:hover td { background: var(--accent-wash); }
+table.t td.plus { color: var(--win); } table.t td.minus { color: var(--loss); }
+table.t td.soft { color: var(--muted); }
+table.t.compact td { height: 36px; font-size: 13.5px; }
+table.t.compact td small { display: block; font-size: 11px; color: var(--faint); margin-top: -2px; }
+table.t.two td { height: 50px; }
+table.t tr.zoned td { background: color-mix(in srgb, var(--zone) 8%, transparent); }
+table.t tr.zoned td:first-child { box-shadow: inset 3px 0 0 var(--zone); }
+table.t tr.zoned td.pos { color: var(--zone); }
+table.t tr.edge td { border-top: 1px solid color-mix(in srgb, var(--zone, var(--line-strong)) 50%, transparent); }
+table.t tr.you.zoned td { background: var(--accent-wash); }
+.zone-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px;
+  font: 600 11px var(--body); color: var(--zone); background: color-mix(in srgb, var(--zone) 13%, transparent); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
+.key .item { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.key .item i { width: 10px; height: 10px; border-radius: 3px; background: var(--zone); }
+.key .item b { color: var(--text); font-weight: 600; }
+
+/* a long list of rows, with quiet headings that break it into groups */
+.list { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.list .head, .list .row { display: grid; gap: 12px; padding: 0 20px; align-items: center; }
+.list .head { height: 30px; font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em;
+  color: var(--faint); border-bottom: 1px solid var(--line); }
+.list .body { overflow: auto; min-height: 0; flex: 1; }
+.list .group { display: flex; align-items: center; gap: 10px; padding: 16px 20px 7px;
+  font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
+.list .group i { flex: 1; height: 1px; background: var(--line); }
+.list .row { position: relative; height: 44px; cursor: pointer; font-size: 14.5px; transition: background .12s; }
+.list .row:hover { background: var(--panel-2); }
+.list .row.on { background: var(--accent-wash); font-weight: 600; }
+.list .row.on::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent); }
+.list .row.out { color: var(--loss); }
+.list .cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .cell.end { text-align: right; } .list .cell.mid { text-align: center; }
+.list .cell.soft { color: var(--muted); }
+.list .row.out .cell.soft { color: var(--loss); opacity: .8; }
+.list .cell.strong { font-weight: 600; }
+.list .cell.warnv { color: var(--warn); }
+
+/* ==================================================================== home */
+
+/* the next match is the reason the screen exists, so it stops being a panel like the others */
+.hero { position: relative; overflow: hidden; background: var(--panel); border-radius: 14px; box-shadow: var(--card-shadow); }
+.hero::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); }
+.hero .inner { padding: 22px 24px 20px; }
+.hero .top-line { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.hero .sides { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; }
+.hero .side { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.hero .side.away { flex-direction: row-reverse; text-align: right; }
+.hero .side b { display: block; font: 700 26px/1.05 var(--heading); text-transform: uppercase; letter-spacing: .01em; }
+.hero .side small { display: block; margin-top: 5px; font-size: 12px; color: var(--muted); }
+.hero .vs { font: 700 20px var(--heading); color: var(--faint); letter-spacing: .08em; }
+.hero .when { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hero .when .f { display: flex; flex-direction: column; gap: 3px; }
+.hero .when .f span { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
+.hero .when .f b { font-size: 13.5px; font-weight: 600; }
+.hero .when .spacer { flex: 1; }
+
+.score-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.score-row .side { flex: 1; display: flex; align-items: center; gap: 11px; min-width: 0; }
+.score-row .side.away { flex-direction: row-reverse; }
+.score-row .side b { font: 700 18px/1.1 var(--heading); text-transform: uppercase; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.score-row .v { font: 700 36px/1 var(--heading); min-width: 92px; text-align: center; }
+.goals { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 11px; }
+.goal { display: flex; font-size: 13.5px; padding: 3px 0; color: var(--muted); }
+.goal b { color: var(--text); font-weight: 600; }
+.goal .m { color: var(--faint); min-width: 36px; font-weight: 600; }
+.goal.right { justify-content: flex-end; text-align: right; }
+.goal.right .m { order: 2; min-width: 0; margin-left: 8px; }
+
+.msg { display: flex; gap: 12px; align-items: baseline; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--line);
+  background: none; color: var(--muted); text-align: left; cursor: pointer; font: inherit; }
+.msg:first-of-type { border-top: 0; }
+.msg:hover { color: var(--text); }
+.msg .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.msg.unread .t { color: var(--text); font-weight: 600; }
+.msg .d { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+.msg .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.msg:not(.unread) .dot { background: transparent; }
+
+/* =================================================================== squad */
+
+.pc-head { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 16px; }
+.pc-head .rating { min-width: 62px; height: 62px; border-radius: 14px; font-size: 32px; }
+.pc-head h2 { margin: 0; font: 700 30px/1 var(--heading); text-transform: uppercase; letter-spacing: .01em; }
+.pc-head .sub { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.pc-head .spacer { flex: 1; }
+.abilities { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 22px; }
+.ability span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+.ability .v { display: flex; align-items: center; gap: 9px; }
+.ability .track { flex: 1; height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+.ability .track i { display: block; height: 100%; border-radius: 3px; background: var(--text); }
+.ability b { font: 700 13px var(--heading); min-width: 20px; text-align: right; }
+.tagrow { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { padding: 5px 11px; border-radius: 999px; font-size: 12.5px; background: var(--panel-2); color: var(--muted); }
+.tag.on { background: var(--accent-wash); color: var(--accent-dark); font-weight: 600; }
+.stage.dark .tag.on { color: var(--accent); }
+.tag.half { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+.pc-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 9px; }
+
+/* ================================================================= tactics */
+
+.pitch { position: relative; flex: 1; min-height: 0; border-radius: 12px; overflow: hidden;
+  background: repeating-linear-gradient(0deg, #e8f0e6 0 10%, #e2ebe0 10% 20%);
+  box-shadow: inset 0 0 0 2px #b9cfb3; }
+.stage.dark .pitch { background: repeating-linear-gradient(0deg, #16241c 0 10%, #142019 10% 20%); box-shadow: inset 0 0 0 2px #24352a; }
+.pitch .ln { position: absolute; border: 2px solid #b9cfb3; }
+.stage.dark .pitch .ln { border-color: #283b2e; }
+.pitch .half { left: 0; right: 0; top: 50%; border-width: 0; border-top-width: 2px; }
+.pitch .circle { left: 50%; top: 50%; width: 17%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; }
+.pitch .box { left: 29%; right: 29%; height: 13%; }
+.pitch .box.t { top: -2px; } .pitch .box.b { bottom: -2px; }
+.slot { position: absolute; transform: translate(-50%, 50%); display: flex; align-items: center; gap: 8px;
+  width: 146px; padding: 7px 10px 7px 7px; border-radius: 11px; border: 2px solid transparent; cursor: pointer;
+  background: var(--panel); box-shadow: 0 2px 8px rgba(16,24,40,.14); text-align: left; }
+.slot .who { min-width: 0; }
+.slot b { display: block; font: 600 12.5px var(--body); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot small { display: block; font-size: 10.5px; color: var(--muted); }
+.slot small .tired { color: var(--warn); font-weight: 600; }
+.slot .rating { min-width: 28px; height: 28px; font-size: 14px; border-radius: 8px; }
+.slot.on { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-wash), 0 2px 8px rgba(16,24,40,.14); }
+.bench { display: flex; flex-direction: column; overflow: auto; min-height: 0; }
+.bench button { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 10px; align-items: center;
+  padding: 9px 8px; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left;
+  background: none; color: var(--text); }
+.bench button:hover { background: var(--panel-2); }
+.bench .pos { color: var(--faint); font-size: 12px; font-weight: 600; }
+.bench .fit { font-size: 12.5px; color: var(--muted); }
+.bench .fit.tired { color: var(--warn); }
+.bench button.out { opacity: .55; cursor: default; }
+.seg { display: flex; gap: 3px; }
+.seg button { flex: 1; padding: 7px 4px; border: 0; border-radius: 8px; cursor: pointer; background: var(--panel-2);
+  color: var(--muted); font: 600 11.5px var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seg button:hover { background: var(--line); }
+.seg button.on { background: var(--text); color: var(--panel); }
+.choice { margin-bottom: 13px; }
+.choice .cl { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.choice .cl span { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
+.choice .cl em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--text); }
+.shape { display: flex; flex-direction: column; gap: 6px; }
+.shape .b { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center;
+  padding: 7px 10px; border-radius: 8px; background: var(--panel-2); font-size: 12.5px; overflow: hidden; }
+.shape .b span, .shape .b b { position: relative; z-index: 1; }
+.shape .b i { position: absolute; inset: 0 auto 0 0; background: var(--accent-wash); }
+.formations { display: flex; flex-wrap: wrap; gap: 5px; }
+.formations button { padding: 7px 12px; border: 0; border-radius: 8px; cursor: pointer; background: var(--panel-2);
+  color: var(--muted); font: 600 12.5px var(--body); }
+.formations button.on { background: var(--text); color: var(--panel); }
+
+/* ================================================================ calendar */
+
+.month { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; min-height: 0; flex: 1; }
+.dow { font: 600 10px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); padding: 0 0 4px 4px; }
+.day { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 9px;
+  background: var(--panel-2); min-height: 0; overflow: hidden; cursor: pointer; }
+.day.out { background: transparent; }
+.day.out .num { opacity: .3; }
+.day .num { font: 700 13px var(--heading); color: var(--muted); align-self: flex-start; min-width: 20px; height: 20px;
+  display: grid; place-items: center; border-radius: 6px; }
+.day.today .num { background: var(--accent); color: var(--on-accent); }
+.day.on { outline: 2px solid var(--text); outline-offset: -2px; }
+.day .ev { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 6px; font-size: 11px;
+  font-weight: 600; color: #fff; overflow: hidden; }
+.day .ev span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day .ev.W { background: var(--win); } .day .ev.D { background: var(--draw); } .day .ev.L { background: var(--loss); }
+.day .ev.next { background: var(--accent-wash); color: var(--accent-dark); }
+.stage.dark .day .ev.next { color: var(--accent); }
+.day .ev.other { background: var(--line); color: var(--muted); }
+
+/* =================================================================== match */
+
+.timeline { position: relative; height: 34px; margin: 6px 0 2px; }
+.timeline .track { position: absolute; left: 0; right: 0; top: 16px; height: 3px; border-radius: 2px; background: var(--panel-2); }
+.timeline .ht { position: absolute; top: 10px; width: 1px; height: 15px; background: var(--line-strong); }
+.timeline .ev { position: absolute; top: 5px; transform: translateX(-50%); display: grid; place-items: center;
+  width: 25px; height: 25px; border-radius: 50%; font-size: 12px; background: var(--panel);
+  border: 2px solid currentColor; box-shadow: 0 0 0 3px var(--panel); }
+.timeline .ev.us { color: var(--win); } .timeline .ev.them { color: var(--loss); }
+.timeline { height: 40px; }
+.timeline .track { top: 16px; }
+.timeline .ht { top: 9px; height: 17px; }
+.timeline .scale { position: absolute; left: 0; right: 0; bottom: -2px; display: flex; justify-content: space-between;
+  font: 600 10px var(--body); color: var(--faint); }
+.statrow { margin-bottom: 15px; }
+.statrow .nums { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.statrow .nums b { font-weight: 600; }
+.statrow .nums span { color: var(--faint); font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; }
+.statrow .bars { display: flex; gap: 3px; height: 6px; }
+.statrow .bars i { border-radius: 3px; }
+.statrow .bars .them { background: var(--muted); }
+.statrow .bars .us { background: var(--accent); }
+
+/* ================================================================== inbox */
+
+.thread { display: flex; flex-direction: column; min-height: 0; }
+.thread .item { display: grid; grid-template-columns: 7px 1fr auto; gap: 11px; align-items: baseline;
+  padding: 13px 20px; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; }
+.thread .item:hover { background: var(--panel-2); }
+.thread .item.on { background: var(--accent-wash); }
+.thread .item i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.thread .item:not(.unread) i { background: transparent; }
+.thread .item .s { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread .item.unread .s { color: var(--text); font-weight: 600; }
+.thread .item .d { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+.reader h2 { margin: 0 0 6px; font: 700 26px/1.1 var(--heading); text-transform: uppercase; letter-spacing: .01em; }
+.reader .meta { color: var(--faint); font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 18px; }
+.reader p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+/* ============================================================== transfers */
+
+.offer { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 14px 0;
+  border-bottom: 1px solid var(--line); }
+.offer .who { display: flex; align-items: center; gap: 11px; }
+.offer .who b { display: block; font-size: 14.5px; font-weight: 600; }
+.offer .who small { display: block; font-size: 12px; color: var(--muted); }
+.offer .fee { font: 700 20px var(--heading); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field span { font: 600 10.5px var(--body); text-transform: uppercase; letter-spacing: .09em; color: var(--faint); }
+.field input { padding: 9px 11px; border: 1px solid var(--line-strong); border-radius: 9px; background: var(--panel);
+  color: var(--text); font: 600 14px var(--body); width: 100%; }
+.field input:focus { outline: 2px solid var(--text); outline-offset: 1px; border-color: transparent; }
+
+.ph { display: grid; place-items: center; text-align: center; gap: 10px; }
+.ph h3 { margin: 0; font: 700 34px var(--heading); text-transform: uppercase; color: var(--muted); }
+.ph p { margin: 0; color: var(--faint); max-width: 460px; font-size: 14px; }
+</style>
+</head>
+<body>
+<!-- SUPERSEDED, 2026-11-08. This is the earlier light-stage mockup (Barlow Condensed + Inter,
+     rounded corners). The career UI was rebuilt to the "Touchline" design and this file no
+     longer matches anything that is built. Nothing references it. The design that IS built is
+     described in docs/ui-redesign.md; keep this only as a record of what came before. -->
+<div style="background:#c8102e;color:#fff;font:600 14px/1.5 system-ui,sans-serif;padding:12px 18px;text-align:center">
+  SUPERSEDED — this is the earlier light-stage mockup. The career UI was rebuilt to the
+  “Touchline” design; see <code style="background:rgba(255,255,255,.2);padding:1px 5px">docs/ui-redesign.md</code>.
+</div>
+<div class="app">
+  <header class="identity" id="identity"></header>
+  <nav class="sections" id="sections"></nav>
+  <nav class="subsections" id="subsections"></nav>
+  <main class="stage" id="stage"></main>
+  <footer class="hints" id="hints"></footer>
+</div>
+<script>
+/* Invented but plausible: the user's own club. Nothing here touches a database. */
+
+const CLUB = 'FC Iskra 2013 Rîbnița';
+const SHORT = 'Iskra 2013';
+
+const TABLE = [
+  { p: 1, c:'Sheriff Tiraspol',  pl:14, w:11, d:2, l:1, gf:32, ga: 9, pts:35, zone:'cl' },
+  { p: 2, c:'Petrocub Hîncești', pl:14, w: 9, d:3, l:2, gf:24, ga:12, pts:30, zone:'ecl' },
+  { p: 3, c:'Zimbru Chișinău',   pl:14, w: 8, d:3, l:3, gf:22, ga:14, pts:27, zone:'ecl' },
+  { p: 4, c:'Milsami Orhei',     pl:14, w: 7, d:2, l:5, gf:19, ga:16, pts:23 },
+  { p: 5, c:CLUB,                pl:14, w: 6, d:3, l:5, gf:18, ga:17, pts:21, you:true },
+  { p: 6, c:'FC Bălți',          pl:14, w: 5, d:4, l:5, gf:16, ga:18, pts:19 },
+  { p: 7, c:'Dacia Buiucani',    pl:14, w: 4, d:4, l:6, gf:15, ga:20, pts:16 },
+  { p: 8, c:'Spartanii Sportul', pl:14, w: 3, d:4, l:7, gf:13, ga:22, pts:13 },
+  { p: 9, c:'CSF Florești',      pl:14, w: 3, d:2, l:9, gf:11, ga:24, pts:11, zone:'po' },
+  { p:10, c:'FC Ungheni',        pl:14, w: 2, d:3, l:9, gf:10, ga:28, pts: 9, zone:'down' },
+];
+const FORMS = {
+  'Sheriff Tiraspol':'WWDWW', 'Petrocub Hîncești':'WWLWD', 'Zimbru Chișinău':'DWWLW',
+  'Milsami Orhei':'LWDWL', [CLUB]:'WDLWW', 'FC Bălți':'DLWDL', 'Dacia Buiucani':'LLDWL',
+  'Spartanii Sportul':'LDLLW', 'CSF Florești':'LLWLL', 'FC Ungheni':'LDLLL',
+};
+const ZONES = {
+  cl:  { colour:'var(--zone-1)', icon:'★', chip:'Champions League Q1',  label:'Champions League, first round',  places:'1' },
+  ecl: { colour:'var(--zone-2)', icon:'◆', chip:'Conference League Q1', label:'Conference League, first round', places:'2–3' },
+  po:  { colour:'var(--zone-4)', icon:'⇅', chip:'Relegation play-off',  label:'Relegation play-off',            places:'9' },
+  down:{ colour:'var(--zone-5)', icon:'▼', chip:'Liga 1',               label:'Relegated to Liga 1',            places:'10' },
+};
+
+/* the squad arrives from the engine already grouped by line */
+const SQUAD = [
+  { line:'Goalkeepers', pos:'GK', n:'Cristian Avram',    a:29, lv:72, ch:+1, fit: 98, xi:'GK', val:'€450K', wg:'€8K',   ap:14, g:0, as:0, rt:6.94 },
+  { line:'Goalkeepers', pos:'GK', n:'Denis Rusu',        a:24, lv:66, ch:+2, fit: 96, xi:'',   val:'€240K', wg:'€4K',   ap: 1, g:0, as:0, rt:6.50 },
+  { line:'Defenders',   pos:'CB', n:'Igor Armaș',        a:31, lv:74, ch: 0, fit: 94, xi:'CB', val:'€380K', wg:'€9K',   ap:13, g:2, as:0, rt:7.08 },
+  { line:'Defenders',   pos:'CB', n:'Veaceslav Posmac',  a:27, lv:71, ch:+1, fit: 92, xi:'CB', val:'€420K', wg:'€8K',   ap:14, g:1, as:1, rt:6.88 },
+  { line:'Defenders',   pos:'CB', n:'Maxim Cojocaru',    a:23, lv:68, ch:+3, fit: 99, xi:'',   val:'€390K', wg:'€5K',   ap: 6, g:1, as:0, rt:6.71 },
+  { line:'Defenders',   pos:'LB', n:'Oleg Reabciuk',     a:26, lv:73, ch: 0, fit: 88, xi:'LB', val:'€620K', wg:'€9K',   ap:14, g:0, as:4, rt:7.12 },
+  { line:'Defenders',   pos:'RB', n:'Vadim Bolohan',     a:25, lv:70, ch:+2, fit: 95, xi:'RB', val:'€450K', wg:'€7K',   ap:13, g:0, as:3, rt:6.96 },
+  { line:'Defenders',   pos:'CB', n:'Dumitru Celeadnic', a:19, lv:58, ch:+2, fit:100, xi:'',   val:'€90K',  wg:'€1.5K', ap: 2, g:0, as:0, rt:6.45 },
+  { line:'Midfielders', pos:'DM', n:'Serghei Pașcenco',  a:28, lv:72, ch:-1, fit: 90, xi:'DM', val:'€410K', wg:'€8K',   ap:12, g:0, as:1, rt:6.80 },
+  { line:'Midfielders', pos:'CM', n:'Mihail Caimacov',   a:27, lv:75, ch:+1, fit: 86, xi:'CM', val:'€780K', wg:'€11K',  ap:14, g:4, as:5, rt:7.41 },
+  { line:'Midfielders', pos:'CM', n:'Dinu Graur',        a:22, lv:69, ch:+4, fit: 97, xi:'CM', val:'€540K', wg:'€5K',   ap:11, g:1, as:2, rt:7.02 },
+  { line:'Midfielders', pos:'CM', n:'Andrei Cobeț',      a:24, lv:70, ch:+2, fit: 93, xi:'',   val:'€480K', wg:'€6K',   ap: 8, g:0, as:1, rt:6.74 },
+  { line:'Midfielders', pos:'AM', n:'Ion Rusu',          a:26, lv:72, ch: 0, fit: 83, xi:'AM', val:'€560K', wg:'€9K',   ap:13, g:2, as:4, rt:7.09 },
+  { line:'Forwards',    pos:'LW', n:'Radu Gînsari',      a:29, lv:71, ch:-1, fit: 91, xi:'LW', val:'€330K', wg:'€8K',   ap:12, g:3, as:2, rt:7.05 },
+  { line:'Forwards',    pos:'RW', n:'Nichita Moțpan',    a:21, lv:67, ch:+5, fit: 99, xi:'RW', val:'€410K', wg:'€4K',   ap:10, g:2, as:3, rt:7.18 },
+  { line:'Forwards',    pos:'LW', n:'Alexandru Gațcan',  a:30, lv:69, ch: 0, fit: 62, xi:'INJ',val:'€280K', wg:'€7K',   ap: 5, g:1, as:0, rt:6.60, out:'Injured — 3 weeks' },
+  { line:'Forwards',    pos:'ST', n:'Vitalie Damașcan',  a:27, lv:74, ch:+1, fit: 89, xi:'ST', val:'€820K', wg:'€12K',  ap:14, g:7, as:1, rt:7.33 },
+  { line:'Forwards',    pos:'ST', n:'Alexandru Boiciuc', a:28, lv:72, ch: 0, fit:100, xi:'',   val:'€640K', wg:'€10K',  ap: 9, g:2, as:0, rt:6.82 },
+  { line:'Forwards',    pos:'ST', n:'Victor Stîna',      a:20, lv:62, ch:+3, fit:100, xi:'',   val:'€150K', wg:'€2K',   ap: 4, g:1, as:0, rt:6.65 },
+];
+
+const CARD = {
+  n:'Mihail Caimacov', lv:75, pos:'CM', a:27, nat:'Moldova', h:179, foot:'Right',
+  val:'€780K', wage:'€11K', ap:14, rt:7.41, g:4, as:5, fit:86, form:7.6, pot:'78–82',
+  until:'June 2029', status:'Important player', clause:'€2.4M',
+  abilities: [['Passing',79],['Vision',77],['Ball control',75],['Dribbling',71],['Stamina',74],
+              ['Finishing',66],['Tackling',63],['Pace',68],['Strength',64],['Positioning',76]],
+  positions: [['CM',2],['DM',1],['AM',1],['RM',0],['LM',0]],
+  skills: ['Through pass','Long range shot','Set-piece taker'],
+};
+
+const XI = [
+  { x:50, y: 6, pos:'GK', n:'C. Avram',    lv:72, fit:98 },
+  { x:16, y:24, pos:'LB', n:'O. Reabciuk', lv:73, fit:88 },
+  { x:38, y:20, pos:'CB', n:'I. Armaș',    lv:74, fit:94 },
+  { x:62, y:20, pos:'CB', n:'V. Posmac',   lv:71, fit:92 },
+  { x:84, y:24, pos:'RB', n:'V. Bolohan',  lv:70, fit:95 },
+  { x:34, y:44, pos:'DM', n:'S. Pașcenco', lv:72, fit:90 },
+  { x:66, y:44, pos:'CM', n:'M. Caimacov', lv:75, fit:86 },
+  { x:16, y:66, pos:'LW', n:'R. Gînsari',  lv:71, fit:91 },
+  { x:50, y:64, pos:'AM', n:'I. Rusu',     lv:72, fit:83 },
+  { x:84, y:66, pos:'RW', n:'N. Moțpan',   lv:67, fit:99 },
+  { x:50, y:86, pos:'ST', n:'V. Damașcan', lv:74, fit:89 },
+];
+const BENCH = [
+  { pos:'GK', n:'Denis Rusu',        lv:66, fit:96 },
+  { pos:'CB', n:'Maxim Cojocaru',    lv:68, fit:99 },
+  { pos:'CM', n:'Dinu Graur',        lv:69, fit:97 },
+  { pos:'CM', n:'Andrei Cobeț',      lv:70, fit:93 },
+  { pos:'ST', n:'Alexandru Boiciuc', lv:72, fit:100 },
+  { pos:'ST', n:'Victor Stîna',      lv:62, fit:100 },
+  { pos:'CB', n:'Dumitru Celeadnic', lv:58, fit:100 },
+  { pos:'LW', n:'Alexandru Gațcan',  lv:69, fit:62, out:'Injured — 3 weeks' },
+];
+const FORMATIONS = ['4-4-2','4-3-3','4-2-3-1','4-1-2-1-2','3-5-2','5-3-2'];
+const SHAPE = [['Attack',71],['Midfield',74],['Defence',69],['Keeper',72]];
+const CHOICES = [
+  ['Mentality', ['Very defensive','Defensive','Balanced','Attacking','Very attacking'], 3, ['V DEF','DEF','BAL','ATT','V ATT']],
+  ['Pressing',  ['Deep block','Contain','Balanced','Press','Press high'],               3, ['DEEP','CONT','BAL','PRESS','HIGH']],
+  ['Tempo',     ['Very slow','Slow','Normal','Quick','Very quick'],                     3, ['V SLOW','SLOW','NORM','QUICK','V QCK']],
+  ['Width',     ['Very narrow','Narrow','Normal','Wide','Very wide'],                   1, ['V NAR','NAR','NORM','WIDE','V WIDE']],
+  ['Passing',   ['Very short','Short','Mixed','Direct','Very direct'],                  2, ['V SHT','SHORT','MIXED','DIR','V DIR']],
+];
+
+const MESSAGES = [
+  { s:'Zimbru Chișinău bid €450K for Dinu Graur', d:'12 Nov', unread:true, kind:'A bid for your player',
+    body:['Zimbru Chișinău have offered €450,000 for Dinu Graur.',
+          'He is 22, has four goal contributions in eleven starts, and his contract runs to June 2028. Their sporting director says they will go to €520,000 if pushed, but not beyond it.',
+          'They want an answer before the winter window opens.'] },
+  { s:'Youth intake: four players join the academy', d:'9 Nov', unread:true, kind:'Academy',
+    body:['Four players have come through from the under-17s.',
+          'The best of them is a 17-year-old left-back, Andrei Covalenco, whom the coaches rate highly for his age.'] },
+  { s:'Match report: Milsami Orhei 1–2 Iskra', d:'8 Nov', kind:'Match report',
+    body:['A first away win since August.','Cojocaru headed the winner thirteen minutes from time, from Caimacov\'s corner.'] },
+  { s:'The board reviews your first half-season', d:'2 Nov', kind:'The board',
+    body:['The board are content. They asked for a top-half finish and you are fifth.',
+          'They note the wage bill is close to its ceiling.'] },
+  { s:'Igor Armaș’ contract runs out in June', d:'28 Oct', kind:'Contract',
+    body:['He is 31 and asking €11,000 a week to stay on.','If nothing is agreed he can talk to other clubs from January.'] },
+];
+
+const RESULTS = [
+  ['Sheriff Tiraspol', 3, 0, 'CSF Florești'],
+  ['Milsami Orhei', 1, 2, CLUB],
+  ['Zimbru Chișinău', 2, 2, 'Petrocub Hîncești'],
+  ['Dacia Buiucani', 1, 0, 'FC Ungheni'],
+  ['FC Bălți', 0, 1, 'Spartanii Sportul'],
+];
+const SCORERS = [
+  ['Mihai Caprian','Sheriff Tiraspol',11], ['Vitalie Damașcan',CLUB,7],
+  ['Ion Nicolaescu','Petrocub Hîncești',7], ['Serghei Plătică','Zimbru Chișinău',6], ['Dan Spătaru','Milsami Orhei',5],
+];
+const FIXTURES = [
+  ['Sat 21 Nov','Zimbru Chișinău','H','Super Liga · Round 15'],
+  ['Sat 28 Nov','Spartanii Sportul','A','Super Liga · Round 16'],
+  ['Wed 2 Dec','Petrocub Hîncești','H','Moldovan Cup · last 16'],
+  ['Sun 6 Dec','Sheriff Tiraspol','A','Super Liga · Round 17'],
+];
+
+/* the match just played */
+const MATCH = {
+  home:'Milsami Orhei', away:CLUB, hg:1, ag:2,
+  when:'Sat 7 Nov 2026 · Stadionul Orhei · 2 140',
+  events: [
+    { m:31, side:'them', kind:'⚽', who:'Gavriliuc' },
+    { m:44, side:'us',   kind:'⚽', who:'D. Rusu (Bolohan)' },
+    { m:58, side:'them', kind:'▣', who:'Rotaru' },
+    { m:70, side:'us',   kind:'⇄', who:'Graur for Cobeț' },
+    { m:77, side:'us',   kind:'⚽', who:'Cojocaru (Caimacov)' },
+    { m:86, side:'us',   kind:'⇄', who:'Stîna for Damașcan' },
+  ],
+  stats: [['Possession',46,54],['Shots',9,14],['On target',3,6],['Corners',4,7],['Fouls',14,9],['Passes',331,402]],
+  ratings: [['Mihail Caimacov',true,8.4],['Maxim Cojocaru',true,7.9],['Vadim Bolohan',true,7.6],['A. Gavriliuc',false,7.4]],
+};
+
+/* transfers */
+const SHORTLIST = [
+  { n:'Alexandru Pașcenco', pos:'AM', a:24, lv:73, club:'Dacia Buiucani', val:'€620K', ask:'€750K' },
+  { n:'Iurie Ganea',        pos:'CB', a:26, lv:71, club:'FC Bălți',       val:'€410K', ask:'€500K' },
+  { n:'Daniel Rusu',        pos:'ST', a:22, lv:69, club:'Free agent',     val:'€280K', ask:'—' },
+  { n:'Vlad Bodean',        pos:'RB', a:28, lv:70, club:'CSF Florești',   val:'€300K', ask:'€340K' },
+];
+const OFFERS = [
+  { n:'Dinu Graur',  from:'Zimbru Chișinău', fee:'€450K', state:'Waiting on you' },
+  { n:'Radu Gînsari', from:'FC Ungheni',     fee:'€120K', state:'Waiting on you' },
+];
+
+/* the month on the calendar */
+const NOV = (() => {
+  const days = [];
+  for (let i = 26; i <= 31; i++) days.push({ n: i, out: true });   // late October
+  for (let d = 1; d <= 30; d++) days.push({ n: d });
+  const at = n => days.find(x => x.n === n && !x.out);
+  at(1).ev  = { k:'W', t:'Bălți 2–0' };
+  at(7).ev  = { k:'W', t:'Milsami 1–2' };
+  at(14).ev = { k:'other', t:'No match' };
+  at(21).ev = { k:'next', t:'Zimbru (H)' };
+  at(28).ev = { k:'other', t:'Spartanii (A)' };
+  at(14).today = true;
+  return days;
+})();
+
+/* ===================================================================== nav */
+
+const NAV = [
+  { key:'home',      label:'Home',      tabs:[['Home','home']] },
+  { key:'team',      label:'Team',      tabs:[['Squad','squad'],['Tactics','tactics'],['Development','ph:Development']] },
+  { key:'transfers', label:'Transfers', tabs:[['Transfers','transfers']] },
+  { key:'season',    label:'Season',    tabs:[['Calendar','calendar'],['Fixtures','ph:Fixtures'],['Competition','competition'],['Match','match']] },
+  { key:'world',     label:'World',     tabs:[['World','ph:World'],['Country','ph:Country']] },
+  { key:'career',    label:'Career',    tabs:[['Inbox','inbox'],['Club','ph:Club'],['Manager','ph:Manager'],['Jobs','ph:Jobs'],['FL26','ph:FL26']] },
+];
+let gi = 0, si = 0, pageTab = 0, darkStage = false, pickedSlot = 6, selectedPlayer = 'Mihail Caimacov',
+    selectedMessage = 0, selectedDay = 21, formation = 2;
+
+/* ================================================================= helpers */
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hue(name) { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h) % 360; }
+function initials(name) {
+  const w = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(' ').filter(x => x.length > 1);
+  return (w.length > 1 ? w[0][0] + w[1][0] : (w[0] ?? '?').slice(0, 2)).toUpperCase();
+}
+function crest(name, size) {
+  const h = hue(name);
+  return `<span class="crest" style="--s:${size}px;background:linear-gradient(145deg,hsl(${h} 55% 42%),hsl(${(h+28)%360} 52% 28%))" title="${esc(name)}">${initials(name)}</span>`;
+}
+const band = v => 'r' + Math.max(40, Math.min(90, Math.floor(v / 10) * 10));
+const rating = (v, cls) => `<span class="rating ${band(v)} ${cls || ''}">${v}</span>`;
+const gd = r => r.gf - r.ga;
+const sgn = n => (n > 0 ? '+' + n : String(n));
+const formRow = s => `<span class="form-row">${[...s].map(c => `<span class="res ${c}">${c}</span>`).join('')}</span>`;
+</script>
+<script>
+/* ================================================================== shell */
+
+function renderIdentity() {
+  const unread = MESSAGES.filter(m => m.unread).length;
+  document.getElementById('identity').innerHTML = `
+    <div class="club">${crest(CLUB, 38)}
+      <div><b>${SHORT} Rîbnița</b><small>Moldova Super Liga · 2026/27</small></div></div>
+    <span class="spacer"></span>
+    <div class="date"><b>Sat 14 Nov 2026</b><small>Transfer window closed</small></div>
+    <button class="icon-btn" title="Inbox" onclick="goTo('career','inbox')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+      ${unread ? `<span class="count">${unread}</span>` : ''}</button>
+    <span class="padlight"><i></i>Gamepad</span>
+    <button class="continue"><span class="pad-btn">Start</span>Continue</button>`;
+}
+
+function renderSections() {
+  document.getElementById('sections').innerHTML =
+    `<span class="chip-pad">LB</span>` +
+    NAV.map((g, i) => `<button class="${i === gi ? 'on' : ''}" onclick="go(${i})">${g.label}</button>`).join('') +
+    `<span class="chip-pad">RB</span>`;
+}
+
+/* the group's screens — quieter than the group, and still in the chrome */
+function renderSubsections() {
+  const tabs = NAV[gi].tabs;
+  const el = document.getElementById('subsections');
+  el.style.display = tabs.length > 1 ? '' : 'none';
+  if (tabs.length < 2) { el.innerHTML = ''; return; }
+  const unread = MESSAGES.filter(m => m.unread).length;
+  el.innerHTML = tabs.map((t, i) => `<button class="${i === si ? 'on' : ''}" onclick="setScreen(${i})">${t[0]}` +
+    (t[1] === 'inbox' && unread ? `<span class="count">${unread}</span>` : '') + `</button>`).join('');
+}
+
+function renderHints(hints) {
+  document.getElementById('hints').innerHTML =
+    hints.map(h => `<span class="hint"><span class="pad-btn ${h[2] || ''}">${h[0]}</span>${h[1]}</span>`).join('') + `
+    <span class="spacer"></span>
+    <span class="mock">Stage<span class="sw">
+      <button class="${darkStage ? '' : 'on'}" onclick="setStage(false)">Light</button>
+      <button class="${darkStage ? 'on' : ''}" onclick="setStage(true)">Dark</button></span></span>`;
+}
+
+/* a screen's own tabs: lime pills, on the stage */
+function pageTabs(names) {
+  if (!names || names.length < 2) return '';
+  return `<div class="tabs"><span class="chip-pad">LT</span>` +
+    names.map((t, i) => `<button class="${i === pageTab ? 'on' : ''}" onclick="setPageTab(${i})">${t}</button>`).join('') +
+    `<span class="chip-pad">RT</span></div>`;
+}
+
+/* ================================================================== home */
+
+function home() {
+  const slice = TABLE.filter(r => r.p >= 3 && r.p <= 7);
+  const last = MATCH;
+  return { tabs: null, html: `
+  <div style="display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;min-height:0">
+
+    <div class="hero">
+      <div class="inner">
+        <div class="top-line">
+          <h2 class="label">Next match</h2><span class="pill">Super Liga · Round 15</span>
+          <span class="spacer"></span><span class="pill good">7 days away</span>
+        </div>
+        <div class="sides">
+          <div class="side">${crest(CLUB, 56)}
+            <div><b>${SHORT}</b><small>5th · ${formRow(FORMS[CLUB])}</small></div></div>
+          <div class="vs">V</div>
+          <div class="side away">${crest('Zimbru Chișinău', 56)}
+            <div><b>Zimbru Chișinău</b><small>3rd · ${formRow(FORMS['Zimbru Chișinău'])}</small></div></div>
+        </div>
+        <div class="when">
+          <div class="f"><span>Kick-off</span><b>Sat 21 Nov, 18:00</b></div>
+          <div class="f"><span>Ground</span><b>Stadionul Gorodskoy (home)</b></div>
+          <div class="f"><span>Last meeting</span><b>Zimbru 2–1 Iskra, Aug</b></div>
+          <span class="spacer"></span>
+          <button class="btn">Team talk</button>
+          <button class="btn primary">Continue to match day</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(300px,.85fr)">
+      <div class="stack">
+        <section class="card">
+          <div class="card-head"><h2 class="label">Last result</h2><span class="spacer"></span>
+            <span class="pill good">Won away</span>
+            <button class="btn quiet sm" onclick="goTo('season','match')">Full match</button></div>
+          <div class="score-row">
+            <div class="side">${crest(last.home, 32)}<b>Milsami</b></div>
+            <div class="v">${last.hg}–${last.ag}</div>
+            <div class="side away">${crest(CLUB, 32)}<b>${SHORT}</b></div>
+          </div>
+          <div class="goals">
+            ${last.events.filter(e => e.kind === '⚽').map(e =>
+              `<div class="goal ${e.side === 'us' ? 'right' : ''}"><span class="m">${e.m}'</span><b>${esc(e.who)}</b></div>`).join('')}
+          </div>
+        </section>
+        <section class="card scroll" style="flex:1">
+          <div class="card-head"><h2 class="label">Coming up</h2><span class="spacer"></span>
+            <button class="btn quiet sm" onclick="goTo('season','calendar')">Calendar</button></div>
+          <table class="t two"><tbody>${FIXTURES.map(([d, o, ha, comp]) => `
+            <tr><td class="soft" style="width:74px;font-size:13px">${d}</td>
+                <td class="club"><span class="club-in">${crest(o, 24)}
+                  <span>${esc(o)}<small style="display:block;font-size:11px;color:var(--faint)">${comp}</small></span></span></td>
+                <td class="c soft" style="width:26px;font-size:12px">${ha}</td></tr>`).join('')}
+          </tbody></table>
+        </section>
+      </div>
+
+      <section class="card scroll">
+        <div class="card-head">${crest('Moldova Super Liga', 24)}
+          <h2 class="label" style="margin-left:2px">Moldova Super Liga</h2><span class="spacer"></span>
+          <button class="btn quiet sm" onclick="goTo('season','competition')">Full table</button></div>
+        <table class="t">
+          <thead><tr><th style="width:36px">#</th><th>Club</th><th class="n">P</th><th class="n">GD</th><th class="n">Pts</th></tr></thead>
+          <tbody>${slice.map(r => `
+            <tr class="${r.you ? 'you' : ''}"><td class="pos">${r.p}</td>
+              <td class="club"><span class="club-in">${crest(r.c, 24)}<span>${esc(r.c)}</span></span></td>
+              <td class="n soft">${r.pl}</td>
+              <td class="n ${gd(r) > 0 ? 'plus' : gd(r) < 0 ? 'minus' : ''}">${sgn(gd(r))}</td>
+              <td class="pts">${r.pts}</td></tr>`).join('')}
+        </tbody></table>
+        <h3 class="sub-label">Elsewhere this round</h3>
+        <table class="t compact"><tbody>${RESULTS.slice(0, 3).map(([h, a, b, w]) => `
+          <tr><td class="club" style="padding-left:0"><span class="club-in">${crest(h, 20)}<span>${esc(h)}</span></span></td>
+              <td class="c" style="width:54px;font-weight:600">${a}–${b}</td>
+              <td class="club"><span class="club-in">${crest(w, 20)}<span>${esc(w)}</span></span></td></tr>`).join('')}
+        </tbody></table>
+      </section>
+
+      <div class="stack">
+        <!-- where the club stands: one card, because the board and the money answer the same question -->
+        <section class="card">
+          <div class="card-head"><h2 class="label">The board</h2><span class="spacer"></span><span class="pill good">Content</span></div>
+          <div class="meter"><i style="width:64%"></i></div>
+          <dl class="kv" style="margin-top:12px"><dt>Confidence</dt><dd>64 / 100</dd><dt>Target</dt><dd>Top half</dd></dl>
+          <div class="tiles" style="margin-top:16px">
+            <div class="tile"><span>Transfer budget</span><b>€380K</b></div>
+            <div class="tile"><span>Wages / week</span><b>€64K</b><small>of €72K</small></div>
+          </div>
+        </section>
+        <section class="card scroll" style="flex:1">
+          <div class="card-head"><h2 class="label">Inbox</h2><span class="spacer"></span>
+            <button class="btn quiet sm" onclick="goTo('career','inbox')">All</button></div>
+          ${MESSAGES.map((m, i) => `
+            <button class="msg ${m.unread ? 'unread' : ''}" onclick="openMessage(${i})">
+              <span class="dot"></span><span class="t">${esc(m.s)}</span><span class="d">${m.d}</span></button>`).join('')}
+        </section>
+      </div>
+    </div>
+  </div>` };
+}
+
+/* ================================================================= squad */
+
+const SQ_COLS = '46px 1fr 44px 50px 36px 50px 46px 46px 34px 34px 80px 76px';
+function squad() {
+  const p = CARD;
+  const lines = [...new Set(SQUAD.map(r => r.line))];
+  const rows = lines.map(line => {
+    const of = SQUAD.filter(r => r.line === line);
+    return `<div class="group">${line}<i></i>${of.length}</div>` + of.map(r => `
+      <div class="row ${r.n === selectedPlayer ? 'on' : ''} ${r.out ? 'out' : ''}" style="grid-template-columns:${SQ_COLS}" onclick="pickPlayer('${esc(r.n)}')">
+        <span class="cell soft">${r.pos}</span>
+        <span class="cell strong">${esc(r.n)}</span>
+        <span class="cell end">${r.a}</span>
+        <span class="cell mid">${rating(r.lv)}</span>
+        <span class="cell end soft">${r.ch ? sgn(r.ch) : ''}</span>
+        <span class="cell end ${r.fit < 85 ? 'warnv' : ''}">${r.fit}%</span>
+        <span class="cell soft">${r.xi}</span>
+        <span class="cell end soft">${r.ap}</span>
+        <span class="cell end">${r.g || ''}</span>
+        <span class="cell end soft">${r.as || ''}</span>
+        <span class="cell end">${r.val}</span>
+        <span class="cell end soft">${r.wg}</span>
+      </div>`).join('');
+  }).join('');
+
+  return { tabs: ['Players', 'Season stats', 'Contracts'], html: `
+  <div class="grid" style="grid-template-columns:minmax(0,1.55fr) minmax(400px,1fr)">
+    <section class="card flush">
+      <div class="card-head"><h2 class="label">Squad</h2><span class="spacer"></span>
+        <span class="pill">19 players</span><span class="pill">Avg 25.4</span>
+        <span class="pill">€7.4M value</span><span class="pill">€124K / wk</span></div>
+      <div class="list">
+        <div class="head" style="grid-template-columns:${SQ_COLS}">
+          <span>Pos</span><span>Player</span><span class="end">Age</span><span class="mid">Lvl</span>
+          <span class="end">±</span><span class="end">Fit</span><span>XI</span>
+          <span class="end">Ap</span><span class="end">G</span><span class="end">A</span>
+          <span class="end">Value</span><span class="end">Wage</span></div>
+        <div class="body">${rows}</div>
+      </div>
+    </section>
+
+    <section class="card scroll">
+      <div class="pc-head">
+        ${rating(p.lv)}
+        <div style="flex:1;min-width:0">
+          <h2>${esc(p.n)}</h2>
+          <div class="sub">${p.pos} · ${p.a} years · ${p.nat} · ${p.h} cm · ${p.foot} foot</div>
+          <div class="tagrow" style="margin-top:9px">${p.positions.map(([l, v]) =>
+            `<span class="tag ${v === 2 ? 'on' : v === 1 ? 'half' : ''}">${l}</span>`).join('')}</div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span>Value</span><b>${p.val}</b></div>
+        <div class="tile"><span>Wage / week</span><b>${p.wage}</b></div>
+        <div class="tile"><span>Apps · rating</span><b>${p.ap} · ${p.rt}</b></div>
+        <div class="tile"><span>Goals / assists</span><b>${p.g} / ${p.as}</b></div>
+        <div class="tile"><span>Fitness · form</span><b>${p.fit}% · ${p.form}</b></div>
+        <div class="tile good"><span>Potential</span><b>${p.pot}</b><small>+1 this season</small></div>
+      </div>
+      <h3 class="sub-label">Abilities</h3>
+      <div class="abilities">${p.abilities.map(([l, v]) => `
+        <div class="ability"><span>${l}</span>
+          <span class="v"><span class="track"><i style="width:${v}%"></i></span><b>${v}</b></span></div>`).join('')}
+      </div>
+      <h3 class="sub-label">Skills</h3>
+      <div class="tagrow">${p.skills.map(s => `<span class="tag">${s}</span>`).join('')}</div>
+      <h3 class="sub-label">Contract</h3>
+      <dl class="kv" style="margin-top:0">
+        <dt>Until</dt><dd>${p.until}</dd><dt>Status</dt><dd>${p.status}</dd><dt>Release clause</dt><dd>${p.clause}</dd></dl>
+      <div class="pc-foot">
+        <button class="btn primary">Offer new contract</button>
+        <span style="flex:1"></span><button class="btn danger">Release</button></div>
+    </section>
+  </div>` };
+}
+
+/* =============================================================== tactics */
+
+function tactics() {
+  return { tabs: null, html: `
+  <div class="grid" style="grid-template-columns:330px minmax(0,1fr) 300px">
+    <section class="card scroll tight">
+      <div class="card-head"><h2 class="label">Formation</h2></div>
+      <div class="formations">${FORMATIONS.map((f, i) =>
+        `<button class="${i === formation ? 'on' : ''}" onclick="setFormation(${i})">${f}</button>`).join('')}</div>
+      <div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:14px">
+        <div class="tile good"><span>XI strength</span><b>71</b></div>
+        <div class="tile"><span>In the league</span><b>5th</b><small>of 10</small></div>
+      </div>
+      <h3 class="sub-label">By line</h3>
+      <div class="shape">${SHAPE.map(([l, v]) =>
+        `<div class="b"><span>${l}</span><b>${v}</b><i style="width:${v}%"></i></div>`).join('')}</div>
+      <h3 class="sub-label">Instructions</h3>
+      ${CHOICES.map(([title, opts, on, short]) => `
+        <div class="choice">
+          <div class="cl"><span>${title}</span><em>${opts[on]}</em></div>
+          <div class="seg">${short.map((s, i) => `<button class="${i === on ? 'on' : ''}" title="${opts[i]}">${s}</button>`).join('')}</div>
+        </div>`).join('')}
+      <div class="pc-foot"><button class="btn primary" style="flex:1">Pick the best XI <span class="pad-btn x" style="margin-left:6px">X</span></button></div>
+    </section>
+
+    <section class="card tight">
+      <div class="pitch">
+        <div class="ln half"></div><div class="ln circle"></div><div class="ln box t"></div><div class="ln box b"></div>
+        ${XI.map((s, i) => `
+          <button class="slot ${i === pickedSlot ? 'on' : ''}" style="left:${s.x}%;bottom:${s.y}%" onclick="pickSlot(${i})">
+            ${rating(s.lv)}
+            <span class="who"><b>${esc(s.n)}</b>
+              <small>${s.pos}${s.fit < 85 ? ` · <span class="tired">${s.fit}%</span>` : ''}</small></span>
+          </button>`).join('')}
+      </div>
+    </section>
+
+    <section class="card flush">
+      <div class="card-head"><h2 class="label">Bench</h2><span class="spacer"></span>
+        <span class="pill">${pickedSlot === null ? 'choose a place' : 'choose who plays'}</span></div>
+      <div class="bench">${BENCH.map(b => `
+        <button class="${b.out ? 'out' : ''}">
+          <span class="pos">${b.pos}</span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.n)}
+            ${b.out ? `<small style="display:block;color:var(--loss);font-size:11px">${b.out}</small>` : ''}</span>
+          <span class="fit ${b.fit < 85 ? 'tired' : ''}">${b.fit}%</span>
+          ${rating(b.lv)}</button>`).join('')}
+      </div>
+    </section>
+  </div>` };
+}
+</script>
+<script>
+/* =========================================================== competition */
+
+function competition() {
+  let prev = null;
+  const rows = TABLE.map(r => {
+    const z = r.zone ? ZONES[r.zone] : null;
+    const edge = r.zone !== prev; prev = r.zone;
+    return `
+    <tr class="${r.you ? 'you ' : ''}${z ? 'zoned ' : ''}${edge ? 'edge' : ''}" style="${z ? `--zone:${z.colour}` : ''}">
+      <td class="pos">${r.p}</td>
+      <td class="club"><span class="club-in">${crest(r.c, 26)}<span>${esc(r.c)}</span></span></td>
+      <td class="c soft">${r.pl}</td><td class="c soft">${r.w}</td><td class="c soft">${r.d}</td><td class="c soft">${r.l}</td>
+      <td class="c soft">${r.gf}</td><td class="c soft">${r.ga}</td>
+      <td class="c ${gd(r) > 0 ? 'plus' : gd(r) < 0 ? 'minus' : ''}">${sgn(gd(r))}</td>
+      <td class="pts">${r.pts}</td>
+      <td style="width:130px">${formRow(FORMS[r.c])}</td>
+      <td style="width:185px">${z ? `<span class="zone-chip" style="--zone:${z.colour}"><b>${z.icon}</b>${z.chip}</span>` : ''}</td>
+    </tr>`;
+  }).join('');
+  const key = Object.values(ZONES).map(z =>
+    `<span class="item" style="--zone:${z.colour}"><i></i><b>${z.places}</b>${z.label}</span>`).join('');
+
+  return { tabs: ['Table', 'Results', 'Players', 'Awards'], html: `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(320px,.42fr)">
+    <section class="card scroll">
+      <!-- one row of controls, not three: the country is a button, the competitions are pills -->
+      <div class="card-head">
+        <button class="btn sm">Moldova ▾</button>
+        <div class="tabs" style="gap:4px">
+          <button class="on">Super Liga</button>
+          <button>Liga 1</button>
+          <button>Moldovan Cup</button>
+          <button>Super Cup</button>
+        </div>
+        <span class="spacer"></span><span class="pill">Round 14 of 33</span>
+      </div>
+      <table class="t">
+        <thead><tr>
+          <th style="width:36px">#</th><th>Club</th>
+          <th class="c">P</th><th class="c">W</th><th class="c">D</th><th class="c">L</th>
+          <th class="c">GF</th><th class="c">GA</th><th class="c">GD</th><th class="n">Pts</th>
+          <th>Form</th><th>Next season</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="key">${key}</div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-head"><h2 class="label">Top scorers</h2></div>
+        <table class="t"><tbody>${SCORERS.map((s, i) => `
+          <tr class="${s[1] === CLUB ? 'you' : ''}"><td class="pos">${i + 1}</td>
+            <td class="club"><span class="club-in">${crest(s[1], 22)}<span>${esc(s[0])}</span></span></td>
+            <td class="pts">${s[2]}</td></tr>`).join('')}
+        </tbody></table>
+      </section>
+      <section class="card scroll" style="flex:1">
+        <div class="card-head"><h2 class="label">Round 14</h2></div>
+        <table class="t"><tbody>${RESULTS.map(([h, a, b, w]) => `
+          <tr class="${h === CLUB || w === CLUB ? 'you' : ''}">
+            <td class="club" style="text-align:right"><span class="club-in" style="justify-content:flex-end"><span>${esc(h)}</span>${crest(h, 22)}</span></td>
+            <td class="c" style="width:58px;font:700 16px var(--heading)">${a}–${b}</td>
+            <td class="club"><span class="club-in">${crest(w, 22)}<span>${esc(w)}</span></span></td></tr>`).join('')}
+        </tbody></table>
+      </section>
+    </div>
+  </div>` };
+}
+
+/* ============================================================== calendar */
+
+function calendar() {
+  const sel = NOV.find(d => !d.out && d.n === selectedDay);
+  const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  return { tabs: null, html: `
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(320px,.4fr)">
+    <section class="card">
+      <div class="card-head">
+        <button class="btn quiet sm">‹</button>
+        <h2 class="label" style="font-size:15px;letter-spacing:.04em;color:var(--text)">November 2026</h2>
+        <button class="btn quiet sm">›</button>
+        <span class="spacer"></span>
+        <span class="pill">5 matches</span><span class="pill good">W1 D0 L1</span><span class="pill">3 to play</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">
+        ${dows.map(d => `<div class="dow">${d}</div>`).join('')}
+      </div>
+      <div class="month">${NOV.map(d => `
+        <div class="day ${d.out ? 'out' : ''} ${d.today ? 'today' : ''} ${!d.out && d.n === selectedDay ? 'on' : ''}"
+             ${d.out ? '' : `onclick="pickDay(${d.n})"`}>
+          <span class="num">${d.n}</span>
+          ${d.ev ? `<span class="ev ${d.ev.k}"><span>${d.ev.t}</span></span>` : ''}
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-head"><h2 class="label">${sel && sel.today ? 'Today' : 'Selected day'}</h2><span class="spacer"></span>
+          <span class="pill">${selectedDay} November 2026</span></div>
+        ${sel && sel.ev ? `
+          <div class="score-row" style="margin:6px 0 2px">
+            <div class="side">${crest(CLUB, 30)}<b>${SHORT}</b></div>
+            <div class="v" style="font-size:26px">V</div>
+            <div class="side away">${crest('Zimbru Chișinău', 30)}<b>Zimbru</b></div>
+          </div>
+          <p style="text-align:center;color:var(--muted);font-size:13px;margin:12px 0 0">Super Liga · Round 15 · home</p>
+          <div class="pc-foot" style="border:0"><button class="btn primary" style="flex:1">Go to the match</button></div>`
+        : `<p style="color:var(--muted);font-size:14px;margin:0">Nothing on this day.</p>`}
+      </section>
+      <section class="card scroll" style="flex:1">
+        <div class="card-head"><h2 class="label">Around the league</h2></div>
+        <table class="t"><tbody>${RESULTS.map(([h, a, b, w]) => `
+          <tr><td class="club" style="text-align:right;padding-left:0"><span class="club-in" style="justify-content:flex-end"><span>${esc(h)}</span></span></td>
+              <td class="c" style="width:52px;font-weight:600">${a}–${b}</td>
+              <td class="club"><span>${esc(w)}</span></td></tr>`).join('')}
+        </tbody></table>
+      </section>
+    </div>
+  </div>` };
+}
+
+/* ================================================================= match */
+
+function match() {
+  const m = MATCH;
+  return { tabs: ['Summary', 'Line-ups', 'Commentary'], html: `
+  <div class="grid" style="grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr)">
+    <section class="card">
+      <div class="card-head"><h2 class="label">Moldova Super Liga · Round 14 · full time</h2></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 0 6px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+          ${crest(m.home, 78)}<b style="font:700 21px var(--heading);text-transform:uppercase">${esc(m.home)}</b></div>
+        <div style="font:700 60px/1 var(--heading)">${m.hg}–${m.ag}</div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:12px">
+          ${crest(m.away, 78)}<b style="font:700 21px var(--heading);text-transform:uppercase">${SHORT}</b></div>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:13px;margin:10px 0 18px">${m.when}</p>
+
+      <!-- the ninety minutes as a line, so the shape of the game is visible at a glance -->
+      <h3 class="sub-label" style="margin-top:0">How it went</h3>
+      <div class="timeline">
+        <div class="track"></div>
+        <div class="ht" style="left:50%"></div>
+        ${m.events.map(e => `<div class="ev ${e.side}" style="left:${(e.m / 90) * 100}%" title="${e.m}' ${esc(e.who)}">${e.kind}</div>`).join('')}
+        <div class="scale"><span>0'</span><span>45'</span><span>90'</span></div>
+      </div>
+      <div class="goals" style="margin-top:18px">
+        ${m.events.map(e => `
+          <div class="goal ${e.side === 'us' ? 'right' : ''}">
+            <span class="m">${e.m}'</span><span style="opacity:.6;margin-right:6px">${e.kind}</span><b>${esc(e.who)}</b></div>`).join('')}
+      </div>
+      <div class="pc-foot"><button class="btn primary">Match report</button><button class="btn">Player ratings</button></div>
+    </section>
+
+    <section class="card scroll">
+      <div class="card-head"><h2 class="label">Match stats</h2></div>
+      ${m.stats.map(([l, a, b]) => {
+        const t = a + b, pa = Math.round(a / t * 100);
+        return `<div class="statrow">
+          <div class="nums"><b>${a}</b><span>${l}</span><b>${b}</b></div>
+          <div class="bars"><i class="them" style="flex:${pa}"></i><i class="us" style="flex:${100 - pa}"></i></div>
+        </div>`;
+      }).join('')}
+      <h3 class="sub-label">Best on the day</h3>
+      <table class="t"><tbody>${m.ratings.map(([n, ours, r]) => `
+        <tr class="${ours ? 'you' : ''}">
+          <td class="club"><span class="club-in">${crest(ours ? CLUB : m.home, 22)}<span>${esc(n)}</span></span></td>
+          <td class="pts" style="${r >= 8 ? 'color:var(--win)' : ''}">${r}</td></tr>`).join('')}
+      </tbody></table>
+    </section>
+  </div>` };
+}
+
+/* ============================================================= transfers */
+
+const TR_COLS = '46px 1fr 44px 50px 1fr 86px 86px';
+function transfers() {
+  return { tabs: ['Shortlist', 'Offers', 'Search'], html: `
+  <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)">
+    <section class="card flush">
+      <div class="card-head"><h2 class="label">Shortlist</h2><span class="spacer"></span>
+        <span class="pill">${SHORTLIST.length} watched</span><span class="pill good">€380K to spend</span></div>
+      <div class="list">
+        <div class="head" style="grid-template-columns:${TR_COLS}">
+          <span>Pos</span><span>Player</span><span class="end">Age</span><span class="mid">Lvl</span>
+          <span>Club</span><span class="end">Value</span><span class="end">Asking</span></div>
+        <div class="body">${SHORTLIST.map((r, i) => `
+          <div class="row ${i === 0 ? 'on' : ''}" style="grid-template-columns:${TR_COLS}">
+            <span class="cell soft">${r.pos}</span><span class="cell strong">${esc(r.n)}</span>
+            <span class="cell end">${r.a}</span><span class="cell mid">${rating(r.lv)}</span>
+            <span class="cell soft">${esc(r.club)}</span>
+            <span class="cell end">${r.val}</span><span class="cell end soft">${r.ask}</span></div>`).join('')}
+        </div>
+      </div>
+      <div class="card-head" style="margin:18px 20px 10px"><h2 class="label">Bids for your players</h2></div>
+      <div style="padding:0 20px">${OFFERS.map(o => `
+        <div class="offer">
+          <div class="who">${crest(o.from, 30)}
+            <div><b>${esc(o.n)}</b><small>${esc(o.from)} · ${o.state}</small></div></div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="fee">${o.fee}</span>
+            <button class="btn sm">Reject</button><button class="btn primary sm">Accept</button></div>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="card scroll">
+      <div class="pc-head">
+        ${rating(73)}
+        <div style="flex:1;min-width:0">
+          <h2>Alexandru Pașcenco</h2>
+          <div class="sub">AM · 24 years · Moldova · Dacia Buiucani</div>
+          <div class="tagrow" style="margin-top:9px"><span class="tag on">AM</span><span class="tag half">CM</span><span class="tag">RW</span></div>
+        </div>
+      </div>
+      <div class="tiles">
+        <div class="tile"><span>Value</span><b>€620K</b></div>
+        <div class="tile"><span>They want</span><b>€750K</b></div>
+        <div class="tile"><span>Wage / week</span><b>€9K</b></div>
+        <div class="tile"><span>Contract to</span><b>2028</b></div>
+      </div>
+      <h3 class="sub-label">Your offer</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 90px;gap:10px">
+        <label class="field"><span>Fee (€)</span><input value="700,000"></label>
+        <label class="field"><span>Wage / week (€)</span><input value="10,000"></label>
+        <label class="field"><span>Seasons</span><input value="4"></label>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin:14px 0 0">
+        Dacia Buiucani want about €750,000. He would join as a rotation player for €10,000 a week, for up to four seasons.</p>
+      <div class="pc-foot">
+        <button class="btn primary">Make offer</button><button class="btn">Remove from shortlist</button></div>
+    </section>
+  </div>` };
+}
+
+/* ================================================================= inbox */
+
+function inbox() {
+  const m = MESSAGES[selectedMessage];
+  return { tabs: ['All', 'Unread', 'Transfers', 'The board'], html: `
+  <div class="grid" style="grid-template-columns:minmax(360px,.8fr) minmax(0,1.2fr)">
+    <section class="card flush">
+      <div class="card-head"><h2 class="label">Inbox</h2><span class="spacer"></span>
+        <span class="pill good">${MESSAGES.filter(x => x.unread).length} unread</span>
+        <button class="btn quiet sm">Mark all read</button></div>
+      <div class="thread" style="overflow:auto;min-height:0">
+        ${MESSAGES.map((x, i) => `
+          <button class="item ${x.unread ? 'unread' : ''} ${i === selectedMessage ? 'on' : ''}" onclick="openMessage(${i})">
+            <i></i><span class="s">${esc(x.s)}</span><span class="d">${x.d}</span></button>`).join('')}
+      </div>
+    </section>
+
+    <section class="card scroll reader">
+      <div class="card-head"><h2 class="label">${esc(m.kind)}</h2><span class="spacer"></span>
+        <span class="pill">${m.d} 2026</span></div>
+      <h2>${esc(m.s)}</h2>
+      <div class="meta">Sat 14 Nov 2026</div>
+      ${m.body.map(p => `<p>${esc(p)}</p>`).join('')}
+      <div class="pc-foot">
+        ${/bid/i.test(m.s) ? `<button class="btn primary">Answer the bid</button><button class="btn">View player</button>` :
+          /academy|intake/i.test(m.s) ? `<button class="btn primary">See the intake</button>` :
+          /contract/i.test(m.s) ? `<button class="btn primary">Offer a new contract</button><button class="btn">View player</button>` :
+          `<button class="btn">Archive</button>`}
+      </div>
+    </section>
+  </div>` };
+}
+
+function placeholder(name) {
+  return { tabs: null, html: `<div class="card ph" style="height:100%"><h3>${name}</h3>
+    <p>Not drawn yet. It would use the same cards, lists and type scale as the screens that are.</p></div>` };
+}
+
+/* ================================================================ render */
+
+const SCREENS = { home, squad, tactics, competition, calendar, match, transfers, inbox };
+const HINTS = {
+  home:        [['A','Open','a'],['Start','Continue','']],
+  squad:       [['A','Open','a'],['X','Sort','x'],['LT / RT','Tabs','']],
+  tactics:     [['A','Choose','a'],['X','Best XI','x']],
+  competition: [['A','Open club','a'],['LT / RT','Tabs','']],
+  calendar:    [['A','Open the day','a'],['LT / RT','Month','']],
+  match:       [['A','Report','a'],['B','Back','b'],['LT / RT','Tabs','']],
+  transfers:   [['A','Open','a'],['Y','Search','y'],['LT / RT','Tabs','']],
+  inbox:       [['A','Open','a'],['Y','Mark read','y'],['LT / RT','Tabs','']],
+};
+
+function render() {
+  const id = NAV[gi].tabs[si][1];
+  const stage = document.getElementById('stage');
+  const ph = id.startsWith('ph:');
+  const screen = ph ? placeholder(id.slice(3)) : SCREENS[id]();
+  const tabs = pageTabs(screen.tabs);
+  stage.className = 'stage' + (darkStage ? ' dark' : '') + (tabs ? '' : ' no-tabs');
+  stage.innerHTML = tabs + screen.html;
+  renderIdentity(); renderSections(); renderSubsections();
+  renderHints(ph ? [['A','Open','a']] : HINTS[id]);
+}
+function go(i) { gi = i; si = 0; pageTab = 0; render(); }
+function setScreen(i) { si = i; pageTab = 0; render(); }
+function goTo(key, screen) {
+  gi = NAV.findIndex(g => g.key === key);
+  si = NAV[gi].tabs.findIndex(t => t[1] === screen);
+  pageTab = 0; render();
+}
+function setPageTab(i) { pageTab = i; render(); }
+function setStage(d) { darkStage = d; render(); }
+function pickPlayer(n) { selectedPlayer = n; render(); }
+function pickSlot(i) { pickedSlot = i; render(); }
+function pickDay(n) { selectedDay = n; render(); }
+function setFormation(i) { formation = i; render(); }
+function openMessage(i) { selectedMessage = i; goTo('career', 'inbox'); }
+
+/* LB / RB across groups, LT / RT within — on the keyboard too */
+addEventListener('keydown', e => {
+  const n = NAV.length, t = NAV[gi].tabs.length;
+  if (e.key === 'ArrowRight' || e.key === 'e') { gi = (gi + 1) % n; si = 0; pageTab = 0; render(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'q') { gi = (gi + n - 1) % n; si = 0; pageTab = 0; render(); }
+  else if (e.key === ']' || e.key === '.') { si = (si + 1) % t; pageTab = 0; render(); }
+  else if (e.key === '[' || e.key === ',') { si = (si + t - 1) % t; pageTab = 0; render(); }
+  else if (e.key === 'd') { darkStage = !darkStage; render(); }
+  else if (/^[1-6]$/.test(e.key)) { gi = +e.key - 1; si = 0; pageTab = 0; render(); }
+});
+
+render();
+</script>
+</body>
+</html>

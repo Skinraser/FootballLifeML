@@ -1,0 +1,987 @@
+// What the career API sends (FootballLifeModing.Engine/Views.cs), field for field.
+
+export interface CareerInfo {
+  started: boolean;
+  manager: string | null;
+  clubId: number | null;
+  club: string | null;
+  competitionId: number | null;
+  competition: string | null;
+  nation: string | null;
+  date: string | null;
+  season: string | null;
+  unread: number;
+  window: string | null;
+  confidence: number;
+  seasonOver: boolean;
+  position: number | null;
+  /** Whether you are in a job. A career between jobs still names the club it was last at. */
+  managing: boolean;
+}
+
+export interface Fixture {
+  id: number;
+  round: number;
+  date: string;
+  homeId: number;
+  home: string;
+  awayId: number;
+  away: string;
+  homeGoals: number | null;
+  awayGoals: number | null;
+  /** The shoot-out, when it came to one; null when it didn't. */
+  pensHome: number | null;
+  pensAway: number | null;
+  playedBy: string | null;
+  yours: boolean;
+  /** Our own competition id for a league match; null for a cup tie or a European night. */
+  competitionId: number | null;
+  /** Which folder of data/badges its logo is in, and the id there. */
+  badgeKind: 'competitions' | 'cups' | null;
+  badgeId: number | null;
+  /** The competition's name: the league, the cup, or the European competition. */
+  competition: string | null;
+  /** league, cup or continental. */
+  kind: string;
+  /** Which round of a cup or stage of a European competition, when it isn't a league match. */
+  stage: string | null;
+}
+
+/** A cup round your club is in that hasn't been drawn yet (CareerGame.Cups.cs). */
+export interface CupDate { date: string; competition: string; round: string; badgeKind: string; badgeId: number }
+
+export interface Goal { minute: number; clubId: number; scorer: string | null; assist: string | null }
+
+export interface PlayerLine {
+  playerId: number;
+  name: string;
+  clubId: number;
+  position: string;
+  started: boolean;
+  minuteOn: number;
+  minuteOff: number;
+  goals: number;
+  assists: number;
+  yellow: number;
+  red: number;
+  injured: boolean;
+  rating: number | null;
+}
+
+/** yellow, red, injury, or sub (player comes on for other). */
+export interface MatchEvent { minute: number; kind: string; clubId: number; player: string; other: string | null }
+
+export interface MatchStats {
+  homePossession: number;
+  homeShots: number; awayShots: number;
+  homeOnTarget: number; awayOnTarget: number;
+  homeCorners: number; awayCorners: number;
+  homeFouls: number; awayFouls: number;
+  homeXg: number; awayXg: number;
+}
+
+export interface MatchView {
+  fixture: Fixture;
+  goals: Goal[];
+  homeStrength: number | null;
+  awayStrength: number | null;
+  players: PlayerLine[];
+  events: MatchEvent[];
+  stats: MatchStats | null;
+}
+
+/** Each instruction is an index into its list of choices (INSTRUCTION_CHOICES). */
+export interface Instructions {
+  mentality: number;
+  pressing: number;
+  line: number;
+  tempo: number;
+  width: number;
+  passing: number;
+  counter: boolean;
+}
+
+/** The lists the engine knows (Views.cs, InstructionsView), in the same order. */
+export const INSTRUCTION_CHOICES = {
+  mentality: ['Very defensive', 'Defensive', 'Balanced', 'Attacking', 'Very attacking'],
+  pressing: ['Low press', 'Standard press', 'High press'],
+  line: ['Deep line', 'Normal line', 'High line'],
+  tempo: ['Slow', 'Normal', 'Fast'],
+  width: ['Narrow', 'Normal', 'Wide'],
+  passing: ['Short passing', 'Mixed passing', 'Direct passing'],
+} as const;
+
+/** The same choices, short enough to read on a button in a narrow panel. */
+export const INSTRUCTION_SHORT = {
+  mentality: ['V. def', 'Def', 'Balanced', 'Attack', 'V. att'],
+  pressing: ['Low', 'Standard', 'High'],
+  line: ['Deep', 'Normal', 'High'],
+  tempo: ['Slow', 'Normal', 'Fast'],
+  width: ['Narrow', 'Normal', 'Wide'],
+  passing: ['Short', 'Mixed', 'Direct'],
+} as const;
+
+export type InstructionKey = keyof typeof INSTRUCTION_CHOICES;
+
+export interface LivePlayer {
+  playerId: number;
+  name: string;
+  position: string;
+  onPitch: boolean;
+  minuteOn: number;
+  minuteOff: number;
+  goals: number;
+  assists: number;
+  yellow: number;
+  red: number;
+  injured: boolean;
+  fitness: number;
+  shots: number;
+}
+
+export interface FeedItem { minute: number; kind: string; home: boolean | null; text: string }
+
+export interface LiveView {
+  fixture: Fixture;
+  minute: number;
+  homeGoals: number;
+  awayGoals: number;
+  yours: boolean;
+  yoursIsHome: boolean;
+  feed: FeedItem[];
+  stats: MatchStats;
+  pitch: LivePlayer[];
+  bench: LivePlayer[];
+  subsUsed: number;
+  subsLeft: number;
+  instructions: Instructions;
+  finished: boolean;
+  /** half-time, full-time, or null while it runs. */
+  stopped: string | null;
+  /** The shoot-out, once the match has come to one; null while it hasn't. */
+  pensHome: number | null;
+  pensAway: number | null;
+}
+
+export interface LeaderRow {
+  playerId: number;
+  player: string;
+  clubId: number;
+  club: string;
+  position: string;
+  apps: number;
+  minutes: number;
+  goals: number;
+  assists: number;
+  yellow: number;
+  red: number;
+  rating: number | null;
+}
+
+export interface Award { season: string; award: string; playerId: number; player: string; club: string | null; value: string | null }
+
+export interface GameLinkStatus {
+  installed: boolean;
+  config: {
+    gameDir: string; siderDir: string; tablesDir: string; exchangeDir: string; resultsDir: string;
+    homeTeam: number; awayTeam: number; slotSize: number; installedAt: string;
+  } | null;
+  lastExport: { fixtureId: number; at: string; players: number } | null;
+  waiting: string[];
+  recent: ImportOutcome[];
+}
+
+export interface ImportOutcome { file: string; imported: boolean; message: string; fixtureId: number | null }
+
+export interface ExportReport {
+  fixtureId: number;
+  home: { club: string; gameTeam: number; players: number; xi: string[] };
+  away: { club: string; gameTeam: number; players: number; xi: string[] };
+  nextMatchFile: string;
+  warnings: string[];
+}
+
+export interface StandingRow {
+  position: number;
+  clubId: number;
+  club: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+  form: string;
+  yours: boolean;
+  /** The group of a split, once the league has split; null while it is one table. */
+  group: string | null;
+}
+
+export interface ScorerRow { playerId: number; player: string; club: string; goals: number; assists: number }
+
+export interface Message {
+  id: number;
+  date: string;
+  kind: string;
+  subject: string;
+  body: string;
+  read: boolean;
+  linkKind: string | null;
+  linkId: number | null;
+  /**
+   * How much it matters, which is what the calendar stops for: 'normal' is the inbox and no
+   * more, 'stop' halts the career on the day it happened, 'alert' halts it and puts it on the
+   * screen (CareerGame.Importance).
+   */
+  importance: 'normal' | 'stop' | 'alert';
+}
+
+export interface SquadRow {
+  id: number;
+  name: string;
+  position: string;
+  line: string;
+  age: number;
+  level: number;
+  value: number;
+  wage: number;
+  goals: number;
+  assists: number;
+  slot: string | null;
+  contractEnds: string | null;
+  status: string | null;
+  /** What the staff think he can become, as a range; only for your players. */
+  potential: string | null;
+  /** Since the season began. */
+  levelChange: number;
+  apps: number;
+  minutes: number;
+  rating: number | null;
+  yellow: number;
+  red: number;
+  fitness: number;
+  form: number;
+  /** Why he can't play now (injured, banned), if he can't. */
+  unavailable: string | null;
+  /** "On loan from Example FC", or "On loan at Example FC until …" for one of yours who is out. */
+  loan: string | null;
+}
+
+export interface ContractView { wage: number; starts: string; ends: string; releaseClause: number | null; status: string }
+
+/** What he asks to sign: with you (a transfer) or again (a renewal). */
+export interface Terms { wage: number; maxYears: number; status: string; renewal: boolean }
+
+export interface OfferView { id: number; date: string; playerId: number; player: string; buyerId: number; buyer: string; fee: number; value: number; expires: string }
+
+/** What a bidding club said when you asked it for more (CareerGame.CounterOffer). */
+export interface CounterResult { answer: 'paid' | 'improved' | 'withdrawn'; fee: number; message: string }
+
+export interface LabelValue { label: string; value: number }
+
+export interface PlayerCard {
+  id: number;
+  name: string;
+  position: string;
+  age: number;
+  birthDate: string;
+  level: number;
+  clubId: number | null;
+  club: string | null;
+  nation: string | null;
+  value: number;
+  wage: number;
+  height: number;
+  foot: string;
+  abilities: LabelValue[];
+  positions: LabelValue[];
+  skills: string[];
+  goals: number;
+  assists: number;
+  yours: boolean;
+  shortlisted: boolean;
+  asking: number | null;
+  contract: ContractView | null;
+  terms: Terms | null;
+  potential: string | null;
+  levelChange: number;
+  retired: boolean;
+  apps: number;
+  minutes: number;
+  rating: number | null;
+  fitness: number;
+  form: number;
+  unavailable: string | null;
+}
+
+export interface SlotView { index: number; position: string; x: number; y: number; player: SquadRow | null; levelThere: number | null }
+
+export interface Tactics {
+  formation: string;
+  formations: string[];
+  slots: SlotView[];
+  strength: number;
+  bench: SquadRow[];
+  strengthRank: number;
+  clubs: number;
+  instructions: Instructions;
+  /** What the XI and the instructions are worth in each third of the pitch. */
+  shape: { label: string; value: number }[];
+}
+
+export interface TransferTarget {
+  id: number;
+  name: string;
+  position: string;
+  age: number;
+  level: number;
+  clubId: number | null;
+  club: string | null;
+  nation: string | null;
+  value: number;
+  shortlisted: boolean;
+}
+
+export interface TransferRecord { id: number; date: string; playerId: number; player: string; from: string | null; to: string | null; fee: number }
+
+export interface OfferResult { answer: 'accepted' | 'countered' | 'rejected' | 'terms'; asking: number; message: string; terms: Terms | null }
+
+export interface Finances {
+  balance: number; transferBudget: number; wageBudget: number; wageBill: number; squadValue: number;
+  /** What the ground holds, what a home match brings in, and what one head through the turnstile is worth. */
+  stadium: number; gateMatch: number; ticket: number;
+  /** What the club is reckoned to earn over a whole season. */
+  income: IncomeView;
+  /** What it has actually taken and spent since the season began. */
+  season: Ledger;
+}
+
+export interface LoanView {
+  playerId: number; name: string; position: string; level: number; age: number;
+  /** The club he is at, for one of yours who is out; the club that owns him for one you have in. */
+  club: string; until: string; wageShare: number; optionFee: number | null;
+}
+
+export interface LoansView { out: LoanView[]; in: LoanView[] }
+
+export interface StaffRoleView {
+  role: string; title: string; what: string;
+  /** What your staff are worth at the job on their own, and with the assistant's help. */
+  quality: number; effective: number;
+  have: number; room: number;
+}
+
+export interface StaffMember {
+  id: number; role: string; name: string; title: string; quality: number; wage: number; age: number;
+  contractEnds: string | null; yours: boolean;
+}
+
+export interface StaffScreen { roles: StaffRoleView[]; mine: StaffMember[]; market: StaffMember[] }
+
+export interface TrainingPlayer {
+  id: number; name: string; position: string; age: number; level: number; potential: string | null; focus: string;
+}
+
+export interface TrainingView {
+  emphasis: string; intensity: string;
+  emphases: string[]; intensities: string[]; focuses: string[];
+  squad: TrainingPlayer[];
+  coaching: number; goalkeeping: number; fitness: number; physio: number; youth: number; assistant: number;
+  /** Fitness your players get back in a day, and the weekly chance one is hurt in training. */
+  recovery: number; injuryRisk: number;
+}
+
+export interface LoanResult { done: boolean; text: string }
+
+export interface IncomeView { gate: number; tv: number; commercial: number; total: number }
+
+export interface Ledger {
+  gate: number; tv: number; commercial: number; prize: number; transfersIn: number;
+  wages: number; running: number; transfersOut: number; profit: number;
+}
+
+export interface SeasonFinance {
+  season: string; income: number; gate: number; tv: number; commercial: number; prize: number; transfersIn: number;
+  costs: number; wages: number; running: number; transfersOut: number; profit: number; balance: number;
+}
+
+/**
+ * One thing the board asked of you this season, as it asked it. `outcome` is null while the
+ * season runs, then 'met', 'missed', or 'superseded' where the competition changed shape under it
+ * and the board asked again (docs/objectives.md).
+ */
+export interface ObjectiveView {
+  id: number;
+  kind: 'league' | 'cup' | 'continental' | 'finance';
+  competition: string;
+  name: string;
+  target: number;
+  text: string;
+  detail: string;
+  setOn: string;
+  reason: string | null;
+  outcome: 'met' | 'missed' | 'superseded' | null;
+  result: number | null;
+  resultText: string | null;
+}
+
+export interface BoardView {
+  confidence: number;
+  mood: string;
+  /** The league objective's own words, read back as the board wrote them. */
+  expectation: string;
+  targetPosition: number;
+  position: number | null;
+  strengthRank: number;
+  clubs: number;
+  objectives: ObjectiveView[];
+}
+
+export interface ClubView { id: number; name: string; nation: string | null; competition: string | null; finances: Finances; board: BoardView; squad: number }
+
+/** A deal the club has signed: who pays, what for, and what it is worth (docs/sponsorship.md). */
+export interface SponsorDeal {
+  slot: string;
+  slotName: string;
+  sponsor: string;
+  trade: string;
+  kind: string;
+  kindName: string;
+  /** What the deal says on the page. */
+  annual: number;
+  /** What it pays in the division the club is in now, which is what it is being paid. */
+  payable: number;
+  bonusPc: number;
+  /** What it pays in a season with everything won. */
+  mostPerYear: number;
+  /** What the rate falls to a division down, and rises to a division up; 100 for no clause. */
+  downPc: number;
+  upPc: number;
+  /** The division clause in words. */
+  clause: string;
+  /** What a season's league finish can do to it, in words — or that nothing can. */
+  review: string;
+  signed: string;
+  until: string;
+}
+
+/** One of the three proposals for an empty slot. */
+export interface SponsorOffer extends Omit<SponsorDeal, 'signed' | 'until' | 'payable'> {
+  id: number;
+  /** How the company puts it. */
+  pitch: string;
+  years: number;
+  closes: string;
+}
+
+export interface SponsorsView {
+  deals: SponsorDeal[];
+  offers: SponsorOffer[];
+  /** What the deals pay where the club is now. */
+  total: number;
+  /** What they say on the page: different only where a division clause is biting. */
+  signed: number;
+}
+
+export interface SeasonRow { season: string; club: string; competition: string; position: number; points: number; confidence: number }
+
+/** One move a reputation has made, and the working behind it (docs/reputation.md). */
+export interface ReputationChange {
+  season: string;
+  day: string;
+  delta: number;
+  after: number;
+  reason: string;
+  detail: string;
+}
+
+export interface ManagerView {
+  name: string;
+  reputation: number;
+  club: string;
+  startedAt: string;
+  since: string;
+  seasons: SeasonRow[];
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  managing: boolean;
+  spells: Spell[] | null;
+  /** Everything that has moved your reputation, newest first. */
+  history: ReputationChange[] | null;
+  /** How big a job your own club is, on the same 0-100 scale. */
+  standing: number;
+  /** The biggest job that will look at you today: reputation plus the reach your form has earned. */
+  ceiling: number;
+}
+
+/** A job open somewhere in the world. `within` says whether you may apply for it. */
+export interface Vacancy {
+  clubId: number;
+  club: string;
+  competition: string | null;
+  nation: string | null;
+  reason: string;
+  closes: string;
+  reputation: number;
+  within: boolean;
+  talking: boolean;
+  kind: 'club' | 'nation';
+}
+
+/** `kind`: 'application' (you asked them) or 'approach' (they asked you). */
+export interface JobOffer {
+  id: number;
+  clubId: number;
+  club: string;
+  competition: string | null;
+  kind: 'application' | 'approach';
+  date: string;
+  by: string;
+  reputation: number;
+  note: string | null;
+  job: 'club' | 'nation';
+}
+
+export interface Spell {
+  club: string;
+  started: string;
+  ended: string | null;
+  why: string;
+  record: { played: number; won: number; drawn: number; lost: number };
+  kind: 'club' | 'nation';
+}
+
+export interface NationalPlayer {
+  id: number;
+  name: string;
+  position: string;
+  line: string;
+  club: string;
+  level: number;
+  age: number;
+  available: boolean;
+}
+
+export interface International {
+  id: number;
+  date: string;
+  window: string;
+  kind: string;
+  homeId: number;
+  home: string;
+  awayId: number;
+  away: string;
+  homeGoals: number | null;
+  awayGoals: number | null;
+}
+
+/** The country you manage. `window` is the international window open today, or null. */
+export interface CountryView {
+  id: number;
+  name: string;
+  rank: number;
+  points: number;
+  window: string | null;
+  since: string | null;
+  record: { played: number; won: number; drawn: number; lost: number };
+  pool: NationalPlayer[];
+  picked: number[];
+  matches: International[];
+}
+
+export interface JobsView {
+  managing: boolean;
+  club: string | null;
+  reputation: number;
+  unemployedSince: string | null;
+  vacancies: Vacancy[];
+  talking: JobOffer[];
+  spells: Spell[];
+  country: string | null;
+  /** The biggest job that will look at you today. */
+  ceiling: number;
+}
+
+export interface HomeView {
+  career: CareerInfo;
+  next: Fixture | null;
+  last: MatchView | null;
+  recent: Fixture[];
+  table: StandingRow[];
+  messages: Message[];
+  // null between jobs: a board and a bank account belong to a club, and you are at none
+  board: BoardView | null;
+  finances: Finances | null;
+}
+
+export interface ContinueResult {
+  date: string;
+  stopped: 'match' | 'international' | 'day' | 'news' | 'season' | 'season-end';
+  simulated: number;
+  text: string;
+  /** The warnings raised on the day it stopped, for the screen to show; empty on an ordinary day. */
+  alerts: Message[] | null;
+  /** A step of Continue taken a day at a time stopped only because the day was done: ask for the next. */
+  more?: boolean;
+}
+
+export interface NationChoice { id: number; name: string; code: string | null; leagues: number; clubs: number }
+
+export interface LeagueChoice { id: number; name: string; nation: string; clubs: number; nationId: number; nationCode: string | null }
+
+export interface BadgeReport { found: number; missing: number; already: number; notFound: string[] }
+
+/** A run over every league in the database (FootballLifeModing.Api/BadgeJob.cs). */
+export interface BadgeProgress {
+  running: boolean;
+  error: string | null;
+  leagues: number;
+  leaguesDone: number;
+  clubs: number;
+  found: number;
+  missing: number;
+  doing: string | null;
+  log: string[];
+  have: { nations: number; competitions: number; clubs: number; cups: number };
+}
+
+export interface BadgeWhere {
+  dir: string;
+  index: string;
+  aliases: string;
+  unmatched: string;
+  have: { nations: number; competitions: number; clubs: number; cups: number };
+  count: number;
+}
+
+export interface ClubChoice { id: number; name: string; players: number; strength: number; squadValue: number; expectation: string }
+
+// ---- the world's competitions (FootballLifeModing.Api/WorldCalendarEndpoints.cs) ----
+
+export type CompetitionState = 'underway' | 'upcoming' | 'finished';
+
+/** One competition of the structure files, and where it stands on the career's day. */
+export interface WorldCompetition {
+  id: string;
+  name: string;
+  /** league, cup, super_cup, continental or national_team. */
+  kind: string;
+  /** The country or confederation it belongs to. */
+  scope: string;
+  scopeId: string;
+  /** The confederation it is played under ("uefa"), or "fifa"; empty when nothing says. */
+  bodyId: string;
+  body: string;
+  /** "confederation", or "world" for FIFA's own competitions. */
+  bodyKind: string;
+  /** Our own nation id, for the flag; null for a confederation. */
+  nationId: number | null;
+  /** Our own competition id, for the league's logo; null for a cup, which lives only in the structure files. */
+  competitionId: number | null;
+  /** Which folder of data/badges holds this competition's logo, and the id there. */
+  badgeKind: 'competitions' | 'cups';
+  badgeId: number;
+  level: number | null;
+  starts: string;
+  ends: string;
+  state: CompetitionState;
+  /** The round being played, or the one just gone. */
+  stage: string | null;
+  stageNumber: number | null;
+  stages: number;
+  /** A match of it is on today. */
+  playingToday: boolean;
+  nextStage: string | null;
+  nextDate: string | null;
+}
+
+export interface WorldScope { id: string; name: string; underway: number }
+
+export interface WorldCalendarView { date: string; underway: number; competitions: WorldCompetition[]; scopes: WorldScope[] }
+
+export interface WorldStage { id: string; name: string; date: string; endDate: string | null; state: CompetitionState }
+
+export interface WorldCompetitionView { competition: WorldCompetition; stages: WorldStage[] }
+
+// ---- a world competition's own season (FootballLifeModing.Engine/CareerGame.WorldSeason.cs, .Cups.cs) ----
+
+/** A league of the structure files as the career plays it. */
+export interface WorldLeague {
+  id: string;
+  competitionId: number;
+  name: string;
+  country: string;
+  level: number;
+  rounds: number;
+  played: number;
+  matches: number;
+  yours: boolean;
+  /** The tournaments a league played in tournaments is made of; empty for one season-long table. */
+  tournaments: string[];
+  /** Who its champion play-offs have crowned so far this season. */
+  champions: LeagueChampion[];
+}
+
+/** A champion a play-off has decided: of a tournament, or of the season when it has no name. */
+export interface LeagueChampion {
+  /** The tournament it ended, or null when it was played over the season. */
+  tournament: string | null;
+  clubId: number;
+  club: string;
+}
+
+/** A place of a league that leads into a continental competition. */
+export interface PlaceMark {
+  position: number;
+  /** The competition's full name, and the short one for the table's own column. */
+  competition: string;
+  short: string;
+  stage: string;
+  label: string;
+  /**
+   * What the place leads to, which the table colours it by: a continental competition's own id,
+   * or promotion | playoff | relegation | group.
+   */
+  kind: string;
+  /** The group whose table the place is read from (Liga 1's Relegation Group); null for the league's own table. */
+  group?: string | null;
+}
+
+export interface WorldTableView { league: WorldLeague | null; table: StandingRow[]; places: PlaceMark[] | null }
+
+/** One association in a confederation's ranking, as the career has it now. */
+export interface NationRankRow {
+  rank: number;
+  code: string;
+  nation: string;
+  /** Our own nation id, for the flag; 0 when the database has no such country. */
+  nationId: number;
+  /** One coefficient per season the ranking counts, oldest first. */
+  values: number[];
+  total: number;
+  /** Places gained since the career began; negative when it has fallen. */
+  moved: number;
+  yours: boolean;
+  /** What the rank is worth: its places in each of the body's club competitions. */
+  places: CupPlaces[] | null;
+}
+
+/** A club competition of the confederation, named for the column that counts its places. */
+export interface CupRef { id: string; name: string; short: string }
+
+/** One place: where it comes from, and where it enters. */
+export interface CupEntry {
+  /** As the access list writes it: CH, N2, N3, CW, or EXTRA for a place given by a rule. */
+  slot: string;
+  /** The same in words: "Champions", "2nd", "Cup winners". */
+  label: string;
+  /** Where it enters: "League phase", "Third qualifying round". */
+  stage: string;
+}
+
+/** What an association's rank is worth in one competition. */
+export interface CupPlaces {
+  competitionId: string;
+  competition: string;
+  short: string;
+  /** How many clubs of the association the competition takes. */
+  count: number;
+  entries: CupEntry[];
+}
+
+export interface NationRankingView {
+  bodyId: string;
+  bodyName: string;
+  rankingId: string;
+  name: string;
+  region: string | null;
+  columns: string[];
+  rows: NationRankRow[];
+  /** The club competitions the ranking hands places out to, in the file's own order. */
+  competitions: CupRef[];
+}
+
+export interface WorldFixturesView { league: WorldLeague | null; fixtures: Fixture[] }
+
+/** One tie: a match, two legs, or a bye (no opponent). */
+export interface CupTie {
+  slot: number;
+  date: string;
+  secondDate: string | null;
+  homeId: number;
+  home: string;
+  awayId: number | null;
+  away: string | null;
+  homeGoals: number | null;
+  awayGoals: number | null;
+  secondHomeGoals: number | null;
+  secondAwayGoals: number | null;
+  /**
+   * What extra time added, the tie's way round (CareerGame.Deciding.PlayTieMatch). The goals above
+   * are the ninety minutes only, so a score is not the score of the tie until these are in it.
+   */
+  extraHomeGoals: number | null;
+  extraAwayGoals: number | null;
+  winnerId: number | null;
+  /** penalties, extra time or replay, when the football left it level. */
+  decidedBy: string | null;
+  bye: boolean;
+  /** The shoot-out, when it came to one; null when it didn't. */
+  pensHome: number | null;
+  pensAway: number | null;
+}
+
+export interface CupRound {
+  id: string;
+  name: string;
+  date: string;
+  secondDate: string | null;
+  legs: number;
+  entering: number;
+  matches: number;
+  ties: CupTie[];
+}
+
+/** One competition your own club is in this season, for the Competition screen's picker. */
+export interface MyCompetition {
+  id: string;
+  name: string;
+  kind: 'league' | 'cup' | 'continental' | 'finance';
+  badgeKind: 'competitions' | 'cups';
+  badgeId: number;
+}
+
+export interface CupView { id: string; name: string; country: string; rounds: CupRound[]; winner: string | null }
+
+// ---- a continental competition's season (FootballLifeModing.Engine/CareerGame.Continental.cs) ----
+
+export interface ContStanding {
+  group: number;
+  position: number;
+  clubId: number;
+  club: string;
+  played: number;
+  won: number;
+  drawn: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  points: number;
+}
+
+export interface ContMatch {
+  group: number;
+  matchday: number;
+  /** Which tie of a knockout stage the match belongs to; both legs share it. */
+  tie: number;
+  leg: number;
+  date: string;
+  homeId: number;
+  home: string;
+  awayId: number;
+  away: string;
+  homeGoals: number | null;
+  awayGoals: number | null;
+  /** The shoot-out, when it came to one; null when it didn't. */
+  pensHome: number | null;
+  pensAway: number | null;
+  winnerId: number | null;
+  decidedBy: string | null;
+}
+
+export interface ContStage {
+  id: string;
+  name: string;
+  /** groups, league_phase, column_league, knockout or final. */
+  kind: string;
+  from: string | null;
+  to: string | null;
+  legs: number;
+  groups: number;
+  matches: ContMatch[];
+  table: ContStanding[];
+}
+
+/** A country in a continental competition: our nation id (for the flag), its name, and its clubs taking part. */
+export interface ContCountry { nationId: number; name: string; clubs: number[] }
+
+export interface ContinentalView {
+  id: string; name: string; body: string; edition: string; stages: ContStage[]; winner: string | null;
+  /** The countries whose clubs take part; empty for national teams. */
+  countries: ContCountry[];
+}
+
+/** A saved career: one database a save (Api.SaveStore). */
+export interface SaveInfo {
+  /** The file name, which is how the API refers to it. */
+  file: string;
+  name: string;
+  manager: string | null;
+  club: string | null;
+  season: number | null;
+  date: string | null;
+  /** When it was last written, as an ISO instant. */
+  played: string;
+  megabytes: number;
+  open: boolean;
+}
+
+// ---- how a season ended (FootballLifeModing.Engine/CareerGame.SeasonOutcome.cs) ----
+
+/** One thing a season did to a club: won it, went up, went down, or earned a European place. */
+export interface SeasonOutcomeRow {
+  clubId: number;
+  club: string;
+  position: number | null;
+  kind: 'champion' | 'promotion' | 'relegation' | 'continental';
+  label: string;
+  /** Why it moved, or the stage it enters at; null when there is nothing to add. */
+  detail: string | null;
+}
+
+export interface SeasonOutcomeView {
+  /** Whether the season has been settled; until then there is nothing to show. */
+  finished: boolean;
+  rows: SeasonOutcomeRow[];
+}
+
+// ---- a country's whole season (FootballLifeModing.Engine/CareerGame.CountrySeason.cs) ----
+
+/** One division of a country, and what became of it. */
+export interface CountryDivision {
+  competitionId: number;
+  leagueId: string;
+  name: string;
+  level: number;
+  finished: boolean;
+  /** How many clubs go up out of it, and how many go down. */
+  up: number;
+  down: number;
+  rows: SeasonOutcomeRow[];
+}
+
+export interface CountrySeason {
+  country: number;
+  name: string;
+  nationId: number | null;
+  season: number;
+  /** Every season the career has, newest first. */
+  seasons: number[];
+  divisions: CountryDivision[];
+}
+
+/** A part of a league's season that has a table of its own: a regular phase, a championship group. */
+export interface LeaguePhase {
+  /** Which league of the family holds it, for a division played in groups. */
+  competitionId: number;
+  /** What a fixture of this part carries; null for the regular phase. */
+  phase: string | null;
+  name: string;
+  clubs: number;
+  played: number;
+  matches: number;
+}

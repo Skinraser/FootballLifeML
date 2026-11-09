@@ -1,0 +1,230 @@
+{
+  "country": 207,
+  "name": "Finland",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-11",
+        "closes": "2027-04-02"
+      },
+      {
+        "opens": "2027-07-13",
+        "closes": "2027-08-10"
+      }
+    ],
+    "verify": [
+      "Finland plays a calendar-year season; this file describes the 2027 season",
+      "transfer window dates are approximate (Palloliitto runs a winter window to the start of the season and a summer one in July)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "fin-1",
+      "name": "Finnish Premier League",
+      "source": [
+        "Finnish Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-10-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "fin-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "last place goes down directly, 11th plays a two-legged play-off against the Ykkosliiga runner-up",
+        "all dates except the season's start and end are approximate",
+        "22 regular rounds, then a championship group and a relegation group of six, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "fin-2",
+      "name": "Finnish First Division Championship",
+      "source": [
+        "Finnish First Division Championship"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-17",
+        "last": "2027-10-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "fin-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "fin-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-11-07",
+          "against": {
+            "league": "fin-1",
+            "place": 11
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "champion up directly, runner-up into the play-off against Veikkausliiga's 11th",
+        "Ykkonen (level 3) is not in the data, so nobody goes down",
+        "the data has 10 clubs; the real Ykkosliiga has 10 and plays three rounds, modelled here as two",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "fin-cup",
+      "name": "Suomen Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-02-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2027-03-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "fin-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "fin-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup starts in January with lower-division and regional clubs and uses group stages in its early rounds; collapsed here to straight knockout, and dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Finnish League Cup (Liigacup)",
+      "reason": "discontinued after 2019"
+    }
+  ]
+}

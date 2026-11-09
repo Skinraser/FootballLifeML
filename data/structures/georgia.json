@@ -1,0 +1,253 @@
+{
+  "country": 209,
+  "name": "Georgia",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-20"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-08-05"
+      }
+    ],
+    "verify": [
+      "Georgia plays a calendar-year season (late February to early December); the 2027 season is modelled",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "geo-1",
+      "name": "Georgian National League",
+      "source": [
+        "Georgian National League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-02-26",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "geo-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Erovnuli Liga: 10 clubs meeting four times (36 matchdays)",
+        "match dates are approximate",
+        "the 10th goes down; the 8th and 9th play two-legged ties against Liga 2's 3rd and 2nd"
+      ]
+    },
+    {
+      "id": "geo-2",
+      "name": "Georgian National League 2",
+      "source": [
+        "Georgian National League 2"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "geo-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "geo-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-12-12",
+          "against": {
+            "league": "geo-1",
+            "place": 9
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "geo-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-12-12",
+          "against": {
+            "league": "geo-1",
+            "place": 8
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "relegation to Liga 3 is outside the data",
+        "match dates are approximate",
+        "the champion goes up; the 2nd and 3rd play the Erovnuli Liga's 9th and 8th home and away"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "geo-cup",
+      "name": "Georgian Cup (David Kipiani Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-06-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-08-18",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-15"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "geo-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "geo-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Liga 3, Liga 4 and regional clubs, which aren't in the data; the 20 clubs of the top two levels enter at the first round and the early rounds have byes",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "geo-sc",
+      "name": "Georgian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "geo-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "geo-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "geo-1",
+        "place": 2
+      },
+      "verify": [
+        "the champion against the cup winner, played just before the season; date approximate"
+      ]
+    }
+  ]
+}

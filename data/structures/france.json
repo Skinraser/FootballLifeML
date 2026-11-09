@@ -1,0 +1,663 @@
+{
+  "country": 208,
+  "name": "France",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "windows are the LFP's for Ligue 1 and Ligue 2 (summer 15 Jun - 1 Sep 2026, winter 1 Jan - 1 Feb 2027); the FFF's amateur levels may differ"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "fra-1",
+      "name": "Ligue 1",
+      "source": [
+        "Ligue 1 McDonald's"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goals_for",
+        "wins",
+        "away_wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "fra-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "first and last match day (21 Aug 2026 / 29 May 2027 from Wikipedia and press, not the LFP calendar itself)",
+        "16th plays the relegation play-off against the Ligue 2 play-off winner over two legs (3 and 6 June 2027); modelled through Ligue 2's play-off 'against'",
+        "tiebreakers after fair_play (LFP: head-to-head counts only once all matches between the tied clubs are played)"
+      ]
+    },
+    {
+      "id": "fra-2",
+      "name": "Ligue 2",
+      "source": [
+        "Ligue 2 BKT"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goals_for",
+        "wins",
+        "away_wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "fra-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "fra-1",
+          "places": [
+            3,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-06",
+          "against": {
+            "league": "fra-1",
+            "place": 16
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "fra-3",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the real play-off is a ladder: 4th v 5th (25 May 2027), the winner at 3rd (28 May), then the winner v Ligue 1's 16th over two legs (3 and 6 June); the catalog has no ladder, so semis1-final1 is used and its final stands for the two-legged barrage",
+        "16th plays the relegation barrage against the Ligue 3 play-off winner over two legs (1 and 6 June 2027); modelled through Ligue 3's play-off 'against'",
+        "tiebreakers: taken as the LFP order used for Ligue 1; Wikipedia's 2026-27 Ligue 2 page lists points, goal difference, goals scored, head-to-head goal difference, fair play",
+        "last match day: the LFP gives 'the weekend of 22 May 2027', one press source says 23 May"
+      ]
+    },
+    {
+      "id": "fra-3",
+      "name": "Ligue 3",
+      "source": [
+        "French National"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "fra-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "fra-2",
+          "places": [
+            3,
+            6
+          ],
+          "format": "knockout",
+          "final": "2027-06-06",
+          "against": {
+            "league": "fra-2",
+            "place": 16
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "fra-4",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "new professional third tier from 2026/27, replacing the Championnat National (the data still calls it 'French National')",
+        "the play-off is Ligue 3's 3rd-6th in a seeded knockout (3rd v 6th, 4th v 5th on 25 May 2027, final 28 May), then the winner against Ligue 2's 16th over two legs (1 and 6 June)",
+        "an earlier LFP article had Ligue 3's 3rd play Ligue 2's 16th directly, without the 3rd-6th play-offs; the FFF's later description is used",
+        "relegated clubs go to the level-4 group by league history; the real allocation to National 1 groups is geographic",
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 Ligue 3 regulations",
+        "DNCG administrative relegations not modelled"
+      ]
+    },
+    {
+      "id": "fra-4a",
+      "name": "National 1 - Group A",
+      "source": [
+        "French National 2 - A"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "fra-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the former National 2, renamed National 1 for 2026/27; 3 groups, 30 match days (34 in group C)",
+        "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations"
+      ]
+    },
+    {
+      "id": "fra-4b",
+      "name": "National 1 - Group B",
+      "source": [
+        "French National 2 - B"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "fra-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the former National 2, renamed National 1 for 2026/27; 3 groups, 30 match days (34 in group C)",
+        "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations"
+      ]
+    },
+    {
+      "id": "fra-4c",
+      "name": "National 1 - Group C",
+      "source": [
+        "French National 2 - C"
+      ],
+      "level": 4,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "fra-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the former National 2, renamed National 1 for 2026/27; 3 groups, 30 match days (34 in group C)",
+        "17 clubs since UF Touraine was added on 20 Aug 2026 (CNOSF conciliation); the data has 16",
+        "the group winner is promoted to Ligue 3; a reserve team can't go up, and the next club would then take its place (not modelled)",
+        "tiebreakers: the FFF national-championship order, not confirmed from the 2026/27 regulations",
+        "16 clubs: UF Touraine left National 2 group C (2026-10-27)"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "fra-4",
+      "level": 4,
+      "leagues": [
+        "fra-4a",
+        "fra-4b",
+        "fra-4c"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": false,
+      "verify": [
+        "its groups are geographic and the federation redraws them each summer. The career has no club locations, so it cannot redraw them: sharing the clubs out by strength would send a club across the country, and leaving them where they are is the closer of the two"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "French Regional Divisions",
+      "reason": "a bucket of about 422 clubs from many regional leagues that the data can't split into its real leagues; almost all have fewer than 16 players"
+    },
+    {
+      "source": "French Regional 1 - Hauts de France - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Centre Val de Loire",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Méditerranée",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Occitanie - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Nouvelle Aquitaine - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Occitanie - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Paris Ile de France - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Hauts de France - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Paris Ile de France - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Grand Est - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Corse",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Auvergne Rhône Alpes - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Nouvelle Aquitaine - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Auvergne Rhône Alpes - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Pays de la Loire - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Grand Est - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Bretagne - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Bourgogne-Franche Comté-GroupB",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Bretagne - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Normandie - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Normandie - Group A",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Pays de la Loire - Group B",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Grand Est - Group C",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "French Regional 1 - Bourgogne-Franche Comté-GroupA",
+      "reason": "Régional 1 (level 6), run by a regional league: the data has 7 to 13 clubs of a 12-14 club group, nearly all with fewer than 16 players, and not every region's groups"
+    },
+    {
+      "source": "Réunion Regional 1",
+      "reason": "Réunion's own regional league (overseas), outside the national pyramid; only enters the Coupe de France through overseas qualifying"
+    },
+    {
+      "source": "Martinican Trophee de Charles-Alfred R2",
+      "reason": "one Martinique club from an overseas regional league, outside the national pyramid"
+    }
+  ],
+  "cups": [
+    {
+      "id": "fra-cdf",
+      "name": "Coupe de France",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-09-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round",
+          "date": "2026-09-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r5",
+          "name": "Fifth round",
+          "date": "2026-10-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r6",
+          "name": "Sixth round",
+          "date": "2026-10-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r7",
+          "name": "Seventh round",
+          "date": "2026-11-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r8",
+          "name": "Eighth round",
+          "date": "2026-11-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r64",
+          "name": "Round of 64",
+          "date": "2026-12-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-01-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r4",
+          "league": "fra-4",
+          "selection": "all"
+        },
+        {
+          "round": "r5",
+          "league": "fra-3",
+          "selection": "all"
+        },
+        {
+          "round": "r7",
+          "league": "fra-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "fra-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "entry rounds: National 2 (ex-N3) in the third, National 1 (ex-N2) in the fourth, Ligue 3 in the fifth, Ligue 2 in the seventh, Ligue 1 in the round of 64; the third to fifth round dates come from regional league minutes and press, not the FFF calendar",
+        "the first and second rounds (Régional clubs and below) and the overseas qualifiers aren't in the data",
+        "penalties straight after 90 minutes in every round but the final (extra time then penalties), not confirmed for 2026/27",
+        "a club two or more levels below its opponent plays at home; regional draws up to the round of 64 (by groups), open after; these are approximated by 'home' and 'regional'",
+        "final at the Stade de France",
+        "the clubs below National 2 aren't in the data, so the third and fourth rounds are mostly byes; from the fifth round on the bracket is full",
+        "the level-5 entry was dropped when National 3 left the data (2026-10-27)"
+      ]
+    },
+    {
+      "id": "fra-tdc",
+      "name": "Trophée des Champions",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Trophée des Champions",
+          "date": "2026-08-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "fra-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "fra-cdf"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "fra-1",
+        "place": 2
+      },
+      "verify": [
+        "2026 edition: PSG v Lens at the Stade Bollaert-Delelis, Lens, on 16 Aug 2026; the host was drawn (3 June 2026), so 'home' stands for the drawn host; earlier editions were often abroad",
+        "penalties straight after 90 minutes",
+        "runner-up of Ligue 1 takes the place when the champion also won the Coupe de France"
+      ]
+    }
+  ]
+}

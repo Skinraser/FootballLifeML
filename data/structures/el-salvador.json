@@ -1,0 +1,160 @@
+{
+  "country": 116,
+  "name": "El Salvador",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-08-20"
+      },
+      {
+        "opens": "2026-12-20",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "els-1",
+      "name": "El Salvador Primera División",
+      "source": [
+        "El Salvador Primera División"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2026-07-24",
+              "last": "2026-11-15"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2026-12-20"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-04-18"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Segunda División is not in the data, so nothing goes down",
+        "the Apertura 2026 runs 24 July - 20 December 2026 and the Clausura 2027 17 January - 23 May 2027, 22 rounds each",
+        "the top eight of each tournament play the liguilla, two legs a round (Wikipedia, Salvadoran Primera Division); the repechaje for an 8th-9th tie is not modelled"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "els-copa",
+      "name": "Copa El Salvador",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "els-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the national cup has been played irregularly and its current format could not be confirmed; modelled as a straight knockout of the 12 Primera División clubs, with byes in the first round",
+        "all round dates are approximate",
+        "in reality Segunda División clubs also take part"
+      ]
+    }
+  ],
+  "excluded": []
+}

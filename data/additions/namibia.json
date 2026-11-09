@@ -1,0 +1,35 @@
+{
+  "country": 78,
+  "name": "Namibia",
+  "researched": "2026-10-26",
+  "notes": [
+    "The 2026-27 Namibia Premiership club list wasn't found; the clubs promoted from the First Division are unknown. The 2025-26 list minus relegated United Africa Tigers, Life Fighters and Rundu Chiefs gives 13 known clubs.",
+    "KK Palace (Ondangwa) played the 2025-26 Premiership but isn't in the database; it's added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for this club.",
+    "Life Fighters FC and Rundu Chiefs FC are in the database's Premier Division but were relegated after 2025-26. 'Tigers SC Windhoek' may be United Africa Tigers (also relegated); check it.",
+    "Most database clubs have fewer than 16 players (1 to 12), but no current squad lists were found (search budget ran out). Squad additions are left undone.",
+    "The First Division isn't in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Namibian Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Namibia_Premiership",
+        "https://fr.wikipedia.org/wiki/Championnat_de_Namibie_de_football_2025-2026"
+      ],
+      "missing_clubs": [
+        {
+          "name": "KK Palace FC",
+          "short_name": "KK Palace",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2025%E2%80%9326_Namibia_Premiership",
+            "https://fr.wikipedia.org/wiki/Championnat_de_Namibie_de_football_2025-2026"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

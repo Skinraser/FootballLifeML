@@ -1,0 +1,424 @@
+{
+  "country": 224,
+  "name": "Netherlands",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer windows are the usual FIFA-registered Dutch windows; exact 2026/27 closing times not confirmed"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "net-1",
+      "name": "VriendenLoterij Eredivisie",
+      "source": [
+        "VriendenLoterij Eredivisie"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "net-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "17th and 18th go down directly; 16th plays the nacompetitie, modelled as the Keuken Kampioen Divisie play-off's 'against' club",
+        "the European play-offs for the Conference League spot are not modelled",
+        "tiebreakers: the KNVB uses goal difference then goals scored; a title or European place level on all of them is decided by a play-off"
+      ]
+    },
+    {
+      "id": "net-2",
+      "name": "Keuken Kampioen Divisie",
+      "source": [
+        "Keuken Kampioen Divisie"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "net-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "net-1",
+          "places": [
+            3,
+            7
+          ],
+          "format": "eliminator2-semis2-final1",
+          "final": "2027-06-11",
+          "against": {
+            "league": "net-1",
+            "place": 16
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "net-3",
+          "places": [
+            20,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "APPROXIMATED: the real nacompetitie takes six Eerste Divisie clubs (the four period champions plus the two best others, usually 3rd-9th) and the Eredivisie's 16th over four rounds. Modelled as the 6-club eliminator2-semis2-final1 with places 3-7 and the Eredivisie's 16th as the 'against' club",
+        "APPROXIMATED: promotion and relegation between the Eerste and Tweede Divisie is suspended for standard (non-reserve) teams, so in reality nobody goes down here. The structure needs the levels to connect, so the bottom club is relegated and the Tweede Divisie champion comes up",
+        "play-off dates are approximate (late May / early June 2027)",
+        "the play-off's final moved from 2027-06-03 to 2027-06-11: it is 4 rounds a week apart, so the first of them has to fall after 2027-05-14, the league's last match"
+      ]
+    },
+    {
+      "id": "net-3",
+      "name": "Dutch Tweede Divisie",
+      "source": [
+        "Dutch Tweede Divisie"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "net-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "net-4",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "APPROXIMATED: promotion to the Eerste Divisie is suspended for standard teams and in reality depends on a licence; modelled as the champion going up",
+        "APPROXIMATED: really 14th and 15th of the first teams play a relegation play-off against the six Derde Divisie period champions for one Tweede Divisie place (home and away, about 26-30 May 2027). Modelled as the bottom two going down, one into each Derde Divisie group, against the two group champions",
+        "the data's 18 clubs include reserve sides; the KNVB counts 16 first teams"
+      ]
+    },
+    {
+      "id": "net-4a",
+      "name": "Dutch Derde Divisie A",
+      "source": [
+        "Dutch Derde Divisie A"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "net-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Derde Divisie A and B are the two parallel groups of level 4; the champion of each goes up",
+        "relegation to the Vierde Divisie / Hoofdklasse is not modelled: those leagues aren't in the data",
+        "match dates are approximate"
+      ]
+    },
+    {
+      "id": "net-4b",
+      "name": "Dutch Derde Divisie B",
+      "source": [
+        "Dutch Derde Divisie B"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "net-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Derde Divisie A and B are the two parallel groups of level 4; the champion of each goes up",
+        "relegation to the Vierde Divisie / Hoofdklasse is not modelled: those leagues aren't in the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "net-beker",
+      "name": "TOTO KNVB Beker",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Round of 32",
+          "date": "2026-12-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r2",
+          "league": "net-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "net-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "net-3",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "net-4a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "net-4b",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real KNVB Beker has 60 clubs: the 34 professional clubs plus amateur qualifiers. Here every club of the five leagues in the data enters, so the early rounds have many byes",
+        "round dates are approximate; the final is traditionally on the Sunday of late April at De Kuip",
+        "ties are one match at the club drawn first (the lower-tier club in reality), extra time then penalties"
+      ]
+    },
+    {
+      "id": "net-schaal",
+      "name": "Johan Cruijff Schaal",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-07-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "net-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "net-beker"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "net-1",
+        "place": 2
+      },
+      "verify": [
+        "played at the Johan Cruijff ArenA in late July; the 2026 date is approximate",
+        "if the same club won both, the Eredivisie runner-up takes the second place"
+      ]
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,271 @@
+{
+  "country": 200,
+  "name": "Croatia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-02"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer window dates are the usual Croatian ones; not checked against the 2026/27 HNS circular"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cro-1",
+      "name": "SuperSport HNL",
+      "source": [
+        "Croatian First League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "cro-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs meeting four times (36 rounds)",
+        "10th is relegated directly; 9th plays a two-legged relegation play-off against the Prva NL runner-up, which is expressed on the Prva NL side",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "cro-2",
+      "name": "Prva NL",
+      "source": [
+        "Croatian Second League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "cro-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "cro-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "against": {
+            "league": "cro-1",
+            "place": 9
+          },
+          "final": "2027-06-02"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "cro-3",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the champion goes up; the runner-up plays a two-legged play-off against the 9th-placed HNL club",
+        "the real Prva NL had 12 clubs in 2025/26 and played a triple round-robin; the data has 16, so a double round-robin is used",
+        "the real league relegates more than one club to the four Druga NL groups; the data has one third-tier league, so only the bottom club goes down",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "cro-3",
+      "name": "Druga NL",
+      "source": [
+        "Croatian Third League"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "cro-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real third tier is several regional groups whose winners play off for promotion; the data has one group, whose champion goes up",
+        "no league below this one in the data, so nobody is relegated",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cro-cup",
+      "name": "Hrvatski nogometni kup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "cro-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "cro-2",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "cro-3",
+          "selection": "highest",
+          "count": 6
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup has a preliminary round for county-cup winners, who aren't in the data; the 32 entrants here are the HNL, the Prva NL and the six best Druga NL clubs",
+        "the lower-ranked club hosts; the final is a single match at a neutral ground (two-legged in older editions)",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Croatian Super Cup",
+      "reason": "not held regularly; last played in 2010"
+    },
+    {
+      "source": "County football cups",
+      "reason": "regional qualifying for the national cup, below the leagues in the data"
+    }
+  ]
+}

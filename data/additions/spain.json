@@ -1,0 +1,1526 @@
+{
+  "country": 236,
+  "name": "Spain",
+  "researched": "2026-10-26",
+  "notes": [
+    "All 82 clubs of the top three levels (LaLiga 20, Segunda 22, Primera Federación 2x20) are in the database under the matching leagues (some under the database's own names: A. Bilbao = Athletic Club, Real Hispalis = Real Betis, Real San Sebastián = Real Sociedad, Atlético Pamplona = Osasuna, R. Santander = Racing Santander, Vigo = Celta, Arenas = A. Getxo, Real Unión = Real Irún, Deportivo Fabril = Coruña B, Bilbao Athletic = A. Bilbao B). Nothing is missing.",
+    "Every club in these four leagues already has 16+ players, so no squad additions were researched.",
+    "Segunda Federación Group 5 (database 'Spanish Federation Second Group 5', level 4): 16 of the 18 real clubs are in the database (Alcalá = Real S.D. Alcalá, Calvo Sotelo = C.S. Puertollano, Atlético Paso = C.D. At. Paso, Numancia = Numantia, San Sebastián de los Reyes = Sanse). Missing: Atlético Albacete (added as 'Albacete B') and Real Valladolid Promesas (added as 'Valladolid B'). R. Madrid C (2 players) and A. Madrid C (1 player) get squad additions.",
+    "Segunda Federación Group 5: most of these reserve players are already in the database at the parent clubs (Albacete, Valladolid, R. Madrid, Real Madrid Castilla, A. Madrid, Atlético Madrileño) or elsewhere (Pedro Luque at Villarreal, Hugo Busto at Celta Fortuna, Javi Navarro at Valencia, Beltrán Auguste at Leganés, Adam Mulele free agent); they are listed with the database's names and birth dates so the review screen offers to move them.",
+    "Segunda Federación Group 5 approximate values: birth years only (approximate) for Miguel Scott and Luis López (Albacete B youth players, assumed 2008) and Emmanuel Ligué (Valladolid B, '19 years old' in July 2026 → 2007); Daniel Fitzgerald (A. Madrid C) has year 2008 only, as in the database (the club site shows 1 January). Positions of Miguel Scott (CF) and Luis López (CB) are from Wikipedia's FW/DF only.",
+    "Segunda Federación Group 5 uncertain matches: Valladolid B's 'Isma Díaz' is taken as the database's 'Isma' (2007-05-29, not 'Ismael' 2008-01-16) and 'Gonzalo Cebrián' (Cebri) as the database's 'Gonzalo' (2007-04-09); 'Beto' at Real Madrid C as the database's 'Diego Martínez' (2007-04-07). Pablo Pan uses the database's 2006-04-20; atleticodemadrid.com gives 7 August 2006. Nemi Junior (club: born 2006-05-28) may be the database's 'Junior Nemi' (2006-11-11, Dynamo Douala) — dates differ, so he is listed as new.",
+    "Segunda Federación Group 5 left out: A. Madrid C's Izan Muñoz (in the database) is not on atleticodemadrid.com's 2026/27 C squad; R. Madrid C's Javier Mena (in the database) is on loan at CD Toledo for 2026/27. Real Madrid C youth players Yeremaiah Ramos, Javi Bailón, Mateo Garrido, Guille González and Fran Santamaría (listed by Wikipedia 'from youth academy') were not added; they are in the database at Real Madrid Castilla.",
+    "Segunda Federación Group 1 (database 'Spanish Federation Second Group 1'): only CD Basconia ('A. Bilbao C', 1 player) was researched here; the rest of the group was not checked for missing clubs or thin squads.",
+    "A. Bilbao C (CD Basconia) 2026/27 squad from Wikipedia (as of 10 September 2026) and BeSoccer. 18 of the 27 players are already in the database under 'A. Bilbao' (Basconia/youth players listed with the first team), listed with the database's names and birth dates so the review screen offers to move them: Iker Pagaza (= Iker Pagazartundua), Egoitz (= Egoitz Hernández), Alain (= Alain Cobos, 2007-07-18 as on FotMob), Unax (= Unax Urzaiz), Oier Unamuno, Álex Carril, Iker Quintero, Aitor León, Pablo Martínez, Eneko Ellakuria, Xantiago Oyharçabal, Íñigo Sainz de Leciñana, Ander Ezpeleta, Marcos Goñi, Xabi Gómez, Diego Fernández, Asier Torres, Aitor Torrico.",
+    "A. Bilbao C approximate values: Testimony 'Testy' Onukwuru has birth year 2007 only (approximate; 18 in November 2025 per deia.eus). Tasio Juanena's 2007-03-13 is FotMob's date (it coincides with the database's date for Iker Pagaza). Positions of new players are from DF/MF/FW labels (CB/CMF/CF) except goalkeepers. Nationalities follow Wikipedia's FIFA eligibility (Quintero Colombia, León Peru, Oyharçabal United States, Saidani Dominican Republic); the database has Asier Torres as Bolivia and Oyharçabal as France.",
+    "A. Bilbao C left out: the database's only current A. Bilbao C player, Enzo Recari (2008-02-05), is not in any 2026/27 Basconia squad list found (likely still in Athletic's juvenil). Asier Cerrillo (GK, listed only by BeSoccer) could not be confirmed elsewhere. Mikel Zearreta is on loan at Sestao River (already there in the database)."
+  ],
+  "leagues": [
+    {
+      "league": "Spanish First Division",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Spanish Second Division",
+      "level": 2,
+      "real_clubs": 22,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Spanish Federation First Division A",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Federaci%C3%B3n"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Spanish Federation First Division B",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Federaci%C3%B3n"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Spanish Federation Second Group 5",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Federaci%C3%B3n",
+        "https://rfef.es/es/noticias/cambio-en-la-composicion-de-grupos-de-segunda-federacion"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Albacete B",
+          "short_name": "Albacete B",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete",
+            "https://www.albacetebalompie.es/atletico-albacete"
+          ],
+          "players": [
+            {
+              "name": "Mario Ramos",
+              "birth_date": "2004-07-15",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Brais Suárez",
+              "birth_date": "2003-05-02",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Jota",
+              "birth_date": "2006-05-14",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Daniel Bernabéu",
+              "birth_date": "2007-01-15",
+              "nationality": "Spain",
+              "position": "LB",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Vicente Vidal",
+              "birth_date": "2004-01-24",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 189,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Toni Velilla",
+              "birth_date": "2007-07-04",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Sergi Juan",
+              "birth_date": "2006-07-16",
+              "nationality": "Spain",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Diego García",
+              "birth_date": "2007-02-23",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "David Jerez",
+              "birth_date": "2007-02-25",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Diego Rodríguez",
+              "birth_date": "2006-10-16",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Alonso Chillerón",
+              "birth_date": "2004-05-07",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Capi",
+              "birth_date": "2006-08-23",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Antonio David",
+              "birth_date": "2005-10-11",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Parra",
+              "birth_date": "2005-04-11",
+              "nationality": "Spain",
+              "position": "RMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Tomás Inglés",
+              "birth_date": "2004-04-07",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Adrián Rosell",
+              "birth_date": "2004-11-14",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Rubén Martínez",
+              "birth_date": "2007-04-28",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Alberto Morientes",
+              "birth_date": "2006-11-14",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Marc Torrá",
+              "birth_date": "2004-08-23",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Fabio García",
+              "birth_date": "2008-01-30",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Pedro Luque",
+              "birth_date": "2006-04-08",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete",
+                "https://esportbase.valenciaplaza.com/2026/09/01/pedro-luque-se-marcha-traspasado-al-atletico-albacete/"
+              ]
+            },
+            {
+              "name": "Hugo Busto",
+              "birth_date": "2006-12-22",
+              "nationality": "Spain",
+              "position": "AMF",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete",
+                "https://www.5maseldescuento.es/2026/08/el-atletico-albacete-confirma-el-fichaje-de-hugo-busto-centrocampista-procedente-del-celta-de-vigo/"
+              ]
+            },
+            {
+              "name": "Javi Navarro",
+              "birth_date": "2004-02-24",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete",
+                "https://www.albacetebalompie.es/noticias/javi-navarro-nuevo-jugador-del-atletico-albacete"
+              ]
+            },
+            {
+              "name": "Pablo Trigo",
+              "birth_date": "2004-08-24",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete",
+                "https://www.5maseldescuento.es/2026/09/el-atletico-albacete-cierra-su-plantilla-con-dos-nuevos-fichajes/",
+                "https://africa.espn.com/football/player/bio/_/id/394354/pablo-trigo"
+              ]
+            },
+            {
+              "name": "Miguel Scott",
+              "birth_date": "2008",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            },
+            {
+              "name": "Luis López",
+              "birth_date": "2008",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Albacete"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Valladolid B",
+          "short_name": "Valladolid B",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+            "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+          ],
+          "players": [
+            {
+              "name": "Hugo Wauthier",
+              "birth_date": "2006-11-28",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Dani Tejero",
+              "birth_date": "2007-11-19",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Miguel Flores",
+              "birth_date": "2006-01-12",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Miguel Platero",
+              "birth_date": "2006-01-12",
+              "nationality": "Brazil",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Arco",
+              "birth_date": "2006-10-16",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Galde",
+              "birth_date": "2007-11-04",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Isma",
+              "birth_date": "2007-05-29",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Mohamed Sylla",
+              "birth_date": "2007-06-12",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Gonzalo",
+              "birth_date": "2007-04-09",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Nouhoun Sylla",
+              "birth_date": "2007-01-05",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 166,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "César Porras",
+              "birth_date": "2006-09-12",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Juan Carlos Murcia",
+              "birth_date": "2007-03-23",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Rulo",
+              "birth_date": "2006-12-13",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 179,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Hugo Calvo",
+              "birth_date": "2007-03-21",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 171,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Iker González",
+              "birth_date": "2007-07-06",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Sani Buhari",
+              "birth_date": "2004-01-10",
+              "nationality": "Nigeria",
+              "position": "LWF",
+              "height": 173,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Marcos Parriego",
+              "birth_date": "2006-01-04",
+              "nationality": "Spain",
+              "position": "AMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Adrián Núñez",
+              "birth_date": "2007-04-11",
+              "nationality": "Uruguay",
+              "position": "RWF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Adri Rodríguez",
+              "birth_date": "2007-02-26",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Tommy Fernández",
+              "birth_date": "2006-07-16",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Brain Chinedu",
+              "birth_date": "2004-12-17",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "height": 194,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas"
+              ]
+            },
+            {
+              "name": "Mario Domínguez",
+              "birth_date": "2009-01-23",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
+              ]
+            },
+            {
+              "name": "Adam Mulele",
+              "birth_date": "2004-10-14",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://africasoccer.com/valladolid-prom-recruit-dual-national-striker-adam-mulele-on-free-transfer/"
+              ]
+            },
+            {
+              "name": "Helmer Tavares",
+              "birth_date": "2007-04-27",
+              "nationality": "Luxembourg",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/helmer-poderio-fisico-para-la-zaga-del-promesas"
+              ]
+            },
+            {
+              "name": "Nemi Junior",
+              "birth_date": "2006-05-28",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://www.realvalladolid.es/noticias/nemi-junior-nuevo-centrocampista-del-promesas"
+              ]
+            },
+            {
+              "name": "Emmanuel Ligué",
+              "birth_date": "2007",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
+                "https://africasoccer.com/?p=557060"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "R. Madrid C",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Real_Madrid_C",
+            "https://www.sofascore.com/football/team/real-madrid-c/490780"
+          ],
+          "players": [
+            {
+              "name": "Álvaro González",
+              "birth_date": "2007-04-09",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Illia Voloshyn",
+              "birth_date": "2007-01-15",
+              "nationality": "Ukraine",
+              "position": "GK",
+              "height": 202,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Melvin",
+              "birth_date": "2007-04-20",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Alfredo Sotres",
+              "birth_date": "2004-03-12",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Álex Pérez",
+              "birth_date": "2005-05-16",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 198,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Liberto",
+              "birth_date": "2007-03-15",
+              "nationality": "Spain",
+              "position": "LB",
+              "height": 174,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Aimar García",
+              "birth_date": "2007-04-03",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 192,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Paulo Almeida",
+              "birth_date": "2007-02-16",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Ariel",
+              "birth_date": "2007-03-15",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Ignacio Gascón",
+              "birth_date": "2007-03-11",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Diego Martínez",
+              "birth_date": "2007-04-07",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Carlos Díez",
+              "birth_date": "2007-05-17",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Pol Durán",
+              "birth_date": "2007-03-08",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Marcos Viega",
+              "birth_date": "2007-01-12",
+              "nationality": "Spain",
+              "position": "AMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Gabri Castrelo",
+              "birth_date": "2006-08-04",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Manex Rezola",
+              "birth_date": "2006-11-21",
+              "nationality": "Spain",
+              "position": "AMF",
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Iker Doblas",
+              "birth_date": "2007-09-26",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Gabri Valero",
+              "birth_date": "2007-08-03",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Jorge Rajado",
+              "birth_date": "2006-05-16",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Álvaro Ginés",
+              "birth_date": "2005-03-15",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 179,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Jaime Barroso",
+              "birth_date": "2007-09-23",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "José Reyes",
+              "birth_date": "2007-10-15",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Álvaro Lezcano",
+              "birth_date": "2008-03-02",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Guille Ponce",
+              "birth_date": "2009-03-09",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.sofascore.com/football/team/real-madrid-c/490780"
+              ]
+            },
+            {
+              "name": "Pablo Bellosillo",
+              "birth_date": "2007-09-14",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.realmadrid.com/es-ES/futbol/cantera-masculina/realmadrid-c/pablo-bellosillo-plaza"
+              ]
+            },
+            {
+              "name": "Kalifa Camara",
+              "birth_date": "2007-07-15",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.realmadrid.com/es-ES/futbol/cantera-masculina/realmadrid-c/camara-kalifa-de-vamoussa"
+              ]
+            },
+            {
+              "name": "Rayan Zinebi",
+              "birth_date": "2007-03-18",
+              "nationality": "Morocco",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.laliga.com/es-IN/jugador/rayan-zinebi",
+                "https://www.moroccoworldnews.com/2026/08/336400/real-madrid-sign-moroccos-rayan-zinebi-on-loan-from-granada/"
+              ]
+            },
+            {
+              "name": "Diego Lacosta",
+              "birth_date": "2008-02-16",
+              "nationality": "Spain",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Real_Madrid_C",
+                "https://www.realmadrid.com/en-US/football/academy/juvenil-a/diego-lacosta-villalba"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "A. Madrid C",
+          "sources": [
+            "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+            "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+          ],
+          "players": [
+            {
+              "name": "Álvaro Moreno",
+              "birth_date": "2006-06-05",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Izan Coulibaly",
+              "birth_date": "2006-07-30",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 195,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Dani Rubio",
+              "birth_date": "2007-11-12",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "David Arza",
+              "birth_date": "2006-02-18",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 181,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Adrián Almeida",
+              "birth_date": "2006-06-07",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Pablo Pan",
+              "birth_date": "2006-04-20",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Javier Aznar",
+              "birth_date": "2006-04-16",
+              "nationality": "Spain",
+              "position": "LB",
+              "height": 182,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Miguel Gil",
+              "birth_date": "2008-04-20",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "David Fernández",
+              "birth_date": "2007-08-06",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 178,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Gonzalo Gross",
+              "birth_date": "2007-10-08",
+              "nationality": "Spain",
+              "position": "RWF",
+              "height": 170,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Javi Tena",
+              "birth_date": "2008-04-16",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 190,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Daniel Fitzgerald",
+              "birth_date": "2008",
+              "nationality": "Spain",
+              "position": "LWF",
+              "height": 178,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Shadrack Addo",
+              "birth_date": "2007-08-06",
+              "nationality": "Ghana",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Sergio Vinatea",
+              "birth_date": "2007-05-05",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Hugo Humanes",
+              "birth_date": "2007-01-29",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Martin Cuéllar",
+              "birth_date": "2007-03-26",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Alage Sanha",
+              "birth_date": "2007-03-15",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Beltrán Auguste",
+              "birth_date": "2007-01-14",
+              "nationality": "Argentina",
+              "position": "CB",
+              "height": 189,
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Daniel Pérez",
+              "birth_date": "2007-02-04",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Cristian Grant",
+              "birth_date": "2008-03-21",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Mohamed Habib Zinbi",
+              "birth_date": "2009-11-17",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Joel Sánchez",
+              "birth_date": "2008-06-09",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Rubén Gómez",
+              "birth_date": "2009-09-12",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            },
+            {
+              "name": "Óscar Lorenzo",
+              "birth_date": "2007-06-01",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Spanish Federation Second Group 1",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Federaci%C3%B3n"
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "A. Bilbao C",
+          "sources": [
+            "https://en.wikipedia.org/wiki/CD_Basconia",
+            "https://www.besoccer.com/team/squad/basconia"
+          ],
+          "players": [
+            {
+              "name": "Tasio Juanena",
+              "birth_date": "2007-03-13",
+              "nationality": "Spain",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.fotmob.com/players/1842431/tasio-juanena"
+              ]
+            },
+            {
+              "name": "Iker Pagaza",
+              "birth_date": "2007-03-13",
+              "nationality": "Spain",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Zugatz Gallastegi",
+              "birth_date": "2007-04-07",
+              "nationality": "Spain",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.fotmob.com/players/1842426/zugatz-gallastegi"
+              ]
+            },
+            {
+              "name": "Oier Unamuno",
+              "birth_date": "2007-11-29",
+              "nationality": "Spain",
+              "position": "RB",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Álex Carril",
+              "birth_date": "2007-08-11",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Iker Quintero",
+              "birth_date": "2008-01-27",
+              "nationality": "Colombia",
+              "position": "LB",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Aitor León",
+              "birth_date": "2008-06-20",
+              "nationality": "Peru",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Testimony Onukwuru",
+              "birth_date": "2007",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.deia.eus/athletic/2025/11/14/athletic-sigue-pista-central-san-10345887.html"
+              ]
+            },
+            {
+              "name": "Pablo Martínez",
+              "birth_date": "2007-01-13",
+              "nationality": "Spain",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Mikel Urrestarazu",
+              "birth_date": "2009-04-23",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://us.soccerway.com/player/carreras-mikel/pCMICO94/"
+              ]
+            },
+            {
+              "name": "Urko Liceaga",
+              "birth_date": "2008-02-04",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.fotmob.com/players/1842448/urko-liceaga"
+              ]
+            },
+            {
+              "name": "Unax Goyogana",
+              "birth_date": "2008-10-27",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.uefa.com/uefayouthleague/clubs/players/250212687--unax-goyogana"
+              ]
+            },
+            {
+              "name": "Egoitz",
+              "birth_date": "2008-01-03",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Eneko Ellakuria",
+              "birth_date": "2006-08-22",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Xantiago Oyharçabal",
+              "birth_date": "2007-02-15",
+              "nationality": "United States",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Íñigo Sainz de Leciñana",
+              "birth_date": "2008-05-06",
+              "nationality": "Spain",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Ander Ezpeleta",
+              "birth_date": "2008-01-06",
+              "nationality": "Spain",
+              "position": "DMF",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Alain",
+              "birth_date": "2007-07-18",
+              "nationality": "Spain",
+              "position": "AMF",
+              "other_positions": [
+                "CF"
+              ],
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://www.fotmob.com/players/1842430/alain-cobos"
+              ]
+            },
+            {
+              "name": "Marcos Goñi",
+              "birth_date": "2006-10-07",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Xabi Gómez",
+              "birth_date": "2006-11-11",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Diego Fernández",
+              "birth_date": "2006-04-14",
+              "nationality": "Spain",
+              "position": "RWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Danel Narvarte",
+              "birth_date": "2008-04-18",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://es.soccerway.com/jugador/narvarte-danel/rgLtVj6c"
+              ]
+            },
+            {
+              "name": "Manasse Kiese",
+              "birth_date": "2007-03-17",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://ca.soccerway.com/player/kiese-manasse/veaqKre2"
+              ]
+            },
+            {
+              "name": "Asier Torres",
+              "birth_date": "2008-03-10",
+              "nationality": "Spain",
+              "position": "LWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Aitor Torrico",
+              "birth_date": "2006-01-02",
+              "nationality": "Spain",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            },
+            {
+              "name": "Ismahel Saidani",
+              "birth_date": "2008-02-14",
+              "nationality": "Dominican Republic",
+              "position": "CF",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia",
+                "https://es.soccerway.com/jugador/saidani-sanchez-ismahel/GOvWNaqB"
+              ]
+            },
+            {
+              "name": "Unax",
+              "birth_date": "2007-06-05",
+              "nationality": "Spain",
+              "position": "CF",
+              "other_positions": [
+                "AMF"
+              ],
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/CD_Basconia",
+                "https://www.besoccer.com/team/squad/basconia"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

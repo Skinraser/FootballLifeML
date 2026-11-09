@@ -1,0 +1,162 @@
+{
+  "country": 94,
+  "name": "Zambia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-08-31"
+      },
+      {
+        "opens": "2027-01-04",
+        "closes": "2027-02-04"
+      }
+    ],
+    "verify": [
+      "FAZ registration periods are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "zam-1",
+      "name": "Zambian Premier League",
+      "source": [
+        "Zambian Premier League"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-29",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "20 clubs, double round-robin; in a normal season the bottom 3 go down to the FAZ National League, which isn't in the data, so nobody is relegated",
+        "the real 2026/27 is a short transitional campaign (two streams of 10, Sep-Dec 2026, with a final play-off and only 2 relegated) before the switch to a Mar-Dec calendar in 2027; that isn't expressible with one league, so an ordinary Aug-May season is modelled",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "zam-cup",
+      "name": "ABSA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-11-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "zam-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the National League and provincial entrants aren't in the data, so the first round carries byes",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "zam-cs",
+      "name": "Samuel 'Zoom' Ndhlovu Charity Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Samuel 'Zoom' Ndhlovu Charity Shield",
+          "date": "2026-08-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "zam-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "zam-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "zam-1",
+        "place": 2
+      },
+      "verify": [
+        "league champions against the ABSA Cup winners; date approximate"
+      ]
+    }
+  ]
+}

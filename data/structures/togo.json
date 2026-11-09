@@ -1,0 +1,118 @@
+{
+  "country": 91,
+  "name": "Togo",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "season and transfer-window dates approximate; the FTF calendar is published late"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tog-1",
+      "name": "Togolese First Division",
+      "source": [
+        "Togolese First Division"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-11-07",
+        "last": "2027-06-13"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Championnat National D2 (level 2) is not in the data, so the First Division is the whole pyramid and nobody goes down",
+        "match dates approximate; the season usually runs from November to June"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "tog-coupe",
+      "name": "Coupe du Togo",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "tog-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup is open to D2 and regional clubs, which are not in the data, so the opening round has byes",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

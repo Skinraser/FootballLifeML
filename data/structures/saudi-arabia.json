@@ -1,0 +1,202 @@
+{
+  "country": 31,
+  "name": "Saudi Arabia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-10"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (SAFF sets them each season)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "sau-1",
+      "name": "Saudi Premier Division",
+      "source": [
+        "Saudi Premier Division"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "sau-2",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Roshn Saudi League: three clubs go down (Damac, Al-Najma and Al-Okhdood in 2025-26)",
+        "match days approximate (late August to late May)"
+      ]
+    },
+    {
+      "id": "sau-2",
+      "name": "Saudi First Division League",
+      "source": [
+        "Saudi First Division League"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [
+        {
+          "to": "sau-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "sau-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-22"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Yelo League: top two go up automatically, 3rd-6th play off for the third place (5th v 4th and 6th v 3rd, then a one-off final at the higher-placed club)",
+        "relegation to the Second Division is left out: it is not in the data",
+        "match days approximate",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-22, 2 round(s) a week apart after the last match on 2027-05-08"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "sau-kc",
+      "name": "King Cup of Champions",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "sau-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "sau-2",
+          "selection": "highest",
+          "count": 14
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "32 clubs enter at the round of 32: all 18 Pro League clubs and the 14 best First Division clubs (approximated as the First Division's 14 highest-placed)",
+        "single matches with a new draw after every round",
+        "dates approximate; the 2025-26 final was on 8 May 2026 and sources put the 2026-27 final in May 2027"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Saudi Super Cup",
+      "reason": "four clubs (league champion and runner-up, King Cup winner and runner-up) in semi-finals and a final; the super cup format takes only two places"
+    }
+  ],
+  "groups": []
+}

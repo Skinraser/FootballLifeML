@@ -1,0 +1,157 @@
+{
+  "country": 193,
+  "name": "Armenia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-10"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "arm-1",
+      "name": "Armenian Premier League",
+      "source": [
+        "Armenian Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the FFA expanded the Premier League to 12 clubs for 2026/27; it plays a three-leg round-robin (33 matchdays)",
+        "the First League isn't in the data, so the pyramid stops here and nobody goes down; in reality the bottom club is relegated (BKMA, the federation side, can't go down, in which case the 11th does)",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "arm-cup",
+      "name": "Armenian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-04",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-11-25"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-07"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "arm-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes First League clubs (19-20 entrants), which aren't in the data; the 12 Premier League clubs enter at the first round and four get a bye",
+        "round dates are approximate; quarter-finals and semi-finals are two-legged"
+      ]
+    },
+    {
+      "id": "arm-sc",
+      "name": "Armenian Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-07-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "arm-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "arm-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "arm-1",
+        "place": 2
+      },
+      "verify": [
+        "the champion against the cup winner; the match has moved around the calendar in recent years, so the date is approximate"
+      ]
+    }
+  ]
+}

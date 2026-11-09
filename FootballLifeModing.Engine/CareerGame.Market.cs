@@ -1,0 +1,276 @@
+using Dapper;
+using FootballLifeModing.Domain.Model;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+// The transfer market: moving a player, the other clubs' signings, and their bids for your players.
+public sealed partial class CareerGame
+{
+    static readonly (string Line, int[] Positions, int Wanted)[] Lines =
+    [
+        ("Goalkeepers", [Positions.GK], 2),
+        ("Defenders", [Positions.CB, Positions.LB, Positions.RB], 7),
+        ("Midfielders", [Positions.DMF, Positions.CMF, Positions.LMF, Positions.RMF, Positions.AMF], 7),
+        ("Forwards", [Positions.LWF, Positions.RWF, Positions.SS, Positions.CF], 4),
+    ];
+
+    /// <summary>The chance, each Monday of a window, that one of the other clubs goes after a player.</summary>
+    public const double BuyChance = 0.2;
+    /// <summary>A club with this many first-team players buys nobody.</summary>
+    const int FullSquad = 30;
+    /// <summary>
+    /// How far under a club's XI a player can be and still count as first team. Sources list
+    /// whole clubs (NewLife: youth and reserves too), so a plain head count says every squad is full.
+    /// </summary>
+    const int FirstTeamBelow = 12;
+    /// <summary>The chance, each Monday of a window, that a club goes after one of your players.</summary>
+    public const double BidChance = 0.15;
+    /// <summary>How long a bid for one of your players waits for an answer.</summary>
+    const int OfferDays = 7;
+
+    /// <summary>The season a contract signed on this day counts from: June is already the summer of the next one.</summary>
+    static int ContractSeason(DateOnly d) => d.Month >= 6 ? d.Year : d.Year - 1;
+
+    /// <summary>
+    /// A player joins <paramref name="to"/>: his club, a new contract, the fee paid (half of it
+    /// added to the seller's transfer budget), and every list he was on brought up to date.
+    /// </summary>
+    void Move(long playerId, long? from, long to, long fee, long wage, int years, string status, long? releaseClause, DateOnly d)
+    {
+        var c = Require();
+        using var tx = _conn.BeginTransaction();
+        // what he was on before he moved, which is what comes off his old club's wage bill
+        var oldWage = _conn.ExecuteScalar<long?>("SELECT wage FROM contract WHERE player_id = @playerId", new { playerId }, tx)
+                      ?? _conn.Rows<(long Level, string BirthDate)>("SELECT level, birth_date FROM player WHERE id = @playerId",
+                              new { playerId }, tx)
+                          .Select(p => Economy.Wage(Economy.Value((int)p.Level, PlayerItem.AgeAt(p.BirthDate, d))))
+                          .FirstOrDefault();
+        db.Update(Schemas.Player, playerId, new Dictionary<string, object?> { ["club_id"] = to }, "career", tx);
+        SignContract(playerId, to, wage, years, status, ContractSeason(d), d, releaseClause, tx);
+        _conn.Execute("INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee) VALUES (@date, @playerId, @from, @to, @fee)",
+            new { date = Iso(d), playerId, from, to, fee }, tx);
+        MoveMoney(from, to, fee, wage, oldWage, tx);
+        if (to == c.ClubId) _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId }, tx);
+        if (from == c.ClubId) _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
+        _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);
+        tx.Commit();
+    }
+
+    (long Balance, long Transfer, long Wage) Budgets(long clubId) => _conn.Rows<(long, long, long)>(
+        "SELECT balance, transfer_budget, wage_budget FROM career_club WHERE club_id = @clubId", new { clubId }).FirstOrDefault();
+
+    // ---- the other clubs ----
+
+    /// <summary>
+    /// A Monday in a window: some of the league's other clubs try to sign a player, where their
+    /// squad is thin or else anywhere. A deal they want with you becomes a bid in your inbox.
+    /// </summary>
+    void Market(DateOnly d)
+    {
+        var c = Require();
+        var squads = Squads(c.CompetitionId, d);
+        var deals = new List<string>();
+        foreach (var (club, squad) in squads)
+        {
+            if (club == MyClub(c)) continue;
+            var rng = Seeded.Rng(c.Seed, 8, club * 100_000 + d.DayNumber);
+            if (rng.NextDouble() >= BuyChance) continue;
+            var strength = BestXi(club, squad).Strength;
+            var firstTeam = squad.Where(p => p.Level >= strength - FirstTeamBelow).ToList();
+            if (firstTeam.Count >= FullSquad) continue;
+            var line = Lines.FirstOrDefault(l => firstTeam.Count(p => l.Positions.Contains(p.Position)) < l.Wanted);
+            if (line.Line == null) line = Lines[rng.Next(Lines.Length)];
+            if (TryBuy(club, squad, line.Positions, d, rng) is { } deal) deals.Add(deal);
+        }
+        if (deals.Count > 0) Send(d, "news", "Transfer news", string.Join(" ", deals));
+        BidForYours(d, squads);
+    }
+
+    /// <summary>
+    /// Now and then a club bids for one of your players: someone around its own level. Picked
+    /// from the whole world, your players would hardly ever come up.
+    /// </summary>
+    void BidForYours(DateOnly d, Dictionary<long, List<SquadPlayer>> squads)
+    {
+        var c = Require();
+        var rng = Seeded.Rng(c.Seed, 10, d.DayNumber);
+        if (MyClub(c) is not { } mine || rng.NextDouble() >= BidChance || !squads.TryGetValue(mine, out var yours)) return;
+        var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
+        var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
+        var bids = squads.Where(s => s.Key != mine)
+            .Select(s => (Club: s.Key, Strength: BestXi(s.Key, s.Value).Strength))
+            .SelectMany(b => yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id) && p.Age <= 31 && p.Level >= b.Strength - 3 && p.Level <= b.Strength + 5)
+                .Select(p => (b.Club, Player: p)))
+            .ToList();
+        if (bids.Count == 0) return;
+        var (buyer, player) = bids[rng.Next(bids.Count)];
+        var value = Economy.Value(player.Level, player.Age);
+        var bid = Economy.Round(value * (0.9 + rng.NextDouble() * 0.35));
+        if (bid > Budgets(buyer).Transfer) return;
+        _conn.Execute("""
+            INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires) VALUES (@date, @player, @buyer, @bid, 'pending', @expires)
+            """, new { date = Iso(d), player = player.Id, buyer, bid, expires = Iso(d.AddDays(OfferDays)) });
+        Send(d, "offer", $"{ClubName(buyer)} bid for {player.Name}",
+            $"{ClubName(buyer)} offer €{Money(bid)} for {player.Name} (valued at €{Money(value)}). Answer on Transfers → Offers within {OfferDays} days.",
+            "player", player.Id, Importance.Alert);
+    }
+
+    /// <summary>One club's go at a player of a line, around its own level and within its budget. Returns the news, if it signed one.</summary>
+    string? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng)
+    {
+        var c = Require();
+        var strength = BestXi(buyer, squad).Strength;
+        var money = Budgets(buyer);
+        var bill = WageBill(buyer, squad);
+        var candidates = _conn.Rows<(long Id, string Name, long? Club, long Level, string BirthDate)>("""
+            SELECT p.id, p.name, p.club_id, p.level, p.birth_date FROM player p LEFT JOIN player_growth g ON g.player_id = p.id
+            WHERE p.registered_position IN @positions AND p.level BETWEEN @lo AND @hi AND coalesce(g.retired, 0) = 0
+              AND (p.club_id IS NULL OR p.club_id <> @buyer)
+              AND p.id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
+              AND p.id NOT IN (SELECT player_id FROM loan)
+            ORDER BY (p.id * 7919 + @salt) % 100003 LIMIT 40
+            """, new { positions, lo = (int)strength - 3, hi = (int)strength + 5, buyer, salt = rng.Next(100_000) })
+            .Select(p => (p.Id, p.Name, p.Club, Level: (int)p.Level, Age: PlayerItem.AgeAt(p.BirthDate, d)))
+            .Where(p => p.Age <= (p.Club == null ? 33 : 31))
+            .OrderByDescending(p => p.Level).Take(6).ToList();
+        if (candidates.Count == 0) return null;
+
+        var p = candidates[rng.Next(candidates.Count)];
+        var value = Economy.Value(p.Level, p.Age);
+        var status = StatusIn(squad, p.Id, p.Level, p.Age);
+        var wage = Contracts.Demand(value, status, ContractOf(p.Id)?.Wage ?? 0, staying: false);
+        if (bill + wage > money.Wage) return null;
+        var years = Contracts.Years(p.Age, rng);
+        var clause = Contracts.ReleaseClause(value, rng);
+
+        if (p.Club == null)
+        {
+            Move(p.Id, null, buyer, 0, wage, years, status, clause, d);
+            return $"{ClubName(buyer)} sign {p.Name} on a free.";
+        }
+        // your players come up in BidForYours, as bids for you to answer
+        if (p.Club == c.ClubId) return null;
+
+        // a club at the floor does not sell: it would be left unable to field a side
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @club", new { club = p.Club.Value }) <= MinSquad) return null;
+        var fee = Economy.Round(value * (1 + rng.NextDouble() * 0.3));
+        var (answer, asking) = TransferRules.Answer(fee, value, KeyPlayer(p.Club.Value, p.Id, d));
+        if (answer == OfferAnswer.Countered && asking <= money.Transfer) fee = asking;
+        else if (answer != OfferAnswer.Accepted) return null;
+        if (fee > money.Transfer) return null;
+        var from = ClubName(p.Club.Value);
+        Move(p.Id, p.Club, buyer, fee, wage, years, status, clause, d);
+        return $"{ClubName(buyer)} sign {p.Name} from {from} for €{Money(fee)}.";
+    }
+
+    // ---- bids for your players ----
+
+    public List<OfferView> Offers()
+    {
+        var c = Require();
+        return _conn.Rows<(long Id, string Date, long Player, string Name, long Buyer, string BuyerName, long Fee, string Expires, long Level, string BirthDate)>("""
+            SELECT o.id, o.date, o.player_id, p.name, o.buyer_club_id, b.name, o.fee, o.expires, p.level, p.birth_date
+            FROM transfer_offer o JOIN player p ON p.id = o.player_id JOIN club b ON b.id = o.buyer_club_id
+            WHERE o.status = 'pending' AND p.club_id = @club ORDER BY o.date DESC
+            """, new { club = MyClub(c) })
+            .Select(o => new OfferView(o.Id, o.Date, o.Player, o.Name, o.Buyer, o.BuyerName, o.Fee,
+                Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), o.Expires))
+            .ToList();
+    }
+
+    /// <summary>Takes a bid: he joins the bidding club, and the fee is yours.</summary>
+    public string AcceptOffer(long offerId)
+    {
+        var c = Require();
+        var o = OpenOffer(offerId, c);
+        return Sell(o, o.Fee, offerId, c);
+    }
+
+    /// <summary>
+    /// Asks a bidding club for more than it offered, and gives you its answer: it pays, it puts
+    /// something more on the table, or it walks away and the bid is gone (TransferRules.Counter).
+    ///
+    /// Before this there were two buttons, accept and reject, and a club's first bid was its last
+    /// word: a side offering well under what he was worth could only be turned down, never asked
+    /// to think again.
+    /// </summary>
+    /// <param name="fee">What you want for him, which has to be more than they have offered.</param>
+    public CounterResult CounterOffer(long offerId, long fee)
+    {
+        var c = Require();
+        var o = OpenOffer(offerId, c);
+        if (fee <= o.Fee)
+            throw new InvalidOperationException($"ask for more than the €{Money(o.Fee)} {o.Buyer} have already offered");
+
+        var (answer, settled) = TransferRules.Counter(fee, o.Fee, CeilingFor(o, c));
+        switch (answer)
+        {
+            case BidAnswer.Paid:
+                return new CounterResult("paid", settled, Sell(o, settled, offerId, c));
+            case BidAnswer.Improved:
+                _conn.Execute("UPDATE transfer_offer SET fee = @settled WHERE id = @offerId AND status = 'pending'",
+                    new { settled, offerId });
+                var raised = $"{o.Buyer} will not go to €{Money(fee)} for {o.Player}, but they raise their bid to €{Money(settled)}.";
+                // an ordinary message, not an alert: you are in the room when they say it, and a
+                // dialog telling you what you have just been told — after you have sold him — is noise
+                Send(c.Date, "offer", $"{o.Buyer} raise their bid for {o.Player}", raised, "player", o.PlayerId);
+                return new CounterResult("improved", settled, raised);
+            default:
+                _conn.Execute("UPDATE transfer_offer SET status = 'withdrawn' WHERE id = @offerId AND status = 'pending'", new { offerId });
+                var gone = $"{o.Buyer} will not pay €{Money(fee)} for {o.Player}. They have withdrawn their bid.";
+                Send(c.Date, "offer", $"{o.Buyer} withdraw their bid for {o.Player}", gone, "player", o.PlayerId);
+                return new CounterResult("withdrawn", o.Fee, gone);
+        }
+    }
+
+    /// <summary>
+    /// The most this club would go to for this player: how much he would improve their side, his
+    /// age, what they have to spend, how late in the window it is, and the club's own appetite,
+    /// drawn once per bid so asking again does not reroll it (TransferRules.Ceiling).
+    /// </summary>
+    long CeilingFor(OfferView o, Row c)
+    {
+        var p = Player(o.PlayerId);
+        var strength = BestXi(o.BuyerId, Squad(o.BuyerId, c.Date)).Strength;
+        var daysLeft = SeasonCalendar.WindowEnds(c.Date) is { } ends ? Math.Max(0, ends.DayNumber - c.Date.DayNumber) : 0;
+        var roll = Seeded.Rng(c.Seed, 11, o.Id).NextDouble();
+        return TransferRules.Ceiling(o.Value, Budgets(o.BuyerId).Transfer, p.Level, (int)Math.Round(strength), p.Age, daysLeft, roll);
+    }
+
+    /// <summary>The bid as it stands, with the two things that stop any answer to it being possible.</summary>
+    OfferView OpenOffer(long offerId, Row c)
+    {
+        var o = Offers().FirstOrDefault(x => x.Id == offerId) ?? throw new InvalidOperationException("that bid is no longer open");
+        if (SeasonCalendar.Window(c.Date) == null) throw new InvalidOperationException("the transfer window is closed");
+        return o;
+    }
+
+    /// <summary>He goes for this fee, which is what was bid or what they were talked up to.</summary>
+    string Sell(OfferView o, long fee, long offerId, Row c)
+    {
+        var club = AtWork(c);
+        var buyerSquad = Squad(o.BuyerId, c.Date);
+        var p = Player(o.PlayerId);
+        var status = StatusIn(buyerSquad, p.Id, p.Level, p.Age);
+        var rng = Seeded.Rng(c.Seed, 9, offerId);
+        Move(p.Id, club, o.BuyerId, fee, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false),
+            Contracts.Years(p.Age, rng), status, Contracts.ReleaseClause(p.Value, rng), c.Date);
+        var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}.";
+        Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id);
+        return text;
+    }
+
+    public void RejectOffer(long offerId)
+    {
+        if (_conn.Execute("UPDATE transfer_offer SET status = 'rejected' WHERE id = @offerId AND status = 'pending'", new { offerId }) == 0)
+            throw new InvalidOperationException("that bid is no longer open");
+    }
+
+    /// <summary>Bids not answered in time, or still open when the window shuts, lapse.</summary>
+    void ExpireOffers(DateOnly d) =>
+        _conn.Execute("UPDATE transfer_offer SET status = 'expired' WHERE status = 'pending' AND (expires < @d OR @closed)",
+            new { d = Iso(d), closed = SeasonCalendar.Window(d) == null });
+}

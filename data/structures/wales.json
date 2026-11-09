@@ -1,0 +1,235 @@
+{
+  "country": 241,
+  "name": "Wales",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "wal-1",
+      "name": "JD Cymru Premier",
+      "source": [
+        "JD Cymru Premier"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship Race",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "European Challenger",
+            "places": [
+              7,
+              10
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Survival Zone",
+            "places": [
+              11,
+              16
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-04-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "15th and 16th are relegated and 14th plays a relegation play-off against the better of the JD Cymru North and South runners-up; those leagues aren't in the data, so the pyramid stops here and nobody is relegated",
+        "season opened 31 July - 2 August 2026, winter break 8-21 January 2027, last phase-two round 23 April 2027",
+        "expanded to 16 clubs for 2026/27: 30 regular rounds, then a Championship Race (1-6), a European Challenger group (7-10) and a Survival Zone (11-16), each pair meeting once more to matchday 35, points carried over in full"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "wal-wc",
+      "name": "Welsh Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-11-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round",
+          "date": "2026-12-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r2",
+          "league": "wal-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Welsh Cup takes clubs from the whole pyramid; only the Cymru Premier is in the data, so the early rounds are byes",
+        "all round dates are approximate; the final is usually played in late April or early May"
+      ]
+    },
+    {
+      "id": "wal-mg",
+      "name": "Nathaniel MG Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-11-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-01-31",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "wal-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the league cup also takes JD Cymru North and South clubs, which aren't in the data; the early rounds are therefore mostly byes",
+        "all round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "FAW Championship Cup",
+      "reason": "a cup for JD Cymru North and South clubs, which aren't in the data"
+    }
+  ]
+}

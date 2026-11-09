@@ -1,0 +1,933 @@
+{
+  "country": 229,
+  "name": "Romania",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-08"
+      },
+      {
+        "opens": "2027-01-11",
+        "closes": "2027-02-11"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (FRF normally runs a summer window to early September and a winter window through early February)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "rom-1",
+      "name": "Romanian First League",
+      "source": [
+        "Romanian First League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship play-off",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation play-out",
+            "places": [
+              7,
+              16
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "halved"
+      },
+      "dates": {
+        "first": "2026-07-10",
+        "last": "2027-05-26"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rom-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "match days approximate: 2026/27 assumed to run mid-July 2026 to late May 2027, as in 2025/26",
+        "Liga I: 30 regular rounds, then a 6-club championship play-off (10 more) and a 10-club play-out (9 more), with the points halved at the split",
+        "15th and 16th go down directly; 13th and 14th play two-legged ties against Liga II's 4th and 3rd"
+      ]
+    },
+    {
+      "id": "rom-2",
+      "name": "Romanian Second League",
+      "source": [
+        "Romanian Second League"
+      ],
+      "level": 2,
+      "clubs": 22,
+      "rounds": 1,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Promotion play-off",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Play-out group 1",
+            "places": [
+              7,
+              14
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Play-out group 2",
+            "places": [
+              15,
+              22
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "rom-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-05",
+          "against": {
+            "league": "rom-1",
+            "place": 14
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "rom-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final2",
+          "final": "2027-06-05",
+          "against": {
+            "league": "rom-1",
+            "place": 13
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "rom-3",
+          "places": [
+            15,
+            22
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "reality relegates 5 (4 straight down plus the loser of a play-off between the two 6th-placed play-out clubs) and Liga III promotes 5 from 10 series; the data has 8 Liga III groups and each promotes its champion, so relegation is widened to 15th-22nd (8) to balance",
+        "match days approximate",
+        "Liga II: 21 regular rounds, then a 6-club promotion play-off and two 8-club play-outs, points carried over in full",
+        "the real play-out splits its 16 clubs into two groups that are not simply the two halves of the table; the file takes them in order",
+        "top two promoted directly; 3rd and 4th play two-legged ties against Liga I's 14th and 13th"
+      ]
+    },
+    {
+      "id": "rom-3a",
+      "name": "Romanian Third League Group 1",
+      "source": [
+        "Romanian Third League Group 1"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3b",
+      "name": "Romanian Third League Group 2",
+      "source": [
+        "Romanian Third League Group 2"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3c",
+      "name": "Romanian Third League Group 3",
+      "source": [
+        "Romanian Third League Group 3"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3d",
+      "name": "Romanian Third League Group 4",
+      "source": [
+        "Romanian Third League Group 4"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3e",
+      "name": "Romanian Third League Group 5",
+      "source": [
+        "Romanian Third League Group 5"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3f",
+      "name": "Romanian Third League Group 6",
+      "source": [
+        "Romanian Third League Group 6"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3g",
+      "name": "Romanian Third League Group 7",
+      "source": [
+        "Romanian Third League Group 7"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "rom-3h",
+      "name": "Romanian Third League Group 8",
+      "source": [
+        "Romanian Third League Group 8"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Play-out",
+            "places": [
+              5,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rom-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality neighbouring series are paired (1-2, 3-4, 5-6, 7-8) and the four pair winners plus one runner-up go up (5 in all); pairing isn't expressible, so each series champion is promoted (8), and Liga II's relegation is widened to match",
+        "bottom of the career pyramid: Liga IV (the real relegation, 21 clubs) isn't in the data",
+        "match days approximate: the season began 28 Aug 2026 and runs to June 2027",
+        "Liga III 2026/27: 8 series of 12, 22 regular rounds, then a play-off for the top four and a play-out for the rest, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "rom-cup",
+      "name": "Cupa României",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-07-29",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-08-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-08-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "po",
+          "name": "Play-off round",
+          "date": "2026-08-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "rom-3a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3b",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3c",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3d",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3e",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3f",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3g",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rom-3h",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "rom-2",
+          "selection": "all"
+        },
+        {
+          "round": "r3",
+          "league": "rom-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "real 2026/27 shape: a regional stage for 42 Liga IV clubs, then first round (65 Liga III), second round (12 Liga III + the 2 clubs relegated from Liga II), third round (22 Liga II), play-off round (Liga I 9th-16th) and a 24-club group stage that Liga I's top 8 enter, then quarter-finals",
+        "Liga IV isn't in the data and the group stage isn't expressible, so the group stage is replaced by a round of 16; Liga II enters at the second round and Liga I at the third round (rather than the play-off round) so that the bracket comes out at two clubs in the final",
+        "round dates follow the published 2026/27 calendar for the rounds that exist; the round of 16 date is approximate"
+      ]
+    },
+    {
+      "id": "rom-sc",
+      "name": "Supercupa României",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Supercupa României",
+          "date": "2026-07-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "rom-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "rom-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "rom-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate (normally played a few days before the Liga I season starts)"
+      ]
+    }
+  ]
+}

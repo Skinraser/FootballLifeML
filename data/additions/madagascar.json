@@ -1,0 +1,73 @@
+{
+  "country": 71,
+  "name": "Madagascar",
+  "researched": "2026-10-26",
+  "notes": [
+    "The 2026-27 season (Pureplay Football League) hasn't started or isn't documented yet; the 2025-26 season ran from 20 December 2025 to 30 June 2026 with 16 clubs. The 2025-26 list minus relegated AS Fanalamanga and CO Police Nationale is used; the clubs promoted for 2026-27 weren't found.",
+    "In the database (names differ): AJSA Inter-arrondissement = Ajesaia, COSFAP Antananarivo = COSFA, USCUA Football = USCA Foot, Mama FCA = Mama FC. AS Fanalamanga is in the database but was relegated.",
+    "Inate FC Rouge, Avenir Sainte-Anne, Tsaramandroso Formation, Antimo Record FC, FC Clinique Zanatany and TGBC Académie Football are missing and are added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for these clubs.",
+    "Every database club has fewer than 16 players (1 to 13), but no current squad lists were found (search budget ran out). Squad additions are left undone.",
+    "The second level isn't in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Madagascar Pro League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Inate FC Rouge",
+          "short_name": "Inate",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        },
+        {
+          "name": "Avenir Sainte-Anne",
+          "short_name": "Ste-Anne",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        },
+        {
+          "name": "Tsaramandroso Formation FC",
+          "short_name": "Tsaramandroso",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        },
+        {
+          "name": "Antimo Record FC",
+          "short_name": "Antimo",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        },
+        {
+          "name": "FC Clinique Zanatany",
+          "short_name": "Zanatany",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        },
+        {
+          "name": "TGBC Académie Football",
+          "short_name": "TGBC",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Madagascar_de_football_2025-2026"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

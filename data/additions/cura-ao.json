@@ -1,0 +1,19 @@
+{
+  "country": 140,
+  "name": "Curaçao",
+  "researched": "2026-10-26",
+  "notes": [
+    "Curaçao's top level (Promé Divishon / VDK) is not in the database. The Segundo Division (level 2) has 5 clubs in the database (CD Santa Rosa, RKV FC Sithoc, SV Atomic, SV Hubentut Fortuna, UD Tera Kòrà), with 1-3 players each; its 2026-27 membership and squads could not be researched. Note that several of these clubs have historically played in the top level.",
+    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+  ],
+  "leagues": [
+    {
+      "league": "Curaçao Segundo Division",
+      "level": 2,
+      "real_clubs": 5,
+      "sources": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

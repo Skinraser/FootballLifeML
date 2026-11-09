@@ -1,0 +1,44 @@
+{
+  "country": 145,
+  "name": "Bolivia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Bolivia plays a calendar-year season; the 2026 División Profesional as it started (16 clubs) was used.",
+    "Size: 16 clubs, as in 2024 and 2025 (2025's top 14 stayed; Jorge Wilstermann was relegated, Real Potosí came up as 2025 Copa Simón Bolívar winner and ABB won the promotion play-off). The league was suspended 10 June - 7 July 2026 over protests but no club withdrew or was excluded.",
+    "The database's 16 clubs are exactly the 2026 line-up, confirmed on soccer365.ru (competition 491) and the English Wikipedia season page. No club enters or leaves; every club has 30 or more players, so no squad additions are needed.",
+    "The database has no Bolivian league below the top flight any more, so the earlier entries for 'Bolivian Second Division' and 'Bolivian Regional Leagues' were dropped from this file."
+  ],
+  "leagues": [
+    {
+      "league": "Bolivian Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+        "https://soccer365.ru/competitions/491/",
+        "https://www.lostiempos.com/deportes/futbol/20251231/wilstermann-desciende-2026-no-jugara-division-profesional-del-futbol"
+      ],
+      "line_up": [
+        { "club": "A.B.B.", "db_id": 12048 },
+        { "club": "Blooming", "db_id": 11199 },
+        { "club": "Club Always Ready", "db_id": 12063 },
+        { "club": "Club Bolívar", "db_id": 11079 },
+        { "club": "Club Deportivo Aurora", "db_id": 12076 },
+        { "club": "Club The Strongest", "db_id": 11090 },
+        { "club": "GV San José", "db_id": 11609 },
+        { "club": "Guabirá", "db_id": 11850 },
+        { "club": "Independiente Petrolero", "db_id": 11849 },
+        { "club": "Nacional Potosí", "db_id": 12041 },
+        { "club": "Oriente Petrolero", "db_id": 11205 },
+        { "club": "Real Oruro", "db_id": 11600 },
+        { "club": "Real Potosí", "db_id": 11846 },
+        { "club": "Real Tomayapo", "db_id": 12070 },
+        { "club": "San Antonio Bulo Bulo", "db_id": 11547 },
+        { "club": "Universitario de Vinto", "db_id": 12065 }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

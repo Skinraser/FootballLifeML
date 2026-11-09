@@ -1,0 +1,43 @@
+{
+  "country": 240,
+  "name": "Uzbekistan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year, started 27 February 2026). Line-up from soccer365.ru (competition 731, 2026 table) and the Wikipedia 2026 Uzbekistan Super League page; they agree.",
+    "Uzbekistan Superleague: usual size 16 (2025: 16 per RSSF, 2026: 16 per soccer365 and Wikipedia). 2026 changes: Sho'rtan G'uzor relegated after finishing 16th in 2025 (RSSF 2025 table), Lokomotiv Toshkent promoted as 2025 Pro League champions; FC Buxoro beat Aral Nukus 1-0 in the promotion/relegation play-off and stayed, and all other play-off clubs stayed. The database already has exactly the 16 clubs of 2026, so nothing changes. Mash'al Muborak's last place in the running 2026 table is a mid-season matter and is ignored.",
+    "The Pro League (second level) was removed from the database by the user, so it is not covered. Sho'rtan G'uzor, relegated before 2026, is no longer in the database's Superleague; nothing to do."
+  ],
+  "leagues": [
+    {
+      "league": "Uzbekistan Superleague",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/731/",
+        "https://en.wikipedia.org/wiki/2026_Uzbekistan_Super_League",
+        "https://rsssf.org/tableso/oez2025.html"
+      ],
+      "line_up": [
+        { "club": "Bunyodkor Toshkent", "db_id": 10157 },
+        { "club": "Dinamo Samarqand", "db_id": 9996 },
+        { "club": "FJ Andijon", "db_id": 10002 },
+        { "club": "FJ Buxoro", "db_id": 10000 },
+        { "club": "FJ Qo'qon 1912", "db_id": 10013 },
+        { "club": "Lokomotiv Toshkent", "db_id": 10206, "from": "Uzbekistan Pro League (2025 champions)" },
+        { "club": "Mash'al Muborak", "db_id": 10205 },
+        { "club": "Nasaf Qarshi", "db_id": 9145 },
+        { "club": "Navbahor Namangan", "db_id": 9997 },
+        { "club": "Neftchi Farg'ona", "db_id": 9998 },
+        { "club": "OKMK Olmaliq", "db_id": 10127 },
+        { "club": "Paxtakor Toshkent", "db_id": 9135 },
+        { "club": "Qizilqum Zarafshon", "db_id": 10011 },
+        { "club": "So'g'diyona Jizzax", "db_id": 10001 },
+        { "club": "Surxon Termiz", "db_id": 10003 },
+        { "club": "Xorazm Urganch", "db_id": 10012 }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

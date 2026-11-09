@@ -1,0 +1,208 @@
+{
+  "country": 36,
+  "name": "Thailand",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-08-10"
+      },
+      {
+        "opens": "2026-12-15",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer window dates approximate (FAT pattern)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tha-1",
+      "name": "Thai League 1",
+      "source": [
+        "Thai League One"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "16 clubs, season roughly August to May",
+        "in reality the bottom three go down to Thai League 2, which isn't in the data, so nobody goes down",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "tha-fa",
+      "name": "Thai FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-24",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-10"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "tha-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the real FA Cup is open to all levels down to the amateur leagues; only Thai League 1 is in the data, so it starts at the round of 16",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "tha-lc",
+      "name": "Thai League Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-08-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "tha-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the League Cup normally takes Thai League 1 and 2; only Thai League 1 is in the data",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "tha-cc",
+      "name": "Thailand Champions Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-08-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "tha-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "tha-fa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "tha-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v FA Cup winner, one match before the season; date approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

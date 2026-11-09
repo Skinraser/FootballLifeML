@@ -1,0 +1,241 @@
+{
+  "country": 11,
+  "name": "Iran",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-21",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (FFIRI runs a summer window to early September and a winter one in January)",
+      "the 2025/26 season was disrupted and abandoned; 2026/27 dates are a normal-season estimate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ira-1",
+      "name": "Persian Gulf Premier League",
+      "source": [
+        "Persian Gulf Premier League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ira-2",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the real top flight has 16 clubs; the data has 18, so three go down to match the three coming up",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "ira-2",
+      "name": "Azadegan League",
+      "source": [
+        "Azadegan League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "fair_play"
+      ],
+      "promotion": [
+        {
+          "to": "ira-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ira-1",
+          "places": [
+            3,
+            4
+          ],
+          "format": "final2",
+          "final": "2027-06-04"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "two up directly and a third through a play-off between 3rd and 4th; the exact play-off rule varies season to season",
+        "the real Azadegan League has 18 clubs and League 2 below it; League 2 is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "ira-hazfi",
+      "name": "Hazfi Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Round of 32",
+          "date": "2026-10-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "ira-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "ira-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "round dates are approximate; the League 2 and amateur clubs that really open the cup are not in the data, so the early rounds have byes"
+      ]
+    },
+    {
+      "id": "ira-sc",
+      "name": "Iranian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Iranian Super Cup",
+          "date": "2026-08-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "ira-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "ira-hazfi"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "ira-1",
+        "place": 2
+      },
+      "verify": [
+        "the Super Cup is played only in some seasons; date approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,12 @@
+{
+  "country": 51,
+  "name": "Cape Verde",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit; only Wikipedia pages could be fetched.",
+    "Cape Verde's top level, the national championship, isn't in the database. The second level is the island leagues; the database has six island premier divisions with 2-4 clubs each.",
+    "No 2026/27 (or recent) club lists were found for any island league: English Wikipedia's São Vicente list dates from 2017/18. Nothing was added. The island leagues have about 6-10 clubs each, so they are probably incomplete; this needs a federation or Portuguese-language source.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search."
+  ],
+  "leagues": []
+}

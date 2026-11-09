@@ -1,0 +1,527 @@
+{
+  "country": 192,
+  "name": "Andorra",
+  "researched": "2026-10-27",
+  "notes": [
+    "The 2026-27 Primera Divisió has 10 clubs: FC Santa Coloma, Inter Club d'Escaldes, FC Ordino, Atlètic Club d'Escaldes, FC Rànger's, CF Esperança d'Andorra, Penya Encarnada, CE Carroi, plus newcomers CE Casa de Portugal (2025-26 Segona Divisió champions) and Sporting Club d'Escaldes (took UE Santa Coloma's place). Only Casa de Portugal and Sporting Escaldes are missing.",
+    "Mavlon FC Andorra in the database is Penya Encarnada d'Andorra (its players, e.g. Reinaldo Ahumada and Alan Henrique, are Penya's), so Penya isn't missing.",
+    "U.E. Santa Coloma is still in the database's Andorran First Division, but it was administratively relegated in July 2026 (no UEFA licence) and plays in the Segona Divisió in 2026-27. FC Pas de la Casa was expelled in Nov 2025 (not in the database).",
+    "Levels 2-3: the Segona Divisió isn't in the database (and Andorra has no third level), so only level 1 is covered.",
+    "Most players of both new clubs are already in the database (same name and birth date), mostly as free agents, so they show as 'exists already' and won't be re-added; names were matched to the database's spellings on purpose. After accepting the clubs, move them by hand: free agents Josep Gomes, Eric Vales, Cucu (= Ricard Fernández), Joel Ferreira, Ivan Guzmán, Antoine Lemarié, Rafa Palao, Franco de Jesús to Casa de Portugal; Alejandro Carranza, Alexandre Alfaiate, Miguel Gonçalves, Emili García, Chema (Chema Ramírez), Bruno Caballero (listed by Flashscore as Sebastián Santos), Alan Arreola, Gianni Giglio, Alejandro Huerta, Xexi, Emanuel Balentín, Roberto Gomes, Sergio Moreno, Arlan Kadima (Arlan Mpata), Àlex Rente, Daniel Rojas, Leonardo Salguero, Aarón Sánchez, Fábio Serra to Sporting Escaldes.",
+    "Players listed at other database clubs who moved to Casa de Portugal in 2026: Alex Jauregui, Jordi Betriu (from F.C. Ordino), Guille Torres (from Inter Club d'Escaldes), Álex Ruiz (from Fútbol Club Santa Coloma), Reinaldo Ahumada (from Mavlon FC Andorra), Manuel Tutu (database has him at H. Alicante). Sporting Escaldes: Jota Luz (João Luz) from F.C. Ordino.",
+    "Monsif Khttar: the database has a Monsif Khttar born 1999-09-07 at Chieti (Italy); Flashscore gives 09.07.1999, so this may be the same player with day and month swapped. He is added as new; reject him if he's the same.",
+    "Positions: Flashscore only gives GK/defender/midfielder/forward; for players already in the database their registered position was used, otherwise defender = CB, midfielder = CMF, forward = CF. Nationalities are Flashscore's flag country, or the database's for players already in it.",
+    "No club has fewer than 16 players in the database, so no squad additions.",
+    "Size: 10 clubs, the usual size (10 every season since 2023-24, 8 before). 2026-27 line-up: the 8 database clubs other than UE Santa Coloma, plus CE Casa de Portugal (promoted champions) and Sporting Club d'Escaldes (took UE Santa Coloma's place after its administrative relegation, confirmed by the FAF appeals committee in Aug 2026, before the season). Confirmed by futboltotal's 2026/27 table and alto.ad/Wikipedia. CF Esperança stayed up via the promotion/relegation play-off.",
+    "APPROXIMATE: Sporting Escaldes GK Rúben Gonçalves (placeholder year 2000, nationality Portugal from the name) and defender Aiman Serrokh (placeholder year 2000, nationality Spain as a placeholder): no birth dates or nationalities found.",
+    "2026-10-27: at the user's request, 2 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Andorran First Division",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://futboltotal.futbol/league/1a-divisio",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Primera_Divisi%C3%B3",
+        "https://en.wikipedia.org/wiki/Sporting_Club_d%27Escaldes",
+        "https://en.wikipedia.org/wiki/CE_Casa_de_Portugal",
+        "https://en.wikipedia.org/wiki/Penya_Encarnada_d%27Andorra",
+        "https://en.wikipedia.org/wiki/Primera_Divisi%C3%B3",
+        "https://www.alto.ad/sports/2026/08/ue-santa-coloma-relegated-andorra-finances-sport"
+      ],
+      "missing_clubs": [
+        {
+          "name": "CE Casa de Portugal",
+          "short_name": "Casa de Portugal",
+          "sources": [
+            "https://www.flashscore.com/team/casa-de-portugal/Q7yx3NeM/squad/",
+            "https://en.wikipedia.org/wiki/CE_Casa_de_Portugal",
+            "https://en.wikipedia.org/wiki/Andorra_national_football_team"
+          ],
+          "players": [
+            {
+              "name": "Josep Gomes",
+              "birth_date": "1985-12-03",
+              "nationality": "Andorra",
+              "position": "GK",
+              "sources": [
+                "https://www.flashscore.com/team/casa-de-portugal/Q7yx3NeM/squad/",
+                "https://en.wikipedia.org/wiki/Andorra_national_football_team"
+              ]
+            },
+            {
+              "name": "Álex Ruiz",
+              "birth_date": "1991-09-03",
+              "nationality": "Andorra",
+              "position": "GK",
+              "sources": [
+                "https://www.flashscore.com/team/casa-de-portugal/Q7yx3NeM/squad/",
+                "https://en.wikipedia.org/wiki/Andorra_national_football_team"
+              ]
+            },
+            {
+              "name": "Alex Jauregui",
+              "birth_date": "2006-07-13",
+              "nationality": "Andorra",
+              "position": "GK",
+              "sources": [
+                "https://www.flashscore.com/player/jauregui-alex/GfHFFOCK/"
+              ]
+            },
+            {
+              "name": "Reinaldo Ahumada",
+              "birth_date": "1997-05-30",
+              "nationality": "Chile",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/ahumada-reinaldo/dth8Ubqf/"
+              ]
+            },
+            {
+              "name": "Adrià Cosialls",
+              "birth_date": "2001-01-30",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/cosialls-adria/MahVHxpk/"
+              ]
+            },
+            {
+              "name": "Àlex Gelabert",
+              "birth_date": "2008-04-20",
+              "nationality": "Andorra",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/gelabert-alex/zoPPM4Ji/"
+              ]
+            },
+            {
+              "name": "Sergio Sánchez",
+              "birth_date": "2003-03-20",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/garcia-sanchez-sergio/n9lFrAMT/"
+              ]
+            },
+            {
+              "name": "Guille Torres",
+              "birth_date": "1999-09-27",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/gomez-guillermo-torres/vyEiP406/"
+              ]
+            },
+            {
+              "name": "Antoine Lemarié",
+              "birth_date": "1996-02-09",
+              "nationality": "France",
+              "position": "RMF",
+              "sources": [
+                "https://www.flashscore.com/player/lemarie-antoine/rZ0HGrh4/"
+              ]
+            },
+            {
+              "name": "Rafa Palao",
+              "birth_date": "2000-06-05",
+              "nationality": "Spain",
+              "position": "DMF",
+              "sources": [
+                "https://www.flashscore.com/player/palao-rafael/YcSjVhEJ/"
+              ]
+            },
+            {
+              "name": "Emilio Tame",
+              "birth_date": "2004-11-09",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "sources": [
+                "https://www.flashscore.com/player/tame-emilio/0K8Iq0zB/"
+              ]
+            },
+            {
+              "name": "Eric Vales",
+              "birth_date": "2000-08-18",
+              "nationality": "Andorra",
+              "position": "CMF",
+              "sources": [
+                "https://www.flashscore.com/player/ramos-eric-vales/ARnKIaob/",
+                "https://en.wikipedia.org/wiki/Andorra_national_football_team"
+              ]
+            },
+            {
+              "name": "Jordi Betriu",
+              "birth_date": "1995-06-29",
+              "nationality": "Spain",
+              "position": "RWF",
+              "sources": [
+                "https://www.flashscore.com/player/betriu-jordi/YkPQKHcM/"
+              ]
+            },
+            {
+              "name": "Cucu",
+              "birth_date": "1999-03-19",
+              "nationality": "Andorra",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/cucu/x81iMjE7/",
+                "https://en.wikipedia.org/wiki/Andorra_national_football_team"
+              ]
+            },
+            {
+              "name": "Joel Ferreira",
+              "birth_date": "2003-12-03",
+              "nationality": "Andorra",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/ferreira-joel/hUBeucTQ/"
+              ]
+            },
+            {
+              "name": "Ivan Guzmán",
+              "birth_date": "1991-01-31",
+              "nationality": "Spain",
+              "position": "LWF",
+              "sources": [
+                "https://www.flashscore.com/player/guzman-ivan/CYcYY13F/"
+              ]
+            },
+            {
+              "name": "Diego Messoussi",
+              "birth_date": "2003-07-20",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/guerrero-diego/nZJNYpIG/"
+              ]
+            },
+            {
+              "name": "Monsif Khttar",
+              "birth_date": "1999-07-09",
+              "nationality": "Morocco",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/monsif-khttar/xM3eblW3/"
+              ]
+            },
+            {
+              "name": "Manuel Tutu",
+              "birth_date": "2003-05-21",
+              "nationality": "Equatorial Guinea",
+              "position": "LWF",
+              "sources": [
+                "https://www.flashscore.com/player/tutu-manuel/zaOD6gc2/"
+              ]
+            },
+            {
+              "name": "Franco de Jesús",
+              "birth_date": "2001-04-11",
+              "nationality": "Paraguay",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/de-jesus-franco/UwP48Mwk/"
+              ]
+            },
+            {
+              "name": "Diego Pablos",
+              "birth_date": "2005",
+              "nationality": "Andorra",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Haroun Pinto",
+              "birth_date": "2002",
+              "nationality": "Andorra",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Sporting Club d'Escaldes",
+          "short_name": "Sporting Escaldes",
+          "sources": [
+            "https://www.flashscore.com/team/sporting-escaldes/Or1zrumM/squad/",
+            "https://en.wikipedia.org/wiki/Sporting_Club_d%27Escaldes"
+          ],
+          "players": [
+            {
+              "name": "Alejandro Carranza",
+              "birth_date": "1998-09-12",
+              "nationality": "Spain",
+              "position": "GK",
+              "sources": [
+                "https://www.flashscore.com/player/carranza-alejandro/WtUOG7hc/"
+              ]
+            },
+            {
+              "name": "Alexandre Alfaiate",
+              "birth_date": "1995-08-17",
+              "nationality": "Portugal",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/alfaiate-alexandre/jamm1Bap/"
+              ]
+            },
+            {
+              "name": "Miguel Gonçalves",
+              "birth_date": "2000-01-27",
+              "nationality": "Portugal",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/goncalves-miguel/OlGLiazr/"
+              ]
+            },
+            {
+              "name": "Emili García",
+              "birth_date": "1989-01-11",
+              "nationality": "Andorra",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/garcia-emili/OOK2XiCa/"
+              ]
+            },
+            {
+              "name": "Chema",
+              "birth_date": "1995-09-21",
+              "nationality": "Mexico",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/ramirez-chema/ImcDpfe4/"
+              ]
+            },
+            {
+              "name": "Bruno Caballero",
+              "birth_date": "1990-11-15",
+              "nationality": "Argentina",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/caballero-bruno/trfk28Ai/"
+              ]
+            },
+            {
+              "name": "Anuar Tame",
+              "birth_date": "2007-07-10",
+              "nationality": "Mexico",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/tame-anuar/4QG9VdPi/"
+              ]
+            },
+            {
+              "name": "Ezequiel Vargas",
+              "birth_date": "1996-03-13",
+              "nationality": "Argentina",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/player/vargas-ezequiel/jqIbG4No/"
+              ]
+            },
+            {
+              "name": "Alan Arreola",
+              "birth_date": "2000-04-19",
+              "nationality": "Mexico",
+              "position": "DMF",
+              "sources": [
+                "https://www.flashscore.com/player/arreola-alan/2J28doJD/"
+              ]
+            },
+            {
+              "name": "Gianni Giglio",
+              "birth_date": "1995-02-03",
+              "nationality": "France",
+              "position": "AMF",
+              "sources": [
+                "https://www.flashscore.com/player/giglio-gianni-aldo/Gdvc03T5/"
+              ]
+            },
+            {
+              "name": "Alejandro Huerta",
+              "birth_date": "1990-11-19",
+              "nationality": "Mexico",
+              "position": "AMF",
+              "sources": [
+                "https://www.flashscore.com/player/huerta-alfonso/G0jl91Oc/"
+              ]
+            },
+            {
+              "name": "Jota Luz",
+              "birth_date": "1999-12-28",
+              "nationality": "Portugal",
+              "position": "RWF",
+              "sources": [
+                "https://www.flashscore.com/player/luz-joao/OCdQiWcF/"
+              ]
+            },
+            {
+              "name": "Xexi",
+              "birth_date": "1998-07-02",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://www.flashscore.com/player/xexi/nqbqH83A/"
+              ]
+            },
+            {
+              "name": "Emanuel Balentín",
+              "birth_date": "1997-06-13",
+              "nationality": "Argentina",
+              "position": "LWF",
+              "sources": [
+                "https://www.flashscore.com/player/balentin-emanuel/r7bHFt3T/"
+              ]
+            },
+            {
+              "name": "Roberto Gomes",
+              "birth_date": "1999-10-21",
+              "nationality": "Andorra",
+              "position": "RMF",
+              "sources": [
+                "https://www.flashscore.com/player/rebelo-roberto/ENXZB9FJ/"
+              ]
+            },
+            {
+              "name": "Sergio Moreno",
+              "birth_date": "1987-11-25",
+              "nationality": "Andorra",
+              "position": "CMF",
+              "sources": [
+                "https://www.flashscore.com/player/moreno-sergi/CdBA4DME/"
+              ]
+            },
+            {
+              "name": "Arlan Kadima",
+              "birth_date": "1992-06-06",
+              "nationality": "France",
+              "position": "RWF",
+              "sources": [
+                "https://www.flashscore.com/player/mpata-arlan/MTwtYNp3/"
+              ]
+            },
+            {
+              "name": "Àlex Rente",
+              "birth_date": "2004-08-23",
+              "nationality": "Andorra",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/rente-alex/0WKZh7hA/"
+              ]
+            },
+            {
+              "name": "Daniel Rojas",
+              "birth_date": "1996-07-09",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/rojas-gomez-daniel/Gt3l6XXJ/"
+              ]
+            },
+            {
+              "name": "Leonardo Salguero",
+              "birth_date": "1993-02-21",
+              "nationality": "Argentina",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/salguero-leonardo/IeLKpL9g/"
+              ]
+            },
+            {
+              "name": "Aarón Sánchez",
+              "birth_date": "1996-06-05",
+              "nationality": "Andorra",
+              "position": "CF",
+              "sources": [
+                "https://www.flashscore.com/player/sanchez-aaron/xAIndfPQ/"
+              ]
+            },
+            {
+              "name": "Fábio Serra",
+              "birth_date": "1984-08-24",
+              "nationality": "Portugal",
+              "position": "AMF",
+              "sources": [
+                "https://www.flashscore.com/player/serra-fabio/AXV8bLXf/"
+              ]
+            },
+            {
+              "name": "Rúben Gonçalves",
+              "birth_date": "2000",
+              "nationality": "Portugal",
+              "position": "GK",
+              "sources": [
+                "https://www.flashscore.com/team/sporting-escaldes/Or1zrumM/squad/"
+              ]
+            },
+            {
+              "name": "Aiman Serrokh",
+              "birth_date": "2000",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.flashscore.com/team/sporting-escaldes/Or1zrumM/squad/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [],
+      "line_up": [
+        {
+          "club": "Atlètic Club d'Escaldes",
+          "db_id": 1009
+        },
+        {
+          "club": "C.E. Carroi",
+          "db_id": 7228
+        },
+        {
+          "club": "CF Esperança",
+          "db_id": 2779
+        },
+        {
+          "club": "F.C. Ordino",
+          "db_id": 5974
+        },
+        {
+          "club": "Fútbol Club Santa Coloma",
+          "db_id": 405
+        },
+        {
+          "club": "Inter Club d'Escaldes",
+          "db_id": 406
+        },
+        {
+          "club": "Mavlon FC Andorra",
+          "db_id": 2833
+        },
+        {
+          "club": "Ranger's Fútbol Club",
+          "db_id": 1005
+        },
+        {
+          "club": "CE Casa de Portugal",
+          "db_id": null,
+          "from": "Segona Divisió (2025-26 champions)"
+        },
+        {
+          "club": "Sporting Club d'Escaldes",
+          "db_id": null,
+          "from": "Segona Divisió (2025-26 runner-up; took UE Santa Coloma's place)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "U.E. Santa Coloma",
+          "db_id": 4521,
+          "to_league": null,
+          "why": "administratively relegated to the Segona Divisió (not in the database) before the season, FAF appeal rejected Aug 2026"
+        }
+      ]
+    }
+  ]
+}

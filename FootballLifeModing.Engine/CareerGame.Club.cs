@@ -1,0 +1,399 @@
+using Dapper;
+using FootballLifeModing.Domain.Model;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+// Your squad, tactics, players, transfers, the club's money and board, and the manager.
+public sealed partial class CareerGame
+{
+    // ---- squad and tactics ----
+
+    public List<SquadRow> SquadList(long? clubId = null)
+    {
+        var c = Require();
+        // your own squad is the one you are managing: between jobs there is none to list, and the
+        // players of the club you were last at are no more yours than any other club's
+        if ((clubId ?? MyClub(c)) is not { } club) return [];
+        var squad = Squad(club, c.Date);
+        var x = ContextFor(club, squad.Select(p => p.Id).ToList());
+        var slots = new Dictionary<long, string>();
+        if (club == MyClub(c))
+            foreach (var (p, s) in LineupOf(club, squad).Filled) slots[p.Id] = s.Name;
+        return squad.OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
+            .Select(p => SquadRowOf(p, x, slots.GetValueOrDefault(p.Id))).ToList();
+    }
+
+    /// <summary>What a club's squad rows need besides the players: season stats, contracts, and (for yours) growth.</summary>
+    sealed record RowContext(Dictionary<long, SeasonLine> Stats, Dictionary<long, ContractRow> Contracts,
+                             Dictionary<long, (long Potential, long Start)> Growth, Dictionary<long, StateRow> State, string Today, bool Yours,
+                             Dictionary<long, string> Loans,
+                             /// <summary>How wide a range the club's staff can put a potential in.</summary>
+                             int Spread);
+
+    internal sealed record StateRow(long PlayerId, double Fitness, double Form, string? Injury, string? InjuredUntil, long Banned)
+    {
+        /// <summary>Why he can't play on <paramref name="today"/>, if he can't.</summary>
+        public string? Unavailable(string today) =>
+            InjuredUntil != null && string.CompareOrdinal(InjuredUntil, today) > 0 ? $"{Injury}, out until {InjuredUntil}"
+            : Banned > 0 ? $"Banned for {(Banned == 1 ? "1 match" : $"{Banned} matches")}"
+            : null;
+    }
+
+    const string StateColumns = "s.player_id AS PlayerId, s.fitness AS Fitness, s.form AS Form, s.injury AS Injury, s.injured_until AS InjuredUntil, s.banned AS Banned";
+
+    /// <param name="players">
+    /// The players whose season is wanted, when they are already known: the squad being drawn.
+    /// Without them the whole world's season is added up to read one club's rows.
+    /// </param>
+    RowContext ContextFor(long clubId, IReadOnlyCollection<long>? players = null)
+    {
+        var c = Require();
+        var growth = _conn.Rows<(long Id, long Potential, long Start)>("""
+            SELECT g.player_id, g.potential, g.season_start_level FROM player_growth g JOIN player p ON p.id = g.player_id WHERE p.club_id = @clubId
+            """, new { clubId }).ToDictionary(g => g.Id, g => (g.Potential, g.Start));
+        var state = _conn.Rows<StateRow>($"SELECT {StateColumns} FROM player_state s JOIN player p ON p.id = s.player_id WHERE p.club_id = @clubId",
+            new { clubId }).ToDictionary(x => x.PlayerId);
+        // a player in on loan, and one of this club's own who is out at another (CareerGame.Loans)
+        var loans = _conn.Rows<(long Player, long Owner, long Club, string OwnerName, string ClubName, string Until)>("""
+            SELECT l.player_id, l.owner_club_id, l.club_id, o.name, t.name, l.until FROM loan l
+            JOIN club o ON o.id = l.owner_club_id JOIN club t ON t.id = l.club_id
+            WHERE l.owner_club_id = @clubId OR l.club_id = @clubId
+            """, new { clubId })
+            .ToDictionary(l => l.Player, l => l.Club == clubId
+                ? $"On loan from {l.OwnerName}"
+                : $"On loan at {l.ClubName} until {l.Until}");
+        return new RowContext(SeasonStats(c.Season, players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
+            TrainingRules.PotentialSpread(StaffAt(clubId)));
+    }
+
+    static SquadRow SquadRowOf(SquadPlayer p, RowContext x, string? slot)
+    {
+        var value = Economy.Value(p.Level, p.Age);
+        var s = x.Stats.GetValueOrDefault(p.Id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
+        var k = x.Contracts.GetValueOrDefault(p.Id);
+        var hasGrowth = x.Growth.TryGetValue(p.Id, out var g);
+        var st = x.State.GetValueOrDefault(p.Id);
+        return new SquadRow(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position), p.Age, p.Level, value,
+            k?.Wage ?? Economy.Wage(value), s.Goals, s.Assists, slot, k?.Ends, k?.Status,
+            x.Yours && hasGrowth ? Growth.Range((int)g.Potential, p.Level, x.Spread) : null, hasGrowth ? p.Level - (int)g.Start : 0,
+            s.Apps, s.Minutes, s.Rating, s.Yellow, s.Red, (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(x.Today),
+            x.Loans.GetValueOrDefault(p.Id));
+    }
+
+    /// <summary>Keeper first, forwards last, as a squad list reads.</summary>
+    static int Order(int position) => position switch
+    {
+        Positions.GK => 0, Positions.LB => 1, Positions.CB => 2, Positions.RB => 3, Positions.DMF => 4, Positions.CMF => 5,
+        Positions.LMF => 6, Positions.RMF => 7, Positions.AMF => 8, Positions.LWF => 9, Positions.RWF => 10, Positions.SS => 11, _ => 12,
+    };
+
+    /// <summary>Your side, or none at all while you are between jobs: that XI is somebody else's.</summary>
+    public TacticsView? Tactics()
+    {
+        var c = Require();
+        if (MyClub(c) is not { } club) return null;
+        var squad = Squad(club, c.Date);
+        var lineup = LineupOf(club, squad);
+        var x = ContextFor(club, squad.Select(p => p.Id).ToList());
+        var squads = Squads(c.CompetitionId, c.Date);
+        var slots = lineup.Formation.Slots.Select((s, i) =>
+        {
+            var p = lineup.Players[i];
+            return new SlotView(i, s.Name, s.X, s.Y, p == null ? null : SquadRowOf(p, x, s.Name), p?.LevelAt(s.Position));
+        }).ToList();
+        var inXi = lineup.Filled.Select(f => f.Player.Id).ToHashSet();
+        var bench = squad.Where(p => !inXi.Contains(p.Id)).OrderBy(p => Order(p.Position)).ThenByDescending(p => p.Level)
+            .Select(p => SquadRowOf(p, x, null)).ToList();
+        // your XI against the other clubs' best
+        var strength = lineup.Strength;
+        var rank = 1 + squads.Where(s => s.Key != club).Count(s => BestXi(s.Key, s.Value).Strength > strength);
+        var plan = MyPlan();
+        return new TacticsView(c.Formation, Formations.All.Select(f => f.Name).ToList(), slots, Math.Round(strength, 1), bench, rank,
+            squads.Count, Of(plan), Shape(lineup, plan));
+    }
+
+    /// <summary>Sets the formation and the XI (player ids by slot; null leaves a slot to be filled with the best player left).</summary>
+    public TacticsView SetTactics(string formation, IReadOnlyList<long?> players)
+    {
+        var c = Require();
+        var club = AtWork(c);
+        var f = Formations.ByName(formation);
+        if (players.Count > f.Slots.Count) throw new ArgumentException($"{formation} has {f.Slots.Count} places");
+        var squad = Squad(club, c.Date).Select(p => p.Id).ToHashSet();
+        var ids = players.OfType<long>().ToList();
+        if (ids.Any(id => !squad.Contains(id))) throw new ArgumentException("only your own players can be picked");
+        if (ids.Distinct().Count() != ids.Count) throw new ArgumentException("a player can only play in one place");
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("UPDATE career SET formation = @formation WHERE id = 1", new { formation }, tx);
+        _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+        _conn.Execute("INSERT INTO career_lineup (slot, player_id) VALUES (@slot, @player)",
+            players.Select((p, i) => (p, i)).Where(x => x.p != null).Select(x => new { slot = x.i, player = x.p }), tx);
+        tx.Commit();
+        // fill the gaps now, so what's saved is what plays
+        var lineup = LineupOf(club, Squad(club, c.Date));
+        SaveLineup(lineup);
+        return Tactics()!;
+    }
+
+    /// <summary>The best XI for the current formation, picked by the assistant.</summary>
+    public TacticsView AutoPick(string? formation = null)
+    {
+        var c = Require();
+        var club = AtWork(c);
+        var f = Formations.ByName(formation ?? c.Formation);
+        _conn.Execute("UPDATE career SET formation = @name WHERE id = 1", new { name = f.Name });
+        SaveLineup(Selection.BestEleven(f, Squad(club, c.Date)));
+        return Tactics()!;
+    }
+
+    void SaveLineup(Lineup lineup)
+    {
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+        _conn.Execute("INSERT INTO career_lineup (slot, player_id) VALUES (@slot, @player)",
+            lineup.Players.Select((p, i) => (p, i)).Where(x => x.p != null).Select(x => new { slot = x.i, player = x.p!.Id }), tx);
+        tx.Commit();
+    }
+
+    // ---- one player ----
+
+    public PlayerCard Player(long id)
+    {
+        var c = Require();
+        var row = db.Row(Schemas.Player, id);
+        long? clubId = row["club_id"] as long?;
+        var age = PlayerItem.AgeAt((string)row["birth_date"]!, c.Date);
+        var level = Convert.ToInt32(_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id }));
+        var value = Economy.Value(level, age);
+        var stats = SeasonStats(c.Season, [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
+        var st = _conn.Rows<StateRow>($"SELECT {StateColumns} FROM player_state s WHERE s.player_id = @id", new { id }).FirstOrDefault();
+        var abilities = Schemas.Abilities.Select(a => new LabelValue(a, Convert.ToInt32(row[Schemas.ColumnOf(a)]))).ToList();
+        var positions = Schemas.Positions.Select(p => new LabelValue(p, Convert.ToInt32(row[Schemas.PositionColumn(p)]))).ToList();
+        var skills = Schemas.Skills.Where(s => Convert.ToInt64(row[Schemas.SkillColumn(s)]) != 0).ToList();
+        var shortlisted = _conn.ExecuteScalar<long>("SELECT count(*) FROM shortlist WHERE player_id = @id", new { id }) > 0;
+        var growth = _conn.Rows<(long Potential, long Start, long Retired)>(
+            "SELECT potential, season_start_level, retired FROM player_growth WHERE player_id = @id", new { id }).FirstOrDefault();
+        var mine = MyClub(c);
+        var yours = clubId == mine;
+        var k = ContractOf(id);
+        var contract = k == null ? null : new ContractView(k.Wage, k.Starts, k.Ends, k.ReleaseClause, k.Status);
+
+        long? asking = null;
+        if (clubId is { } other && other != mine) asking = TransferRules.Answer(0, value, KeyPlayer(other, id, c.Date)).Asking;
+        else if (clubId == null) asking = 0;
+        TermsView? terms = null;
+        if (growth.Retired == 0)
+        {
+            // what he'd ask: to stay with you, or to join you
+            // the place he would have with you; between jobs there is no squad to place him in
+            List<SquadPlayer> with = mine is { } at ? Squad(at, c.Date) : [];
+            var status = yours ? k?.Status ?? StatusIn(with, id, level, age) : StatusIn(with, id, level, age);
+            terms = new TermsView(Contracts.Demand(value, status, k?.Wage ?? 0, staying: yours), Contracts.MaxYears(age), status, yours);
+        }
+        return new PlayerCard(id, (string)row["name"]!, Schemas.Positions[Convert.ToInt32(row["registered_position"])], age, (string)row["birth_date"]!, level,
+            clubId, db.NameOf("club", clubId), db.NameOf("nation", row["nation_id"] as long?), value, k?.Wage ?? Economy.Wage(value),
+            Convert.ToInt32(row["height"]), Schemas.Feet[Convert.ToInt32(row["stronger_foot"])], abilities, positions, skills,
+            stats.Goals, stats.Assists, yours, shortlisted, asking, contract, terms,
+            yours && growth.Potential > 0 ? Growth.Range((int)growth.Potential, level, TrainingRules.PotentialSpread(StaffAt(mine!.Value))) : null,
+            growth.Potential > 0 ? level - (int)growth.Start : 0, growth.Retired != 0, stats.Apps, stats.Minutes, stats.Rating,
+            (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate));
+    }
+
+    /// <summary>One of the club's three best players.</summary>
+    bool KeyPlayer(long clubId, long playerId, DateOnly at) =>
+        Squad(clubId, at).OrderByDescending(p => p.Level).Take(3).Any(p => p.Id == playerId);
+
+    // ---- transfers ----
+
+    public List<TransferTarget> Search(string? text, int? position, int? maxAge, int? minLevel, long? maxValue, int limit = 300)
+    {
+        var c = Require();
+        var shortlist = _conn.Rows<long>("SELECT player_id FROM shortlist").ToHashSet();
+        return _conn.Rows<(long Id, string Name, long Position, string BirthDate, long Level, long? ClubId, string? Club, string? Nation)>("""
+            SELECT p.id, p.name, p.registered_position, p.birth_date, p.level, p.club_id, cl.name, n.name
+            FROM player p LEFT JOIN club cl ON cl.id = p.club_id LEFT JOIN nation n ON n.id = p.nation_id
+            LEFT JOIN player_growth g ON g.player_id = p.id
+            WHERE (p.club_id IS NULL OR p.club_id <> @club) AND coalesce(g.retired, 0) = 0
+              AND (@text IS NULL OR p.name LIKE '%' || @text || '%')
+              AND (@position IS NULL OR p.registered_position = @position)
+              AND (@minLevel IS NULL OR p.level >= @minLevel)
+            ORDER BY p.level DESC LIMIT 5000
+            """, new { club = MyClub(c), text = string.IsNullOrWhiteSpace(text) ? null : text.Trim(), position, minLevel })
+            .Select(p =>
+            {
+                var age = PlayerItem.AgeAt(p.BirthDate, c.Date);
+                return new TransferTarget(p.Id, p.Name, Schemas.Positions[(int)p.Position], age, (int)p.Level, p.ClubId, p.Club, p.Nation,
+                    Economy.Value((int)p.Level, age), shortlist.Contains(p.Id));
+            })
+            .Where(t => (maxAge == null || t.Age <= maxAge) && (maxValue == null || t.Value <= maxValue))
+            .Take(limit).ToList();
+    }
+
+    public List<TransferTarget> Shortlist()
+    {
+        var ids = _conn.Rows<long>("SELECT player_id FROM shortlist ORDER BY added");
+        return ids.Select(id => Player(id)).Select(p => new TransferTarget(p.Id, p.Name, p.Position, p.Age, p.Level, p.ClubId, p.Club, p.Nation, p.Value, true)).ToList();
+    }
+
+    public void SetShortlisted(long playerId, bool on)
+    {
+        var c = Require();
+        if (on) _conn.Execute("INSERT OR IGNORE INTO shortlist (player_id, added) VALUES (@playerId, @date)", new { playerId, date = c.GameDate });
+        else _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId });
+    }
+
+    /// <summary>
+    /// A fee for a player, with the contract you offer him. His club answers first: yes, a
+    /// counter-offer with its price, or no (a fee at his release clause can't be refused). Then
+    /// he answers the contract: he signs if the wage and length suit him.
+    /// </summary>
+    public OfferResult Offer(long playerId, long fee, long? wage = null, int? years = null)
+    {
+        var c = Require();
+        AtWork(c);
+        if (SeasonCalendar.Window(c.Date) == null) throw new InvalidOperationException("the transfer window is closed");
+        if (fee < 0) throw new ArgumentException("a fee can't be negative");
+        var p = Player(playerId);
+        if (p.Yours) throw new InvalidOperationException($"{p.Name} is already your player");
+        if (p.Retired) throw new InvalidOperationException($"{p.Name} has retired");
+        // a club cannot sell a player it does not own, and nobody may sign one mid-loan
+        if (LoanOf(playerId) is { } loan)
+            throw new InvalidOperationException(
+                $"{p.Name} is on loan at {ClubName(loan.ClubId)} from {ClubName(loan.OwnerClubId)}; he can't be signed until it ends");
+        var terms = p.Terms!;
+        var w = wage ?? terms.Wage;
+        var y = years ?? Math.Min(3, terms.MaxYears);
+        if (y < 1 || y > terms.MaxYears) throw new ArgumentException($"{p.Name} will sign for 1 to {terms.MaxYears} season{(terms.MaxYears == 1 ? "" : "s")}");
+        var money = Finance(c.ClubId);
+        if (fee > money.TransferBudget) throw new InvalidOperationException($"the fee is more than your transfer budget (€{Money(money.TransferBudget)})");
+        if (money.WageBill + w > money.WageBudget)
+            throw new InvalidOperationException($"a wage of €{Money(w)} a week would take you over your wage budget");
+
+        var (answer, asking) = p.ClubId is { } seller
+            ? p.Contract?.ReleaseClause is { } clause && fee >= clause
+                ? (OfferAnswer.Accepted, clause)
+                : TransferRules.Answer(fee, p.Value, KeyPlayer(seller, playerId, c.Date))
+            : (OfferAnswer.Accepted, 0L);
+        if (answer != OfferAnswer.Accepted)
+        {
+            var text = answer == OfferAnswer.Countered
+                ? $"{p.Club} want €{Money(asking)} for {p.Name}."
+                : $"{p.Club} rejected €{Money(fee)} for {p.Name} out of hand.";
+            Send(c.Date, "transfer", $"Offer for {p.Name}: {(answer == OfferAnswer.Countered ? "counter-offer" : "rejected")}", text, "player", playerId);
+            return new OfferResult(answer.ToString().ToLowerInvariant(), asking, text, terms);
+        }
+        if (w < terms.Wage)
+        {
+            var text = $"{(p.ClubId == null ? "" : $"{p.Club} accept €{Money(fee)}, but ")}{p.Name} wants €{Money(terms.Wage)} a week to sign.";
+            return new OfferResult("terms", asking, text, terms);
+        }
+
+        Move(playerId, p.ClubId, c.ClubId, fee, w, y, terms.Status, null, c.Date);
+        var done = p.ClubId == null
+            ? $"{p.Name} has joined you on a free transfer, on €{Money(w)} a week."
+            : $"{p.Name} has joined you from {p.Club} for €{Money(fee)}, on €{Money(w)} a week.";
+        Send(c.Date, "transfer", $"{p.Name} signs", done, "player", playerId);
+        return new OfferResult("accepted", asking, done, terms);
+    }
+
+    /// <summary>What letting a player go costs: half his wages to the end of his contract.</summary>
+    long PayOffOf(PlayerCard p)
+    {
+        if (p.Contract == null) return 0;
+        var ends = DateOnly.ParseExact(p.Contract.Ends, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+        var weeks = Math.Max(0, (ends.DayNumber - Require().Date.DayNumber) / 7);
+        return Economy.Round(weeks * p.Contract.Wage * Contracts.PayOff);
+    }
+
+    /// <summary>Lets one of your players go: he becomes a free agent, and the club pays off his contract.</summary>
+    public void Release(long playerId)
+    {
+        var c = Require();
+        AtWork(c);
+        var p = Player(playerId);
+        if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        if (LoanOf(playerId) is { } loan)
+            throw new InvalidOperationException(loan.OwnerClubId == c.ClubId
+                ? $"{p.Name} is out on loan at {ClubName(loan.ClubId)}; recall him first"
+                : $"{p.Name} is only on loan from {ClubName(loan.OwnerClubId)}; he isn't yours to release");
+        var cost = PayOffOf(p);
+        using (var tx = _conn.BeginTransaction())
+        {
+            LeaveClub(playerId, c.ClubId, c.Date, tx);
+            _conn.Execute("UPDATE career_club SET balance = balance - @cost WHERE club_id = @club", new { cost, club = c.ClubId }, tx);
+            DropFromWageBill(c.ClubId, p.Contract?.Wage ?? Economy.Wage(p.Value), tx);
+            tx.Commit();
+        }
+        Send(c.Date, "transfer", $"{p.Name} released",
+            $"{p.Name} has left the club and is a free agent.{(cost > 0 ? $" Paying off his contract cost €{Money(cost)}." : "")}", "player", playerId);
+    }
+
+    /// <summary>Your club's transfers first, then the rest of the league's.</summary>
+    public List<TransferRecordView> Transfers()
+    {
+        var c = Require();
+        return _conn.Rows<(long Id, string Date, long PlayerId, string Player, string? From, string? To, long Fee)>("""
+            SELECT t.id, t.date, t.player_id, p.name, f.name, tc.name, t.fee FROM transfer t JOIN player p ON p.id = t.player_id
+            LEFT JOIN club f ON f.id = t.from_club_id LEFT JOIN club tc ON tc.id = t.to_club_id
+            WHERE t.from_club_id IN (SELECT club_id FROM career_club) OR t.to_club_id IN (SELECT club_id FROM career_club)
+            ORDER BY t.from_club_id = @club OR t.to_club_id = @club DESC, t.date DESC, t.id DESC LIMIT 1000
+            """, new { club = MyClub(c) }).Select(t => new TransferRecordView(t.Id, t.Date, t.PlayerId, t.Player, t.From, t.To, t.Fee)).ToList();
+    }
+
+    // ---- the club ----
+
+    BoardView BoardOf(Row c)
+    {
+        var squads = Squads(c.CompetitionId, c.Date);
+        var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, squads.Count);
+        var position = Table().FirstOrDefault(r => r.Yours && r.Played > 0)?.Position;
+        // what the board asked for, as it asked for it. This used to be Board.Expectation of the
+        // squad as it stands today, which meant signing a player could make your own objective
+        // harder and the target shown all season was not the one you were judged against
+        // (docs/objectives.md).
+        var objectives = Objectives();
+        var league = objectives.FirstOrDefault(o => o.Kind == ObjectiveKinds.League
+                                                    && o.Outcome != ObjectiveOutcomes.Superseded);
+        var (target, text) = league != null
+            ? ((int)league.Target, league.Text)
+            : Board.Expectation(rank, squads.Count);
+        return new BoardView((int)c.BoardConfidence, Board.Mood((int)c.BoardConfidence), text, target, position, rank,
+                             squads.Count, objectives);
+    }
+
+    /// <summary>The club you are running, or none at all while you are between jobs.</summary>
+    public ClubView? Club()
+    {
+        var c = Require();
+        if (MyClub(c) is not { } club) return null;
+        var names = _conn.QuerySingle<(string Name, string? Nation, string? Competition)>("""
+            SELECT cl.name, n.name, co.name FROM club cl LEFT JOIN nation n ON n.id = cl.nation_id LEFT JOIN competition co ON co.id = cl.competition_id
+            WHERE cl.id = @id
+            """, new { id = club });
+        return new ClubView(club, names.Name, names.Nation, names.Competition, Finance(club), BoardOf(c), Squad(club, c.Date).Count);
+    }
+
+    // ---- the manager ----
+
+    public ManagerView Manager()
+    {
+        var c = Require();
+        var seasons = _conn.Rows<(long Season, string Club, string Competition, long Position, long Points, long Confidence)>("""
+            SELECT s.season, cl.name, co.name, s.position, s.points, s.board_confidence FROM career_season s
+            JOIN club cl ON cl.id = s.club_id JOIN competition co ON co.id = s.competition_id ORDER BY s.season DESC
+            """).Select(s => new SeasonRow(SeasonCalendar.Label((int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points, (int)s.Confidence)).ToList();
+        // a manager's record is his spells', not his clubs': the matches a club played before he
+        // came, or after he left, are not his
+        var spells = Jobs().Spells;
+        var played = spells.Sum(s => s.Record.Played);
+        var won = spells.Sum(s => s.Record.Won);
+        var drawn = spells.Sum(s => s.Record.Drawn);
+        return new ManagerView(c.ManagerName, (int)c.Reputation, ClubName(c.ClubId), c.StartedAt,
+            spells.FirstOrDefault()?.Started ?? c.StartedAt, seasons,
+            played, won, drawn, played - won - drawn, Managing(c), spells,
+            ReputationHistory(), Managing(c) ? ReputationOf(c.ClubId) : 0, CeilingFor(c));
+    }
+}

@@ -1,0 +1,49 @@
+{
+  "country": 74,
+  "name": "Mauritania",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
+    "Super D1 2026/27 (14): missing AF Nouakchott, ASC Armée (Tidjikja, promoted) and ASC Kédia (Zouérate, promoted). 'FC N'Zidane' = FC Nzidane, 'AS Pompier' = AS Pompiers, 'ASC Police Nouakchott' = ASCC Police.",
+    "Relegated after 2025/26 but still in the database's Super D1: FC Ksar and FC Inter de Nouakchott.",
+    "Second division isn't in the database: skipped.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: most Super D1 clubs."
+  ],
+  "leagues": [
+    {
+      "league": "Mauritanian Super D1",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_Mauritanie_de_football_2026-2027"
+      ],
+      "missing_clubs": [
+        {
+          "name": "AF Nouakchott",
+          "short_name": "AF Nouakchott",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Mauritanie_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "ASC Armée",
+          "short_name": "ASC Armée",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Mauritanie_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "ASC Kédia",
+          "short_name": "Kédia",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Mauritanie_de_football_2026-2027"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

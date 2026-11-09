@@ -1,0 +1,701 @@
+using System.Globalization;
+using FootballLifeModing.Domain.Structures;
+using Dapper;
+using FootballLifeModing.Domain.Model;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+using Microsoft.Data.Sqlite;
+
+namespace FootballLifeModing.Engine;
+
+// Squads as the engine sees them, matches with every player's part in them, the table and the stats.
+public sealed partial class CareerGame
+{
+    static readonly string PositionColumns = string.Join(", ", Schemas.Positions.Select(p => "p." + Schemas.PositionColumn(p)));
+    static readonly string AbilityColumns = string.Join(", ", Schemas.Abilities.Select(a => "p." + Schemas.ColumnOf(a)));
+    const int BenchSize = 9;
+
+    static readonly string[][] InjuryNames =
+    [
+        ["Bruised thigh", "Ankle knock", "Back spasm", "Calf tightness"],
+        ["Hamstring strain", "Groin strain", "Ankle sprain", "Calf strain"],
+        ["Knee ligament damage", "Broken foot", "Torn hamstring", "Ankle ligament tear"],
+    ];
+
+    /// <summary>Every club of a league with its players, ages counted at <paramref name="at"/>.</summary>
+    internal Dictionary<long, List<SquadPlayer>> Squads(long competitionId, DateOnly at)
+    {
+        var squads = _conn.Rows<long>("SELECT id FROM club WHERE competition_id = @competitionId", new { competitionId })
+            .ToDictionary(id => id, _ => new List<SquadPlayer>());
+        foreach (var p in Players("c.competition_id = @competitionId", new { competitionId }, at))
+            squads[p.ClubId].Add(p);
+        return squads.Where(s => s.Value.Count > 0).ToDictionary();
+    }
+
+    internal List<SquadPlayer> Squad(long clubId, DateOnly at) => Players("p.club_id = @clubId", new { clubId }, at);
+
+    List<SquadPlayer> Players(string where, object args, DateOnly at)
+    {
+        var today = Iso(at);
+        using var r = _conn.ExecuteReader($"""
+            SELECT p.id, p.name, p.club_id, p.registered_position, p.level, p.birth_date, p.finishing,
+                   p.injury_resistance, p.aggression, p.stamina, coalesce(s.fitness, 100), coalesce(s.form, 6.5),
+                   s.injured_until, coalesce(s.banned, 0), coalesce(s.morale, {Sim.Morale.Settled}), {PositionColumns}, {AbilityColumns}
+            FROM player p JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id WHERE {where}
+            """, args);
+        var list = new List<SquadPlayer>();
+        while (r.Read())
+        {
+            var ratings = new int[Schemas.Positions.Length];
+            for (var i = 0; i < ratings.Length; i++) ratings[i] = r.GetInt32(15 + i);
+            var injured = !r.IsDBNull(12) && string.CompareOrdinal(r.GetString(12), today) > 0;
+            var abilities = new int[Schemas.Abilities.Length];
+            var first = 15 + ratings.Length;
+            for (var i = 0; i < abilities.Length; i++) abilities[i] = r.IsDBNull(first + i) ? 0 : r.GetInt32(first + i);
+            list.Add(new SquadPlayer(r.GetInt64(0), r.GetString(1), r.GetInt64(2), r.GetInt32(3), r.GetInt32(4),
+                PlayerItem.AgeAt(r.GetString(5), at), r.GetInt32(6), ratings, r.GetInt32(7), r.GetInt32(8), r.GetInt32(9),
+                r.GetDouble(10), r.GetDouble(11), !injured && r.GetInt64(13) == 0,
+                // a player with no abilities recorded plays as a typical one of his position and level
+                abilities.All(a => a >= 40) ? PlayerAbilities.From(abilities) : null, r.GetDouble(14)));
+        }
+        return list;
+    }
+
+    /// <summary>An AI club's XI: its best fit players in a formation that depends on the club (so the league isn't all 4-3-3).</summary>
+    static Lineup BestXi(long clubId, IReadOnlyList<SquadPlayer> squad) =>
+        Selection.BestEleven(Formations.All[(int)(clubId % 3)], squad.Where(p => p.Available).ToList());
+
+    /// <summary>
+    /// The club's XI for a match: yours as you picked it (with anybody injured or banned replaced
+    /// by the best player left), any other club's best fit XI, which rotates as players tire.
+    /// </summary>
+    Lineup LineupOf(long clubId, IReadOnlyList<SquadPlayer> squad)
+    {
+        var c = Require();
+        if (clubId != MyClub(c)) return BestXi(clubId, squad);
+        var available = squad.Where(p => p.Available).ToList();
+        var saved = SavedLineup();
+        return saved.Count == 0 ? Selection.BestEleven(Formations.ByName(c.Formation), available) : Selection.Restore(Formations.ByName(c.Formation), saved, available);
+    }
+
+    /// <summary>The XI and the best of the rest on the bench.</summary>
+    Side SideOf(long clubId, IReadOnlyList<SquadPlayer> squad)
+    {
+        var xi = LineupOf(clubId, squad);
+        var inXi = xi.Filled.Select(x => x.Player.Id).ToHashSet();
+        var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
+        // a keeper on the bench, then the best of the rest
+        var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
+        return new Side(xi, bench, clubId == MyClub(Require()) ? MyPlan() : TeamPlan.Ai(clubId));
+    }
+
+    List<long?> SavedLineup()
+    {
+        var rows = _conn.Rows<(long Slot, long Player)>("SELECT slot, player_id FROM career_lineup ORDER BY slot");
+        var list = new List<long?>(new long?[11]);
+        foreach (var (slot, player) in rows) if (slot is >= 0 and < 11) list[(int)slot] = player;
+        return rows.Count == 0 ? [] : list;
+    }
+
+    /// <summary>1 = the strongest XI in the league.</summary>
+    static Dictionary<long, int> StrengthRanks(Dictionary<long, List<SquadPlayer>> squads) =>
+        squads.Select(s => (Club: s.Key, Strength: BestXi(s.Key, s.Value).Strength))
+            .OrderByDescending(x => x.Strength).Select((x, i) => (x.Club, Rank: i + 1)).ToDictionary(x => x.Club, x => x.Rank);
+
+    Random RngFor(long fixtureId) => Seeded.Rng(Require().Seed, 1, fixtureId);
+
+    /// <summary>Plays every unplayed match of a day, but yours.</summary>
+    int PlayDay(DateOnly day, long yourClub)
+    {
+        var c = Require();
+        var fixtures = _conn.Rows<(long Id, long Home, long Away)>("""
+            SELECT id, home_club_id, away_club_id FROM fixture
+            WHERE date = @day AND competition_id = @competition AND home_goals IS NULL
+              AND home_club_id <> @yourClub AND away_club_id <> @yourClub
+            """, new { day = Iso(day), yourClub, competition = c.CompetitionId });
+        if (fixtures.Count == 0) return 0;
+        var squads = Squads(c.CompetitionId, day);
+        // a stage can be played with clubs borrowed from another league — Moldova's Liga 1 holds
+        // the Super Liga's bottom two in its promotion group — and those belong to a competition
+        // of their own, so your league's squads don't hold them. Without this they take the field
+        // with nobody and lose by twenty.
+        foreach (var club in fixtures.SelectMany(f => new[] { f.Home, f.Away }).Distinct().Where(club => !squads.ContainsKey(club)))
+            squads[club] = Squad(club, day);
+        // every match is played first, then the whole matchday is written in one transaction
+        var results = fixtures.Select(f => (f.Id, f.Home, f.Away, Result: MatchSim.Play(
+            SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []), RngFor(f.Id)))).ToList();
+        Save(results.Select(r => new Played(r.Id, r.Home, r.Away, r.Result, "sim")).ToList(), squads, day, c.Seed);
+        return fixtures.Count;
+    }
+
+    /// <summary>A played match on its way into the career: which fixture, its two clubs, what happened, and who played it.</summary>
+    internal sealed record Played(long FixtureId, long Home, long Away, SimResult Result, string PlayedBy);
+
+    /// <summary>
+    /// A played match: the score, every player's line, the events, and what it does to the
+    /// players: fitness, form, cards and bans, injuries; and the gate money.
+    /// </summary>
+    /// <param name="outer">The caller's transaction (a whole matchday); the match commits on its own when null.</param>
+    void Save(long fixtureId, long home, long away, SimResult result, string playedBy, Dictionary<long, List<SquadPlayer>> squads, DateOnly day,
+              long seed, SqliteTransaction? outer = null) =>
+        Save([new Played(fixtureId, home, away, result, playedBy)], squads, day, seed, outer);
+
+    /// <summary>
+    /// A day's matches kept at once. Each statement runs once over the rows of every match (Dapper
+    /// runs it on one prepared command), so a world matchday of a thousand matches is a dozen
+    /// statements, not a dozen per match. A club plays once a day, so its bans are served before
+    /// any of the day's new ones start, as they would be match by match.
+    /// </summary>
+    void Save(IReadOnlyList<Played> matches, Dictionary<long, List<SquadPlayer>> squads, DateOnly day, long seed, SqliteTransaction? outer = null)
+    {
+        if (matches.Count == 0) return;
+        // what every club's physio is worth, read before the transaction opens (CareerGame.Staff)
+        WarmStaff();
+        using var own = outer == null ? _conn.BeginTransaction() : null;
+        var tx = outer ?? own!;
+        static int? Pens(SimResult r, bool home) => r.HomePens == 0 && r.AwayPens == 0 ? null : home ? r.HomePens : r.AwayPens;
+        _conn.Execute("""
+            UPDATE fixture SET home_goals = @h, away_goals = @a, played_by = @playedBy,
+                               pens_home = @ph, pens_away = @pa
+            WHERE id = @fixtureId
+            """, matches.Select(m => new { h = m.Result.HomeGoals, a = m.Result.AwayGoals, playedBy = m.PlayedBy, fixtureId = m.FixtureId,
+                                            ph = Pens(m.Result, true), pa = Pens(m.Result, false) }), tx);
+        var ids = matches.Select(m => m.FixtureId).ToList();
+        foreach (var table in new[] { "fixture_goal", "player_match", "match_event" })
+            _conn.Execute($"DELETE FROM {table} WHERE fixture_id IN @ids", new { ids }, tx);
+        _conn.Execute("INSERT INTO fixture_goal (fixture_id, minute, club_id, player_id, assist_id) VALUES (@fixtureId, @Minute, @club, @Scorer, @Assist)",
+            matches.SelectMany(m => m.Result.Goals.Select(g => new { fixtureId = m.FixtureId, g.Minute, club = g.Home ? m.Home : m.Away, g.Scorer, g.Assist })), tx);
+        _conn.Execute("""
+            INSERT INTO player_match (fixture_id, player_id, club_id, position, started, minute_on, minute_off, goals, assists, yellow, red, injured, rating)
+            VALUES (@fixtureId, @PlayerId, @club, @Position, @Started, @MinuteOn, @MinuteOff, @Goals, @Assists, @Yellow, @Red, @injured, @Rating)
+            """, matches.SelectMany(m => m.Result.Players.Select(p => new { fixtureId = m.FixtureId, p.PlayerId, club = p.Home ? m.Home : m.Away, p.Position,
+                p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red, injured = p.InjuryDays > 0, p.Rating })), tx);
+        _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
+            matches.SelectMany(m => m.Result.Events.Select(e => new { fixtureId = m.FixtureId, e.Minute, e.Kind, club = e.Home ? m.Home : m.Away, e.PlayerId, e.OtherId })), tx);
+
+        // a ban is served by missing a match of the club's; the new ones start after this one
+        // (the few banned players are looked up and matched here: a statement over thousands of ids is slow)
+        var played = matches.SelectMany(m => m.Result.Players.Select(p => p.PlayerId)).ToHashSet();
+        var clubs = matches.SelectMany(m => new[] { m.Home, m.Away }).ToHashSet();
+        var served = _conn.Rows<(long Id, long Club)>("""
+                SELECT s.player_id, p.club_id FROM player_state s JOIN player p ON p.id = s.player_id WHERE s.banned > 0 AND p.club_id IS NOT NULL
+                """, transaction: tx)
+            .Where(b => clubs.Contains(b.Club) && !played.Contains(b.Id)).Select(b => new { id = b.Id }).ToList();
+        _conn.Execute("UPDATE player_state SET banned = banned - 1 WHERE player_id = @id AND banned > 0", served, tx);
+        // every player's state in three batched statements
+        var stamina = new Dictionary<long, int>();
+        foreach (var club in clubs)
+            foreach (var p in squads.GetValueOrDefault(club) ?? []) stamina[p.Id] = p.Stamina;
+        var changes = matches.SelectMany(m =>
+        {
+            var injuryRng = Seeded.Rng(seed, 11, m.FixtureId);
+            return m.Result.Players.Select(p =>
+            {
+                var injury = p.InjuryDays > 0 ? InjuryNames[p.InjuryDays <= 10 ? 0 : p.InjuryDays <= 30 ? 1 : 2][injuryRng.Next(4)] : null;
+                // a club's physio is what decides how long he is out (docs/training-and-staff.md)
+                var days = p.InjuryDays > 0 ? TrainingRules.Treated(p.InjuryDays, StaffAt(p.Home ? m.Home : m.Away)) : 0;
+                return new
+                {
+                    id = p.PlayerId, drain = MatchSim.Drain(p.Minutes, stamina.GetValueOrDefault(p.PlayerId, 70)), rating = p.Rating,
+                    yellow = p.Red > 0 ? 0 : p.Yellow, red = p.Red, injury, until = injury == null ? null : Iso(day.AddDays(days)),
+                    limit = MatchSim.YellowsForBan,
+                };
+            }).ToList();
+        }).ToList();
+        _conn.Execute("INSERT INTO player_state (player_id) VALUES (@id) ON CONFLICT(player_id) DO NOTHING", changes, tx);
+        _conn.Execute("""
+            UPDATE player_state SET
+                fitness = max(20, fitness - @drain),
+                form = round(0.75 * form + 0.25 * @rating, 2),
+                yellows = yellows + @yellow,
+                banned = banned + @red,
+                injury = coalesce(@injury, injury),
+                injured_until = coalesce(@until, injured_until)
+            WHERE player_id = @id
+            """, changes, tx);
+        _conn.Execute("UPDATE player_state SET banned = banned + 1, yellows = yellows - @limit WHERE player_id = @id AND yellows >= @limit",
+            changes.Where(x => x.yellow > 0), tx);
+        PayMatchday(matches, tx);
+        _conn.Execute("""
+            INSERT INTO match_stats (fixture_id, home_possession, home_shots, away_shots, home_on_target, away_on_target,
+                                     home_corners, away_corners, home_fouls, away_fouls, home_xg, away_xg)
+            VALUES (@fixtureId, @HomePossession, @HomeShots, @AwayShots, @HomeOnTarget, @AwayOnTarget, @HomeCorners, @AwayCorners,
+                    @HomeFouls, @AwayFouls, @HomeXg, @AwayXg)
+            ON CONFLICT(fixture_id) DO UPDATE SET home_possession = excluded.home_possession, home_shots = excluded.home_shots,
+                away_shots = excluded.away_shots, home_on_target = excluded.home_on_target, away_on_target = excluded.away_on_target,
+                home_corners = excluded.home_corners, away_corners = excluded.away_corners, home_fouls = excluded.home_fouls,
+                away_fouls = excluded.away_fouls, home_xg = excluded.home_xg, away_xg = excluded.away_xg
+            """, matches.Where(m => m.Result.Stats != null).Select(m => new { fixtureId = m.FixtureId, m.Result.Stats!.HomePossession,
+                m.Result.Stats.HomeShots, m.Result.Stats.AwayShots, m.Result.Stats.HomeOnTarget, m.Result.Stats.AwayOnTarget, m.Result.Stats.HomeCorners,
+                m.Result.Stats.AwayCorners, m.Result.Stats.HomeFouls, m.Result.Stats.AwayFouls, m.Result.Stats.HomeXg, m.Result.Stats.AwayXg }), tx);
+        own?.Commit();
+    }
+
+    /// <summary>Your match today, simulated.</summary>
+    public MatchView Simulate(long fixtureId)
+    {
+        var (c, f, squads) = YourMatch(fixtureId);
+        var result = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
+            RngFor(fixtureId), rules: RulesFor(fixtureId));
+        return Finish(c, fixtureId, f, result, "sim", squads);
+    }
+
+    /// <summary>The score of your match as played in FL26, with no detail: the sim fills in who played and scored, to fit it.</summary>
+    public MatchView EnterResult(long fixtureId, int homeGoals, int awayGoals) =>
+        ApplyResult(fixtureId, new GameResult(homeGoals, awayGoals));
+
+    /// <summary>
+    /// Your match as FL26 reports it (the game link's result file, in our ids). Whatever detail
+    /// it has is kept; whatever it lacks comes from the sim, fitted to the score.
+    /// </summary>
+    public MatchView ApplyResult(long fixtureId, GameResult game)
+    {
+        if (game.HomeGoals is < 0 or > 30 || game.AwayGoals is < 0 or > 30) throw new ArgumentException("a score is between 0 and 30");
+        var (c, f, squads) = YourMatch(fixtureId);
+        var rng = RngFor(fixtureId);
+        var rules = RulesFor(fixtureId);
+        var fitted = MatchSim.Play(SideOf(f.Home, squads.GetValueOrDefault(f.Home) ?? []), SideOf(f.Away, squads.GetValueOrDefault(f.Away) ?? []),
+            rng, (game.HomeGoals, game.AwayGoals), rules);
+        var result = game.Players is { Count: > 0 } ? FromGame(game, f, squads, rng, fitted) : fitted;
+        // the game's own shoot-out, if it took one, stands over the one the sim took
+        if (game.PkHome is { } pkHome && game.PkAway is { } pkAway && pkHome != pkAway)
+            result = result with { HomePens = pkHome, AwayPens = pkAway };
+        return Finish(c, fixtureId, f, result, game.Players is { Count: > 0 } ? "fl26-detail" : "fl26", squads);
+    }
+
+    MatchView Finish(Row c, long fixtureId, (long Home, long Away) f, SimResult result, string playedBy, Dictionary<long, List<SquadPlayer>> squads)
+    {
+        Save(fixtureId, f.Home, f.Away, result, playedBy, squads, c.Date, c.Seed);
+        SettleCupTie(fixtureId);
+        SettleContinentalMatch(fixtureId);
+        // a country's match is kept against its players too: a cap each, and what it took out of
+        // them, exactly as the world does for every other country's (CareerGame.Caps)
+        if (c.NationClubId is { } team && (f.Home == team || f.Away == team))
+            SaveInternationals([new PlayedInternational(f.Home, f.Away, result, "international", null)], squads, c.Date, c.Seed);
+        AfterYourMatch(c, f.Home, f.Away, result, squads);
+        // your own last match of the season is the one that finishes your league, and it is
+        // played here rather than on a day of the world's: its season ends now
+        if (_conn.ExecuteScalar<string?>("SELECT date FROM fixture WHERE id = @fixtureId", new { fixtureId }) is { } played)
+            RecordLeaguesFinishedOn(DateOnly.Parse(played), c.SeasonYear);
+        return Match(fixtureId);
+    }
+
+    /// <summary>FL26's player lines and events as the career stores them; a missing rating is the fitted sim's, or 6.5.</summary>
+    static SimResult FromGame(GameResult game, (long Home, long Away) f, Dictionary<long, List<SquadPlayer>> squads, Random rng, SimResult fitted)
+    {
+        var known = squads.Values.SelectMany(s => s).ToDictionary(p => p.Id);
+        var simRating = fitted.Players.ToDictionary(p => p.PlayerId, p => p.Rating);
+        var players = game.Players!.Select(p => new SimPlayer(p.PlayerId, p.ClubId == f.Home,
+            known.TryGetValue(p.PlayerId, out var k) ? k.Position : Positions.CMF, p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists,
+            p.Yellow, p.Red, p.Injured ? rng.Next(5, 30) : 0, p.Rating ?? simRating.GetValueOrDefault(p.PlayerId, 6.5))).ToList();
+        var events = (game.Events ?? []).ToList();
+        var goals = events.Where(e => e.Type is "goal" or "penalty" or "own_goal")
+            .Select(e => new SimGoal(e.Minute, e.ClubId == f.Home, e.Type == "own_goal" ? null : e.PlayerId, e.AssistId)).ToList();
+        // no goal events: the players' goal counts, at the fitted sim's minutes
+        if (goals.Count == 0)
+            goals = players.SelectMany(p => Enumerable.Repeat(p, p.Goals))
+                .Select((p, i) => new SimGoal(fitted.Goals.ElementAtOrDefault(i)?.Minute ?? rng.Next(1, 91), p.Home, p.PlayerId, null)).OrderBy(g => g.Minute).ToList();
+        var simEvents = events.Where(e => e.Type is "yellow" or "red" or "injury" or "sub")
+            .Select(e => new SimEvent(e.Minute, e.Type, e.ClubId == f.Home, e.Type == "sub" ? e.PlayerOn ?? 0 : e.PlayerId ?? 0, e.Type == "sub" ? e.PlayerOff : null))
+            .Where(e => e.PlayerId != 0).ToList();
+        // the shoot-out the fitted sim took (or the game's own, put in by the caller) isn't in the game's lines
+        return new SimResult(game.HomeGoals, game.AwayGoals, goals, players, simEvents,
+                             HomePens: fitted.HomePens, AwayPens: fitted.AwayPens);
+    }
+
+    (Row Career, (long Home, long Away) Fixture, Dictionary<long, List<SquadPlayer>> Squads) YourMatch(long fixtureId)
+    {
+        var c = Require();
+        var f = _conn.Rows<(long Home, long Away, string Date, long? Goals)>(
+            "SELECT home_club_id, away_club_id, date, home_goals FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
+        if (f.Date == null) throw new KeyNotFoundException($"no fixture {fixtureId}");
+        var mine = new[] { MyClub(c) ?? 0, c.NationClubId ?? 0 };
+        if (!mine.Contains(f.Home) && !mine.Contains(f.Away)) throw new InvalidOperationException("that isn't your match");
+        if (f.Goals != null) throw new InvalidOperationException("that match has been played");
+        if (string.CompareOrdinal(f.Date, c.GameDate) > 0) throw new InvalidOperationException($"that match is on {f.Date}; continue until then");
+        var squads = Squads(c.CompetitionId, c.Date);
+        // a cup tie brings a club from another division, which your league's squads don't hold;
+        // a country brings no club at all — its side is the players its window called up
+        var countries = NationsAmong([f.Home, f.Away]).ToHashSet();
+        foreach (var club in new[] { f.Home, f.Away }.Where(club => !squads.ContainsKey(club)))
+            squads[club] = countries.Contains(club) ? NationalSquadOn(club, c.Date) : Squad(club, c.Date);
+        return (c, (f.Home, f.Away), squads);
+    }
+
+    /// <summary>Your match's consequences: the board, and messages about the result, injuries and bans.</summary>
+    void AfterYourMatch(Row c, long home, long away, SimResult result, Dictionary<long, List<SquadPlayer>> squads)
+    {
+        // a match of your country's is not your club's board's business
+        if (home != c.ClubId && away != c.ClubId) return;
+        var (hg, ag) = (result.HomeGoals, result.AwayGoals);
+        var yours = home == c.ClubId ? hg : ag;
+        var theirs = home == c.ClubId ? ag : hg;
+        var points = yours > theirs ? 3 : yours == theirs ? 1 : 0;
+        var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, squads.Count);
+        var confidence = Board.AfterMatch((int)c.BoardConfidence, points, rank, squads.Count);
+        _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
+        var opponent = ClubName(home == c.ClubId ? away : home);
+        var word = points == 3 ? "Win" : points == 1 ? "Draw" : "Defeat";
+        var mine = result.Players.Where(p => p.Home == (home == c.ClubId)).ToList();
+        var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
+        var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
+        Send(c.Date, "match", $"{word}: {ClubName(home)} {hg}–{ag} {ClubName(away)}",
+            $"{(points == 3 ? "A good day" : points == 1 ? "A point" : "A day to forget")} against {opponent}." +
+            (best != null ? $" Your best player: {names.GetValueOrDefault(best.PlayerId, "?")} ({best.Rating:0.0})." : "") +
+            $" Board confidence is now {confidence} ({Board.Mood(confidence)}).");
+        if (confidence < Board.WarningBelow && c.BoardConfidence >= Board.WarningBelow)
+            Send(c.Date, "board", "The board is losing patience", "Results have to improve, or the board will look for a new manager.",
+                 importance: Importance.Alert);
+
+        var state = _conn.Rows<(long Id, string? Injury, string? Until, long Banned)>(
+            "SELECT player_id, injury, injured_until, banned FROM player_state WHERE player_id IN @ids", new { ids = mine.Select(p => p.PlayerId).ToList() })
+            .ToDictionary(s => s.Id);
+        foreach (var p in mine.Where(p => p.InjuryDays > 0))
+            if (state.TryGetValue(p.PlayerId, out var s))
+                Send(c.Date, "medical", $"{names.GetValueOrDefault(p.PlayerId, "A player")} injured",
+                    $"{names.GetValueOrDefault(p.PlayerId, "He")} has a {s.Injury?.ToLowerInvariant()} and is out until {s.Until}.", "player", p.PlayerId);
+        foreach (var s in state.Values.Where(s => s.Banned > 0))
+            Send(c.Date, "medical", $"{names.GetValueOrDefault(s.Id, "A player")} is banned",
+                $"{names.GetValueOrDefault(s.Id, "He")} misses the next {(s.Banned == 1 ? "match" : $"{s.Banned} matches")}.", "player", s.Id);
+    }
+
+    /// <summary>A new day: everybody recovers a little, and injuries that are over end.</summary>
+    void Recover(DateOnly d)
+    {
+        var c = Require();
+        var back = _conn.Rows<(long Id, string Name)>("""
+            SELECT s.player_id, p.name FROM player_state s JOIN player p ON p.id = s.player_id
+            WHERE s.injured_until IS NOT NULL AND s.injured_until <= @d AND p.club_id = @club
+            """, new { d = Iso(d), club = MyClub(c) });
+        _conn.Execute("""
+            UPDATE player_state SET fitness = min(100, fitness + @recovery);
+            UPDATE player_state SET injury = NULL, injured_until = NULL WHERE injured_until IS NOT NULL AND injured_until <= @d;
+            """, new { recovery = MatchSim.Recovery, d = Iso(d) });
+        // and your own players get back what your fitness coach and the week's work are worth,
+        // which is the world's figure above corrected to theirs (docs/training-and-staff.md)
+        if (Managing(c))
+        {
+            var (_, intensity) = Plan();
+            var mine = TrainingRules.Recovery(StaffAt(AtWork(c)), intensity) - MatchSim.Recovery;
+            if (Math.Abs(mine) > 0.01)
+                _conn.Execute("""
+                    UPDATE player_state SET fitness = max(20, min(100, fitness + @mine))
+                    WHERE player_id IN (SELECT id FROM player WHERE club_id = @club)
+                    """, new { mine, club = AtWork(c) });
+        }
+        if (back.Count > 0)
+            Send(d, "medical", "Back from injury", $"Fit again: {string.Join(", ", back.Select(b => b.Name))}.");
+    }
+
+    // ---- reading matches ----
+
+    /// <param name="competitionId">The league the fixtures belong to; your own when not given.</param>
+    public List<FixtureView> Fixtures(long? clubId = null, int? round = null, long? competitionId = null, int? season = null)
+    {
+        var c = Require();
+        return _conn.Rows<FixtureRow>("""
+            SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away,
+                   f.home_goals AS HomeGoals, f.away_goals AS AwayGoals, f.played_by AS PlayedBy,
+                   f.competition_id AS CompetitionId, comp.name AS Competition, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
+                   f.pens_home AS PensHome, f.pens_away AS PensAway
+            FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
+                           LEFT JOIN competition comp ON comp.id = f.competition_id
+            WHERE f.season = @s AND f.competition_id IS NOT NULL
+              AND (@competition IS NULL OR f.competition_id = @competition)
+              AND (@clubId IS NULL OR f.home_club_id = @clubId OR f.away_club_id = @clubId) AND (@round IS NULL OR f.round = @round)
+            ORDER BY f.date, f.id
+            """, new
+            {
+                s = season ?? (int)c.Season, clubId, round,
+                // a club's own matches are all of them, whichever league's competition they belong
+                // to: Moldova's second phase is a group the division above owns, and a Liga 1 club
+                // playing in it would otherwise see nothing on its calendar for half a season
+                // while the matches were played for it. Without a club to go by, it is the
+                // league's own fixtures that are wanted.
+                competition = competitionId ?? (clubId == null ? c.CompetitionId : (long?)null),
+            })
+            .Select(f => f.View(MyClub(c))).ToList();
+    }
+
+    /// <summary>
+    /// What a cup fixture is called on the screens: the cup or the European competition it
+    /// belongs to, and the round or stage of it. The <c>cup</c> column holds either kind's id.
+    /// </summary>
+    FixtureView CupMatch(FixtureView f, string cupId, string? roundId, long? leg)
+    {
+        if (AllCups().FirstOrDefault(w => w.Cup.Id == cupId)?.Cup is { } cup)
+        {
+            var round = cup.Rounds.FirstOrDefault(r => r.Id == roundId);
+            var name = round?.Name ?? roundId;
+            return f with
+            {
+                Competition = cup.Name,
+                Stage = round is { Legs: 2 } && leg != null ? $"{name}, {(leg == 1 ? "first" : "second")} leg" : name,
+            };
+        }
+        var european = ContinentalCompetitions().FirstOrDefault(x => x.Competition.Id == cupId).Competition;
+        if (european == null) return f;
+        return f with
+        {
+            Competition = european.Name,
+            Kind = WorldCalendar.Continental,
+            Stage = european.Stages.FirstOrDefault(s => s.Id == roundId)?.Name ?? roundId,
+        };
+    }
+
+    /// <summary>
+    /// The next match a club has to play, whatever competition it belongs to: the one the career
+    /// is waiting on when Continue stops.
+    /// </summary>
+    public long? NextToPlay(long clubId) => NextToPlay([clubId]);
+
+    /// <summary>The same, for every side that is yours: your club and the country you manage.</summary>
+    public long? NextToPlay(IReadOnlyList<long> sides)
+    {
+        var c = Require();
+        if (sides.Count == 0) return null;
+        return _conn.ExecuteScalar<long?>("""
+            SELECT id FROM fixture WHERE season = @s AND home_goals IS NULL
+              AND (home_club_id IN @sides OR away_club_id IN @sides)
+            ORDER BY date, id LIMIT 1
+            """, new { s = c.Season, sides });
+    }
+
+    /// <summary>
+    /// A club's cup ties and European nights that are matches of its own — the ones you play
+    /// rather than watch. They are rows of <c>fixture</c>, so they have a report behind them.
+    /// </summary>
+    public List<FixtureView> YourCupFixtures(long clubId)
+    {
+        var c = Require();
+        return _conn.Rows<CupMatchRow>("""
+            SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home,
+                   f.away_club_id AS AwayId, a.name AS Away, f.home_goals AS HomeGoals, f.away_goals AS AwayGoals,
+                   f.played_by AS PlayedBy, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
+                   f.pens_home AS PensHome, f.pens_away AS PensAway
+            FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
+            WHERE f.season = @s AND f.cup IS NOT NULL AND (f.home_club_id = @clubId OR f.away_club_id = @clubId)
+            ORDER BY f.date, f.id
+            """, new { s = c.Season, clubId })
+            .Select(f => CupMatch(
+                new FixtureView(f.Id, (int)f.Round, f.Date, f.HomeId, f.Home, f.AwayId, f.Away,
+                    (int?)f.HomeGoals, (int?)f.AwayGoals, f.PlayedBy, true, null, f.Cup, WorldCalendar.Cup, null,
+                    CupBadge.Kind, CupBadge.IdOf(f.Cup), (int?)f.PensHome, (int?)f.PensAway),
+                f.Cup, f.CupRound, f.Leg))
+            .ToList();
+    }
+
+    sealed record CupMatchRow(long Id, long Round, string Date, long HomeId, string Home, long AwayId, string Away,
+                              long? HomeGoals, long? AwayGoals, string? PlayedBy, string Cup, string CupRound, long? Leg,
+                              long? PensHome = null, long? PensAway = null);
+
+    sealed record FixtureRow(long Id, long Round, string Date, long HomeId, string Home, long AwayId, string Away, long? HomeGoals, long? AwayGoals,
+                             string? PlayedBy, long? CompetitionId = null, string? Competition = null,
+                             string? Cup = null, string? CupRound = null, long? Leg = null,
+                             long? PensHome = null, long? PensAway = null)
+    {
+        public FixtureView View(long? yours) => new(Id, (int)Round, Date, HomeId, Home, AwayId, Away, (int?)HomeGoals, (int?)AwayGoals, PlayedBy,
+            HomeId == yours || AwayId == yours, CompetitionId, Competition, Cup == null ? "league" : WorldCalendar.Cup, null,
+            Cup == null ? CompetitionId == null ? null : "competitions" : CupBadge.Kind,
+            Cup == null ? CompetitionId : CupBadge.IdOf(Cup), (int?)PensHome, (int?)PensAway);
+    }
+
+    // SQLite gives every whole number back as a long, so the row is read as longs and narrowed here
+    sealed record MatchStatsRow(double HomePossession, long HomeShots, long AwayShots, long HomeOnTarget, long AwayOnTarget,
+                                long HomeCorners, long AwayCorners, long HomeFouls, long AwayFouls, double HomeXg, double AwayXg)
+    {
+        public MatchStatsView View() => new(HomePossession, (int)HomeShots, (int)AwayShots, (int)HomeOnTarget, (int)AwayOnTarget,
+            (int)HomeCorners, (int)AwayCorners, (int)HomeFouls, (int)AwayFouls, HomeXg, AwayXg);
+    }
+
+    sealed record LineRow(long PlayerId, string Name, long ClubId, long Position, long Started, long MinuteOn, long MinuteOff, long Goals,
+                          long Assists, long Yellow, long Red, long Injured, double? Rating);
+
+    public MatchView Match(long fixtureId)
+    {
+        var c = Require();
+        var f = _conn.Rows<FixtureRow>("""
+            SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away,
+                   f.home_goals AS HomeGoals, f.away_goals AS AwayGoals, f.played_by AS PlayedBy,
+                   f.competition_id AS CompetitionId, comp.name AS Competition, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
+                   f.pens_home AS PensHome, f.pens_away AS PensAway
+            FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
+                           LEFT JOIN competition comp ON comp.id = f.competition_id
+            WHERE f.id = @fixtureId
+            """, new { fixtureId }).FirstOrDefault() ?? throw new KeyNotFoundException($"no fixture {fixtureId}");
+        var named = f.Cup == null ? f.View(MyClub(c)) : CupMatch(f.View(MyClub(c)), f.Cup, f.CupRound, f.Leg);
+        var goals = _conn.Rows<(long Minute, long Club, string? Scorer, string? Assist)>("""
+            SELECT g.minute, g.club_id, s.name, a.name FROM fixture_goal g
+            LEFT JOIN player s ON s.id = g.player_id LEFT JOIN player a ON a.id = g.assist_id
+            WHERE g.fixture_id = @fixtureId ORDER BY g.minute
+            """, new { fixtureId }).Select(g => new GoalView((int)g.Minute, g.Club, g.Scorer, g.Assist)).ToList();
+        var lines = _conn.Rows<LineRow>("""
+            SELECT m.player_id AS PlayerId, p.name AS Name, m.club_id AS ClubId, m.position AS Position, m.started AS Started, m.minute_on AS MinuteOn,
+                   m.minute_off AS MinuteOff, m.goals AS Goals, m.assists AS Assists, m.yellow AS Yellow, m.red AS Red, m.injured AS Injured, m.rating AS Rating
+            FROM player_match m JOIN player p ON p.id = m.player_id WHERE m.fixture_id = @fixtureId ORDER BY m.started DESC, m.minute_on, m.position
+            """, new { fixtureId }).Select(l => new PlayerLineView(l.PlayerId, l.Name, l.ClubId, Positions.Names[l.Position], l.Started != 0, (int)l.MinuteOn,
+                (int)l.MinuteOff, (int)l.Goals, (int)l.Assists, (int)l.Yellow, (int)l.Red, l.Injured != 0, l.Rating)).ToList();
+        var events = _conn.Rows<(long Minute, string Kind, long Club, string Player, string? Other)>("""
+            SELECT e.minute, e.kind, e.club_id, p.name, o.name FROM match_event e JOIN player p ON p.id = e.player_id
+            LEFT JOIN player o ON o.id = e.other_id WHERE e.fixture_id = @fixtureId ORDER BY e.minute
+            """, new { fixtureId }).Select(e => new EventView((int)e.Minute, e.Kind, e.Club, e.Player, e.Other)).ToList();
+        double? hs = null, aws = null;
+        if (f.HomeGoals == null)
+        {
+            // before the match: how the two XIs compare
+            hs = Math.Round(LineupOf(f.HomeId, Squad(f.HomeId, c.Date)).Strength, 1);
+            aws = Math.Round(LineupOf(f.AwayId, Squad(f.AwayId, c.Date)).Strength, 1);
+        }
+        var stats = _conn.Rows<MatchStatsRow>("""
+            SELECT home_possession AS HomePossession, home_shots AS HomeShots, away_shots AS AwayShots, home_on_target AS HomeOnTarget,
+                   away_on_target AS AwayOnTarget, home_corners AS HomeCorners, away_corners AS AwayCorners, home_fouls AS HomeFouls,
+                   away_fouls AS AwayFouls, home_xg AS HomeXg, away_xg AS AwayXg
+            FROM match_stats WHERE fixture_id = @fixtureId
+            """, new { fixtureId }).FirstOrDefault()?.View();
+        return new MatchView(named, goals, hs, aws, lines, events, stats);
+    }
+
+    /// <summary>The league table: points, goal difference, goals scored, then name.</summary>
+    /// <param name="competitionId">The league to count; your own when not given.</param>
+    /// <param name="regularOnly">
+    /// Only the first phase, for a league that splits: the table the split itself is made from.
+    /// Once a league has split, its table is each group's own, best group first, with whatever the
+    /// clubs carried in (CareerGame.Phases).
+    /// </param>
+    /// <param name="phase">
+    /// One tournament of a league played in tournaments (an Apertura, a Clausura): its own table.
+    /// Without it the table is the season's, over every tournament, which is what promotion and
+    /// relegation read.
+    /// </param>
+    /// <param name="season">The season to read, or the one being played when none is given.</param>
+    public List<StandingRow> Table(long? competitionId = null, bool regularOnly = false, string? phase = null, int? season = null)
+    {
+        var c = Current;
+        if (c == null) return [];
+        var competition = competitionId ?? c.CompetitionId;
+        var year = season ?? (int)c.Season;
+        var carry = regularOnly ? [] : CarryOf(competition, year);
+        // one group's own table still counts what its clubs brought into it
+        if (phase != null)
+            carry = carry.Where(k => k.Value.Phase == phase).ToDictionary(k => k.Key, k => k.Value);
+        var rows = new Dictionary<long, (string Club, int P, int W, int D, int L, int GF, int GA, List<char> Form)>();
+        var fixtures = _conn.Rows<(long Home, string HomeName, long Away, string AwayName, long? Hg, long? Ag, string? Phase)>($"""
+            SELECT f.home_club_id, h.name, f.away_club_id, a.name, f.home_goals, f.away_goals, f.phase
+            FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
+            WHERE f.season = @s AND f.competition_id = @competition
+              {(regularOnly ? "AND f.phase IS NULL" : "")} {(phase != null ? "AND f.phase = @phase" : "")}
+            ORDER BY f.date, f.id
+            """, new { s = year, competition, phase });
+        // Once the league has split, a club in a group counts what it carried in plus its group's
+        // matches. A club in no group — one the groups don't reach, or one playing in a group of
+        // the league below — keeps the record the regular phase left it with. The two are counted
+        // a club at a time, because a regular match is one club's history and the other's table.
+        var split = carry.Count > 0;
+        foreach (var f in fixtures)
+        {
+            rows.TryAdd(f.Home, (f.HomeName, 0, 0, 0, 0, 0, 0, []));
+            rows.TryAdd(f.Away, (f.AwayName, 0, 0, 0, 0, 0, 0, []));
+            if (f.Hg is not { } hg || f.Ag is not { } ag) continue;
+            if (Counts(f.Home)) Add(f.Home, (int)hg, (int)ag);
+            if (Counts(f.Away)) Add(f.Away, (int)ag, (int)hg);
+            continue;
+
+            // asked for one group, every match fetched is that group's; over the whole league, a
+            // club counts its group's matches if it is in a group and its first phase's if not
+            bool Counts(long club) => !split || phase != null || carry.ContainsKey(club) == (f.Phase != null);
+        }
+        // a club whose group is in another league's competition still belongs to its own table
+        foreach (var club in carry.Keys.Where(k => !rows.ContainsKey(k)))
+            rows[club] = (ClubName(club), 0, 0, 0, 0, 0, 0, []);
+
+        var counted = rows.Select(r =>
+        {
+            var carried = carry.TryGetValue(r.Key, out var k) ? k : (Phase: (string?)null, Ordinal: 0, Carried: new PhaseRecord(0, 0, 0, 0, 0, 0, 0));
+            var v = r.Value;
+            return (Id: r.Key, v.Club, carried.Phase, carried.Ordinal, v.Form,
+                P: v.P + carried.Carried.Played, W: v.W + carried.Carried.Won, D: v.D + carried.Carried.Drawn,
+                L: v.L + carried.Carried.Lost, GF: v.GF + carried.Carried.GoalsFor, GA: v.GA + carried.Carried.GoalsAgainst,
+                Pts: v.W * 3 + v.D + carried.Carried.Points);
+        });
+        return counted
+            .OrderBy(x => x.Ordinal == 0 ? int.MaxValue : x.Ordinal)
+            .ThenByDescending(x => x.Pts).ThenByDescending(x => x.GF - x.GA).ThenByDescending(x => x.GF)
+            .ThenBy(x => x.Club, StringComparer.OrdinalIgnoreCase)
+            .Select((x, i) => new StandingRow(i + 1, x.Id, x.Club, x.P, x.W, x.D, x.L, x.GF, x.GA, x.Pts,
+                new string(x.Form.TakeLast(5).ToArray()), x.Id == MyClub(c), x.Phase))
+            .ToList();
+
+        void Add(long club, int scored, int conceded)
+        {
+            var r = rows[club];
+            var result = scored > conceded ? 'W' : scored == conceded ? 'D' : 'L';
+            r.Form.Add(result);
+            rows[club] = (r.Club, r.P + 1, r.W + (result == 'W' ? 1 : 0), r.D + (result == 'D' ? 1 : 0), r.L + (result == 'L' ? 1 : 0),
+                r.GF + scored, r.GA + conceded, r.Form);
+        }
+    }
+
+    public List<ScorerRow> Scorers(int limit = 50) =>
+        Leaders(limit: 5000).Where(l => l.Goals > 0 || l.Assists > 0).OrderByDescending(l => l.Goals).ThenByDescending(l => l.Assists).Take(limit)
+            .Select(l => new ScorerRow(l.PlayerId, l.Player, l.Club, l.Goals, l.Assists)).ToList();
+
+    sealed record LeaderRowDb(long PlayerId, string Player, long ClubId, string Club, long Position, long Apps, long Minutes, long Goals, long Assists,
+                              long Yellow, long Red, double? Rating);
+
+    /// <summary>
+    /// Every player of a league's season: appearances, minutes, goals, assists, cards, mean rating,
+    /// from that league's matches alone. A cup tie or a European night is another competition's
+    /// record, so it is not counted here — the screens that show these are a league's own.
+    /// </summary>
+    public List<LeaderRow> Leaders(int limit = 300, long? competitionId = null)
+    {
+        var c = Require();
+        return _conn.Rows<LeaderRowDb>("""
+            SELECT m.player_id AS PlayerId, p.name AS Player, m.club_id AS ClubId, cl.name AS Club, p.registered_position AS Position,
+                   count(*) AS Apps, sum(m.minute_off - m.minute_on) AS Minutes, sum(m.goals) AS Goals, sum(m.assists) AS Assists,
+                   sum(m.yellow) AS Yellow, sum(m.red) AS Red, round(avg(m.rating), 2) AS Rating
+            FROM player_match m JOIN fixture f ON f.id = m.fixture_id JOIN player p ON p.id = m.player_id JOIN club cl ON cl.id = m.club_id
+            WHERE f.season = @s AND f.competition_id = @competition GROUP BY m.player_id, m.club_id ORDER BY Rating DESC LIMIT @limit
+            """, new { s = c.Season, competition = competitionId ?? c.CompetitionId, limit }).Select(l => new LeaderRow(l.PlayerId, l.Player, l.ClubId, l.Club, Positions.Names[l.Position], (int)l.Apps,
+                (int)l.Minutes, (int)l.Goals, (int)l.Assists, (int)l.Yellow, (int)l.Red, l.Rating)).ToList();
+    }
+
+    internal sealed record SeasonLine(int Apps, int Starts, int Minutes, int Goals, int Assists, int Yellow, int Red, double? Rating);
+
+    sealed record SeasonLineDb(long PlayerId, long Apps, long Starts, long Minutes, long Goals, long Assists, long Yellow, long Red, double? Rating);
+
+    /// <summary>Each player's season so far.</summary>
+    /// <summary>
+    /// What each player has done this season. <paramref name="players"/> narrows it to the ones
+    /// actually wanted, and all but one screen wants a squad rather than the world: the world
+    /// plays every league, so a season is millions of appearances, and adding them all up to read
+    /// twenty of them took over a second — on every screen that drew a squad row.
+    /// </summary>
+    Dictionary<long, SeasonLine> SeasonStats(long season, IReadOnlyCollection<long>? players = null)
+    {
+        var rows = players == null
+            ? _conn.Rows<SeasonLineDb>($"""
+                SELECT {SeasonLineColumns}
+                FROM player_match m JOIN fixture f ON f.id = m.fixture_id WHERE f.season = @season GROUP BY m.player_id
+                """, new { season })
+            // from the players in, not from the season's matches in: the index on player_match's
+            // player_id then reads a few hundred rows instead of six million. CROSS JOIN is what
+            // holds that order — left to itself SQLite starts at the season's 75,000 fixtures and
+            // probes the match table once per fixture per player, which took a second and a half
+            : players.Count == 0 ? []
+            : _conn.Rows<SeasonLineDb>($"""
+                SELECT {SeasonLineColumns}
+                FROM player_match m CROSS JOIN fixture f ON f.id = m.fixture_id
+                WHERE m.player_id IN @players AND f.season = @season GROUP BY m.player_id
+                """, new { season, players });
+        return rows.ToDictionary(s => s.PlayerId, s => new SeasonLine((int)s.Apps, (int)s.Starts, (int)s.Minutes, (int)s.Goals, (int)s.Assists,
+            (int)s.Yellow, (int)s.Red, s.Rating));
+    }
+
+    const string SeasonLineColumns =
+        """
+        m.player_id AS PlayerId, count(*) AS Apps, sum(m.started) AS Starts, sum(m.minute_off - m.minute_on) AS Minutes, sum(m.goals) AS Goals,
+        sum(m.assists) AS Assists, sum(m.yellow) AS Yellow, sum(m.red) AS Red, round(avg(m.rating), 2) AS Rating
+        """;
+}

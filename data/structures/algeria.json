@@ -1,0 +1,157 @@
+{
+  "country": 44,
+  "name": "Algeria",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "alg-1",
+      "name": "Algerian League 1",
+      "source": [
+        "Algerian League 1"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-27",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Ligue 1 Mobilis 2026/27: the first matchday is 27-29 August 2026 and the 30th and last 29 May 2027",
+        "Ligue 2 is not in the data, so nothing goes down; in reality the bottom clubs are relegated to the two Ligue 2 groups",
+        "tiebreakers: the LFP decides level clubs on the matches between them, then goal difference; a title or relegation place goes to a play-off match"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "alg-coupe",
+      "name": "Coupe d'Algérie",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "alg-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup starts with regional rounds and the round of 32 (4-6 December 2026) and the round of 16 (18-19 December); only Ligue 1 is in the data, so its 16 clubs enter at the round of 16",
+        "the published 2026/27 dates are: round of 16 on 22-24 January 2027, quarter-finals 26-27 February, semi-finals 6-7 April, final 1 May 2027 (the final's date may still move)",
+        "semi-finals and the final are played at neutral grounds"
+      ]
+    },
+    {
+      "id": "alg-super",
+      "name": "Supercoupe d'Algérie",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-01-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "alg-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "alg-coupe"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "alg-1",
+        "place": 2
+      },
+      "verify": [
+        "the 2026/27 edition is set for 2 January 2027 (the champion against the cup holder)",
+        "if one club won both, the league runner-up takes the second place"
+      ]
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,231 @@
+{
+  "country": 225,
+  "name": "Northern Ireland",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "nir-1",
+      "name": "NIFL Premiership",
+      "source": [
+        "Sports Direct Premiership"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Top six",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Bottom six",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-04-24"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "11th place plays a promotion/relegation play-off and 12th goes down to the NIFL Championship, which is not in the data, so the Premiership is the bottom of the pyramid here",
+        "match days are approximate",
+        "33 regular rounds, then a top six and a bottom six for five more, points carried over in full"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "nir-ic",
+      "name": "Irish Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Fifth round",
+          "date": "2027-01-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "nir-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Irish Cup's earlier rounds are played by Championship, Premier Intermediate and junior clubs, which are not in the data; the Premiership clubs enter at the fifth round as they really do",
+        "all round dates are approximate; the final is traditionally played at Windsor Park in early May"
+      ]
+    },
+    {
+      "id": "nir-lc",
+      "name": "NIFL League Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2026-08-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-09-29",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-11-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-02-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "nir-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the League Cup also takes in the NIFL Championship, which is not in the data, so only the 12 Premiership clubs play",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "nir-cs",
+      "name": "Charity Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Charity Shield",
+          "date": "2026-08-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "nir-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "nir-ic"
+        }
+      ],
+      "verify": [
+        "played as a single match before the league season; the date is approximate"
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "nir-1",
+        "place": 2
+      }
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,155 @@
+{
+  "country": 56,
+  "name": "Côte d'Ivoire",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "civ-1",
+      "name": "Ivorian Ligue 1",
+      "source": [
+        "Ivorian Ligue 1"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-19",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "16 clubs, double round-robin",
+        "bottom of the career pyramid: Ligue 2 (the real relegation, normally the bottom two or three) isn't in the data",
+        "season months approximate: the FIF season normally runs September to June",
+        "tiebreakers not confirmed from an FIF regulation; the usual CAF-member order (head-to-head first) is used"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "civ-cup",
+      "name": "Coupe de Côte d'Ivoire",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "civ-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Ligue 2 and regional clubs, which aren't in the data, so it starts at the round of 16 with the 16 Ligue 1 clubs",
+        "round dates approximate; the final is traditionally played in the days around the end of the season"
+      ]
+    },
+    {
+      "id": "civ-chb",
+      "name": "Coupe Houphouët-Boigny",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Coupe Houphouët-Boigny",
+          "date": "2026-09-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "civ-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "civ-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "civ-1",
+        "place": 2
+      },
+      "verify": [
+        "Côte d'Ivoire's super cup, between the Ligue 1 champion and the cup winner; date approximate (played just before the season)"
+      ]
+    }
+  ]
+}

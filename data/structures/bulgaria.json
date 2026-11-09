@@ -1,0 +1,280 @@
+{
+  "country": 199,
+  "name": "Bulgaria",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer window dates approximate (BFU pattern)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bul-1",
+      "name": "efbet Liga (First Professional League)",
+      "source": [
+        "Bulgarian First League"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Conference League group",
+            "places": [
+              7,
+              10
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              11,
+              14
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-07-17",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bul-2",
+          "places": [
+            13,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "14 clubs in 2026-27 (Wikipedia); season 17 Jul 2026 - 29 May 2027",
+        "26 regular rounds, then a championship group (1-6), a Conference League group (7-10) and a relegation group (11-14), points carried over in full",
+        "bottom two relegated directly; 11th and 12th play promotion/relegation ties against the Second League's 4th and 3rd",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "bul-2",
+      "name": "Second Professional League",
+      "source": [
+        "Bulgarian Second League"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bul-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "bul-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "against": {
+            "league": "bul-1",
+            "place": 12
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "bul-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "against": {
+            "league": "bul-1",
+            "place": 11
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality the bottom clubs go down to the Third League, which isn't in the data, so nobody goes down",
+        "match and play-off dates approximate",
+        "top two promoted directly; 3rd and 4th play two-legged ties against the First League's 12th and 11th"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bul-cup",
+      "name": "Bulgarian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "bul-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "bul-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "both professional divisions enter in the first round; the real cup also has amateur qualifying rounds, which have no clubs in the data",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "bul-sc",
+      "name": "Bulgarian Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-07-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "bul-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "bul-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "bul-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion v cup winner, one match before the season; date approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

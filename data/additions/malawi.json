@@ -1,0 +1,54 @@
+{
+  "country": 72,
+  "name": "Malawi",
+  "researched": "2026-10-26",
+  "notes": [
+    "The current Super League season runs 25 April 2026 to 20 February 2027, with 16 clubs. 12 are in the database (CIVO United = Civil Service United FC, MAFC = MAFCO FC).",
+    "Promoted Masters Security FC and Mitundu Baptist FC, and Karonga United FC, are missing and are added without players. No squad was found: the research session's web-search budget ran out, and Wikipedia has no current squad list for these clubs.",
+    "Promoted Red Lions Zomba is in the database as 'Red Lions FC' in Malawian Lower Divisions; move it to the Super League. Not added again.",
+    "Mighty Tigers FC (Azam Tigers) and Mzuzu City Hammers are still in the database's Super League but were relegated after 2025 (with Songwe Border United).",
+    "Most database clubs have fewer than 16 players (1 to 14), but no current squad lists were found (search budget ran out; Wikipedia's Silver Strikers squad dates from 2021 with no birth dates). Squad additions are left undone.",
+    "Level 2 is three regional leagues; 'Malawian Lower Divisions' (2 clubs) isn't one of them, so it was skipped."
+  ],
+  "leagues": [
+    {
+      "league": "Malawian Super League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
+        "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Karonga United FC",
+          "short_name": "Karonga Utd",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
+            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+          ],
+          "players": []
+        },
+        {
+          "name": "Masters Security FC",
+          "short_name": "Masters Security",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
+            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+          ],
+          "players": []
+        },
+        {
+          "name": "Mitundu Baptist FC",
+          "short_name": "Mitundu Baptist",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Malawi_de_football_2026-2027",
+            "https://en.wikipedia.org/wiki/2024_Super_League_of_Malawi"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

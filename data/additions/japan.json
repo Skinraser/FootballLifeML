@@ -1,0 +1,295 @@
+{
+  "country": 13,
+  "name": "Japan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season used: 2026-27, the current season. The J.League moved to an August-May calendar with 2026-27 (first matchday 8 August 2026); the February-June 2026 'Hundred Year Vision League' special season was a one-off without promotion or relegation, so the 2026-27 line-ups follow the 2025 final tables.",
+    "Usual sizes: J1, J2 and J3 have had 20 clubs each in every season since 2024 (J1 grew from 18 by J.League decision for 2024); 2026-27 started with 20 in each, so no fill-ins.",
+    "J1 2026-27 = 2025 J1 minus Yokohama FC, Shonan Bellmare, Albirex Niigata (relegated) plus Mito HollyHock, V-Varen Nagasaki, JEF United Chiba (promoted). J2 = plus the three relegated J1 clubs and Tochigi City, Vanraure Hachinohe, Tegevajaro Miyazaki from J3, minus Ehime FC, Renofa Yamaguchi, Roasso Kumamoto (to J3). J3 = plus those three and Reilac Shiga (JFL), minus Azul Claro Numazu (relegated to the JFL, not in the database). The database already has exactly these line-ups, so nothing moves.",
+    "Every club has 30+ players in the database, so no squad additions; no new clubs."
+  ],
+  "leagues": [
+    {
+      "league": "J1 League",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_J1_League",
+        "https://www.jleague.jp/en/j1/club/"
+      ],
+      "line_up": [
+        {
+          "club": "Avispa Fukuoka",
+          "db_id": 9088
+        },
+        {
+          "club": "Cerezo Osaka",
+          "db_id": 9087
+        },
+        {
+          "club": "FC Machida Zelvia",
+          "db_id": 9100
+        },
+        {
+          "club": "FC Tokyo",
+          "db_id": 9074
+        },
+        {
+          "club": "Fagiano Okayama",
+          "db_id": 9098
+        },
+        {
+          "club": "Gamba Osaka",
+          "db_id": 9080
+        },
+        {
+          "club": "JEF United Chiba",
+          "db_id": 9253
+        },
+        {
+          "club": "Kashima Antlers",
+          "db_id": 9071
+        },
+        {
+          "club": "Kashiwa Reysol",
+          "db_id": 9073
+        },
+        {
+          "club": "Kawasaki Frontale",
+          "db_id": 9083
+        },
+        {
+          "club": "Kyoto Sanga F.C.",
+          "db_id": 9079
+        },
+        {
+          "club": "Mito Hollyhock",
+          "db_id": 9229
+        },
+        {
+          "club": "Nagoya Grampus",
+          "db_id": 9078
+        },
+        {
+          "club": "Sanfrecce Hiroshima",
+          "db_id": 9082
+        },
+        {
+          "club": "Shimizu S-Pulse",
+          "db_id": 9077
+        },
+        {
+          "club": "Tokyo Verdy",
+          "db_id": 9075
+        },
+        {
+          "club": "Urawa Reds",
+          "db_id": 9072
+        },
+        {
+          "club": "V-Varen Nagasaki",
+          "db_id": 10188
+        },
+        {
+          "club": "Vissel Kobe",
+          "db_id": 9081
+        },
+        {
+          "club": "Yokohama F･Marinos",
+          "db_id": 9076
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "J2 League",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_J2_League",
+        "https://www.jleague.jp/en/j1/club/"
+      ],
+      "line_up": [
+        {
+          "club": "Albirex Niigata",
+          "db_id": 9086
+        },
+        {
+          "club": "Blaublitz Akita",
+          "db_id": 9236
+        },
+        {
+          "club": "FC Imabari",
+          "db_id": 10200
+        },
+        {
+          "club": "Fujieda MYFC",
+          "db_id": 10197
+        },
+        {
+          "club": "Iwaki FC",
+          "db_id": 10230
+        },
+        {
+          "club": "Jubilo Iwata",
+          "db_id": 9254
+        },
+        {
+          "club": "Kataller Toyama",
+          "db_id": 9240
+        },
+        {
+          "club": "Montedio Yamagata",
+          "db_id": 9231
+        },
+        {
+          "club": "Oita Trinita",
+          "db_id": 9232
+        },
+        {
+          "club": "RB Omiya Ardija",
+          "db_id": 9233
+        },
+        {
+          "club": "Sagan Tosu",
+          "db_id": 9234
+        },
+        {
+          "club": "Sapporo",
+          "db_id": 9228
+        },
+        {
+          "club": "Shonan Bellmare",
+          "db_id": 9085
+        },
+        {
+          "club": "Tegevajaro Miyazaki",
+          "db_id": 10237
+        },
+        {
+          "club": "Tochigi City",
+          "db_id": 10242
+        },
+        {
+          "club": "Tokushima Vortis",
+          "db_id": 10181
+        },
+        {
+          "club": "Vanraure Hachinohe",
+          "db_id": 10163
+        },
+        {
+          "club": "Vegalta Sendai",
+          "db_id": 9227
+        },
+        {
+          "club": "Ventforet Kofu",
+          "db_id": 9235
+        },
+        {
+          "club": "Yokohama FC",
+          "db_id": 9084
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "J3 League",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_J3_League",
+        "https://www.jleague.jp/en/j1/club/"
+      ],
+      "line_up": [
+        {
+          "club": "AC Nagano Parceiro",
+          "db_id": 9238
+        },
+        {
+          "club": "Ehime FC",
+          "db_id": 10171
+        },
+        {
+          "club": "FC Gifu",
+          "db_id": 9241
+        },
+        {
+          "club": "FC Osaka",
+          "db_id": 9242
+        },
+        {
+          "club": "FC Ryukyu",
+          "db_id": 10179
+        },
+        {
+          "club": "Fukushima United FC",
+          "db_id": 9237
+        },
+        {
+          "club": "Gainare Tottori",
+          "db_id": 9243
+        },
+        {
+          "club": "Giravanz Kitakyushu",
+          "db_id": 10196
+        },
+        {
+          "club": "Kagoshima United FC",
+          "db_id": 9239
+        },
+        {
+          "club": "Kamatamare Sanuki",
+          "db_id": 10164
+        },
+        {
+          "club": "Kochi United SC",
+          "db_id": 10241
+        },
+        {
+          "club": "Matsumoto Yamaga F.C.",
+          "db_id": 10182
+        },
+        {
+          "club": "Nara Club",
+          "db_id": 10201
+        },
+        {
+          "club": "Reilac Shiga FC",
+          "db_id": 10246
+        },
+        {
+          "club": "Renofa Yamaguchi FC",
+          "db_id": 10167
+        },
+        {
+          "club": "Roasso Kumamoto",
+          "db_id": 10187
+        },
+        {
+          "club": "S.C. Sagamihara",
+          "db_id": 10198
+        },
+        {
+          "club": "Thespa Gunma",
+          "db_id": 10174
+        },
+        {
+          "club": "Tochigi SC",
+          "db_id": 10168
+        },
+        {
+          "club": "Zweigen Kanazawa",
+          "db_id": 10166
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

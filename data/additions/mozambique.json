@@ -1,0 +1,1041 @@
+{
+  "country": 77,
+  "name": "Mozambique",
+  "researched": "2026-10-27",
+  "notes": [
+    "Moçambola 2026 (calendar-year season, started 2 May 2026): usual size 14. RSSSF has 12 clubs in 2024, then 14 in 2025 and 14 in 2026; the league was enlarged to 14 for 2025 and kept that size, so 14 is taken as the standard. Line-up from RSSSF's 2026 page and confirmed by Global Sports Archive's 2026 Moçambola table (same 14 clubs). Clubs out: Textáfrica, Desportivo de Nacala and Desportivo da Matola (relegated after 2025; the second level isn't in the database). Clubs in: Liga Desportiva de Sofala, AD Pemba and CD Maxaquene (promoted). CD Chingale = Chingale de Tete [8672]. No fill-ins needed. soccer365.ru has no Mozambican league.",
+    "Squads of the three new clubs and Chingale's top-up are BeSoccer's 2026 squads, with full names and birth dates from each BeSoccer player profile. Players are named as they are known (nickname or short name), using the database's spelling where the same person (same birth date) is already in the database; about 30 of them are in the database at other Mozambican clubs or as free agents, so the import moves them (e.g. Arlindo Cossa, Jordão, Racado Celestino and Salomão/Xirasse from the relegated Desportivo Matola, Desportivo Nacala and Textáfrica; Valério from Chingale to LD Sofala).",
+    "Approximate birth dates (year only, 2000 = the squads' typical year) for players without a published date: Maxaquene - Latagão, Odonato Matias, Abú Vetevene, Saide Mendes; LD Sofala - Zinho, Acherafe Abudo, Elcídio, Tó Machado, Lucas Mário, Casemiro, Júnior Moiane, Deny José; AD Pemba - Alex, Ivan Piedade, Morata, Robinho, Edu, Yuran Leão; Chingale - Alione Mateus, Manuel Johane, Adamugy Amade, Filton António, Ednilson Banda, Jorge Emílio, Issa, Benjamim, Cristóvão Cariche, Chamboco. BeSoccer's 1 January dates were kept as years only: Fernando Sumbane (2008), Jordão Marques (2006). Abú Vetevene (Maxaquene) may be the database's Abú (Textáfrica, 1993-11-27), but no source confirms it, so his database date wasn't used.",
+    "Positions: BeSoccer's group (defender -> CB, midfielder -> CMF, forward -> CF); players BeSoccer lists without a position get CMF as a placeholder (Maxaquene: Leandro Nhambina, Francisco Tovela, Romão João, António Buene, Adinan Zakir; LD Sofala: Zinho, Acherafe Abudo, Jordão, Mangal, Danilo Pombo; AD Pemba: Alex, Avó; Chingale: Alione Mateus, Jordão Marques, Chamboco). Lolo (Lourenço Manhique) is in BeSoccer's Maxaquene list but his profile shows him at Gulf United, so he was left out.",
+    "Chingale de Tete has 7 players in the database (Valério moves to LD Sofala); 20 more from BeSoccer's 2026 squad are added (Edissone, Nuno Sousa and Sheilo Foia are already there). Wikipedia's Chingale squad list wasn't used: its names don't match any other source.",
+    "The second division isn't in the database.",
+    "2026-10-27: at the user's request, 6 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Mozambican Premier Division",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://www.rsssf.org/tablesm/moz2026.html",
+        "https://globalsportsarchive.com/en/soccer/team/cd-maxaquene/17034/",
+        "https://www.rsssf.org/tablesm/moz2025.html",
+        "https://www.rsssf.org/tablesm/moz2024.html"
+      ],
+      "line_up": [
+        {
+          "club": "AD Vilankulo",
+          "db_id": 8146
+        },
+        {
+          "club": "Associação Black Bulls",
+          "db_id": 8974
+        },
+        {
+          "club": "Baía de Pemba",
+          "db_id": 8972
+        },
+        {
+          "club": "Chingale de Tete",
+          "db_id": 8672
+        },
+        {
+          "club": "Costa do Sol",
+          "db_id": 8670
+        },
+        {
+          "club": "Ferroviário da Beira",
+          "db_id": 8674
+        },
+        {
+          "club": "Ferroviário de Lichinga",
+          "db_id": 8975
+        },
+        {
+          "club": "Ferroviário de Maputo",
+          "db_id": 8671
+        },
+        {
+          "club": "Ferroviário de Nacala",
+          "db_id": 7932
+        },
+        {
+          "club": "Ferroviário de Nampula",
+          "db_id": 8673
+        },
+        {
+          "club": "UD Songo",
+          "db_id": 8115
+        },
+        {
+          "club": "Liga Desportiva de Sofala",
+          "db_id": null,
+          "from": "promoted from the second division"
+        },
+        {
+          "club": "Associação Desportiva de Pemba",
+          "db_id": null,
+          "from": "promoted from the second division"
+        },
+        {
+          "club": "Clube de Desportos do Maxaquene",
+          "db_id": null,
+          "from": "promoted from the second division"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Desportivo Matola",
+          "db_id": 8353,
+          "to_league": null,
+          "why": "relegated after 2025 (14th); second division not in the database"
+        },
+        {
+          "club": "Desportivo Nacala",
+          "db_id": 8062,
+          "to_league": null,
+          "why": "relegated after 2025 (13th); second division not in the database"
+        },
+        {
+          "club": "Textáfrica",
+          "db_id": 7954,
+          "to_league": null,
+          "why": "relegated after 2025 (12th); second division not in the database"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Liga Desportiva de Sofala",
+          "short_name": "LD Sofala",
+          "sources": [
+            "https://www.rsssf.org/tablesm/moz2026.html",
+            "https://www.besoccer.com/team/squad/ld-sofala"
+          ],
+          "players": [
+            {
+              "name": "Zinho",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/zinho-3822194",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Acherafe Abudo",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/acherafe-abudo-3822196",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Jordão",
+              "birth_date": "1999-10-30",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/jordao-3822197",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Mangal",
+              "birth_date": "2004-07-04",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/mangal-3822199",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Danilo Pombo",
+              "birth_date": "2002-04-04",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/danilo-pombo-3837790",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Valério",
+              "birth_date": "1990-01-16",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/valerio-1020718",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Carlitos",
+              "birth_date": "2000-06-09",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/carlitos-3822195",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Nhaminha",
+              "birth_date": "1995-03-08",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/nhaminha-686891",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Elcídio",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/elcidio-983779",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Viola",
+              "birth_date": "2001-05-28",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/v-viola-3317532",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Zabu",
+              "birth_date": "1994-04-26",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/zabu-3822198",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Avelino Catoma",
+              "birth_date": "1992-01-13",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/avelino-catoma-351451",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Leonel Carmelo",
+              "birth_date": "1999-12-26",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/l-carmelo-3317533",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Kelvin Sandramo",
+              "birth_date": "2002-10-17",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/sandramo-3822192",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Tó Machado",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/to-machado-3822193",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Lucas Mário",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/lucas-mario-3822200",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Casemiro",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/casemiro-3822201",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Júnior Moiane",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/junior-moiane-3837806",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Elias Macamo",
+              "birth_date": "1994-01-14",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "height": 168,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/elias-macamo-351452",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Deny José",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/deny-vardy-3837811",
+                "https://www.besoccer.com/team/squad/ld-sofala"
+              ]
+            },
+            {
+              "name": "Pedro Mainote",
+              "birth_date": "2004",
+              "nationality": "Mozambique",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Keyns Junior",
+              "birth_date": "2002",
+              "nationality": "Mozambique",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Associação Desportiva de Pemba",
+          "short_name": "AD Pemba",
+          "sources": [
+            "https://www.rsssf.org/tablesm/moz2026.html",
+            "https://www.besoccer.com/team/squad/ad-pemba"
+          ],
+          "players": [
+            {
+              "name": "Alex",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/alex-3822181",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Avó",
+              "birth_date": "1997-03-14",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/avo-3822187",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Peter",
+              "birth_date": "1992-01-01",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/peter-3822189",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Ivan Urrubal",
+              "birth_date": "1997-01-03",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/i-urrubal-3185514",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Fredy Djedje",
+              "birth_date": "2002-08-13",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/fredy-djedje-3698475",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Guidêncio",
+              "birth_date": "1999-01-11",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/guidencio-3698520",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Rassy",
+              "birth_date": "2002-09-21",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/rassy-3822183",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Racado Celestino",
+              "birth_date": "2000-06-16",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/racado-celestino-3822184",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Altino",
+              "birth_date": "1998-08-02",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/altino-3822185",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Ivan Piedade",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/ivan-j-3822180",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Mbaraca",
+              "birth_date": "1995-10-26",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/mbaraca-3822182",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Dinis Palmira",
+              "birth_date": "1997-11-30",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/dinis-3698466",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Morata",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/morata-3822178",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Robinho",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/robinho-3822179",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Edu",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/edu-3822186",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Yuran Leão",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/yuran-leao-3822188",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Rajani",
+              "birth_date": "2001-10-07",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/rajani-3698068",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Cuadrado",
+              "birth_date": "2000-01-04",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/cuadrado-3698465",
+                "https://www.besoccer.com/team/squad/ad-pemba"
+              ]
+            },
+            {
+              "name": "Paulo Zerefos",
+              "birth_date": "1994",
+              "nationality": "Mozambique",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arnaldo Pave",
+              "birth_date": "2004",
+              "nationality": "Mozambique",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elias Gabriel",
+              "birth_date": "1998",
+              "nationality": "Mozambique",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesário Cumbane",
+              "birth_date": "1993",
+              "nationality": "Mozambique",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Clube de Desportos do Maxaquene",
+          "short_name": "Maxaquene",
+          "sources": [
+            "https://www.rsssf.org/tablesm/moz2026.html",
+            "https://www.besoccer.com/team/squad/maxaquene",
+            "https://en.wikipedia.org/wiki/CD_Maxaquene"
+          ],
+          "players": [
+            {
+              "name": "Leandro Nhambina",
+              "birth_date": "2003-08-20",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/leandro-nhambine-3837776",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Francisco Tovela",
+              "birth_date": "1993-12-01",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/mavecua-3822220",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Romão João",
+              "birth_date": "2001-07-26",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/romao-3822225",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "António Buene",
+              "birth_date": "2001-05-04",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/buene-3822227",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Ricardo Junior",
+              "birth_date": "2004-03-30",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/ricardo-junior-3837797",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Júlio Franque",
+              "birth_date": "1996-11-29",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/franque-695717",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Carlos Machaieie",
+              "birth_date": "2003-07-18",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/carlos-machaieie-3822217",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Arlindo Cossa",
+              "birth_date": "1998-07-02",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/arlindo-abas-3822226",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Latagão",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/latagao-3837769",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Odonato Matias",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/odonato-matias-3837775",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Orlando Tembe",
+              "birth_date": "2001-09-06",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/orlando-tembe-3578095",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Ivaldo Mavui",
+              "birth_date": "1992-04-11",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/espiao-3822218",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Elton Sílvio",
+              "birth_date": "2000-10-24",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/elton-silvio-3822219",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Abú Vetevene",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/abu-3837766",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Fernando Chissano",
+              "birth_date": "1992-04-13",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/machuai-3837767",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Wesley Nhandimo",
+              "birth_date": "2004-03-05",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/wesley-3837768",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Saide Mendes",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/saide-mendes-3837770",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Carlos Parruque",
+              "birth_date": "2004-10-01",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/parruquinho-3837773",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Salomão",
+              "birth_date": "1995-10-02",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/salomao-395652",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Manuel Moiane",
+              "birth_date": "1998-06-16",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/manuel-moiane-3822224",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Dirceu",
+              "birth_date": "1996-04-02",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/dirceu-3822228",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Fernando Sumbane",
+              "birth_date": "2008",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/fernando-sumbane-3837774",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Jafete",
+              "birth_date": "1994-08-05",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/e-ubisse-3317526",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            },
+            {
+              "name": "Adinan Zakir",
+              "birth_date": "1999-06-18",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/adinan-zakir-3708036",
+                "https://www.besoccer.com/team/squad/maxaquene"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Chingale de Tete",
+          "sources": [
+            "https://www.besoccer.com/team/squad/chingale"
+          ],
+          "players": [
+            {
+              "name": "Alione Mateus",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/alione-3822204",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Jordão Marques",
+              "birth_date": "2006",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/jordao-3837791",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Ananias Tembe",
+              "birth_date": "2003-12-13",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/ananias-tembe-3578093",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Manuel Johane",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/manuel-casillas-3837795",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Adamugy Amade",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/adamugy-3837817",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Osvaldo",
+              "birth_date": "1997-03-02",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/osvaldo-3822203",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Dhlakama",
+              "birth_date": "1995-10-04",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/dhlakama-3698039",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Lério",
+              "birth_date": "1995-01-23",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/lerio-3698047",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Inocêncio Cumbane",
+              "birth_date": "1998-12-05",
+              "nationality": "Mozambique",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/inocencio-cumbane-3837798",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Filton António",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/filton-3822205",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Ednilson Banda",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/ednilson-banda-3822206",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Xirasse",
+              "birth_date": "1996-11-19",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/xirasse-987132",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Xamin",
+              "birth_date": "2003-02-25",
+              "nationality": "Mozambique",
+              "position": "RWF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/x-mailosse-chalinda-3384460",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Jorge Emílio",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/jorge-emilio-3837792",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Issa",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/issa-3837793",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Benjamim",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/benjamim-3837804",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Cristóvão Cariche",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/cristovao-3837805",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Michel Maposse",
+              "birth_date": "2000-06-04",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://www.besoccer.com/player/michel-3168447",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Chamboco",
+              "birth_date": "2000",
+              "nationality": "Mozambique",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/chamboco-3822207",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            },
+            {
+              "name": "Arcélio Cossa",
+              "birth_date": "2005-11-30",
+              "nationality": "Mozambique",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/arcelio-cossa-3822208",
+                "https://www.besoccer.com/team/squad/chingale"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

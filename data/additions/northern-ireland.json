@@ -1,0 +1,357 @@
+{
+  "country": 225,
+  "name": "Northern Ireland",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sports Direct Premiership 2026-27 (Wikipedia season page and soccer365 agree): Limavady United promoted from the NIFL Championship (missing from the database, added with its squad); Glenavon relegated to the NIFL Championship, which the database doesn't have (to_league null). The other eleven clubs stay.",
+    "Size: 12 clubs, as in every season since 2008-09 (checked 2021-22 to 2026-27). No fill-ins.",
+    "All eleven other Premiership clubs have 16+ players; no squad additions.",
+    "Limavady squad: Wikipedia squad list (as of March 2026) cross-checked with Soccerway and soccer365; birth dates from Soccerway, Connor McCloskey's and Jake Martin's from soccer365. Michael Harris (FW, Republic of Ireland on Wikipedia) has no birth date found: approximate year 2000. Lewis Tosh's birth date differs between Soccerway (2004-05-13, used) and soccer365 (2003-01-13). Positions are coarse (GK/CB/CMF/CF) from DF/MF/FW groups."
+  ],
+  "leagues": [
+    {
+      "league": "Sports Direct Premiership",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_NIFL_Premiership",
+        "https://soccer365.ru/competitions/667/"
+      ],
+      "line_up": [
+        {
+          "club": "Ballymena United",
+          "db_id": 553
+        },
+        {
+          "club": "Bangor",
+          "db_id": 554
+        },
+        {
+          "club": "Carrick Rangers",
+          "db_id": 555
+        },
+        {
+          "club": "Cliftonville",
+          "db_id": 556
+        },
+        {
+          "club": "Coleraine",
+          "db_id": 557
+        },
+        {
+          "club": "Crusaders",
+          "db_id": 558
+        },
+        {
+          "club": "Dungannon Swifts",
+          "db_id": 490
+        },
+        {
+          "club": "Glentoran",
+          "db_id": 561
+        },
+        {
+          "club": "Larne",
+          "db_id": 562
+        },
+        {
+          "club": "Linfield",
+          "db_id": 563
+        },
+        {
+          "club": "Portadown",
+          "db_id": 565
+        },
+        {
+          "club": "Limavady United",
+          "db_id": null,
+          "from": "NIFL Championship"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Glenavon",
+          "db_id": 560,
+          "to_league": null,
+          "why": "relegated to the NIFL Championship (not in the database) after finishing last in 2025-26"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Limavady United",
+          "short_name": "Limavady",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Limavady_United_F.C.",
+            "https://www.soccerway.com/team/limavady/hIPsvlmt/squad/",
+            "https://soccer365.ru/clubs/9701/"
+          ],
+          "players": [
+            {
+              "name": "Fintan Doherty",
+              "birth_date": "2005-01-03",
+              "nationality": "Republic of Ireland",
+              "position": "GK",
+              "sources": [
+                "https://www.soccerway.com/player/doherty-fintan/rwgQs13E/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Martin Gallagher",
+              "birth_date": "1990-10-26",
+              "nationality": "Northern Ireland",
+              "position": "GK",
+              "sources": [
+                "https://www.soccerway.com/player/callagher-martin/4rxUSW9i/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Tiarnan Boorman",
+              "birth_date": "2001-04-20",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/boorman-tiarnan/jDPVVsTo/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Rodney Brown",
+              "birth_date": "1995-08-13",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/brown-rodney/xKPa5sm0/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Kieran Farren",
+              "birth_date": "2000-11-21",
+              "nationality": "Republic of Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/farren-kieran/xts1BtaL/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Danny Lafferty",
+              "birth_date": "1989-05-18",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/lafferty-danny/rgxRQ8X7/"
+              ]
+            },
+            {
+              "name": "Adam Mullan",
+              "birth_date": "1995-10-24",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/mullan-adam/jD2OQQNk/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Stephen O'Donnell",
+              "birth_date": "1992-09-01",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/o-donnell-stephen/MLb3EHcJ/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Jay Riley",
+              "birth_date": "2004-12-22",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/riley-jay/OhlM9cyI/"
+              ]
+            },
+            {
+              "name": "Matthew Walker",
+              "birth_date": "2003-02-19",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/walker-matthew/KAkIOBOc/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Ronan Wilson",
+              "birth_date": "1998-09-01",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/wilson-ronan/06rLjtCO/"
+              ]
+            },
+            {
+              "name": "Ruairi Boorman",
+              "birth_date": "2001-04-20",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/boorman-ruairi/IPfHCKSN/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "John Butcher",
+              "birth_date": "2002-07-01",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/butcher-john/EFdgveLD/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Sean Carlin",
+              "birth_date": "2004-11-06",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/carlin-sean/6mr2VQ3S/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Oisin Duffy",
+              "birth_date": "2005-10-11",
+              "nationality": "Republic of Ireland",
+              "position": "CF",
+              "sources": [
+                "https://www.soccerway.com/player/duffy-oisin/21SeflWI/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Alfie Gaston",
+              "birth_date": "2007-10-11",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/gaston-alfie/jRW1rTPQ/"
+              ]
+            },
+            {
+              "name": "Aaron Jarvis",
+              "birth_date": "1997-05-10",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/jarvis-aaron/thlFkSG6/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Philip Lowry",
+              "birth_date": "1989-07-15",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/lowry-philip/4WUZfukO/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Stephen Lowry",
+              "birth_date": "1986-10-14",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/lowry-stephen/dQ34eurA/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Harry Rankin",
+              "birth_date": "2009-05-17",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://www.soccerway.com/player/rankin-harry/nL6XM0M9/"
+              ]
+            },
+            {
+              "name": "Lewis Tosh",
+              "birth_date": "2004-05-13",
+              "nationality": "Northern Ireland",
+              "position": "CB",
+              "sources": [
+                "https://www.soccerway.com/player/tosh-lewis/r76rsdCR/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Leon Boyd",
+              "birth_date": "2005-12-05",
+              "nationality": "Northern Ireland",
+              "position": "CF",
+              "sources": [
+                "https://www.soccerway.com/player/boyd-leon/2T6nhQVd/",
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            },
+            {
+              "name": "Luke Fleming",
+              "birth_date": "2009-06-24",
+              "nationality": "Northern Ireland",
+              "position": "CF",
+              "sources": [
+                "https://www.soccerway.com/player/fleming-luke/SQEZsNj5/"
+              ]
+            },
+            {
+              "name": "Jamie McGonigle",
+              "birth_date": "1996-03-05",
+              "nationality": "Northern Ireland",
+              "position": "CF",
+              "sources": [
+                "https://www.soccerway.com/player/mcgonigle-jamie/QZ2PP1uR/"
+              ]
+            },
+            {
+              "name": "Connor McCloskey",
+              "birth_date": "1995-06-29",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C.",
+                "https://soccer365.ru/clubs/9701/"
+              ]
+            },
+            {
+              "name": "Jake Martin",
+              "birth_date": "2006-11-30",
+              "nationality": "Northern Ireland",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C.",
+                "https://soccer365.ru/clubs/9701/"
+              ]
+            },
+            {
+              "name": "Michael Harris",
+              "birth_date": "2000",
+              "nationality": "Republic of Ireland",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Limavady_United_F.C."
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

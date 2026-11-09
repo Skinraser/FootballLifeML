@@ -1,0 +1,138 @@
+{
+  "country": 70,
+  "name": "Libya",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-15",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-10"
+      }
+    ],
+    "verify": [
+      "the Libyan season runs roughly October to June; dates and registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "lib-1",
+      "name": "Libyan Premier League",
+      "source": [
+        "Libyan Premier League"
+      ],
+      "level": 1,
+      "clubs": 28,
+      "rounds": 1,
+      "dates": {
+        "first": "2026-10-10",
+        "last": "2027-06-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real competition splits the 28 clubs into regional groups and then plays championship and relegation stages; the model plays one single round-robin of 28, which gives a similar number of matches",
+        "the second tier isn't in the data, so nobody is relegated",
+        "standings order is points, goal difference, goals scored",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "lib-cup",
+      "name": "Libyan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "First round",
+          "date": "2026-11-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "lib-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes second-division clubs, which aren't in the data; the 28 Premier League clubs enter the first round, four of them with a bye",
+        "the competition has been interrupted in several recent years; rounds and dates are approximate",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Libyan Super Cup",
+      "reason": "only sporadically played; no settled annual competition to model"
+    },
+    {
+      "source": "Libyan Second Division",
+      "reason": "not in the data"
+    }
+  ]
+}

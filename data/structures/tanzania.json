@@ -1,0 +1,155 @@
+{
+  "country": 90,
+  "name": "Tanzania",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (TFF runs a pre-season window to the end of September and a January one)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tza-1",
+      "name": "Tanzanian Mainland Premier Division",
+      "source": [
+        "Tanzanian Mainland Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Championship League (level 2) is not in the data, so the pyramid stops here and nobody goes down",
+        "the real Premier League relegates the bottom two or three",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "tza-fa",
+      "name": "Azam Sports Federation Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "tza-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Championship League, Zanzibar and regional clubs, which are not in the data",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "tza-cs",
+      "name": "Tanzania Community Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Tanzania Community Shield",
+          "date": "2026-08-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "tza-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "tza-fa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "tza-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate; played before the league season opens"
+      ]
+    }
+  ],
+  "excluded": []
+}

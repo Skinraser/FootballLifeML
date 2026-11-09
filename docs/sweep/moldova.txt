@@ -1,0 +1,326 @@
+Moldova (223) from /Users/pavelsinaev/Library/Application Support/FL26CareerMode/world.fl26db
+  Moldovan Liga 1: 12 clubs
+  Moldovan Liga 2: 14 clubs
+  Moldovan Super Liga: 8 clubs
+
+started 2026-07-01 with FC Sheriff Tiraspol
+
+=== season 1, played to 2027-06-30 ===
+
+Moldovan Super Liga (Moldovan Super Liga)
+
+  Regular season
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Petrocub Hînceşti           21 16  2  3  67  23  44   50
+    2. FC Milsami Orhei               21 13  3  5  43  24  19   42
+    3. FC Politehnica UTM             21  8  5  8  28  37  -9   29
+    4. FC Sheriff Tiraspol            21  8  3 10  30  31  -1   27
+    5. CSF Bălţi                      21  7  6  8  37  40  -3   27
+    6. CSCT Dacia-Buiucani            21  7  4 10  31  39  -8   25
+    7. FC Zimbru Chişinău             21  6  4 11  29  42 -13   22
+    8. FC Real Sireţi                 21  3  5 13  22  51 -29   14
+
+  Championship group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Petrocub Hînceşti           10  4  2  4  23  20   3   31
+    2. FC Milsami Orhei               10  4  1  5  19  17   2   28
+    3. CSCT Dacia-Buiucani            10  6  1  3  18  15   3   27
+    4. FC Sheriff Tiraspol            10  5  0  5  13  12   1   24
+    5. FC Politehnica UTM             10  4  2  4  18  21  -3   21
+    6. CSF Bălţi                      10  3  2  5  12  18  -6   17
+
+  Relegation group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Oguz                        10  7  1  2  22  13   9   22
+    2. FC Real Sireţi                 10  5  2  3  22  15   7   17
+    3. CF Univer Comrat               10  4  2  4  14  17  -3   14
+    4. EFA Visoca                     10  4  1  5  11  19  -8   13
+    5. FC Zimbru Chişinău             10  3  3  4  18  14   4   12
+    6. CSF Spartanii-Sportul          10  2  1  7  17  26  -9    7
+
+Moldovan Liga 1 (Moldovan Liga 1)
+
+  Group A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Oguz                        15 12  2  1  41  16  25   38
+    2. CSF Spartanii-Sportul          15  8  4  3  30  16  14   28
+    3. FCM Ungheni                    15  5  3  7  26  27  -1   18
+    4. FC Făleşti                     15  4  4  7  16  24  -8   16
+    5. FC Iskra 2013 Rîbniţa          15  4  4  7  17  28 -11   16
+    6. FC Național Ialoveni           15  2  3 10  10  29 -19    9
+
+  Group B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. CF Univer Comrat               15  7  6  2  23   9  14   27
+    2. EFA Visoca                     15  7  4  4  25  21   4   25
+    3. FC Zimbru Chişinău 2           15  5  5  5  22  25  -3   20
+    4. FC Vulturii Cutezători         15  5  3  7  16  16   0   18
+    5. FC Stăuceni                    15  4  4  7  14  22  -8   16
+    6. FC Victoria Chişinău           15  3  6  6  18  25  -7   15
+
+  Relegation Group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Vulturii Cutezători          7  5  1  1  12   9   3   16
+    2. FCM Ungheni                     7  4  2  1  13   5   8   14
+    3. FC Zimbru Chişinău 2            7  3  2  2  19  16   3   11
+    4. FC Iskra 2013 Rîbniţa           7  3  2  2  18  15   3   11
+    5. FC Național Ialoveni            7  3  2  2  10   8   2   11
+    6. FC Făleşti                      7  2  1  4  10  13  -3    7
+    7. FC Stăuceni                     7  1  1  5  10  16  -6    4
+    8. FC Victoria Chişinău            7  0  3  4   9  19 -10    3
+
+Moldovan Liga 2 (Moldovan Liga 2)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Constructorul Leova         26 13  9  4  43  24  19   48
+    2. FC Atletico Bălți              26 12 10  4  48  32  16   46
+    3. CF Locomotiva Ocnița           26 11  9  6  43  29  14   42
+    4. FC Chișinău                    26 12  6  8  39  28  11   42
+    5. FC Țarigrad                    26 11  6  9  33  29   4   39
+    6. FC Steaua Nordului             26 11  6  9  41  38   3   39
+    7. CS Atletic Strășeni            26 10  8  8  44  37   7   38
+    8. CF Maiak Chirsova              26  9 11  6  30  27   3   38
+    9. CF Olimp Comrat                26  9  8  9  33  35  -2   35
+   10. CF Edineț                      26  8  8 10  39  43  -4   32
+   11. FC Congaz                      26  7  8 11  32  41  -9   29
+   12. CMF Cahul                      26  8  5 13  24  35 -11   29
+   13. FC Speranța Drochia            26  4  9 13  22  40 -18   21
+   14. FC Sheriff Tiraspol 2          26  3  5 18  16  49 -33   14
+
+  mol-1-po1
+    po-r1 (2027-05-30), 2 ties
+      FCM Ungheni                    2-3     FC Făleşti                     FC Făleşti
+      FC Iskra 2013 Rîbniţa          1-0     FC Național Ialoveni           FC Iskra 2013 Rîbniţa
+    po-r2 (2027-06-06), 4 ties
+      FC Făleşti                     2-0     FC Vulturii Cutezători         FC Făleşti
+      FC Iskra 2013 Rîbniţa          3-0     CSF Spartanii-Sportul          FC Iskra 2013 Rîbniţa
+      FC Real Sireţi                 3-2     FC Zimbru Chişinău             FC Real Sireţi
+      CF Univer Comrat               1-0     EFA Visoca                     CF Univer Comrat
+    po-r3 (2027-06-13), 2 ties
+      FC Făleşti                     1-1     CF Univer Comrat               FC Făleşti (penalties)
+      FC Iskra 2013 Rîbniţa          2-0     FC Real Sireţi                 FC Iskra 2013 Rîbniţa
+    po-r4 (2027-06-20), 1 tie
+      FC Făleşti                     0-2     FC Iskra 2013 Rîbniţa          FC Iskra 2013 Rîbniţa
+
+  mol-3-po1
+    po-final (2027-05-30), 1 tie
+      FC Stăuceni                    1-2     FC Atletico Bălți              FC Atletico Bălți
+
+  mol-cup
+    r1 (2026-09-16), 16 ties
+      FC Sheriff Tiraspol            1-0     FC Național Ialoveni           FC Sheriff Tiraspol
+      FC Politehnica UTM             1-1     CSF Bălţi                      CSF Bălţi (penalties)
+      FCM Ungheni                    3-4     FC Congaz                      FC Congaz
+      CMF Cahul                      1-0     FC Chișinău                    CMF Cahul
+      CF Locomotiva Ocnița           1-0     FC Stăuceni                    CF Locomotiva Ocnița
+      CF Univer Comrat               0-1     FC Făleşti                     FC Făleşti
+      CSCT Dacia-Buiucani            2-0     FC Victoria Chişinău           CSCT Dacia-Buiucani
+      FC Atletico Bălți              1-4     FC Milsami Orhei               FC Milsami Orhei
+      FC Speranța Drochia            0-0     FC Vulturii Cutezători         FC Vulturii Cutezători (penalties)
+      FC Oguz                        2-0     CF Olimp Comrat                FC Oguz
+      FC Zimbru Chişinău             2-2     CSF Spartanii-Sportul          CSF Spartanii-Sportul (penalties)
+      FC Iskra 2013 Rîbniţa          0-1     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+      FC Țarigrad                    0-0     FC Constructorul Leova         FC Constructorul Leova (penalties)
+      FC Real Sireţi                 0-1     CF Edineț                      CF Edineț
+      CF Maiak Chirsova              2-2     CS Atletic Strășeni            CS Atletic Strășeni (penalties)
+      EFA Visoca                     2-1     FC Steaua Nordului             EFA Visoca
+    r16 (2026-10-21), 8 ties
+      FC Petrocub Hînceşti           3-1     FC Congaz                      FC Petrocub Hînceşti
+      FC Milsami Orhei               3-1     CSCT Dacia-Buiucani            FC Milsami Orhei
+      CF Edineț                      0-0     CMF Cahul                      CMF Cahul (penalties)
+      FC Constructorul Leova         2-2     FC Făleşti                     FC Constructorul Leova (penalties)
+      CSF Bălţi                      4-1     CS Atletic Strășeni            CSF Bălţi
+      FC Vulturii Cutezători         1-1     FC Oguz                        FC Oguz (penalties)
+      CF Locomotiva Ocnița           3-2     EFA Visoca                     CF Locomotiva Ocnița
+      CSF Spartanii-Sportul          0-3     FC Sheriff Tiraspol            FC Sheriff Tiraspol
+    qf (2026-11-25), 4 ties
+      FC Sheriff Tiraspol            0-0     CMF Cahul                      CMF Cahul (penalties)
+      FC Constructorul Leova         2-4     FC Oguz                        FC Oguz
+      FC Milsami Orhei               0-3     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+      CF Locomotiva Ocnița           1-1     CSF Bălţi                      CF Locomotiva Ocnița (penalties)
+    sf (2027-03-17), 2 ties
+      CF Locomotiva Ocnița           1-2     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+      CMF Cahul                      2-2     FC Oguz                        FC Oguz
+    f (2027-05-18), 1 tie
+      FC Oguz                        3-4     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+
+every club can see its own matches
+
+who moved, and what moved them
+  FC Zimbru Chişinău: Moldovan Super Liga -> Moldovan Liga 1 (lost the quarter-final of the Moldovan Super Liga promotion play-off)
+  FC Oguz: Moldovan Liga 1 -> Moldovan Super Liga (promoted from the Relegation group)
+  FC Real Sireţi: Moldovan Super Liga -> Moldovan Liga 1 (lost the semi-final of the Moldovan Super Liga promotion play-off)
+  FC Iskra 2013 Rîbniţa: Moldovan Liga 1 -> Moldovan Super Liga (won the final of the Moldovan Super Liga promotion play-off)
+  FC Stăuceni: Moldovan Liga 1 -> Moldovan Liga 2 (lost the Moldovan Liga 2 promotion play-off)
+  FC Victoria Chişinău: Moldovan Liga 1 -> Moldovan Liga 2 (relegated from the Relegation Group)
+  FC Atletico Bălți: Moldovan Liga 2 -> Moldovan Liga 1 (won the Moldovan Liga 2 promotion play-off)
+  FC Constructorul Leova: Moldovan Liga 2 -> Moldovan Liga 1 (promoted)
+  [db] FC Iskra 2013 Rîbniţa: Moldovan Liga 1 -> Moldovan Super Liga
+  [db] FC Oguz: Moldovan Liga 1 -> Moldovan Super Liga
+  [db] FC Stăuceni: Moldovan Liga 1 -> Moldovan Liga 2
+  [db] FC Victoria Chişinău: Moldovan Liga 1 -> Moldovan Liga 2
+  [db] FC Atletico Bălți: Moldovan Liga 2 -> Moldovan Liga 1
+  [db] FC Constructorul Leova: Moldovan Liga 2 -> Moldovan Liga 1
+  [db] FC Real Sireţi: Moldovan Super Liga -> Moldovan Liga 1
+  [db] FC Zimbru Chişinău: Moldovan Super Liga -> Moldovan Liga 1
+
+every league is the size its file says
+
+=== season 2, played to 2028-06-30 ===
+
+Moldovan Super Liga (Moldovan Super Liga)
+
+  Regular season
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Sheriff Tiraspol            21 15  5  1  59  22  37   50
+    2. FC Milsami Orhei               21 12  3  6  48  25  23   39
+    3. FC Politehnica UTM             21 10  5  6  40  26  14   35
+    4. FC Petrocub Hînceşti           21  9  3  9  34  32   2   30
+    5. CSF Bălţi                      21  5  9  7  25  28  -3   24
+    6. FC Oguz                        21  6  4 11  31  49 -18   22
+    7. CSCT Dacia-Buiucani            21  4  6 11  32  50 -18   18
+    8. FC Iskra 2013 Rîbniţa          21  3  5 13  24  61 -37   14
+
+  Championship group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Sheriff Tiraspol            10  5  2  3  16   9   7   35
+    2. FC Milsami Orhei               10  6  3  1  17   7  10   34
+    3. FC Politehnica UTM             10  5  1  4  15  15   0   26
+    4. FC Petrocub Hînceşti           10  4  1  5  14  15  -1   22
+    5. CSF Bălţi                      10  4  1  5   9  14  -5   19
+    6. FC Oguz                        10  2  0  8   9  20 -11   12
+
+  Relegation group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Zimbru Chişinău             10  6  3  1  12   3   9   21
+    2. CSF Spartanii-Sportul          10  6  2  2  20  11   9   20
+    3. CSCT Dacia-Buiucani            10  4  4  2  20  11   9   16
+    4. CF Univer Comrat               10  4  1  5  12  17  -5   13
+    5. FC Iskra 2013 Rîbniţa          10  2  2  6  12  20  -8    8
+    6. FC Vulturii Cutezători         10  1  2  7   6  20 -14    5
+
+Moldovan Liga 1 (Moldovan Liga 1)
+
+  Group A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Zimbru Chişinău             15 10  3  2  33  15  18   33
+    2. CSF Spartanii-Sportul          15  9  1  5  34  19  15   28
+    3. FCM Ungheni                    15  8  3  4  26  21   5   27
+    4. FC Zimbru Chişinău 2           15  6  2  7  22  26  -4   20
+    5. FC Național Ialoveni           15  2  5  8  13  23 -10   11
+    6. FC Atletico Bălți              15  1  4 10  12  36 -24    7
+
+  Group B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Vulturii Cutezători         15 10  2  3  29  16  13   32
+    2. CF Univer Comrat               15  9  3  3  22  14   8   30
+    3. EFA Visoca                     15  6  2  7  17  18  -1   20
+    4. FC Constructorul Leova         15  5  3  7  18  21  -3   18
+    5. FC Real Sireţi                 15  3  6  6  17  23  -6   15
+    6. FC Făleşti                     15  1  6  8   9  20 -11    9
+
+  Relegation Group
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Real Sireţi                  7  4  2  1  15   9   6   14
+    2. EFA Visoca                      7  4  1  2  11   8   3   13
+    3. FC Constructorul Leova          7  4  0  3  12   8   4   12
+    4. FCM Ungheni                     7  3  1  3  10   9   1   10
+    5. FC Național Ialoveni            7  3  0  4   7   9  -2    9
+    6. FC Făleşti                      7  2  2  3   6   9  -3    8
+    7. FC Atletico Bălți               7  2  1  4  13  17  -4    7
+    8. FC Zimbru Chişinău 2            7  2  1  4   9  14  -5    7
+
+Moldovan Liga 2 (Moldovan Liga 2)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. CF Maiak Chirsova              26 17  4  5  54  24  30   55
+    2. CS Atletic Strășeni            26 14  6  6  47  30  17   48
+    3. FC Chișinău                    26 15  2  9  55  33  22   47
+    4. CF Olimp Comrat                26 13  3 10  40  39   1   42
+    5. FC Speranța Drochia            26 11  7  8  44  36   8   40
+    6. FC Victoria Chişinău           26 12  4 10  56  50   6   40
+    7. CF Locomotiva Ocnița           26 11  5 10  34  28   6   38
+    8. CF Edineț                      26 11  4 11  34  46 -12   37
+    9. FC Țarigrad                    26 11  3 12  42  42   0   36
+   10. FC Steaua Nordului             26 10  3 13  40  51 -11   33
+   11. FC Stăuceni                    26  9  5 12  42  49  -7   32
+   12. CMF Cahul                      26  8  4 14  31  43 -12   28
+   13. FC Congaz                      26  5  5 16  30  54 -24   20
+   14. FC Sheriff Tiraspol 2          26  5  5 16  27  51 -24   20
+
+  mol-1-po1
+    po-r1 (2028-05-30), 2 ties
+      EFA Visoca                     0-2     FC Național Ialoveni           FC Național Ialoveni
+      FC Constructorul Leova         1-4     FCM Ungheni                    FCM Ungheni
+    po-r2 (2028-06-06), 4 ties
+      FC Național Ialoveni           2-2     FC Real Sireţi                 FC Național Ialoveni (penalties)
+      FCM Ungheni                    2-3     FC Vulturii Cutezători         FC Vulturii Cutezători
+      CSF Spartanii-Sportul          1-0     FC Iskra 2013 Rîbniţa          CSF Spartanii-Sportul
+      CSCT Dacia-Buiucani            2-1     CF Univer Comrat               CSCT Dacia-Buiucani
+    po-r3 (2028-06-13), 2 ties
+      FC Național Ialoveni           1-2     CSCT Dacia-Buiucani            CSCT Dacia-Buiucani
+      FC Vulturii Cutezători         1-2     CSF Spartanii-Sportul          CSF Spartanii-Sportul
+    po-r4 (2028-06-20), 1 tie
+      CSCT Dacia-Buiucani            2-1     CSF Spartanii-Sportul          CSCT Dacia-Buiucani
+
+  mol-3-po1
+    po-final (2028-05-30), 1 tie
+      FC Atletico Bălți              1-1     CS Atletic Strășeni            FC Atletico Bălți (extra time)
+
+  mol-cup
+    r1 (2027-09-15), 16 ties
+      FC Petrocub Hînceşti           5-0     FC Național Ialoveni           FC Petrocub Hînceşti
+      FC Vulturii Cutezători         2-0     FC Zimbru Chişinău             FC Vulturii Cutezători
+      FC Oguz                        3-0     EFA Visoca                     FC Oguz
+      FC Steaua Nordului             1-0     CS Atletic Strășeni            FC Steaua Nordului
+      FC Făleşti                     1-3     CF Locomotiva Ocnița           CF Locomotiva Ocnița
+      FC Speranța Drochia            2-3     CMF Cahul                      CMF Cahul
+      CSCT Dacia-Buiucani            3-3     FC Iskra 2013 Rîbniţa          CSCT Dacia-Buiucani (penalties)
+      FC Chișinău                    -1--1   FC Sheriff Tiraspol            nobody
+      FC Atletico Bălți              1-1     FCM Ungheni                    FC Atletico Bălți (penalties)
+      CF Olimp Comrat                1-0     FC Stăuceni                    CF Olimp Comrat
+      CSF Bălţi                      2-0     CSF Spartanii-Sportul          CSF Bălţi
+      FC Politehnica UTM             0-3     FC Milsami Orhei               FC Milsami Orhei
+      FC Congaz                      2-2     FC Constructorul Leova         FC Congaz (penalties)
+      FC Real Sireţi                 0-1     CF Maiak Chirsova              CF Maiak Chirsova
+      FC Victoria Chişinău           0-2     FC Țarigrad                    FC Țarigrad
+      CF Univer Comrat               2-2     CF Edineț                      CF Univer Comrat (penalties)
+    r16 (2027-10-20), 9 ties
+      CSF Bălţi                      4-0     FC Atletico Bălți              CSF Bălţi
+      FC Petrocub Hînceşti           3-1     CF Olimp Comrat                FC Petrocub Hînceşti
+      CF Univer Comrat               1-2     CF Maiak Chirsova              CF Maiak Chirsova
+      FC Țarigrad                    3-1     FC Chișinău                    FC Țarigrad
+      CSCT Dacia-Buiucani            4-2     FC Congaz                      CSCT Dacia-Buiucani
+      CF Locomotiva Ocnița           1-4     FC Oguz                        FC Oguz
+      FC Steaua Nordului             2-0     CMF Cahul                      FC Steaua Nordului
+      FC Vulturii Cutezători         2-1     FC Milsami Orhei               FC Vulturii Cutezători
+      FC Sheriff Tiraspol            goes through without playing
+    qf (2027-11-24), 5 ties
+      CSF Bălţi                      2-1     CF Maiak Chirsova              CSF Bălţi
+      FC Țarigrad                    0-1     FC Oguz                        FC Oguz
+      FC Petrocub Hînceşti           4-2     CSCT Dacia-Buiucani            FC Petrocub Hînceşti
+      FC Steaua Nordului             1-1     FC Vulturii Cutezători         FC Steaua Nordului (penalties)
+      FC Sheriff Tiraspol            goes through without playing
+    sf (2028-03-15), 3 ties
+      FC Oguz                        0-1     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+      FC Steaua Nordului             0-4     CSF Bălţi                      CSF Bălţi
+      FC Sheriff Tiraspol            goes through without playing
+    f (2028-05-16), 2 ties
+      CSF Bălţi                      0-1     FC Petrocub Hînceşti           FC Petrocub Hînceşti
+      FC Sheriff Tiraspol            goes through without playing
+
+every club can see its own matches
+
+who moved, and what moved them
+  FC Zimbru Chişinău: Moldovan Liga 1 -> Moldovan Super Liga (promoted from the Relegation group)
+  FC Zimbru Chişinău 2: Moldovan Liga 1 -> Moldovan Liga 2 (relegated from the Relegation Group)
+  FC Iskra 2013 Rîbniţa: Moldovan Super Liga -> Moldovan Liga 1 (lost the quarter-final of the Moldovan Super Liga promotion play-off)
+  CF Maiak Chirsova: Moldovan Liga 2 -> Moldovan Liga 1 (promoted)
+  [db] FC Zimbru Chişinău: Moldovan Liga 1 -> Moldovan Super Liga
+  [db] FC Zimbru Chişinău 2: Moldovan Liga 1 -> Moldovan Liga 2
+  [db] CF Maiak Chirsova: Moldovan Liga 2 -> Moldovan Liga 1
+  [db] FC Iskra 2013 Rîbniţa: Moldovan Super Liga -> Moldovan Liga 1
+
+every league is the size its file says

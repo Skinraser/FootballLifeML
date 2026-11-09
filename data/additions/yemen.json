@@ -1,0 +1,36 @@
+{
+  "country": 39,
+  "name": "Yemen",
+  "researched": "2026-10-26",
+  "notes": [
+    "The Yemeni League (top level) is still playing its 2025-26 season (started 30 April 2026, suspended May-June, results to 28 August 2026). There is no 2026-27 season yet. It's one 14-club round-robin, not groups: Ahli Sanaa, Hilal Hodeidah, Al-Ittihad Ibb, Al-Mukalla, Al-Oruba, Al-Sadd, Al-Shaab Hadramaut, Al-Tadamun Hadramaut, Al-Wehda Sanaa, Al-Yarmuk, Fahman, Ittihad Hadramout, Salam Al-Gharfa, Shabab Al-Bayda.",
+    "The database splits it into 'Yemeni First Division Group A' and 'Group B' (9 clubs). Missing: Al-Mukalla, Al-Oruba, Al-Sadd, Ittihad Hadramout, Salam Al-Gharfa, Shabab Al-Bayda. Al-Sha'ab Ibb (Group B) isn't in the current top level.",
+    "Nothing was added: there are no squad lists with birth dates on Wikipedia for any Yemeni club, and with no groups in reality there's no right group for a new club. All the database's Yemeni clubs have fewer than 16 players.",
+    "The Yemeni Second Division (level 2) isn't in the database ('Yemeni Third Division' is a lower level).",
+    "Web search hit its usage limit early in this run; research continued with WebFetch on Wikipedia pages only. Wikipedia squad lists for these leagues rarely link player articles, so birth dates (required) could not be found for most squad players, and squads were left out rather than invented."
+  ],
+  "leagues": [
+    {
+      "league": "Yemeni First Division Group A",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yemeni_League",
+        "https://en.wikipedia.org/wiki/2025–26_Yemeni_League"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Yemeni First Division Group B",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Yemeni_League",
+        "https://en.wikipedia.org/wiki/2025–26_Yemeni_League"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

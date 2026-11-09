@@ -1,0 +1,270 @@
+using System.Globalization;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Domain.Structures;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Routing;
+
+namespace FootballLifeModing.Api;
+
+/// <summary>
+/// What is being played in the world on the career's day: every league, cup and continental
+/// competition the structure files describe, with the round each one is on. The files hold one
+/// edition's dates, so they are moved on by whole years to the career's season.
+/// </summary>
+static class WorldCalendarEndpoints
+{
+    public static void MapWorldCalendar(RouteGroupBuilder api)
+    {
+        var g = api.MapGroup("/career/world");
+
+        g.MapGet("", (World w, string? date, string? state, string? scope, string? kind, string? text) =>
+            w.Run(db =>
+            {
+                var on = Parse(date) ?? CareerDate(db);
+                var badges = Badges(w, db);
+                var rows = Competitions(w, on, Game(w, db).CupRoundDays())
+                    .Select(c => Row(c, on, badges))
+                    .Where(r => state is null or "" || r.State == state)
+                    .Where(r => scope is null or "" || string.Equals(r.ScopeId, scope, StringComparison.OrdinalIgnoreCase))
+                    .Where(r => kind is null or "" || r.Kind == kind)
+                    .Where(r => text is null or "" || r.Name.Contains(text, StringComparison.OrdinalIgnoreCase)
+                                                   || r.Scope.Contains(text, StringComparison.OrdinalIgnoreCase))
+                    .OrderBy(r => r.State switch { "underway" => 0, "upcoming" => 1, _ => 2 })
+                    .ThenBy(r => r.Scope, StringComparer.OrdinalIgnoreCase)
+                    .ThenBy(r => r.Level ?? 99)
+                    .ThenBy(r => r.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+                return new WorldCalendarView(Iso(on), rows.Count(r => r.State == "underway"), rows,
+                    rows.Select(r => new ScopeCount(r.ScopeId, r.Scope, 0)).DistinctBy(s => s.Id)
+                        .Select(s => s with { Underway = rows.Count(r => r.ScopeId == s.Id && r.State == "underway") })
+                        .OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase).ToList());
+            }));
+
+        // a league's table and its fixtures, as the career has played them
+        // competitionId names one group of a division played in groups, whose phases are read as
+        // one league (CareerGame.LeaguePhases); without it the league the id names is read
+        g.MapGet("/table", (World w, string id, string? phase, int? season, bool? regularOnly, long? competitionId) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            // the places come with every table: a group's own are marked with its name, so the
+            // screen shows the ones of the table it has open
+            if (competitionId is { } only)
+                return new WorldTableView(game.WorldLeagueOf(id, season),
+                    game.Table(only, regularOnly ?? false, phase, season), game.TablePlaces(id, season));
+            // the places that lead into Europe, Asia or Africa, so the table can colour them in.
+            // A season already played keeps them too — promotion and relegation are the league's
+            // own rules, and where it led in Europe is read from the clubs that really went.
+            return new WorldTableView(game.WorldLeagueOf(id, season), game.WorldTable(id, phase, season, regularOnly ?? false),
+                game.TablePlaces(id, season));
+        }));
+
+        // how a season ended for a league: champions, who went up and down, who is in Europe
+        // one country's whole season: its divisions top to bottom, and what became of each of
+        // them. Promotion and relegation are a country's business rather than a division's — a
+        // club going down out of one is the club coming up into the next (CareerGame.CountrySeason)
+        g.MapGet("/country", (World w, string scope, int? season) => w.Run(db =>
+        {
+            var country = w.Structures.LoadAllShared().Select(f => f.Structure)
+                .FirstOrDefault(s => string.Equals(WorldCalendar.Slug(s.Name), scope, StringComparison.OrdinalIgnoreCase));
+            return country == null
+                ? new CareerGame.CountrySeasonView(0, "", null, 0, [], [])
+                : Game(w, db).CountrySeason(country.Country, season);
+        }));
+
+        g.MapGet("/outcome", (World w, string id, int? season) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            return game.WorldLeagueOf(id, season) is { } league
+                ? game.SeasonOutcome(league.CompetitionId, season)
+                : new CareerGame.SeasonOutcomeView(false, []);
+        }));
+
+        // the parts of a league's season that have a table of their own
+        g.MapGet("/phases", (World w, string id, int? season) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            return game.WorldLeagueOf(id, season) is { } league ? game.LeaguePhases(league.CompetitionId, season) : [];
+        }));
+
+        // what a division played in groups is called as a whole: "Moldovan Liga 1", not its groups
+        g.MapGet("/family", (World w, string id) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            // an object rather than a bare string: a bare one goes back as text/plain, which the
+            // UI's client cannot read, and the whole screen falls over on it
+            return new { name = game.WorldLeagueOf(id) is { } league ? game.LeagueFamilyName(league.CompetitionId) : "" };
+        }));
+
+        // the confederations' rankings of their associations, as the career has them now
+        g.MapGet("/rankings", (World w) => w.Run(db => Game(w, db).NationRankings()));
+
+        g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            var league = game.WorldLeagueOf(id, season);
+            return new WorldFixturesView(league, game.WorldFixtures(id, round, season));
+        }));
+
+        // a continental competition's season: its stages, their tables and their ties
+        g.MapGet("/continental", (World w, string id, int? season) => w.Run(db => Game(w, db).Continental(id, season)));
+
+        // a cup's season: its rounds, their ties and who went through
+        g.MapGet("/cup", (World w, string id, int? season) => w.Run(db => Game(w, db).Cup(id, season)));
+
+        // one competition's whole season, round by round (the id carries a slash for a body's, so it's a query)
+        g.MapGet("/competition", (World w, string id, string? date) =>
+            w.Run(db =>
+            {
+                var on = Parse(date) ?? CareerDate(db);
+                var c = Competitions(w, on, Game(w, db).CupRoundDays()).FirstOrDefault(c => c.Id == id)
+                        ?? throw new ArgumentException($"there's no competition \"{id}\" in the structure files");
+                return new WorldCompetitionView(Row(c, on, Badges(w, db)),
+                    c.Stages.Select(s => new StageRow(s.Id, s.Name, Iso(s.From), s.To == s.From ? null : Iso(s.To),
+                        s.To < on ? "finished" : s.From > on ? "upcoming" : "underway")).ToList());
+            }));
+    }
+
+    /// <summary>Every competition, with its dates moved on to the season the career is in.</summary>
+    static List<CalendarCompetition> Competitions(World w, DateOnly on, IReadOnlyDictionary<string, string>? cupDays = null)
+    {
+        var countries = w.Structures.LoadAllShared().Select(f => f.Structure).ToList();
+        var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure).ToList();
+        // the season a date belongs to, and the one the files were written for
+        var season = on.Month >= 7 ? on.Year : on.Year - 1;
+        var files = countries.Select(WorldCalendar.BaseSeason).FirstOrDefault(y => y != null) ?? season;
+        return WorldCalendar.All(countries, bodies).Select(c => c.Shift(season - files)).Select(c => OnTheDay(c, cupDays)).ToList();
+    }
+
+    /// <summary>
+    /// A cup's rounds on the days the career really plays them: a round written for a day its
+    /// country's leagues are playing on is moved, and this screen shows the day it moved to
+    /// (CareerGame.Cups, RoundDay).
+    /// </summary>
+    static CalendarCompetition OnTheDay(CalendarCompetition c, IReadOnlyDictionary<string, string>? days)
+    {
+        if (days == null || days.Count == 0 || c.Kind is not (WorldCalendar.Cup or WorldCalendar.SuperCup)) return c;
+        var stages = c.Stages.Select(s =>
+        {
+            var from = days.TryGetValue($"{c.Id}/{s.Id}", out var one) && Parse(one) is { } d ? d : s.From;
+            var to = days.TryGetValue($"{c.Id}/{s.Id}/2", out var two) && Parse(two) is { } e ? e : s.To == s.From ? from : s.To;
+            return s with { From = from, To = to < from ? from : to };
+        }).OrderBy(s => s.From).ToList();
+        return stages.Count == 0 ? c : c with { Stages = stages, Starts = stages[0].From, Ends = stages[^1].To };
+    }
+
+    /// <summary>
+    /// What the pictures are drawn by: our own nation id for each country of FL26's data, and our
+    /// own competition id for each league of the structure files. The structure files write
+    /// FL26's country id, which is not ours, so a flag taken straight from them is another
+    /// country's.
+    /// </summary>
+    /// <param name="Confederations">FL26's country id to the confederation it plays in ("UEFA", "CAF", …).</param>
+    /// <param name="Bodies">That confederation's code to the body whose competitions its clubs play in.</param>
+    sealed record BadgeIds(Dictionary<int, int> Nations, Dictionary<string, long> Leagues,
+                           Dictionary<int, string> Confederations, Dictionary<string, BodyRef> Bodies);
+
+    /// <summary>A confederation, or FIFA, as a competition says which one it belongs to.</summary>
+    public sealed record BodyRef(string Id, string Name, string Kind);
+
+    static BadgeIds Badges(World w, FootballLifeModing.Data.WorldDb db)
+    {
+        var rows = db.Connection.Rows<(long GameId, long Id, string? Confederation)>(
+            "SELECT game_id, id, confederation FROM nation").ToList();
+        var nations = rows.GroupBy(n => (int)n.GameId).ToDictionary(g => g.Key, g => (int)g.First().Id);
+        var confederations = rows.Select(n => (n.GameId, Name: ConfederationName(n.Confederation)))
+            .Where(n => n.Name != null)
+            .GroupBy(n => (int)n.GameId).ToDictionary(g => g.Key, g => g.First().Name!);
+        var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure)
+            .Where(b => !string.IsNullOrWhiteSpace(b.Confederation))
+            .GroupBy(b => b.Confederation!, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => new BodyRef(g.First().Id, g.First().Name, g.First().Kind), StringComparer.OrdinalIgnoreCase);
+        return new BadgeIds(nations, Game(w, db).WorldLeagueCompetitions(), confederations, bodies);
+    }
+
+    /// <summary>
+    /// The confederation a nation row names. The column is a choice, so it holds the number of
+    /// the name in <see cref="Schemas.Confederations"/> rather than the name itself; a row that
+    /// has the name written out is taken as it is.
+    /// </summary>
+    static string? ConfederationName(string? stored)
+    {
+        if (string.IsNullOrWhiteSpace(stored)) return null;
+        if (!int.TryParse(stored, NumberStyles.Integer, CultureInfo.InvariantCulture, out var choice))
+            return stored;
+        return choice > 0 && choice < Schemas.Confederations.Length ? Schemas.Confederations[choice] : null;
+    }
+
+    /// <summary>
+    /// Which confederation a competition sits under: a body's own competitions say so in their id
+    /// ("uefa/ucl"), and a country's leagues and cups take their country's. A country whose
+    /// confederation has no file of its own is still grouped by its code, so nothing is homeless.
+    /// </summary>
+    static BodyRef? BodyOf(CalendarCompetition c, BadgeIds badges)
+    {
+        if (c.Id.IndexOf('/') is var slash and > 0)
+        {
+            var id = c.Id[..slash];
+            return badges.Bodies.Values.FirstOrDefault(b => string.Equals(b.Id, id, StringComparison.OrdinalIgnoreCase))
+                   ?? new BodyRef(id, c.Scope, id.Equals("fifa", StringComparison.OrdinalIgnoreCase) ? "world" : "confederation");
+        }
+        if (c.CountryCode is not { } code || !badges.Confederations.TryGetValue(code, out var confederation)) return null;
+        return badges.Bodies.TryGetValue(confederation, out var body) ? body : new BodyRef(confederation.ToLowerInvariant(), confederation, "confederation");
+    }
+
+    static CompetitionRow Row(CalendarCompetition c, DateOnly on, BadgeIds badges)
+    {
+        var state = c.StateOn(on);
+        var stage = state == CompetitionState.Upcoming ? null : c.StageOn(on);
+        var next = c.NextStage(on);
+        var playingToday = c.Stages.Any(s => on >= s.From && on <= s.To);
+        var nation = c.CountryCode is { } code && badges.Nations.TryGetValue(code, out var ours) ? ours : (int?)null;
+        var league = badges.Leagues.TryGetValue(c.Id, out var competition) ? competition : (long?)null;
+        // a league wears its own logo, anything else its trophy's; a body's id carries its body
+        // in front of it ("uefa/ucl"), and the badge is kept under the competition's own id
+        var (badgeKind, badgeId) = league is { } id
+            ? ("competitions", id)
+            : (CupBadge.Kind, CupBadge.IdOf(c.Id[(c.Id.IndexOf('/') + 1)..]));
+        var body = BodyOf(c, badges);
+        return new CompetitionRow(c.Id, c.Name, c.Kind, c.Scope, c.ScopeId, nation, league, c.Level,
+            Iso(c.Starts), Iso(c.Ends),
+            state switch { CompetitionState.Underway => "underway", CompetitionState.Upcoming => "upcoming", _ => "finished" },
+            stage?.Name, stage == null ? null : c.Stages.ToList().IndexOf(stage) + 1, c.Stages.Count,
+            playingToday, next?.Name, next == null ? null : Iso(next.From), badgeKind, badgeId,
+            body?.Id ?? "", body?.Name ?? "", body?.Kind ?? "");
+    }
+
+    static DateOnly CareerDate(FootballLifeModing.Data.WorldDb db)
+    {
+        var info = new CareerGame(db).Info();
+        return Parse(info.Date) ?? DateOnly.FromDateTime(DateTime.Today);
+    }
+
+    static CareerGame Game(World w, FootballLifeModing.Data.WorldDb db) => new(db, w.Structures.Dir);
+
+    static DateOnly? Parse(string? s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : null;
+
+    static string Iso(DateOnly d) => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+
+public sealed record WorldCalendarView(string Date, int Underway, List<CompetitionRow> Competitions, List<ScopeCount> Scopes);
+
+public sealed record ScopeCount(string Id, string Name, int Underway);
+
+/// <param name="BodyId">The confederation it is played under ("uefa"), or "fifa"; empty when nothing says.</param>
+/// <param name="BodyKind">"confederation", or "world" for FIFA's own competitions.</param>
+public sealed record CompetitionRow(string Id, string Name, string Kind, string Scope, string ScopeId, int? NationId, long? CompetitionId, int? Level,
+                                    string Starts, string Ends, string State, string? Stage, int? StageNumber, int Stages,
+                                    bool PlayingToday, string? NextStage, string? NextDate, string BadgeKind = "competitions", long BadgeId = 0,
+                                    string BodyId = "", string Body = "", string BodyKind = "");
+
+public sealed record StageRow(string Id, string Name, string Date, string? EndDate, string State);
+
+public sealed record WorldCompetitionView(CompetitionRow Competition, List<StageRow> Stages);
+
+public sealed record WorldTableView(WorldLeagueView? League, List<StandingRow> Table,
+                                    List<CareerGame.PlaceMark>? Places = null);
+
+public sealed record WorldFixturesView(WorldLeagueView? League, List<FixtureView> Fixtures);

@@ -1,0 +1,89 @@
+{
+  "country": 40,
+  "name": "Kyrgyzstan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year, started March 2026). Line-up from soccer365.ru (competition 1299, 2026 table) and the Wikipedia 2026 Kyrgyz Premier League page; they agree.",
+    "Kyrgyzstani High League: 16 clubs. The league had 14 clubs in 2025 and was officially expanded to 16 for 2026 (renamed Higher League); 16 is used. 2026 newcomers FK Asia Talas and FK Toktogul are in the database, and AsiaGoal Bishkek kept its place. The database already has exactly the 16 clubs of 2026, all with 29+ players, so nothing changes."
+  ],
+  "leagues": [
+    {
+      "league": "Kyrgyzstani High League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/1299/",
+        "https://en.wikipedia.org/wiki/2026_Kyrgyz_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "Abdysh-Ata Kant",
+          "db_id": 10016
+        },
+        {
+          "club": "Alay Osh",
+          "db_id": 10247
+        },
+        {
+          "club": "Alga Bishkek",
+          "db_id": 10249
+        },
+        {
+          "club": "Dordoy Bishkek",
+          "db_id": 10131
+        },
+        {
+          "club": "FK Asia Talas",
+          "db_id": 10298
+        },
+        {
+          "club": "FK AsiaGoal Bishkek",
+          "db_id": 9760
+        },
+        {
+          "club": "FK Bars Karakol",
+          "db_id": 9759
+        },
+        {
+          "club": "FK Bishkek City",
+          "db_id": 9761
+        },
+        {
+          "club": "FK KyrgyzAltyn",
+          "db_id": 9739
+        },
+        {
+          "club": "FK Toktogul",
+          "db_id": 10297
+        },
+        {
+          "club": "FK Özgön",
+          "db_id": 9758
+        },
+        {
+          "club": "Ilbirs Kant",
+          "db_id": 9557
+        },
+        {
+          "club": "Muras United",
+          "db_id": 9707
+        },
+        {
+          "club": "Neftchi Kochkor-Ata",
+          "db_id": 10248
+        },
+        {
+          "club": "OShMU Aldier",
+          "db_id": 9712
+        },
+        {
+          "club": "Talant Besh-Künggöy",
+          "db_id": 9558
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

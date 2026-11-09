@@ -1,0 +1,86 @@
+{
+  "country": 38,
+  "name": "Vietnam",
+  "researched": "2026-10-27",
+  "notes": [
+    "V.League 1 2026/27 (started 4 September 2026): 14 clubs, the usual size (14 in 2023/24, 2024/25, 2025/26 and 2026/27). Promoted Bac Ninh and Truong Tuoi Dong Nai (renamed Dong Nai City on 3 September 2026; database 'TT Dong Nai') replaced relegated Becamex Ho Chi Minh City and PVF-CAND, neither of which the database has any more. The database already holds exactly this line-up; nothing leaves, nothing is missing.",
+    "Name mapping: 'Da Nang' = SHB Da Nang, 'Nam Dinh' = Thep Xanh Nam Dinh, 'CA TPHCM' = Cong An Ho Chi Minh City, 'Thanh Hoa' (Dong A Thanh Hoa renamed 24 August 2026).",
+    "Every club has 32 or more players in the database, so no squad top-ups.",
+    "Earlier research's V.League Two entry (12 new clubs) is dropped: the database has no second level for Vietnam, and additions only fill leagues the database has."
+  ],
+  "leagues": [
+    {
+      "league": "V.League One",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_V.League_1",
+        "https://soccer365.ru/competitions/733/",
+        "https://vietnamnet.vn/en/v-league-2026-27-kicks-off-sept-4-with-361-000-prize-pool-2548778.html"
+      ],
+      "line_up": [
+        {
+          "club": "Bac Ninh FC",
+          "db_id": 10292,
+          "from": "V.League 2 (promoted)"
+        },
+        {
+          "club": "CA TPHCM",
+          "db_id": 9319
+        },
+        {
+          "club": "Cong An Ha Noi",
+          "db_id": 9320
+        },
+        {
+          "club": "Da Nang",
+          "db_id": 10053
+        },
+        {
+          "club": "Ha Noi FC",
+          "db_id": 9887
+        },
+        {
+          "club": "Hai Phong",
+          "db_id": 10090
+        },
+        {
+          "club": "Hoang Anh Gia Lai",
+          "db_id": 10089
+        },
+        {
+          "club": "Hong Linh Ha Tinh",
+          "db_id": 10252
+        },
+        {
+          "club": "Nam Dinh",
+          "db_id": 9119
+        },
+        {
+          "club": "Ninh Binh",
+          "db_id": 9835
+        },
+        {
+          "club": "Song Lam Nghe An",
+          "db_id": 9318
+        },
+        {
+          "club": "TT Dong Nai",
+          "db_id": 10293,
+          "from": "V.League 2 (promoted)"
+        },
+        {
+          "club": "Thanh Hoa",
+          "db_id": 10088
+        },
+        {
+          "club": "The Cong-Viettel FC",
+          "db_id": 10253
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

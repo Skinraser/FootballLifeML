@@ -1,0 +1,120 @@
+{
+  "country": 6,
+  "name": "Cambodia",
+  "season": {
+    "starts": "2026-08-01",
+    "ends": "2027-05-31",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-08-25"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "the Cambodian Premier League moved to an autumn-spring calendar; the 2025/26 season ran Aug 2025 - May 2026 and these dates are modelled on it",
+      "FFC registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "khm-1",
+      "name": "Cambodian Premier League",
+      "source": [
+        "Cambodian Premier League"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "11 clubs: a double round robin, after which the top 6 play a championship round; modelled as a double round robin",
+        "Cambodian League 2 is not in the data, so the Premier League is the whole pyramid and nobody goes down (no club went down in 2025/26 either, because League 2 was cancelled)",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "khm-cup",
+      "name": "Hun Sen Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "khm-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the Hun Sen Cup is open to provincial and amateur clubs from across the country; only the 11 Premier League clubs are in the data, so the first round is mostly byes",
+        "round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

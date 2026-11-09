@@ -1,0 +1,173 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>
+/// Club money (docs/economy.md). The figures themselves are a model, so what is checked here is
+/// the shape of it: that a bigger club earns more, that no club starts out unable to pay the
+/// wages it already owes, and that a season of football moves the money at all.
+/// </summary>
+public class FinanceTests
+{
+    /// <summary>
+    /// Runs the career on to a day. SimulateTo stops at anything that wants an answer — a
+    /// contract running out, the season ending — so it is called again until the day is reached.
+    /// </summary>
+    static void RunTo(CareerGame game, string date)
+    {
+        for (var i = 0; i < 500; i++)
+        {
+            var info = game.Info();
+            if (string.CompareOrdinal(info.Date!, date) >= 0) return;
+            if (info.SeasonOver) { game.NextSeason(); continue; }
+            game.SimulateTo(date);
+        }
+        throw new InvalidOperationException($"the career never reached {date}");
+    }
+
+    [Fact]
+    public void Income_rises_with_the_squad_and_falls_down_the_pyramid()
+    {
+        var top = ClubFinance.Of(1_200_000_000, 1, 400_000_000);
+        var mid = ClubFinance.Of(300_000_000, 1, 400_000_000);
+        var small = ClubFinance.Of(3_000_000, 1, 4_000_000);
+        Assert.True(top.Total > mid.Total && mid.Total > small.Total);
+        // a giant takes hundreds of millions and a champion of a small country about a million
+        Assert.InRange(top.Total, 250_000_000, 900_000_000);
+        Assert.InRange(small.Total, 300_000, 4_000_000);
+        // the same squad one division down earns less, and broadcasting is what falls away
+        var second = ClubFinance.Of(300_000_000, 2, 400_000_000);
+        Assert.True(second.Total < mid.Total);
+        Assert.True(second.Tv < mid.Tv / 4);
+    }
+
+    [Fact]
+    public void A_wage_budget_never_falls_under_the_bill_a_club_already_pays()
+    {
+        // a club whose budget fell under its own wages could never sign anyone again
+        var poor = ClubFinance.WageBudget(wageBill: 50_000, income: 100_000);
+        Assert.True(poor >= 50_000);
+        var rich = ClubFinance.WageBudget(wageBill: 1_000_000, income: 200_000_000);
+        Assert.True(rich > 1_000_000 * ClubFinance.WageFloor);
+    }
+
+    [Fact]
+    public void Prize_money_rewards_where_a_club_finished()
+    {
+        var champions = ClubFinance.LeaguePrize(100_000_000, position: 1, clubs: 20);
+        var bottom = ClubFinance.LeaguePrize(100_000_000, position: 20, clubs: 20);
+        Assert.True(champions > bottom * 3);
+        Assert.True(ClubFinance.LeaguePrize(100_000, 1, 20) < champions / 100);
+    }
+
+    [Fact]
+    public void What_a_club_carries_beyond_its_wages_grows_with_what_it_earns()
+    {
+        // The costs that are not wages used to be a flat share of the wage bill, which got both
+        // ends wrong at once: a Premier League club's whole outgoings came to barely half what it
+        // earned while a third-division club's came to a quarter more than it earned. They are
+        // read off income now, because that is how a stadium, an academy and five years of
+        // amortised transfer fees really behave (docs/economy.md).
+        var giant = ClubFinance.OperatingShare(300_000_000);
+        var middling = ClubFinance.OperatingShare(90_000_000);
+        var small = ClubFinance.OperatingShare(2_000_000);
+        Assert.True(giant > middling && middling > small, $"{giant} / {middling} / {small}");
+        Assert.InRange(giant, 0.15, 0.25);
+        Assert.InRange(small, 0.05, 0.08);
+        // and the whole of it stays a minority of what a club earns: wages are the big cost
+        Assert.True(giant < 0.5);
+        // and a club with nothing coming in still carries something
+        Assert.True(ClubFinance.OperatingShare(0) >= 0.05);
+        Assert.True(ClubFinance.Operating(200_000_000) > ClubFinance.Operating(20_000_000) * 5);
+    }
+
+    [Fact]
+    public void A_european_night_pays_what_the_competition_pays_not_what_the_club_earns()
+    {
+        // the fee is a share of what the competition's own entrants earn between them, so the
+        // same night is worth the same to both clubs in it — which is why a European run is a
+        // fortune to a small club and a useful season to a big one
+        var rich = ClubFinance.ContinentalFee(400_000_000);
+        var modest = ClubFinance.ContinentalFee(40_000_000);
+        Assert.True(rich > modest * 5);
+        // a deep run in a big competition is worth real money without being worth a TV deal:
+        // seventeen nights of it against a two-hundred-million turnover
+        Assert.InRange(rich * 17 / 200_000_000.0, 0.4, 1.2);
+    }
+
+    [Fact]
+    public void Every_club_starts_with_money_it_earns_and_wages_it_can_pay()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            var rows = db.Connection.Rows<(long Club, long Balance, long Wage, long Bill, long Tv, long Commercial, long Gate, long Stadium)>("""
+                SELECT club_id, balance, wage_budget, wage_bill, tv_income, commercial_income, gate_match, stadium FROM career_club
+                """);
+            Assert.Equal(clubs.Count, rows.Count);
+            Assert.All(rows, r =>
+            {
+                Assert.True(r.Bill > 0, "a club with a squad pays wages");
+                Assert.True(r.Wage >= r.Bill, "no club starts unable to pay the wages it already owes");
+                Assert.True(r.Commercial > 0 && r.Gate > 0, "a club earns at the gate and from its sponsors");
+                Assert.True(r.Stadium >= 500);
+            });
+            // the stronger club of the league is the richer one
+            var strongest = rows.OrderByDescending(r => r.Commercial).First();
+            Assert.Equal(clubs[7], strongest.Club);
+        }
+    }
+
+    [Fact]
+    public void A_season_pays_wages_and_brings_money_in()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            RunTo(game, "2027-06-29");
+            var f = game.Finance(clubs[3]);
+            Assert.True(f.Season.Wages > 0, "wages are paid every Monday");
+            Assert.True(f.Season.Running > 0, "the club costs something to run");
+            Assert.True(f.Season.Gate > 0, "home matches are played and taken at the gate");
+            Assert.True(f.Season.Tv > 0 && f.Season.Commercial > 0, "broadcasting and commercial money comes in monthly");
+            Assert.True(f.Season.Prize > 0, "the league pays out when it settles");
+            // and what it says it earns is of the same order as what it actually took
+            var taken = f.Season.Gate + f.Season.Tv + f.Season.Commercial;
+            Assert.InRange(taken, f.Income.Total * 0.5, f.Income.Total * 1.5);
+        }
+    }
+
+    [Fact]
+    public void Next_season_budgets_come_from_what_the_club_earned()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            RunTo(game, "2027-07-02");
+            // the season just gone is kept, and the counters start again
+            var kept = db.Connection.Rows<(long Club, long Gate, long Wages)>(
+                "SELECT club_id, gate, wages FROM career_club_finance WHERE season = 2026");
+            Assert.NotEmpty(kept);
+            Assert.All(kept, k => Assert.True(k.Wages > 0));
+            var f = game.Finance(clubs[3]);
+            Assert.True(f.Season.Wages < kept.First(k => k.Club == clubs[3]).Wages,
+                "the new season's ledger starts again from nothing");
+            Assert.True(f.WageBudget >= f.WageBill);
+            // and the club carries the costs that are not wages, charged every week beside them
+            Assert.All(db.Connection.Rows<long>("SELECT operating_cost FROM career_club"),
+                cost => Assert.True(cost > 0, "a club with income carries no costs beyond its wages"));
+        }
+    }
+}

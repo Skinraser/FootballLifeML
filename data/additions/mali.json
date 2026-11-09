@@ -1,0 +1,41 @@
+{
+  "country": 73,
+  "name": "Mali",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
+    "Ligue 1 2026/27 (14): missing CS Bamako and AS Sigui Kayes (promoted). 'Football Club Diarra' = FC Diarra; 'Derby Football Académie' = Derby Academie.",
+    "US Bougouni was relegated after 2025/26 but is still in the database's Ligue 1.",
+    "Ligue 2 isn't in the database (its regional leagues are lower levels): skipped.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: most Ligue 1 clubs."
+  ],
+  "leagues": [
+    {
+      "league": "Malian Ligue 1",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_Mali_de_football_2026-2027"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Club Sportif de Bamako",
+          "short_name": "CS Bamako",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Mali_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "AS Sigui Kayes",
+          "short_name": "Sigui Kayes",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Mali_de_football_2026-2027"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

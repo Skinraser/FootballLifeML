@@ -1,0 +1,61 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine;
+
+namespace FootballLifeModing.GameLink;
+
+/// <summary>
+/// Takes a result file from the Sider module into the career: checks it's the exported fixture
+/// with the slot clubs, maps the game's player ids back to ours, and plays it as your result.
+/// A file that can't be used stays where it is, and the reason is reported.
+/// </summary>
+public sealed class ResultImporter(WorldDb db)
+{
+    public sealed record Outcome(string File, bool Imported, string Message, long? FixtureId = null);
+
+    /// <summary>Every result file waiting in the results folder, oldest first.</summary>
+    public List<Outcome> ImportAll()
+    {
+        var config = GameLinkConfig.Load(db);
+        if (config == null || !Directory.Exists(config.ResultsDir)) return [];
+        return Directory.GetFiles(config.ResultsDir, "*.json").OrderBy(File.GetLastWriteTimeUtc).Select(Import).ToList();
+    }
+
+    public Outcome Import(string path)
+    {
+        var name = Path.GetFileName(path);
+        var config = GameLinkConfig.Load(db) ?? throw new InvalidOperationException("the game link isn't installed");
+        try
+        {
+            var file = ResultFile.Parse(File.ReadAllText(path));
+            var fixtureId = long.Parse(file.Fixture);
+            if (file.HomeTeam != config.HomeTeam || file.AwayTeam != config.AwayTeam)
+                return new Outcome(name, false, $"the teams in the file ({file.HomeTeam} v {file.AwayTeam}) aren't Career Home v Career Away: pick those two in Kick Off", fixtureId);
+            var map = db.Connection.Rows<(long Game, long Player, long Club, long Fixture)>("SELECT game_player_id, player_id, club_id, fixture_id FROM game_link_player")
+                .ToDictionary(m => (uint)m.Game);
+            if (map.Count > 0 && map.Values.First().Fixture != fixtureId)
+                return new Outcome(name, false, $"the last export was for another match ({map.Values.First().Fixture}); export this one and play it again", fixtureId);
+
+            var game = new CareerGame(db);
+            var plan = game.MatchSquads(fixtureId);
+            long Club(uint team) => team == config.HomeTeam ? plan.Home.ClubId : plan.Away.ClubId;
+            long? Ours(uint? gid) => gid is { } g && map.TryGetValue(g, out var m) ? m.Player : null;
+            var players = file.Players?.Where(p => map.ContainsKey(p.Player))
+                .Select(p => new GamePlayerLine(map[p.Player].Player, Club(p.Team), p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red,
+                    p.Injured, p.Rating)).ToList();
+            var events = file.Events?.Select(e => new GameEvent(e.Minute, e.Type, Club(e.Team), Ours(e.Player), Ours(e.Assist), Ours(e.PlayerOff), Ours(e.PlayerOn)))
+                .ToList();
+            var view = game.ApplyResult(fixtureId, new GameResult(file.HomeScore, file.AwayScore, file.PkHome, file.PkAway, players, events));
+
+            Directory.CreateDirectory(config.ImportedDir);
+            File.Move(path, Path.Combine(config.ImportedDir, $"{Path.GetFileNameWithoutExtension(path)}-{DateTime.Now:yyyyMMdd-HHmmss}.json"), overwrite: true);
+            var detail = players is { Count: > 0 } ? $"with {players.Count} players' stats" : "score only; the sim filled in the detail";
+            return new Outcome(name, true, $"{view.Fixture.Home} {file.HomeScore}–{file.AwayScore} {view.Fixture.Away} ({detail})", fixtureId);
+        }
+        catch (Exception e) when (e is InvalidDataException or InvalidOperationException or KeyNotFoundException or FormatException
+                                      or ArgumentException or System.Text.Json.JsonException or IOException)
+        {
+            return new Outcome(name, false, e.Message);
+        }
+    }
+}

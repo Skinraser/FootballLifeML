@@ -1,0 +1,67 @@
+{
+  "country": 205,
+  "name": "Estonia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year) as it started. Estonian Premier League (Meistriliiga): usual size 10 (every season since 2005). 2026: Nõmme United promoted as 2025 Esiliiga champions, Tallinna Kalev relegated. All 10 are in the database with 16+ players; nothing to add or remove. Sources: Wikipedia 2026 Meistriliiga, soccer365.ru competition 572, jalgpall.ee.",
+    "The earlier file's Estonian First League (Esiliiga) section was dropped: that league is no longer in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Estonian Premier League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Meistriliiga",
+        "https://soccer365.ru/competitions/572/",
+        "https://jalgpall.ee/voistlused/52/premium-liiga"
+      ],
+      "line_up": [
+        {
+          "club": "FC Flora Tallinn",
+          "db_id": 6417
+        },
+        {
+          "club": "FC Kuressaare",
+          "db_id": 4975
+        },
+        {
+          "club": "FC Nõmme United",
+          "db_id": 7527,
+          "from": "Esiliiga (2025 champions; not in the database)"
+        },
+        {
+          "club": "FCI Levadia Tallinn",
+          "db_id": 4537
+        },
+        {
+          "club": "Harju JK Laagri",
+          "db_id": 2618
+        },
+        {
+          "club": "JK Narva Trans",
+          "db_id": 6432
+        },
+        {
+          "club": "JK Tammeka Tartu",
+          "db_id": 5062
+        },
+        {
+          "club": "Nõmme Kalju FC",
+          "db_id": 6494
+        },
+        {
+          "club": "Paide Linnameeskond",
+          "db_id": 3661
+        },
+        {
+          "club": "Pärnu JK Vaprus",
+          "db_id": 4530
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

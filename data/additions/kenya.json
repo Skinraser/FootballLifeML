@@ -1,0 +1,679 @@
+{
+  "country": 67,
+  "name": "Kenya",
+  "researched": "2026-10-27",
+  "notes": [
+    "Kenyan Premier League 2026/27 (started 10 Oct 2026): 18 clubs, the usual size (18 in every season 2021/22-2025/26 on soccer365). Line-up identical on soccer365 and Soccerway.",
+    "Out: Kariobangi Sharks (16th, lost the promotion/relegation play-off), Bidco United and Sofapaka (17th/18th in 2025/26) to the National Super League, which is not in the database. In: 3K FC, Migori Youth and Mombasa United (soccer365 calls it 'Mombasa Elite') from the 2025/26 National Super League. No fill-ins needed.",
+    "3K FC, Migori Youth FC and Mombasa United FC are added WITHOUT players: no current squad is published anywhere I could read (GSA team pages list 0 players, or only one from 2023/24 for Migori; soccer365 lists none; Soccerway squad pages could not be read). Their squads still need to be found.",
+    "All other line-up clubs already have 16+ players.",
+    "2026-10-27: at the user's request, 66 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Kenyan Premier Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://soccer365.ru/competitions/431/",
+        "https://www.soccerway.com/kenya/premier-league/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Kenyan_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Leopards SC",
+          "db_id": 8655
+        },
+        {
+          "club": "APS Bomet",
+          "db_id": 7894
+        },
+        {
+          "club": "Bandari FC",
+          "db_id": 7817
+        },
+        {
+          "club": "Gor Mahia FC",
+          "db_id": 8658
+        },
+        {
+          "club": "Kakamega Homeboyz FC",
+          "db_id": 8019
+        },
+        {
+          "club": "Kenya Commercial Bank SC",
+          "db_id": 8654
+        },
+        {
+          "club": "Kenya Police FC",
+          "db_id": 7892
+        },
+        {
+          "club": "Mara Sugar FC",
+          "db_id": 8417
+        },
+        {
+          "club": "Mathare United FC",
+          "db_id": 8912
+        },
+        {
+          "club": "Murang'a Seal FC",
+          "db_id": 7895
+        },
+        {
+          "club": "Nairobi United",
+          "db_id": 8488
+        },
+        {
+          "club": "Posta Rangers FC",
+          "db_id": 7956
+        },
+        {
+          "club": "Shabana FC",
+          "db_id": 8656
+        },
+        {
+          "club": "Tusker FC",
+          "db_id": 8657
+        },
+        {
+          "club": "Ulinzi Stars FC",
+          "db_id": 8659
+        },
+        {
+          "club": "3K FC",
+          "db_id": null
+        },
+        {
+          "club": "Migori Youth FC",
+          "db_id": null
+        },
+        {
+          "club": "Mombasa United FC",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Bidco United FC",
+          "db_id": 7955,
+          "to_league": null,
+          "why": "relegated (17th in 2025/26) to the National Super League (not in the database)"
+        },
+        {
+          "club": "FC Kariobangi Sharks",
+          "db_id": 8001,
+          "to_league": null,
+          "why": "relegated (16th in 2025/26, lost the play-off) to the National Super League (not in the database)"
+        },
+        {
+          "club": "Sofapaka FC",
+          "db_id": 7920,
+          "to_league": null,
+          "why": "relegated (18th in 2025/26) to the National Super League (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "3K FC",
+          "short_name": "3K",
+          "sources": [
+            "https://soccer365.ru/clubs/29587/",
+            "https://globalsportsarchive.com/en/soccer/team/3k-fc/67537/"
+          ],
+          "players": [
+            {
+              "name": "Vincent Kweyu",
+              "birth_date": "2003",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Geoffrey Sunga",
+              "birth_date": "1997",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kelly Ogolla",
+              "birth_date": "2001",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oliver Ochieng",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shariff Wahongo",
+              "birth_date": "1996",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Javan Lutta",
+              "birth_date": "1997",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charles Somobwana",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emmanuel Amwayi",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lucas Ochieng",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brian Onganya",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Vincent Otieno",
+              "birth_date": "1996",
+              "nationality": "Kenya",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charles Omondi",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Steveaustine Opande",
+              "birth_date": "2002",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilkins Okumu",
+              "birth_date": "1997",
+              "nationality": "Kenya",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Omuri",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kelvin Onesmas",
+              "birth_date": "2002",
+              "nationality": "Kenya",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Telvin Lihanda",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dalphine Makari",
+              "birth_date": "2002",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alex Ogam",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bonface Ngume",
+              "birth_date": "2004",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Herman Obina",
+              "birth_date": "2002",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rashid Oyugi",
+              "birth_date": "2005",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Migori Youth FC",
+          "short_name": "Migori Youth",
+          "sources": [
+            "https://soccer365.ru/clubs/13986/",
+            "https://globalsportsarchive.com/en/soccer/team/migori-youth-ta/38642/"
+          ],
+          "players": [
+            {
+              "name": "Elijah Wepo",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin Kwasira",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Enock Munane",
+              "birth_date": "2001",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Ogenda",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shami Okumu",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bob Awita",
+              "birth_date": "1998",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ryan Bwire",
+              "birth_date": "2005",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mathew Saenyi",
+              "birth_date": "2005",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Apollo Masaka",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Isaac Mieno",
+              "birth_date": "2002",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Collins Masinde",
+              "birth_date": "1996",
+              "nationality": "Kenya",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lawrence Jerome",
+              "birth_date": "2003",
+              "nationality": "Kenya",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Caleb Baraka",
+              "birth_date": "2001",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Evans Onyango",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Sije",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josephat Machaka",
+              "birth_date": "1996",
+              "nationality": "Kenya",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Msagha",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Evans Kago",
+              "birth_date": "2005",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ian Odhiambo",
+              "birth_date": "1999",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Evans Isabwa",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Randy Omija",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michael Indeche",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Mombasa United FC",
+          "short_name": "Mombasa United",
+          "sources": [
+            "https://soccer365.ru/clubs/29580/",
+            "https://globalsportsarchive.com/en/soccer/team/mombasa-united-fc/57136/"
+          ],
+          "players": [
+            {
+              "name": "Musa Ramadhan",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Enock Idah",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Muthomi Wafula",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Asieche",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shaphan Ikutwa",
+              "birth_date": "2005",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Gethoi",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amos Mwirigi",
+              "birth_date": "2001",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Peter Opoyo",
+              "birth_date": "2000",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sydney Otieno",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tarick Wakhungu",
+              "birth_date": "1997",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nichodemus Omalla",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dalphine Mutinda",
+              "birth_date": "2003",
+              "nationality": "Kenya",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gospel Kangeta",
+              "birth_date": "2004",
+              "nationality": "Kenya",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brian Mutanda",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Veron Ochieng",
+              "birth_date": "1998",
+              "nationality": "Kenya",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Patrick Amatton",
+              "birth_date": "1997",
+              "nationality": "Kenya",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ryan Shikanda",
+              "birth_date": "1995",
+              "nationality": "Kenya",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jimmy Obala",
+              "birth_date": "1993",
+              "nationality": "Kenya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andrew Alushula",
+              "birth_date": "1994",
+              "nationality": "Kenya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elias Wafula",
+              "birth_date": "1996",
+              "nationality": "Kenya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dominic Wahongo",
+              "birth_date": "1998",
+              "nationality": "Kenya",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charles Mwangi",
+              "birth_date": "2006",
+              "nationality": "Kenya",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

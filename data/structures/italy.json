@@ -1,0 +1,1198 @@
+{
+  "country": 215,
+  "name": "Italy",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-29",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "summer window opens 29 Jun 2026 for Serie A but 1 Jul for Serie B and C (FIGC terms as reported by Fantacalcio/Diretta); both windows close at 20:00",
+      "Serie D (amateur) registration windows differ and aren't modelled"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ita-1",
+      "name": "Serie A",
+      "source": [
+        "Italian Serie A"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ita-2",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "a tie on points for 1st or for 17th (last safe place) is settled by a play-off (one match for the title, two legs for 17th) before head-to-head, unless a UEFA finalist is involved; the catalog's 'playoff' is placed second to stand for that",
+        "first match day 22 Aug 2026 (Lega Serie A calendar, reported by Sky/Italpress); last match day weekend of 29-30 May 2027"
+      ]
+    },
+    {
+      "id": "ita-2",
+      "name": "Serie B",
+      "source": [
+        "Serie BKT"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ita-1",
+          "places": [
+            3,
+            8
+          ],
+          "format": "eliminator2-semis2-final1",
+          "final": "2027-06-06"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "ita-3",
+          "places": [
+            17,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "play-off: 5v8 and 6v7 one match at the higher-placed club (extra time, higher-placed goes through if level), two-legged semis against 3rd and 4th, then a TWO-legged final (the catalog format has a one-match final)",
+        "the play-off is not held if 3rd finishes 14+ points ahead of 4th (3rd promoted directly); not expressible",
+        "relegation: 18th-20th go down directly and 16th v 17th play a two-legged play-out (not held if 5+ points apart); play-outs aren't expressible, so 17th-20th are relegated directly (4 down, matching 3 group winners + 1 play-off winner up from Serie C)",
+        "last match day: sources give 14-16 May 2027 (Lega B calendar as reported by TMW); play-off and play-out dates not published yet",
+        "first match day: open day 21 Aug 2026, rest of round 1 on 22-23 Aug",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-06-06, 3 round(s) a week apart after the last match on 2027-05-16"
+      ]
+    },
+    {
+      "id": "ita-3a",
+      "name": "Serie C Girone A",
+      "source": [
+        "Italian Serie C/A"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "goals_against",
+        "wins",
+        "away_wins",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ita-2",
+          "places": [
+            2,
+            7
+          ],
+          "format": "eliminator2-semis2-final1",
+          "final": "2027-06-06"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "ita-4",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "group winner promoted directly to Serie B; relegation: 20th directly plus the losers of the 16v19 and 17v18 play-outs (two legs); play-outs aren't expressible, so 18th-20th are relegated directly (3 per group = 9, matching the 9 Serie D group winners)",
+        "regular season weekend of 22-23 Aug 2026 to weekend of 24-25 Apr 2027 (Lega Pro C.U. 289/L, as reported by juventus.com); exact days to check",
+        "data group letter assumed to match the real girone (A north, B centre, C south)",
+        "tiebreakers from Wikipedia: fewer losses and fewer home losses (after wins / away wins) aren't in the catalog and are left out",
+        "Serie C play-offs approximated: the real ones are one tournament for ONE Serie B place across all three groups (2nd-10th of each group plus the Coppa Italia Serie C winner, 28 clubs: group phase, then a national phase with two-legged ties and a two-legged final). The format allows only one play-off place in total, so it is put on Girone A alone with the nearest catalog format (2nd-7th); the play-off winner can come from any group in reality",
+        "play-off final date: 2025/26's final was 7 Jun 2026; 2027 date not published (6 Jun 2027 assumed)"
+      ]
+    },
+    {
+      "id": "ita-3b",
+      "name": "Serie C Girone B",
+      "source": [
+        "Italian Serie C/B"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "goals_against",
+        "wins",
+        "away_wins",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ita-4",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "group winner promoted directly to Serie B; relegation: 20th directly plus the losers of the 16v19 and 17v18 play-outs (two legs); play-outs aren't expressible, so 18th-20th are relegated directly (3 per group = 9, matching the 9 Serie D group winners)",
+        "regular season weekend of 22-23 Aug 2026 to weekend of 24-25 Apr 2027 (Lega Pro C.U. 289/L, as reported by juventus.com); exact days to check",
+        "data group letter assumed to match the real girone (A north, B centre, C south)",
+        "tiebreakers from Wikipedia: fewer losses and fewer home losses (after wins / away wins) aren't in the catalog and are left out",
+        "Serie C's promotion play-off (one place for all three groups) is modelled on Girone A only; see ita-3a"
+      ]
+    },
+    {
+      "id": "ita-3c",
+      "name": "Serie C Girone C",
+      "source": [
+        "Italian Serie C/C"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "goals_against",
+        "wins",
+        "away_wins",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ita-4",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "group winner promoted directly to Serie B; relegation: 20th directly plus the losers of the 16v19 and 17v18 play-outs (two legs); play-outs aren't expressible, so 18th-20th are relegated directly (3 per group = 9, matching the 9 Serie D group winners)",
+        "regular season weekend of 22-23 Aug 2026 to weekend of 24-25 Apr 2027 (Lega Pro C.U. 289/L, as reported by juventus.com); exact days to check",
+        "data group letter assumed to match the real girone (A north, B centre, C south)",
+        "tiebreakers from Wikipedia: fewer losses and fewer home losses (after wins / away wins) aren't in the catalog and are left out",
+        "Serie C's promotion play-off (one place for all three groups) is modelled on Girone A only; see ita-3a"
+      ]
+    },
+    {
+      "id": "ita-4a",
+      "name": "Serie D Girone A",
+      "source": [
+        "Italian Serie D Grp. A"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4b",
+      "name": "Serie D Girone B",
+      "source": [
+        "Italian Serie D Grp. B"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4c",
+      "name": "Serie D Girone C",
+      "source": [
+        "Italian Serie D Grp. C"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4d",
+      "name": "Serie D Girone D",
+      "source": [
+        "Italian Serie D Grp. D"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4e",
+      "name": "Serie D Girone E",
+      "source": [
+        "Italian Serie D Grp. E"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4f",
+      "name": "Serie D Girone F",
+      "source": [
+        "Italian Serie D Grp. F"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4g",
+      "name": "Serie D Girone G",
+      "source": [
+        "Italian Serie D Grp. G"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4h",
+      "name": "Serie D Girone H",
+      "source": [
+        "Italian Serie D Grp. H"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    },
+    {
+      "id": "ita-4i",
+      "name": "Serie D Girone I",
+      "source": [
+        "Italian Serie D Grp. I"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-05-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "playoff",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "ita-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "group winner promoted to Serie C (to the group the app assigns; the real Serie C groups are redrawn geographically each summer)",
+        "a tie on points for 1st is settled by a play-off match between 1st and 2nd; the catalog's 'playoff' is placed second to stand for that",
+        "the 2nd-5th play-off (one-match semis 2v5, 3v4, then a final) promotes nobody directly: it only ranks clubs for Serie C vacancies, so it is left out",
+        "bottom of the career pyramid: the real bottom two go down to Eccellenza and 13v16 / 14v15 play-outs decide two more, but Eccellenza isn't in the data",
+        "34 match days, 6 Sep 2026 to 2 May 2027 (LND calendar of 10 Aug 2026 as reported by regional press)"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Italian Prima Categoria Campania Grp. H",
+      "reason": "level 7 regional fragment (6 clubs, all under 16 players); Eccellenza and Promozione (levels 5-6) aren't in the data"
+    },
+    {
+      "source": "Italian Prima Categoria Campania Grp. D",
+      "reason": "level 7 regional fragment (2 clubs, under 16 players); no levels 5-6 in the data"
+    },
+    {
+      "source": "Italian Prima Categoria Molise Grp. A",
+      "reason": "level 7 regional fragment (8 clubs, all under 16 players); no levels 5-6 in the data"
+    },
+    {
+      "source": "Italian Prima Categoria Sicilia Grp. A",
+      "reason": "level 7 regional fragment (5 clubs, under 16 players); no levels 5-6 in the data"
+    },
+    {
+      "source": "Italian Prima Categoria Sicilia Grp. B",
+      "reason": "level 7 regional fragment (7 clubs, under 16 players); no levels 5-6 in the data"
+    },
+    {
+      "source": "Italian Prima Categoria Sicilia Grp. C",
+      "reason": "level 7 regional fragment (3 clubs, under 16 players); no levels 5-6 in the data"
+    },
+    {
+      "source": "Supercoppa Italiana",
+      "reason": "4 clubs (Serie A top two and the Coppa Italia finalists) in semi-finals and a final; the super cup format takes only two places"
+    },
+    {
+      "source": "Supercoppa di Serie C",
+      "reason": "a three-club round-robin between the Serie C group winners; not expressible"
+    },
+    {
+      "source": "Coppa Italia Dilettanti / Eccellenza and regional cups",
+      "reason": "for levels 5 and below, which aren't in the data"
+    }
+  ],
+  "cups": [
+    {
+      "id": "ita-ci",
+      "name": "Coppa Italia",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-08-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r1",
+          "name": "First round (round of 64)",
+          "date": "2026-08-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round (round of 32)",
+          "date": "2026-09-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-03",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "ita-1",
+          "selection": "highest",
+          "count": 8
+        },
+        {
+          "round": "r1",
+          "league": "ita-1",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "ita-2",
+          "selection": "promoted_in",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "ita-2",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "ita-3a",
+          "selection": "highest",
+          "count": 1
+        },
+        {
+          "round": "pr",
+          "league": "ita-3b",
+          "selection": "highest",
+          "count": 1
+        },
+        {
+          "round": "pr",
+          "league": "ita-3c",
+          "selection": "highest",
+          "count": 2
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "seeds 1-8 (enter in the round of 16) are the holder plus the best-placed Serie A clubs of last season; approximated as Serie A's 8 highest-placed",
+        "Serie B seeds 37-40 (the 4 clubs promoted from Serie C) play the preliminary round against 4 Serie C clubs named by Lega Pro: the three groups' runners-up of last season (approximated as each group's highest-placed club that stayed) and the Coppa Italia Serie C winner (not expressible: approximated as one more club of Girone C)",
+        "the bracket is fixed in advance by seeding (tennis-style), the higher seed at home in one-match rounds; modelled as an open draw at home",
+        "penalties straight after 90 minutes from the preliminary round to the quarter-finals (press report of the regulation valid to 2026/27); extra time then penalties on aggregate in the semi-finals and in the final to verify",
+        "round of 16 spread over 2 Dec and 16 Dec 2026 (reserve 13 Jan 2027); quarter-finals over 3 and 10 Feb 2027; semi-final second leg 21 Apr 2027 per Calcio e Finanza (other sources say 21 Mar)",
+        "final at the Stadio Olimpico, Rome"
+      ]
+    },
+    {
+      "id": "ita-cic",
+      "name": "Coppa Italia Serie C",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-13",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-01-26"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-03-17",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-31"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r2",
+          "league": "ita-3a",
+          "selection": "highest",
+          "count": 1
+        },
+        {
+          "round": "r2",
+          "league": "ita-3b",
+          "selection": "highest",
+          "count": 1
+        },
+        {
+          "round": "r2",
+          "league": "ita-3c",
+          "selection": "highest",
+          "count": 2
+        },
+        {
+          "round": "r1",
+          "league": "ita-3a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-3b",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-3c",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the 4 Serie C clubs in the Coppa Italia enter in the second round; modelled with the same picks as the Coppa Italia rows (each group's highest-placed club, plus one more from Girone C for the cup holder)",
+        "rounds 1, 2 and the round of 16 are drawn inside four geographic sections of 15 clubs; 'regional' stands for that",
+        "penalties straight after 90 minutes (results show shoot-outs, rule not read); for the two-legged semi-finals and final, what decides a level aggregate is not confirmed",
+        "the winner also gets a Serie C play-off place and a Coppa Italia place next season; not expressible",
+        "dates from it.wikipedia (Coppa Italia Serie C 2026-2027): first round 14-16 Aug, second round 1-9 Sep, round of 16 27-28 Oct 2026"
+      ]
+    },
+    {
+      "id": "ita-cid",
+      "name": "Coppa Italia Serie D",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-08-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-30",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r64",
+          "name": "Round of 64",
+          "date": "2026-10-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-11-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-20",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-02-03"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-02-17",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "ita-4a",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "pr",
+          "league": "ita-4b",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "pr",
+          "league": "ita-4c",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "pr",
+          "league": "ita-4d",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "pr",
+          "league": "ita-4e",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "pr",
+          "league": "ita-4f",
+          "selection": "lowest",
+          "count": 7
+        },
+        {
+          "round": "pr",
+          "league": "ita-4g",
+          "selection": "lowest",
+          "count": 7
+        },
+        {
+          "round": "pr",
+          "league": "ita-4h",
+          "selection": "lowest",
+          "count": 7
+        },
+        {
+          "round": "pr",
+          "league": "ita-4i",
+          "selection": "lowest",
+          "count": 7
+        },
+        {
+          "round": "r1",
+          "league": "ita-4a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4b",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4c",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4d",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4e",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4f",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4g",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4h",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ita-4i",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "68 clubs play the preliminary round and 94 enter in the first round (128); which clubs play the preliminary isn't known (usually the newcomers to Serie D), approximated as the 7-8 lowest-placed clubs of each group",
+        "penalties straight after 90 minutes in every round (rigori immediati, zonacalciofaidate.it); a level aggregate in the two-legged semi-finals and final not confirmed",
+        "the draw of the early rounds is assumed regional; final over two legs (17 Feb and 3 Mar 2027) with a possible one-match final on 4 Mar 2027 listed: format of the final to verify",
+        "dates from the LND schedule as reported by zonacalciofaidate.it, not the LND communication itself"
+      ]
+    }
+  ]
+}

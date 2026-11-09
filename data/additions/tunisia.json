@@ -1,0 +1,1110 @@
+{
+  "country": 92,
+  "name": "Tunisia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: Ligue Professionnelle 1 has 16 clubs (2022-23 to 2026-27 all 16). Ligue Professionnelle 2 has been two groups of 14 (28 clubs) in every recent season (Wikipedia LP2 article: format unchanged, group winners promoted 2021-22 to 2025-26). All 2026-27 line-ups are full, so no fill-ins.",
+    "Ligue 1 2026-27 (soccer365 2026/2027 table, Wikipedia 2026-27 LP1): exactly the database's 16 clubs. Nothing in, nothing out.",
+    "Ligue 2 2026-27 groups (soccer365 2026/2027 group tables, Wikipedia 2026-27 LP2 - both agree): the database's two groups used old compositions. Six clubs move from the database's Group B to Group A (US Tataouine, Sfax Railways, OC Kerkennah, CS Chebba, BS Bou Hajla, AS Agareb) and six from Group A to Group B (AS Kasserine, Jendouba Sport, CS Korba, AS Ariana, Kalaa Sport, SC Moknine). Relegated to Ligue 3 (not in the database): Menzel Bourguiba, US Boussalem, Aigle Sportif de Djelma, O. Sidi Bouzid. Promoted from Ligue 3 and new to the database: ES Béni Khalled and Stade Soussien (Group A), Olympique du Kef and CO Médenine (Group B).",
+    "The four new Ligue 2 clubs have thin squads (2-3 players each): no current squad is published anywhere reachable. soccer365's squad pages for ES Béni Khalled and CO Médenine are years old (players now 37-46, last stats 2020-24) and were not used; Stade Soussien and Olympique du Kef have none; GlobalSportsArchive has none; FootMercato's Kef squad is from 2012-13; Transfermarkt not scraped; Sofascore/FotMob blocked. The players listed are those BeSoccer shows with the club as current club in the 2026-27 Ligue 2. Re-run with web search to complete these squads.",
+    "Players moving from other database clubs (BeSoccer gives the same birth date as the database's player): Khalil Saidi (from Kalaa Sport), Aymen Ezzine (from Sfax Railways), Oussama Bejaoui (from AS Mégrine), Mohamed Amine Stiti (from Kasserine; BeSoccer names him 'Amine Stiti', same date 1992-09-16, so the database's full name is used).",
+    "Approximate values: Mohamed Chabaane (ES Béni Khalled) 2000 from BeSoccer's age 26, position CMF placeholder; the database has a free-agent Mohamed Chabaane 1998-07-22, not confirmed to be him. Naim Machlouche (CO Médenine) 2000 from BeSoccer's age 26, position CF from soccer365 (forward). Nidhal Seghaier (CO Médenine) 1998 (no age published; squad's typical year), position CMF placeholder.",
+    "No Ligue 1 or Ligue 2 club the database has drops below 16 players (Kalaa Sport 16, Kasserine 20 after the moves), so no squad top-ups were needed.",
+    "2026-10-27: at the user's request, 78 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Ligue Professionnelle 1",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/720/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tunisian_Ligue_Professionnelle_1"
+      ],
+      "line_up": [
+        {
+          "club": "AS Marsa",
+          "db_id": 8918
+        },
+        {
+          "club": "Ben Guerdane",
+          "db_id": 7823
+        },
+        {
+          "club": "CS Hammam-Lif",
+          "db_id": 9000
+        },
+        {
+          "club": "Club Africain",
+          "db_id": 8601
+        },
+        {
+          "club": "Club Athlétique Bizertin",
+          "db_id": 8784
+        },
+        {
+          "club": "Club Sportif Sfaxien",
+          "db_id": 7763
+        },
+        {
+          "club": "ES Hammam-Sousse",
+          "db_id": 9009
+        },
+        {
+          "club": "Espérance Tunis",
+          "db_id": 7754
+        },
+        {
+          "club": "Espérance Zarzis",
+          "db_id": 8783
+        },
+        {
+          "club": "Jeunesse Omrane",
+          "db_id": 7824
+        },
+        {
+          "club": "Olympique de Béja",
+          "db_id": 8786
+        },
+        {
+          "club": "PS Sakiet Eddaier",
+          "db_id": 8996
+        },
+        {
+          "club": "Stade Tunisien",
+          "db_id": 8782
+        },
+        {
+          "club": "US Monastir",
+          "db_id": 8785
+        },
+        {
+          "club": "Étoile Métlaoui",
+          "db_id": 7825
+        },
+        {
+          "club": "Étoile Sportive du Sahel",
+          "db_id": 7995
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Ligue Professionnelle 2 - Group A",
+      "level": 2,
+      "real_clubs": 14,
+      "sources": [
+        "https://soccer365.ru/competitions/1638/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tunisian_Ligue_Professionnelle_2"
+      ],
+      "line_up": [
+        {
+          "club": "AS Mégrine",
+          "db_id": 9007
+        },
+        {
+          "club": "Avenir Soliman",
+          "db_id": 8098
+        },
+        {
+          "club": "Avenir Sportif de Gabès",
+          "db_id": 8971
+        },
+        {
+          "club": "CS Msaken",
+          "db_id": 8982
+        },
+        {
+          "club": "El Makarem de Mahdia",
+          "db_id": 9004
+        },
+        {
+          "club": "SC Ben Arous",
+          "db_id": 8992
+        },
+        {
+          "club": "Astre Sportif d'Agareb",
+          "db_id": 8997,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "BS Bou Hajla",
+          "db_id": 8999,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "Croissant Chebba",
+          "db_id": 8995,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "Océano Club de Kerkennah",
+          "db_id": 8984,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "Sfax Railways Sports",
+          "db_id": 8986,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "Union Tataouine",
+          "db_id": 8994,
+          "from": "Ligue Professionnelle 2 - Group B"
+        },
+        {
+          "club": "ES Béni Khalled",
+          "db_id": null,
+          "from": "Ligue 3 (not in the database)"
+        },
+        {
+          "club": "Stade Soussien",
+          "db_id": null,
+          "from": "Ligue 3 (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Kasserine",
+          "db_id": 9008,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "Jendouba Sport",
+          "db_id": 9002,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "Club Sportif de Korba",
+          "db_id": 9005,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "AS Ariana",
+          "db_id": 9006,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "Kalaa Sport",
+          "db_id": 8985,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "Sporting Club de Moknine",
+          "db_id": 8991,
+          "to_league": "Ligue Professionnelle 2 - Group B",
+          "why": "drawn into Group B for 2026-27"
+        },
+        {
+          "club": "Menzel Bourguiba",
+          "db_id": 8983,
+          "to_league": null,
+          "why": "relegated to Ligue 3 after 2025-26 (not in the database)"
+        },
+        {
+          "club": "US Boussalem",
+          "db_id": 8998,
+          "to_league": null,
+          "why": "relegated to Ligue 3 after 2025-26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "ES Béni Khalled",
+          "short_name": "Béni Khalled",
+          "sources": [
+            "https://www.besoccer.com/team/squad/es-beni-khalled",
+            "https://soccer365.ru/clubs/20443/"
+          ],
+          "players": [
+            {
+              "name": "Oussama Bejaoui",
+              "birth_date": "1992-04-20",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/o-bejaoui-361295"
+              ]
+            },
+            {
+              "name": "Mohamed Chabaane",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/m-chabaane-3371253"
+              ]
+            },
+            {
+              "name": "Yasser Boughattas",
+              "birth_date": "2001",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salmen Saoudi",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Motez Mallouli",
+              "birth_date": "1994",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salem Dkhili",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sheb Karoui",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Mekky",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Iyadh Kahlaoui",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Raslen Askri",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dhia Touihri",
+              "birth_date": "1995",
+              "nationality": "Tunisia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Haythem Mejri",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Allagui",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Montassar Youssef",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adel Sahli",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Smiri",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bahaeddine Khalfa",
+              "birth_date": "1994",
+              "nationality": "Tunisia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dhia Bidani",
+              "birth_date": "2001",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fedi Omrani",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ghassen Teka",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salmen Bououd",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adam Kahlaoui",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Stade Soussien",
+          "short_name": "Stade Soussien",
+          "sources": [
+            "https://www.besoccer.com/team/squad/stade-soussien",
+            "https://soccer365.ru/clubs/35631/"
+          ],
+          "players": [
+            {
+              "name": "Khalil Saidi",
+              "birth_date": "1997-11-04",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/k-saidi-3848106"
+              ]
+            },
+            {
+              "name": "Faik Sik Salem",
+              "birth_date": "2000-10-21",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/f-sik-salem-1006595"
+              ]
+            },
+            {
+              "name": "Aymen Ezzine",
+              "birth_date": "1993-11-14",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-ezzine-329432"
+              ]
+            },
+            {
+              "name": "Oussama Boulila",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hazem Moussi",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rached Soltani",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Chiheb Meskini",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adem Lajmi",
+              "birth_date": "1995",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Firas Ayari",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aymen Deb",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saïd Landolsi",
+              "birth_date": "1994",
+              "nationality": "Tunisia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassen Laouini",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Montassar Chaouch",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adem Zouaghi",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salah Rejab",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ghaylene Aloui",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Khalfa",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Missaoui",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nassim Jemai",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amine Hammami",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anouar Chatti",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mongi Naili",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Ligue Professionnelle 2 - Group B",
+      "level": 2,
+      "real_clubs": 14,
+      "sources": [
+        "https://soccer365.ru/competitions/1638/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Tunisian_Ligue_Professionnelle_2"
+      ],
+      "line_up": [
+        {
+          "club": "Kasserine",
+          "db_id": 9008,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "Jendouba Sport",
+          "db_id": 9002,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "Club Sportif de Korba",
+          "db_id": 9005,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "AS Ariana",
+          "db_id": 9006,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "Kalaa Sport",
+          "db_id": 8985,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "Sporting Club de Moknine",
+          "db_id": 8991,
+          "from": "Ligue Professionnelle 2 - Group A"
+        },
+        {
+          "club": "CS Redeyef",
+          "db_id": 8988
+        },
+        {
+          "club": "EGS Gafsa",
+          "db_id": 9001
+        },
+        {
+          "club": "Espoir Bouchemma",
+          "db_id": 8990
+        },
+        {
+          "club": "Jeunesse Kairouan",
+          "db_id": 8787
+        },
+        {
+          "club": "Stade Gabésien",
+          "db_id": 9003
+        },
+        {
+          "club": "US Ksour Essef",
+          "db_id": 8993
+        },
+        {
+          "club": "Olympique du Kef",
+          "db_id": null,
+          "from": "Ligue 3 (not in the database)"
+        },
+        {
+          "club": "CO Médenine",
+          "db_id": null,
+          "from": "Ligue 3 (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Astre Sportif d'Agareb",
+          "db_id": 8997,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "BS Bou Hajla",
+          "db_id": 8999,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "Croissant Chebba",
+          "db_id": 8995,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "Océano Club de Kerkennah",
+          "db_id": 8984,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "Sfax Railways Sports",
+          "db_id": 8986,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "Union Tataouine",
+          "db_id": 8994,
+          "to_league": "Ligue Professionnelle 2 - Group A",
+          "why": "drawn into Group A for 2026-27"
+        },
+        {
+          "club": "Aigle Sportif de Djelma",
+          "db_id": 8989,
+          "to_league": null,
+          "why": "relegated to Ligue 3 after 2025-26 (not in the database)"
+        },
+        {
+          "club": "O. Sidi Bouzid",
+          "db_id": 8987,
+          "to_league": null,
+          "why": "relegated to Ligue 3 after 2025-26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Olympique du Kef",
+          "short_name": "O. Kef",
+          "sources": [
+            "https://www.besoccer.com/team/squad/olympique-du-kef",
+            "https://soccer365.ru/clubs/35632/"
+          ],
+          "players": [
+            {
+              "name": "Ahmed Rahali",
+              "birth_date": "1992-04-12",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/ahmed-rahali-606996"
+              ]
+            },
+            {
+              "name": "Mohamed Amine Stiti",
+              "birth_date": "1992-09-16",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/amine-stiti-3564677"
+              ]
+            },
+            {
+              "name": "Mohamed Sadok Lingazou",
+              "birth_date": "1998-06-09",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/s-lingazou-3341678"
+              ]
+            },
+            {
+              "name": "Azer Ghnem",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ismaël Dakhlaoui",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rached Mkaouer",
+              "birth_date": "1995",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yousri Ayoub",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omrane Aloui",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hedi Dridi",
+              "birth_date": "2005",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Othmani",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Achref Dridi",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Firas Hasni",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khoubaib Neffati",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aymen Ltaief",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salem Lefi",
+              "birth_date": "2006",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alaa Bidani",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oussama Hassine",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Louati",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yassine Ghidhaoui",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yahia Ajili",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Jabou",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amine Mbarek",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CO Médenine",
+          "short_name": "Médenine",
+          "sources": [
+            "https://www.besoccer.com/team/squad/co-medenine",
+            "https://soccer365.ru/clubs/12657/"
+          ],
+          "players": [
+            {
+              "name": "Naim Machlouche",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/n-machlouche-3497515",
+                "https://soccer365.ru/players/2435242/"
+              ]
+            },
+            {
+              "name": "Nidhal Seghaier",
+              "birth_date": "1998",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/nidhal-seghaier-3884201"
+              ]
+            },
+            {
+              "name": "Ayhem Sliti",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rayen Sakaf",
+              "birth_date": "2005",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdelhak Harb",
+              "birth_date": "2003",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alaeddine Sassi",
+              "birth_date": "1999",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bilel Rajhi",
+              "birth_date": "2001",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wissam Amor",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Helmi Methnani",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aymen Azlouk",
+              "birth_date": "1996",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Dakhlia",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamdi Zaafouri",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aziz Fredj",
+              "birth_date": "2000",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Guizani",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charfeddine Amor",
+              "birth_date": "1993",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Adem Shili",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rebaï Mejri",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmoud Garraoui",
+              "birth_date": "2001",
+              "nationality": "Tunisia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Skander Galai",
+              "birth_date": "1994",
+              "nationality": "Tunisia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Ayadi",
+              "birth_date": "1997",
+              "nationality": "Tunisia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Iheb Chachia",
+              "birth_date": "2004",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Azer Jemil",
+              "birth_date": "1995",
+              "nationality": "Tunisia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

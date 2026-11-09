@@ -1,0 +1,251 @@
+{
+  "country": 201,
+  "name": "Cyprus",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows are the usual CFA dates and are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cyp-1",
+      "name": "Cypriot First Division",
+      "source": [
+        "Cypriot First Division"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              14
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "cyp-2",
+          "places": [
+            12,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the bottom 3 of the relegation group go down",
+        "all dates except the season's start and end are approximate",
+        "26 regular rounds, then a 6-club championship group (10 more) and an 8-club relegation group (7 more), points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "cyp-2",
+      "name": "Cypriot Second Division",
+      "source": [
+        "Cypriot Second Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "cyp-1",
+          "places": [
+            1,
+            3
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "16 clubs, top 3 promoted (matching the First Division's 3 relegated places)",
+        "the Third Division is not in the data, so this is the bottom of the pyramid and nobody goes down",
+        "promotion count taken from the 2025/26 season (three clubs went up); not confirmed against the CFA's 2026/27 regulations",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cyp-cup",
+      "name": "Cypriot Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-10-21",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-11-04"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-16",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-01-13"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "cyp-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "cyp-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the real cup also takes Third Division and amateur clubs; only the two leagues in the data (30 clubs) enter, so the first round has a few byes",
+        "round dates are approximate; the final is played at GSP Stadium, Nicosia"
+      ]
+    },
+    {
+      "id": "cyp-super",
+      "name": "Cypriot Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-08-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "cyp-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "cyp-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "cyp-1",
+        "place": 2
+      },
+      "verify": [
+        "the First Division champion meets the Cypriot Cup winner before the season; date and venue are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

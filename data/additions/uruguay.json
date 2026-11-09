@@ -1,0 +1,172 @@
+{
+  "country": 152,
+  "name": "Uruguay",
+  "researched": "2026-10-27",
+  "notes": [
+    "Calendar-year season: the 2026 season as it started. No withdrawals or exclusions before the start; no fill-ins needed.",
+    "Usual sizes: Primera División has had 16 clubs every season since 2017; Segunda División Profesional has had 14 in 2024, 2025 and 2026. Both started 2026 at that size.",
+    "Primera 2026 = the database's 16 clubs exactly (Albion, Central Español, Deportivo Maldonado up from 2025 Segunda; Plaza Colonia, River Plate, Miramar Misiones down). Segunda 2026 = the database's 14 clubs exactly (Huracán and Paysandú FC up from 2025 Divisional C; Rampla Juniors and Artigas down to Divisional C, neither in the database). Checked against Wikipedia, soccer365 (Liga AUF and Segunda 2026 tables) and Uruguayan press.",
+    "Every club of both levels has 31+ players in the database, so no squad_additions and no new clubs.",
+    "The Uruguayan First Amateur Division (level 3) was deleted from the database on 2026-10-27 and isn't in the export, so it has no entry here."
+  ],
+  "leagues": [
+    {
+      "league": "Uruguayan First Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Liga_AUF_Uruguaya",
+        "https://soccer365.ru/competitions/727/",
+        "https://www.montevideo.com.uy/Deportes/Campeonato-Uruguayo-2026-las-altas-y-bajas-de-los-16-equipos-que-jugaran-en-Primera-uc946595"
+      ],
+      "line_up": [
+        {
+          "club": "Albion Football Club",
+          "db_id": 12023,
+          "from": "Uruguayan Second Professional Division (promoted, 2025)"
+        },
+        {
+          "club": "Boston River",
+          "db_id": 11970
+        },
+        {
+          "club": "Central Español",
+          "db_id": 11428,
+          "from": "Uruguayan Second Professional Division (promoted, 2025)"
+        },
+        {
+          "club": "Cerro Largo Fútbol Club",
+          "db_id": 12073
+        },
+        {
+          "club": "Club Atlético Cerro",
+          "db_id": 11429
+        },
+        {
+          "club": "Club Atlético Peñarol",
+          "db_id": 11056
+        },
+        {
+          "club": "Club Atlético Progreso",
+          "db_id": 11437
+        },
+        {
+          "club": "Club Deportivo Maldonado",
+          "db_id": 11194,
+          "from": "Uruguayan Second Professional Division (promoted, 2025)"
+        },
+        {
+          "club": "Danubio Fútbol Club",
+          "db_id": 11430
+        },
+        {
+          "club": "Defensor Sporting Club",
+          "db_id": 11432
+        },
+        {
+          "club": "Juventud",
+          "db_id": 11222
+        },
+        {
+          "club": "Liverpool Fútbol Club",
+          "db_id": 11433
+        },
+        {
+          "club": "Montevideo City Torque",
+          "db_id": 12024
+        },
+        {
+          "club": "Nacional",
+          "db_id": 11055
+        },
+        {
+          "club": "Racing",
+          "db_id": 11223
+        },
+        {
+          "club": "Wanderers",
+          "db_id": 11440
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Uruguayan Second Professional Division",
+      "level": 2,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Uruguayan_Segunda_Divisi%C3%B3n_season",
+        "https://soccer365.ru/competitions/728/",
+        "https://www.elobservador.com.uy/futbol/el-fixture-la-segunda-division-2026-mira-como-se-jugara-la-temporada-del-ascenso-los-cruces-del-torneo-competencia-y-la-fase-regular-n6035773"
+      ],
+      "line_up": [
+        {
+          "club": "Centro Atlético Fénix",
+          "db_id": 11957
+        },
+        {
+          "club": "Club Atlético Atenas",
+          "db_id": 12074
+        },
+        {
+          "club": "Club Atlético Rentistas",
+          "db_id": 11193
+        },
+        {
+          "club": "Club Plaza Colonia",
+          "db_id": 11963,
+          "from": "Uruguayan First Division (relegated, 2025)"
+        },
+        {
+          "club": "Club Sportivo Cerrito",
+          "db_id": 11964
+        },
+        {
+          "club": "Colón Fútbol Club",
+          "db_id": 11960
+        },
+        {
+          "club": "Huracán Fútbol Club",
+          "db_id": 12019,
+          "from": "2025 Divisional C (promoted; level not in the database)"
+        },
+        {
+          "club": "La Luz Fútbol Club",
+          "db_id": 11965
+        },
+        {
+          "club": "Miramar Misiones",
+          "db_id": 11959,
+          "from": "Uruguayan First Division (relegated, 2025)"
+        },
+        {
+          "club": "Oriental",
+          "db_id": 11968
+        },
+        {
+          "club": "Paysandú Fútbol Club",
+          "db_id": 12071,
+          "from": "2025 Divisional C (promoted; level not in the database)"
+        },
+        {
+          "club": "River Plate",
+          "db_id": 11439,
+          "from": "Uruguayan First Division (relegated, 2025)"
+        },
+        {
+          "club": "Tacuarembó Fútbol Club",
+          "db_id": 11225
+        },
+        {
+          "club": "Uruguay Montevideo",
+          "db_id": 11967
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

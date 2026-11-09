@@ -1,0 +1,375 @@
+{
+  "country": 235,
+  "name": "Slovenia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: PrvaLiga 10 (every season since 2005/06), 2. SNL 16 (16 in each recent season, 2026/27 included). Both started 2026/27 full; no fill-ins. Domžale withdrew from the 2025/26 PrvaLiga in January 2026; that changes nothing at the start of 2026/27 (Brinje Grosuplje promoted as champions, Nafta 1903 via the play-off against Primorje).",
+    "Both line-ups already match the database: PrvaLiga per Wikipedia 2026-27 and prvaliga.si; 2. SNL per the NZS club list and Soccerway 2026/27 fixtures (NK Vrhnika = the database's NK Dren Vrhnika).",
+    "NK Dren Vrhnika (15 in the database) gets the 20 NZS-roster players the database lacks (NZS 2026/27 squad has 27; 7 are already there). APPROXIMATE: the NZS gives only a birth year for Aljaž Božič, Mohamed Jallow and the nine players added in this recheck (Ćorić, Djurić, Mihevec, Medič, Kobal, Muhammed, Sever, Sarifo Djaló, Kolar), and no position for those nine (CMF placeholder). Their nationality is approximate: Slovenia, except Nasir Muhammed (Nigeria) and Ronaldo Sarifo Djaló (Guinea-Bissau), guessed from their names.",
+    "The earlier file's third-level entries (Slovenian Third League West/East) are dropped: those leagues are not in the database any more."
+  ],
+  "leagues": [
+    {
+      "league": "Slovenian First League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Slovenian_PrvaLiga",
+        "https://www.prvaliga.si/"
+      ],
+      "line_up": [
+        {
+          "club": "FC Koper",
+          "db_id": 2217
+        },
+        {
+          "club": "NK Aluminij Kidričevo",
+          "db_id": 5125
+        },
+        {
+          "club": "NK Bravo Ljubljana",
+          "db_id": 5670
+        },
+        {
+          "club": "NK Brinje Grosuplje",
+          "db_id": 6476,
+          "from": "Slovenian Second League (champions 2025/26)"
+        },
+        {
+          "club": "NK Celje",
+          "db_id": 2232
+        },
+        {
+          "club": "NK Kalcer Radomlje",
+          "db_id": 6481
+        },
+        {
+          "club": "NK Maribor",
+          "db_id": 2213
+        },
+        {
+          "club": "NK Nafta 1903 Lendava",
+          "db_id": 5122,
+          "from": "Slovenian Second League (won the 2025/26 promotion play-off against Primorje)"
+        },
+        {
+          "club": "NK Olimpija Ljubljana",
+          "db_id": 2234
+        },
+        {
+          "club": "NŠ Mura Murska Sobota",
+          "db_id": 2214
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Slovenian Second League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi",
+        "https://ca.soccerway.com/slovenia/2-snl"
+      ],
+      "line_up": [
+        {
+          "club": "Bistrica",
+          "db_id": 6480
+        },
+        {
+          "club": "Dravinja",
+          "db_id": 5124
+        },
+        {
+          "club": "Ilirija",
+          "db_id": 5421
+        },
+        {
+          "club": "ND Beltinci",
+          "db_id": 564
+        },
+        {
+          "club": "ND Bilje",
+          "db_id": 6477
+        },
+        {
+          "club": "ND Primorje Ajdovščina",
+          "db_id": 2231,
+          "from": "Slovenian First League (lost the 2025/26 relegation play-off)"
+        },
+        {
+          "club": "ND Slovan Ljubljana",
+          "db_id": 6478
+        },
+        {
+          "club": "NK Brežice 1919",
+          "db_id": 5673
+        },
+        {
+          "club": "NK Dren Vrhnika",
+          "db_id": 2482
+        },
+        {
+          "club": "NK Jadran Dekani",
+          "db_id": 6483
+        },
+        {
+          "club": "NK Jesenice",
+          "db_id": 6482
+        },
+        {
+          "club": "NK Krka Novo Mesto",
+          "db_id": 5123
+        },
+        {
+          "club": "NK Krško Posavje",
+          "db_id": 6475
+        },
+        {
+          "club": "NK Rudar Velenje",
+          "db_id": 2233
+        },
+        {
+          "club": "NK Tabor Sežana",
+          "db_id": 968
+        },
+        {
+          "club": "NK Triglav Kranj",
+          "db_id": 2235
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "NK Dren Vrhnika",
+          "sources": [
+            "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+          ],
+          "players": [
+            {
+              "name": "Aljaž Božič",
+              "birth_date": "2004",
+              "nationality": "Slovenia",
+              "position": "GK",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/aljaz-bozic-19009",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Amel Avdić",
+              "birth_date": "2007-04-07",
+              "nationality": "Bosnia and Herzegovina",
+              "position": "CB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/amel-avdic-414397",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Frano Mohorovičić",
+              "birth_date": "2008-04-30",
+              "nationality": "Croatia",
+              "position": "LWF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/frano-mohorovicic-124038",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Ilija Čutović",
+              "birth_date": "2005-10-02",
+              "nationality": "Serbia",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ilija-cutovic-383055",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Inas Kukavica",
+              "birth_date": "2007-12-21",
+              "nationality": "Slovenia",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/inas-kukavica-75438",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Lovre Katić",
+              "birth_date": "2003-09-09",
+              "nationality": "Croatia",
+              "position": "DMF",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/lovre-katic-411960",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Mark Tomšič",
+              "birth_date": "2006-01-28",
+              "nationality": "Slovenia",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/mark-tomsic-171443",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Mohamed Jallow",
+              "birth_date": "2009",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/mohamed-jallow-53553",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Nura Salisu",
+              "birth_date": "2006-10-29",
+              "nationality": "Nigeria",
+              "position": "RWF",
+              "height": 176,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/nura-salisu-152840",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Tijan Vasić",
+              "birth_date": "2007-02-11",
+              "nationality": "Slovenia",
+              "position": "GK",
+              "height": 195,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/tijan-vasic-175767",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Žiga Pečjak",
+              "birth_date": "2007-02-21",
+              "nationality": "Slovenia",
+              "position": "CF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ziga-pecjak-110250",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Aleks Ćorić",
+              "birth_date": "2005",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/aleks-coric-26694",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Andrea Djurić",
+              "birth_date": "2001",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/andrea-djuric-414399",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Luka Mihevec",
+              "birth_date": "2009",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/luka-mihevec-121255",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Maksimilian Albert Medič",
+              "birth_date": "2005",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/maksimilian-albert-medic-118991",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Matevž Kobal",
+              "birth_date": "2005",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/matevz-kobal-64190",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Nasir Muhammed",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/nasir-muhammed-124990",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Peter Sever",
+              "birth_date": "2007",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/peter-sever-156133",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Ronaldo Sarifo Djaló",
+              "birth_date": "2004",
+              "nationality": "Guinea-Bissau",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ronaldo-sarifo-djalo-108222",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            },
+            {
+              "name": "Žiga Kolar",
+              "birth_date": "2002",
+              "nationality": "Slovenia",
+              "position": "CMF",
+              "sources": [
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo/ziga-kolar-65952",
+                "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

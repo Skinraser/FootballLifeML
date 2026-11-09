@@ -1,0 +1,2316 @@
+{
+  "country": 238,
+  "name": "Switzerland",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026/27 as it started (August 2026). All five levels' line-ups checked against two sources: Wikipedia season pages / the official 1. Liga group draw (lie-zeit.li, June 2026) and the nau.ch matchcenter tables of 27 Oct 2026.",
+    "Sizes: Super League 12 (expanded from 10 to 12 by SFL decision from 2023/24; 12 every season since), Challenge League 10 (since 2012/13), Promotion League 18 (18 in each season 2023/24-2026/27), 1. Liga Classic 3 groups of 16 (2024/25, 2025/26, 2026/27). No league started short, so no fill-ins.",
+    "1. Liga Classic changes for 2026/27: promoted to the Promotion League YF Juventus and Amical Saint-Prex (already in the database there); relegated to the 2. Liga interregional (not in the database) Martigny-Sports, La Sarraz-Eclépens, Besa Biel/Bienne, BSC Old Boys, SV Höngg, SV Schaffhausen; promoted from the 2. Liga interregional USI Azzurri (Geneva), FC Muri-Gümligen, FC Gossau, FC Locarno, FC Thalwil (new) and FC Thun U-21 (already in the database). Grasshopper U-21 was drawn into Group 2 (it was in Group 3 in the database). Lausanne-Sport U-21 and Vevey-Sports, relegated from the Promotion League, were already in Group 1 in the database.",
+    "Zug 94 appears as 'FC Zug' on the nau.ch table for Group 2; same club (db id 931).",
+    "Reserve rule: no U-21 side shares a league with or plays above its first team; all U-21 sides of Super League clubs are at level 3 or 4.",
+    "Approximate values. Birth dates are approximate years for every player of the new clubs except FC Muri-Gümligen (whose official squad list gives birth years, still year-only): USI Azzurri, FC Gossau, FC Thalwil and FC Locarno '2000'/'2001' (squad-typical year; Soufian Bourkaa 2004 from his stated age 22, Gian Gächter 2007 from age 19). Servette U-21 additions '2007' and Winterthur U-21 additions '2006' (squad-typical years) except Arydon Krasniqi, Alessandro Butti and Borko Rakic whose exact dates are on fcwinterthur.ch.",
+    "Positions: goalkeepers are as the sources mark them (squad lists, Torhüterpikett, first name of line-ups). FC Gossau, FC Thalwil and FC Muri-Gümligen outfield players are CMF placeholders (their sites give no positions). Azzurri and Servette U-21 positions come from Sofascore's broad groups (defender=CB, midfielder=CMF, forward=CF) refined by Proxifoot line-ups; Locarno's from chalcio.com line-ups; Winterthur U-21 from the club's Verteidigung/Mittelfeld/Angriff groups.",
+    "Nationality: 'Switzerland' is a placeholder for every new player; none of the sources give nationalities.",
+    "USI Azzurri squad: Sofascore list minus the summer departures Proxifoot reports (Mihajlovski, J. Fonseca, Ib. Ndiaye) plus Fabio Pirona and Yohann Mollard (goalscorers in the 2026/27 opener). Summer arrivals Gigantino, Nuhiu, Chanut, Kassah, Robatel and Bekumba Kingue are left out because only their surnames are published. Sofascore may still list a few players who left; unconfirmed.",
+    "FC Locarno: squad compiled from 2026/27 chalcio.com line-ups; Cossu, Seferaj and Verga (surnames only) left out. FC Gossau: 'Jan Ott' (portrait page) is 'Jann Ott' in the photo caption.",
+    "Not done: FC Lausanne-Sport U-21 (11 players in the database) could not be topped up: the club site renders its M21 squad by script and no other readable source lists the 2026/27 squad. Servette U-21 is topped up from Sofascore only (single source).",
+    "2026-10-27: at the user's request, 7 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Swiss Super League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Swiss_Super_League",
+        "https://www.nau.ch/sport/matchcenter/teams/fc-basel/rankings"
+      ],
+      "line_up": [
+        {
+          "club": "BSC Young Boys",
+          "db_id": 195
+        },
+        {
+          "club": "FC Basel 1893",
+          "db_id": 180
+        },
+        {
+          "club": "FC Lausanne-Sport",
+          "db_id": 2357
+        },
+        {
+          "club": "FC Lugano",
+          "db_id": 290
+        },
+        {
+          "club": "FC Luzern",
+          "db_id": 2352
+        },
+        {
+          "club": "FC Sion",
+          "db_id": 2353
+        },
+        {
+          "club": "FC St. Gallen 1879",
+          "db_id": 2354
+        },
+        {
+          "club": "FC Thun Berner Oberland",
+          "db_id": 4974
+        },
+        {
+          "club": "FC Vaduz",
+          "db_id": 5318,
+          "from": "Swiss Challenge League (2025/26 champion)"
+        },
+        {
+          "club": "FC Zürich",
+          "db_id": 2355
+        },
+        {
+          "club": "Grasshopper Club Zürich",
+          "db_id": 2356
+        },
+        {
+          "club": "Servette FC",
+          "db_id": 2359
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swiss Challenge League",
+      "level": 2,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Swiss_Challenge_League",
+        "https://www.nau.ch/sport/matchcenter/teams/fc-aarau/rankings"
+      ],
+      "line_up": [
+        {
+          "club": "Etoile Carouge FC",
+          "db_id": 390
+        },
+        {
+          "club": "FC Aarau",
+          "db_id": 2351
+        },
+        {
+          "club": "FC Rapperswil-Jona",
+          "db_id": 938
+        },
+        {
+          "club": "FC Stade Lausanne-Ouchy",
+          "db_id": 915
+        },
+        {
+          "club": "FC Stade Nyonnais",
+          "db_id": 922
+        },
+        {
+          "club": "FC Wil 1900",
+          "db_id": 801
+        },
+        {
+          "club": "FC Winterthur",
+          "db_id": 498,
+          "from": "Swiss Super League (relegated)"
+        },
+        {
+          "club": "Neuchâtel Xamax FCS",
+          "db_id": 2358
+        },
+        {
+          "club": "SC Kriens",
+          "db_id": 381,
+          "from": "Swiss Promotion League (2025/26 champion)"
+        },
+        {
+          "club": "Yverdon Sport FC",
+          "db_id": 384
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swiss Promotion League",
+      "level": 3,
+      "real_clubs": 18,
+      "sources": [
+        "https://de.wikipedia.org/wiki/Promotion_League_2026/27",
+        "https://www.nau.ch/sport/matchcenter/teams/bellinzona/rankings",
+        "https://en.wikipedia.org/wiki/Swiss_Promotion_League"
+      ],
+      "line_up": [
+        {
+          "club": "AC Bellinzona",
+          "db_id": 455,
+          "from": "Swiss Challenge League (relegated)"
+        },
+        {
+          "club": "BSC Young Boys U21",
+          "db_id": 7417
+        },
+        {
+          "club": "FC Amical Saint-Prex",
+          "db_id": 6838,
+          "from": "1. Liga Classic Group 1 (promoted via play-offs)"
+        },
+        {
+          "club": "FC Basel 1893 U21",
+          "db_id": 5325
+        },
+        {
+          "club": "FC Bavois",
+          "db_id": 7423
+        },
+        {
+          "club": "FC Biel-Bienne 1896",
+          "db_id": 928
+        },
+        {
+          "club": "FC Breitenrain",
+          "db_id": 7412
+        },
+        {
+          "club": "FC Bulle",
+          "db_id": 383
+        },
+        {
+          "club": "FC Grand-Saconnex",
+          "db_id": 7440
+        },
+        {
+          "club": "FC Kreuzlingen",
+          "db_id": 937
+        },
+        {
+          "club": "FC Lugano U21",
+          "db_id": 2527
+        },
+        {
+          "club": "FC Luzern U21",
+          "db_id": 7415
+        },
+        {
+          "club": "FC Paradiso",
+          "db_id": 7439
+        },
+        {
+          "club": "FC Schaffhausen",
+          "db_id": 925
+        },
+        {
+          "club": "FC Zürich U21",
+          "db_id": 7418
+        },
+        {
+          "club": "SC Brühl St. Gallen",
+          "db_id": 5344
+        },
+        {
+          "club": "SC Cham",
+          "db_id": 5338
+        },
+        {
+          "club": "SC YF Juventus",
+          "db_id": 926,
+          "from": "1. Liga Classic Group 3 (champion)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Swiss First League Classic Group 1",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+        "https://www.nau.ch/sport/matchcenter/teams/echallens/rankings",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_1._Liga_Classic"
+      ],
+      "line_up": [
+        {
+          "club": "CS Chênois",
+          "db_id": 914
+        },
+        {
+          "club": "FC Coffrane",
+          "db_id": 7437
+        },
+        {
+          "club": "FC Echallens Région",
+          "db_id": 921
+        },
+        {
+          "club": "FC La Chaux-de-Fonds",
+          "db_id": 919
+        },
+        {
+          "club": "FC Lausanne-Sport U21",
+          "db_id": 5328,
+          "from": "Swiss Promotion League (relegated)"
+        },
+        {
+          "club": "FC Monthey",
+          "db_id": 7425
+        },
+        {
+          "club": "FC Naters Oberwallis",
+          "db_id": 918
+        },
+        {
+          "club": "FC Portalban/Gletterens",
+          "db_id": 7427
+        },
+        {
+          "club": "FC Prishtina Bern",
+          "db_id": 7441
+        },
+        {
+          "club": "FC Sion U21",
+          "db_id": 7416
+        },
+        {
+          "club": "FC Stade-Payerne",
+          "db_id": 5336
+        },
+        {
+          "club": "Lancy FC",
+          "db_id": 920
+        },
+        {
+          "club": "Meyrin FC",
+          "db_id": 917
+        },
+        {
+          "club": "Servette FC U21",
+          "db_id": 7432
+        },
+        {
+          "club": "Vevey-Sports",
+          "db_id": 916,
+          "from": "Swiss Promotion League (relegated)"
+        },
+        {
+          "club": "USI Azzurri",
+          "db_id": null,
+          "from": "2. Liga interregional Group 1 (champion)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "FC La Sarraz-Eclépens",
+          "db_id": 7410,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (16th of 16 in 2025/26; not in the database)"
+        },
+        {
+          "club": "FC Martigny-Sports",
+          "db_id": 923,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (15th of 16 in 2025/26; not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "USI Azzurri",
+          "short_name": "Azzurri",
+          "sources": [
+            "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+            "https://www.nau.ch/sport/matchcenter/teams/echallens/rankings",
+            "https://www.proxifoot.ch/geneve/2026/06/lusi-azzurri-est-promu-en-1ere-ligue-classic/",
+            "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+          ],
+          "players": [
+            {
+              "name": "Quentin Manteau",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Fosi Barnes",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Dylan Gleglaud Kouassi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Mohamed Toure",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Valton Behrami",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Noah Henchoz",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Art Ahmetaj",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Ahmed Ndiaye",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Ibrahim Bamba",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Sten Lyoth",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Christian Ewane",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Nahoufel Gana",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Qendrim Salihi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Elias El Miloua",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Henrique De Amorim",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Erion Salihu",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Adriatik Salihi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Alioune Ndiaye",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Victoire Batantu",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Fitim Salihu",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Rron Jashari",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Camil Ouarghi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Mouhamadoul Fall",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Mattéo Djoumgoué",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "AMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Yannis Kali",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "AMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Jordan Abié",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "LWF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Junior Doba Domwa",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Marie Dan Ben El",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770",
+                "https://www.proxifoot.ch/geneve/2026/10/et-de-sept-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            },
+            {
+              "name": "Dorian Cambria",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Mehdy Benmahdi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/usi-azzurri-ge/530770"
+              ]
+            },
+            {
+              "name": "Fabio Pirona",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/"
+              ]
+            },
+            {
+              "name": "Yohann Mollard",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.proxifoot.ch/geneve/2026/08/grande-premiere-pour-lusi-azzurri/",
+                "https://www.proxifoot.ch/geneve/2026/09/mercato-dete-2026/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Servette FC U21",
+          "sources": [
+            "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+          ],
+          "players": [
+            {
+              "name": "Celestin Steimer",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Roman Kuzmenko",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Melvyn Sprenger",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Leon Sylejmani",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Gregorijan Mihajlovski",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Claude Jacquet",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Florent Ramushi",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Ivan Izquierdo",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Abdoul Rahmane Dylan Diallo",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Benoit Sida",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Daniel Mbimbo",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            },
+            {
+              "name": "Mihail Manciu",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/servette-fc-m-21-u21/447237"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FC Lausanne-Sport U21",
+          "sources": [],
+          "players": [
+            {
+              "name": "Johann Dénervaud",
+              "birth_date": "1997",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Severin Xhemaili",
+              "birth_date": "1999",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Uchenna Riccioz",
+              "birth_date": "2003",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nusret Maaroufi",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Loris Luyet",
+              "birth_date": "1999",
+              "nationality": "Switzerland",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Swiss First League Classic Group 2",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+        "https://www.nau.ch/sport/matchcenter/teams/solothurn/rankings",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_1._Liga_Classic"
+      ],
+      "line_up": [
+        {
+          "club": "FC Bassecourt",
+          "db_id": 7407
+        },
+        {
+          "club": "FC Black Stars",
+          "db_id": 7409
+        },
+        {
+          "club": "FC Concordia Basel",
+          "db_id": 924
+        },
+        {
+          "club": "FC Courtételle",
+          "db_id": 5323
+        },
+        {
+          "club": "FC Langenthal",
+          "db_id": 5332
+        },
+        {
+          "club": "FC Münsingen",
+          "db_id": 927
+        },
+        {
+          "club": "FC Schötz",
+          "db_id": 930
+        },
+        {
+          "club": "FC Solothurn",
+          "db_id": 387
+        },
+        {
+          "club": "FC Wohlen",
+          "db_id": 929
+        },
+        {
+          "club": "SC Buochs",
+          "db_id": 5330
+        },
+        {
+          "club": "SR Delémont",
+          "db_id": 382
+        },
+        {
+          "club": "SV Muttenz",
+          "db_id": 5337
+        },
+        {
+          "club": "Thun U21",
+          "db_id": 7526,
+          "from": "2. Liga interregional (promoted)"
+        },
+        {
+          "club": "Zug 94",
+          "db_id": 931
+        },
+        {
+          "club": "Grasshopper U21",
+          "db_id": 7419,
+          "from": "drawn into Group 2 (was in Group 3 in the database)"
+        },
+        {
+          "club": "FC Muri-Gümligen",
+          "db_id": null,
+          "from": "2. Liga interregional Group 2 (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "BSC Old Boys",
+          "db_id": 6146,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (16th of 16 in 2025/26; not in the database)"
+        },
+        {
+          "club": "FC Besa Biel/Bienne",
+          "db_id": 2528,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (15th of 16 in 2025/26; not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FC Muri-Gümligen",
+          "short_name": "Muri-Gümligen",
+          "sources": [
+            "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+            "https://www.nau.ch/sport/matchcenter/teams/solothurn/rankings",
+            "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+            "https://www.fcmg.ch/2-liga/"
+          ],
+          "players": [
+            {
+              "name": "Yannick Schöni",
+              "birth_date": "2002",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Pascal Nydegger",
+              "birth_date": "2005",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Victor Silva Dos Santos",
+              "birth_date": "1996",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Robin Ucar",
+              "birth_date": "2002",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Jeffry Kikanda",
+              "birth_date": "1995",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Valon Vranovci",
+              "birth_date": "1997",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Sandro Christen",
+              "birth_date": "1989",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Manuel Kühne",
+              "birth_date": "2002",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Miroslav Konopek",
+              "birth_date": "1991",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Floriant Zubaku",
+              "birth_date": "1999",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Igor Andrejevic",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Nil Münger",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Fabio Jakob",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Higor Kolua",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Lorin Wyss",
+              "birth_date": "1999",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Noah Zollner",
+              "birth_date": "2004",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Fabio Rinaldo",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Rinis Beqaj",
+              "birth_date": "2004",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Eduart Kabashi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Christian Mourelle",
+              "birth_date": "1997",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf"
+              ]
+            },
+            {
+              "name": "Ehizele Damian Oyamendan",
+              "birth_date": "2002",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Xhemajl Likaj",
+              "birth_date": "1992",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Dino Rebronja",
+              "birth_date": "1991",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            },
+            {
+              "name": "Fabio Donato",
+              "birth_date": "1991",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcmg.ch/uploads/pdf/fcmg-kaderliste_1.Ma.pdf",
+                "https://www.fcmg.ch/portraits-der-spieler-der-1-mannschaft-3/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Swiss First League Classic Group 3",
+      "level": 4,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+        "https://www.nau.ch/sport/matchcenter/teams/eschen-mauren/rankings",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_1._Liga_Classic"
+      ],
+      "line_up": [
+        {
+          "club": "AC Taverne",
+          "db_id": 7433
+        },
+        {
+          "club": "FC Baden 1897",
+          "db_id": 913
+        },
+        {
+          "club": "FC Collina d'Oro",
+          "db_id": 2529
+        },
+        {
+          "club": "FC Dietikon",
+          "db_id": 7413
+        },
+        {
+          "club": "FC Freienbach",
+          "db_id": 934
+        },
+        {
+          "club": "FC Kosova",
+          "db_id": 7430
+        },
+        {
+          "club": "FC Mendrisio",
+          "db_id": 932
+        },
+        {
+          "club": "FC St. Gallen 1879 U21",
+          "db_id": 7421
+        },
+        {
+          "club": "FC Tuggen",
+          "db_id": 933
+        },
+        {
+          "club": "FC Wettswil-Bonstetten",
+          "db_id": 7434
+        },
+        {
+          "club": "FC Widnau",
+          "db_id": 936
+        },
+        {
+          "club": "FC Winterthur U21",
+          "db_id": 7420
+        },
+        {
+          "club": "USV Eschen/Mauren",
+          "db_id": 502
+        },
+        {
+          "club": "FC Gossau",
+          "db_id": null,
+          "from": "2. Liga interregional (promoted)"
+        },
+        {
+          "club": "FC Locarno",
+          "db_id": null,
+          "from": "2. Liga interregional (promoted via play-off)"
+        },
+        {
+          "club": "FC Thalwil",
+          "db_id": null,
+          "from": "2. Liga interregional (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Grasshopper U21",
+          "db_id": 7419,
+          "to_league": "Swiss First League Classic Group 2",
+          "why": "drawn into Group 2 for 2026/27"
+        },
+        {
+          "club": "SV Höngg",
+          "db_id": 6147,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (15th of 16 in 2025/26; not in the database)"
+        },
+        {
+          "club": "SV Schaffhausen",
+          "db_id": 5329,
+          "to_league": null,
+          "why": "relegated to the 2. Liga interregional (16th of 16 in 2025/26; not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FC Gossau",
+          "short_name": "Gossau",
+          "sources": [
+            "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+            "https://www.nau.ch/sport/matchcenter/teams/eschen-mauren/rankings",
+            "https://www.fcgossau.ch/mannschaft-1/",
+            "https://www.fcgossau.ch/spielerportraits/"
+          ],
+          "players": [
+            {
+              "name": "Marc Fankhauser",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "David Kühne",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Roman Jaggi",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Noah Bachmann",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Joel Rüegg",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Jan Ott",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Sydney Brandstätter",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Michael Dörig",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Dario Zöbeli",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Nicolas Leuenberger",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Mirco Indino",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Alain Morgenthaler",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Jonas Müller",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Michael Coutinho",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Elton Zogaj",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Severin Forster",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Oliver Meyer",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Gabriel Cordeiro",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Yves Kündig",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Manuel Kriz",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Alessio Perot",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Guillermo Luchsinger",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Riley Christen",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Zaka Salhi",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Jari Fankhauser",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Eric Raubal",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Giovanni Devito",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Cyrill Zollinger",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Matteo Ardovino",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Saja Karl",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Silas Schlegel",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Liam Eichelberger",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            },
+            {
+              "name": "Daniel Pereira",
+              "birth_date": "2001",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcgossau.ch/mannschaft-1/",
+                "https://www.fcgossau.ch/spielerportraits/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FC Locarno",
+          "short_name": "Locarno",
+          "sources": [
+            "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+            "https://www.nau.ch/sport/matchcenter/teams/eschen-mauren/rankings",
+            "https://www.fclocarno.ch/primasquadra",
+            "https://www.chalcio.com/seconda-inter-follia-locarno-rimonta-da-0-3-a-4-3-al-94-e-ritorno-in-prima-lega/"
+          ],
+          "players": [
+            {
+              "name": "Aleandro Prati",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Nathan Pellanda",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/"
+              ]
+            },
+            {
+              "name": "Michael Kabamba",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Nicolo Di Benedetto",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Jonathan Nyamekeh",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "LB",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "David Riccio",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "RB",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Soufian Bourkaa",
+              "birth_date": "2004",
+              "nationality": "Switzerland",
+              "position": "LB",
+              "sources": [
+                "https://www.chalcio.com/seconda-inter-follia-locarno-rimonta-da-0-3-a-4-3-al-94-e-ritorno-in-prima-lega/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Alessandro Grano",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Mirko Facchinetti",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/"
+              ]
+            },
+            {
+              "name": "Edmond Berzati",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Romeo Morandi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Dario Jagodic",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/"
+              ]
+            },
+            {
+              "name": "Antonio Guerriero",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Mattia Cavalli",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/"
+              ]
+            },
+            {
+              "name": "Gian Gächter",
+              "birth_date": "2007",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/seconda-inter-follia-locarno-rimonta-da-0-3-a-4-3-al-94-e-ritorno-in-prima-lega/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Niko Stojcev",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "AMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/"
+              ]
+            },
+            {
+              "name": "Thomas Decapitani",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "AMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Stéphane Thierry Zobo",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Mato Cutunic",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-stojcev-firma-nel-finale-il-primo-punto-della-stagione-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/"
+              ]
+            },
+            {
+              "name": "Assane Faye",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/",
+                "https://www.chalcio.com/prima-lega-locarno-il-pareggio-nel-finale-dura-poco-contro-la-capolista-tuggen-cronaca-e-formazioni/",
+                "https://www.chalcio.com/prima-lega-locarno-contro-il-widnau-arriva-un-punto-e-la-porta-resta-inviolata-sfida-e-interpreti/",
+                "https://www.chalcio.com/prima-lega-locarno-la-rimonta-non-basta-contro-il-san-gallo-u21-prima-giornata-amara-cronaca-e-marcatori/"
+              ]
+            },
+            {
+              "name": "Kerem Papaux",
+              "birth_date": "2004",
+              "nationality": "Switzerland",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Corsin Eicher",
+              "birth_date": "1993",
+              "nationality": "Switzerland",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "FC Thalwil",
+          "short_name": "Thalwil",
+          "sources": [
+            "https://www.lie-zeit.li/2026/06/1-liga-gruppeneinteilung-fuer-die-saison-2026-2027/",
+            "https://www.nau.ch/sport/matchcenter/teams/eschen-mauren/rankings",
+            "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+            "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+          ],
+          "players": [
+            {
+              "name": "Noel Baumann",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Aleksandar Trazivuk",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Malik Kurt",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Dion Salihu",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Lukas Miranda Ressurreição",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Adriano Sodano",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Damjan Simic",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Edis Memic",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Male Tolaj",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Ardi Morina",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Shams Artiq",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Denis Haliti",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Kedy Steven Bonsu",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Yannis Barrow",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Kevin Iodice",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Nikola Marjanovic",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Roger Kuhn",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Arlind Gashi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Gamel Khalo",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Yves Meier",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Leon Gjikollaj",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Luke Gonzenbach",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Flynn Kopp",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Emil Crnovrsanin",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Jonas Prinz",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Michele Pepe",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Emre Ekinci",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional",
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Erblin Vitija",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcthalwil.ch/de/teams/herren-1-2-liga-interregional"
+              ]
+            },
+            {
+              "name": "Mohamed Akessi",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            },
+            {
+              "name": "Pavlo Poshtarenko",
+              "birth_date": "2000",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://www.chalcio.com/prima-lega-il-locarno-accarezza-il-successo-il-thalwil-lo-riprende-all88/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "FC Winterthur U21",
+          "sources": [
+            "https://fcwinterthur.ch/teams/fcw-u21/kader"
+          ],
+          "players": [
+            {
+              "name": "Paul Julius Zielke",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "GK",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/paul-julius-zielke"
+              ]
+            },
+            {
+              "name": "Diego Macello",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/diego-macello"
+              ]
+            },
+            {
+              "name": "Arydon Krasniqi",
+              "birth_date": "2007-07-08",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/arydon-krasniqi"
+              ]
+            },
+            {
+              "name": "Jeremy Fasano",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/jeremy-fasano"
+              ]
+            },
+            {
+              "name": "Yannick Niedermann",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/yannick-niedermann"
+              ]
+            },
+            {
+              "name": "Leonardo Marcolli",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CB",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/leonardo-marcolli"
+              ]
+            },
+            {
+              "name": "Kephren Nsang",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/kephren-nsang"
+              ]
+            },
+            {
+              "name": "Leon Dzambo",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/leon-dzambo"
+              ]
+            },
+            {
+              "name": "Dior Ilazi",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/dior-ilazi"
+              ]
+            },
+            {
+              "name": "Noah Makaya",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/noah-makaya"
+              ]
+            },
+            {
+              "name": "Rayan Benelmir",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/rayan-benelmir"
+              ]
+            },
+            {
+              "name": "Simon Höchli",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CMF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/simon-hoechli"
+              ]
+            },
+            {
+              "name": "Alessandro Butti",
+              "birth_date": "2007-05-09",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/alessandro-butti"
+              ]
+            },
+            {
+              "name": "Borko Rakic",
+              "birth_date": "2007-03-19",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/borko-rakic-2"
+              ]
+            },
+            {
+              "name": "Johann Kramer",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/johann-kramer"
+              ]
+            },
+            {
+              "name": "Patrik Gjidoda",
+              "birth_date": "2006",
+              "nationality": "Switzerland",
+              "position": "CF",
+              "sources": [
+                "https://fcwinterthur.ch/teams/fcw-u21/kader",
+                "https://fcwinterthur.ch/person/patrik-gjidoda"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

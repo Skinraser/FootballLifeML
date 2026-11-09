@@ -1,0 +1,230 @@
+{
+  "country": 234,
+  "name": "Slovakia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-19",
+        "closes": "2026-09-07"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (SFZ follows the usual UEFA summer and winter windows)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "svk-1",
+      "name": "Slovak First Division",
+      "source": [
+        "Slovak First Division"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "svk-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "last place goes down directly, 11th plays a two-legged play-off against the 2. liga runner-up",
+        "all dates except the season's start and end are approximate",
+        "22 regular rounds, then a championship group and a relegation group of six, 10 matches each",
+        "the points are taken into the split in full; the Nike liga has halved them in earlier formats, not confirmed for 2026/27"
+      ]
+    },
+    {
+      "id": "svk-2",
+      "name": "Slovak Second Division",
+      "source": [
+        "Slovak Second Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "svk-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "svk-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-06-05",
+          "against": {
+            "league": "svk-1",
+            "place": 11
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "champion up if licensed, runner-up into the play-off against the top flight's 11th",
+        "the third tier (2. liga vychod/zapad) is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "svk-cup",
+      "name": "Slovnaft Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "svk-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "svk-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup has more rounds, opened by regional and third-tier clubs that are not in the data; rounds collapsed to fit and dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Slovak Super Cup",
+      "reason": "not played in recent seasons"
+    }
+  ]
+}

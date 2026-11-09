@@ -1,0 +1,649 @@
+using System.Globalization;
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+// The manager market: the jobs of the world that fall open, the ones you ask for and the ones
+// you are offered, leaving a club and being asked to leave one.
+//
+// The world has no managers of its own — the database holds nations, competitions, clubs and
+// players, and nobody else — so a vacancy here is not a man being sacked but a club between
+// managers, which is all the career needs to know about it. A job nobody takes is filled by
+// somebody unnamed when its month is up, exactly as a job you turn down would be.
+//
+// How big a job a club is, and how big a manager you are, are both read on the same 0-100 scale:
+// a club's is where the strength of its first eleven places it among every club of the world, and
+// yours is the reputation the board years have given you. A club will not look at a manager far
+// below it, and will not be looked at by one far above.
+public sealed partial class CareerGame
+{
+    /// <summary>
+    /// How far above your own reputation a club will consider you before anything else is taken
+    /// into account. <see cref="ReachFor"/> is the one the market actually uses.
+    /// </summary>
+    const int Reach = 20;
+
+    /// <summary>Days a vacancy stays open before the club appoints somebody else.</summary>
+    const int VacancyDays = 28;
+
+    /// <summary>Days a club takes over an application, and days an approach stays on the table.</summary>
+    const int DecideDays = 7;
+    const int JobOfferDays = 14;
+
+    /// <summary>Open jobs the world holds at once; past this the news has nothing new to report.</summary>
+    const int MostVacancies = 60;
+
+    /// <param name="Kind">"club", or "nation" for a country, which has no competition.</param>
+    internal sealed record VacancyRow(long ClubId, long? CompetitionId, string Opened, string Closes, string Reason,
+                                      long Reputation, string Kind);
+
+    /// <param name="Kind">application (you asked them) or approach (they asked you).</param>
+    /// <param name="Job">"club" or "nation".</param>
+    internal sealed record JobOfferRow(long Id, long ClubId, long? CompetitionId, string Kind, string Date, string Decides,
+                                       string Expires, string Status, string? Note, string Job);
+
+    // ---- how big a job is ----
+
+    /// <summary>The best eleven a club of no standing at all can field, and the span above it.</summary>
+    const double WeakestEleven = 55;
+    const double ElevenSpan = 30;
+
+    Dictionary<long, int>? _clubStandings;
+    Dictionary<long, int>? _pyramidPlaces;
+
+    /// <summary>
+    /// How big a job every club is, 0-100: the strength of its best eleven laid straight on the
+    /// one scale the manager market reads, where 0 is as weak as club football gets and 100 as
+    /// strong as it gets.
+    ///
+    /// This used to be a percentile — how many of the world's clubs this one is better than — and
+    /// that is the wrong question to ask here. Four thousand of the five thousand clubs in a world
+    /// file are lower-division and reserve sides whose elevens sit within a few points of each
+    /// other, so a percentile spent nearly its whole range on them and squeezed every league worth
+    /// managing into the top three points of it: the Premier League came out 97-100 and the
+    /// Championship 84-99, which told a manager nothing and left the ladder from 40 to 90 running
+    /// through leagues nobody wants. Read off the strength itself the same clubs come out 80-98
+    /// and 70-86, Moldova's top flight 27-57, and the rungs are where a career can stand on them
+    /// (docs/reputation.md).
+    /// </summary>
+    internal Dictionary<long, int> ClubStandings()
+    {
+        if (_clubStandings != null) return _clubStandings;
+        return _clubStandings = _conn.Rows<(long Club, double Strength)>(
+                "SELECT club_id, strength FROM career_strength")
+            .ToDictionary(r => r.Club, r => Standing(r.Strength));
+    }
+
+    /// <summary>One eleven's strength on that scale.</summary>
+    internal static int Standing(double strength) =>
+        Math.Clamp((int)Math.Round((strength - WeakestEleven) / ElevenSpan * 100), 0, 100);
+
+    /// <summary>
+    /// Where a club sits in the pyramid as a percentile: how many of the world's clubs it is
+    /// better than. A different question from how big a job it is, and the right one for what a
+    /// club's coaching looks like, which is about how far up the pyramid its money comes from.
+    /// </summary>
+    internal Dictionary<long, int> PyramidPlaces()
+    {
+        if (_pyramidPlaces != null) return _pyramidPlaces;
+        var rows = _conn.Rows<(long Club, double Strength)>(
+            "SELECT club_id, strength FROM career_strength ORDER BY strength").ToList();
+        var result = new Dictionary<long, int>();
+        for (var i = 0; i < rows.Count; i++)
+            result[rows[i].Club] = rows.Count < 2 ? 50 : (int)Math.Round(i * 100.0 / (rows.Count - 1));
+        return _pyramidPlaces = result;
+    }
+
+    internal int PyramidPlaceOf(long club) => PyramidPlaces().GetValueOrDefault(club, 50);
+
+    /// <summary>The strengths are stored again every season, so what they rank is dropped with them.</summary>
+    void ForgetClubReputations()
+    {
+        _clubStandings = null;
+        _pyramidPlaces = null;
+    }
+
+    int ReputationOf(long club) => ClubStandings().GetValueOrDefault(club, 40);
+
+    /// <summary>How big a job this is, whichever kind it is.</summary>
+    internal int StandingOf(long club, string kind) => kind == "nation" ? NationReputationOf(club) : ReputationOf(club);
+
+    // ---- the state ----
+
+    /// <summary>Whether you are in a job. A career between jobs still names the club it was last at.</summary>
+    internal bool Managing(Row c) => c.UnemployedSince == null;
+
+    /// <summary>The club whose matches are yours to play: none while you are between jobs.</summary>
+    internal long? MyClub(Row c) => Managing(c) ? c.ClubId : null;
+
+    /// <summary>
+    /// The same for a caller outside the engine: the club whose matches are yours, and null while
+    /// you are between jobs. <c>Info().ClubId</c> is not it — a career out of work still names the
+    /// club it was last at, so that the screens can say whose manager you were.
+    /// </summary>
+    public long? MyClubId() => Current is { } c ? MyClub(c) : null;
+
+    /// <summary>
+    /// The club you are running, for the work only a manager in a job can do: picking a side,
+    /// training it, hiring its staff, spending its money. Between jobs there is no such club —
+    /// the career still names the one you were last at, but it is not yours to run any more, so
+    /// everything that would run it refuses rather than quietly running your old one.
+    /// </summary>
+    internal long AtWork(Row c) => MyClub(c)
+        ?? throw new InvalidOperationException("you are between jobs; that club isn't yours to run any more");
+
+    /// <inheritdoc cref="AtWork(Row)"/>
+    internal long AtWork() => AtWork(Require());
+
+    /// <summary>Opens the first spell, when a career begins.</summary>
+    void BeginFirstJob(Row c, DateOnly day) => _conn.Execute("""
+        INSERT INTO career_job (club_id, competition_id, started, why) VALUES (@club, @competition, @day, 'appointed')
+        """, new { club = c.ClubId, competition = c.CompetitionId, day = Iso(day) });
+
+    // ---- the jobs of the world falling open ----
+
+    /// <summary>
+    /// The clubs whose season has gone badly enough wrong to cost a manager his job. A club is
+    /// judged against what its own squad says it should be doing: a strong side in the bottom
+    /// half is in trouble where a weak one is not.
+    /// </summary>
+    internal int OpenVacancies(DateOnly day, int season)
+    {
+        var c = Require();
+        if (WorldLeagues().Count == 0) return 0;
+        var room = MostVacancies - (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
+        if (room <= 0) return 0;
+        var already = _conn.Rows<long>("SELECT club_id FROM career_vacancy").ToHashSet();
+        var reputations = ClubStandings();
+        var candidates = new List<(long Club, long Competition, string Reason)>();
+        foreach (var league in WorldLeagues())
+        {
+            var table = Table(league.CompetitionId, season: season);
+            // a league a few weeks in has told you nothing yet; before that nobody is sacked
+            if (table.Count < 4 || table.Max(r => r.Played) < 6) continue;
+            // where each club was expected to finish, read from the strengths the season stored
+            // rather than from its squad: this runs over every league of the world each month,
+            // and loading a few thousand squads to do it would cost the season minutes
+            var strengths = Strengths(table.Select(r => r.ClubId));
+            var ranks = table.Select(r => r.ClubId).OrderByDescending(id => strengths.GetValueOrDefault(id))
+                .Select((id, i) => (id, rank: i + 1)).ToDictionary(x => x.id, x => x.rank);
+            foreach (var row in table)
+            {
+                // your own job is not in the world's gift, and a club already between managers
+                // cannot part with one
+                if (Managing(c) && row.ClubId == c.ClubId) continue;
+                if (already.Contains(row.ClubId)) continue;
+                var behind = row.Position - ranks.GetValueOrDefault(row.ClubId, table.Count);
+                if (behind < 4) continue;
+                var rng = Seeded.Rng(c.Seed, 31, row.ClubId * 1000 + day.DayOfYear);
+                // four places behind is a bad run; ten is a crisis
+                if (rng.NextDouble() > Math.Clamp((behind - 3) * 0.06, 0, 0.4)) continue;
+                candidates.Add((row.ClubId, league.CompetitionId,
+                    $"{Ordinal(row.Position)} in the {league.Name} after {row.Played} matches"));
+            }
+        }
+        if (candidates.Count == 0) return 0;
+        // The whole world is looked at before any job is opened, and only then are they cut to
+        // the few the news can hold. Taking the first ones found instead would mean the same
+        // leagues every month — the big European ones, which come first — and a manager starting
+        // at the bottom would never see a job he could actually take.
+        var shuffle = Seeded.Rng(c.Seed, 35, day.DayNumber);
+        var taken = candidates.OrderBy(_ => shuffle.Next()).Take(room).ToList();
+        _conn.Execute("""
+            INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation, kind)
+            VALUES (@club, @competition, @opened, @closes, @reason, @reputation, 'club')
+            ON CONFLICT(club_id) DO NOTHING
+            """, taken.Select(t => new
+        {
+            club = t.Club, competition = t.Competition, opened = Iso(day), closes = Iso(day.AddDays(VacancyDays)),
+            reason = t.Reason, reputation = reputations.GetValueOrDefault(t.Club, 40),
+        }));
+        return taken.Count;
+    }
+
+    /// <summary>A job nobody took: the club appoints somebody else, and anything you had in for it falls away.</summary>
+    void FillVacancies(DateOnly day)
+    {
+        var gone = _conn.Rows<(long Club, string Name)>("""
+            SELECT v.club_id, cl.name FROM career_vacancy v JOIN club cl ON cl.id = v.club_id WHERE v.closes <= @day
+            """, new { day = Iso(day) });
+        if (gone.Count == 0) return;
+        foreach (var (club, name) in gone)
+        {
+            var mine = _conn.ExecuteScalar<long>(
+                "SELECT count(*) FROM career_job_offer WHERE club_id = @club AND status = 'open'", new { club }) > 0;
+            _conn.Execute("UPDATE career_job_offer SET status = 'gone' WHERE club_id = @club AND status = 'open'", new { club });
+            if (mine)
+                Send(day, "job", $"{name} have appointed a manager",
+                     $"{name} have given the job to someone else. Your interest in it has come to nothing.", importance: Importance.Stop);
+        }
+        _conn.Execute("DELETE FROM career_vacancy WHERE closes <= @day", new { day = Iso(day) });
+    }
+
+    // ---- being approached ----
+
+    /// <summary>
+    /// A club with a job open that likes the look of you. It asks rather than waits: a manager
+    /// doing well, or one out of work and within its reach, is worth a call.
+    /// </summary>
+    void ApproachMe(DateOnly day)
+    {
+        var c = Require();
+        // one conversation at a time: a club will not talk to a manager who is already talking
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE status = 'open' AND kind = 'approach'") > 0) return;
+        var mine = (int)c.Reputation;
+        // the longer you are out of work the further down you will look, as a manager does: a
+        // career with nothing within its usual band would otherwise never be offered anything
+        var weeksOut = c.UnemployedSince is { } since
+            ? Math.Max(0, (c.Date.DayNumber - DateOnly.ParseExact(since, "yyyy-MM-dd", CultureInfo.InvariantCulture).DayNumber) / 7)
+            : 0;
+        var floor = mine - 25 - weeksOut * 3;
+        var candidates = Vacancies()
+            .Where(v => v.Reputation <= mine + ReachFor(c) * 3 / 4 && v.Reputation >= floor)
+            .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
+            .OrderByDescending(v => v.Reputation).ToList();
+        if (candidates.Count == 0) return;
+        var rng = Seeded.Rng(c.Seed, 32, day.DayNumber);
+        // out of work you are available, and heard from more often; in a job you are not
+        var chance = Managing(c) ? 0.08 + Math.Max(0, (int)c.BoardConfidence - 60) / 400.0 : 0.3;
+        if (rng.NextDouble() > chance) return;
+        var pick = candidates[rng.Next(Math.Min(3, candidates.Count))];
+        var name = ClubName(pick.ClubId);
+        var id = Offer(pick, "approach", day, decides: day, expires: day.AddDays(JobOfferDays),
+            note: $"{name} would like you to take over.");
+        Send(day, "job", $"{name} want to talk to you",
+             $"{name} are looking for a manager — {pick.Reason} — and have asked whether you would take the job. " +
+             $"You have until {Iso(day.AddDays(JobOfferDays))} to answer.", "job", id, Importance.Alert);
+    }
+
+    long Offer(VacancyRow v, string kind, DateOnly date, DateOnly decides, DateOnly expires, string? note) =>
+        _conn.ExecuteScalar<long>("""
+            INSERT INTO career_job_offer (club_id, competition_id, kind, date, decides, expires, status, note, job)
+            VALUES (@club, @competition, @kind, @date, @decides, @expires, 'open', @note, @job)
+            RETURNING id
+            """, new
+        {
+            club = v.ClubId, competition = v.CompetitionId, kind, date = Iso(date),
+            decides = Iso(decides), expires = Iso(expires), note, job = v.Kind,
+        });
+
+    // ---- asking for a job ----
+
+    /// <summary>Puts your name in for a job that is open. The club answers within the week.</summary>
+    public string Apply(long clubId)
+    {
+        var c = Require();
+        var day = c.Date;
+        var v = Vacancy(clubId) ?? throw new InvalidOperationException("that job is not open");
+        if (v.Kind == "club" ? Managing(c) && clubId == c.ClubId : c.NationClubId == clubId)
+            throw new InvalidOperationException("you already have that job");
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE club_id = @club AND status = 'open'", new { club = clubId }) > 0)
+            throw new InvalidOperationException("you are already talking to that club");
+        if (v.Reputation > CeilingFor(c))
+            throw new InvalidOperationException("that job is out of your reach; build your reputation first");
+        var name = ClubName(clubId);
+        Offer(v, "application", day, decides: day.AddDays(DecideDays), expires: day.AddDays(DecideDays + 1),
+            note: $"You have applied to manage {name}.");
+        return $"Your application is with {name}. They will answer by {Iso(day.AddDays(DecideDays))}.";
+    }
+
+    /// <summary>The applications a club has had long enough to think about.</summary>
+    void DecideApplications(DateOnly day)
+    {
+        var c = Require();
+        var due = _conn.Rows<JobOfferRow>($"""
+            SELECT {JobOfferColumns} FROM career_job_offer WHERE kind = 'application' AND status = 'open' AND decides <= @day
+            """, new { day = Iso(day) });
+        foreach (var o in due)
+        {
+            var name = ClubName(o.ClubId);
+            var club = StandingOf(o.ClubId, o.Job);
+            var rng = Seeded.Rng(c.Seed, 33, o.Id);
+            // the gap between you and the job is most of it; a board that is pleased with you
+            // helps, and a manager out of work is a little easier to pass over
+            var chance = Math.Clamp(0.5 + (c.Reputation - club) / 40.0 + ((int)c.BoardConfidence - 50) / 200.0
+                                    - (Managing(c) ? 0 : 0.1), 0.05, 0.95);
+            if (rng.NextDouble() <= chance)
+            {
+                _conn.Execute("UPDATE career_job_offer SET status = 'open', kind = 'approach', expires = @expires, note = @note WHERE id = @id",
+                    new { id = o.Id, expires = Iso(day.AddDays(JobOfferDays)), note = $"{name} have offered you the job." });
+                Send(day, "job", $"{name} have offered you the job",
+                     $"{name} liked your application and would like you to take over. You have until {Iso(day.AddDays(JobOfferDays))} to answer.",
+                     "job", o.Id, Importance.Alert);
+            }
+            else
+            {
+                _conn.Execute("UPDATE career_job_offer SET status = 'rejected' WHERE id = @id", new { id = o.Id });
+                Send(day, "job", $"{name} have turned you down",
+                     $"{name} have thanked you for your interest and will be looking elsewhere.", importance: Importance.Stop);
+            }
+        }
+    }
+
+    /// <summary>An offer you neither took nor turned down goes off the table.</summary>
+    void ExpireJobOffers(DateOnly day)
+    {
+        var late = _conn.Rows<JobOfferRow>($"""
+            SELECT {JobOfferColumns} FROM career_job_offer WHERE status = 'open' AND kind = 'approach' AND expires < @day
+            """, new { day = Iso(day) });
+        foreach (var o in late)
+        {
+            _conn.Execute("UPDATE career_job_offer SET status = 'expired' WHERE id = @id", new { id = o.Id });
+            Send(day, "job", $"{ClubName(o.ClubId)} have withdrawn their offer",
+                 $"{ClubName(o.ClubId)} waited as long as they could and have moved on.", importance: Importance.Stop);
+        }
+    }
+
+    // ---- taking a job, and leaving one ----
+
+    /// <summary>Takes a job you have been offered. You leave your club the same day.</summary>
+    public string AcceptJob(long offerId)
+    {
+        var c = Require();
+        var o = JobOffer(offerId) ?? throw new InvalidOperationException("no such offer");
+        if (o.Status != "open" || o.Kind != "approach") throw new InvalidOperationException("that offer is no longer open");
+        return o.Job == "nation" ? TakeTheCountry(c, o) : TakeTheClub(c, o);
+    }
+
+    string TakeTheClub(Row c, JobOfferRow o)
+    {
+        var day = c.Date;
+        var from = Managing(c) ? ClubName(c.ClubId) : null;
+        var to = ClubName(o.ClubId);
+        var competition = o.CompetitionId ?? throw new InvalidOperationException("that club plays in no league");
+        // the new club's league keeps the career's books from here on, so its clubs need the
+        // contracts and the budgets that until now only your own league had
+        var squads = Squads(competition, day);
+        if (!squads.ContainsKey(o.ClubId)) throw new InvalidOperationException("that club has no squad to manage");
+        EnsurePeople(squads, c.SeasonYear, day);
+        EnsureFinances(squads, day);
+
+        using (var tx = _conn.BeginTransaction())
+        {
+            if (Managing(c))
+                _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = 'club'",
+                    new { day = Iso(day), why = "left for " + to }, tx);
+            _conn.Execute("""
+                INSERT INTO career_job (club_id, competition_id, started, why, kind)
+                VALUES (@club, @competition, @day, 'appointed', 'club')
+                """, new { club = o.ClubId, competition, day = Iso(day) }, tx);
+            _conn.Execute("""
+                UPDATE career SET club_id = @club, competition_id = @competition, board_confidence = @confidence, unemployed_since = NULL
+                WHERE id = 1
+                """, new { club = o.ClubId, competition, confidence = Board.StartConfidence }, tx);
+            CloseOffer(tx, o.Id, o.ClubId);
+            // the squad you have just left behind is not yours to pick
+            _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+            tx.Commit();
+        }
+        // the coaching team the club has always had becomes a team of people you can change
+        EnsureStaffAt(o.ClubId, day);
+        // the club you walked out on now has a job open of its own
+        if (from != null) OpenVacancyAt(c.ClubId, day, $"{from} are looking for a manager");
+        AutoPick();
+        Send(day, "board", $"Welcome to {to}", $"The board welcomes {c.ManagerName} as the new manager of {to}.");
+        return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
+    }
+
+    /// <summary>
+    /// Takes a country. A national job is held beside a club one rather than instead of it: the
+    /// country plays only in its windows, and your club's season goes on around them.
+    /// </summary>
+    string TakeTheCountry(Row c, JobOfferRow o)
+    {
+        var day = c.Date;
+        var from = c.NationClubId is { } had ? ClubName(had) : null;
+        var to = ClubName(o.ClubId);
+        using (var tx = _conn.BeginTransaction())
+        {
+            _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = 'nation'",
+                new { day = Iso(day), why = "left for " + to }, tx);
+            _conn.Execute("""
+                INSERT INTO career_job (club_id, competition_id, started, why, kind)
+                VALUES (@club, NULL, @day, 'appointed', 'nation')
+                """, new { club = o.ClubId, day = Iso(day) }, tx);
+            _conn.Execute("UPDATE career SET nation_club_id = @club WHERE id = 1", new { club = o.ClubId }, tx);
+            CloseOffer(tx, o.Id, o.ClubId);
+            tx.Commit();
+        }
+        if (c.NationClubId is { } left) OpenVacancyAt(left, day, $"{from} are looking for a manager", "nation");
+        Send(day, "board", $"You are the manager of {to}",
+             $"The association has appointed {c.ManagerName} manager of {to}. Your squad is yours to pick when the next window opens.");
+        return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
+    }
+
+    void CloseOffer(Microsoft.Data.Sqlite.SqliteTransaction tx, long offerId, long club)
+    {
+        _conn.Execute("UPDATE career_job_offer SET status = 'accepted' WHERE id = @id", new { id = offerId }, tx);
+        // every other conversation is over the moment you sign
+        _conn.Execute("UPDATE career_job_offer SET status = 'declined' WHERE status = 'open' AND id <> @id", new { id = offerId }, tx);
+        _conn.Execute("DELETE FROM career_vacancy WHERE club_id = @club", new { club }, tx);
+    }
+
+    /// <summary>Turns a job down. It stays open for someone else.</summary>
+    public string DeclineJob(long offerId)
+    {
+        var o = JobOffer(offerId) ?? throw new InvalidOperationException("no such offer");
+        if (o.Status != "open") throw new InvalidOperationException("that offer is no longer open");
+        _conn.Execute("UPDATE career_job_offer SET status = 'declined' WHERE id = @id", new { id = offerId });
+        return $"You have turned {ClubName(o.ClubId)} down.";
+    }
+
+    /// <summary>
+    /// Walks away from your club. You keep managing nobody until another job comes: the world
+    /// plays on without you, and your old club's matches are played for it like any other.
+    /// </summary>
+    public string Resign(string job = "club")
+    {
+        var c = Require();
+        if (job == "nation")
+        {
+            var country = c.NationClubId ?? throw new InvalidOperationException("you manage no country");
+            var name = ClubName(country);
+            LeaveJob(c, c.Date, "resigned", "nation");
+            Send(c.Date, "board", $"You have resigned as manager of {name}",
+                 $"{c.ManagerName} has stepped down as manager of {name}.");
+            return $"You have resigned as manager of {name}.";
+        }
+        if (!Managing(c)) throw new InvalidOperationException("you have no club to resign from");
+        var club = ClubName(c.ClubId);
+        LeaveJob(c, c.Date, "resigned", "club");
+        ReputationResigned(c, c.Date, club);
+        Send(c.Date, "board", $"You have resigned as manager of {club}",
+             $"{c.ManagerName} has left {club} by mutual consent. You are out of work until another club comes for you.");
+        return $"You have resigned as manager of {club}.";
+    }
+
+    /// <summary>A board that has run out of patience. The same ending, written the other way round.</summary>
+    void Sack(Row c, DateOnly day, string why)
+    {
+        var name = ClubName(c.ClubId);
+        LeaveJob(c, day, "sacked", "club");
+        ReputationSacked(c, day, name);
+        Send(day, "board", $"{name} have sacked you",
+             $"The board has lost patience: {why} {c.ManagerName} leaves {name} with immediate effect.", importance: Importance.Alert);
+    }
+
+    /// <summary>Ends the spell of one kind, and puts the club or the country back on the market.</summary>
+    void LeaveJob(Row c, DateOnly day, string why, string kind)
+    {
+        var leaving = kind == "nation" ? c.NationClubId!.Value : c.ClubId;
+        using (var tx = _conn.BeginTransaction())
+        {
+            _conn.Execute("UPDATE career_job SET ended = @day, why = @why WHERE ended IS NULL AND kind = @kind",
+                new { day = Iso(day), why, kind }, tx);
+            if (kind == "nation")
+                _conn.Execute("UPDATE career SET nation_club_id = NULL WHERE id = 1", transaction: tx);
+            else
+            {
+                _conn.Execute("UPDATE career SET unemployed_since = @day WHERE id = 1", new { day = Iso(day) }, tx);
+                _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+            }
+            tx.Commit();
+        }
+        OpenVacancyAt(leaving, day, $"{ClubName(leaving)} are looking for a manager", kind);
+    }
+
+    void OpenVacancyAt(long club, DateOnly day, string reason, string kind = "club") => _conn.Execute("""
+        INSERT INTO career_vacancy (club_id, competition_id, opened, closes, reason, reputation, kind)
+        SELECT id, competition_id, @opened, @closes, @reason, @reputation, @kind FROM club
+        WHERE id = @club AND (competition_id IS NOT NULL OR @kind = 'nation')
+        ON CONFLICT(club_id) DO NOTHING
+        """, new { club, opened = Iso(day), closes = Iso(day.AddDays(VacancyDays)), reason, kind, reputation = StandingOf(club, kind) });
+
+    /// <summary>
+    /// Whether the board has seen enough. It only ever looks once your season has had time to
+    /// say something, and the lower its patience has fallen the likelier it is.
+    /// </summary>
+    internal bool SackCheck(DateOnly day)
+    {
+        var c = Require();
+        if (!Managing(c) || c.BoardConfidence >= Board.WarningBelow) return false;
+        var played = _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM fixture WHERE season = @s AND home_goals IS NOT NULL
+              AND (home_club_id = @club OR away_club_id = @club)
+            """, new { s = c.Season, club = c.ClubId });
+        if (played < 8) return false;
+        var rng = Seeded.Rng(c.Seed, 34, day.DayNumber);
+        if (rng.NextDouble() > (Board.WarningBelow - c.BoardConfidence) / 100.0) return false;
+        var position = Table().FirstOrDefault(r => r.Yours)?.Position;
+        Sack(c, day, position == null
+            ? "the results have not been good enough."
+            : $"you are {Ordinal(position.Value)} after {played} matches.");
+        return true;
+    }
+
+    /// <summary>
+    /// The market's day: jobs falling open, clubs making up their minds, and one being put to
+    /// you. Returns the line the career stops on when something wants an answer from you.
+    /// </summary>
+    internal string? JobsDay(DateOnly day, int season)
+    {
+        var before = OpenOfferIds();
+        FillVacancies(day);
+        ExpireJobOffers(day);
+        DecideApplications(day);
+        if (day.Day == 1)
+        {
+            OpenVacancies(day, season);
+            OpenNationVacancies(day);
+        }
+        if (day.DayOfWeek == DayOfWeek.Monday)
+        {
+            if (SackCheck(day)) return "You have been sacked.";
+            if (NationSackCheck(day)) return "Your country has sacked you.";
+            ApproachMe(day);
+        }
+        // an offer that was not there this morning is yours to answer, and the career stops on it
+        var now = OpenOfferIds();
+        var fresh = now.Except(before).ToList();
+        if (fresh.Count == 0) return null;
+        var o = JobOffer(fresh[0])!;
+        return $"{ClubName(o.ClubId)} have offered you the job";
+    }
+
+    internal long OpenJobCount() => _conn.ExecuteScalar<long>("SELECT count(*) FROM career_vacancy");
+
+    List<long> OpenOfferIds() => _conn.Rows<long>("SELECT id FROM career_job_offer WHERE status = 'open' AND kind = 'approach'");
+
+    /// <summary>The clubs of a league you have just joined get the budgets your old league's had.</summary>
+    void EnsureFinances(Dictionary<long, List<SquadPlayer>> squads, DateOnly day)
+    {
+        using var tx = _conn.BeginTransaction();
+        foreach (var (club, squad) in squads)
+        {
+            var value = squad.Sum(p => Economy.Value(p.Level, p.Age));
+            _conn.Execute("""
+                INSERT INTO career_club (club_id, balance, transfer_budget, wage_budget, wage_bill, running_cost)
+                VALUES (@club, @balance, @transfer, @wage, @bill, @running)
+                ON CONFLICT(club_id) DO NOTHING
+                """, new
+            {
+                club, balance = Economy.Round(value * 0.3), transfer = Economy.Round(value * 0.15),
+                wage = Economy.Round(WageBill(club, squad) * 1.15),
+                bill = WageBill(club, squad), running = Sim.ClubFinance.Running(WageBill(club, squad)),
+            }, tx);
+        }
+        tx.Commit();
+    }
+
+    // ---- what the screen shows ----
+
+    const string JobOfferColumns = "id AS Id, club_id AS ClubId, competition_id AS CompetitionId, kind AS Kind, date AS Date, " +
+                                   "decides AS Decides, expires AS Expires, status AS Status, note AS Note, job AS Job";
+
+    internal List<VacancyRow> Vacancies() => _conn.Rows<VacancyRow>("""
+        SELECT club_id AS ClubId, competition_id AS CompetitionId, opened AS Opened, closes AS Closes,
+               reason AS Reason, reputation AS Reputation, kind AS Kind
+        FROM career_vacancy ORDER BY reputation DESC
+        """);
+
+    VacancyRow? Vacancy(long club) => Vacancies().FirstOrDefault(v => v.ClubId == club);
+
+    JobOfferRow? JobOffer(long id) =>
+        _conn.Rows<JobOfferRow>($"SELECT {JobOfferColumns} FROM career_job_offer WHERE id = @id", new { id }).FirstOrDefault();
+
+    /// <summary>Your standing, the jobs open to you, what is on the table, and the spells you have had.</summary>
+    public JobsView Jobs()
+    {
+        var c = Require();
+        // only the clubs this screen mentions: the world has tens of thousands of them
+        var wanted = Vacancies().Select(v => v.ClubId)
+            .Concat(_conn.Rows<long>("SELECT club_id FROM career_job_offer WHERE status = 'open'"))
+            .Concat(_conn.Rows<long>("SELECT club_id FROM career_job"))
+            .Append(c.ClubId).Concat(c.NationClubId is { } n ? [n] : Array.Empty<long>()).Distinct().ToList();
+        var names = _conn.Rows<(long Id, string Club, string? Competition, string? Nation)>("""
+            SELECT cl.id, cl.name, co.name, n.name FROM club cl
+            LEFT JOIN competition co ON co.id = cl.competition_id LEFT JOIN nation n ON n.id = cl.nation_id
+            WHERE cl.id IN @wanted
+            """, new { wanted }).ToDictionary(x => x.Id);
+        string Name(long id) => names.TryGetValue(id, out var x) ? x.Club : "?";
+
+        var talking = _conn.Rows<JobOfferRow>($"SELECT {JobOfferColumns} FROM career_job_offer WHERE status = 'open'")
+            .Select(o => new JobOfferView(o.Id, o.ClubId, Name(o.ClubId), names.GetValueOrDefault(o.ClubId).Competition,
+                o.Kind, o.Date, o.Kind == "application" ? o.Decides : o.Expires, StandingOf(o.ClubId, o.Job), o.Note, o.Job))
+            .OrderBy(o => o.Kind == "approach" ? 0 : 1).ThenBy(o => o.Club, StringComparer.OrdinalIgnoreCase).ToList();
+        var open = talking.Select(o => o.ClubId).ToHashSet();
+
+        // the league the job is in is the one the vacancy was opened in, not the one the club is
+        // in now: a club relegated since has already been moved, and naming its new division
+        // beside a reason that speaks of the old one reads like a mistake
+        var leagues = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM competition")
+            .ToDictionary(x => x.Id, x => x.Name);
+        var vacancies = Vacancies()
+            .Where(v => v.ClubId != c.NationClubId && (!Managing(c) || v.ClubId != c.ClubId))
+            .Select(v => new VacancyView(v.ClubId, Name(v.ClubId),
+                v.CompetitionId is { } id ? leagues.GetValueOrDefault(id) : null,
+                names.GetValueOrDefault(v.ClubId).Nation, v.Reason, v.Closes, (int)v.Reputation,
+                Within: v.Reputation <= CeilingFor(c), Talking: open.Contains(v.ClubId), Kind: v.Kind))
+            .ToList();
+
+        var spells = _conn.Rows<(long Id, long Club, string Started, string? Ended, string? Why, string Kind)>("""
+            SELECT id, club_id, started, ended, why, kind FROM career_job ORDER BY started DESC, id DESC
+            """).Select(s => new SpellView(Name(s.Club), s.Started, s.Ended, s.Why ?? "",
+                s.Kind == "nation" ? InternationalRecord(s.Club, s.Started) : RecordIn(s.Club, s.Started, s.Ended), s.Kind)).ToList();
+
+        return new JobsView(Managing(c), Managing(c) ? ClubName(c.ClubId) : null, (int)c.Reputation, c.UnemployedSince,
+            vacancies, talking, spells, c.NationClubId is { } team ? ClubName(team) : null, CeilingFor(c));
+    }
+
+    /// <summary>
+    /// What you did at a club between two dates: the record of the spell, not of the club. The
+    /// day's football is played before you walk in, so a match on the day you joined belongs to
+    /// the man before you — which is also what keeps the two spells of a move on the same day
+    /// from both claiming it.
+    /// </summary>
+    internal (int Played, int Won, int Drawn, int Lost) RecordIn(long club, string from, string? to)
+    {
+        var r = _conn.Rows<(long Won, long Drawn, long Lost)>("""
+            SELECT coalesce(sum((home_club_id = @club AND home_goals > away_goals) OR (away_club_id = @club AND away_goals > home_goals)), 0),
+                   coalesce(sum(home_goals = away_goals), 0),
+                   coalesce(sum((home_club_id = @club AND home_goals < away_goals) OR (away_club_id = @club AND away_goals < home_goals)), 0)
+            FROM fixture WHERE home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
+              AND date > @from AND (@to IS NULL OR date <= @to)
+            """, new { club, from, to }).First();
+        return ((int)(r.Won + r.Drawn + r.Lost), (int)r.Won, (int)r.Drawn, (int)r.Lost);
+    }
+}

@@ -1,0 +1,96 @@
+// shared by the confederation editors: body, ranking, competition and stage
+:host { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+
+  h2 { margin: 0; font: 700 24px var(--heading); }
+}
+
+mat-tab-group { flex: 1; min-height: 0; }
+
+.tab { padding: 16px 4px; }
+.tab.narrow { max-width: 760px; }
+
+.line {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.full { width: 100%; }
+.grow { flex: 1; min-width: 180px; }
+.medium { width: 200px; }
+.small { width: 130px; }
+.tiny { width: 84px; }
+.id { width: 170px; }
+.who { width: 130px; }
+.top { margin-top: 12px; }
+.icon { min-width: 40px; padding: 0 8px; font-size: 18px; }
+.described { margin: -4px 0 12px; font-size: 13px; }
+
+h3 {
+  margin: 14px 0 8px;
+  font: 700 13px var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--faint);
+}
+
+mat-checkbox { display: block; margin: 0 0 4px -8px; }
+
+.rules {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+
+  &:last-child { border-bottom: none; }
+  .n { width: 22px; color: var(--accent); font-weight: 600; }
+  .text { flex: 1; display: flex; flex-direction: column; }
+  .text .muted { font-size: 13px; }
+}
+
+// a flow, a place or a holder: one line of fields
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+// an access-list row or a holder as a card
+.card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px 4px;
+  margin-bottom: 10px;
+  background: var(--panel-2);
+
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .n { width: 24px; color: var(--accent); font: 700 16px var(--heading); }
+}
+
+.points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+textarea { font-family: inherit; }

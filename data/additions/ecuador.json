@@ -1,0 +1,1547 @@
+{
+  "country": 149,
+  "name": "Ecuador",
+  "researched": "2026-10-27",
+  "notes": [
+    "Serie A 2026 (16 clubs, the size every season since 2019): in are Guayaquil City and Leones FC (promoted as 2025 Serie B champion and runner-up) and Manta FC (in Serie A since 2025; the database still had it in Serie B). Out: El Nacional (administratively relegated to Serie B in December 2025), Cumbayá FC (Serie B in 2026) and Imbabura SC (relegated from Serie B 2025 to the Segunda Categoría, which the database doesn't have). The database's Serie A looked like the 2024 season.",
+    "Serie B 2026 (12 clubs): the FEF congress expanded Serie B from 10 to 12 clubs from 2025 (no relegation from the 2024 Serie B), and 2025 and 2026 both had 12, so 12 is the usual size. No fill-in needed. A February 2026 proposal to go to 16 was postponed and not in force for 2026.",
+    "Serie B 2026 clubs the database lacks, added as new clubs: Cuenca Juniors and Liga de Portoviejo (promoted from the 2025 Segunda Categoría), Sociedad Deportivo Santo Domingo (the former Vargas Torres, renamed; soccer365 still calls it Vargas Torres; not the Segunda Categoría club 'Club Deportivo Santo Domingo') and Atlético FC of Guayaquil (founded 2022 as Atlético Vinotinto, Vinotinto's former affiliate, later Atlético JBG / Atlético Rojiblanco; Wikipedia lists it as 'Atlético Rojiblanco', soccer365 as 'Atletico Guayaquil'). 'Vinotinto F.C.' in the database is Vinotinto del Ecuador (Quito, relegated from Serie A 2025), whose squad it holds.",
+    "Squads of the new clubs come from Spanish Wikipedia's 2026 squad tables (Cuenca Juniors 1 Feb 2026, Portoviejo 16 Feb 2026, Santo Domingo 24 Aug 2026, Atlético FC undated 2026), cross-checked against BeSoccer where it has the club. Positions are only Wikipedia's broad groups mapped to GK / CB (defenders) / CMF (midfielders) / CF (forwards), so full-backs and wingers carry placeholder positions.",
+    "Approximate birth dates: Jonny Uchuari (Cuenca Juniors, '1994', from his age 32 on BeSoccer; signed per El Mercurio, not on the Wikipedia list); Didier Congo '2002', Owen Zambrano '2005', Karim Angulo '2006', Felix Arroyo '2006' (Santo Domingo; Wikipedia gives 1 January, which looks like a placeholder, so only the year is kept).",
+    "Liga de Portoviejo has 19 players: Wikipedia's list is the only dated one found.",
+    "22 de Julio (9 players in the database) gets 26 players from its Wikipedia 2026 squad (20 April 2026), confirmed by BeSoccer's squad; Luis Valencia and José Montoya (= the database's José Luis Montoya) are already there. The database's other seven 22 de Julio players are not in the 2026 squad but were left alone.",
+    "2026-10-27: at the user's request, 3 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Ecuadorian Serie A",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A",
+        "https://soccer365.ru/competitions/424/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/ecu.1/teams"
+      ],
+      "line_up": [
+        {
+          "club": "Barcelona Sporting Club",
+          "db_id": 11107
+        },
+        {
+          "club": "Club Deportivo Cuenca",
+          "db_id": 11204
+        },
+        {
+          "club": "Club Deportivo Universidad Católica del Ecuador",
+          "db_id": 11927
+        },
+        {
+          "club": "Club Sport Emelec",
+          "db_id": 11188
+        },
+        {
+          "club": "Delfín Sporting Club",
+          "db_id": 11921
+        },
+        {
+          "club": "Independiente del Valle",
+          "db_id": 11108
+        },
+        {
+          "club": "Libertad Fútbol Club de Loja",
+          "db_id": 11471
+        },
+        {
+          "club": "Liga de Quito",
+          "db_id": 11057
+        },
+        {
+          "club": "Macará",
+          "db_id": 11226
+        },
+        {
+          "club": "Mushuc Runa",
+          "db_id": 12049
+        },
+        {
+          "club": "Orense Sporting Club",
+          "db_id": 12060
+        },
+        {
+          "club": "Sociedad Deportiva Aucas",
+          "db_id": 11133
+        },
+        {
+          "club": "Técnico Universitario",
+          "db_id": 11925
+        },
+        {
+          "club": "Guayaquil City",
+          "db_id": 12037,
+          "from": "Ecuadorian Serie B"
+        },
+        {
+          "club": "Leones Fútbol Club",
+          "db_id": 11476,
+          "from": "Ecuadorian Serie B"
+        },
+        {
+          "club": "Manta Fútbol Club",
+          "db_id": 11926,
+          "from": "Ecuadorian Serie B"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Cumbayá Fútbol Club",
+          "db_id": 11456,
+          "to_league": "Ecuadorian Serie B",
+          "why": "plays Serie B in 2026 (relegated)"
+        },
+        {
+          "club": "El Nacional",
+          "db_id": 11189,
+          "to_league": "Ecuadorian Serie B",
+          "why": "administratively relegated to Serie B in December 2025"
+        },
+        {
+          "club": "Imbabura Sporting Club",
+          "db_id": 12035,
+          "to_league": null,
+          "why": "relegated from Serie B 2025 to the Segunda Categoría (not in the database)"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Ecuadorian Serie B",
+      "level": 2,
+      "real_clubs": 12,
+      "sources": [
+        "https://es.wikipedia.org/wiki/Serie_B_de_Ecuador_2026",
+        "https://soccer365.ru/competitions/561/",
+        "https://www.eldiario.ec/deportes/serie-b-2026-liga-de-portoviejo-retorna-y-atletico-jbg-tramita-cambio-de-nombre-tras-desvinculacion-de-vinotinto-20012026/",
+        "https://www.expreso.ec/deportes/ligapro-con-12-equipos-esto-fue-lo-que-se-resolvio-en-el-congreso-ordinario-de-fef-275972.html"
+      ],
+      "line_up": [
+        {
+          "club": "22 de Julio Fútbol Club",
+          "db_id": 11652
+        },
+        {
+          "club": "9 de Octubre Fútbol Club",
+          "db_id": 11930
+        },
+        {
+          "club": "Gualaceo Sporting Club",
+          "db_id": 12051
+        },
+        {
+          "club": "Independiente Jrs.",
+          "db_id": 12068
+        },
+        {
+          "club": "San Antonio Fútbol Club",
+          "db_id": 11480
+        },
+        {
+          "club": "Vinotinto F.C.",
+          "db_id": 11748
+        },
+        {
+          "club": "Cumbayá Fútbol Club",
+          "db_id": 11456,
+          "from": "Ecuadorian Serie A"
+        },
+        {
+          "club": "El Nacional",
+          "db_id": 11189,
+          "from": "Ecuadorian Serie A"
+        },
+        {
+          "club": "Cuenca Juniors",
+          "db_id": null,
+          "from": "Segunda Categoría"
+        },
+        {
+          "club": "Liga Deportiva Universitaria de Portoviejo",
+          "db_id": null,
+          "from": "Segunda Categoría"
+        },
+        {
+          "club": "Sociedad Deportivo Santo Domingo",
+          "db_id": null,
+          "from": null
+        },
+        {
+          "club": "Atlético Fútbol Club (Guayaquil)",
+          "db_id": null,
+          "from": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Guayaquil City",
+          "db_id": 12037,
+          "to_league": "Ecuadorian Serie A",
+          "why": "promoted as 2025 Serie B champion"
+        },
+        {
+          "club": "Leones Fútbol Club",
+          "db_id": 11476,
+          "to_league": "Ecuadorian Serie A",
+          "why": "promoted as 2025 Serie B runner-up"
+        },
+        {
+          "club": "Manta Fútbol Club",
+          "db_id": 11926,
+          "to_league": "Ecuadorian Serie A",
+          "why": "in Serie A since 2025"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Cuenca Juniors",
+          "short_name": "Cuenca Jrs.",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+            "https://soccer365.ru/clubs/32536/"
+          ],
+          "players": [
+            {
+              "name": "Adrián Cortez",
+              "birth_date": "1990-11-15",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Denzel Quiñónez",
+              "birth_date": "2002-03-13",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Jonathan Villafuerte",
+              "birth_date": "1999-04-21",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Kevin Nazareno",
+              "birth_date": "1999-05-09",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Byron Torrez",
+              "birth_date": "1993-12-10",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Andrés Cheme",
+              "birth_date": "1994-02-24",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Luis Martínez",
+              "birth_date": "2003-10-22",
+              "nationality": "Paraguay",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Randy Meneses",
+              "birth_date": "2004-04-14",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Marcelo Jaramillo",
+              "birth_date": "2001-06-28",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Marcelo Mantilla",
+              "birth_date": "2001-09-12",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Elías Garcete",
+              "birth_date": "2000-12-29",
+              "nationality": "Paraguay",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Julio César Arzú",
+              "birth_date": "2003-01-25",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Elber Olaya",
+              "birth_date": "2003-07-18",
+              "nationality": "Colombia",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Edwin Zambrano",
+              "birth_date": "1997-12-27",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Edgard Mina",
+              "birth_date": "1993-03-27",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Jesús Preciado",
+              "birth_date": "1994-07-23",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Engels Charcopa",
+              "birth_date": "2003-01-13",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Bryan González",
+              "birth_date": "1997-09-30",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Jorge Góngora",
+              "birth_date": "1992-06-09",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Patricio Hernández",
+              "birth_date": "2003-09-22",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Henry Mercado",
+              "birth_date": "1997-07-26",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Carlos Alvarado",
+              "birth_date": "2001-03-04",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "John Medina",
+              "birth_date": "1992-10-13",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Ariel Bonilla",
+              "birth_date": "2005-01-25",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Kevin Valencia",
+              "birth_date": "2000-06-03",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Ernesto Adiri",
+              "birth_date": "2002-02-05",
+              "nationality": "Bolivia",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Club_Deportivo_Cuenca_Juniors",
+                "https://www.besoccer.com/team/squad/cuenca-juniors"
+              ]
+            },
+            {
+              "name": "Jonny Uchuari",
+              "birth_date": "1994",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/cuenca-juniors",
+                "https://elmercurio.com.ec/?p=1241143"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Liga Deportiva Universitaria de Portoviejo",
+          "short_name": "Liga de Portoviejo",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo",
+            "https://soccer365.ru/clubs/13193/"
+          ],
+          "players": [
+            {
+              "name": "Manuel Mendoza",
+              "birth_date": "1989-01-19",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Joan López",
+              "birth_date": "2002-01-11",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jimmy Gómez",
+              "birth_date": "1992-05-20",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Pablo Cifuentes",
+              "birth_date": "1988-04-17",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Efrén Proaño",
+              "birth_date": "1992-07-11",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Johan Estupiñan",
+              "birth_date": "2003-01-22",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Ángel Gracia",
+              "birth_date": "1989-05-30",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jeison Mina",
+              "birth_date": "2001-06-27",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jean García",
+              "birth_date": "2000-06-14",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Édison Caicedo",
+              "birth_date": "1990-03-13",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Bryan Peña",
+              "birth_date": "2003-04-30",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Damían Nuñez",
+              "birth_date": "1999-12-12",
+              "nationality": "Argentina",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Carlos Valdiviezo",
+              "birth_date": "1998-09-19",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jairon Bonett",
+              "birth_date": "1995-04-10",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jhoan Burgos",
+              "birth_date": "2002-09-17",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jhon Moreno",
+              "birth_date": "2003-03-07",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "César Espínola",
+              "birth_date": "1988-03-18",
+              "nationality": "Paraguay",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Jostyn Valencia",
+              "birth_date": "2004-09-01",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Andrews Delgado",
+              "birth_date": "2003-01-23",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo"
+              ]
+            },
+            {
+              "name": "Steven Peñafiel",
+              "birth_date": "1995",
+              "nationality": "Ecuador",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alexis Ayoví",
+              "birth_date": "1996",
+              "nationality": "Ecuador",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Velazco",
+              "birth_date": "1997",
+              "nationality": "Ecuador",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Sociedad Deportivo Santo Domingo",
+          "short_name": "Santo Domingo",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+            "https://soccer365.ru/clubs/24979/"
+          ],
+          "players": [
+            {
+              "name": "Bismar Castro",
+              "birth_date": "2002-03-22",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Carlos Padilla",
+              "birth_date": "2004-04-07",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Adul García",
+              "birth_date": "2004-07-01",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Luis Reyes",
+              "birth_date": "2006-11-04",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jonathan Castro",
+              "birth_date": "1993-06-18",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Rivaldo Caicedo",
+              "birth_date": "2000-07-05",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jean Pierre Arboleda",
+              "birth_date": "2004-01-11",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jhon Angulo",
+              "birth_date": "1989-07-20",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "José Monaga",
+              "birth_date": "1998-03-29",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Bryan Sánchez",
+              "birth_date": "1993-04-24",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Didier Congo",
+              "birth_date": "2002",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Andrés Rizzo",
+              "birth_date": "2004-04-20",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jahir Lagua",
+              "birth_date": "2006-10-05",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Richard Calderón",
+              "birth_date": "1993-06-25",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Carlos Alvarado",
+              "birth_date": "1998-12-21",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jhostyn Canga",
+              "birth_date": "2005-06-29",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Pablo Ochoa",
+              "birth_date": "2003-07-29",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Michael Ortiz",
+              "birth_date": "2004-03-20",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Ariel Angulo",
+              "birth_date": "2006-01-02",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Owen Zambrano",
+              "birth_date": "2005",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Mauro Isopi",
+              "birth_date": "1996-06-04",
+              "nationality": "Argentina",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jostin Arana",
+              "birth_date": "2003-12-14",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Jeremy Farfán",
+              "birth_date": "2002-01-26",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Luis Palacios",
+              "birth_date": "2005-02-06",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Geandry Vásquez",
+              "birth_date": "2006-08-01",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Steven Gómez",
+              "birth_date": "1997-03-18",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Karim Angulo",
+              "birth_date": "2006",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Ronald Zaracay",
+              "birth_date": "2005-09-27",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "José Rojas",
+              "birth_date": "2000-02-15",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Ariel Mosquera",
+              "birth_date": "2003-10-21",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Seider Meza",
+              "birth_date": "2004-09-11",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Steven Guerrero",
+              "birth_date": "2009-03-14",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            },
+            {
+              "name": "Felix Arroyo",
+              "birth_date": "2006",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
+                "https://www.besoccer.com/team/squad/csd-vargas-torres"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Atlético Fútbol Club (Guayaquil)",
+          "short_name": "Atlético FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)",
+            "https://soccer365.ru/clubs/34551/"
+          ],
+          "players": [
+            {
+              "name": "Luis Bone",
+              "birth_date": "1996-01-05",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Jhon Mero",
+              "birth_date": "1994-08-21",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Leandro Medranda",
+              "birth_date": "2005-12-17",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Chris Briones",
+              "birth_date": "2004-08-27",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Anthony Rosero",
+              "birth_date": "1995-08-14",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Nezareth Valencia",
+              "birth_date": "2005-02-19",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Kevin Rosales",
+              "birth_date": "1997-03-30",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Gorman Estacio",
+              "birth_date": "1997-09-21",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Jhonnier Estrada",
+              "birth_date": "2001-08-17",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Carlos Micolta",
+              "birth_date": "2006-06-06",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Dylan Luque",
+              "birth_date": "2006-03-22",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Ramiro Ríos",
+              "birth_date": "1995-11-07",
+              "nationality": "Argentina",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Kevin Bajaña",
+              "birth_date": "2002-01-15",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Marco Francisco",
+              "birth_date": "2003-01-23",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Dennys Quiñónez",
+              "birth_date": "1992-03-12",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Wilmer Godoy",
+              "birth_date": "1993-11-05",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Joseph Espinoza",
+              "birth_date": "2000-07-02",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Santiago Zamora",
+              "birth_date": "2001-09-10",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Anthony Reascos",
+              "birth_date": "2006-10-17",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Rodrigo Juárez",
+              "birth_date": "2002-05-21",
+              "nationality": "Argentina",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Darlin Leiton",
+              "birth_date": "2001-05-09",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Diney Ramírez",
+              "birth_date": "2004-05-13",
+              "nationality": "Uruguay",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Job Belizaire",
+              "birth_date": "1995-11-24",
+              "nationality": "Haiti",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Fidel Martínez",
+              "birth_date": "1990-02-15",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Jacson Pita",
+              "birth_date": "1995-12-08",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            },
+            {
+              "name": "Denilson Ovando",
+              "birth_date": "2001-09-23",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "22 de Julio Fútbol Club",
+          "sources": [
+            "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+            "https://www.besoccer.com/team/squad/22-de-julio-fc"
+          ],
+          "players": [
+            {
+              "name": "Juan Munera",
+              "birth_date": "2001-06-30",
+              "nationality": "Colombia",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Farid Portocarrero",
+              "birth_date": "1999-04-18",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Valentino Altafuya",
+              "birth_date": "2002-11-28",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Ronaldo Estupiñan",
+              "birth_date": "2008-06-18",
+              "nationality": "Ecuador",
+              "position": "GK",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Washington Plúas",
+              "birth_date": "1992-08-30",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Jackson Angulo",
+              "birth_date": "1992-11-02",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "John Quiñónez",
+              "birth_date": "2000-12-01",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Carlos Barrio",
+              "birth_date": "2001-09-12",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "José Renteria",
+              "birth_date": "2003-09-20",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Exel Ponce",
+              "birth_date": "2004-07-20",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Dirceo Batioja",
+              "birth_date": "2006-04-10",
+              "nationality": "Ecuador",
+              "position": "CB",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "John Arroyo",
+              "birth_date": "1993-05-06",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Jostyn Montes",
+              "birth_date": "1998-03-14",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Jhon Ramírez",
+              "birth_date": "1998-03-13",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Joseph Guagua",
+              "birth_date": "1995-01-21",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Axel Alcivar",
+              "birth_date": "2002-01-07",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Mateo Tello",
+              "birth_date": "1995-08-10",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Marlon Tenorio",
+              "birth_date": "2004-07-27",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "John Torres",
+              "birth_date": "1986-10-22",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Elian Muela",
+              "birth_date": "2005-08-26",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Keifran Ibarra",
+              "birth_date": "2004-06-22",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Steve Linthon",
+              "birth_date": "2001-03-26",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Camilo Valencia",
+              "birth_date": "1994-01-29",
+              "nationality": "Ecuador",
+              "position": "CMF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Jorge Mendoza",
+              "birth_date": "1988-06-22",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Aldair Vásquez",
+              "birth_date": "1998-03-12",
+              "nationality": "Ecuador",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            },
+            {
+              "name": "Deivisson",
+              "birth_date": "2002-01-28",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
+                "https://www.besoccer.com/team/squad/22-de-julio-fc"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

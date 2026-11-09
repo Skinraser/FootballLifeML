@@ -1,0 +1,571 @@
+{
+  "country": 303,
+  "name": "Serbia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Serbian SuperLeague: 14 clubs. It had 16 clubs in 2021-22 to 2025-26; the FSS Executive Committee decided (May 2025) to cut it to 12 from 2027-28 with a transitional 14-club season in 2026-27 (4 relegated). So 14 is an officially agreed size. Line-up per Wikipedia 2026-27 and soccer365 (2026/27, started 17 Jul 2026): identical to the database's 14 clubs (Mačva and Zemun promoted; Napredak, Spartak, Javor-Matis, TSC relegated). No change.",
+    "Serbian First League: 16 clubs (16 in every season 2018-19 to 2026-27). The database has 17: FK Naftagas Elemir [5602] and FK Proleter 023 Zrenjanin [7724] are the same club. Wikipedia lists Proleter 023, soccer365 lists 'Naftagas' with the same fixtures, and Sofascore's 'FK Proleter 023' page has the slug fk-naftagas-elemir; Soccerway lists Mirko Nikolašević (in the database at Naftagas) as a Proleter 023 player. Proleter 023 [7724] stays (it has the current squad: Nenad Gavrić etc.); Naftagas [5602] leaves the league (to_league null) as a duplicate. Its 13 players were not moved.",
+    "FK Teleoptik (1 player in the database) gets its 34-player squad (33 numbered plus Vuk Topličević) from Wikipedia (as of 15 Aug 2026), birth dates from BeSoccer/Soccerway/fichajes. Many are Partizan loanees or dual-registered players already in the database at Partizan (same name and birth date): accepting moves them. Dušan Makević (dual registration, in the database at Partizan) is included. Approximate: Matija Ljubojević's birth date (2006, the squad's typical year; no birth date found). Vasilije Kračković's date (2007-05-11) is from fichajes.com, which still shows him at Budućnost U19.",
+    "Krsto Ljubanović, the database's only Teleoptik player, is not in the current Wikipedia squad; left as is.",
+    "The Serbian League groups (3rd level) are not leagues of this database; the earlier file's entries for them were dropped."
+  ],
+  "leagues": [
+    {
+      "league": "Serbian SuperLeague",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Serbian_SuperLiga",
+        "https://soccer365.ru/competitions/2675/",
+        "https://www.021.rs/info/sport/411110/fss-superliga-srbije-se-smanjuje-12-umesto-16-kluba"
+      ],
+      "line_up": [
+        {
+          "club": "FK Crvena zvezda Beograd",
+          "db_id": 167
+        },
+        {
+          "club": "FK IMT Novi Beograd",
+          "db_id": 5586
+        },
+        {
+          "club": "FK Mačva Šabac",
+          "db_id": 5348,
+          "from": "Serbian First League (promoted 2025-26)"
+        },
+        {
+          "club": "FK Mladost Lučani",
+          "db_id": 752
+        },
+        {
+          "club": "FK Novi Pazar",
+          "db_id": 5666
+        },
+        {
+          "club": "FK Partizan Beograd",
+          "db_id": 106
+        },
+        {
+          "club": "FK Radnik Surdulica",
+          "db_id": 5390
+        },
+        {
+          "club": "FK Radnički Niš",
+          "db_id": 2383
+        },
+        {
+          "club": "FK Vojvodina Novi Sad",
+          "db_id": 2384
+        },
+        {
+          "club": "FK Zemun",
+          "db_id": 2380,
+          "from": "Serbian First League (promoted 2025-26)"
+        },
+        {
+          "club": "FK Čukarički Beograd",
+          "db_id": 751
+        },
+        {
+          "club": "FK Železničar Pančevo",
+          "db_id": 5599
+        },
+        {
+          "club": "OFK Beograd",
+          "db_id": 2382
+        },
+        {
+          "club": "Radnički 1923",
+          "db_id": 500
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Serbian First League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Serbian_First_League",
+        "https://soccer365.ru/competitions/697/",
+        "https://www.sofascore.com/it/squadra/calcio/fk-naftagas-elemir/369119"
+      ],
+      "line_up": [
+        {
+          "club": "FK Bor 1919",
+          "db_id": 5346,
+          "from": "Serbian League (promoted 2025-26)"
+        },
+        {
+          "club": "FK Borac 1926 Čačak",
+          "db_id": 753
+        },
+        {
+          "club": "FK Javor Matis Ivanjica",
+          "db_id": 5362,
+          "from": "Serbian SuperLeague (relegated 2025-26)"
+        },
+        {
+          "club": "FK Jedinstvo Ub",
+          "db_id": 5366
+        },
+        {
+          "club": "FK Loznica",
+          "db_id": 5356
+        },
+        {
+          "club": "FK Napredak Kruševac",
+          "db_id": 2381,
+          "from": "Serbian SuperLeague (relegated 2025-26)"
+        },
+        {
+          "club": "FK Proleter 023 Zrenjanin",
+          "db_id": 7724,
+          "from": "Serbian League (promoted 2025-26)"
+        },
+        {
+          "club": "FK Smederevo 1924",
+          "db_id": 501
+        },
+        {
+          "club": "FK TSC Bačka Topola",
+          "db_id": 5385,
+          "from": "Serbian SuperLeague (relegated 2025-26)"
+        },
+        {
+          "club": "FK Teleoptik Zemun",
+          "db_id": 898,
+          "from": "Serbian League (promoted 2025-26)"
+        },
+        {
+          "club": "FK Voždovac Beograd",
+          "db_id": 5372
+        },
+        {
+          "club": "GFK Dubočica Leskovac",
+          "db_id": 900
+        },
+        {
+          "club": "Metalac",
+          "db_id": 5363,
+          "from": "Serbian League (promoted 2025-26)"
+        },
+        {
+          "club": "OFK Vršac",
+          "db_id": 5590
+        },
+        {
+          "club": "RFK Grafičar Beograd",
+          "db_id": 5370
+        },
+        {
+          "club": "Spartak",
+          "db_id": 5587,
+          "from": "Serbian SuperLeague (relegated 2025-26)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "FK Naftagas Elemir",
+          "db_id": 5602,
+          "to_league": null,
+          "why": "duplicate of FK Proleter 023 Zrenjanin: Naftagas Elemir won the 2025-26 Serbian League Vojvodina and plays the 2026-27 First League as Proleter 023 (Sofascore's Proleter 023 page is the old fk-naftagas-elemir team; soccer365 still calls it Naftagas). The club's place is held by Proleter 023 [7724], which has the current squad"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "FK Teleoptik Zemun",
+          "sources": [
+            "https://en.wikipedia.org/wiki/FK_Teleoptik",
+            "https://www.besoccer.com/team/squad/teleoptik"
+          ],
+          "players": [
+            {
+              "name": "Marko Stailković",
+              "birth_date": "1997-06-07",
+              "nationality": "Serbia",
+              "position": "GK",
+              "height": 191,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Relja Premović",
+              "birth_date": "2007-10-03",
+              "nationality": "Serbia",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Vojin Marinković",
+              "birth_date": "2009-02-14",
+              "nationality": "Serbia",
+              "position": "CB",
+              "height": 190,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Filip Markišić",
+              "birth_date": "1998-04-19",
+              "nationality": "Serbia",
+              "position": "CMF",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Viktor Živojinović",
+              "birth_date": "1999-03-15",
+              "nationality": "Serbia",
+              "position": "LWF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Matija Ninić",
+              "birth_date": "2006-03-13",
+              "nationality": "Serbia",
+              "position": "RWF",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Abdulmalik Mohammed",
+              "birth_date": "2007-05-09",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Filip Ivelja",
+              "birth_date": "2002-07-05",
+              "nationality": "Serbia",
+              "position": "DMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Nikola Virijević",
+              "birth_date": "2007-02-28",
+              "nationality": "Serbia",
+              "position": "AMF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Ivan Martinović",
+              "birth_date": "2007-05-31",
+              "nationality": "Serbia",
+              "position": "LWF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Danilo Bacanović",
+              "birth_date": "2000-08-12",
+              "nationality": "Serbia",
+              "position": "AMF",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Bradley Besnard",
+              "birth_date": "2007-11-12",
+              "nationality": "Central African Republic",
+              "position": "CF",
+              "height": 193,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Despot Obrenović",
+              "birth_date": "1998-09-17",
+              "nationality": "Serbia",
+              "position": "RB",
+              "height": 184,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Stefan Šćepović",
+              "birth_date": "1990-01-10",
+              "nationality": "Serbia",
+              "position": "CF",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Dušan Jovanović",
+              "birth_date": "2008-02-07",
+              "nationality": "Serbia",
+              "position": "LWF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            },
+            {
+              "name": "Veljko Popović",
+              "birth_date": "2009-08-05",
+              "nationality": "Serbia",
+              "position": "GK",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/veljko-popovic-3513678"
+              ]
+            },
+            {
+              "name": "Miloš Kosanović",
+              "birth_date": "2008-07-26",
+              "nationality": "Serbia",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/m-kosanovic-3541528"
+              ]
+            },
+            {
+              "name": "Pavel Trajkovski",
+              "birth_date": "2007-10-15",
+              "nationality": "North Macedonia",
+              "position": "GK",
+              "height": 196,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/pavel-trajkovski-3366971"
+              ]
+            },
+            {
+              "name": "Dušan Cvetinović",
+              "birth_date": "1988-12-24",
+              "nationality": "Serbia",
+              "position": "CB",
+              "other_positions": [
+                "RB"
+              ],
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/d-cvetinovic-213731"
+              ]
+            },
+            {
+              "name": "Danilo Bulatović",
+              "birth_date": "2007-06-04",
+              "nationality": "Serbia",
+              "position": "RB",
+              "other_positions": [
+                "LB"
+              ],
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/danilo-bulatovic-3411265"
+              ]
+            },
+            {
+              "name": "Nikola Popović",
+              "birth_date": "2006-10-22",
+              "nationality": "Serbia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/n-popovic-3304773"
+              ]
+            },
+            {
+              "name": "Uroš Stevanović",
+              "birth_date": "2008-04-14",
+              "nationality": "Serbia",
+              "position": "RB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/uros-stevanovic-3608231"
+              ]
+            },
+            {
+              "name": "Danilo Vuković",
+              "birth_date": "2008-03-01",
+              "nationality": "Serbia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/danilo-vukovic-3608200"
+              ]
+            },
+            {
+              "name": "Filip Ristić",
+              "birth_date": "2004-02-27",
+              "nationality": "Serbia",
+              "position": "LB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/filip-ristic-3268982"
+              ]
+            },
+            {
+              "name": "Vuk Topličević",
+              "birth_date": "2006-10-30",
+              "nationality": "Serbia",
+              "position": "CB",
+              "height": 196,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/vuk-toplicevic-3304756"
+              ]
+            },
+            {
+              "name": "Vuk Adžić",
+              "birth_date": "2007-10-16",
+              "nationality": "Serbia",
+              "position": "CMF",
+              "other_positions": [
+                "DMF"
+              ],
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/vuk-adzic-3396321"
+              ]
+            },
+            {
+              "name": "Sergej Mladenović",
+              "birth_date": "2007-04-04",
+              "nationality": "Serbia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/s-mladenovic-3208309"
+              ]
+            },
+            {
+              "name": "Duško Janačković",
+              "birth_date": "2008-06-23",
+              "nationality": "Serbia",
+              "position": "AMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/dusko-janackovic-3608088"
+              ]
+            },
+            {
+              "name": "Dušan Radović",
+              "birth_date": "2008-01-05",
+              "nationality": "Serbia",
+              "position": "CF",
+              "other_positions": [
+                "RWF"
+              ],
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/dusan-radovic-3365166"
+              ]
+            },
+            {
+              "name": "Lazar Radosavljević",
+              "birth_date": "2007-02-09",
+              "nationality": "Serbia",
+              "position": "RWF",
+              "other_positions": [
+                "RB"
+              ],
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/lazar-radosavljevic-3364811"
+              ]
+            },
+            {
+              "name": "Stefan Đurović",
+              "birth_date": "2008-08-12",
+              "nationality": "Serbia",
+              "position": "RWF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.besoccer.com/player/s-djurovic-3421542"
+              ]
+            },
+            {
+              "name": "Dušan Makević",
+              "birth_date": "2007-04-30",
+              "nationality": "Serbia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://si.soccerway.com/igralec/makevic-dusan/GbVtBoH6"
+              ]
+            },
+            {
+              "name": "Vasilije Kračković",
+              "birth_date": "2007-05-11",
+              "nationality": "Montenegro",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik",
+                "https://www.fichajes.com/jugador/vasilije-krackovic/"
+              ]
+            },
+            {
+              "name": "Matija Ljubojević",
+              "birth_date": "2006",
+              "nationality": "Serbia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FK_Teleoptik"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

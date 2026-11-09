@@ -1,0 +1,204 @@
+{
+  "country": 16,
+  "name": "Korea Republic",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-20"
+      }
+    ],
+    "verify": [
+      "K League runs to the calendar year; the 2027 season is modelled",
+      "transfer windows approximate (KFA winter and mid-season registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "kor-1",
+      "name": "Hana Bank K League 1",
+      "source": [
+        "Hana Bank K League 1"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 3,
+      "dates": {
+        "first": "2027-02-27",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "kor-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "33 rounds (each pair three times) then a split into a top six and a bottom six for rounds 34-38; modelled as the triple round-robin only",
+        "the data has 12 clubs; K League 1 expands to 14 from 2027, which would change the number going down",
+        "12th is relegated directly and 11th plays the promotion/relegation play-off (modelled on K League 2's play-off row)"
+      ]
+    },
+    {
+      "id": "kor-2",
+      "name": "Hana Bank K League 2",
+      "source": [
+        "Hana Bank K League 2"
+      ],
+      "level": 2,
+      "clubs": 17,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-27",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "kor-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "kor-1",
+          "places": [
+            2,
+            4
+          ],
+          "format": "semis1-final1",
+          "against": {
+            "league": "kor-1",
+            "place": 11
+          },
+          "final": "2027-12-19"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the data has 17 clubs (the real K League 2 has 14), so a double round-robin of 32 matches replaces the real 39",
+        "champion promoted directly; 2nd-4th play one-off play-offs and the winner meets K League 1's 11th over two legs - modelled as a single semis1-final1 bracket that includes that club",
+        "in the real 2026 season three clubs go up because K League 1 expands; the stable 1 up + 1 play-off is modelled instead",
+        "the K3 League is not in the data, so nobody is relegated",
+        "the play-off's final moved from 2027-12-12 to 2027-12-19: it is 3 rounds a week apart, so the first of them has to fall after 2027-11-28, the league's last match"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "kor-fa",
+      "name": "Korean FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-11-24"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "kor-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "kor-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real FA Cup starts with amateur and K3/K4 rounds in March, K League 2 clubs entering in the second round and K League 1 clubs in the third; with two leagues in the data all 29 clubs enter at the round of 32 and the spare places are byes",
+        "round dates are approximate; the final has been a single match in recent years and is modelled two-legged as in the longer-running format"
+      ]
+    }
+  ],
+  "excluded": [],
+  "verify": []
+}

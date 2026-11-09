@@ -1,0 +1,130 @@
+191 Albania
+44 Algeria
+192 Andorra
+45 Angola
+144 Argentina
+193 Armenia
+162 Australia
+194 Austria
+195 Azerbaijan
+2 Bahrain
+196 Belarus
+197 Belgium
+145 Bolivia
+198 Bosnia and Herzegovina
+47 Botswana
+146 Brazil
+199 Bulgaria
+48 Burkina Faso
+6 Cambodia
+50 Cameroon
+110 Canada
+147 Chile
+7 China PR
+148 Colombia
+112 Costa Rica
+200 Croatia
+201 Cyprus
+202 Czechia
+56 Côte d'Ivoire
+203 Denmark
+115 Dominican Republic
+149 Ecuador
+58 Egypt
+116 El Salvador
+204 England
+205 Estonia
+61 Ethiopia
+206 Faroe Islands
+207 Finland
+208 France
+209 Georgia
+210 Germany
+64 Ghana
+245 Gibraltar
+211 Greece
+119 Guatemala
+65 Guinea
+121 Honduras
+8 Hong Kong
+212 Hungary
+213 Iceland
+9 India
+10 Indonesia
+11 Iran
+12 Iraq
+189 Israel
+215 Italy
+122 Jamaica
+13 Japan
+14 Jordan
+216 Kazakhstan
+67 Kenya
+15 Korea DPR
+16 Korea Republic
+311 Kosovo
+17 Kuwait
+40 Kyrgyzstan
+217 Latvia
+19 Lebanon
+70 Libya
+219 Lithuania
+220 Luxembourg
+21 Malaysia
+222 Malta
+124 Mexico
+223 Moldova
+304 Montenegro
+76 Morocco
+77 Mozambique
+224 Netherlands
+166 New Zealand
+127 Nicaragua
+80 Nigeria
+221 North Macedonia
+225 Northern Ireland
+226 Norway
+26 Oman
+128 Panama
+150 Paraguay
+151 Peru
+227 Poland
+228 Portugal
+30 Qatar
+214 Republic of Ireland
+229 Romania
+230 Russia
+81 Rwanda
+231 San Marino
+31 Saudi Arabia
+232 Scotland
+83 Senegal
+303 Serbia
+32 Singapore
+234 Slovakia
+235 Slovenia
+86 Somalia
+87 South Africa
+236 Spain
+237 Sweden
+238 Switzerland
+34 Syria
+41 Tajikistan
+90 Tanzania
+36 Thailand
+91 Togo
+133 Trinidad and Tobago
+92 Tunisia
+42 Turkmenistan
+190 Türkiye
+93 Uganda
+239 Ukraine
+37 United Arab Emirates
+135 United States
+152 Uruguay
+240 Uzbekistan
+153 Venezuela
+38 Vietnam
+241 Wales
+94 Zambia
+95 Zimbabwe

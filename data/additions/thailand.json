@@ -1,0 +1,94 @@
+{
+  "country": 36,
+  "name": "Thailand",
+  "researched": "2026-10-27",
+  "notes": [
+    "Thai League 1 2026/27: 16 clubs, the usual size (16 every season since 2019/20). Promoted Rasisalai United, Sisaket United and Pattani replaced relegated Muangthong United, Nakhon Ratchasima and Kanchanaburi Power (none of which the database has any more). The database already holds exactly this line-up; nothing leaves, nothing is missing.",
+    "Name mapping: 'Prachuap FC' = PT Prachuap, 'Lamphun Warrior' = Lamphun Warriors.",
+    "Every club has 33 or more players in the database, so no squad top-ups.",
+    "Earlier research's Thai League Two entry (15 new clubs) is dropped: the database has no second level for Thailand."
+  ],
+  "leagues": [
+    {
+      "league": "Thai League One",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Thai_League_1",
+        "https://soccer365.ru/competitions/718/"
+      ],
+      "line_up": [
+        {
+          "club": "Ayutthaya United",
+          "db_id": 9908
+        },
+        {
+          "club": "BG Pathum United",
+          "db_id": 9109
+        },
+        {
+          "club": "Bangkok United",
+          "db_id": 9152
+        },
+        {
+          "club": "Buriram United",
+          "db_id": 9137
+        },
+        {
+          "club": "Chiangrai United",
+          "db_id": 9845
+        },
+        {
+          "club": "Chonburi FC",
+          "db_id": 10111
+        },
+        {
+          "club": "Lamphun Warrior",
+          "db_id": 9873
+        },
+        {
+          "club": "Pattani FC",
+          "db_id": 10261,
+          "from": "Thai League 2 (promoted)"
+        },
+        {
+          "club": "Port FC",
+          "db_id": 9153
+        },
+        {
+          "club": "Prachuap FC",
+          "db_id": 9896
+        },
+        {
+          "club": "Rasisalai United",
+          "db_id": 10260,
+          "from": "Thai League 2 (promoted)"
+        },
+        {
+          "club": "Ratchaburi FC",
+          "db_id": 9842
+        },
+        {
+          "club": "Rayong FC",
+          "db_id": 10064
+        },
+        {
+          "club": "Sisaket United",
+          "db_id": 10262,
+          "from": "Thai League 2 (promoted)"
+        },
+        {
+          "club": "Sukhothai FC",
+          "db_id": 9846
+        },
+        {
+          "club": "Uthai Thani FC",
+          "db_id": 10254
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

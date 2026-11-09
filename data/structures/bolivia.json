@@ -1,0 +1,131 @@
+{
+  "country": 145,
+  "name": "Bolivia",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-28"
+      },
+      {
+        "opens": "2027-06-15",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Bolivia plays a calendar-year season (February to December); the next one is 2027",
+      "registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bol-1",
+      "name": "División de Fútbol Profesional",
+      "source": [
+        "Bolivian Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-13",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real season has been played both as one long tournament and as Apertura/Clausura half-tournaments; the model plays one double round-robin",
+        "relegation in reality is to the Copa Simón Bolívar (the amateur second level), which isn't in the data, so nobody goes down",
+        "tiebreakers: Bolivia's rules use goal difference first in several seasons; head-to-head first is the CONMEBOL-wide default used here",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bol-cup",
+      "name": "Copa Bolivia",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-06-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "bol-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Copa Bolivia is not played every season and its format has changed each time; this is the 16 top-flight clubs in a straight knockout",
+        "the real editions also included Copa Simón Bolívar clubs, which aren't in the data",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Copa Simón Bolívar",
+      "reason": "the amateur second level; not in the data"
+    },
+    {
+      "source": "Bolivian Super Cup",
+      "reason": "no settled annual competition"
+    }
+  ]
+}

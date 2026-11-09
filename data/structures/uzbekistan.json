@@ -1,0 +1,166 @@
+{
+  "country": 240,
+  "name": "Uzbekistan",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-03-05"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-20"
+      }
+    ],
+    "verify": [
+      "Uzbekistan plays a calendar-year season, so the career's season is 2027",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "uzb-1",
+      "name": "Uzbekistan Super League",
+      "source": [
+        "Uzbekistan Superleague"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-26",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Uzbekistan plays a calendar-year season (2026 began on 27 February); 2027's dates are modelled on that",
+        "the Super League expanded to 16 clubs in 2026; the bottom club goes down to the Pro League, which isn't in the data, so the pyramid stops here and nobody is relegated",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "uzb-cup",
+      "name": "Uzbekistan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-21",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-08-11"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-22",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-10-13"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "uzb-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Pro League and First League clubs, which aren't in the data; the early rounds are therefore byes",
+        "all round dates are approximate; quarter-finals and semi-finals are usually two-legged"
+      ]
+    },
+    {
+      "id": "uzb-sc",
+      "name": "Uzbekistan Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Super Cup",
+          "date": "2027-02-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "uzb-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "uzb-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "uzb-1",
+        "place": 2
+      },
+      "verify": [
+        "the date is approximate: the Super Cup is played just before the league season starts"
+      ]
+    }
+  ],
+  "excluded": []
+}

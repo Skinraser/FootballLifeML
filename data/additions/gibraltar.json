@@ -1,0 +1,78 @@
+{
+  "country": 245,
+  "name": "Gibraltar",
+  "researched": "2026-10-27",
+  "notes": [
+    "Gibraltar Football League 2026-27: 11 clubs. Usual size 11: the league had 11 clubs from 2020-21 (after Boca Gibraltar's expulsion) to 2024-25, 12 only in 2025-26 when Hound Dogs rejoined, and 11 again after Manchester 62 folded (refused a licence, May 2026). Since 11 is the usual size, no fill-in; there is also no level below (the Intermediate League is a U23/reserve league).",
+    "Out: Manchester 62 FC (folded; to no league). All 11 other clubs are in the database with 22+ players: no additions."
+  ],
+  "leagues": [
+    {
+      "league": "Gibraltar Football League",
+      "level": 1,
+      "real_clubs": 11,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Gibraltar_Football_League",
+        "https://www.chronicle.gi/manchester-62-fail-to-get-club-licence-for-2026-27-season/",
+        "https://en.wikipedia.org/wiki/Manchester_62_F.C.",
+        "https://en.wikipedia.org/wiki/Gibraltar_Football_League"
+      ],
+      "missing_clubs": [],
+      "squad_additions": [],
+      "line_up": [
+        {
+          "club": "College 1975",
+          "db_id": 4236
+        },
+        {
+          "club": "Europa FC",
+          "db_id": 4230
+        },
+        {
+          "club": "Europa Point FC",
+          "db_id": 4235
+        },
+        {
+          "club": "FC Hound Dogs",
+          "db_id": 4232
+        },
+        {
+          "club": "Glacis United FC",
+          "db_id": 4227
+        },
+        {
+          "club": "Lincoln Red Imps FC",
+          "db_id": 4228
+        },
+        {
+          "club": "Lions Gibraltar FC",
+          "db_id": 4229
+        },
+        {
+          "club": "Lynx FC",
+          "db_id": 4231
+        },
+        {
+          "club": "Magpies FCB",
+          "db_id": 4234
+        },
+        {
+          "club": "Mons Calpe SC",
+          "db_id": 4233
+        },
+        {
+          "club": "St Joseph's FC",
+          "db_id": 4226
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Manchester 62 FC",
+          "db_id": 4225,
+          "to_league": null,
+          "why": "refused a 2026-27 licence and folded (May 2026)"
+        }
+      ]
+    }
+  ]
+}

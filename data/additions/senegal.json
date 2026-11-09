@@ -1,0 +1,184 @@
+{
+  "country": 83,
+  "name": "Senegal",
+  "researched": "2026-10-27",
+  "notes": [
+    "Ligue 1 2026/27 (started 17 Oct 2026): 16 clubs, the usual size (16 in 2024/25, 2025/26 and 2026/27; the 3rd season at 16 per French Wikipedia). Line-up checked against French Wikipedia and soccer365.ru (soccer365 lists 15 clubs after two matchdays: Teungueth FC, the champion, has not played yet because of its CAF Champions League dates; Wikipedia lists it). The database already has all 16; nothing leaves.",
+    "Diambars FC and Essamaye FC were promoted from Ligue 2 2025/26 (replacing ASC Cambérène and ASC SONACOS, which the database does not have in this league).",
+    "Essamaye FC (6 players in the database): only one more current player could be found (Christian Gomis, Global Sports Archive 2025/26 Ligue 2 squad, age 22 so birth year 2004 is approximate). No 2026/27 squad list was available on GSA, soccer365, Wikipedia or the LSFP site, so the squad stays thin (7).",
+    "The Senegalese Ligue 2 that an earlier version of this file covered is not a league of the database export, so it was dropped.",
+    "2026-10-27: at the user's request, 9 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Senegalese Ligue 1",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_S%C3%A9n%C3%A9gal_de_football_2026-2027",
+        "https://soccer365.ru/competitions/696/"
+      ],
+      "line_up": [
+        {
+          "club": "AJEL Rufisque",
+          "db_id": 7878
+        },
+        {
+          "club": "AS Dakar Sacré-Coeur",
+          "db_id": 8926
+        },
+        {
+          "club": "AS Pikine",
+          "db_id": 7891
+        },
+        {
+          "club": "ASC HLM",
+          "db_id": 8944
+        },
+        {
+          "club": "ASC Jaraaf",
+          "db_id": 8692
+        },
+        {
+          "club": "ASCE Linguère",
+          "db_id": 8943
+        },
+        {
+          "club": "Casa Sports",
+          "db_id": 8698
+        },
+        {
+          "club": "Diambars Football Club",
+          "db_id": 7799,
+          "from": "Senegalese Ligue 2 (promoted 2025/26)"
+        },
+        {
+          "club": "Essamaye FC",
+          "db_id": 8535,
+          "from": "Senegalese Ligue 2 (promoted 2025/26)"
+        },
+        {
+          "club": "Guédiawaye Football Club",
+          "db_id": 7972
+        },
+        {
+          "club": "Génération Foot",
+          "db_id": 8925
+        },
+        {
+          "club": "Stade de Mbour",
+          "db_id": 8693
+        },
+        {
+          "club": "Teungueth Football Club",
+          "db_id": 8107
+        },
+        {
+          "club": "Union Sportive Goréenne",
+          "db_id": 8697
+        },
+        {
+          "club": "Union Sportive de Ouakam",
+          "db_id": 8968
+        },
+        {
+          "club": "Wally Daan de Thiès",
+          "db_id": 7877
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Essamaye FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/essamaye-fc/67791/squad"
+          ],
+          "players": [
+            {
+              "name": "Christian Gomis",
+              "birth_date": "2004",
+              "nationality": "Senegal",
+              "position": "CF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/christian-gomis/8032482/"
+              ]
+            },
+            {
+              "name": "Samba Faye",
+              "birth_date": "1997",
+              "nationality": "Senegal",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lamine Dabo",
+              "birth_date": "1999",
+              "nationality": "Senegal",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdoul Mendy",
+              "birth_date": "1994",
+              "nationality": "Senegal",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibou Dia",
+              "birth_date": "2002",
+              "nationality": "Senegal",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Albert Kanté",
+              "birth_date": "1994",
+              "nationality": "Senegal",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "El Ndao",
+              "birth_date": "2006",
+              "nationality": "Senegal",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fine Sène",
+              "birth_date": "2004",
+              "nationality": "Senegal",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssoupha Welle",
+              "birth_date": "2005",
+              "nationality": "Senegal",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aladji Manga",
+              "birth_date": "2001",
+              "nationality": "Senegal",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

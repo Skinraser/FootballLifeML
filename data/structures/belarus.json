@@ -1,0 +1,248 @@
+{
+  "country": 196,
+  "name": "Belarus",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Belarusian football runs on the calendar year; the 2027 season is modelled",
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "blr-1",
+      "name": "Belarusian Premier League",
+      "source": [
+        "Belarusian Highest League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-13",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "blr-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "14th place plays a two-legged relegation play-off against a First League club; modelled as the First League side's play-off 'against' this place",
+        "match days are approximate (the season normally runs from mid-March to the end of November)"
+      ]
+    },
+    {
+      "id": "blr-2",
+      "name": "Belarusian First League",
+      "source": [
+        "Belarusian First League"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-03",
+        "last": "2027-11-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "blr-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "blr-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final1",
+          "against": {
+            "league": "blr-1",
+            "place": 14
+          },
+          "final": "2027-12-04"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two go up directly and 3rd place meets the Premier League's 14th over two legs",
+        "the Second League is not in the data, so the First League is the bottom of the pyramid and its relegation is dropped",
+        "match days and the play-off date are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "blr-cup",
+      "name": "Belarusian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "First round",
+          "date": "2027-06-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-07-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-10-27",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-11-10"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-12-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "blr-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "blr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Belarusian Cup runs across two calendar seasons (it opens in July and the final is played the following May); its rounds are placed inside the 2027 season here, so the final's date is not the real one",
+        "the real early rounds also take in Second League and amateur clubs, which are not in the data",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "blr-sc",
+      "name": "Belarusian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Super Cup",
+          "date": "2027-03-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "blr-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "blr-cup"
+        }
+      ],
+      "verify": [
+        "played in early March before the league season; the date is approximate"
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "blr-1",
+        "place": 2
+      }
+    }
+  ],
+  "excluded": []
+}

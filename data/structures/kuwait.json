@@ -1,0 +1,211 @@
+{
+  "country": 17,
+  "name": "Kuwait",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer-window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "kuw-1",
+      "name": "Kuwaiti Premier League",
+      "source": [
+        "Kuwaiti Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-18",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Kuwaiti Division One (level 2) is not in the data, so the Premier League is the whole pyramid and nobody goes down",
+        "the real Premier League has 10 clubs and plays three rounds; the data has 12, so it is a double round robin here",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "kuw-emir",
+      "name": "Kuwait Emir Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "kuw-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Emir Cup also takes Division One clubs, which are not in the data, so the opening round has byes",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "kuw-cp",
+      "name": "Kuwait Crown Prince Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2026-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-12-08",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2026-12-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "kuw-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "contested by the Premier League clubs only; with 12 clubs in the data the first round plays four ties and gives four byes",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "kuw-sc",
+      "name": "Kuwait Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-09-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "kuw-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "kuw-emir"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "kuw-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate (played just before the league season)"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

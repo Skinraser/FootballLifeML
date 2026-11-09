@@ -1,0 +1,276 @@
+{
+  "country": 37,
+  "name": "United Arab Emirates",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "uni-1",
+      "name": "ADNOC Pro League",
+      "source": [
+        "ADNOC Pro League"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "uni-2",
+          "places": [
+            13,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "14 clubs, double round-robin; the bottom two go down and the First Division's top two come up (Hatta and United came up for 2026/27, Al Bataeh and Dibba went down)",
+        "the 2026/27 season started 14 August 2026; the end date is not yet published, so the last match day is approximate"
+      ]
+    },
+    {
+      "id": "uni-2",
+      "name": "UAE First Division",
+      "source": [
+        "UAE First Division"
+      ],
+      "level": 2,
+      "clubs": 15,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [
+        {
+          "to": "uni-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "top two promoted to the Pro League",
+        "bottom of the career pyramid: the UAE Second Division isn't in the data",
+        "the data has 15 clubs; match days approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "uni-pc",
+      "name": "UAE President's Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "First round",
+          "date": "2026-10-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "uni-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "uni-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "open to all Pro League and First Division clubs (29 in the data), so the first round has byes",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "uni-lc",
+      "name": "UAE League Cup (ADIB Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-03-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "uni-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the ADIB Cup is the Pro League's own cup; the league announced a refreshed format for 2026/27 that isn't published in detail, so a straight knockout of the 14 Pro League clubs is used",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "uni-sc",
+      "name": "UAE Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "UAE Super Cup",
+          "date": "2026-08-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "uni-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "uni-pc"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "uni-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate (played shortly before the Pro League season starts)"
+      ]
+    }
+  ]
+}

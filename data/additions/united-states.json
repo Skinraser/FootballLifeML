@@ -1,0 +1,263 @@
+{
+  "country": 135,
+  "name": "United States",
+  "researched": "2026-10-27",
+  "notes": [
+    "MLS 2026 (calendar-year season, started February 2026): 30 clubs, the same 30 as 2025. Usual size: 29 in 2023 and 2024, then 30 from 2025, when the league admitted San Diego FC as an officially agreed expansion. All 30 are in the database (San Diego FC is 'San Diego Football Club'). The three Canadian MLS clubs (Toronto FC, CF Montréal, Vancouver Whitecaps FC) are kept here because the database files them under the United States.",
+    "USL Championship 2026: 25 clubs in two conferences (East 13: Birmingham, Brooklyn, Charleston, Detroit, Hartford, Indy, Loudoun, Louisville, Miami FC, Pittsburgh, Rhode Island, Sporting JAX, Tampa Bay; West 12: Colorado Springs, El Paso, Tulsa, Las Vegas, Lexington, Monterey Bay, New Mexico, Oakland, Orange County, Phoenix, Sacramento, San Antonio). The database's 'USSL Championship Eastern Conference' already holds both conferences, all 25 clubs, so it is used as the whole USL Championship.",
+    "USL Championship size: 24 clubs in 2023, 2024 and 2025. 25 in 2026 because the league admitted two expansion clubs (Brooklyn FC, Sporting Club Jacksonville) while North Carolina FC went on hiatus after 2025. This is the league's own official decision, not a vacancy, so 25 is used rather than 24. North Carolina FC is not in the database, so nothing leaves.",
+    "USL League One was removed from the database on purpose and is not covered. No club in either league has fewer than 16 players in the database, so there are no squad additions and no new clubs."
+  ],
+  "leagues": [
+    {
+      "league": "Major League Soccer",
+      "level": 1,
+      "real_clubs": 30,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Major_League_Soccer_season",
+        "https://soccer365.ru/competitions/436/"
+      ],
+      "line_up": [
+        {
+          "club": "Atlanta United FC",
+          "db_id": 10318
+        },
+        {
+          "club": "Austin FC",
+          "db_id": 10322
+        },
+        {
+          "club": "CF Montréal",
+          "db_id": 10308
+        },
+        {
+          "club": "Charlotte Football Club",
+          "db_id": 10397
+        },
+        {
+          "club": "Chicago Fire FC",
+          "db_id": 10304
+        },
+        {
+          "club": "Colorado Rapids",
+          "db_id": 10370
+        },
+        {
+          "club": "Columbus Crew",
+          "db_id": 10305
+        },
+        {
+          "club": "D.C. United",
+          "db_id": 10371
+        },
+        {
+          "club": "FC Cincinnati",
+          "db_id": 10319
+        },
+        {
+          "club": "FC Dallas",
+          "db_id": 10306
+        },
+        {
+          "club": "Houston Dynamo FC",
+          "db_id": 10732
+        },
+        {
+          "club": "Inter Miami CF",
+          "db_id": 10320
+        },
+        {
+          "club": "LA Galaxy",
+          "db_id": 10307
+        },
+        {
+          "club": "LAFC",
+          "db_id": 10323
+        },
+        {
+          "club": "Minnesota United FC",
+          "db_id": 10592
+        },
+        {
+          "club": "Nashville SC",
+          "db_id": 10321
+        },
+        {
+          "club": "New England Revolution",
+          "db_id": 10309
+        },
+        {
+          "club": "New York City FC",
+          "db_id": 10316
+        },
+        {
+          "club": "New York Red Bulls",
+          "db_id": 10310
+        },
+        {
+          "club": "Orlando City SC",
+          "db_id": 10317
+        },
+        {
+          "club": "Philadelphia Union",
+          "db_id": 10737
+        },
+        {
+          "club": "Portland Timbers",
+          "db_id": 10311
+        },
+        {
+          "club": "Real Salt Lake",
+          "db_id": 10968
+        },
+        {
+          "club": "San Diego Football Club",
+          "db_id": 10486
+        },
+        {
+          "club": "San Jose Earthquakes",
+          "db_id": 10312
+        },
+        {
+          "club": "Seattle Sounders FC",
+          "db_id": 10313
+        },
+        {
+          "club": "Sporting Kansas City",
+          "db_id": 10314
+        },
+        {
+          "club": "St. Louis CITY SC",
+          "db_id": 10445
+        },
+        {
+          "club": "Toronto FC",
+          "db_id": 10734
+        },
+        {
+          "club": "Vancouver Whitecaps FC",
+          "db_id": 10315
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "USSL Championship Eastern Conference",
+      "level": 2,
+      "real_clubs": 25,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_USL_Championship_season",
+        "https://soccer365.ru/competitions/729/"
+      ],
+      "line_up": [
+        {
+          "club": "Birmingham Legion FC",
+          "db_id": 10610
+        },
+        {
+          "club": "Brooklyn FC",
+          "db_id": 10504,
+          "from": "expansion club, new for 2026"
+        },
+        {
+          "club": "Charleston Battery",
+          "db_id": 10631
+        },
+        {
+          "club": "Colorado Springs",
+          "db_id": 10598
+        },
+        {
+          "club": "Detroit City FC",
+          "db_id": 10590
+        },
+        {
+          "club": "El Paso Locomotive",
+          "db_id": 10611
+        },
+        {
+          "club": "FC Tulsa",
+          "db_id": 10378
+        },
+        {
+          "club": "Hartford Athletic",
+          "db_id": 10617
+        },
+        {
+          "club": "Indy Eleven",
+          "db_id": 10593
+        },
+        {
+          "club": "Las Vegas Lights",
+          "db_id": 10609
+        },
+        {
+          "club": "Lexington Sporting Club",
+          "db_id": 10443
+        },
+        {
+          "club": "Loudoun United FC",
+          "db_id": 10618
+        },
+        {
+          "club": "Louisville City FC",
+          "db_id": 10601
+        },
+        {
+          "club": "Miami FC",
+          "db_id": 10602
+        },
+        {
+          "club": "Monterey Bay FC",
+          "db_id": 10425
+        },
+        {
+          "club": "New Mexico United",
+          "db_id": 10619
+        },
+        {
+          "club": "Oakland Roots SC",
+          "db_id": 10623
+        },
+        {
+          "club": "Orange County SC",
+          "db_id": 10588
+        },
+        {
+          "club": "Phoenix Rising FC",
+          "db_id": 10604
+        },
+        {
+          "club": "Pittsburgh Riverhounds",
+          "db_id": 10731
+        },
+        {
+          "club": "Rhode Island FC",
+          "db_id": 10422
+        },
+        {
+          "club": "Sacramento Republic FC",
+          "db_id": 10594
+        },
+        {
+          "club": "San Antonio FC",
+          "db_id": 10603
+        },
+        {
+          "club": "Sporting JAX",
+          "db_id": 10514,
+          "from": "expansion club, new for 2026"
+        },
+        {
+          "club": "Tampa Bay Rowdies",
+          "db_id": 10736
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

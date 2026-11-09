@@ -1,0 +1,81 @@
+<div class="cols">
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2 class="title">Database</h2></div>
+      @if (info(); as i) {
+        <p class="muted path">{{ i.path }}</p>
+        @if (i.imported) { <p>{{ i.imported }}</p> }
+        <div class="counts">
+          <div><span>Nations</span><b>{{ i.counts.nations | number }}</b></div>
+          <div><span>Leagues</span><b>{{ i.counts.competitions | number }}</b></div>
+          <div><span>Clubs</span><b>{{ i.counts.clubs | number }}</b></div>
+          <div><span>Players</span><b>{{ i.counts.players | number }}</b></div>
+          <div><span>Free agents</span><b>{{ i.counts.freeAgents | number }}</b></div>
+          <div><span>Your edits</span><b>{{ i.counts.edits | number }}</b></div>
+        </div>
+      }
+      <div class="row">
+        <button matButton="tonal" (click)="snapshot()">Take a snapshot</button>
+        <span class="muted small">A full copy of the database, kept in the snapshots folder</span>
+      </div>
+      <div class="row">
+        <mat-form-field class="grow">
+          <mat-label>Another database file (.fl26db)</mat-label>
+          <input matInput [(ngModel)]="otherDatabase" />
+        </mat-form-field>
+        <button matButton (click)="open(false)" [disabled]="!otherDatabase">Open</button>
+        <button matButton (click)="open(true)" [disabled]="!otherDatabase">Create</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 class="title">Import NewLife</h2></div>
+      <p class="muted">The release folder, with its unpacked parts and its zips. Every continent and the free agents go in at once.
+        Country.bin from FL26 is optional; it only names the countries.</p>
+      <mat-form-field><mat-label>NewLife folder</mat-label><input matInput [(ngModel)]="folder" /></mat-form-field>
+      <mat-form-field><mat-label>Country.bin (optional)</mat-label><input matInput [(ngModel)]="countryBin" /></mat-form-field>
+      <div class="row">
+        <button matButton="filled" (click)="startImport()" [disabled]="importState()?.running">Import</button>
+      </div>
+      @if (importState()?.running) { <mat-progress-bar mode="indeterminate" /> }
+      @for (line of importState()?.log ?? []; track $index) { <div class="muted log">{{ line }}</div> }
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 class="title">Nation names</h2></div>
+      <p class="muted">Names, codes and confederations by the country numbers in the data. The import reads this file; Apply writes it onto this
+        database, and each rename can be undone in Changes.</p>
+      <div class="row">
+        <mat-form-field class="grow"><mat-label>nations.csv</mat-label><input matInput [(ngModel)]="nationsFile" /></mat-form-field>
+        <button matButton="tonal" (click)="applyNations()">Apply</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 class="title">Reserve sides</h2></div>
+      <p class="muted">A reserve side (-2, B, II, U23, Jong …) never plays at the same level as a team of its club above it, or higher.
+        Link finds each unlinked reserve side's team above it by name in the same nation; each link is a change you can undo, and the
+        rest can be set on the club ("Team above").</p>
+      <div class="row">
+        <button matButton="tonal" (click)="linkReserves()">Link reserve sides</button>
+        @if (reserveResult(); as r) { <span class="muted">{{ r.linked }} linked · {{ r.unmatched }} not found</span> }
+      </div>
+    </section>
+  </div>
+
+  <section class="panel issues">
+    <div class="panel-head"><h2 class="title">What the import found</h2></div>
+    <div class="kinds">
+      @for (k of kinds(); track k.kind) {
+        <button class="kind" [class.selected]="kind() === k.kind" (click)="showKind(k.kind)">
+          <span>{{ k.label }}</span><span class="chip" [class.warn]="kind() !== k.kind" [class.good]="kind() === k.kind">{{ k.count | number }}</span>
+        </button>
+      } @empty {
+        <p class="muted">Nothing yet: import a release first.</p>
+      }
+    </div>
+    <app-data-list [items]="issues()" [columns]="issueColumns" [idOf]="issueId" [selectedId]="selectedIssue()"
+                   emptyText="Choose a kind of issue above. A on an issue opens its record."
+                   (select)="selectedIssue.set($event.id)" (open)="openIssue($event)" />
+  </section>
+</div>

@@ -1,0 +1,278 @@
+{
+  "country": 149,
+  "name": "Ecuador",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-28"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-08-05"
+      }
+    ],
+    "verify": [
+      "Ecuadorian football runs on the calendar year; the 2027 season is modelled",
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ecu-1",
+      "name": "LigaPro Serie A",
+      "source": [
+        "Ecuadorian Serie A"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Etapa 1",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-02-12",
+              "last": "2027-06-27"
+            }
+          },
+          {
+            "name": "Etapa 2",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-17",
+              "last": "2027-11-28"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-02-12",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ecu-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the bottom two are relegated",
+        "match days are approximate (the season normally runs from mid-February to the start of December)",
+        "the winners of the two stages meet in a two-legged final; a club that wins both stages is champion outright (Wikipedia, Ecuadorian Serie A)"
+      ],
+      "champion": {
+        "name": "Championship final",
+        "from": "winners",
+        "format": "final2",
+        "final": "2027-12-19"
+      }
+    },
+    {
+      "id": "ecu-2",
+      "name": "LigaPro Serie B",
+      "source": [
+        "Ecuadorian Serie B"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Etapa 1",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-02-19",
+              "last": "2027-06-27"
+            }
+          },
+          {
+            "name": "Etapa 2",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-07-17",
+              "last": "2027-11-20"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-02-19",
+        "last": "2027-11-20"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ecu-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two go up to Serie A",
+        "Segunda Categoria is not in the data, so Serie B is the bottom of the pyramid and its relegation is dropped",
+        "match days are approximate",
+        "Serie B plays the same two stages, each pair meeting twice in each"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "ecu-cup",
+      "name": "Copa Ecuador",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-24"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-12",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-05-26"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-14",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-07-28"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-15",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-29"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "ecu-2",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "ecu-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Copa Ecuador also takes in Segunda Categoria and amateur clubs in earlier rounds; they are not in the data",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "ecu-sc",
+      "name": "Supercopa Ecuador",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Supercopa",
+          "date": "2027-01-30",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "ecu-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "ecu-cup"
+        }
+      ],
+      "verify": [
+        "played as a single match before the league season; the date is approximate"
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "ecu-1",
+        "place": 2
+      }
+    }
+  ],
+  "excluded": []
+}

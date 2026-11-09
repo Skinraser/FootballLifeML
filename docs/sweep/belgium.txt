@@ -1,0 +1,2801 @@
+Belgium (197) from /Users/pavelsinaev/Library/Application Support/FL26CareerMode/world.fl26db
+  Belgian Challenger Pro League: 15 clubs
+  Belgian First National Division - ACFF: 12 clubs
+  Belgian First National Division - VV: 16 clubs
+  Jupiler Pro League: 18 clubs
+
+started 2026-07-01 with RSC Anderlecht
+
+=== season 1, played to 2027-08-07 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Yellow Red KV Mechelen          1  1  0  0   3   0   3    3
+    2. Union SG                        1  1  0  0   4   2   2    3
+    3. R Standard de Liège             1  1  0  0   3   1   2    3
+    4. KV Kortrijk                     1  1  0  0   3   2   1    3
+    5. RSC Anderlecht                  1  1  0  0   2   1   1    3
+    6. Club Brugge KV                  1  1  0  0   1   0   1    3
+    7. K Racing Club Genk              1  1  0  0   1   0   1    3
+    8. KSV Cercle Brugge               1  1  0  0   1   0   1    3
+    9. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+   10. R Excelsior Virton              1  0  1  0   1   1   0    1
+   11. KAA Gent                        1  0  0  1   2   3  -1    0
+   12. RAAL La Louvière                1  0  0  1   1   2  -1    0
+   13. Lommel SK                       1  0  0  1   0   1  -1    0
+   14. Oud-Heverlee Leuven             1  0  0  1   0   1  -1    0
+   15. SK Beveren                      1  0  0  1   0   1  -1    0
+   16. Charleroi                       1  0  0  1   2   4  -2    0
+   17. KVC Westerlo                    1  0  0  1   1   3  -2    0
+   18. FCV Dender EH                   1  0  0  1   0   3  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. KAS Eupen                       0  0  0  0   0   0   0    0
+    4. KSC Lokeren                     0  0  0  0   0   0   0    0
+    5. KVV Thes Sport                  0  0  0  0   0   0   0    0
+    6. Patro Eisden                    0  0  0  0   0   0   0    0
+    7. R Antwerp FC                    0  0  0  0   0   0   0    0
+    8. RFC Liège                       0  0  0  0   0   0   0    0
+    9. RFC Seraing                     0  0  0  0   0   0   0    0
+   10. Royal Francs Borains            0  0  0  0   0   0   0    0
+   11. RSC Anderlecht Futures          0  0  0  0   0   0   0    0
+   12. RWDM Brussels                   0  0  0  0   0   0   0    0
+   13. SK Lierse                       0  0  0  0   0   0   0    0
+   14. Sporting Hasselt                0  0  0  0   0   0   0    0
+   15. SV Zulte Waregem                0  0  0  0   0   0   0    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. SL16 FC                         0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    2. Jong Cercle                     0  0  0  0   0   0   0    0
+    3. Jong Genk                       0  0  0  0   0   0   0    0
+    4. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    5. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    6. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    7. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    8. KFC Merelbeke                   0  0  0  0   0   0   0    0
+    9. KSK Heist                       0  0  0  0   0   0   0    0
+   10. KVK Tienen                      0  0  0  0   0   0   0    0
+   11. KVV Zelzate                     0  0  0  0   0   0   0    0
+   12. OH Leuven U23                   0  0  0  0   0   0   0    0
+   13. R Knokke FC                     0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2026-09-22), 32 ties
+      Union SG B                     1-3     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      KVV Thes Sport                 2-1     KVV Zelzate                    KVV Thes Sport
+      Royal FC Mandel United         1-3     RWDM Brussels                  RWDM Brussels
+      KAS Eupen                      1-2     R Antwerp FC                   R Antwerp FC
+      Cercle Sportif Onhaye          1-1     FCV Dender EH                  Cercle Sportif Onhaye (penalties)
+      FC Flénu                       1-1     K Lyra-Lierse                  K Lyra-Lierse (penalties)
+      KFC Houtvenne                  1-4     Lommel SK                      Lommel SK
+      Racing Club Harelbeke          4-1     KSK Heist                      Racing Club Harelbeke
+      SK Lierse                      6-1     Zébra Élites                   SK Lierse
+      K Sint-Truidense VV            1-0     RFC Liège                      K Sint-Truidense VV
+      Charleroi                      1-2     Royal Francs Borains           Royal Francs Borains
+      KVC Westerlo                   1-0     Jong Genk                      KVC Westerlo
+      KAA Gent                       4-1     RFC Seraing                    KAA Gent
+      KSV Cercle Brugge              3-1     RU Tubize-Braine               KSV Cercle Brugge
+      R Excelsior Virton             1-3     RAAL La Louvière               RAAL La Louvière
+      SK Beveren                     2-2     KV Kortrijk                    KV Kortrijk (penalties)
+      SL16 FC                        2-2     KFC Dessel Sport               SL16 FC (penalties)
+      SV Zulte Waregem               2-0     R Knokke FC                    SV Zulte Waregem
+      RAEC Mons                      1-1     Patro Eisden                   Patro Eisden (penalties)
+      Hoogstraten VV                 1-2     Olympic Club Charleroi         Olympic Club Charleroi
+      RFC Meux                       0-3     RSC Anderlecht                 RSC Anderlecht
+      SV Belisia Bilzen              2-3     Club NXT                       Club NXT
+      OH Leuven U23                  1-5     Beerschot                      Beerschot
+      Union Rochefortoise FC         4-2     SK Roeselare                   Union Rochefortoise FC
+      Jong Cercle                    0-2     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      RSC Anderlecht Futures         1-0     KFC Merelbeke                  RSC Anderlecht Futures
+      KVK Tienen                     0-3     K Racing Club Genk             K Racing Club Genk
+      Sporting Hasselt               1-1     Jong KAA Gent                  Jong KAA Gent (penalties)
+      Oud-Heverlee Leuven            1-0     KSC Lokeren                    Oud-Heverlee Leuven
+      Club Brugge KV                 goes through without playing
+      R Standard de Liège            goes through without playing
+      Union SG                       goes through without playing
+    r32 (2026-10-27), 16 ties
+      Jong KAA Gent                  0-3     KVC Westerlo                   KVC Westerlo
+      KSV Cercle Brugge              2-3     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      Union SG                       1-1     Royal Francs Borains           Union SG (penalties)
+      RWDM Brussels                  0-3     RSC Anderlecht                 RSC Anderlecht
+      RSC Habay-La-Neuve             3-3     Union Rochefortoise FC         RSC Habay-La-Neuve (penalties)
+      K Racing Club Genk             0-0     RSC Anderlecht Futures         RSC Anderlecht Futures (penalties)
+      Beerschot                      0-6     Club Brugge KV                 Club Brugge KV
+      Yellow Red KV Mechelen         3-1     Racing Club Harelbeke          Yellow Red KV Mechelen
+      KV Kortrijk                    4-0     Club NXT                       KV Kortrijk
+      KAA Gent                       5-0     R Antwerp FC                   KAA Gent
+      SK Lierse                      2-4     SV Zulte Waregem               SV Zulte Waregem
+      RAAL La Louvière               1-0     KVV Thes Sport                 RAAL La Louvière
+      R Standard de Liège            4-0     Lommel SK                      R Standard de Liège
+      Patro Eisden                   2-0     Cercle Sportif Onhaye          Patro Eisden
+      K Sint-Truidense VV            3-0     Olympic Club Charleroi         K Sint-Truidense VV
+      K Lyra-Lierse                  0-2     SL16 FC                        SL16 FC
+    r16 (2026-12-08), 8 ties
+      KAA Gent                       2-1     RAAL La Louvière               KAA Gent
+      SV Zulte Waregem               2-1     Union SG                       SV Zulte Waregem
+      RSC Anderlecht                 0-1     KV Kortrijk                    KV Kortrijk
+      KVC Westerlo                   4-0     SL16 FC                        KVC Westerlo
+      K Sint-Truidense VV            6-0     RSC Habay-La-Neuve             K Sint-Truidense VV
+      Club Brugge KV                 3-0     RSC Anderlecht Futures         Club Brugge KV
+      Patro Eisden                   0-2     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      R Standard de Liège            2-0     Yellow Red KV Mechelen         R Standard de Liège
+    qf (2027-01-13), 4 ties
+      SV Zulte Waregem               1-0     KAA Gent                       SV Zulte Waregem
+      K Sint-Truidense VV            2-4     R Standard de Liège            R Standard de Liège
+      Club Brugge KV                 3-0     KVC Westerlo                   Club Brugge KV
+      KV Kortrijk                    3-2     Oud-Heverlee Leuven            KV Kortrijk
+    sf (2027-02-03), 2 ties
+      R Standard de Liège            2-1     KV Kortrijk                    R Standard de Liège
+      Club Brugge KV                 1-1     SV Zulte Waregem               Club Brugge KV
+    f (2027-04-27), 1 tie
+      Club Brugge KV                 1-0     R Standard de Liège            Club Brugge KV
+
+who moved, and what moved them
+  SV Zulte Waregem: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  FCV Dender EH: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  R Antwerp FC: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  RWDM Brussels: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  R Excelsior Virton: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  KVV Thes Sport: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Jong KAA Gent: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Jong Genk: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  [db] FCV Dender EH: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Jong Genk: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Jong KAA Gent: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] R Excelsior Virton: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RWDM Brussels: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] KVV Thes Sport: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] R Antwerp FC: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] SV Zulte Waregem: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 2, played to 2028-08-12 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. KSV Cercle Brugge               1  1  0  0   5   1   4    3
+    2. Charleroi                       1  1  0  0   3   0   3    3
+    3. SK Beveren                      1  1  0  0   3   1   2    3
+    4. R Standard de Liège             1  1  0  0   1   0   1    3
+    5. RSC Anderlecht                  1  1  0  0   1   0   1    3
+    6. Yellow Red KV Mechelen          1  1  0  0   1   0   1    3
+    7. FCV Dender EH                   1  0  1  0   2   2   0    1
+    8. KVC Westerlo                    1  0  1  0   2   2   0    1
+    9. Beerschot                       1  0  1  0   1   1   0    1
+   10. Club Brugge KV                  1  0  1  0   1   1   0    1
+   11. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+   12. Lommel SK                       1  0  1  0   1   1   0    1
+   13. KV Kortrijk                     1  0  0  1   0   1  -1    0
+   14. Patro Eisden                    1  0  0  1   0   1  -1    0
+   15. Union SG                        1  0  0  1   0   1  -1    0
+   16. K Racing Club Genk              1  0  0  1   1   3  -2    0
+   17. RAAL La Louvière                1  0  0  1   0   3  -3    0
+   18. Oud-Heverlee Leuven             1  0  0  1   1   5  -4    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. R Excelsior Virton              1  1  0  0   6   0   6    3
+    2. R Antwerp FC                    1  1  0  0   5   0   5    3
+    3. RFC Seraing                     1  1  0  0   3   1   2    3
+    4. KSC Lokeren                     1  1  0  0   2   0   2    3
+    5. Royal Francs Borains            1  1  0  0   3   2   1    3
+    6. RFC Liège                       1  1  0  0   1   0   1    3
+    7. KAS Eupen                       1  0  1  0   1   1   0    1
+    8. SK Lierse                       1  0  1  0   1   1   0    1
+    9. SV Zulte Waregem                0  0  0  0   0   0   0    0
+   10. Sporting Hasselt                1  0  0  1   2   3  -1    0
+   11. R Knokke FC                     1  0  0  1   0   1  -1    0
+   12. KVV Thes Sport                  1  0  0  1   1   3  -2    0
+   13. Cercle Sportif Onhaye           1  0  0  1   0   2  -2    0
+   14. KAA Gent                        1  0  0  1   0   5  -5    0
+   15. RSC Anderlecht Futures          1  0  0  1   0   6  -6    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Flénu                        0  0  0  0   0   0   0    0
+    2. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    3. RAEC Mons                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    6. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. SL16 FC                         0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVK Tienen                      0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2027-09-22), 32 ties
+      Union SG B                     0-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      KVV Thes Sport                 5-1     Cercle Sportif Onhaye          KVV Thes Sport
+      Royal FC Mandel United         1-0     RWDM Brussels                  Royal FC Mandel United
+      KAS Eupen                      2-1     R Antwerp FC                   KAS Eupen
+      RFC Meux                       2-2     Lommel SK                      RFC Meux (penalties)
+      KVK Tienen                     2-0     K Lyra-Lierse                  KVK Tienen
+      KFC Houtvenne                  1-4     FCV Dender EH                  FCV Dender EH
+      Racing Club Harelbeke          2-2     KSK Heist                      Racing Club Harelbeke (penalties)
+      SK Lierse                      2-0     Zébra Élites                   SK Lierse
+      Yellow Red KV Mechelen         1-2     Sporting Hasselt               Sporting Hasselt
+      KSV Cercle Brugge              2-0     Royal Francs Borains           KSV Cercle Brugge
+      KVC Westerlo                   4-0     Jong Genk                      KVC Westerlo
+      KAA Gent                       4-0     RFC Seraing                    KAA Gent
+      SV Zulte Waregem               1-2     RU Tubize-Braine               RU Tubize-Braine
+      RFC Liège                      0-3     SK Beveren                     SK Beveren
+      Charleroi                      6-1     K Sint-Truidense VV            Charleroi
+      SL16 FC                        4-0     KFC Dessel Sport               SL16 FC
+      RAAL La Louvière               3-3     R Knokke FC                    RAAL La Louvière (penalties)
+      RAEC Mons                      4-3     Patro Eisden                   RAEC Mons
+      Hoogstraten VV                 2-4     RSC Anderlecht Futures         RSC Anderlecht Futures
+      FC Flénu                       2-7     RSC Anderlecht                 RSC Anderlecht
+      SV Belisia Bilzen              1-2     Club NXT                       Club NXT
+      OH Leuven U23                  0-8     Beerschot                      Beerschot
+      Union Rochefortoise FC         4-0     SK Roeselare                   Union Rochefortoise FC
+      Jong Cercle                    1-1     KV Kortrijk                    Jong Cercle (penalties)
+      Olympic Club Charleroi         1-4     KFC Merelbeke                  KFC Merelbeke
+      KVV Zelzate                    4-4     K Racing Club Genk             K Racing Club Genk (penalties)
+      R Excelsior Virton             3-0     Jong KAA Gent                  R Excelsior Virton
+      Oud-Heverlee Leuven            1-1     KSC Lokeren                    Oud-Heverlee Leuven (penalties)
+      Union SG                       goes through without playing
+      Club Brugge KV                 goes through without playing
+      R Standard de Liège            goes through without playing
+    r32 (2027-10-27), 16 ties
+      Jong Cercle                    0-2     KAS Eupen                      KAS Eupen
+      RAAL La Louvière               2-2     Oud-Heverlee Leuven            Oud-Heverlee Leuven (penalties)
+      R Standard de Liège            1-0     RAEC Mons                      R Standard de Liège
+      KVV Thes Sport                 -1--1   RSC Anderlecht                 nobody
+      RFC Meux                       1-0     RSC Habay-La-Neuve             RFC Meux
+      Charleroi                      1-0     Union Rochefortoise FC         Charleroi
+      Sporting Hasselt               1-0     Union SG                       Sporting Hasselt
+      KSV Cercle Brugge              3-3     Racing Club Harelbeke          KSV Cercle Brugge (penalties)
+      KVC Westerlo                   4-0     Club NXT                       KVC Westerlo
+      KAA Gent                       2-2     FCV Dender EH                  FCV Dender EH (penalties)
+      RSC Anderlecht Futures         0-4     SK Beveren                     SK Beveren
+      Beerschot                      6-0     Royal FC Mandel United         Beerschot
+      Club Brugge KV                 5-2     R Excelsior Virton             Club Brugge KV
+      SK Lierse                      4-0     KFC Merelbeke                  SK Lierse
+      K Racing Club Genk             2-3     RU Tubize-Braine               RU Tubize-Braine
+      KVK Tienen                     2-1     SL16 FC                        KVK Tienen
+    r16 (2027-12-08), 9 ties
+      Charleroi                      4-2     Sporting Hasselt               Charleroi
+      SK Lierse                      3-1     Oud-Heverlee Leuven            SK Lierse
+      KSV Cercle Brugge              0-0     Beerschot                      Beerschot (penalties)
+      FCV Dender EH                  2-2     RFC Meux                       RFC Meux (penalties)
+      KAS Eupen                      2-0     KVK Tienen                     KAS Eupen
+      R Standard de Liège            3-1     KVV Thes Sport                 R Standard de Liège
+      RU Tubize-Braine               1-2     KVC Westerlo                   KVC Westerlo
+      RSC Anderlecht                 -1--1   SK Beveren                     nobody
+      Club Brugge KV                 goes through without playing
+    qf (2028-01-12), 5 ties
+      Beerschot                      -1--1   RSC Anderlecht                 nobody
+      KVC Westerlo                   1-1     R Standard de Liège            R Standard de Liège (penalties)
+      SK Lierse                      0-6     Club Brugge KV                 Club Brugge KV
+      RFC Meux                       0-2     SK Beveren                     SK Beveren
+      KAS Eupen                      1-1     Charleroi                      Charleroi (penalties)
+    sf (2028-02-02), 3 ties
+      R Standard de Liège            -1--1   RSC Anderlecht                 nobody
+      Club Brugge KV                 5-3     SK Beveren                     Club Brugge KV
+      Charleroi                      1-1     Beerschot                      Charleroi
+    f (2028-04-25), 2 ties
+      Charleroi                      1-2     Club Brugge KV                 Club Brugge KV
+      RSC Anderlecht                 -1--1   R Standard de Liège            nobody
+
+who moved, and what moved them
+  KAA Gent: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  RWDM Brussels: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  R Excelsior Virton: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Beerschot: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  R Knokke FC: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Club NXT: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  [db] Beerschot: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Club NXT: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RWDM Brussels: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] R Knokke FC: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] KAA Gent: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] R Excelsior Virton: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 3, played to 2029-08-11 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Royal Francs Borains            1  1  0  0   4   1   3    3
+    2. Oud-Heverlee Leuven             1  1  0  0   3   1   2    3
+    3. RSC Anderlecht                  1  1  0  0   3   1   2    3
+    4. FCV Dender EH                   1  1  0  0   2   0   2    3
+    5. KAA Gent                        1  1  0  0   3   2   1    3
+    6. Charleroi                       1  1  0  0   2   1   1    3
+    7. Club Brugge KV                  1  1  0  0   2   1   1    3
+    8. KV Kortrijk                     1  1  0  0   2   1   1    3
+    9. R Standard de Liège             1  0  1  0   1   1   0    1
+   10. Yellow Red KV Mechelen          1  0  1  0   1   1   0    1
+   11. SK Beveren                      1  0  0  1   2   3  -1    0
+   12. K Racing Club Genk              1  0  0  1   1   2  -1    0
+   13. KSV Cercle Brugge               1  0  0  1   1   2  -1    0
+   14. Union SG                        1  0  0  1   1   2  -1    0
+   15. K Sint-Truidense VV             1  0  0  1   1   3  -2    0
+   16. KVC Westerlo                    1  0  0  1   1   3  -2    0
+   17. Lommel SK                       1  0  0  1   0   2  -2    0
+   18. RAAL La Louvière                1  0  0  1   1   4  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Olympic Club Charleroi          1  1  0  0   3   0   3    3
+    2. Beerschot                       1  1  0  0   2   0   2    3
+    3. SK Lierse                       1  1  0  0   2   0   2    3
+    4. RFC Liège                       1  1  0  0   3   2   1    3
+    5. RSC Anderlecht Futures          1  1  0  0   2   1   1    3
+    6. RFC Seraing                     1  1  0  0   1   0   1    3
+    7. Patro Eisden                    1  0  1  0   1   1   0    1
+    8. R Excelsior Virton              1  0  1  0   1   1   0    1
+    9. KAS Eupen                       0  0  0  0   0   0   0    0
+   10. Sporting Hasselt                1  0  0  1   2   3  -1    0
+   11. R Antwerp FC                    1  0  0  1   1   2  -1    0
+   12. KVK Tienen                      1  0  0  1   0   1  -1    0
+   13. KSC Lokeren                     1  0  0  1   0   2  -2    0
+   14. R Knokke FC                     1  0  0  1   0   2  -2    0
+   15. SV Zulte Waregem                1  0  0  1   0   3  -3    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. RAEC Mons                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    6. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. SL16 FC                         0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2028-09-20), 32 ties
+      Zébra Élites                   1-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      KVV Thes Sport                 1-1     RFC Meux                       RFC Meux (penalties)
+      Royal FC Mandel United         1-3     R Knokke FC                    R Knokke FC
+      KAS Eupen                      4-0     Lommel SK                      KAS Eupen
+      FC Flénu                       1-1     Patro Eisden                   Patro Eisden (penalties)
+      KVV Zelzate                    3-0     K Lyra-Lierse                  KVV Zelzate
+      KFC Houtvenne                  3-2     Beerschot                      KFC Houtvenne
+      SL16 FC                        2-0     KSK Heist                      SL16 FC
+      SK Lierse                      2-0     Union SG B                     SK Lierse
+      R Standard de Liège            2-1     Sporting Hasselt               R Standard de Liège
+      KVC Westerlo                   5-1     Royal Francs Borains           KVC Westerlo
+      RAAL La Louvière               0-1     Jong Genk                      Jong Genk
+      RSC Anderlecht                 -1--1   RWDM Brussels                  nobody
+      KV Kortrijk                    1-1     RU Tubize-Braine               KV Kortrijk (penalties)
+      RFC Liège                      0-1     SV Zulte Waregem               SV Zulte Waregem
+      K Sint-Truidense VV            1-0     Charleroi                      K Sint-Truidense VV
+      Club NXT                       1-2     KFC Dessel Sport               KFC Dessel Sport
+      SK Beveren                     2-1     RFC Seraing                    SK Beveren
+      RAEC Mons                      0-1     R Antwerp FC                   R Antwerp FC
+      Hoogstraten VV                 0-3     RSC Anderlecht Futures         RSC Anderlecht Futures
+      KVK Tienen                     0-1     KAA Gent                       KAA Gent
+      SV Belisia Bilzen              1-1     Racing Club Harelbeke          Racing Club Harelbeke (penalties)
+      OH Leuven U23                  0-4     FCV Dender EH                  FCV Dender EH
+      Union Rochefortoise FC         0-1     SK Roeselare                   SK Roeselare
+      Jong Cercle                    0-0     KSV Cercle Brugge              Jong Cercle (penalties)
+      Olympic Club Charleroi         3-4     KFC Merelbeke                  KFC Merelbeke
+      Cercle Sportif Onhaye          3-1     Oud-Heverlee Leuven            Cercle Sportif Onhaye
+      R Excelsior Virton             2-2     Jong KAA Gent                  R Excelsior Virton (penalties)
+      Yellow Red KV Mechelen         2-0     KSC Lokeren                    Yellow Red KV Mechelen
+      Club Brugge KV                 goes through without playing
+      Union SG                       goes through without playing
+      K Racing Club Genk             goes through without playing
+    r32 (2028-10-25), 17 ties
+      Jong Cercle                    0-6     SK Beveren                     SK Beveren
+      SV Zulte Waregem               2-3     R Standard de Liège            R Standard de Liège
+      RSC Anderlecht                 -1--1   R Knokke FC                    nobody
+      KFC Houtvenne                  0-1     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      KVV Zelzate                    2-4     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      KVC Westerlo                   3-0     KFC Dessel Sport               KVC Westerlo
+      R Excelsior Virton             1-1     Union SG                       Union SG (penalties)
+      KAS Eupen                      5-0     Racing Club Harelbeke          KAS Eupen
+      KV Kortrijk                    5-1     Jong Genk                      KV Kortrijk
+      KAA Gent                       3-4     Patro Eisden                   Patro Eisden
+      RWDM Brussels                  1-0     R Antwerp FC                   RWDM Brussels
+      FCV Dender EH                  5-1     RFC Meux                       FCV Dender EH
+      K Racing Club Genk             3-0     RSC Anderlecht Futures         K Racing Club Genk
+      SK Lierse                      2-2     KFC Merelbeke                  KFC Merelbeke (penalties)
+      K Sint-Truidense VV            1-1     SK Roeselare                   K Sint-Truidense VV (penalties)
+      Cercle Sportif Onhaye          0-0     SL16 FC                        Cercle Sportif Onhaye (penalties)
+      Club Brugge KV                 goes through without playing
+    r16 (2028-12-06), 9 ties
+      RSC Anderlecht                 -1--1   FCV Dender EH                  nobody
+      KFC Merelbeke                  0-2     SK Beveren                     SK Beveren
+      Cercle Sportif Onhaye          0-0     K Racing Club Genk             Cercle Sportif Onhaye (penalties)
+      Yellow Red KV Mechelen         1-1     KAS Eupen                      KAS Eupen (penalties)
+      KV Kortrijk                    4-0     RSC Habay-La-Neuve             KV Kortrijk
+      K Sint-Truidense VV            3-1     RWDM Brussels                  K Sint-Truidense VV
+      Club Brugge KV                 4-0     R Knokke FC                    Club Brugge KV
+      Patro Eisden                   0-1     R Standard de Liège            R Standard de Liège
+      Union SG                       6-2     KVC Westerlo                   Union SG
+    qf (2029-01-10), 5 ties
+      SK Beveren                     -1--1   RSC Anderlecht                 nobody
+      K Sint-Truidense VV            0-2     Union SG                       Union SG
+      FCV Dender EH                  0-2     Club Brugge KV                 Club Brugge KV
+      Cercle Sportif Onhaye          0-3     KV Kortrijk                    KV Kortrijk
+      KAS Eupen                      3-0     R Standard de Liège            KAS Eupen
+    sf (2029-01-31), 3 ties
+      Union SG                       -1--1   RSC Anderlecht                 nobody
+      Club Brugge KV                 3-0     KV Kortrijk                    Club Brugge KV
+      KAS Eupen                      0-1     SK Beveren                     SK Beveren
+    f (2029-04-25), 2 ties
+      SK Beveren                     1-0     Club Brugge KV                 SK Beveren
+      RSC Anderlecht                 -1--1   Union SG                       nobody
+
+who moved, and what moved them
+  KAA Gent: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Patro Eisden: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  KVK Tienen: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Beerschot: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Olympic Club Charleroi: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  KVV Thes Sport: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  [db] Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] KAA Gent: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] KVV Thes Sport: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Olympic Club Charleroi: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] KVK Tienen: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] Beerschot: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Patro Eisden: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 4, played to 2030-08-10 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. SK Beveren                      1  1  0  0  11   0  11    3
+    2. Club Brugge KV                  1  1  0  0   4   1   3    3
+    3. K Sint-Truidense VV             1  1  0  0   4   2   2    3
+    4. Oud-Heverlee Leuven             1  1  0  0   3   1   2    3
+    5. Yellow Red KV Mechelen          1  1  0  0   3   1   2    3
+    6. Royal Francs Borains            1  1  0  0   2   1   1    3
+    7. Union SG                        1  1  0  0   1   0   1    3
+    8. K Racing Club Genk              1  0  1  0   2   2   0    1
+    9. KAS Eupen                       1  0  1  0   2   2   0    1
+   10. RAAL La Louvière                1  0  1  0   2   2   0    1
+   11. SK Lierse                       1  0  1  0   2   2   0    1
+   12. Charleroi                       1  0  0  1   1   2  -1    0
+   13. FCV Dender EH                   1  0  0  1   0   1  -1    0
+   14. Lommel SK                       1  0  0  1   2   4  -2    0
+   15. KSV Cercle Brugge               1  0  0  1   1   3  -2    0
+   16. KVC Westerlo                    1  0  0  1   1   3  -2    0
+   17. KAA Gent                        1  0  0  1   1   4  -3    0
+   18. R Standard de Liège             1  0  0  1   0  11 -11    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. KV Kortrijk                     1  1  0  0   4   0   4    3
+    2. SK Roeselare                    1  1  0  0   4   1   3    3
+    3. RSC Anderlecht                  1  1  0  0   3   2   1    3
+    4. KSC Lokeren                     1  1  0  0   2   1   1    3
+    5. SV Zulte Waregem                1  1  0  0   2   1   1    3
+    6. R Excelsior Virton              1  0  1  0   3   3   0    1
+    7. Sporting Hasselt                1  0  1  0   3   3   0    1
+    8. Patro Eisden                    1  0  1  0   0   0   0    1
+    9. RFC Liège                       1  0  1  0   0   0   0    1
+   10. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+   11. Beerschot                       1  0  0  1   2   3  -1    0
+   12. RFC Seraing                     1  0  0  1   1   2  -1    0
+   13. RSC Anderlecht Futures          1  0  0  1   1   2  -1    0
+   14. Olympic Club Charleroi          1  0  0  1   1   4  -3    0
+   15. KVK Tienen                      1  0  0  1   0   4  -4    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Flénu                        0  0  0  0   0   0   0    0
+    2. RAEC Mons                       0  0  0  0   0   0   0    0
+    3. RFC Meux                        0  0  0  0   0   0   0    0
+    4. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    5. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    6. RWDM Brussels                   0  0  0  0   0   0   0    0
+    7. SL16 FC                         0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. R Antwerp FC                    0  0  0  0   0   0   0    0
+   15. R Knokke FC                     0  0  0  0   0   0   0    0
+   16. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   17. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2029-09-19), 32 ties
+      Zébra Élites                   2-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve (penalties)
+      KVV Thes Sport                 1-2     Cercle Sportif Onhaye          Cercle Sportif Onhaye
+      Royal FC Mandel United         2-5     R Knokke FC                    R Knokke FC
+      KAS Eupen                      2-0     KVC Westerlo                   KAS Eupen
+      RFC Meux                       0-4     Beerschot                      Beerschot
+      KVK Tienen                     1-1     K Lyra-Lierse                  K Lyra-Lierse (penalties)
+      KFC Houtvenne                  2-3     SK Lierse                      SK Lierse
+      Racing Club Harelbeke          4-1     KSK Heist                      Racing Club Harelbeke
+      RFC Liège                      2-0     Union SG B                     RFC Liège
+      RSC Anderlecht                 -1--1   Sporting Hasselt               nobody
+      RAAL La Louvière               2-2     Patro Eisden                   RAAL La Louvière (penalties)
+      R Standard de Liège            5-0     Jong Genk                      R Standard de Liège
+      Yellow Red KV Mechelen         1-0     RWDM Brussels                  Yellow Red KV Mechelen
+      KV Kortrijk                    5-1     RU Tubize-Braine               KV Kortrijk
+      Royal Francs Borains           0-1     Lommel SK                      Lommel SK
+      Charleroi                      1-5     SK Beveren                     SK Beveren
+      SL16 FC                        1-0     KFC Dessel Sport               SL16 FC
+      SV Zulte Waregem               1-2     RFC Seraing                    RFC Seraing
+      RAEC Mons                      0-2     R Antwerp FC                   R Antwerp FC
+      Hoogstraten VV                 1-3     RSC Anderlecht Futures         RSC Anderlecht Futures
+      FC Flénu                       2-7     KAA Gent                       KAA Gent
+      SV Belisia Bilzen              1-2     Club NXT                       Club NXT
+      OH Leuven U23                  0-2     FCV Dender EH                  FCV Dender EH
+      Union Rochefortoise FC         1-3     SK Roeselare                   SK Roeselare
+      Jong Cercle                    0-1     K Sint-Truidense VV            K Sint-Truidense VV
+      Olympic Club Charleroi         3-0     KFC Merelbeke                  Olympic Club Charleroi
+      KVV Zelzate                    2-2     KSV Cercle Brugge              KVV Zelzate (penalties)
+      KSC Lokeren                    4-0     Jong KAA Gent                  KSC Lokeren
+      Oud-Heverlee Leuven            2-1     R Excelsior Virton             Oud-Heverlee Leuven
+      Club Brugge KV                 goes through without playing
+      K Racing Club Genk             goes through without playing
+      Union SG                       goes through without playing
+    r32 (2029-10-24), 17 ties
+      SL16 FC                        0-3     KAS Eupen                      KAS Eupen
+      KV Kortrijk                    -1--1   RSC Anderlecht                 nobody
+      Yellow Red KV Mechelen         2-2     Sporting Hasselt               Yellow Red KV Mechelen (penalties)
+      R Knokke FC                    1-5     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      RSC Habay-La-Neuve             0-2     RFC Seraing                    RFC Seraing
+      SK Beveren                     1-1     Olympic Club Charleroi         SK Beveren (penalties)
+      SK Lierse                      1-2     K Racing Club Genk             K Racing Club Genk
+      RAAL La Louvière               6-1     Club NXT                       RAAL La Louvière
+      R Standard de Liège            6-1     KVV Zelzate                    R Standard de Liège
+      KAA Gent                       0-2     FCV Dender EH                  FCV Dender EH
+      KSC Lokeren                    1-2     Lommel SK                      Lommel SK
+      R Antwerp FC                   4-0     SK Roeselare                   R Antwerp FC
+      Union SG                       3-2     RFC Liège                      Union SG
+      Beerschot                      2-1     Cercle Sportif Onhaye          Beerschot
+      K Sint-Truidense VV            3-1     RSC Anderlecht Futures         K Sint-Truidense VV
+      K Lyra-Lierse                  2-1     Racing Club Harelbeke          K Lyra-Lierse
+      Club Brugge KV                 goes through without playing
+    r16 (2029-12-05), 9 ties
+      Yellow Red KV Mechelen         2-1     KV Kortrijk                    Yellow Red KV Mechelen
+      K Lyra-Lierse                  2-2     KAS Eupen                      K Lyra-Lierse (penalties)
+      RFC Seraing                    1-5     Union SG                       Union SG
+      Oud-Heverlee Leuven            2-1     RAAL La Louvière               Oud-Heverlee Leuven
+      R Standard de Liège            0-0     Beerschot                      Beerschot (penalties)
+      K Sint-Truidense VV            0-0     FCV Dender EH                  FCV Dender EH (penalties)
+      Club Brugge KV                 3-0     R Antwerp FC                   Club Brugge KV
+      Lommel SK                      -1--1   RSC Anderlecht                 nobody
+      K Racing Club Genk             2-3     SK Beveren                     SK Beveren
+    qf (2030-01-15), 5 ties
+      FCV Dender EH                  1-3     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      RSC Anderlecht                 -1--1   Union SG                       nobody
+      Beerschot                      2-2     Club Brugge KV                 Beerschot (penalties)
+      K Lyra-Lierse                  0-7     Lommel SK                      Lommel SK
+      SK Beveren                     2-1     Oud-Heverlee Leuven            SK Beveren
+    sf (2030-02-05), 3 ties
+      Yellow Red KV Mechelen         -1--1   RSC Anderlecht                 nobody
+      Union SG                       1-1     Lommel SK                      Union SG
+      SK Beveren                     4-1     Beerschot                      SK Beveren
+    f (2030-04-24), 2 ties
+      SK Beveren                     1-5     Union SG                       Union SG
+      RSC Anderlecht                 -1--1   Yellow Red KV Mechelen         nobody
+
+who moved, and what moved them
+  RSC Anderlecht: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  R Antwerp FC: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  SK Lierse: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  KAS Eupen: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SK Roeselare: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  KV Kortrijk: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  R Knokke FC: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  [db] KAS Eupen: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] R Antwerp FC: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] R Knokke FC: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] SK Lierse: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] SK Roeselare: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] KV Kortrijk: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] RSC Anderlecht: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 5, played to 2031-08-09 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. K Racing Club Genk              1  1  0  0   3   1   2    3
+    2. KAS Eupen                       1  1  0  0   2   0   2    3
+    3. K Sint-Truidense VV             1  1  0  0   2   1   1    3
+    4. Lommel SK                       1  1  0  0   2   1   1    3
+    5. Club Brugge KV                  1  1  0  0   1   0   1    3
+    6. KSV Cercle Brugge               1  1  0  0   1   0   1    3
+    7. KV Kortrijk                     1  1  0  0   1   0   1    3
+    8. KAA Gent                        1  0  1  0   1   1   0    1
+    9. KVC Westerlo                    1  0  1  0   1   1   0    1
+   10. Oud-Heverlee Leuven             1  0  1  0   1   1   0    1
+   11. Yellow Red KV Mechelen          1  0  1  0   1   1   0    1
+   12. Charleroi                       1  0  0  1   1   2  -1    0
+   13. SK Lierse                       1  0  0  1   1   2  -1    0
+   14. FCV Dender EH                   1  0  0  1   0   1  -1    0
+   15. SK Beveren                      1  0  0  1   0   1  -1    0
+   16. Sporting Hasselt                1  0  0  1   0   1  -1    0
+   17. Union SG                        1  0  0  1   1   3  -2    0
+   18. RAAL La Louvière                1  0  0  1   0   2  -2    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RFC Seraing                     1  1  0  0   4   2   2    3
+    2. SL16 FC                         1  1  0  0   3   1   2    3
+    3. Royal Francs Borains            1  1  0  0   2   0   2    3
+    4. KVV Thes Sport                  1  1  0  0   1   0   1    3
+    5. KVK Tienen                      1  0  1  0   2   2   0    1
+    6. RSC Anderlecht Futures          1  0  1  0   2   2   0    1
+    7. KSC Lokeren                     1  0  1  0   1   1   0    1
+    8. Olympic Club Charleroi          1  0  1  0   1   1   0    1
+    9. R Standard de Liège             1  0  1  0   1   1   0    1
+   10. SV Zulte Waregem                1  0  1  0   1   1   0    1
+   11. RSC Anderlecht                  0  0  0  0   0   0   0    0
+   12. RFC Liège                       1  0  0  1   0   1  -1    0
+   13. Patro Eisden                    1  0  0  1   2   4  -2    0
+   14. SK Roeselare                    1  0  0  1   1   3  -2    0
+   15. R Excelsior Virton              1  0  0  1   0   2  -2    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. RAEC Mons                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    6. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    4. Jong Cercle                     0  0  0  0   0   0   0    0
+    5. Jong Genk                       0  0  0  0   0   0   0    0
+    6. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    7. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    8. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    9. KFC Houtvenne                   0  0  0  0   0   0   0    0
+   10. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   11. KSK Heist                       0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. R Antwerp FC                    0  0  0  0   0   0   0    0
+   15. R Knokke FC                     0  0  0  0   0   0   0    0
+   16. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   17. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2030-09-24), 32 ties
+      Zébra Élites                   0-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      KVV Thes Sport                 3-3     KVV Zelzate                    KVV Thes Sport (penalties)
+      Royal FC Mandel United         1-2     R Knokke FC                    R Knokke FC
+      Lommel SK                      6-2     R Antwerp FC                   Lommel SK
+      RFC Meux                       5-4     Royal Francs Borains           RFC Meux
+      KVK Tienen                     3-0     K Lyra-Lierse                  KVK Tienen
+      KFC Houtvenne                  0-5     Patro Eisden                   Patro Eisden
+      Racing Club Harelbeke          1-0     KSK Heist                      Racing Club Harelbeke
+      SK Lierse                      2-1     Union SG B                     SK Lierse
+      K Sint-Truidense VV            4-1     KSC Lokeren                    K Sint-Truidense VV
+      Charleroi                      1-2     RFC Liège                      RFC Liège
+      SV Zulte Waregem               4-1     Jong Genk                      SV Zulte Waregem
+      KAA Gent                       3-3     RWDM Brussels                  RWDM Brussels (penalties)
+      KVC Westerlo                   3-0     RU Tubize-Braine               KVC Westerlo
+      Sporting Hasselt               3-4     KAS Eupen                      KAS Eupen
+      RAAL La Louvière               4-3     R Standard de Liège            RAAL La Louvière
+      SL16 FC                        3-0     KFC Dessel Sport               SL16 FC
+      KV Kortrijk                    0-1     RFC Seraing                    RFC Seraing
+      R Excelsior Virton             1-0     FCV Dender EH                  R Excelsior Virton
+      Hoogstraten VV                 1-3     RSC Anderlecht Futures         RSC Anderlecht Futures
+      FC Flénu                       2-4     SK Beveren                     SK Beveren
+      SV Belisia Bilzen              4-3     Club NXT                       SV Belisia Bilzen
+      OH Leuven U23                  3-0     Beerschot                      OH Leuven U23
+      Union Rochefortoise FC         1-0     SK Roeselare                   Union Rochefortoise FC
+      Jong Cercle                    1-5     KSV Cercle Brugge              KSV Cercle Brugge
+      Olympic Club Charleroi         1-1     KFC Merelbeke                  KFC Merelbeke (penalties)
+      Cercle Sportif Onhaye          2-9     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      RSC Anderlecht                 -1--1   Jong KAA Gent                  nobody
+      Union SG                       1-1     RAEC Mons                      RAEC Mons (penalties)
+      Club Brugge KV                 goes through without playing
+      K Racing Club Genk             goes through without playing
+      Yellow Red KV Mechelen         goes through without playing
+    r32 (2030-10-29), 17 ties
+      Jong KAA Gent                  4-4     KAS Eupen                      KAS Eupen (penalties)
+      Patro Eisden                   2-3     KSV Cercle Brugge              KSV Cercle Brugge
+      SK Beveren                     4-0     R Knokke FC                    SK Beveren
+      KVV Thes Sport                 0-2     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      RFC Meux                       2-0     SV Belisia Bilzen              RFC Meux
+      SV Zulte Waregem               0-0     RWDM Brussels                  SV Zulte Waregem (penalties)
+      R Excelsior Virton             1-4     K Racing Club Genk             K Racing Club Genk
+      Lommel SK                      4-1     Racing Club Harelbeke          Lommel SK
+      KVC Westerlo                   1-1     OH Leuven U23                  OH Leuven U23 (penalties)
+      K Sint-Truidense VV            -1--1   RSC Anderlecht                 nobody
+      RFC Seraing                    0-4     RFC Liège                      RFC Liège
+      SK Lierse                      3-0     RSC Habay-La-Neuve             SK Lierse
+      Yellow Red KV Mechelen         1-2     RSC Anderlecht Futures         RSC Anderlecht Futures
+      RAEC Mons                      2-0     KFC Merelbeke                  RAEC Mons
+      RAAL La Louvière               2-2     Union Rochefortoise FC         RAAL La Louvière (penalties)
+      KVK Tienen                     1-0     SL16 FC                        KVK Tienen
+      Club Brugge KV                 goes through without playing
+    r16 (2030-12-10), 9 ties
+      K Sint-Truidense VV            2-1     SK Lierse                      K Sint-Truidense VV
+      OH Leuven U23                  1-5     RFC Liège                      RFC Liège
+      RFC Meux                       0-3     SK Beveren                     SK Beveren
+      Oud-Heverlee Leuven            1-4     Lommel SK                      Lommel SK
+      KAS Eupen                      3-1     KVK Tienen                     KAS Eupen
+      RAAL La Louvière               2-1     RSC Anderlecht Futures         RAAL La Louvière
+      Club Brugge KV                 5-0     RAEC Mons                      Club Brugge KV
+      RSC Anderlecht                 -1--1   KSV Cercle Brugge              nobody
+      K Racing Club Genk             6-0     SV Zulte Waregem               K Racing Club Genk
+    qf (2031-01-14), 5 ties
+      KAS Eupen                      1-1     SK Beveren                     KAS Eupen (penalties)
+      KSV Cercle Brugge              2-2     K Racing Club Genk             KSV Cercle Brugge (penalties)
+      RFC Liège                      0-3     Club Brugge KV                 Club Brugge KV
+      RSC Anderlecht                 -1--1   Lommel SK                      nobody
+      RAAL La Louvière               1-2     K Sint-Truidense VV            K Sint-Truidense VV
+    sf (2031-02-04), 3 ties
+      K Sint-Truidense VV            2-1     KSV Cercle Brugge              K Sint-Truidense VV
+      Club Brugge KV                 1-0     KAS Eupen                      Club Brugge KV
+      Lommel SK                      -1--1   RSC Anderlecht                 nobody
+    f (2031-04-23), 2 ties
+      RSC Anderlecht                 -1--1   Club Brugge KV                 nobody
+      Lommel SK                      2-1     K Sint-Truidense VV            Lommel SK
+
+who moved, and what moved them
+  R Standard de Liège: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  KV Kortrijk: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Sporting Hasselt: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Beerschot: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated in place of SK Roeselare, to keep its own league in shape)
+  KVV Thes Sport: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  SL16 FC: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  [db] Beerschot: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] KV Kortrijk: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Sporting Hasselt: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] SL16 FC: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] KVV Thes Sport: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] R Standard de Liège: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 6, played to 2032-08-14 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Union SG                        2  2  0  0   9   4   5    6
+    2. Club Brugge KV                  2  2  0  0   7   2   5    6
+    3. KVC Westerlo                    2  2  0  0   7   2   5    6
+    4. KSV Cercle Brugge               2  2  0  0   6   1   5    6
+    5. K Racing Club Genk              2  2  0  0   3   1   2    6
+    6. Sporting Hasselt                2  1  1  0   5   2   3    4
+    7. SK Beveren                      2  1  1  0   4   2   2    4
+    8. R Standard de Liège             2  1  1  0   5   4   1    4
+    9. K Sint-Truidense VV             2  1  0  1   3   3   0    3
+   10. Lommel SK                       2  1  0  1   4   5  -1    3
+   11. Yellow Red KV Mechelen          2  0  1  1   1   2  -1    1
+   12. FCV Dender EH                   2  0  1  1   3   6  -3    1
+   13. Charleroi                       2  0  1  1   0   3  -3    1
+   14. RAAL La Louvière                2  0  0  2   3   6  -3    0
+   15. SV Zulte Waregem                2  0  0  2   3   7  -4    0
+   16. KAA Gent                        2  0  0  2   0   4  -4    0
+   17. KAS Eupen                       2  0  0  2   0   4  -4    0
+   18. KV Kortrijk                     2  0  0  2   3   8  -5    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Royal Francs Borains            1  1  0  0   3   0   3    3
+    2. Union Rochefortoise FC          1  1  0  0   3   1   2    3
+    3. KSC Lokeren                     1  1  0  0   3   2   1    3
+    4. RSC Anderlecht Futures          1  1  0  0   3   2   1    3
+    5. SK Lierse                       1  1  0  0   1   0   1    3
+    6. Hoogstraten VV                  1  0  1  0   1   1   0    1
+    7. KVV Thes Sport                  1  0  1  0   1   1   0    1
+    8. Oud-Heverlee Leuven             1  0  1  0   0   0   0    1
+    9. RFC Seraing                     1  0  1  0   0   0   0    1
+   10. Patro Eisden                    0  0  0  0   0   0   0    0
+   11. KVK Tienen                      1  0  0  1   2   3  -1    0
+   12. R Excelsior Virton              1  0  0  1   2   3  -1    0
+   13. SL16 FC                         1  0  0  1   0   1  -1    0
+   14. RFC Liège                       1  0  0  1   1   3  -2    0
+   15. RSC Anderlecht                  1  0  0  1   0   3  -3    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. RWDM Brussels                   0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Zelzate                     0  0  0  0   0   0   0    0
+   12. OH Leuven U23                   0  0  0  0   0   0   0    0
+   13. R Antwerp FC                    0  0  0  0   0   0   0    0
+   14. R Knokke FC                     0  0  0  0   0   0   0    0
+   15. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   16. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   17. SK Roeselare                    0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2031-09-23), 32 ties
+      Union SG B                     0-2     Hoogstraten VV                 Hoogstraten VV
+      KFC Houtvenne                  1-5     KVV Thes Sport                 KVV Thes Sport
+      SK Roeselare                   1-3     Union Rochefortoise FC         Union Rochefortoise FC
+      KV Kortrijk                    0-1     R Antwerp FC                   R Antwerp FC
+      KVK Tienen                     0-2     SK Lierse                      SK Lierse
+      RFC Meux                       2-3     Royal FC Mandel United         Royal FC Mandel United
+      Olympic Club Charleroi         0-1     Royal Francs Borains           Royal Francs Borains
+      Club NXT                       2-2     KFC Merelbeke                  Club NXT (penalties)
+      RSC Anderlecht Futures         2-3     Zébra Élites                   Zébra Élites
+      R Standard de Liège            5-0     RAEC Mons                      R Standard de Liège
+      Charleroi                      3-2     R Excelsior Virton             Charleroi
+      SK Beveren                     3-0     OH Leuven U23                  SK Beveren
+      Yellow Red KV Mechelen         5-1     KFC Dessel Sport               Yellow Red KV Mechelen
+      KVC Westerlo                   0-2     RFC Seraing                    RFC Seraing
+      KSC Lokeren                    2-2     K Sint-Truidense VV            KSC Lokeren (penalties)
+      KAS Eupen                      1-2     Union SG                       Union SG
+      Cercle Sportif Onhaye          3-2     SV Belisia Bilzen              Cercle Sportif Onhaye
+      Lommel SK                      3-4     RU Tubize-Braine               RU Tubize-Braine
+      R Knokke FC                    1-3     Beerschot                      Beerschot
+      KVV Zelzate                    -1--1   RSC Anderlecht                 nobody
+      KSK Heist                      4-1     RAAL La Louvière               KSK Heist
+      K Lyra-Lierse                  1-1     Racing Club Harelbeke          Racing Club Harelbeke (penalties)
+      SL16 FC                        1-1     FCV Dender EH                  SL16 FC (penalties)
+      RFC Liège                      0-0     RSC Habay-La-Neuve             RFC Liège (penalties)
+      Jong Cercle                    1-3     SV Zulte Waregem               SV Zulte Waregem
+      RWDM Brussels                  2-0     Jong Genk                      RWDM Brussels
+      FC Flénu                       1-3     KSV Cercle Brugge              KSV Cercle Brugge
+      Patro Eisden                   4-1     Jong KAA Gent                  Patro Eisden
+      Oud-Heverlee Leuven            0-3     Sporting Hasselt               Sporting Hasselt
+      Club Brugge KV                 goes through without playing
+      K Racing Club Genk             goes through without playing
+      KAA Gent                       goes through without playing
+    r32 (2031-10-28), 17 ties
+      Zébra Élites                   3-1     Beerschot                      Zébra Élites
+      SK Lierse                      1-1     SV Zulte Waregem               SV Zulte Waregem (penalties)
+      Yellow Red KV Mechelen         0-1     Union Rochefortoise FC         Union Rochefortoise FC
+      Royal FC Mandel United         2-5     KSV Cercle Brugge              KSV Cercle Brugge
+      KSK Heist                      6-0     Hoogstraten VV                 KSK Heist
+      Charleroi                      4-0     RFC Liège                      Charleroi
+      RWDM Brussels                  0-5     K Racing Club Genk             K Racing Club Genk
+      SK Beveren                     2-0     Club NXT                       SK Beveren
+      R Antwerp FC                   5-4     Racing Club Harelbeke          R Antwerp FC
+      R Standard de Liège            2-1     Patro Eisden                   R Standard de Liège
+      RU Tubize-Braine               2-3     Royal Francs Borains           Royal Francs Borains
+      KSC Lokeren                    1-3     KVV Zelzate                    KVV Zelzate
+      KAA Gent                       -1--1   RSC Anderlecht                 nobody
+      Sporting Hasselt               1-0     SL16 FC                        Sporting Hasselt
+      Union SG                       2-0     RFC Seraing                    Union SG
+      KVV Thes Sport                 4-1     Cercle Sportif Onhaye          KVV Thes Sport
+      Club Brugge KV                 goes through without playing
+    r16 (2031-12-09), 9 ties
+      R Standard de Liège            2-1     Sporting Hasselt               R Standard de Liège
+      Zébra Élites                   0-0     Royal Francs Borains           Royal Francs Borains (penalties)
+      KSK Heist                      0-3     KAA Gent                       KAA Gent
+      KSV Cercle Brugge              2-4     SK Beveren                     SK Beveren
+      R Antwerp FC                   2-2     KVV Thes Sport                 R Antwerp FC (penalties)
+      Union SG                       1-1     KVV Zelzate                    Union SG (penalties)
+      Club Brugge KV                 4-1     Union Rochefortoise FC         Club Brugge KV
+      RSC Anderlecht                 -1--1   SV Zulte Waregem               nobody
+      K Racing Club Genk             3-1     Charleroi                      K Racing Club Genk
+    qf (2032-01-13), 5 ties
+      R Antwerp FC                   1-5     KAA Gent                       KAA Gent
+      SV Zulte Waregem               2-3     K Racing Club Genk             K Racing Club Genk
+      Royal Francs Borains           1-2     Club Brugge KV                 Club Brugge KV
+      RSC Anderlecht                 -1--1   SK Beveren                     nobody
+      Union SG                       1-2     R Standard de Liège            R Standard de Liège
+    sf (2032-02-03), 3 ties
+      K Racing Club Genk             1-2     KAA Gent                       KAA Gent
+      Club Brugge KV                 1-1     SK Beveren                     Club Brugge KV (penalties)
+      R Standard de Liège            -1--1   RSC Anderlecht                 nobody
+    f (2032-04-27), 2 ties
+      RSC Anderlecht                 -1--1   Club Brugge KV                 nobody
+      R Standard de Liège            4-0     KAA Gent                       R Standard de Liège
+
+who moved, and what moved them
+  R Standard de Liège: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SV Zulte Waregem: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Oud-Heverlee Leuven: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  SK Lierse: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  SK Roeselare: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Hoogstraten VV: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Union Rochefortoise FC: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Olympic Club Charleroi: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  [db] Olympic Club Charleroi: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] R Standard de Liège: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] SK Roeselare: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] SV Zulte Waregem: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Union Rochefortoise FC: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] Hoogstraten VV: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] Oud-Heverlee Leuven: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] SK Lierse: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 7, played to 2033-08-13 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. KAS Eupen                       1  1  0  0   4   1   3    3
+    2. KSV Cercle Brugge               1  1  0  0   4   2   2    3
+    3. Charleroi                       1  1  0  0   2   0   2    3
+    4. KAA Gent                        1  1  0  0   2   0   2    3
+    5. KV Kortrijk                     1  1  0  0   2   1   1    3
+    6. Royal Francs Borains            1  1  0  0   2   1   1    3
+    7. Sporting Hasselt                1  1  0  0   1   0   1    3
+    8. Club Brugge KV                  1  0  1  0   2   2   0    1
+    9. K Racing Club Genk              1  0  1  0   2   2   0    1
+   10. R Standard de Liège             1  0  1  0   1   1   0    1
+   11. Union SG                        1  0  1  0   1   1   0    1
+   12. K Sint-Truidense VV             1  0  0  1   1   2  -1    0
+   13. RAAL La Louvière                1  0  0  1   1   2  -1    0
+   14. Lommel SK                       1  0  0  1   0   1  -1    0
+   15. SK Beveren                      1  0  0  1   2   4  -2    0
+   16. RSC Anderlecht Futures          1  0  0  1   0   2  -2    0
+   17. Yellow Red KV Mechelen          1  0  0  1   0   2  -2    0
+   18. FCV Dender EH                   1  0  0  1   1   4  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. SL16 FC                         1  1  0  0   2   0   2    3
+    2. KVK Tienen                      1  1  0  0   3   2   1    3
+    3. SK Lierse                       1  1  0  0   3   2   1    3
+    4. RFC Liège                       1  1  0  0   2   1   1    3
+    5. SV Zulte Waregem                1  1  0  0   2   1   1    3
+    6. Hoogstraten VV                  1  1  0  0   1   0   1    3
+    7. Oud-Heverlee Leuven             1  0  1  0   1   1   0    1
+    8. RSC Anderlecht                  1  0  1  0   1   1   0    1
+    9. R Excelsior Virton              0  0  0  0   0   0   0    0
+   10. KSC Lokeren                     1  0  0  1   2   3  -1    0
+   11. KVC Westerlo                    1  0  0  1   2   3  -1    0
+   12. KVV Thes Sport                  1  0  0  1   1   2  -1    0
+   13. Patro Eisden                    1  0  0  1   1   2  -1    0
+   14. RAEC Mons                       1  0  0  1   0   1  -1    0
+   15. R Knokke FC                     1  0  0  1   0   2  -2    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RFC Seraing                     0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. RWDM Brussels                   0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Zelzate                     0  0  0  0   0   0   0    0
+   12. OH Leuven U23                   0  0  0  0   0   0   0    0
+   13. R Antwerp FC                    0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2032-09-22), 32 ties
+      Union SG B                     0-0     Union Rochefortoise FC         Union Rochefortoise FC (penalties)
+      K Lyra-Lierse                  2-1     KSK Heist                      K Lyra-Lierse
+      FC Flénu                       0-2     RU Tubize-Braine               RU Tubize-Braine
+      SV Zulte Waregem               1-2     Royal Francs Borains           Royal Francs Borains
+      Hoogstraten VV                 0-0     RSC Anderlecht Futures         RSC Anderlecht Futures (penalties)
+      KVK Tienen                     1-0     Olympic Club Charleroi         KVK Tienen
+      KVV Zelzate                    1-1     FCV Dender EH                  FCV Dender EH (penalties)
+      Club NXT                       0-2     SL16 FC                        SL16 FC
+      R Antwerp FC                   2-1     Zébra Élites                   R Antwerp FC
+      Lommel SK                      -1--1   RSC Anderlecht                 nobody
+      Charleroi                      4-1     RAEC Mons                      Charleroi
+      R Standard de Liège            5-1     Jong Genk                      R Standard de Liège
+      KSV Cercle Brugge              1-0     RFC Seraing                    KSV Cercle Brugge
+      Oud-Heverlee Leuven            3-1     RFC Liège                      Oud-Heverlee Leuven
+      Patro Eisden                   0-2     Beerschot                      Beerschot
+      KVC Westerlo                   1-3     SK Beveren                     SK Beveren
+      Jong Cercle                    1-0     KFC Houtvenne                  Jong Cercle
+      KV Kortrijk                    3-2     KFC Dessel Sport               KV Kortrijk
+      R Excelsior Virton             0-2     K Sint-Truidense VV            K Sint-Truidense VV
+      RFC Meux                       1-1     Sporting Hasselt               Sporting Hasselt (penalties)
+      SK Roeselare                   1-3     RAAL La Louvière               RAAL La Louvière
+      RSC Habay-La-Neuve             2-5     Racing Club Harelbeke          Racing Club Harelbeke
+      OH Leuven U23                  2-6     SK Lierse                      SK Lierse
+      SV Belisia Bilzen              4-3     Royal FC Mandel United         SV Belisia Bilzen
+      Jong KAA Gent                  2-4     Union SG                       Union SG
+      RWDM Brussels                  3-0     KVV Thes Sport                 RWDM Brussels
+      KFC Merelbeke                  1-4     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      KSC Lokeren                    3-0     Cercle Sportif Onhaye          KSC Lokeren
+      KAS Eupen                      1-1     R Knokke FC                    KAS Eupen (penalties)
+      Club Brugge KV                 goes through without playing
+      K Racing Club Genk             goes through without playing
+      KAA Gent                       goes through without playing
+    r32 (2032-10-27), 17 ties
+      Jong Cercle                    0-2     R Standard de Liège            R Standard de Liège
+      Oud-Heverlee Leuven            0-3     Lommel SK                      Lommel SK
+      KSV Cercle Brugge              1-8     FCV Dender EH                  FCV Dender EH
+      RWDM Brussels                  1-1     KAS Eupen                      KAS Eupen (penalties)
+      K Lyra-Lierse                  0-0     Sporting Hasselt               K Lyra-Lierse (penalties)
+      Union SG                       -1--1   RSC Anderlecht                 nobody
+      SK Lierse                      0-2     K Racing Club Genk             K Racing Club Genk
+      SK Beveren                     0-0     SL16 FC                        SK Beveren (penalties)
+      Charleroi                      1-3     KVK Tienen                     KVK Tienen
+      RAAL La Louvière               1-0     Royal Francs Borains           RAAL La Louvière
+      R Antwerp FC                   2-2     KV Kortrijk                    KV Kortrijk (penalties)
+      Beerschot                      1-2     RU Tubize-Braine               RU Tubize-Braine
+      KAA Gent                       2-2     RSC Anderlecht Futures         RSC Anderlecht Futures (penalties)
+      K Sint-Truidense VV            2-1     Union Rochefortoise FC         K Sint-Truidense VV
+      Yellow Red KV Mechelen         3-0     KSC Lokeren                    Yellow Red KV Mechelen
+      SV Belisia Bilzen              4-0     Racing Club Harelbeke          SV Belisia Bilzen
+      Club Brugge KV                 goes through without playing
+    r16 (2032-12-08), 9 ties
+      KAS Eupen                      1-3     RSC Anderlecht Futures         RSC Anderlecht Futures
+      KVK Tienen                     0-2     K Sint-Truidense VV            K Sint-Truidense VV
+      K Lyra-Lierse                  0-1     RAAL La Louvière               RAAL La Louvière
+      Lommel SK                      3-0     R Standard de Liège            Lommel SK
+      KV Kortrijk                    4-1     SV Belisia Bilzen              KV Kortrijk
+      Union SG                       2-2     RU Tubize-Braine               RU Tubize-Braine (penalties)
+      Club Brugge KV                 -1--1   RSC Anderlecht                 nobody
+      FCV Dender EH                  2-1     Yellow Red KV Mechelen         FCV Dender EH
+      K Racing Club Genk             1-1     SK Beveren                     K Racing Club Genk (penalties)
+    qf (2033-01-12), 5 ties
+      FCV Dender EH                  0-2     RAAL La Louvière               RAAL La Louvière
+      KV Kortrijk                    2-3     K Racing Club Genk             K Racing Club Genk
+      RSC Anderlecht                 -1--1   Club Brugge KV                 nobody
+      RU Tubize-Braine               1-4     RSC Anderlecht Futures         RSC Anderlecht Futures
+      K Sint-Truidense VV            2-3     Lommel SK                      Lommel SK
+    sf (2033-02-02), 3 ties
+      K Racing Club Genk             2-1     RAAL La Louvière               K Racing Club Genk
+      Club Brugge KV                 2-0     RSC Anderlecht Futures         Club Brugge KV
+      Lommel SK                      -1--1   RSC Anderlecht                 nobody
+    f (2033-04-26), 2 ties
+      RSC Anderlecht                 -1--1   Club Brugge KV                 nobody
+      Lommel SK                      2-3     K Racing Club Genk             K Racing Club Genk
+
+who moved, and what moved them
+  SV Zulte Waregem: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  KVC Westerlo: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  RAEC Mons: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  RSC Anderlecht Futures: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  RFC Seraing: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  Union Rochefortoise FC: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  R Knokke FC: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  [db] RFC Seraing: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RSC Anderlecht Futures: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Union Rochefortoise FC: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] RAEC Mons: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] R Knokke FC: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] KVC Westerlo: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] SV Zulte Waregem: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 8, played to 2034-08-12 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. KAS Eupen                       1  1  0  0   5   2   3    3
+    2. Club Brugge KV                  1  1  0  0   3   0   3    3
+    3. K Racing Club Genk              1  1  0  0   5   3   2    3
+    4. KAA Gent                        1  1  0  0   4   2   2    3
+    5. Lommel SK                       1  1  0  0   3   2   1    3
+    6. KVC Westerlo                    1  1  0  0   2   1   1    3
+    7. Yellow Red KV Mechelen          1  1  0  0   1   0   1    3
+    8. Oud-Heverlee Leuven             1  0  1  0   1   1   0    1
+    9. Sporting Hasselt                1  0  1  0   1   1   0    1
+   10. KV Kortrijk                     1  0  1  0   0   0   0    1
+   11. RSC Anderlecht Futures          1  0  1  0   0   0   0    1
+   12. FCV Dender EH                   1  0  0  1   2   3  -1    0
+   13. R Standard de Liège             1  0  0  1   1   2  -1    0
+   14. SK Beveren                      1  0  0  1   0   1  -1    0
+   15. Royal Francs Borains            1  0  0  1   3   5  -2    0
+   16. Charleroi                       1  0  0  1   2   4  -2    0
+   17. Union SG                        1  0  0  1   2   5  -3    0
+   18. KSV Cercle Brugge               1  0  0  1   0   3  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. R Knokke FC                     1  1  0  0   3   1   2    3
+    2. RSC Anderlecht                  1  1  0  0   2   0   2    3
+    3. RU Tubize-Braine                1  1  0  0   2   1   1    3
+    4. Patro Eisden                    1  1  0  0   1   0   1    3
+    5. Beerschot                       1  0  1  0   2   2   0    1
+    6. RAAL La Louvière                1  0  1  0   2   2   0    1
+    7. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+    8. SL16 FC                         1  0  1  0   1   1   0    1
+    9. Hoogstraten VV                  1  0  1  0   0   0   0    1
+   10. SK Lierse                       1  0  1  0   0   0   0    1
+   11. SV Zulte Waregem                0  0  0  0   0   0   0    0
+   12. KSC Lokeren                     1  0  0  1   1   2  -1    0
+   13. RFC Liège                       1  0  0  1   0   1  -1    0
+   14. KVK Tienen                      1  0  0  1   1   3  -2    0
+   15. R Excelsior Virton              1  0  0  1   0   2  -2    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RFC Seraing                     0  0  0  0   0   0   0    0
+    7. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    8. RWDM Brussels                   0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Jong Cercle                     0  0  0  0   0   0   0    0
+    3. Jong Genk                       0  0  0  0   0   0   0    0
+    4. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    5. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    6. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    7. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    8. KFC Merelbeke                   0  0  0  0   0   0   0    0
+    9. KSK Heist                       0  0  0  0   0   0   0    0
+   10. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   11. KVV Zelzate                     0  0  0  0   0   0   0    0
+   12. OH Leuven U23                   0  0  0  0   0   0   0    0
+   13. R Antwerp FC                    0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2033-09-21), 32 ties
+      Union SG B                     0-0     FC Flénu                       FC Flénu (penalties)
+      RFC Liège                      1-0     KSK Heist                      RFC Liège
+      RFC Meux                       1-2     KFC Dessel Sport               KFC Dessel Sport
+      RSC Anderlecht                 -1--1   SK Lierse                      nobody
+      OH Leuven U23                  0-2     R Antwerp FC                   R Antwerp FC
+      KVK Tienen                     2-1     RAEC Mons                      KVK Tienen
+      KVV Zelzate                    0-3     KSC Lokeren                    KSC Lokeren
+      SK Roeselare                   2-0     KVV Thes Sport                 SK Roeselare
+      Patro Eisden                   2-1     Zébra Élites                   Patro Eisden
+      RAAL La Louvière               1-0     RWDM Brussels                  RAAL La Louvière
+      Union SG                       1-4     KV Kortrijk                    KV Kortrijk
+      RSC Anderlecht Futures         4-2     Hoogstraten VV                 RSC Anderlecht Futures
+      KAA Gent                       2-0     KFC Houtvenne                  KAA Gent
+      Sporting Hasselt               1-0     K Lyra-Lierse                  Sporting Hasselt
+      Beerschot                      0-7     FCV Dender EH                  FCV Dender EH
+      KVC Westerlo                   2-0     R Standard de Liège            KVC Westerlo
+      Jong Cercle                    1-1     RSC Habay-La-Neuve             RSC Habay-La-Neuve (penalties)
+      Yellow Red KV Mechelen         0-2     SV Belisia Bilzen              SV Belisia Bilzen
+      R Excelsior Virton             1-2     Royal Francs Borains           Royal Francs Borains
+      Olympic Club Charleroi         0-2     RU Tubize-Braine               RU Tubize-Braine
+      Jong Genk                      3-5     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      Royal FC Mandel United         2-2     Union Rochefortoise FC         Royal FC Mandel United (penalties)
+      Racing Club Harelbeke          0-1     SV Zulte Waregem               SV Zulte Waregem
+      RFC Seraing                    0-3     SL16 FC                        SL16 FC
+      Jong KAA Gent                  1-2     K Sint-Truidense VV            K Sint-Truidense VV
+      R Knokke FC                    1-1     Club NXT                       Club NXT (penalties)
+      KFC Merelbeke                  2-2     Lommel SK                      KFC Merelbeke (penalties)
+      Charleroi                      2-0     Cercle Sportif Onhaye          Charleroi
+      KAS Eupen                      4-1     SK Beveren                     KAS Eupen
+      K Racing Club Genk             goes through without playing
+      Club Brugge KV                 goes through without playing
+      KSV Cercle Brugge              goes through without playing
+    r32 (2033-10-26), 17 ties
+      SK Roeselare                   0-2     Sporting Hasselt               Sporting Hasselt
+      FCV Dender EH                  3-1     RAAL La Louvière               FCV Dender EH
+      KAA Gent                       5-1     Patro Eisden                   KAA Gent
+      SV Belisia Bilzen              2-2     KAS Eupen                      KAS Eupen (penalties)
+      SL16 FC                        3-1     RSC Habay-La-Neuve             SL16 FC
+      KVC Westerlo                   2-2     RU Tubize-Braine               RU Tubize-Braine (penalties)
+      KSC Lokeren                    2-4     Club Brugge KV                 Club Brugge KV
+      RSC Anderlecht Futures         2-2     KVK Tienen                     RSC Anderlecht Futures (penalties)
+      RSC Anderlecht                 -1--1   KFC Merelbeke                  nobody
+      Oud-Heverlee Leuven            1-0     SV Zulte Waregem               Oud-Heverlee Leuven
+      Charleroi                      1-3     SK Lierse                      SK Lierse
+      Royal Francs Borains           3-1     RFC Liège                      Royal Francs Borains
+      KSV Cercle Brugge              1-1     KV Kortrijk                    KSV Cercle Brugge (penalties)
+      R Antwerp FC                   2-0     FC Flénu                       R Antwerp FC
+      K Sint-Truidense VV            6-1     KFC Dessel Sport               K Sint-Truidense VV
+      Royal FC Mandel United         3-0     Club NXT                       Royal FC Mandel United
+      K Racing Club Genk             goes through without playing
+    r16 (2033-12-07), 9 ties
+      KAA Gent                       1-0     SK Lierse                      KAA Gent
+      KFC Merelbeke                  2-4     FCV Dender EH                  FCV Dender EH
+      SL16 FC                        0-1     KSV Cercle Brugge              KSV Cercle Brugge
+      Oud-Heverlee Leuven            -1--1   RSC Anderlecht                 nobody
+      Sporting Hasselt               7-1     Royal FC Mandel United         Sporting Hasselt
+      K Sint-Truidense VV            2-2     RU Tubize-Braine               K Sint-Truidense VV (penalties)
+      K Racing Club Genk             2-0     R Antwerp FC                   K Racing Club Genk
+      Royal Francs Borains           0-2     KAS Eupen                      KAS Eupen
+      Club Brugge KV                 3-1     RSC Anderlecht Futures         Club Brugge KV
+    qf (2034-01-11), 5 ties
+      RSC Anderlecht                 -1--1   KSV Cercle Brugge              nobody
+      Oud-Heverlee Leuven            1-3     Club Brugge KV                 Club Brugge KV
+      Sporting Hasselt               2-0     K Racing Club Genk             Sporting Hasselt
+      FCV Dender EH                  3-2     K Sint-Truidense VV            FCV Dender EH
+      KAS Eupen                      0-0     KAA Gent                       KAS Eupen (penalties)
+    sf (2034-02-01), 3 ties
+      KSV Cercle Brugge              0-1     KAS Eupen                      KSV Cercle Brugge
+      Club Brugge KV                 1-0     Sporting Hasselt               Club Brugge KV
+      RSC Anderlecht                 -1--1   FCV Dender EH                  nobody
+    f (2034-04-25), 2 ties
+      FCV Dender EH                  2-1     Club Brugge KV                 FCV Dender EH
+      RSC Anderlecht                 -1--1   KSV Cercle Brugge              nobody
+
+who moved, and what moved them
+  RAAL La Louvière: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  K Sint-Truidense VV: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Oud-Heverlee Leuven: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  KVC Westerlo: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  RAEC Mons: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  RU Tubize-Braine: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Beerschot: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  KVV Thes Sport: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  [db] KVC Westerlo: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] KVV Thes Sport: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Oud-Heverlee Leuven: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RAEC Mons: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] RU Tubize-Braine: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] Beerschot: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] K Sint-Truidense VV: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] RAAL La Louvière: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 9, played to 2035-08-11 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club Brugge KV                  1  1  0  0   5   2   3    3
+    2. RSC Anderlecht Futures          1  1  0  0   4   1   3    3
+    3. KAA Gent                        1  1  0  0   3   0   3    3
+    4. Charleroi                       1  1  0  0   3   1   2    3
+    5. Sporting Hasselt                1  1  0  0   3   1   2    3
+    6. K Racing Club Genk              1  1  0  0   2   1   1    3
+    7. FCV Dender EH                   1  0  1  0   1   1   0    1
+    8. KVC Westerlo                    1  0  1  0   1   1   0    1
+    9. Lommel SK                       1  0  1  0   1   1   0    1
+   10. R Standard de Liège             1  0  1  0   1   1   0    1
+   11. KV Kortrijk                     1  0  1  0   0   0   0    1
+   12. Royal Francs Borains            1  0  1  0   0   0   0    1
+   13. Union SG                        1  0  0  1   1   2  -1    0
+   14. Beerschot                       1  0  0  1   1   3  -2    0
+   15. Oud-Heverlee Leuven             1  0  0  1   1   3  -2    0
+   16. KSV Cercle Brugge               1  0  0  1   2   5  -3    0
+   17. KAS Eupen                       1  0  0  1   1   4  -3    0
+   18. Patro Eisden                    1  0  0  1   0   3  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RSC Anderlecht                  1  1  0  0   2   0   2    3
+    2. SL16 FC                         1  1  0  0   3   2   1    3
+    3. R Antwerp FC                    1  1  0  0   2   1   1    3
+    4. RU Tubize-Braine                1  1  0  0   2   1   1    3
+    5. SK Beveren                      1  1  0  0   2   1   1    3
+    6. R Knokke FC                     1  1  0  0   1   0   1    3
+    7. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+    8. SV Zulte Waregem                1  0  1  0   1   1   0    1
+    9. KSC Lokeren                     0  0  0  0   0   0   0    0
+   10. RAAL La Louvière                1  0  0  1   2   3  -1    0
+   11. R Excelsior Virton              1  0  0  1   1   2  -1    0
+   12. SK Lierse                       1  0  0  1   1   2  -1    0
+   13. Yellow Red KV Mechelen          1  0  0  1   1   2  -1    0
+   14. Cercle Sportif Onhaye           1  0  0  1   0   1  -1    0
+   15. RFC Liège                       1  0  0  1   0   2  -2    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Flénu                        0  0  0  0   0   0   0    0
+    2. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    3. RAEC Mons                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RFC Seraing                     0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVK Tienen                      0  0  0  0   0   0   0    0
+   12. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   13. KVV Zelzate                     0  0  0  0   0   0   0    0
+   14. OH Leuven U23                   0  0  0  0   0   0   0    0
+   15. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   16. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   17. SK Roeselare                    0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2034-09-20), 32 ties
+      Union SG B                     1-2     SK Beveren                     SK Beveren
+      Royal FC Mandel United         3-0     KSK Heist                      Royal FC Mandel United
+      RAEC Mons                      0-1     KV Kortrijk                    KV Kortrijk
+      Union SG                       0-1     SK Lierse                      SK Lierse
+      Jong Genk                      0-5     R Antwerp FC                   R Antwerp FC
+      KVV Zelzate                    2-2     Olympic Club Charleroi         Olympic Club Charleroi (penalties)
+      RFC Liège                      1-0     Patro Eisden                   RFC Liège
+      KVV Thes Sport                 4-1     OH Leuven U23                  KVV Thes Sport
+      R Excelsior Virton             1-0     Zébra Élites                   R Excelsior Virton
+      KAS Eupen                      1-1     KFC Dessel Sport               KFC Dessel Sport (penalties)
+      KVC Westerlo                   2-2     RWDM Brussels                  KVC Westerlo (penalties)
+      RSC Anderlecht Futures         2-1     Racing Club Harelbeke          RSC Anderlecht Futures
+      KAA Gent                       5-0     SL16 FC                        KAA Gent
+      Charleroi                      5-2     SK Roeselare                   Charleroi
+      Beerschot                      2-2     Yellow Red KV Mechelen         Beerschot (penalties)
+      Sporting Hasselt               2-1     RAAL La Louvière               Sporting Hasselt
+      Jong Cercle                    1-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      K Sint-Truidense VV            2-3     K Lyra-Lierse                  K Lyra-Lierse
+      SV Belisia Bilzen              2-2     SV Zulte Waregem               SV Belisia Bilzen (penalties)
+      FC Flénu                       0-3     KFC Houtvenne                  KFC Houtvenne
+      Union Rochefortoise FC         3-0     Oud-Heverlee Leuven            Union Rochefortoise FC
+      RFC Seraing                    1-0     KVK Tienen                     RFC Seraing
+      Hoogstraten VV                 1-2     KSC Lokeren                    KSC Lokeren
+      RFC Meux                       1-1     RU Tubize-Braine               RU Tubize-Braine (penalties)
+      Jong KAA Gent                  -1--1   RSC Anderlecht                 nobody
+      FCV Dender EH                  4-0     Club NXT                       FCV Dender EH
+      KFC Merelbeke                  2-2     R Standard de Liège            KFC Merelbeke (penalties)
+      R Knokke FC                    2-0     Cercle Sportif Onhaye          R Knokke FC
+      Lommel SK                      1-2     Royal Francs Borains           Royal Francs Borains
+      K Racing Club Genk             goes through without playing
+      KSV Cercle Brugge              goes through without playing
+      Club Brugge KV                 goes through without playing
+    r32 (2034-10-25), 17 ties
+      Jong KAA Gent                  1-1     R Antwerp FC                   Jong KAA Gent (penalties)
+      R Excelsior Virton             1-0     KVC Westerlo                   R Excelsior Virton
+      KAA Gent                       4-0     KFC Houtvenne                  KAA Gent
+      Royal FC Mandel United         0-4     Sporting Hasselt               Sporting Hasselt
+      Olympic Club Charleroi         4-1     RFC Seraing                    Olympic Club Charleroi
+      Charleroi                      3-0     K Lyra-Lierse                  Charleroi
+      SV Belisia Bilzen              1-3     KSV Cercle Brugge              KSV Cercle Brugge
+      SK Lierse                      2-1     Union Rochefortoise FC         SK Lierse
+      KSC Lokeren                    0-1     KFC Merelbeke                  KFC Merelbeke
+      RSC Anderlecht                 -1--1   R Knokke FC                    nobody
+      KV Kortrijk                    0-1     Beerschot                      Beerschot
+      KFC Dessel Sport               2-0     RU Tubize-Braine               KFC Dessel Sport
+      Club Brugge KV                 2-0     FCV Dender EH                  Club Brugge KV
+      Royal Francs Borains           3-1     SK Beveren                     Royal Francs Borains
+      RSC Anderlecht Futures         5-2     RSC Habay-La-Neuve             RSC Anderlecht Futures
+      RFC Liège                      0-1     KVV Thes Sport                 KVV Thes Sport
+      K Racing Club Genk             goes through without playing
+    r16 (2034-12-06), 9 ties
+      KAA Gent                       1-1     KFC Dessel Sport               KAA Gent (penalties)
+      Jong KAA Gent                  3-2     Beerschot                      Jong KAA Gent
+      KVV Thes Sport                 1-0     Club Brugge KV                 KVV Thes Sport
+      RSC Anderlecht                 -1--1   SK Lierse                      nobody
+      R Excelsior Virton             2-1     KFC Merelbeke                  R Excelsior Virton
+      RSC Anderlecht Futures         4-0     Olympic Club Charleroi         RSC Anderlecht Futures
+      K Racing Club Genk             1-1     Royal Francs Borains           K Racing Club Genk (penalties)
+      R Knokke FC                    0-2     Sporting Hasselt               Sporting Hasselt
+      KSV Cercle Brugge              1-2     Charleroi                      Charleroi
+    qf (2035-01-10), 5 ties
+      R Excelsior Virton             -1--1   RSC Anderlecht                 nobody
+      RSC Anderlecht Futures         4-2     KAA Gent                       RSC Anderlecht Futures
+      KVV Thes Sport                 0-3     K Racing Club Genk             K Racing Club Genk
+      Jong KAA Gent                  2-0     SK Lierse                      Jong KAA Gent
+      Charleroi                      3-2     Sporting Hasselt               Charleroi
+    sf (2035-01-31), 3 ties
+      RSC Anderlecht                 -1--1   RSC Anderlecht Futures         nobody
+      K Racing Club Genk             5-1     R Excelsior Virton             K Racing Club Genk
+      Charleroi                      2-0     Jong KAA Gent                  Charleroi
+    f (2035-04-25), 2 ties
+      Charleroi                      2-2     K Racing Club Genk             K Racing Club Genk (extra time)
+      RSC Anderlecht Futures         -1--1   RSC Anderlecht                 nobody
+
+who moved, and what moved them
+  Yellow Red KV Mechelen: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  R Antwerp FC: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Hoogstraten VV: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  KVK Tienen: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Beerschot: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SK Beveren: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  [db] Beerschot: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Hoogstraten VV: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] KVK Tienen: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] R Antwerp FC: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] SK Beveren: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Yellow Red KV Mechelen: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 10, played to 2036-08-09 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club Brugge KV                  1  1  0  0   3   0   3    3
+    2. Charleroi                       1  1  0  0   3   1   2    3
+    3. KAA Gent                        1  1  0  0   3   1   2    3
+    4. KV Kortrijk                     1  1  0  0   3   1   2    3
+    5. K Sint-Truidense VV             1  1  0  0   2   0   2    3
+    6. KAS Eupen                       1  1  0  0   1   0   1    3
+    7. Lommel SK                       1  1  0  0   1   0   1    3
+    8. Sporting Hasselt                1  1  0  0   1   0   1    3
+    9. KVC Westerlo                    1  0  1  0   0   0   0    1
+   10. Patro Eisden                    1  0  1  0   0   0   0    1
+   11. K Racing Club Genk              1  0  0  1   0   1  -1    0
+   12. R Antwerp FC                    1  0  0  1   0   1  -1    0
+   13. R Standard de Liège             1  0  0  1   0   1  -1    0
+   14. FCV Dender EH                   1  0  0  1   1   3  -2    0
+   15. KSV Cercle Brugge               1  0  0  1   1   3  -2    0
+   16. Oud-Heverlee Leuven             1  0  0  1   1   3  -2    0
+   17. Union SG                        1  0  0  1   0   2  -2    0
+   18. RSC Anderlecht Futures          1  0  0  1   0   3  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. SL16 FC                         1  1  0  0   3   0   3    3
+    2. R Knokke FC                     1  1  0  0   2   0   2    3
+    3. RSC Anderlecht                  1  1  0  0   2   0   2    3
+    4. Beerschot                       1  1  0  0   2   1   1    3
+    5. Yellow Red KV Mechelen          1  1  0  0   2   1   1    3
+    6. RFC Liège                       1  1  0  0   1   0   1    3
+    7. Royal FC Mandel United          1  1  0  0   1   0   1    3
+    8. RAAL La Louvière                0  0  0  0   0   0   0    0
+    9. SK Lierse                       1  0  0  1   1   2  -1    0
+   10. SV Zulte Waregem                1  0  0  1   1   2  -1    0
+   11. R Excelsior Virton              1  0  0  1   0   1  -1    0
+   12. RFC Seraing                     1  0  0  1   0   1  -1    0
+   13. KSC Lokeren                     1  0  0  1   0   2  -2    0
+   14. SK Beveren                      1  0  0  1   0   2  -2    0
+   15. Royal Francs Borains            1  0  0  1   0   3  -3    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. RWDM Brussels                   0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVK Tienen                      0  0  0  0   0   0   0    0
+   12. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   13. KVV Zelzate                     0  0  0  0   0   0   0    0
+   14. OH Leuven U23                   0  0  0  0   0   0   0    0
+   15. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   16. SK Roeselare                    0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2035-09-19), 32 ties
+      Union SG B                     0-3     KSK Heist                      KSK Heist
+      Royal FC Mandel United         0-2     Olympic Club Charleroi         Olympic Club Charleroi
+      KFC Merelbeke                  2-0     Royal Francs Borains           KFC Merelbeke
+      Union SG                       1-2     SK Lierse                      SK Lierse
+      OH Leuven U23                  1-4     R Excelsior Virton             R Excelsior Virton
+      RFC Liège                      1-2     RFC Meux                       RFC Meux
+      SK Roeselare                   1-3     R Antwerp FC                   R Antwerp FC
+      KVV Thes Sport                 1-2     Union Rochefortoise FC         Union Rochefortoise FC
+      KFC Dessel Sport               4-0     Zébra Élites                   KFC Dessel Sport
+      RAAL La Louvière               1-1     RWDM Brussels                  RAAL La Louvière (penalties)
+      Club Brugge KV                 5-0     KSC Lokeren                    Club Brugge KV
+      Charleroi                      4-2     Hoogstraten VV                 Charleroi
+      Oud-Heverlee Leuven            3-2     SL16 FC                        Oud-Heverlee Leuven
+      RSC Anderlecht Futures         7-0     RSC Habay-La-Neuve             RSC Anderlecht Futures
+      Beerschot                      3-1     Patro Eisden                   Beerschot
+      KVC Westerlo                   1-1     R Standard de Liège            KVC Westerlo (penalties)
+      RU Tubize-Braine               2-2     R Knokke FC                    R Knokke FC (penalties)
+      FCV Dender EH                  2-0     KFC Houtvenne                  FCV Dender EH
+      KV Kortrijk                    0-2     K Sint-Truidense VV            K Sint-Truidense VV
+      KVV Zelzate                    1-2     SK Beveren                     SK Beveren
+      Jong Genk                      0-4     KAS Eupen                      KAS Eupen
+      RAEC Mons                      0-1     KVK Tienen                     KVK Tienen
+      Racing Club Harelbeke          0-3     Sporting Hasselt               Sporting Hasselt
+      K Lyra-Lierse                  1-1     FC Flénu                       K Lyra-Lierse (penalties)
+      Jong Cercle                    1-4     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      SV Belisia Bilzen              6-0     Club NXT                       SV Belisia Bilzen
+      Cercle Sportif Onhaye          -1--1   RSC Anderlecht                 nobody
+      RFC Seraing                    1-0     Jong KAA Gent                  RFC Seraing
+      Lommel SK                      3-1     SV Zulte Waregem               Lommel SK
+      K Racing Club Genk             goes through without playing
+      KAA Gent                       goes through without playing
+      KSV Cercle Brugge              goes through without playing
+    r32 (2035-10-24), 17 ties
+      KVK Tienen                     1-1     Charleroi                      Charleroi (penalties)
+      RSC Anderlecht Futures         3-1     RAAL La Louvière               RSC Anderlecht Futures
+      Oud-Heverlee Leuven            4-1     KFC Dessel Sport               Oud-Heverlee Leuven
+      SK Beveren                     1-1     Lommel SK                      SK Beveren (penalties)
+      KSK Heist                      6-2     K Lyra-Lierse                  KSK Heist
+      Yellow Red KV Mechelen         1-1     RFC Seraing                    Yellow Red KV Mechelen (penalties)
+      R Excelsior Virton             3-1     KAA Gent                       R Excelsior Virton
+      KVC Westerlo                   1-1     Cercle Sportif Onhaye          KVC Westerlo (penalties)
+      Club Brugge KV                 6-1     Olympic Club Charleroi         Club Brugge KV
+      KAS Eupen                      3-0     K Sint-Truidense VV            KAS Eupen
+      Beerschot                      1-1     FCV Dender EH                  Beerschot (penalties)
+      SK Lierse                      2-2     R Knokke FC                    R Knokke FC (penalties)
+      KSV Cercle Brugge              5-1     R Antwerp FC                   KSV Cercle Brugge
+      Sporting Hasselt               0-0     KFC Merelbeke                  KFC Merelbeke (penalties)
+      RSC Anderlecht                 -1--1   SV Belisia Bilzen              nobody
+      RFC Meux                       0-3     Union Rochefortoise FC         Union Rochefortoise FC
+      K Racing Club Genk             goes through without playing
+    r16 (2035-12-05), 9 ties
+      KAS Eupen                      2-0     Beerschot                      KAS Eupen
+      Union Rochefortoise FC         1-2     R Excelsior Virton             R Excelsior Virton
+      KFC Merelbeke                  0-3     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      RSC Anderlecht                 -1--1   Charleroi                      nobody
+      RSC Anderlecht Futures         3-2     KSK Heist                      RSC Anderlecht Futures
+      KVC Westerlo                   0-2     R Knokke FC                    R Knokke FC
+      K Racing Club Genk             6-1     SK Beveren                     K Racing Club Genk
+      SV Belisia Bilzen              2-1     Yellow Red KV Mechelen         SV Belisia Bilzen
+      KSV Cercle Brugge              5-0     Club Brugge KV                 KSV Cercle Brugge
+    qf (2036-01-15), 5 ties
+      R Excelsior Virton             1-1     Oud-Heverlee Leuven            Oud-Heverlee Leuven (penalties)
+      RSC Anderlecht                 -1--1   KSV Cercle Brugge              nobody
+      SV Belisia Bilzen              3-4     K Racing Club Genk             K Racing Club Genk
+      R Knokke FC                    2-3     RSC Anderlecht Futures         RSC Anderlecht Futures
+      Charleroi                      1-1     KAS Eupen                      Charleroi (penalties)
+    sf (2036-02-05), 3 ties
+      KSV Cercle Brugge              2-0     Oud-Heverlee Leuven            Oud-Heverlee Leuven (penalties)
+      K Racing Club Genk             1-4     Charleroi                      Charleroi
+      RSC Anderlecht                 -1--1   RSC Anderlecht Futures         nobody
+    f (2036-04-23), 2 ties
+      RSC Anderlecht Futures         2-1     Oud-Heverlee Leuven            RSC Anderlecht Futures
+      Charleroi                      -1--1   RSC Anderlecht                 nobody
+
+who moved, and what moved them
+  R Antwerp FC: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  K Sint-Truidense VV: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Royal FC Mandel United: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  RU Tubize-Braine: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  RFC Seraing: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Beerschot: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  [db] Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] K Sint-Truidense VV: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] R Antwerp FC: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RU Tubize-Braine: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] RFC Seraing: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] Royal FC Mandel United: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] Beerschot: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 11, played to 2037-08-08 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club Brugge KV                  1  1  0  0   4   1   3    3
+    2. K Racing Club Genk              1  1  0  0   4   1   3    3
+    3. Union SG                        1  1  0  0   3   1   2    3
+    4. R Antwerp FC                    1  1  0  0   4   3   1    3
+    5. KAA Gent                        1  1  0  0   3   2   1    3
+    6. KAS Eupen                       1  1  0  0   3   2   1    3
+    7. Lommel SK                       1  1  0  0   2   1   1    3
+    8. KSV Cercle Brugge               1  1  0  0   1   0   1    3
+    9. Charleroi                       1  0  1  0   1   1   0    1
+   10. RSC Anderlecht Futures          1  0  1  0   1   1   0    1
+   11. Oud-Heverlee Leuven             1  0  0  1   3   4  -1    0
+   12. FCV Dender EH                   1  0  0  1   2   3  -1    0
+   13. Sporting Hasselt                1  0  0  1   2   3  -1    0
+   14. R Standard de Liège             1  0  0  1   1   2  -1    0
+   15. K Sint-Truidense VV             1  0  0  1   0   1  -1    0
+   16. Royal Francs Borains            1  0  0  1   1   3  -2    0
+   17. KV Kortrijk                     1  0  0  1   1   4  -3    0
+   18. RAAL La Louvière                1  0  0  1   1   4  -3    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RFC Seraing                     1  1  0  0   4   0   4    3
+    2. SL16 FC                         1  1  0  0   4   0   4    3
+    3. SK Beveren                      1  1  0  0   3   2   1    3
+    4. Patro Eisden                    1  1  0  0   2   1   1    3
+    5. R Excelsior Virton              1  1  0  0   2   1   1    3
+    6. RU Tubize-Braine                1  1  0  0   1   0   1    3
+    7. RFC Liège                       1  0  1  0   0   0   0    1
+    8. RSC Anderlecht                  1  0  1  0   0   0   0    1
+    9. KSC Lokeren                     0  0  0  0   0   0   0    0
+   10. KVC Westerlo                    1  0  0  1   2   3  -1    0
+   11. SK Roeselare                    1  0  0  1   1   2  -1    0
+   12. Yellow Red KV Mechelen          1  0  0  1   1   2  -1    0
+   13. R Knokke FC                     1  0  0  1   0   1  -1    0
+   14. SK Lierse                       1  0  0  1   0   4  -4    0
+   15. SV Zulte Waregem                1  0  0  1   0   4  -4    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    4. Jong Cercle                     0  0  0  0   0   0   0    0
+    5. Jong Genk                       0  0  0  0   0   0   0    0
+    6. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    7. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    8. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    9. KFC Houtvenne                   0  0  0  0   0   0   0    0
+   10. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   11. KSK Heist                       0  0  0  0   0   0   0    0
+   12. KVK Tienen                      0  0  0  0   0   0   0    0
+   13. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   14. KVV Zelzate                     0  0  0  0   0   0   0    0
+   15. OH Leuven U23                   0  0  0  0   0   0   0    0
+   16. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   17. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2036-09-23), 32 ties
+      Union SG B                     0-0     RAEC Mons                      RAEC Mons (penalties)
+      FC Flénu                       3-1     R Knokke FC                    FC Flénu
+      KVV Zelzate                    0-0     RFC Meux                       RFC Meux (penalties)
+      RSC Anderlecht Futures         3-1     R Excelsior Virton             RSC Anderlecht Futures
+      Jong Genk                      2-1     RFC Seraing                    Jong Genk
+      SK Roeselare                   2-0     Cercle Sportif Onhaye          SK Roeselare
+      KFC Merelbeke                  1-1     Beerschot                      Beerschot (penalties)
+      Hoogstraten VV                 3-3     OH Leuven U23                  Hoogstraten VV (penalties)
+      Sporting Hasselt               3-0     Zébra Élites                   Sporting Hasselt
+      KAS Eupen                      2-2     SL16 FC                        SL16 FC (penalties)
+      Lommel SK                      3-1     KFC Dessel Sport               Lommel SK
+      Yellow Red KV Mechelen         1-1     Club NXT                       Yellow Red KV Mechelen (penalties)
+      Oud-Heverlee Leuven            5-3     RSC Habay-La-Neuve             Oud-Heverlee Leuven
+      K Sint-Truidense VV            1-2     Royal Francs Borains           Royal Francs Borains
+      SV Belisia Bilzen              1-1     Union SG                       Union SG (penalties)
+      R Standard de Liège            3-2     R Antwerp FC                   R Standard de Liège
+      Jong Cercle                    2-2     KV Kortrijk                    KV Kortrijk (penalties)
+      Charleroi                      2-0     KSC Lokeren                    Charleroi
+      RWDM Brussels                  6-1     FCV Dender EH                  RWDM Brussels
+      KVK Tienen                     1-1     SK Lierse                      KVK Tienen (penalties)
+      RFC Liège                      1-1     KSV Cercle Brugge              RFC Liège (penalties)
+      KSK Heist                      3-1     Racing Club Harelbeke          KSK Heist
+      Union Rochefortoise FC         2-3     Patro Eisden                   Patro Eisden
+      SK Beveren                     2-0     Olympic Club Charleroi         SK Beveren
+      Royal FC Mandel United         0-3     KVC Westerlo                   KVC Westerlo
+      SV Zulte Waregem               0-3     RU Tubize-Braine               RU Tubize-Braine
+      KVV Thes Sport                 0-5     RAAL La Louvière               RAAL La Louvière
+      KFC Houtvenne                  1-1     Jong KAA Gent                  KFC Houtvenne (penalties)
+      Club Brugge KV                 3-2     K Lyra-Lierse                  Club Brugge KV
+      KAA Gent                       goes through without playing
+      K Racing Club Genk             goes through without playing
+      RSC Anderlecht                 goes through without playing
+    r32 (2036-10-28), 16 ties
+      Hoogstraten VV                 2-2     RSC Anderlecht Futures         Hoogstraten VV (penalties)
+      Charleroi                      1-2     RAAL La Louvière               RAAL La Louvière
+      RSC Anderlecht                 -1--1   RWDM Brussels                  nobody
+      KV Kortrijk                    0-2     Club Brugge KV                 Club Brugge KV
+      KVK Tienen                     1-0     FC Flénu                       KVK Tienen
+      R Standard de Liège            2-0     SK Beveren                     R Standard de Liège
+      SL16 FC                        2-2     KAA Gent                       KAA Gent (penalties)
+      Lommel SK                      5-2     Jong Genk                      Lommel SK
+      Yellow Red KV Mechelen         1-0     RFC Liège                      Yellow Red KV Mechelen
+      Oud-Heverlee Leuven            2-1     Beerschot                      Oud-Heverlee Leuven
+      RFC Meux                       0-2     Union SG                       Union SG
+      Patro Eisden                   1-0     KSK Heist                      Patro Eisden
+      K Racing Club Genk             1-0     KFC Houtvenne                  K Racing Club Genk
+      Sporting Hasselt               1-2     SK Roeselare                   SK Roeselare
+      KVC Westerlo                   0-4     Royal Francs Borains           Royal Francs Borains
+      RAEC Mons                      1-1     RU Tubize-Braine               RU Tubize-Braine (penalties)
+    r16 (2036-12-09), 9 ties
+      Club Brugge KV                 2-3     Royal Francs Borains           Royal Francs Borains
+      RWDM Brussels                  2-0     Oud-Heverlee Leuven            RWDM Brussels
+      RAAL La Louvière               4-0     Union SG                       RAAL La Louvière
+      Patro Eisden                   1-2     Hoogstraten VV                 Hoogstraten VV
+      Lommel SK                      3-2     RU Tubize-Braine               Lommel SK
+      K Racing Club Genk             4-0     SK Roeselare                   K Racing Club Genk
+      KVK Tienen                     0-4     R Standard de Liège            R Standard de Liège
+      RSC Anderlecht                 -1--1   Yellow Red KV Mechelen         nobody
+      KAA Gent                       goes through without playing
+    qf (2037-01-13), 5 ties
+      RWDM Brussels                  -1--1   RSC Anderlecht                 nobody
+      R Standard de Liège            0-2     K Racing Club Genk             K Racing Club Genk
+      Royal Francs Borains           2-2     KAA Gent                       KAA Gent (penalties)
+      Hoogstraten VV                 4-1     Yellow Red KV Mechelen         Hoogstraten VV
+      Lommel SK                      1-0     RAAL La Louvière               Lommel SK
+    sf (2037-02-03), 3 ties
+      K Racing Club Genk             -1--1   RSC Anderlecht                 nobody
+      KAA Gent                       4-2     RWDM Brussels                  KAA Gent
+      Lommel SK                      3-0     Hoogstraten VV                 Lommel SK
+    f (2037-04-22), 2 ties
+      Lommel SK                      2-0     KAA Gent                       Lommel SK
+      RSC Anderlecht                 -1--1   K Racing Club Genk             nobody
+
+who moved, and what moved them
+  RAAL La Louvière: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  KVC Westerlo: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Royal FC Mandel United: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  SK Roeselare: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  RU Tubize-Braine: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Patro Eisden: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  Beerschot: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  [db] Beerschot: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] RAAL La Louvière: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Royal FC Mandel United: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RU Tubize-Braine: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] SK Roeselare: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] KVC Westerlo: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Patro Eisden: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 12, played to 2038-08-14 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RSC Anderlecht Futures          2  2  0  0   7   2   5    6
+    2. K Racing Club Genk              2  2  0  0   5   2   3    6
+    3. Sporting Hasselt                2  1  1  0   5   3   2    4
+    4. KSV Cercle Brugge               2  1  1  0   4   2   2    4
+    5. RAAL La Louvière                2  1  1  0   7   6   1    4
+    6. R Excelsior Virton              2  1  1  0   5   4   1    4
+    7. KAS Eupen                       2  1  1  0   4   3   1    4
+    8. KAA Gent                        2  1  0  1   5   3   2    3
+    9. Oud-Heverlee Leuven             2  1  0  1   4   2   2    3
+   10. Union SG                        2  1  0  1   3   3   0    3
+   11. FCV Dender EH                   2  0  2  0   4   4   0    2
+   12. SK Beveren                      2  0  1  1   6   7  -1    1
+   13. R Antwerp FC                    2  0  1  1   5   6  -1    1
+   14. R Standard de Liège             2  0  1  1   5   6  -1    1
+   15. Lommel SK                       2  0  1  1   1   3  -2    1
+   16. Club Brugge KV                  2  0  1  1   1   4  -3    1
+   17. Charleroi                       2  0  0  2   0   3  -3    0
+   18. Royal Francs Borains            2  0  0  2   0   8  -8    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. KVK Tienen                      1  1  0  0   3   0   3    3
+    2. KVC Westerlo                    1  1  0  0   2   0   2    3
+    3. K Sint-Truidense VV             1  1  0  0   2   1   1    3
+    4. SV Zulte Waregem                1  1  0  0   1   0   1    3
+    5. Cercle Sportif Onhaye           1  0  1  0   1   1   0    1
+    6. Patro Eisden                    1  0  1  0   1   1   0    1
+    7. RFC Liège                       1  0  1  0   1   1   0    1
+    8. SK Lierse                       1  0  1  0   1   1   0    1
+    9. SK Roeselare                    1  0  1  0   1   1   0    1
+   10. Yellow Red KV Mechelen          1  0  1  0   1   1   0    1
+   11. KSC Lokeren                     0  0  0  0   0   0   0    0
+   12. RFC Seraing                     1  0  0  1   1   2  -1    0
+   13. SL16 FC                         1  0  0  1   0   1  -1    0
+   14. RSC Anderlecht                  1  0  0  1   0   2  -2    0
+   15. KV Kortrijk                     1  0  0  1   0   3  -3    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. FC Flénu                        0  0  0  0   0   0   0    0
+    2. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    3. RAEC Mons                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    6. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Beerschot                       0  0  0  0   0   0   0    0
+    2. Club NXT                        0  0  0  0   0   0   0    0
+    3. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    4. Jong Cercle                     0  0  0  0   0   0   0    0
+    5. Jong Genk                       0  0  0  0   0   0   0    0
+    6. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    7. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    8. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    9. KFC Houtvenne                   0  0  0  0   0   0   0    0
+   10. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   11. KSK Heist                       0  0  0  0   0   0   0    0
+   12. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   13. KVV Zelzate                     0  0  0  0   0   0   0    0
+   14. OH Leuven U23                   0  0  0  0   0   0   0    0
+   15. R Knokke FC                     0  0  0  0   0   0   0    0
+   16. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   17. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2037-09-22), 32 ties
+      Royal FC Mandel United         1-0     Jong Genk                      Royal FC Mandel United
+      SK Lierse                      0-4     Club NXT                       Club NXT
+      OH Leuven U23                  1-2     SK Roeselare                   SK Roeselare
+      Union SG                       2-0     KFC Dessel Sport               Union SG
+      Hoogstraten VV                 2-1     SV Belisia Bilzen              Hoogstraten VV
+      Racing Club Harelbeke          2-1     Olympic Club Charleroi         Racing Club Harelbeke
+      Cercle Sportif Onhaye          1-1     KFC Houtvenne                  Cercle Sportif Onhaye (penalties)
+      Union Rochefortoise FC         0-2     KVK Tienen                     KVK Tienen
+      RWDM Brussels                  0-1     Royal Francs Borains           Royal Francs Borains
+      Oud-Heverlee Leuven            1-2     FCV Dender EH                  FCV Dender EH
+      Lommel SK                      1-2     K Lyra-Lierse                  K Lyra-Lierse
+      K Sint-Truidense VV            4-0     Jong Cercle                    K Sint-Truidense VV
+      KAA Gent                       2-1     Patro Eisden                   KAA Gent
+      R Excelsior Virton             3-2     KSK Heist                      R Excelsior Virton
+      Sporting Hasselt               2-1     Yellow Red KV Mechelen         Sporting Hasselt
+      RSC Anderlecht Futures         0-0     R Antwerp FC                   R Antwerp FC (penalties)
+      RFC Liège                      1-1     KFC Merelbeke                  KFC Merelbeke (penalties)
+      R Standard de Liège            1-2     Beerschot                      Beerschot
+      SL16 FC                        2-3     Charleroi                      Charleroi
+      RAEC Mons                      3-2     SK Beveren                     RAEC Mons
+      KVV Thes Sport                 0-3     K Racing Club Genk             K Racing Club Genk
+      KVV Zelzate                    2-3     Union SG B                     Union SG B
+      Jong KAA Gent                  2-2     KV Kortrijk                    KV Kortrijk (penalties)
+      FC Flénu                       1-1     RFC Seraing                    FC Flénu (penalties)
+      R Knokke FC                    0-1     KVC Westerlo                   KVC Westerlo
+      SV Zulte Waregem               1-0     KSC Lokeren                    SV Zulte Waregem
+      RU Tubize-Braine               1-3     Club Brugge KV                 Club Brugge KV
+      RFC Meux                       2-0     Zébra Élites                   RFC Meux
+      RAAL La Louvière               0-2     RSC Habay-La-Neuve             RSC Habay-La-Neuve
+      RSC Anderlecht                 goes through without playing
+      KSV Cercle Brugge              goes through without playing
+      KAS Eupen                      goes through without playing
+    r32 (2037-10-27), 16 ties
+      Royal FC Mandel United         1-6     R Excelsior Virton             R Excelsior Virton
+      Charleroi                      1-1     Club Brugge KV                 Charleroi (penalties)
+      KAS Eupen                      0-1     SV Zulte Waregem               SV Zulte Waregem
+      KFC Merelbeke                  0-6     K Racing Club Genk             K Racing Club Genk
+      Racing Club Harelbeke          1-1     Cercle Sportif Onhaye          Racing Club Harelbeke (penalties)
+      R Antwerp FC                   2-2     Beerschot                      Beerschot (penalties)
+      RFC Meux                       -1--1   RSC Anderlecht                 nobody
+      K Sint-Truidense VV            1-1     Union SG B                     Union SG B (penalties)
+      Union SG                       1-0     KVK Tienen                     Union SG
+      KAA Gent                       1-0     Sporting Hasselt               KAA Gent
+      SK Roeselare                   1-0     KV Kortrijk                    SK Roeselare
+      K Lyra-Lierse                  0-2     RAEC Mons                      RAEC Mons
+      KSV Cercle Brugge              7-0     RSC Habay-La-Neuve             KSV Cercle Brugge
+      FCV Dender EH                  3-0     Hoogstraten VV                 FCV Dender EH
+      KVC Westerlo                   2-2     FC Flénu                       KVC Westerlo (penalties)
+      Club NXT                       1-5     Royal Francs Borains           Royal Francs Borains
+    r16 (2037-12-08), 9 ties
+      KVC Westerlo                   2-1     Beerschot                      KVC Westerlo
+      SK Roeselare                   3-0     K Racing Club Genk             SK Roeselare
+      Union SG                       2-0     RFC Meux                       Union SG
+      SV Zulte Waregem               0-0     Royal Francs Borains           Royal Francs Borains (penalties)
+      Charleroi                      1-0     Union SG B                     Charleroi
+      KSV Cercle Brugge              2-1     Racing Club Harelbeke          KSV Cercle Brugge
+      RAEC Mons                      4-1     R Excelsior Virton             RAEC Mons
+      KAA Gent                       3-0     FCV Dender EH                  KAA Gent
+      RSC Anderlecht                 goes through without playing
+    qf (2038-01-13), 5 ties
+      Royal Francs Borains           3-0     KVC Westerlo                   Royal Francs Borains
+      Charleroi                      3-0     KAA Gent                       Charleroi
+      KSV Cercle Brugge              2-1     RAEC Mons                      KSV Cercle Brugge
+      SK Roeselare                   2-1     Union SG                       SK Roeselare
+      RSC Anderlecht                 goes through without playing
+    sf (2038-02-03), 3 ties
+      Charleroi                      0-0     SK Roeselare                   Charleroi
+      KSV Cercle Brugge              4-0     Royal Francs Borains           KSV Cercle Brugge
+      RSC Anderlecht                 goes through without playing
+    f (2038-04-27), 2 ties
+      KSV Cercle Brugge              1-0     Charleroi                      KSV Cercle Brugge
+      RSC Anderlecht                 goes through without playing
+
+who moved, and what moved them
+  K Sint-Truidense VV: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  RU Tubize-Braine: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  KV Kortrijk: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  KVK Tienen: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  R Excelsior Virton: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SK Beveren: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  R Knokke FC: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  [db] R Excelsior Virton: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] R Knokke FC: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] RU Tubize-Braine: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] SK Beveren: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Cercle Sportif Onhaye: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] KVK Tienen: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] K Sint-Truidense VV: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] KV Kortrijk: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 13, played to 2039-08-13 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. R Antwerp FC                    1  1  0  0   5   0   5    3
+    2. Oud-Heverlee Leuven             1  1  0  0   4   0   4    3
+    3. K Sint-Truidense VV             1  1  0  0   2   1   1    3
+    4. RSC Anderlecht Futures          1  1  0  0   2   1   1    3
+    5. FCV Dender EH                   1  1  0  0   1   0   1    3
+    6. KAA Gent                        1  1  0  0   1   0   1    3
+    7. KAS Eupen                       1  1  0  0   1   0   1    3
+    8. K Racing Club Genk              1  0  1  0   1   1   0    1
+    9. KSV Cercle Brugge               1  0  1  0   1   1   0    1
+   10. RAAL La Louvière                1  0  1  0   1   1   0    1
+   11. Union SG                        1  0  1  0   1   1   0    1
+   12. Club Brugge KV                  1  0  0  1   1   2  -1    0
+   13. R Excelsior Virton              1  0  0  1   1   2  -1    0
+   14. Charleroi                       1  0  0  1   0   1  -1    0
+   15. Lommel SK                       1  0  0  1   0   1  -1    0
+   16. R Standard de Liège             1  0  0  1   0   1  -1    0
+   17. Yellow Red KV Mechelen          1  0  0  1   0   4  -4    0
+   18. Sporting Hasselt                1  0  0  1   0   5  -5    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RSC Anderlecht                  1  1  0  0   7   0   7    3
+    2. KVK Tienen                      1  1  0  0   4   2   2    3
+    3. KV Kortrijk                     1  1  0  0   1   0   1    3
+    4. RFC Seraing                     1  1  0  0   1   0   1    3
+    5. KSC Lokeren                     1  0  1  0   3   3   0    1
+    6. Royal Francs Borains            1  0  1  0   3   3   0    1
+    7. Beerschot                       1  0  1  0   1   1   0    1
+    8. Patro Eisden                    1  0  1  0   1   1   0    1
+    9. SK Beveren                      1  0  1  0   1   1   0    1
+   10. SL16 FC                         1  0  1  0   1   1   0    1
+   11. KVC Westerlo                    0  0  0  0   0   0   0    0
+   12. Cercle Sportif Onhaye           1  0  0  1   0   1  -1    0
+   13. SV Zulte Waregem                1  0  0  1   0   1  -1    0
+   14. FC Flénu                        1  0  0  1   2   4  -2    0
+   15. SK Roeselare                    1  0  0  1   0   7  -7    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    2. RAEC Mons                       0  0  0  0   0   0   0    0
+    3. RFC Liège                       0  0  0  0   0   0   0    0
+    4. RFC Meux                        0  0  0  0   0   0   0    0
+    5. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    6. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    7. RWDM Brussels                   0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. R Knokke FC                     0  0  0  0   0   0   0    0
+   15. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   16. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   17. SK Lierse                       0  0  0  0   0   0   0    0
+   18. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2038-09-22), 32 ties
+      Royal FC Mandel United         0-1     SV Zulte Waregem               SV Zulte Waregem
+      Jong Genk                      3-1     Hoogstraten VV                 Jong Genk
+      Club NXT                       2-2     FC Flénu                       FC Flénu (penalties)
+      Charleroi                      3-0     SV Belisia Bilzen              Charleroi
+      RU Tubize-Braine               3-2     Union SG                       RU Tubize-Braine
+      Jong KAA Gent                  0-1     Racing Club Harelbeke          Racing Club Harelbeke
+      Beerschot                      3-1     K Lyra-Lierse                  Beerschot
+      RFC Liège                      0-2     KVK Tienen                     KVK Tienen
+      SK Roeselare                   3-2     R Knokke FC                    SK Roeselare
+      Club Brugge KV                 5-0     RSC Habay-La-Neuve             Club Brugge KV
+      KFC Dessel Sport               0-4     RWDM Brussels                  RWDM Brussels
+      Yellow Red KV Mechelen         1-1     Olympic Club Charleroi         Olympic Club Charleroi (penalties)
+      RAAL La Louvière               5-0     KFC Merelbeke                  RAAL La Louvière
+      RSC Anderlecht Futures         1-0     KVV Zelzate                    RSC Anderlecht Futures
+      FCV Dender EH                  2-0     KV Kortrijk                    FCV Dender EH
+      R Excelsior Virton             1-2     KVC Westerlo                   KVC Westerlo
+      Union Rochefortoise FC         2-1     SK Beveren                     Union Rochefortoise FC
+      R Standard de Liège            1-2     KSK Heist                      KSK Heist
+      RFC Meux                       3-4     R Antwerp FC                   R Antwerp FC
+      Royal Francs Borains           2-1     Sporting Hasselt               Royal Francs Borains
+      Union SG B                     1-7     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      OH Leuven U23                  1-1     SK Lierse                      OH Leuven U23 (penalties)
+      KSC Lokeren                    0-2     KFC Houtvenne                  KFC Houtvenne
+      Cercle Sportif Onhaye          1-3     RFC Seraing                    RFC Seraing
+      Zébra Élites                   4-9     K Sint-Truidense VV            K Sint-Truidense VV
+      Patro Eisden                   5-0     Jong Cercle                    Patro Eisden
+      RAEC Mons                      0-0     KAA Gent                       KAA Gent (penalties)
+      Lommel SK                      2-1     KVV Thes Sport                 Lommel SK
+      K Racing Club Genk             3-1     SL16 FC                        K Racing Club Genk
+      RSC Anderlecht                 goes through without playing
+      KAS Eupen                      goes through without playing
+      KSV Cercle Brugge              goes through without playing
+    r32 (2038-10-27), 16 ties
+      Union Rochefortoise FC         0-2     Charleroi                      Charleroi
+      RSC Anderlecht Futures         3-2     K Racing Club Genk             RSC Anderlecht Futures
+      KSV Cercle Brugge              2-1     Patro Eisden                   KSV Cercle Brugge
+      OH Leuven U23                  0-0     Oud-Heverlee Leuven            Oud-Heverlee Leuven (penalties)
+      SV Zulte Waregem               1-1     RFC Seraing                    RFC Seraing (penalties)
+      KAA Gent                       2-1     KSK Heist                      KAA Gent
+      FCV Dender EH                  -1--1   RSC Anderlecht                 nobody
+      K Sint-Truidense VV            0-0     KVK Tienen                     KVK Tienen (penalties)
+      KVC Westerlo                   1-1     RU Tubize-Braine               KVC Westerlo (penalties)
+      RAAL La Louvière               5-0     RWDM Brussels                  RAAL La Louvière
+      FC Flénu                       0-2     R Antwerp FC                   R Antwerp FC
+      KFC Houtvenne                  4-0     Beerschot                      KFC Houtvenne
+      KAS Eupen                      2-1     Lommel SK                      KAS Eupen
+      SK Roeselare                   2-0     Royal Francs Borains           SK Roeselare
+      Club Brugge KV                 6-1     Jong Genk                      Club Brugge KV
+      Racing Club Harelbeke          2-0     Olympic Club Charleroi         Racing Club Harelbeke
+    r16 (2038-12-08), 9 ties
+      Oud-Heverlee Leuven            2-1     SK Roeselare                   Oud-Heverlee Leuven
+      KFC Houtvenne                  0-1     RAAL La Louvière               RAAL La Louvière
+      Club Brugge KV                 0-1     RSC Anderlecht Futures         RSC Anderlecht Futures
+      R Antwerp FC                   2-0     KVK Tienen                     R Antwerp FC
+      KVC Westerlo                   1-1     Racing Club Harelbeke          KVC Westerlo (penalties)
+      KAS Eupen                      0-0     RFC Seraing                    RFC Seraing (penalties)
+      FCV Dender EH                  0-0     KAA Gent                       FCV Dender EH (penalties)
+      KSV Cercle Brugge              4-1     Charleroi                      KSV Cercle Brugge
+      RSC Anderlecht                 goes through without playing
+    qf (2039-01-12), 5 ties
+      RFC Seraing                    0-0     Oud-Heverlee Leuven            RFC Seraing (penalties)
+      RSC Anderlecht Futures         0-0     RAAL La Louvière               RAAL La Louvière (penalties)
+      KSV Cercle Brugge              0-1     FCV Dender EH                  FCV Dender EH
+      R Antwerp FC                   3-3     KVC Westerlo                   KVC Westerlo (penalties)
+      RSC Anderlecht                 goes through without playing
+    sf (2039-02-02), 3 ties
+      KVC Westerlo                   1-2     FCV Dender EH                  FCV Dender EH
+      RAAL La Louvière               2-1     RFC Seraing                    RAAL La Louvière
+      RSC Anderlecht                 goes through without playing
+    f (2039-04-26), 2 ties
+      RAAL La Louvière               3-1     FCV Dender EH                  RAAL La Louvière
+      RSC Anderlecht                 goes through without playing
+
+who moved, and what moved them
+  Yellow Red KV Mechelen: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  K Sint-Truidense VV: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SK Lierse: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  FC Flénu: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  RFC Liège: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  Beerschot: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  SK Beveren: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  [db] K Sint-Truidense VV: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RFC Liège: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] SK Lierse: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] Yellow Red KV Mechelen: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] FC Flénu: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] Beerschot: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] Royal Francs Borains: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] SK Beveren: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 14, played to 2040-08-11 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Yellow Red KV Mechelen          1  1  0  0   3   1   2    3
+    2. Sporting Hasselt                1  1  0  0   2   0   2    3
+    3. Club Brugge KV                  1  1  0  0   2   1   1    3
+    4. KSV Cercle Brugge               1  1  0  0   1   0   1    3
+    5. Oud-Heverlee Leuven             1  1  0  0   1   0   1    3
+    6. KAS Eupen                       1  0  1  0   3   3   0    1
+    7. RSC Anderlecht Futures          1  0  1  0   3   3   0    1
+    8. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+    9. Union SG                        1  0  1  0   1   1   0    1
+   10. FCV Dender EH                   1  0  1  0   0   0   0    1
+   11. Patro Eisden                    1  0  1  0   0   0   0    1
+   12. R Excelsior Virton              1  0  1  0   0   0   0    1
+   13. R Standard de Liège             1  0  1  0   0   0   0    1
+   14. KV Kortrijk                     1  0  0  1   1   2  -1    0
+   15. R Antwerp FC                    1  0  0  1   0   1  -1    0
+   16. RAAL La Louvière                1  0  0  1   0   1  -1    0
+   17. KAA Gent                        1  0  0  1   1   3  -2    0
+   18. K Racing Club Genk              1  0  0  1   0   2  -2    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. SV Zulte Waregem                1  1  0  0   4   0   4    3
+    2. RSC Anderlecht                  1  1  0  0   3   0   3    3
+    3. Royal Francs Borains            1  1  0  0   2   0   2    3
+    4. KVK Tienen                      1  1  0  0   2   1   1    3
+    5. Charleroi                       1  0  1  0   1   1   0    1
+    6. KVC Westerlo                    1  0  1  0   1   1   0    1
+    7. Lommel SK                       1  0  1  0   1   1   0    1
+    8. SK Beveren                      1  0  1  0   1   1   0    1
+    9. SK Roeselare                    1  0  1  0   1   1   0    1
+   10. SL16 FC                         1  0  1  0   1   1   0    1
+   11. RFC Liège                       0  0  0  0   0   0   0    0
+   12. Beerschot                       1  0  0  1   1   2  -1    0
+   13. KSC Lokeren                     1  0  0  1   0   2  -2    0
+   14. RFC Seraing                     1  0  0  1   0   3  -3    0
+   15. SV Belisia Bilzen               1  0  0  1   0   4  -4    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. RWDM Brussels                   0  0  0  0   0   0   0    0
+    9. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+   10. Union SG B                      0  0  0  0   0   0   0    0
+   11. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   12. KVV Zelzate                     0  0  0  0   0   0   0    0
+   13. OH Leuven U23                   0  0  0  0   0   0   0    0
+   14. R Knokke FC                     0  0  0  0   0   0   0    0
+   15. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   16. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   17. SK Lierse                       0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2039-09-21), 32 ties
+      Royal FC Mandel United         0-2     SL16 FC                        SL16 FC
+      Racing Club Harelbeke          2-2     Cercle Sportif Onhaye          Cercle Sportif Onhaye (penalties)
+      Lommel SK                      0-0     RFC Seraing                    Lommel SK (penalties)
+      KV Kortrijk                    2-0     K Lyra-Lierse                  KV Kortrijk
+      Union SG B                     1-1     R Standard de Liège            R Standard de Liège (penalties)
+      Royal Francs Borains           1-1     Charleroi                      Charleroi (penalties)
+      Club NXT                       3-3     R Antwerp FC                   Club NXT (penalties)
+      Olympic Club Charleroi         1-1     RFC Liège                      RFC Liège (penalties)
+      Union SG                       5-0     R Knokke FC                    Union SG
+      Club Brugge KV                 3-2     RFC Meux                       Club Brugge KV
+      R Excelsior Virton             2-2     Patro Eisden                   R Excelsior Virton (penalties)
+      RSC Anderlecht Futures         4-0     Zébra Élites                   RSC Anderlecht Futures
+      K Racing Club Genk             3-1     Beerschot                      K Racing Club Genk
+      Yellow Red KV Mechelen         2-0     SK Beveren                     Yellow Red KV Mechelen
+      SK Roeselare                   0-1     KFC Houtvenne                  KFC Houtvenne
+      KFC Dessel Sport               4-0     KVC Westerlo                   KFC Dessel Sport
+      Union Rochefortoise FC         1-1     RU Tubize-Braine               RU Tubize-Braine (penalties)
+      SV Belisia Bilzen              2-1     Jong Genk                      SV Belisia Bilzen
+      FCV Dender EH                  1-3     RWDM Brussels                  RWDM Brussels
+      Jong KAA Gent                  1-1     Sporting Hasselt               Jong KAA Gent (penalties)
+      SV Zulte Waregem               0-2     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      OH Leuven U23                  4-2     SK Lierse                      OH Leuven U23
+      RAEC Mons                      2-0     RSC Habay-La-Neuve             RAEC Mons
+      KSC Lokeren                    1-0     KVK Tienen                     KSC Lokeren
+      KVV Thes Sport                 2-1     K Sint-Truidense VV            KVV Thes Sport
+      KVV Zelzate                    0-3     Hoogstraten VV                 Hoogstraten VV
+      Jong Cercle                    0-3     KAA Gent                       KAA Gent
+      KSK Heist                      4-1     FC Flénu                       KSK Heist
+      RAAL La Louvière               3-0     KFC Merelbeke                  RAAL La Louvière
+      RSC Anderlecht                 goes through without playing
+      KAS Eupen                      goes through without playing
+      KSV Cercle Brugge              goes through without playing
+    r32 (2039-10-26), 16 ties
+      KVV Thes Sport                 3-6     RSC Anderlecht Futures         RSC Anderlecht Futures
+      KV Kortrijk                    0-2     RAAL La Louvière               RAAL La Louvière
+      KSV Cercle Brugge              0-1     KSK Heist                      KSK Heist
+      Club NXT                       2-2     Oud-Heverlee Leuven            Club NXT (penalties)
+      Jong KAA Gent                  0-1     Charleroi                      Charleroi
+      KAA Gent                       3-0     RU Tubize-Braine               KAA Gent
+      R Standard de Liège            -1--1   RSC Anderlecht                 nobody
+      KFC Dessel Sport               3-2     Hoogstraten VV                 KFC Dessel Sport
+      R Excelsior Virton             2-0     RFC Liège                      R Excelsior Virton
+      K Racing Club Genk             1-0     KFC Houtvenne                  K Racing Club Genk
+      KSC Lokeren                    0-2     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      SV Belisia Bilzen              2-1     SL16 FC                        SV Belisia Bilzen
+      KAS Eupen                      5-2     Union SG                       KAS Eupen
+      RWDM Brussels                  1-0     Cercle Sportif Onhaye          RWDM Brussels
+      Club Brugge KV                 4-0     OH Leuven U23                  Club Brugge KV
+      Lommel SK                      1-1     RAEC Mons                      RAEC Mons (penalties)
+    r16 (2039-12-07), 9 ties
+      Club Brugge KV                 4-1     R Standard de Liège            Club Brugge KV
+      RWDM Brussels                  2-0     RAAL La Louvière               RWDM Brussels
+      KAA Gent                       1-2     Yellow Red KV Mechelen         Yellow Red KV Mechelen
+      SV Belisia Bilzen              4-2     RAEC Mons                      SV Belisia Bilzen
+      R Excelsior Virton             1-0     Charleroi                      R Excelsior Virton
+      KAS Eupen                      4-1     Club NXT                       KAS Eupen
+      KSK Heist                      1-2     KFC Dessel Sport               KFC Dessel Sport
+      K Racing Club Genk             0-4     RSC Anderlecht Futures         RSC Anderlecht Futures
+      RSC Anderlecht                 goes through without playing
+    qf (2040-01-11), 5 ties
+      RWDM Brussels                  2-1     KFC Dessel Sport               RWDM Brussels
+      RSC Anderlecht Futures         3-1     Club Brugge KV                 RSC Anderlecht Futures
+      KAS Eupen                      2-1     SV Belisia Bilzen              KAS Eupen
+      Yellow Red KV Mechelen         2-2     R Excelsior Virton             R Excelsior Virton (penalties)
+      RSC Anderlecht                 goes through without playing
+    sf (2040-02-01), 3 ties
+      R Excelsior Virton             5-1     RSC Anderlecht Futures         RSC Anderlecht Futures (penalties)
+      KAS Eupen                      2-1     RWDM Brussels                  KAS Eupen
+      RSC Anderlecht                 goes through without playing
+    f (2040-04-25), 2 ties
+      KAS Eupen                      3-1     RSC Anderlecht Futures         KAS Eupen
+      RSC Anderlecht                 goes through without playing
+
+who moved, and what moved them
+  Charleroi: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  FC Flénu: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  KV Kortrijk: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  RFC Liège: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  SV Belisia Bilzen: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF (relegated)
+  Lommel SK: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  [db] Cercle Sportif Onhaye: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] FC Flénu: Belgian Challenger Pro League -> Belgian First National Division - ACFF
+  [db] KV Kortrijk: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Patro Eisden: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] RFC Liège: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] SV Belisia Bilzen: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] Charleroi: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] Lommel SK: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 11 clubs, the file says 12
+
+Belgian First National Division - VV: 17 clubs, the file says 16
+
+every league is the size its file says
+
+=== season 15, played to 2041-08-10 ===
+
+Jupiler Pro League (Jupiler Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. RAAL La Louvière                1  1  0  0   6   1   5    3
+    2. Oud-Heverlee Leuven             1  1  0  0   5   0   5    3
+    3. KAS Eupen                       1  1  0  0   5   1   4    3
+    4. Royal Francs Borains            1  1  0  0   4   2   2    3
+    5. KAA Gent                        1  1  0  0   2   0   2    3
+    6. Yellow Red KV Mechelen          1  1  0  0   2   0   2    3
+    7. Union SG                        1  1  0  0   3   2   1    3
+    8. K Sint-Truidense VV             1  0  1  0   1   1   0    1
+    9. KSV Cercle Brugge               1  0  1  0   1   1   0    1
+   10. R Standard de Liège             1  0  1  0   1   1   0    1
+   11. RSC Anderlecht Futures          1  0  1  0   1   1   0    1
+   12. R Antwerp FC                    1  0  0  1   2   3  -1    0
+   13. Club Brugge KV                  1  0  0  1   2   4  -2    0
+   14. R Excelsior Virton              1  0  0  1   0   2  -2    0
+   15. Sporting Hasselt                1  0  0  1   0   2  -2    0
+   16. RFC Liège                       1  0  0  1   1   5  -4    0
+   17. Patro Eisden                    1  0  0  1   1   6  -5    0
+   18. KV Kortrijk                     1  0  0  1   0   5  -5    0
+
+Belgian Challenger Pro League (Belgian Challenger Pro League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Lommel SK                       1  1  0  0   5   0   5    3
+    2. Beerschot                       1  1  0  0   3   1   2    3
+    3. RSC Anderlecht                  1  1  0  0   3   1   2    3
+    4. Charleroi                       1  1  0  0   2   0   2    3
+    5. KVC Westerlo                    1  1  0  0   2   1   1    3
+    6. SK Beveren                      1  1  0  0   2   1   1    3
+    7. KVK Tienen                      1  0  1  0   0   0   0    1
+    8. RWDM Brussels                   1  0  1  0   0   0   0    1
+    9. RFC Seraing                     0  0  0  0   0   0   0    0
+   10. KSC Lokeren                     1  0  0  1   1   2  -1    0
+   11. SL16 FC                         1  0  0  1   1   2  -1    0
+   12. FCV Dender EH                   1  0  0  1   1   3  -2    0
+   13. KVV Zelzate                     1  0  0  1   1   3  -2    0
+   14. SK Roeselare                    1  0  0  1   0   2  -2    0
+   15. K Racing Club Genk              1  0  0  1   0   5  -5    0
+
+Belgian First National Division - ACFF (Belgian First National Division - ACFF)
+
+  Regular phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Cercle Sportif Onhaye           0  0  0  0   0   0   0    0
+    2. FC Flénu                        0  0  0  0   0   0   0    0
+    3. Olympic Club Charleroi          0  0  0  0   0   0   0    0
+    4. RAEC Mons                       0  0  0  0   0   0   0    0
+    5. RFC Meux                        0  0  0  0   0   0   0    0
+    6. RSC Habay-La-Neuve              0  0  0  0   0   0   0    0
+    7. RU Tubize-Braine                0  0  0  0   0   0   0    0
+    8. Union Rochefortoise FC          0  0  0  0   0   0   0    0
+    9. Union SG B                      0  0  0  0   0   0   0    0
+   10. Zébra Élites                    0  0  0  0   0   0   0    0
+
+  Promotion group: nobody played it
+
+  Relegation group: nobody played it
+
+Belgian First National Division - VV (Belgian First National Division - VV)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Club NXT                        0  0  0  0   0   0   0    0
+    2. Hoogstraten VV                  0  0  0  0   0   0   0    0
+    3. Jong Cercle                     0  0  0  0   0   0   0    0
+    4. Jong Genk                       0  0  0  0   0   0   0    0
+    5. Jong KAA Gent                   0  0  0  0   0   0   0    0
+    6. K Lyra-Lierse                   0  0  0  0   0   0   0    0
+    7. KFC Dessel Sport                0  0  0  0   0   0   0    0
+    8. KFC Houtvenne                   0  0  0  0   0   0   0    0
+    9. KFC Merelbeke                   0  0  0  0   0   0   0    0
+   10. KSK Heist                       0  0  0  0   0   0   0    0
+   11. KVV Thes Sport                  0  0  0  0   0   0   0    0
+   12. OH Leuven U23                   0  0  0  0   0   0   0    0
+   13. R Knokke FC                     0  0  0  0   0   0   0    0
+   14. Racing Club Harelbeke           0  0  0  0   0   0   0    0
+   15. Royal FC Mandel United          0  0  0  0   0   0   0    0
+   16. SK Lierse                       0  0  0  0   0   0   0    0
+   17. SV Belisia Bilzen               0  0  0  0   0   0   0    0
+   18. SV Zulte Waregem                0  0  0  0   0   0   0    0
+
+  bel-cup
+    r64 (2040-09-19), 32 ties
+      R Knokke FC                    0-2     RU Tubize-Braine               RU Tubize-Braine
+      OH Leuven U23                  3-1     Union SG B                     OH Leuven U23
+      Cercle Sportif Onhaye          0-0     Sporting Hasselt               Cercle Sportif Onhaye (penalties)
+      KVC Westerlo                   3-2     RSC Habay-La-Neuve             KVC Westerlo
+      Zébra Élites                   3-3     R Antwerp FC                   Zébra Élites (penalties)
+      Charleroi                      0-2     SK Roeselare                   SK Roeselare
+      SK Beveren                     1-2     K Sint-Truidense VV            K Sint-Truidense VV
+      FCV Dender EH                  1-1     Royal Francs Borains           Royal Francs Borains (penalties)
+      KSK Heist                      0-1     Royal FC Mandel United         Royal FC Mandel United
+      Club Brugge KV                 2-2     KVV Zelzate                    Club Brugge KV (penalties)
+      KFC Houtvenne                  3-2     RFC Meux                       KFC Houtvenne
+      RSC Anderlecht Futures         2-1     Hoogstraten VV                 RSC Anderlecht Futures
+      Oud-Heverlee Leuven            1-0     KVK Tienen                     Oud-Heverlee Leuven
+      K Lyra-Lierse                  6-0     Racing Club Harelbeke          K Lyra-Lierse
+      KFC Merelbeke                  1-2     R Standard de Liège            R Standard de Liège
+      K Racing Club Genk             3-3     KFC Dessel Sport               KFC Dessel Sport (penalties)
+      SV Belisia Bilzen              5-2     Club NXT                       SV Belisia Bilzen
+      RWDM Brussels                  1-1     RFC Liège                      RWDM Brussels (penalties)
+      Jong Genk                      2-4     R Excelsior Virton             R Excelsior Virton
+      Jong Cercle                    1-1     SK Lierse                      SK Lierse (penalties)
+      SV Zulte Waregem               0-3     KAA Gent                       KAA Gent
+      RFC Seraing                    0-0     Olympic Club Charleroi         RFC Seraing (penalties)
+      Union Rochefortoise FC         2-3     Patro Eisden                   Patro Eisden
+      Lommel SK                      2-0     SL16 FC                        Lommel SK
+      KVV Thes Sport                 1-6     KV Kortrijk                    KV Kortrijk
+      Union SG                       1-0     RAEC Mons                      Union SG
+      Jong KAA Gent                  2-2     Yellow Red KV Mechelen         Jong KAA Gent (penalties)
+      KSC Lokeren                    6-0     FC Flénu                       KSC Lokeren
+      RAAL La Louvière               1-2     Beerschot                      Beerschot
+      RSC Anderlecht                 goes through without playing
+      KAS Eupen                      goes through without playing
+      KSV Cercle Brugge              goes through without playing
+    r32 (2040-10-24), 16 ties
+      Royal FC Mandel United         1-2     KVC Westerlo                   KVC Westerlo
+      K Lyra-Lierse                  4-4     Club Brugge KV                 Club Brugge KV (penalties)
+      KSV Cercle Brugge              3-1     Beerschot                      KSV Cercle Brugge
+      OH Leuven U23                  0-4     KAA Gent                       KAA Gent
+      Cercle Sportif Onhaye          1-2     RFC Seraing                    RFC Seraing
+      KFC Dessel Sport               1-3     SK Lierse                      SK Lierse
+      K Sint-Truidense VV            -1--1   RSC Anderlecht                 nobody
+      KFC Houtvenne                  2-3     Royal Francs Borains           Royal Francs Borains
+      RSC Anderlecht Futures         1-2     Zébra Élites                   Zébra Élites
+      Oud-Heverlee Leuven            4-1     R Excelsior Virton             Oud-Heverlee Leuven
+      Union SG                       2-1     RWDM Brussels                  Union SG
+      R Standard de Liège            5-3     SK Roeselare                   R Standard de Liège
+      KAS Eupen                      3-0     KSC Lokeren                    KAS Eupen
+      Patro Eisden                   3-1     Jong KAA Gent                  Patro Eisden
+      KV Kortrijk                    1-2     Lommel SK                      Lommel SK
+      RU Tubize-Braine               2-0     SV Belisia Bilzen              RU Tubize-Braine
+    r16 (2040-12-05), 9 ties
+      KAA Gent                       0-1     Lommel SK                      Lommel SK
+      SK Lierse                      2-3     Oud-Heverlee Leuven            Oud-Heverlee Leuven
+      Club Brugge KV                 3-0     K Sint-Truidense VV            Club Brugge KV
+      Union SG                       2-2     Royal Francs Borains           Union SG (penalties)
+      R Standard de Liège            5-0     Zébra Élites                   R Standard de Liège
+      KAS Eupen                      0-0     RU Tubize-Braine               KAS Eupen (penalties)
+      RFC Seraing                    0-1     KVC Westerlo                   KVC Westerlo
+      KSV Cercle Brugge              4-0     Patro Eisden                   KSV Cercle Brugge
+      RSC Anderlecht                 goes through without playing
+    qf (2041-01-15), 5 ties
+      Lommel SK                      1-0     Oud-Heverlee Leuven            Lommel SK
+      KVC Westerlo                   2-1     KSV Cercle Brugge              KVC Westerlo
+      KAS Eupen                      0-0     Union SG                       Union SG (penalties)
+      R Standard de Liège            0-2     Club Brugge KV                 Club Brugge KV
+      RSC Anderlecht                 goes through without playing
+    sf (2041-02-05), 3 ties
+      KVC Westerlo                   1-0     Union SG                       KVC Westerlo
+      Club Brugge KV                 2-1     Lommel SK                      Club Brugge KV
+      RSC Anderlecht                 goes through without playing
+    f (2041-04-24), 2 ties
+      Club Brugge KV                 1-1     KVC Westerlo                   KVC Westerlo (extra time)
+      RSC Anderlecht                 goes through without playing
+
+who moved, and what moved them
+  K Racing Club Genk: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  SV Zulte Waregem: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  FCV Dender EH: Jupiler Pro League -> Belgian Challenger Pro League (relegated)
+  KVV Zelzate: Belgian First National Division - VV -> Belgian Challenger Pro League (promoted)
+  RFC Liège: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  RWDM Brussels: Belgian First National Division - ACFF -> Belgian Challenger Pro League (promoted)
+  Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League (promoted)
+  SV Belisia Bilzen: Belgian Challenger Pro League -> Belgian First National Division - VV (relegated)
+  [db] RFC Liège: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] Royal Francs Borains: Belgian Challenger Pro League -> Jupiler Pro League
+  [db] SV Belisia Bilzen: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] SV Zulte Waregem: Belgian Challenger Pro League -> Belgian First National Division - VV
+  [db] RWDM Brussels: Belgian First National Division - ACFF -> Belgian Challenger Pro League
+  [db] KVV Zelzate: Belgian First National Division - VV -> Belgian Challenger Pro League
+  [db] FCV Dender EH: Jupiler Pro League -> Belgian Challenger Pro League
+  [db] K Racing Club Genk: Jupiler Pro League -> Belgian Challenger Pro League
+
+Belgian First National Division - ACFF: 10 clubs, the file says 12
+
+Belgian First National Division - VV: 18 clubs, the file says 16
+
+every league is the size its file says

@@ -1,0 +1,89 @@
+{
+  "country": 44,
+  "name": "Algeria",
+  "researched": "2026-10-27",
+  "notes": [
+    "Algerian League 1 (Ligue Professionnelle 1): 16 clubs, the size in every season since 2021-22. The database's 16 clubs are exactly the 2026-27 line-up (Wikipedia's 2026-27 page and soccer365's 2026/2027 table). No changes, and every club has 16 or more players.",
+    "The database now has no Ligue 2 leagues for Algeria, so the earlier Ligue 2 research has been dropped from this file."
+  ],
+  "leagues": [
+    {
+      "league": "Algerian League 1",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_Ligue_Professionnelle_1",
+        "https://soccer365.ru/competitions/449/"
+      ],
+      "line_up": [
+        {
+          "club": "Amel Saad Olympic Chlef",
+          "db_id": 8917
+        },
+        {
+          "club": "CR Bélouizdad",
+          "db_id": 8614
+        },
+        {
+          "club": "CR Témouchent",
+          "db_id": 8927
+        },
+        {
+          "club": "CS Constantine",
+          "db_id": 8607
+        },
+        {
+          "club": "ES Ben Aknoun",
+          "db_id": 8208
+        },
+        {
+          "club": "ES Sétif",
+          "db_id": 8615
+        },
+        {
+          "club": "JS El Biar",
+          "db_id": 8956
+        },
+        {
+          "club": "JS Kabylie",
+          "db_id": 8608
+        },
+        {
+          "club": "JS Saoura",
+          "db_id": 7840
+        },
+        {
+          "club": "MB Rouissat",
+          "db_id": 8172
+        },
+        {
+          "club": "Mouloudia Club d'Alger",
+          "db_id": 8609
+        },
+        {
+          "club": "Mouloudia Club d'Oran",
+          "db_id": 8604
+        },
+        {
+          "club": "Olympique Akbou",
+          "db_id": 8486
+        },
+        {
+          "club": "USM Alger",
+          "db_id": 8616
+        },
+        {
+          "club": "USM Khenchela",
+          "db_id": 7842
+        },
+        {
+          "club": "Union Sportive de Biskra",
+          "db_id": 8921
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

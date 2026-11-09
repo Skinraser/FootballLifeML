@@ -1,0 +1,242 @@
+{
+  "country": 214,
+  "name": "Republic of Ireland",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-19"
+      },
+      {
+        "opens": "2027-06-19",
+        "closes": "2027-08-01"
+      }
+    ],
+    "verify": [
+      "the League of Ireland plays a calendar-year season (February to November); the 2027 season is modelled",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "rep-1",
+      "name": "Irish Premier Division",
+      "source": [
+        "Irish Premier Division"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-02-12",
+        "last": "2027-10-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rep-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs playing each other four times (36 rounds)",
+        "the bottom club goes down directly; the 9th plays the First Division play-off winner over two legs, modelled through the First Division's play-off 'against'",
+        "tiebreakers: the FAI uses goal difference, then goals scored; a title or European place level on all of them goes to a play-off",
+        "match dates are approximate (mid-February to the end of October)"
+      ]
+    },
+    {
+      "id": "rep-2",
+      "name": "Irish First Division",
+      "source": [
+        "Irish First Division"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2027-02-12",
+        "last": "2027-10-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rep-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "rep-1",
+          "places": [
+            2,
+            4
+          ],
+          "format": "semis2-final1",
+          "final": "2027-11-05",
+          "against": {
+            "league": "rep-1",
+            "place": 9
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the champion goes up directly; 2nd-5th play two-legged semi-finals (2v5, 3v4) and a one-off final, and that winner meets the Premier Division's 9th",
+        "APPROXIMATED: with the 'against' club taking one of the four slots, places 2-4 enter the bracket instead of 2-5; the bracket's final stands for the promotion/relegation play-off",
+        "the FAI National League (the new third tier) is not in the data, so nothing comes up from below",
+        "play-off dates are approximate (semi-finals late October, final early November)"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "rep-fai",
+      "name": "FAI Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-04-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Second round",
+          "date": "2027-06-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-08-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "rep-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rep-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real FAI Cup also takes intermediate and junior clubs through earlier rounds; only the 20 league clubs in the data enter, so the first round has byes",
+        "round dates are approximate; the final is at the Aviva Stadium in early November",
+        "ties are one match at the club drawn first, with a replay in reality; extra time then penalties is used here"
+      ]
+    },
+    {
+      "id": "rep-pres",
+      "name": "President's Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "rep-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "rep-fai"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "rep-1",
+        "place": 2
+      },
+      "verify": [
+        "the league champion hosts the FAI Cup holder a week before the season starts; the date is approximate",
+        "if one club won both, the league runner-up takes the second place"
+      ]
+    }
+  ],
+  "excluded": []
+}

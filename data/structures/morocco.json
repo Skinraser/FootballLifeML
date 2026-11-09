@@ -1,0 +1,202 @@
+{
+  "country": 76,
+  "name": "Morocco",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "the LNFP kept both divisions at 16 clubs for 2026/27 after the 20-club plan was dropped",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mor-1",
+      "name": "Moroccan Premier Division",
+      "source": [
+        "Moroccan Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "mor-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Botola Pro 1: the bottom two go down and the 14th plays off against Botola Pro 2's 3rd; the play-off is written on mor-2",
+        "tiebreaker order is approximate",
+        "match dates are approximate"
+      ]
+    },
+    {
+      "id": "mor-2",
+      "name": "Moroccan First Division",
+      "source": [
+        "Moroccan First Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-18",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "mor-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "mor-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-13",
+          "against": {
+            "league": "mor-1",
+            "place": 14
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "two go up directly and the 3rd meets Botola Pro 1's 14th home and away for the last place",
+        "relegation to the amateur divisions is outside the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "mor-ct",
+      "name": "Coupe du Trône",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-12-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-02-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-31",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "mor-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "mor-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Coupe du Trône starts with the amateur rounds, which aren't in the data; the 32 professional clubs enter at the round of 32",
+        "round dates are approximate; the cup often runs on past the league and the final is played in front of the King"
+      ]
+    }
+  ]
+}

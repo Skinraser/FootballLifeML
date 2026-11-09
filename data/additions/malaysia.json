@@ -1,0 +1,78 @@
+{
+  "country": 21,
+  "name": "Malaysia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Super League 2026/27: 12 clubs. Size decision: the league had 12 clubs 2018-2022, 14 in 2023 and 13 in 2024/25 and 2025/26. For 2026/27 the MFL announced in July 2026 that the league would have 12 clubs (RTM, Utusan), after Kelantan The Real Warriors and PDRM were ejected/withdrew over licensing; KRW took the 12th place ahead of two other A1 applicants. Treated as an officially decided size of 12, so no fill-in. (Had 13 been the usual size, the fill-in would be Kedah FA, 3rd in the 2025/26 A1 Semi-Pro League behind the reserve sides JDT II and Selangor II, which can't go up; the database lacks Kedah FA.)",
+    "Promoted Kelantan Red Warrior (4th in A1 2025/26, first Super League season) is in the database; Immigration FC was rebranded Star City (database 'Imigresen FC'). The database already holds exactly this line-up; nothing leaves, nothing is missing.",
+    "Every club has 32 or more players in the database, so no squad top-ups.",
+    "Earlier research's A1 Semi-Professional League entry is dropped: the database has no second level for Malaysia."
+  ],
+  "leagues": [
+    {
+      "league": "Malaysian Super League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Malaysia_Super_League",
+        "https://soccer365.ru/competitions/651/",
+        "https://berita.rtm.gov.my/arena/senarai-berita-arena/senarai-artikel/liga-super-utamakan-kualiti-berbanding-jumlah-pasukan-bertanding/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Malaysia_A1_Semi-Pro_League"
+      ],
+      "line_up": [
+        {
+          "club": "DPMM",
+          "db_id": 10087
+        },
+        {
+          "club": "Imigresen FC",
+          "db_id": 9942
+        },
+        {
+          "club": "Johor Darul Ta'zim FC",
+          "db_id": 9147
+        },
+        {
+          "club": "Kelantan Red Warrior FC",
+          "db_id": 10295,
+          "from": "Malaysia A1 Semi-Pro League (promoted)"
+        },
+        {
+          "club": "Kuala Lumpur City FC",
+          "db_id": 9313
+        },
+        {
+          "club": "Kuching City FC",
+          "db_id": 9915
+        },
+        {
+          "club": "Melaka FC",
+          "db_id": 9314
+        },
+        {
+          "club": "Negeri Sembilan FC",
+          "db_id": 9315
+        },
+        {
+          "club": "Penang FC",
+          "db_id": 9244
+        },
+        {
+          "club": "Sabah FC",
+          "db_id": 9219
+        },
+        {
+          "club": "Selangor FC",
+          "db_id": 9160
+        },
+        {
+          "club": "Terengganu FC",
+          "db_id": 9316
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

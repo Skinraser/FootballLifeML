@@ -1,0 +1,58 @@
+{
+  "country": 42,
+  "name": "Turkmenistan",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year, started 4 April 2026). Line-up from soccer365.ru (competition 1294, 2026 table) and the Wikipedia 2026 Ýokary Liga page; they agree.",
+    "Turkmenistani Higher League: usual size 8 (2025: 8, 2026: 8, the same eight clubs both seasons per Wikipedia). The database already has exactly these 8 clubs, all with 31+ players, so nothing changes."
+  ],
+  "leagues": [
+    {
+      "league": "Turkmenistani Higher League",
+      "level": 1,
+      "real_clubs": 8,
+      "sources": [
+        "https://soccer365.ru/competitions/1294/",
+        "https://en.wikipedia.org/wiki/2026_%C3%9Dokary_Liga",
+        "https://en.wikipedia.org/wiki/2025_%C3%9Dokary_Liga"
+      ],
+      "line_up": [
+        {
+          "club": "Altyn Asyr FK Aşgabat",
+          "db_id": 10125
+        },
+        {
+          "club": "Aşgabat FK",
+          "db_id": 10122
+        },
+        {
+          "club": "FK Ahal Änew",
+          "db_id": 10014
+        },
+        {
+          "club": "FK Arkadag",
+          "db_id": 9720
+        },
+        {
+          "club": "Köpetdag Aşgabat FK",
+          "db_id": 9999
+        },
+        {
+          "club": "Merw FK Mary",
+          "db_id": 10008
+        },
+        {
+          "club": "Nebitçi Balkanabat",
+          "db_id": 10005
+        },
+        {
+          "club": "Şagadam FK Türkmenbaşy",
+          "db_id": 10015
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+{
+ "country": 312,
+ "name": "South Sudan",
+ "researched": "2026-10-26",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad pages give only the player's current age, so birth dates are a year computed as 2026 minus that age (about one in five may be a year late). Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "2026/27 South Sudan Premier League (14 clubs, GSA standings): missing from the database are Munuki SCSC, Salam FC Aweil and Super Star FC. GSA and Soccerway have no squads for them, so they are not added.",
+  "Bentiu City SC and Lion Hunters FC were relegated after 2025/26; left in place.",
+  "Wajuma FC, Koryom FC and Olympic FC Renk have fewer than 16 players but no current squad was found.",
+  "Level 2 (South Sudan National League) is not in the database: skipped."
+ ],
+ "leagues": [
+  {
+   "league": "South Sudanese Premier Division",
+   "level": 1,
+   "real_clubs": 14,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2025%E2%80%9326_South_Sudan_Premier_League",
+    "https://globalsportsarchive.com/en/soccer/team/salam-fc-aweil/65433/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": [
+    {
+     "club": "Al-Ghazala SC Wau",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/al-ghazala-sc/13656/squad"
+     ],
+     "players": [
+      {
+       "name": "Butrus Peter Unango",
+       "birth_date": "1991",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/butrus-peter-unango/86316/"
+       ]
+      },
+      {
+       "name": "Salva David Thomas",
+       "birth_date": "1989",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/salva-david-thomas/109200/"
+       ]
+      },
+      {
+       "name": "Ajang Mabior Madut",
+       "birth_date": "1993",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ajang-mabior-madut/86315/"
+       ]
+      },
+      {
+       "name": "Khalifa Mohamed Ali",
+       "birth_date": "1991",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/khalifa-mohamed-ali/86321/"
+       ]
+      },
+      {
+       "name": "Morwan Anwar Alrayah",
+       "birth_date": "1991",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/morwan-anwar-alrayah/86323/"
+       ]
+      },
+      {
+       "name": "William Buk Deng",
+       "birth_date": "1990",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/william-buk-deng/86324/"
+       ]
+      },
+      {
+       "name": "Charles Santiona Daniel",
+       "birth_date": "1986",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/charles-santiona-daniel/109198/"
+       ]
+      },
+      {
+       "name": "Peter Aiman Karbino",
+       "birth_date": "1984",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/peter-aiman-karbino/86331/"
+       ]
+      },
+      {
+       "name": "George Francis Borobumoyo",
+       "birth_date": "1984",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/george-francis-borobumoyo/86330/"
+       ]
+      },
+      {
+       "name": "Farouk Tajeldin Mohamed",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/farouk-tajeldin-mohamed/86329/"
+       ]
+      },
+      {
+       "name": "Emmanuel Alfaya Mayom",
+       "birth_date": "1995",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-alfaya-mayom/86328/"
+       ]
+      },
+      {
+       "name": "Al Zubeir Mohammed Abakar",
+       "birth_date": "1999",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/al-zubeir-mohammed-abakar/109197/"
+       ]
+      },
+      {
+       "name": "Andile Rabeh Nasir",
+       "birth_date": "1993",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/andile-rabeh-nasir/86326/"
+       ]
+      },
+      {
+       "name": "Mariano Silvano Udo Achor",
+       "birth_date": "1985",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mariano-silvano-udo-achor/109199/"
+       ]
+      },
+      {
+       "name": "Akol Jiing Achir",
+       "birth_date": "1984",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/akol-jiing-achir/86325/"
+       ]
+      },
+      {
+       "name": "Chan Peter",
+       "birth_date": "1995",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/chan-peter/276088/"
+       ]
+      },
+      {
+       "name": "David Vincent",
+       "birth_date": "1998",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/david-vincent/8115024/"
+       ]
+      },
+      {
+       "name": "Thomas Tong",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/thomas-tong/86343/"
+       ]
+      },
+      {
+       "name": "Thiab Adim Angok",
+       "birth_date": "1993",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/thiab-adim-angok/86342/"
+       ]
+      },
+      {
+       "name": "Natali Michael Mour",
+       "birth_date": "1986",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/natali-michael-mour/86340/"
+       ]
+      },
+      {
+       "name": "Esameldin Izaldin Ali",
+       "birth_date": "1994",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/esameldin-izaldin-ali/86337/"
+       ]
+      },
+      {
+       "name": "Dhieu Gabriel Malith",
+       "birth_date": "1995",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dhieu-gabriel-malith/86336/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Atlabara FC Juba",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/atlabara-fc/11533/squad"
+     ],
+     "players": [
+      {
+       "name": "Penzi Jecko",
+       "birth_date": "1991",
+       "nationality": "Congo",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/penzi-jecko/106321/"
+       ]
+      },
+      {
+       "name": "Khamis Daniel",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/khamis-daniel/225983/"
+       ]
+      },
+      {
+       "name": "Richard Onen Karlo",
+       "birth_date": "1994",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/richard-onen-karlo/106322/"
+       ]
+      },
+      {
+       "name": "Alhaj Juma Jackson Ladu",
+       "birth_date": "1985",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/alhaj-juma-jackson-ladu/106323/"
+       ]
+      },
+      {
+       "name": "Washington John Kong",
+       "birth_date": "1995",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/washington-john-kong/106326/"
+       ]
+      },
+      {
+       "name": "Buay Lam Chan",
+       "birth_date": "2000",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/buay-lam-chan/341833/"
+       ]
+      },
+      {
+       "name": "Zakaria Scopas Woroh",
+       "birth_date": "1988",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/zakaria-scopas-woroh/66726/"
+       ]
+      },
+      {
+       "name": "Mutwakil Abdulkarim",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mutwakil-abdulkarim/87598/"
+       ]
+      },
+      {
+       "name": "Mustafa Salim Mustafa",
+       "birth_date": "1996",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mustafa-salim-mustafa/276087/"
+       ]
+      },
+      {
+       "name": "Kizito Thomas",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kizito-thomas/186331/"
+       ]
+      },
+      {
+       "name": "Sunday Morris Agoawi",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sunday-morris-agoawi/186328/"
+       ]
+      },
+      {
+       "name": "Hanni Abubakar Ramadan",
+       "birth_date": "1990",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/hanni-abubakar-ramadan/186327/"
+       ]
+      },
+      {
+       "name": "Peter Dusman",
+       "birth_date": "1994-01-24",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dusman-peter/106327/"
+       ]
+      },
+      {
+       "name": "Albino Daniel Molong",
+       "birth_date": "1985",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/albino-daniel-molong/186332/"
+       ]
+      },
+      {
+       "name": "Sebit Ajak",
+       "birth_date": "1987",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sebit-ajak/66731/"
+       ]
+      },
+      {
+       "name": "Thomas Batista",
+       "birth_date": "1983",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/thomas-batista/106332/"
+       ]
+      },
+      {
+       "name": "Moses Otto Okenyi",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moses-otto-okenyi/106330/"
+       ]
+      },
+      {
+       "name": "Fabiano Elias Ladu",
+       "birth_date": "1988",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fabiano-elias-ladu/87597/"
+       ]
+      },
+      {
+       "name": "Emmanuel Santo Ladu",
+       "birth_date": "1997",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-santo-ladu/186329/"
+       ]
+      },
+      {
+       "name": "Nelson Mandela",
+       "birth_date": "1997",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/nelson-mandela/106338/"
+       ]
+      },
+      {
+       "name": "Kogbour Dak Ading",
+       "birth_date": "1984",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kogbour-dak-ading/106337/"
+       ]
+      },
+      {
+       "name": "Boney Martin Wani",
+       "birth_date": "1987",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/boney-martin-wani/106335/"
+       ]
+      },
+      {
+       "name": "Madit Mayor",
+       "birth_date": "2001",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/madit-mayor/7956599/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Kator FC",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/kator-fc/34294/squad"
+     ],
+     "players": [
+      {
+       "name": "David Alfred",
+       "birth_date": "1990",
+       "nationality": "South Sudan",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/david-alfred/66722/"
+       ]
+      },
+      {
+       "name": "Dominic James",
+       "birth_date": "2003",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dominic-james/341814/"
+       ]
+      },
+      {
+       "name": "Bangasi Bakosoro",
+       "birth_date": "1996",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bangasi-bakosoro/7793769/"
+       ]
+      },
+      {
+       "name": "Hassan Wasswa Dazo",
+       "birth_date": "1993",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/hassan-wasswa-dazo/100955/"
+       ]
+      },
+      {
+       "name": "Abraham Sudier",
+       "birth_date": "1998",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abraham-sudier/235815/"
+       ]
+      },
+      {
+       "name": "Peter Sunday",
+       "birth_date": "1999",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/peter-sunday/276089/"
+       ]
+      },
+      {
+       "name": "Emmanuel Udu",
+       "birth_date": "2005",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-udu/588307/"
+       ]
+      },
+      {
+       "name": "Samuel Othok",
+       "birth_date": "2000",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samuel-othok/460544/"
+       ]
+      },
+      {
+       "name": "Jimmy Natali",
+       "birth_date": "1989",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jimmy-natali/80866/"
+       ]
+      },
+      {
+       "name": "David Mangar",
+       "birth_date": "1993",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/david-mangar/460543/"
+       ]
+      },
+      {
+       "name": "Philip Delfino",
+       "birth_date": "1989",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/philip-delfino/54524/"
+       ]
+      },
+      {
+       "name": "John Albino",
+       "birth_date": "1990",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/john-albino/119754/"
+       ]
+      },
+      {
+       "name": "Patrick Oleo",
+       "birth_date": "2008",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-oleo/7957738/"
+       ]
+      },
+      {
+       "name": "Marial Santos",
+       "birth_date": "2008",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marial-santos/8145592/"
+       ]
+      },
+      {
+       "name": "Makueth Wol",
+       "birth_date": "2000",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/makueth-wol/341839/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Malakia SC Juba",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/malakia-sscc/2949/squad"
+     ],
+     "players": [
+      {
+       "name": "Bul James",
+       "birth_date": "2005",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bul-james/552773/"
+       ]
+      },
+      {
+       "name": "Kenyi Shadrack",
+       "birth_date": "2004",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kenyi-shadrack/552784/"
+       ]
+      },
+      {
+       "name": "Kennedy Juma",
+       "birth_date": "2004",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kennedy-juma/552789/"
+       ]
+      },
+      {
+       "name": "Michael Taku",
+       "birth_date": "1998",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/michael-taku/341845/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Holy Family FC",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/holy-family-fc/65431/squad"
+     ],
+     "players": [
+      {
+       "name": "Peter Maker",
+       "birth_date": "1994",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/peter-maker/86332/"
+       ]
+      },
+      {
+       "name": "John Juluk",
+       "birth_date": "2005",
+       "nationality": "South Sudan",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/john-juluk/8043661/"
+       ]
+      }
+     ]
+    },
+    {
+     "club": "Al-Hilal FC Wau",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/al-hilal-fc-wau/38523/squad"
+     ],
+     "players": [
+      {
+       "name": "Yacoub Adam Yahya",
+       "birth_date": "1992",
+       "nationality": "South Sudan",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yacoub-adam-yahya/292518/"
+       ]
+      },
+      {
+       "name": "Mayen Buk Piol",
+       "birth_date": "1995",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mayen-buk-piol/292525/"
+       ]
+      },
+      {
+       "name": "Akot Akot",
+       "birth_date": "2003",
+       "nationality": "South Sudan",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/akot-akot/8017497/"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

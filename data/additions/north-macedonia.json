@@ -1,0 +1,704 @@
+{
+ "country": 221,
+ "name": "North Macedonia",
+ "researched": "2026-10-27",
+ "notes": [
+  "First League 2026-27: 10 clubs. The league had 12 clubs from 2020-21 to 2025-26 and was cut back to 10 for 2026-27 (5 clubs relegated, 3 promoted after 2025-26: a planned reduction, not a vacancy), so 10 is this format's size. Relegated: AP Brera, Pelister, Makedonija GjP, Rabotnički, Shkupi (all already in the database's Second League). Promoted: Bregalnica, Skopje, Shkëndija 77 (KF Shkëndija Haraçinë; database 'Shkëndija 77'). The database's 10 clubs are exactly this season's 10 (Wikipedia 2026-27, soccer365, macedonianfootball.com).",
+  "Second League 2026-27: one group of 14 (FFM fixtures page, soccer365, Wikipedia). 2022-23 to 2025-26 it was one group of 16; for 2026-27 it was cut to 14 in step with the First League (6 clubs relegated after 2025-26 and a play-off between 2nd- and 3rd-tier clubs for 'the final four places'), so 14 is this season's agreed size. I found no FFM decision document; the size comes from the relegation numbers and the official fixture list.",
+  "Second League leaving to the Third League (not in the database): Golemo Konjari, Kamenica Sasa (lost the play-off to Euromilk), Prespa Resen, Sloga 1934 Vinica, Vardar Negotino. Pobeda Valandovo (also relegated) is not in the database.",
+  "New clubs: FK Euromilk Gorno Lisiče (FFM: 'ФК ЕУРОМИЛК ГЛ', 3rd-tier North champions) and KF Kamjani (Kamenjane, 3rd-tier West champions), both via the 2026 play-offs. Squads are every player on the official FFM match sheets of their first 9 matches of 2026-27 (30 and 24 players). FFM writes names surname first; they are turned round here ('Jakup Berkaj' kept as written, Jakup looks like the given name).",
+  "APPROXIMATE: every Euromilk and Kamjani player has birth_date '2000' (no birth dates are published by FFM, macedonianfootball.com or soccer365 for these clubs) and nationality North Macedonia (FFM shows none; several are ethnic Albanians who may hold Albanian/Kosovar citizenship). Positions: GK for players who started in goal (first listed starter on the FFM sheets: Matej Andov, Filip Lazarevski; Resul Ramadani, Bujar Abazi); everyone else is CMF as a placeholder.",
+  "Sloga 1934 Vinica (15 players) leaves for the third level, so it gets no squad additions; every Second League line-up club has 19+ players."
+ ],
+ "leagues": [
+  {
+   "league": "North Macedonian First League",
+   "level": 1,
+   "real_clubs": 10,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_Macedonian_First_Football_League",
+    "https://soccer365.ru/competitions/648/",
+    "https://en.wikipedia.org/wiki/Macedonian_First_Football_League",
+    "https://en.wikipedia.org/wiki/2025–26_Macedonian_Second_Football_League"
+   ],
+   "line_up": [
+    {
+     "club": "Bashkimi 1947",
+     "db_id": 6526
+    },
+    {
+     "club": "FC Struga Trim-Lum",
+     "db_id": 4536
+    },
+    {
+     "club": "FK Bregalnica 2008 Štip",
+     "db_id": 6819,
+     "from": "North Macedonian Second League"
+    },
+    {
+     "club": "FK Sileks Kratovo",
+     "db_id": 536
+    },
+    {
+     "club": "FK Skopje",
+     "db_id": 815,
+     "from": "North Macedonian Second League"
+    },
+    {
+     "club": "FK Vardar Skopje",
+     "db_id": 537
+    },
+    {
+     "club": "KF Arsimi-1973 Čegrane",
+     "db_id": 4539
+    },
+    {
+     "club": "KF Shkëndija Tetovo",
+     "db_id": 967
+    },
+    {
+     "club": "Shkëndija 77",
+     "db_id": 6829,
+     "from": "North Macedonian Second League"
+    },
+    {
+     "club": "Tikveš",
+     "db_id": 816
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "North Macedonian Second League",
+   "level": 2,
+   "real_clubs": 14,
+   "sources": [
+    "https://www.ffm.mk/natprevaruvanje/vtora-mfl-26-27/",
+    "https://soccer365.ru/competitions/649/",
+    "https://en.wikipedia.org/wiki/2026–27_Macedonian_Second_Football_League",
+    "https://en.wikipedia.org/wiki/2025–26_Macedonian_Second_Football_League"
+   ],
+   "line_up": [
+    {
+     "club": "Detonit Plačkovica",
+     "db_id": 2776
+    },
+    {
+     "club": "FC Belasica Strumica",
+     "db_id": 966
+    },
+    {
+     "club": "FC Shkupi 1927",
+     "db_id": 4524,
+     "from": "North Macedonian First League"
+    },
+    {
+     "club": "FK AP Brera Strumica",
+     "db_id": 2883,
+     "from": "North Macedonian First League"
+    },
+    {
+     "club": "FK Kožuf Gevgelija",
+     "db_id": 5564
+    },
+    {
+     "club": "FK Novaci 2005",
+     "db_id": 5566
+    },
+    {
+     "club": "FK Pelister Bitola",
+     "db_id": 535,
+     "from": "North Macedonian First League"
+    },
+    {
+     "club": "FK Rabotnički Skopje",
+     "db_id": 559,
+     "from": "North Macedonian First League"
+    },
+    {
+     "club": "FK Teteks 1953 Tetovo",
+     "db_id": 5350
+    },
+    {
+     "club": "GFK Ohrid Lychnidos",
+     "db_id": 5427
+    },
+    {
+     "club": "GFK Osogovo Kočani",
+     "db_id": 813
+    },
+    {
+     "club": "Makedonija GjP",
+     "db_id": 487,
+     "from": "North Macedonian First League"
+    },
+    {
+     "club": "FK Euromilk Gorno Lisiče",
+     "db_id": null,
+     "from": "Third League North (play-off)"
+    },
+    {
+     "club": "KF Kamjani",
+     "db_id": null,
+     "from": "Third League West (play-off)"
+    }
+   ],
+   "leaving": [
+    {
+     "club": "FK Golemo Konjari",
+     "db_id": 2458,
+     "to_league": null,
+     "why": "16th in 2025-26, relegated to the Third League (not in the database)"
+    },
+    {
+     "club": "FK Kamenica Sasa",
+     "db_id": 814,
+     "to_league": null,
+     "why": "11th in 2025-26, lost the play-off to Euromilk, relegated to the Third League"
+    },
+    {
+     "club": "FK Prespa Resen",
+     "db_id": 5568,
+     "to_league": null,
+     "why": "13th in 2025-26, relegated to the Third League"
+    },
+    {
+     "club": "FK Sloga 1934 Vinica",
+     "db_id": 4541,
+     "to_league": null,
+     "why": "14th in 2025-26, relegated to the Third League"
+    },
+    {
+     "club": "GFK Vardar Negotino",
+     "db_id": 4525,
+     "to_league": null,
+     "why": "12th in 2025-26, relegated to the Third League"
+    }
+   ],
+   "missing_clubs": [
+    {
+     "name": "FK Euromilk Gorno Lisiče",
+     "short_name": "Gorno Lisiče",
+     "sources": [
+      "https://www.ffm.mk/natprevaruvanje/vtora-mfl-26-27/",
+      "https://macedonianfootball.com/team/gorno-lisiche/",
+      "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+     ],
+     "players": [
+      {
+       "name": "Matej Andov",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "GK",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Nikola Anchevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Antonio Mitrev",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Damjan Zengovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Dimitar Stojanovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Husein Demiri",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Jovica Radevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Stojan Poposki",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Filip Radevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Mihailo Mitrov",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Filip Damevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Marko Stojcheski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Filip Smiljkov",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Orhan Miftar",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Matej Janevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Admin Abdula",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Matej Gjorchevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Oliver Peev",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Jakup Berkaj",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Jane Cvetkov",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Andrej Janevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Tarik Rizvanovikj",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936970"
+       ]
+      },
+      {
+       "name": "Ahmed Bakijov",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936981",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Stefan Kolovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936981"
+       ]
+      },
+      {
+       "name": "Filip Lazarevski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "GK",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936981"
+       ]
+      },
+      {
+       "name": "Igor Trpkovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936981"
+       ]
+      },
+      {
+       "name": "Hristijan Markovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936994"
+       ]
+      },
+      {
+       "name": "Tomche Pavlovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936994",
+        "https://en.wikipedia.org/wiki/FK_Gorno_Lisiče"
+       ]
+      },
+      {
+       "name": "Aleksandar Spasovski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11937000"
+       ]
+      },
+      {
+       "name": "Fisnik Ismani",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11937015"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "KF Kamjani",
+     "short_name": "Kamjani",
+     "sources": [
+      "https://www.ffm.mk/natprevaruvanje/vtora-mfl-26-27/",
+      "https://macedonianfootball.com/team/kamjani/",
+      "https://en.wikipedia.org/wiki/KF_Kamjani"
+     ],
+     "players": [
+      {
+       "name": "Resul Ramadani",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "GK",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Almir Redjepi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Arsim Ljamalari",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Gerti Arifi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Huzri Djemaili",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Besart Redjepi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Arbin Kurti",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Albion Muslii",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Ljupcho Trpeski",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Amin Shakjiri",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Enis Dervishi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Armend Ademi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Fisnik Ljamalari",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Daut Dauti",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Ardin Nuredini",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Blend Djemaili",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Bujar Abazi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "GK",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Indrit Sakjipi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Ardi Aljija",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Altin Nuredini",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936969"
+       ]
+      },
+      {
+       "name": "Vebi Islami",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936976"
+       ]
+      },
+      {
+       "name": "Fikret Ljivareka",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936990"
+       ]
+      },
+      {
+       "name": "Bujar Iljazi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11936990"
+       ]
+      },
+      {
+       "name": "Besjan Halimi",
+       "birth_date": "2000",
+       "nationality": "North Macedonia",
+       "position": "CMF",
+       "sources": [
+        "https://www.ffm.mk/izvestaj/11937011"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": []
+  }
+ ]
+}

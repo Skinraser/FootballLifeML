@@ -1,0 +1,168 @@
+{
+  "country": 47,
+  "name": "Botswana",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (BFA registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bwa-1",
+      "name": "Botswanan Premier Division",
+      "source": [
+        "Botswanan Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Botswana Premier League: 16 clubs, double round-robin, August to May",
+        "in reality the bottom clubs go down to the Debswana First Division North and South; neither is in the data, so nobody is relegated",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bwa-fa",
+      "name": "FA Challenge Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "bwa-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real FA Challenge Cup also takes First Division and regional clubs; only the Premier Division is in the data, so its 16 clubs make up the round of 16",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "bwa-t8",
+      "name": "Mascom Top 8 Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-09-19",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-09-26"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2026-11-14",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-11-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "bwa-1",
+          "selection": "highest",
+          "count": 8
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the league cup for the previous season's top eight; modelled as the eight highest-placed clubs",
+        "quarter-finals and semi-finals are two-legged, the final a single match; dates approximate"
+      ]
+    }
+  ],
+  "excluded": [],
+  "verify": []
+}

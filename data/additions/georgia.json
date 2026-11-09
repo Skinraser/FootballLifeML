@@ -1,0 +1,1332 @@
+{
+  "country": 209,
+  "name": "Georgia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Georgia plays a calendar-year season; the 2026 season as it started is used.",
+    "Sizes: Erovnuli Liga 10 and Erovnuli Liga 2 10, the same in 2023-2026 (soccer365 season tables, Wikipedia). No short seasons, no fill-ins.",
+    "Georgian National League (Erovnuli Liga) 2026: the database's 10 clubs are exactly the real 10 (soccer365, Wikipedia). Nothing changes.",
+    "Georgian National League 2 (Erovnuli Liga 2) 2026 (soccer365 2026 table; erovnuliliga.ge club list): in - Aragvi Dusheti, Odishi 1919 Zugdidi, PK Gori and Shturmi Sartichala, promoted from Liga 3. Liga 3 was deleted from the database, so they are added as new clubs. Out to Liga 3 (no longer in the database): Dinamo-2 Tbilisi, Iberia 1999-2 Tbilisi, Lokomotivi Tbilisi, SK Gonio.",
+    "Squads of the four newcomers are the official 2026 squad lists on erovnuliliga.ge (Aragvi 28, Odishi 30, Gori 30, Shturmi 27). The league site gives position group and nationality but no birth dates; birth dates, detailed positions and heights come from the same-named player in the database (the 13:33 27 Oct snapshot, which still had these clubs, or a player now at another club or free, who will be recognised and moved), checked against soccer365 where it has them. Players of other clubs in the database now in these squads: Goga Pipia (from SK Gagra), Saba Sidamonidze (FC Van), Zviad Sikharulia and Nodar Kavtaradze (Merani Martvili), Giorgi Gabedava (Sioni), Robert Imerlishvili (SK Gonio), Luka Elbakidze (Kolkheti-1913), Saba Akhalkatsi (Samtredia), Nikoloz Ninidze (Gareji), Giga Bekadze (Meshakhte), Lekso Otinashvili (Dila Gori, likely on loan), Gaga Gazdeliani (SK Gonio), Levan Papava (Samgurali), Vasil Khositashvili and Nikoloz Kvelashvili (Lokomotivi Tbilisi), Ilia Katsiashvili (SK Gagra), Tornike Shekiladze (Kolkheti-1913).",
+    "Same-named matches that needed a choice: Giorgi Vekua - Aragvi's goalkeeper is the 2004-12-18 one; Shturmi's midfielder is taken as the 2001-11-21 free agent (the database also has a 1996 one at Gareji) - unconfirmed. Luka Sherozia (Gori) is the 2005-02-18 forward; Levan Nachkebia (Gori) the 2006-03-30 one. Names from the database used for the league site's Georgian transliterations: Ayatoulaye Akondo (Odishi 1919, listed as 'Aiatule Akondo'); Aleksa Batoš (Odishi 1919, listed as 'Aleksa Batosi'); Otari Kvernadze (Odishi 1919, listed as 'Otar Kvernadze'); Bakuri Jinjolava (Odishi 1919, listed as 'Bakur Jinjolava'); Amoa Bafuri (Gori, listed as 'Amoa Bapuri'); Lasha-Giorgi Gurgenidze (Shturmi, listed as 'Lasha Gurgenidze').",
+    "Approximate birth years (no date found; 2003 for Georgian players with appearances, 2006 for Georgian players without a 2026 appearance, 2002 for foreign players), position from the league site's group (defender CB, midfielder CMF, forward CF): Dima Kvaratskhelia (Aragvi) 2003; Jaba Alavidze (Aragvi) 2003; Ilchin Mekhtievi (Aragvi) 2003; Prins Antvi (Aragvi) 2002; Emre Sadikovi (Aragvi) 2003; Denis Amoako (Aragvi) 2002; Lasha Shautidze (Aragvi) 2006; Endi Opongi (Aragvi) 2002; Nii-Aia Mensa (Aragvi) 2002; Saba Kurasbediani (Aragvi) 2006; Luka Sulkhanishvili (Aragvi) 2003; Sherip Suleimani (Aragvi) 2002; Giorgi Tvildiani (Aragvi) 2006; Matei Vaisi (Odishi 1919) 2002; Mikheil Chkopoia (Odishi 1919) 2003; Giorgi Jaburia (Odishi 1919) 2006; Sergi Lebedevi (Odishi 1919) 2002; Nikoloz Chartia (Odishi 1919) 2006; Sandro Toloraia (Odishi 1919) 2006; Davit Dagargulia (Odishi 1919) 2006; Saba Chkadua (Odishi 1919) 2003; Giorgi Berdznishvili (Gori) 2006; Ucha Khubuluri (Gori) 2003; Giorgi Khachapuridze (Gori) 2003; Benjamin Hemondi (Gori) 2002; Shota Daneliani (Gori) 2006; Jepri Ovusu-Ansa (Gori) 2002; Augustus Agiabengi (Gori) 2002; Iiad Khalipa (Gori) 2002; Luka Arakelovi (Gori) 2003; Taopik Seidu (Gori) 2002; Gabriel Kakhishvili (Shturmi) 2006; Roman Kobakhidze (Shturmi) 2006; Davit Abukhbaia (Shturmi) 2006; Giorgi Kazishvili (Shturmi) 2006; Otar Otarashvili (Shturmi) 2006; Andria Khizanishvili (Shturmi) 2006. Foreign players' names are the league site's English spellings (transliterated from Georgian, e.g. 'Prins Antvi', 'Endi Opongi'), which may differ from the usual spelling."
+  ],
+  "leagues": [
+    {
+      "league": "Georgian National League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://soccer365.ru/competitions/585/",
+        "https://en.wikipedia.org/wiki/2026_Erovnuli_Liga",
+        "https://soccer365.ru/competitions/585/2025/"
+      ],
+      "line_up": [
+        {
+          "club": "Dila Gori",
+          "db_id": 7226
+        },
+        {
+          "club": "Dinamo Batumi",
+          "db_id": 7229
+        },
+        {
+          "club": "Dinamo Tbilisi",
+          "db_id": 7230
+        },
+        {
+          "club": "Iberia 1999 Tbilisi",
+          "db_id": 3011
+        },
+        {
+          "club": "Meshakhte Tkibuli",
+          "db_id": 6545
+        },
+        {
+          "club": "SK Gagra",
+          "db_id": 5464
+        },
+        {
+          "club": "SK Rustavi",
+          "db_id": 7144
+        },
+        {
+          "club": "Samgurali Tskhaltubo",
+          "db_id": 702
+        },
+        {
+          "club": "Spaeri Tbilisi",
+          "db_id": 5503
+        },
+        {
+          "club": "Torpedo Kutaisi",
+          "db_id": 5487
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Georgian National League 2",
+      "level": 2,
+      "real_clubs": 10,
+      "sources": [
+        "https://soccer365.ru/competitions/584/",
+        "https://en.wikipedia.org/wiki/Erovnuli_Liga_2",
+        "https://soccer365.ru/competitions/584/2025/",
+        "https://soccer365.ru/competitions/584/2024/",
+        "https://soccer365.ru/competitions/584/2023/",
+        "https://en.wikipedia.org/wiki/2025_Liga_3_(Georgia)",
+        "http://erovnuliliga.ge/"
+      ],
+      "line_up": [
+        {
+          "club": "Gareji Sagarejo",
+          "db_id": 5486
+        },
+        {
+          "club": "Kolkheti-1913 Poti",
+          "db_id": 5497
+        },
+        {
+          "club": "Merani Martvili",
+          "db_id": 5485
+        },
+        {
+          "club": "SK Samtredia",
+          "db_id": 5465
+        },
+        {
+          "club": "SK Telavi",
+          "db_id": 5498
+        },
+        {
+          "club": "Sioni Bolnisi",
+          "db_id": 701
+        },
+        {
+          "club": "Aragvi Dusheti",
+          "db_id": null,
+          "from": "Georgian Liga 3 (no longer in the database)"
+        },
+        {
+          "club": "Odishi-1919 Zugdidi",
+          "db_id": null,
+          "from": "Georgian Liga 3 (no longer in the database)"
+        },
+        {
+          "club": "PK Gori",
+          "db_id": null,
+          "from": "Georgian Liga 3 (no longer in the database)"
+        },
+        {
+          "club": "Shturmi Sartichala",
+          "db_id": null,
+          "from": "Georgian Liga 3 (no longer in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Dinamo-2 Tbilisi",
+          "db_id": 5466,
+          "to_league": null,
+          "why": "relegated to Liga 3 after the 2025 season (Liga 3 is no longer in the database)"
+        },
+        {
+          "club": "Iberia 1999-2 Tbilisi",
+          "db_id": 3012,
+          "to_league": null,
+          "why": "relegated to Liga 3 after the 2025 season (Liga 3 is no longer in the database)"
+        },
+        {
+          "club": "Lokomotivi Tbilisi",
+          "db_id": 4571,
+          "to_league": null,
+          "why": "relegated to Liga 3 after the 2025 season (Liga 3 is no longer in the database)"
+        },
+        {
+          "club": "SK Gonio",
+          "db_id": 2725,
+          "to_league": null,
+          "why": "relegated to Liga 3 after the 2025 season (Liga 3 is no longer in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Aragvi Dusheti",
+          "short_name": "Aragvi",
+          "sources": [
+            "http://erovnuliliga.ge/en/club/aragvi/squad",
+            "https://soccer365.ru/competitions/584/"
+          ],
+          "players": [
+            {
+              "name": "Giorgi Vekua",
+              "birth_date": "2004-12-18",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad",
+                "https://soccer365.ru/clubs/16472/&tab=squads"
+              ]
+            },
+            {
+              "name": "Dima Kvaratskhelia",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Tornike Molashvili",
+              "birth_date": "2004-06-09",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Jaba Alavidze",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Luka Chokheli",
+              "birth_date": "2003-09-29",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 177,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Ilchin Mekhtievi",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Goga Pipia",
+              "birth_date": "2005-06-07",
+              "nationality": "Georgia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Prins Antvi",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Emre Sadikovi",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Levan Kobakhidze",
+              "birth_date": "2004-11-27",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Shakro Dvalishvili",
+              "birth_date": "2004-02-21",
+              "nationality": "Georgia",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Kutateladze",
+              "birth_date": "1999-02-27",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad",
+                "https://soccer365.ru/clubs/16472/&tab=squads"
+              ]
+            },
+            {
+              "name": "Irakli Javakhishvili",
+              "birth_date": "2000-03-07",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Irakli Zaridze",
+              "birth_date": "1999-03-01",
+              "nationality": "Georgia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad",
+                "https://soccer365.ru/clubs/16472/&tab=squads"
+              ]
+            },
+            {
+              "name": "Denis Amoako",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Janelidze",
+              "birth_date": "1989-09-25",
+              "nationality": "Georgia",
+              "position": "AMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Tengiz Bregvadze",
+              "birth_date": "1995-03-15",
+              "nationality": "Georgia",
+              "position": "RWF",
+              "height": 174,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad",
+                "https://soccer365.ru/clubs/16472/&tab=squads"
+              ]
+            },
+            {
+              "name": "Lasha Shautidze",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Endi Opongi",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Nii-Aia Mensa",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Saba Kurasbediani",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Luka Sulkhanishvili",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Sherip Suleimani",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Baba Nuhu",
+              "birth_date": "2005-04-14",
+              "nationality": "Ghana",
+              "position": "RMF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Tvildiani",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Tornike Bzekalava",
+              "birth_date": "2002-05-19",
+              "nationality": "Georgia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Odikadze",
+              "birth_date": "2005-01-30",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Khintibidze",
+              "birth_date": "2006-02-01",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/aragvi/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Odishi-1919 Zugdidi",
+          "short_name": "Odishi 1919",
+          "sources": [
+            "http://erovnuliliga.ge/en/club/odishi-1919/squad",
+            "https://soccer365.ru/competitions/584/"
+          ],
+          "players": [
+            {
+              "name": "Matei Vaisi",
+              "birth_date": "2002",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Roman Chachua",
+              "birth_date": "1997",
+              "nationality": "Georgia",
+              "position": "RB",
+              "height": 182,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Saba Sidamonidze",
+              "birth_date": "2002-08-05",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Ayatoulaye Akondo",
+              "birth_date": "2000-11-07",
+              "nationality": "Togo",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Aleksa Batoš",
+              "birth_date": "2002-09-23",
+              "nationality": "Serbia",
+              "position": "DMF",
+              "height": 185,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Nika Kitia",
+              "birth_date": "2003-03-18",
+              "nationality": "Georgia",
+              "position": "LMF",
+              "height": 181,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Zviad Sikharulia",
+              "birth_date": "1992-08-01",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 173,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Gabedava",
+              "birth_date": "1989-10-03",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad",
+                "https://soccer365.ru/clubs/11007/&tab=squads"
+              ]
+            },
+            {
+              "name": "Nodar Kavtaradze",
+              "birth_date": "1993-01-02",
+              "nationality": "Georgia",
+              "position": "RMF",
+              "height": 168,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad",
+                "https://soccer365.ru/clubs/11007/&tab=squads"
+              ]
+            },
+            {
+              "name": "Mate Antia",
+              "birth_date": "2005-02-12",
+              "nationality": "Georgia",
+              "position": "AMF",
+              "height": 175,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Luka Koberidze",
+              "birth_date": "1994-09-09",
+              "nationality": "Georgia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad",
+                "https://soccer365.ru/clubs/11007/&tab=squads"
+              ]
+            },
+            {
+              "name": "Mikheil Chkopoia",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Akhaladze",
+              "birth_date": "1997-07-26",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Jaburia",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Otari Kvernadze",
+              "birth_date": "1993-09-10",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Levan Kutalia",
+              "birth_date": "1989-07-19",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad",
+                "https://soccer365.ru/clubs/11007/&tab=squads"
+              ]
+            },
+            {
+              "name": "Bakuri Jinjolava",
+              "birth_date": "2002-02-25",
+              "nationality": "Georgia",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Temur Gognadze",
+              "birth_date": "2004-04-25",
+              "nationality": "Georgia",
+              "position": "RB",
+              "height": 181,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Sergi Lebedevi",
+              "birth_date": "2002",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Matsi Dagargulia",
+              "birth_date": "2002",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Nikoloz Chartia",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Robert Imerlishvili",
+              "birth_date": "1993-07-24",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Davit Gabisonia",
+              "birth_date": "2005-06-10",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 187,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Mohamed Sila",
+              "birth_date": "2002-12-05",
+              "nationality": "Guinea-Bissau",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Luka Lezhava",
+              "birth_date": "2001-06-24",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 191,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Shmagi Bekauri",
+              "birth_date": "2006-01-26",
+              "nationality": "Georgia",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Sandro Toloraia",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Davit Dagargulia",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Saba Chkadua",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            },
+            {
+              "name": "Arvelod Khunjgurua",
+              "birth_date": "2000-02-12",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/odishi-1919/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PK Gori",
+          "short_name": "Gori",
+          "sources": [
+            "http://erovnuliliga.ge/en/club/gori/squad",
+            "https://soccer365.ru/competitions/584/"
+          ],
+          "players": [
+            {
+              "name": "Paolo Puladze",
+              "birth_date": "2003-12-02",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Luka Elbakidze",
+              "birth_date": "2004-03-16",
+              "nationality": "Georgia",
+              "position": "RB",
+              "height": 182,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Saba Akhalkatsi",
+              "birth_date": "2004-07-21",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Berdznishvili",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Gogi Mamulashvili",
+              "birth_date": "2001-09-15",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad",
+                "https://soccer365.ru/clubs/18752/&tab=squads"
+              ]
+            },
+            {
+              "name": "Ucha Khubuluri",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Nikoloz Ninidze",
+              "birth_date": "2005-05-05",
+              "nationality": "Georgia",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Erekle Tabatadze",
+              "birth_date": "2002-03-10",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad",
+                "https://soccer365.ru/clubs/18752/&tab=squads"
+              ]
+            },
+            {
+              "name": "Luka Sherozia",
+              "birth_date": "2005-02-18",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 185,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Alimbarashvili",
+              "birth_date": "2001-09-01",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Khachapuridze",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Erekle Guluashvili",
+              "birth_date": "1998-04-17",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad",
+                "https://soccer365.ru/clubs/18752/&tab=squads"
+              ]
+            },
+            {
+              "name": "Akaki Sirbiladze",
+              "birth_date": "1992",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Kurmashvili",
+              "birth_date": "1997-11-12",
+              "nationality": "Georgia",
+              "position": "RMF",
+              "height": 177,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Benjamin Hemondi",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Nika Okropiridze",
+              "birth_date": "1995-02-16",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Amoa Bafuri",
+              "birth_date": "2004-01-28",
+              "nationality": "Ghana",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Giga Bekadze",
+              "birth_date": "2004-07-12",
+              "nationality": "Georgia",
+              "position": "RWF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Levan Nachkebia",
+              "birth_date": "2006-03-30",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Shota Daneliani",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Guram Revazashvili",
+              "birth_date": "2000-08-07",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad",
+                "https://soccer365.ru/clubs/18752/&tab=squads"
+              ]
+            },
+            {
+              "name": "Jepri Ovusu-Ansa",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Vakhtang Bochorishvili",
+              "birth_date": "2001-08-21",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Lekso Otinashvili",
+              "birth_date": "2008-10-21",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Augustus Agiabengi",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Iiad Khalipa",
+              "birth_date": "2002",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Gaga Gazdeliani",
+              "birth_date": "1997-10-13",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Luka Arakelovi",
+              "birth_date": "2003",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            },
+            {
+              "name": "Archil Koberidze",
+              "birth_date": "2001-02-17",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad",
+                "https://soccer365.ru/clubs/18752/&tab=squads"
+              ]
+            },
+            {
+              "name": "Taopik Seidu",
+              "birth_date": "2002",
+              "nationality": "Benin",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/gori/squad"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shturmi Sartichala",
+          "short_name": "Shturmi",
+          "sources": [
+            "http://erovnuliliga.ge/en/club/shturmi/squad",
+            "https://soccer365.ru/competitions/584/"
+          ],
+          "players": [
+            {
+              "name": "Lasha-Giorgi Gurgenidze",
+              "birth_date": "1999-02-25",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Zurab Lataria",
+              "birth_date": "2002-05-18",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 181,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Khmaladze",
+              "birth_date": "2002-12-28",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Lasha Butskhrikidze",
+              "birth_date": "2004-05-11",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Giorgi Omarashvili",
+              "birth_date": "2002-02-10",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Levan Papava",
+              "birth_date": "1993-11-02",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 185,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Bachana Mosashvili",
+              "birth_date": "1996-05-22",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Luka Berozashvili",
+              "birth_date": "2002-01-09",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 191,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Vasil Khositashvili",
+              "birth_date": "1996-05-11",
+              "nationality": "Georgia",
+              "position": "RB",
+              "height": 177,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Vekua",
+              "birth_date": "2001-11-21",
+              "nationality": "Georgia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Ilia Katsiashvili",
+              "birth_date": "2007-04-19",
+              "nationality": "Georgia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Luka Bubuteishvili",
+              "birth_date": "2006-02-12",
+              "nationality": "Georgia",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Irakli Lekvtadze",
+              "birth_date": "1991-08-30",
+              "nationality": "Georgia",
+              "position": "LMF",
+              "height": 176,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Nikoloz Talakhadze",
+              "birth_date": "2002-08-23",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 168,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Luka Kemoklidze",
+              "birth_date": "2003-07-04",
+              "nationality": "Georgia",
+              "position": "RB",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Mamia Tabeshadze",
+              "birth_date": "1998-08-12",
+              "nationality": "Georgia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Nikoloz Kvelashvili",
+              "birth_date": "2005-01-15",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 171,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Zurab Sekhniashvili",
+              "birth_date": "1996-06-24",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad",
+                "https://soccer365.ru/clubs/26455/&tab=squads"
+              ]
+            },
+            {
+              "name": "Tornike Shekiladze",
+              "birth_date": "2000-09-01",
+              "nationality": "Georgia",
+              "position": "LB",
+              "height": 181,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Duta Kardava",
+              "birth_date": "2004-02-13",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Gabriel Kakhishvili",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Roman Kobakhidze",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Davit Abukhbaia",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Giorgi Kazishvili",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Otar Otarashvili",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Andria Khizanishvili",
+              "birth_date": "2006",
+              "nationality": "Georgia",
+              "position": "CMF",
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            },
+            {
+              "name": "Luka Nozadze",
+              "birth_date": "1996-12-25",
+              "nationality": "Georgia",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "http://erovnuliliga.ge/en/club/shturmi/squad"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

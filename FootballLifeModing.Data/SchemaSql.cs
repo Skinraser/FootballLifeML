@@ -1,0 +1,550 @@
+using FootballLifeModing.Domain.Schema;
+
+namespace FootballLifeModing.Data;
+
+/// <summary>The tables, generated from <see cref="Schemas"/> so a field is declared once (they are always the latest version's).</summary>
+static class SchemaSql
+{
+    public static IEnumerable<string> Version1()
+    {
+        foreach (var s in Schemas.All)
+        {
+            var cols = s.Fields.Select(Column).ToList();
+            // kept up to date by the importer and WorldDb.Update (see Domain.Schema.PlayerLevel)
+            if (s == Schemas.Player) cols.Add("level INTEGER NOT NULL DEFAULT 0");
+            // set by the career when it makes a country a side of its own (Engine.CareerGame.Nations)
+            if (s == Schemas.Club) cols.Add("kind INTEGER NOT NULL DEFAULT 0");
+            yield return $"CREATE TABLE {s.Table} (id INTEGER PRIMARY KEY, {string.Join(", ", cols)})";
+        }
+
+        yield return "CREATE INDEX player_club ON player (club_id)";
+        yield return "CREATE INDEX player_nation ON player (nation_id)";
+        yield return "CREATE INDEX player_level ON player (level DESC)";
+        yield return "CREATE INDEX club_competition ON club (competition_id)";
+        yield return "CREATE INDEX club_nation ON club (nation_id)";
+        yield return "CREATE INDEX club_parent ON club (parent_club_id)";
+        yield return "CREATE INDEX competition_nation ON competition (nation_id)";
+        yield return "CREATE UNIQUE INDEX nation_game ON nation (game_id)";
+
+        // where each record came from, so a later import of the same source finds it again
+        yield return """
+            CREATE TABLE source_link (entity TEXT NOT NULL, entity_id INTEGER NOT NULL, source TEXT NOT NULL,
+                                      source_id TEXT NOT NULL, PRIMARY KEY (entity, source, source_id))
+            """;
+        yield return "CREATE INDEX source_link_entity ON source_link (entity, entity_id)";
+
+        yield return """
+            CREATE TABLE edit_log (id INTEGER PRIMARY KEY, at TEXT NOT NULL, origin TEXT NOT NULL, entity TEXT NOT NULL,
+                                   entity_id INTEGER NOT NULL, field TEXT NOT NULL, old_value TEXT, new_value TEXT,
+                                   undone INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX edit_log_entity ON edit_log (entity, entity_id)";
+
+        foreach (var sql in Additions()) yield return sql;
+
+        foreach (var sql in Career()) yield return sql;
+
+        yield return """
+            CREATE TABLE import_issue (id INTEGER PRIMARY KEY, source TEXT NOT NULL, kind TEXT NOT NULL,
+                                       entity TEXT NOT NULL, entity_id INTEGER, message TEXT NOT NULL)
+            """;
+    }
+
+    /// <summary>What was decided about each club or player found on the web (docs/additions.md).</summary>
+    public static IEnumerable<string> Additions()
+    {
+        yield return """
+            CREATE TABLE IF NOT EXISTS addition (source TEXT NOT NULL, item TEXT NOT NULL, decision TEXT NOT NULL, at TEXT NOT NULL,
+                                                 entity TEXT, entity_id INTEGER, PRIMARY KEY (source, item))
+            """;
+    }
+
+    /// <summary>
+    /// The career (docs/career-mode-plan.md): one row in career, and what the season engine
+    /// keeps. Clubs and players stay the world's own records; a transfer moves player.club_id.
+    /// </summary>
+    /// <summary>
+    /// The money columns career_club grew at schema 23 (docs/economy.md). They are added one by
+    /// one so a database made before then gains them without its rows being rebuilt; a fresh one
+    /// gets them the same way, straight after the table is created.
+    /// </summary>
+    public static readonly string[] ClubMoneyColumns =
+    [
+        // what the club is reckoned to earn this season, and what the ground holds
+        "stadium", "gate_match", "tv_income", "commercial_income",
+        // what it costs to run, a week: what the wages drag with them, and what the club carries
+        // whatever its wage bill is (the ground, the academy, the fees it is writing off)
+        "wage_bill", "running_cost", "operating_cost",
+        // the season so far
+        "in_gate", "in_tv", "in_commercial", "in_prize", "in_transfers",
+        "out_wages", "out_running", "out_transfers",
+    ];
+
+    public static IEnumerable<string> Career()
+    {
+        yield return """
+            CREATE TABLE IF NOT EXISTS career (id INTEGER PRIMARY KEY CHECK (id = 1), manager_name TEXT NOT NULL,
+                                               club_id INTEGER NOT NULL REFERENCES club(id), competition_id INTEGER NOT NULL REFERENCES competition(id),
+                                               season INTEGER NOT NULL, game_date TEXT NOT NULL, seed INTEGER NOT NULL,
+                                               board_confidence INTEGER NOT NULL, reputation INTEGER NOT NULL,
+                                               formation TEXT NOT NULL, started_at TEXT NOT NULL,
+                                               -- the day you left your last job, while you are between jobs;
+                                               -- null while you are in one. club_id goes on naming the club you
+                                               -- were last at, so every screen still has something to show.
+                                               unemployed_since TEXT,
+                                               -- the country you manage, if you manage one: a club row of
+                                               -- kind 1. A national job is held beside a club one, not
+                                               -- instead of it (docs/manager-market.md).
+                                               nation_club_id INTEGER REFERENCES club(id))
+            """;
+        // every club's money, in euros (docs/economy.md). The income figures are what the club is
+        // reckoned to earn over a whole season; the in_/out_ ones are what it has actually taken
+        // and spent since the season began, and are cleared each 30 June into career_club_finance.
+        yield return $"""
+            CREATE TABLE IF NOT EXISTS career_club (club_id INTEGER PRIMARY KEY REFERENCES club(id), balance INTEGER NOT NULL,
+                                                    transfer_budget INTEGER NOT NULL, wage_budget INTEGER NOT NULL,
+                                                    {string.Join(",\n                                                    ", ClubMoneyColumns.Select(c => $"{c} INTEGER NOT NULL DEFAULT 0"))})
+            """;
+        // the staff of a club, and the staff to be had (docs/training-and-staff.md). Rows exist
+        // for the clubs the career has reached — yours above all — and for the free agents of the
+        // staff market; every other club's coaching is derived from its standing, so the world
+        // needs no rows at all.
+        yield return """
+            CREATE TABLE IF NOT EXISTS staff (id INTEGER PRIMARY KEY, name TEXT NOT NULL,
+                                              nation_id INTEGER REFERENCES nation(id),
+                                              role TEXT NOT NULL, quality INTEGER NOT NULL, wage INTEGER NOT NULL,
+                                              born INTEGER NOT NULL,
+                                              -- null for a man out of work, waiting to be hired
+                                              club_id INTEGER REFERENCES club(id), contract_ends TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS staff_club ON staff (club_id)";
+        yield return "CREATE INDEX IF NOT EXISTS staff_role ON staff (role)";
+        // how you work your squad: one row, beside the formation and the instructions
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_training (id INTEGER PRIMARY KEY CHECK (id = 1),
+                                                        emphasis TEXT NOT NULL DEFAULT 'balanced',
+                                                        intensity TEXT NOT NULL DEFAULT 'normal')
+            """;
+        // and what one player works on of his own, whatever the squad is doing
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_training (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                        focus TEXT NOT NULL)
+            """;
+        // a player out on loan (docs/loans.md). player.club_id is the club he plays for, so
+        // squads, fixtures and the match engine need to know nothing about loans at all; this
+        // row is what says who still owns him and when he goes back.
+        yield return """
+            CREATE TABLE IF NOT EXISTS loan (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                             owner_club_id INTEGER NOT NULL REFERENCES club(id),
+                                             club_id INTEGER NOT NULL REFERENCES club(id),
+                                             started TEXT NOT NULL, until TEXT NOT NULL,
+                                             -- what share of his wages the club he is at pays, as a percentage
+                                             wage_share INTEGER NOT NULL,
+                                             -- what he may be bought for when the loan ends, and whether it must be taken
+                                             option_fee INTEGER, obligation INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS loan_owner ON loan (owner_club_id)";
+        yield return "CREATE INDEX IF NOT EXISTS loan_club ON loan (club_id)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_club_finance (club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                            season INTEGER NOT NULL, gate INTEGER NOT NULL, tv INTEGER NOT NULL,
+                                                            commercial INTEGER NOT NULL, prize INTEGER NOT NULL,
+                                                            transfers_in INTEGER NOT NULL, wages INTEGER NOT NULL,
+                                                            running INTEGER NOT NULL, transfers_out INTEGER NOT NULL,
+                                                            balance INTEGER NOT NULL, PRIMARY KEY (club_id, season))
+            """;
+        yield return """
+            -- competition_id is the league; a cup tie or a European night has none and carries
+            -- its cup and the tie it belongs to instead
+            CREATE TABLE IF NOT EXISTS fixture (id INTEGER PRIMARY KEY, season INTEGER NOT NULL, competition_id INTEGER,
+                                                round INTEGER NOT NULL, date TEXT NOT NULL, home_club_id INTEGER NOT NULL,
+                                                away_club_id INTEGER NOT NULL, home_goals INTEGER, away_goals INTEGER, played_by TEXT,
+                                                phase TEXT, cup TEXT, cup_round TEXT, cup_tie_id INTEGER, leg INTEGER,
+                                                cont_match_id INTEGER,
+                                                -- a shoot-out, when the tie came to one (the goals are the score after extra time)
+                                                pens_home INTEGER, pens_away INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS fixture_date ON fixture (date)";
+        yield return "CREATE INDEX IF NOT EXISTS fixture_season_competition ON fixture (season, competition_id)";
+        // a club's matches in a season, both ends of them. Screens ask that question a lot — which
+        // groups a league's clubs play elsewhere, what a club has on — and without these they read
+        // every fixture of the season, which once the world is a few seasons old is 75,000 rows
+        yield return "CREATE INDEX IF NOT EXISTS fixture_season_home ON fixture (season, home_club_id)";
+        yield return "CREATE INDEX IF NOT EXISTS fixture_season_away ON fixture (season, away_club_id)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS fixture_goal (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                     minute INTEGER NOT NULL, club_id INTEGER NOT NULL, player_id INTEGER, assist_id INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS fixture_goal_fixture ON fixture_goal (fixture_id)";
+        yield return "CREATE TABLE IF NOT EXISTS career_lineup (slot INTEGER PRIMARY KEY, player_id INTEGER NOT NULL)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS message (id INTEGER PRIMARY KEY, date TEXT NOT NULL, kind TEXT NOT NULL, subject TEXT NOT NULL,
+                                                body TEXT NOT NULL, read INTEGER NOT NULL DEFAULT 0, link_kind TEXT, link_id INTEGER,
+                                                importance TEXT NOT NULL DEFAULT 'normal')
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS message_importance ON message (importance, read)";
+        yield return "CREATE TABLE IF NOT EXISTS shortlist (player_id INTEGER PRIMARY KEY, added TEXT NOT NULL)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
+                                                 from_club_id INTEGER, to_club_id INTEGER, fee INTEGER NOT NULL)
+            """;
+        // schema 5: each player's contract (one at a time; loans come later)
+        yield return """
+            CREATE TABLE IF NOT EXISTS contract (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                 club_id INTEGER NOT NULL REFERENCES club(id), wage INTEGER NOT NULL,
+                                                 starts TEXT NOT NULL, ends TEXT NOT NULL, release_clause INTEGER, status TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS contract_club ON contract (club_id)";
+        // the hidden side of a player: how good he can become, the part of a point he has grown
+        // but not yet shown, his level when the season began, and whether he has retired
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_growth (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                      potential INTEGER NOT NULL, fraction REAL NOT NULL DEFAULT 0,
+                                                      season_start_level INTEGER NOT NULL, retired INTEGER NOT NULL DEFAULT 0)
+            """;
+        // other clubs' bids for your players, waiting for your answer
+        yield return """
+            CREATE TABLE IF NOT EXISTS transfer_offer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
+                                                       buyer_club_id INTEGER NOT NULL, fee INTEGER NOT NULL, status TEXT NOT NULL,
+                                                       expires TEXT NOT NULL)
+            """;
+        // schema 6: how a player is today (the daily state, kept apart from the player)
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_state (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                     fitness REAL NOT NULL DEFAULT 100, form REAL NOT NULL DEFAULT 6.5,
+                                                     injury TEXT, injured_until TEXT, banned INTEGER NOT NULL DEFAULT 0,
+                                                     yellows INTEGER NOT NULL DEFAULT 0, morale REAL NOT NULL DEFAULT 65)
+            """;
+        // every player's part in every match: the same shape as the FL26 result file's players
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_match (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                     player_id INTEGER NOT NULL, club_id INTEGER NOT NULL, position INTEGER NOT NULL,
+                                                     started INTEGER NOT NULL, minute_on INTEGER NOT NULL, minute_off INTEGER NOT NULL,
+                                                     goals INTEGER NOT NULL, assists INTEGER NOT NULL, yellow INTEGER NOT NULL, red INTEGER NOT NULL,
+                                                     injured INTEGER NOT NULL, rating REAL, PRIMARY KEY (fixture_id, player_id))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS player_match_player ON player_match (player_id)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS match_event (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                    minute INTEGER NOT NULL, kind TEXT NOT NULL, club_id INTEGER NOT NULL,
+                                                    player_id INTEGER NOT NULL, other_id INTEGER)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS match_event_fixture ON match_event (fixture_id)";
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_award (season INTEGER NOT NULL, award TEXT NOT NULL, player_id INTEGER NOT NULL,
+                                                     club_id INTEGER, value TEXT, PRIMARY KEY (season, award, player_id))
+            """;
+        // the game link: which game player id stood for which of ours in the last export
+        yield return """
+            CREATE TABLE IF NOT EXISTS game_link_player (game_player_id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL,
+                                                         club_id INTEGER NOT NULL, fixture_id INTEGER NOT NULL)
+            """;
+        // how each finished season went for the manager
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_season (season INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, competition_id INTEGER NOT NULL,
+                                                      position INTEGER NOT NULL, points INTEGER NOT NULL, board_confidence INTEGER NOT NULL,
+                                                      -- what the board was told, written when your league settled
+                                                      summary TEXT,
+                                                      -- the day the career's own year closed, which is later: your league
+                                                      -- can be over while your cup run and your European nights are not
+                                                      closed_on TEXT)
+            """;
+        // schema 8: the manager's instructions, one row, next to the formation in career
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_tactics (id INTEGER PRIMARY KEY CHECK (id = 1), mentality INTEGER NOT NULL DEFAULT 2,
+                                                       pressing INTEGER NOT NULL DEFAULT 1, line INTEGER NOT NULL DEFAULT 1,
+                                                       tempo INTEGER NOT NULL DEFAULT 1, width INTEGER NOT NULL DEFAULT 1,
+                                                       passing INTEGER NOT NULL DEFAULT 1, counter INTEGER NOT NULL DEFAULT 0)
+            """;
+        // what the two sides did with the ball, for the match report
+        yield return """
+            CREATE TABLE IF NOT EXISTS match_stats (fixture_id INTEGER PRIMARY KEY REFERENCES fixture(id) ON DELETE CASCADE,
+                                                    home_possession REAL NOT NULL, home_shots INTEGER NOT NULL, away_shots INTEGER NOT NULL,
+                                                    home_on_target INTEGER NOT NULL, away_on_target INTEGER NOT NULL,
+                                                    home_corners INTEGER NOT NULL, away_corners INTEGER NOT NULL,
+                                                    home_fouls INTEGER NOT NULL, away_fouls INTEGER NOT NULL,
+                                                    home_xg REAL NOT NULL, away_xg REAL NOT NULL)
+            """;
+        // schema 9: how good each club of the world is this season, so the competitions the career
+        // doesn't play can be decided by a score alone, without reading their squads again each day
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_strength (club_id INTEGER PRIMARY KEY REFERENCES club(id),
+                                                        season INTEGER NOT NULL, strength REAL NOT NULL)
+            """;
+        // schema 10: the knockout cups of the world. Which clubs enter at which round is settled
+        // when the season starts; a round is drawn and played when its date comes round.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cup_entry (season INTEGER NOT NULL, cup TEXT NOT NULL, round TEXT NOT NULL,
+                                                         club_id INTEGER NOT NULL, PRIMARY KEY (season, cup, club_id))
+            """;
+        // away_club_id is null for a bye: the club goes through without playing
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cup_tie (id INTEGER PRIMARY KEY, season INTEGER NOT NULL, cup TEXT NOT NULL,
+                                                       round TEXT NOT NULL, round_no INTEGER NOT NULL, slot INTEGER NOT NULL,
+                                                       date TEXT NOT NULL, second_date TEXT,
+                                                       home_club_id INTEGER NOT NULL, away_club_id INTEGER,
+                                                       home_goals INTEGER, away_goals INTEGER,
+                                                       second_home_goals INTEGER, second_away_goals INTEGER,
+                                                       -- what extra time and the shoot-out added, where the tie went that far
+                                                       extra_home_goals INTEGER, extra_away_goals INTEGER,
+                                                       pens_home INTEGER, pens_away INTEGER,
+                                                       winner_club_id INTEGER, decided_by TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_cup_tie_date ON career_cup_tie (season, cup, round_no)";
+        // schema 11: what each season ended in, which is what the continental competitions draw
+        // their fields from: every league's final table, and who won each cup
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_league_final (season INTEGER NOT NULL, competition_id INTEGER NOT NULL,
+                                                            club_id INTEGER NOT NULL, position INTEGER NOT NULL,
+                                                            PRIMARY KEY (season, competition_id, club_id))
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cup_won (season INTEGER NOT NULL, cup TEXT NOT NULL, club_id INTEGER NOT NULL,
+                                                       PRIMARY KEY (season, cup))
+            """;
+        // The continental competitions. They are kept by edition — the calendar year their first
+        // stage falls in — not by career season, because a confederation's year is its own: UEFA's
+        // runs July to May, CONMEBOL's February to November.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_entry (edition INTEGER NOT NULL, competition TEXT NOT NULL, stage TEXT NOT NULL,
+                                                          club_id INTEGER NOT NULL, PRIMARY KEY (edition, competition, stage, club_id))
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_match (id INTEGER PRIMARY KEY, edition INTEGER NOT NULL, competition TEXT NOT NULL,
+                                                          stage TEXT NOT NULL, grp INTEGER NOT NULL DEFAULT 0,
+                                                          matchday INTEGER NOT NULL DEFAULT 0, tie INTEGER NOT NULL DEFAULT 0,
+                                                          leg INTEGER NOT NULL DEFAULT 1, date TEXT NOT NULL,
+                                                          home_club_id INTEGER NOT NULL, away_club_id INTEGER NOT NULL,
+                                                          home_goals INTEGER, away_goals INTEGER,
+                                                          extra_home_goals INTEGER, extra_away_goals INTEGER,
+                                                          pens_home INTEGER, pens_away INTEGER,
+                                                          winner_club_id INTEGER, decided_by TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_cont_match_date ON career_cont_match (date)";
+        yield return "CREATE INDEX IF NOT EXISTS career_cont_match_stage ON career_cont_match (edition, competition, stage)";
+        // a stage is drawn once; the row says it has been
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_drawn (edition INTEGER NOT NULL, competition TEXT NOT NULL, stage TEXT NOT NULL,
+                                                          PRIMARY KEY (edition, competition, stage))
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_won (edition INTEGER NOT NULL, competition TEXT NOT NULL, club_id INTEGER NOT NULL,
+                                                        PRIMARY KEY (edition, competition))
+            """;
+        // schema 12: a league played in phases (docs/league-structures.md). A fixture of a second
+        // phase names the group it belongs to; the carry row is what each club took into it.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_phase_carry (season INTEGER NOT NULL, competition_id INTEGER NOT NULL,
+                                                           club_id INTEGER NOT NULL, phase TEXT NOT NULL, ordinal INTEGER NOT NULL,
+                                                           points INTEGER NOT NULL, played INTEGER NOT NULL, won INTEGER NOT NULL,
+                                                           drawn INTEGER NOT NULL, lost INTEGER NOT NULL,
+                                                           goals_for INTEGER NOT NULL, goals_against INTEGER NOT NULL,
+                                                           PRIMARY KEY (season, competition_id, club_id))
+            """;
+        // a match you are watching, between one minute and the next (MatchEngine.MatchState as JSON)
+        yield return "CREATE TABLE IF NOT EXISTS match_live (fixture_id INTEGER PRIMARY KEY, minute INTEGER NOT NULL, state TEXT NOT NULL)";
+
+        // a country's squad for one international window: picked when the window opens, kept so it
+        // is the same side all the way through it, and picked again next time (docs/national-teams.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_national_squad (club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                              window TEXT NOT NULL, player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                              position INTEGER NOT NULL, picked_at TEXT NOT NULL,
+                                                              PRIMARY KEY (club_id, window, player_id))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_national_squad_player ON career_national_squad (player_id, window)";
+
+        // a country's rating, the FIFA ranking's own: a running Elo that every international moves
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_nation_rating (club_id INTEGER PRIMARY KEY REFERENCES club(id) ON DELETE CASCADE,
+                                                             points REAL NOT NULL, played INTEGER NOT NULL DEFAULT 0)
+            """;
+
+        // the internationals themselves; a country plays no league, so they are not fixtures
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_international (id INTEGER PRIMARY KEY, window TEXT NOT NULL, date TEXT NOT NULL,
+                                                             kind TEXT NOT NULL, home_club_id INTEGER NOT NULL REFERENCES club(id),
+                                                             away_club_id INTEGER NOT NULL REFERENCES club(id),
+                                                             home_goals INTEGER, away_goals INTEGER, neutral INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_international_date ON career_international (date)";
+        yield return "CREATE INDEX IF NOT EXISTS career_international_home ON career_international (home_club_id)";
+        yield return "CREATE INDEX IF NOT EXISTS career_international_away ON career_international (away_club_id)";
+
+        // a cap: one player's appearance for his country. Internationals are not fixtures of any
+        // league, so a player's record of them is kept here (docs/national-teams.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_national_cap (club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                            player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                            date TEXT NOT NULL, kind TEXT NOT NULL, competition TEXT,
+                                                            minutes INTEGER NOT NULL, goals INTEGER NOT NULL DEFAULT 0,
+                                                            assists INTEGER NOT NULL DEFAULT 0, rating REAL,
+                                                            PRIMARY KEY (player_id, date))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_national_cap_team ON career_national_cap (club_id)";
+
+        // Each competition's own season, by its own calendar. A country's file says when its
+        // season runs, and those windows do not agree: England plays July to June, Brazil and
+        // Sweden a calendar year. A league is therefore not "in season 2026" because the career
+        // is — it has a season of its own, which opens and settles on its own dates, whatever the
+        // rest of the world is doing (docs/season.md).
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_competition_season (competition_id INTEGER NOT NULL, season INTEGER NOT NULL,
+                                                                  starts TEXT NOT NULL, ends TEXT NOT NULL,
+                                                                  state TEXT NOT NULL DEFAULT 'playing', settled_on TEXT,
+                                                                  PRIMARY KEY (competition_id, season))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_competition_season_state ON career_competition_season (state, ends)";
+
+        // A country whose leagues have all finished: promotion and relegation are worked out for
+        // the whole country at once, so the row says it has been done and it is not done twice.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_country_season (season INTEGER NOT NULL, country INTEGER NOT NULL,
+                                                              settled_on TEXT NOT NULL,
+                                                              PRIMARY KEY (season, country))
+            """;
+        // a club that changed division, kept as it was made: once the clubs have moved the tables
+        // no longer say what moved them, so the move itself is what is remembered
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_division_move (season INTEGER NOT NULL, club_id INTEGER NOT NULL,
+                                                             from_id INTEGER NOT NULL, to_id INTEGER NOT NULL,
+                                                             up INTEGER NOT NULL, why TEXT NOT NULL, applied_on TEXT,
+                                                             PRIMARY KEY (season, club_id))
+            """;
+        // schema 21: the manager market (docs/career-mode-plan.md). A club of the world whose job
+        // is open, waiting to be filled; the world has no managers of its own, so a vacancy is
+        // simply a club between them, and one nobody takes is filled by somebody unnamed.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_vacancy (club_id INTEGER PRIMARY KEY REFERENCES club(id),
+                                                       -- null for a country, which plays in no league
+                                                       competition_id INTEGER REFERENCES competition(id),
+                                                       opened TEXT NOT NULL, closes TEXT NOT NULL,
+                                                       -- why the job came open, in the words the news used
+                                                       reason TEXT NOT NULL,
+                                                       -- how big a job it is: the club's strength, or a country's
+                                                       -- ranking, which is what your reputation is weighed against
+                                                       reputation INTEGER NOT NULL,
+                                                       -- 'club' or 'nation'
+                                                       kind TEXT NOT NULL DEFAULT 'club')
+            """;
+        // a job you asked for (kind 'application') or were asked about (kind 'approach'), and
+        // what became of it: open, accepted, rejected (they said no), declined (you did),
+        // expired, or gone (the club appointed somebody else while it waited)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_job_offer (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL REFERENCES club(id),
+                                                         competition_id INTEGER REFERENCES competition(id),
+                                                         kind TEXT NOT NULL, date TEXT NOT NULL,
+                                                         -- the day they make up their mind about you (an application)
+                                                         decides TEXT NOT NULL,
+                                                         -- the day the offer is off the table
+                                                         expires TEXT NOT NULL, status TEXT NOT NULL, note TEXT,
+                                                         -- which kind of job is being talked about: 'club' or 'nation'
+                                                         job TEXT NOT NULL DEFAULT 'club')
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_job_offer_status ON career_job_offer (status, decides)";
+        // every job you have held, so a manager's record is his spells' and not his club's
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_job (id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL REFERENCES club(id),
+                                                   competition_id INTEGER REFERENCES competition(id),
+                                                   started TEXT NOT NULL, ended TEXT, why TEXT,
+                                                   -- 'club' or 'nation': a manager can hold one of each at once
+                                                   kind TEXT NOT NULL DEFAULT 'club')
+            """;
+        // schema 27: what the board asked of you this season, in every competition you are in
+        // (docs/objectives.md). A row is written once, when the objective becomes known, and is
+        // never recomputed: the board asked for something on a day, and that is what it asked for,
+        // whoever you sign afterwards. A league that splits into groups is the one thing that can
+        // change an objective, and it does so by superseding the old row with a new one and saying
+        // why, so the change is a board message and a line of history rather than a number moving.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_objective (id INTEGER PRIMARY KEY, season INTEGER NOT NULL,
+                                                         club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                         -- 'league', 'cup' or 'continental'
+                                                         kind TEXT NOT NULL,
+                                                         -- the competition this is about, as its own screens name it
+                                                         competition TEXT NOT NULL, name TEXT NOT NULL,
+                                                         -- league: the place to finish by. cup and Europe: the round to reach,
+                                                         -- as an ordinal from the first round of the competition
+                                                         target INTEGER NOT NULL,
+                                                         -- what is asked, with its number in it, and the sentence under it
+                                                         text TEXT NOT NULL, detail TEXT NOT NULL,
+                                                         set_on TEXT NOT NULL,
+                                                         -- why this row exists, where it replaced another
+                                                         reason TEXT,
+                                                         -- null while the season runs, then 'met', 'missed' or 'superseded'
+                                                         outcome TEXT, result INTEGER, result_text TEXT, closed_on TEXT)
+            """;
+        yield return "CREATE UNIQUE INDEX IF NOT EXISTS career_objective_one ON career_objective (season, club_id, kind, competition) WHERE outcome IS NOT 'superseded'";
+
+        // Every move your reputation has made, and what moved it. Reputation used to be one
+        // number that changed once a season with nothing said about why; a ledger is what lets a
+        // screen tell you that winning the league was worth six and being sacked cost you five
+        // (docs/reputation.md).
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_reputation (id INTEGER PRIMARY KEY,
+                                                          season INTEGER NOT NULL, day TEXT NOT NULL,
+                                                          -- what the move was for, and once per season per tag:
+                                                          -- 'season', 'idle', 'sacked-<day>', 'quit-<day>'
+                                                          tag TEXT NOT NULL,
+                                                          delta INTEGER NOT NULL, after INTEGER NOT NULL,
+                                                          -- a line for the screen, and the working under it
+                                                          reason TEXT NOT NULL, detail TEXT NOT NULL)
+            """;
+        yield return "CREATE UNIQUE INDEX IF NOT EXISTS career_reputation_once ON career_reputation (season, tag)";
+
+        // Who pays to have their name on a club, and what they pay for it. A club's commercial
+        // income used to be one number worked out from what its squad was worth; it is the sum of
+        // its signed deals now, so a club that goes up, gets into Europe or simply becomes a
+        // bigger name is offered more (docs/sponsorship.md).
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_sponsor (id INTEGER PRIMARY KEY,
+                                                       club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                       -- shirt | kit | stadium | sleeve
+                                                       slot TEXT NOT NULL,
+                                                       sponsor TEXT NOT NULL, trade TEXT NOT NULL,
+                                                       -- flat | bonus | short: what shape the deal is
+                                                       kind TEXT NOT NULL,
+                                                       -- what it pays a season whatever happens, and what
+                                                       -- winning things adds on top, as a share of it
+                                                       annual INTEGER NOT NULL, bonus_pc INTEGER NOT NULL,
+                                                       -- what the deal pays per division moved from the one it
+                                                       -- was signed in, as a percentage of the rate
+                                                       down_pc INTEGER NOT NULL DEFAULT 100,
+                                                       up_pc INTEGER NOT NULL DEFAULT 100,
+                                                       signed_tier INTEGER NOT NULL DEFAULT 1,
+                                                       -- the summer review: tenths of a percent of the rate a
+                                                       -- place, against the place it was measured from. 0 is a
+                                                       -- deal nothing about the season can change.
+                                                       review_pc INTEGER NOT NULL DEFAULT 0,
+                                                       review_both INTEGER NOT NULL DEFAULT 0,
+                                                       review_place INTEGER NOT NULL DEFAULT 0,
+                                                       review_clubs INTEGER NOT NULL DEFAULT 0,
+                                                       signed INTEGER NOT NULL, until INTEGER NOT NULL)
+            """;
+        yield return "CREATE UNIQUE INDEX IF NOT EXISTS career_sponsor_slot ON career_sponsor (club_id, slot)";
+        // the proposals in front of YOU. The world's clubs are never offered anything: their
+        // boards sign the best of the three the moment a slot falls empty.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_sponsor_offer (id INTEGER PRIMARY KEY,
+                                                             club_id INTEGER NOT NULL REFERENCES club(id) ON DELETE CASCADE,
+                                                             slot TEXT NOT NULL, sponsor TEXT NOT NULL, trade TEXT NOT NULL,
+                                                             kind TEXT NOT NULL, annual INTEGER NOT NULL,
+                                                             bonus_pc INTEGER NOT NULL, years INTEGER NOT NULL,
+                                                             down_pc INTEGER NOT NULL DEFAULT 100,
+                                                             up_pc INTEGER NOT NULL DEFAULT 100,
+                                                             review_pc INTEGER NOT NULL DEFAULT 0,
+                                                             review_both INTEGER NOT NULL DEFAULT 0,
+                                                             review_place INTEGER NOT NULL DEFAULT 0,
+                                                             review_clubs INTEGER NOT NULL DEFAULT 0,
+                                                             season INTEGER NOT NULL, closes TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_sponsor_offer_club ON career_sponsor_offer (club_id, slot)";
+    }
+
+    static string Column(FieldDef f)
+    {
+        var type = f.Kind is FieldKind.Text or FieldKind.Date ? "TEXT" : "INTEGER";
+        var refs = f.Kind == FieldKind.Ref ? $" REFERENCES {Schemas.ByName(f.RefEntity!).Table}(id)" : "";
+        return $"{f.Column} {type}{(f.Nullable ? "" : " NOT NULL")}{refs}";
+    }
+}

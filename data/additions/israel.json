@@ -1,0 +1,168 @@
+{
+  "country": 189,
+  "name": "Israel",
+  "researched": "2026-10-27",
+  "notes": [
+    "Israeli Premier League 2026-27: 14 clubs as every season (soccer365 2026/27, Wikipedia). The database's 14 are exactly the real 14 (Maccabi Petah Tikva and Hapoel Ramat Gan promoted; F.C. Ashdod and Maccabi Bnei Reineh relegated, both already in the database's National League). Nothing changes.",
+    "Israeli National League (Liga Leumit) 2026-27: 16 clubs as every season (soccer365, Wikipedia, walla fixtures). The database's 16 are exactly the real 16 (F.C. Ashdod = 'Sport Club Ironi Ashdod', F.C. Kafr Qasim = 'S.C. Kfar Kasem', Maccabi Jaffa = 'Maccabi Kabilio Jaffa'; Maccabi Kiryat Gat and Maccabi Ahi Nazareth up from Liga Alef; Hapoel Hadera and Hapoel Nof HaGalil down). Nothing changes.",
+    "Israeli A League South Division (Liga Alef South) SIZE DECISION: soccer365 shows 16 clubs in 2023-24, 17 in 2024-25, 16 in 2025-26 and 18 in 2026-27 (North likewise 18). Wikipedia's Liga Alef page still gives 16 per division. 18 is used because the 2026-27 line-up results from the federation's own decisions rather than a withdrawal or vacancy: the 2025-26 non-professional leagues were stopped after the Israel-Iran war (only the leaders were promoted; Wikipedia 2025-26 Liga Leumit), and the League Administration's July 2025 reform restructures the third tier (srugim.co.il). No club needs to be cut or filled in. If the user prefers the 16 of earlier seasons, two clubs would have to be dropped and the rules give no way to choose them.",
+    "Liga Alef South 2026-27 (soccer365 and sport5 Double Pass tables, matchday 8): in - Hapoel Sderot, Ironi Beit Shemesh and Hapoel Mahane Yehuda (new to the database, from Liga Bet). Out - Beitar Yavne (in the 2025-26 South division, not in 2026-27; the reason wasn't found; Liga Bet isn't in the database). Hapoel Hadera (relegated from Liga Leumit) is already the database's South club 'Hapoel Hadera'. 'Football Club Kfar-Saba' = Kfar Saba 1928; 'Ironi Ashdod' = Maccabi Ironi Ashdod; 'Hapoel Ironi Herzliya' = Hapoel Herzliya; 'Ramat HaSharon' = Hapoel Nir Ramat HaSharon; 'Shimshon Tel-Aviv' = Shimshon Tel Aviv.",
+    "SQUADS NOT FOUND for Liga Alef: the IFA site (football.org.il) answers 403 to fetches; soccer365 has no squads for Hapoel Sderot, Ironi Beit Shemesh or Hapoel Mahane Yehuda, and its squads for the other South clubs are clearly out of date (they mix in players the database has at other clubs), so they weren't used; FotMob's match pages give no line-ups to a fetch; Hebrew Wikipedia has no current squads. The 3 new clubs therefore have no players (the line-up check warns about this), and Ironi Ashdod (7), Marmorek (14), Nordia (5), Tseirey Tira (12) and Yirmiyahu Holon (11) are not topped up. The IFA team pages (football.org.il/team-details/?season_id=28&team_id=...) list these squads if opened in a browser. Rejecting the empty clubs on review may be preferable until squads are added.",
+    "The database's Israeli A League North Division is no longer in the database (not in the export), so it isn't covered.",
+    "Database state: the live database also lost 'Israeli A League South Division' (competition 520) in the 13:33 27 Oct league deletion; the export and the checker's copy still have it, and this file follows them.",
+    "2026-10-27: 'Israeli A League South Division' was deleted from the database by the user; its entry was removed from this file."
+  ],
+  "leagues": [
+    {
+      "league": "Israeli Premier League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://soccer365.ru/competitions/761/",
+        "https://en.wikipedia.org/wiki/2026–27_Israeli_Premier_League",
+        "https://en.wikipedia.org/wiki/2025–26_Israeli_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "Beitar Jerusalem",
+          "db_id": 411
+        },
+        {
+          "club": "Bnei Sakhnin",
+          "db_id": 6504
+        },
+        {
+          "club": "Hapoel Be'er-Sheva",
+          "db_id": 412
+        },
+        {
+          "club": "Hapoel Haifa",
+          "db_id": 413
+        },
+        {
+          "club": "Hapoel Jerusalem",
+          "db_id": 712
+        },
+        {
+          "club": "Hapoel Petach-Tikva",
+          "db_id": 415
+        },
+        {
+          "club": "Hapoel Ramat-Gan",
+          "db_id": 6506
+        },
+        {
+          "club": "Hapoel Tel-Aviv",
+          "db_id": 422
+        },
+        {
+          "club": "Ironi Tiberias",
+          "db_id": 6520
+        },
+        {
+          "club": "Kiryat-Shmona",
+          "db_id": 6510
+        },
+        {
+          "club": "Maccabi Haifa",
+          "db_id": 447
+        },
+        {
+          "club": "Maccabi Netanya",
+          "db_id": 449
+        },
+        {
+          "club": "Maccabi Petach-Tikva",
+          "db_id": 450
+        },
+        {
+          "club": "Maccabi Tel-Aviv",
+          "db_id": 451
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Israeli National League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/626/",
+        "https://en.wikipedia.org/wiki/2026–27_Liga_Leumit",
+        "https://en.wikipedia.org/wiki/2025–26_Liga_Leumit",
+        "https://sports.walla.co.il/leagueround/25807"
+      ],
+      "line_up": [
+        {
+          "club": "Bnei Yehuda Tel-Aviv",
+          "db_id": 410
+        },
+        {
+          "club": "Hapoel Acre",
+          "db_id": 6511
+        },
+        {
+          "club": "Hapoel Afula",
+          "db_id": 6522
+        },
+        {
+          "club": "Hapoel Kfar Shalem",
+          "db_id": 6519
+        },
+        {
+          "club": "Hapoel Kfar-Saba",
+          "db_id": 711
+        },
+        {
+          "club": "Hapoel Ra'anana",
+          "db_id": 6507
+        },
+        {
+          "club": "Hapoel Rishon LeZion",
+          "db_id": 414
+        },
+        {
+          "club": "Ironi Modi'in",
+          "db_id": 4296
+        },
+        {
+          "club": "Maccabi Ahi Nazareth",
+          "db_id": 6505
+        },
+        {
+          "club": "Maccabi Bnei Reineh",
+          "db_id": 4299
+        },
+        {
+          "club": "Maccabi Herzliya",
+          "db_id": 448
+        },
+        {
+          "club": "Maccabi Kabilio Jaffa",
+          "db_id": 4291
+        },
+        {
+          "club": "Maccabi Kiryat-Gat",
+          "db_id": 2766
+        },
+        {
+          "club": "S.C. Kfar Kasem",
+          "db_id": 6518
+        },
+        {
+          "club": "Sport Club Ironi Ashdod",
+          "db_id": 437
+        },
+        {
+          "club": "Sport Club Kiryat-Yam",
+          "db_id": 4311
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

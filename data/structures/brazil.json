@@ -1,0 +1,302 @@
+{
+  "country": 146,
+  "name": "Brazil",
+  "season": {
+    "starts": "2027-01-09",
+    "ends": "2027-12-12",
+    "windows": [
+      {
+        "opens": "2027-01-04",
+        "closes": "2027-03-10"
+      },
+      {
+        "opens": "2027-07-10",
+        "closes": "2027-08-15"
+      }
+    ],
+    "verify": [
+      "Brazilian football runs in calendar years; the career's season is modelled as the 2027 season",
+      "the state championships (Jan-Mar) are not in the data; the national season proper starts in April",
+      "CBF registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bra-1",
+      "name": "Brazilian National First Division",
+      "source": [
+        "Brazilian National First Division"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bra-2",
+          "places": [
+            17,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Serie A: 20 clubs, double round robin, bottom 4 relegated",
+        "Brazilian tiebreakers: points, wins, goal difference, goals scored, head-to-head, then fewest red/yellow cards and a draw",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "bra-2",
+      "name": "Brazilian National Second Division",
+      "source": [
+        "Brazilian National Second Division"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-09",
+        "last": "2027-11-21"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "bra-1",
+          "places": [
+            1,
+            4
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bra-3",
+          "places": [
+            17,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "Serie B: 20 clubs, top 4 up, bottom 4 down; no play-offs",
+        "Brazilian tiebreakers: points, wins, goal difference, goals scored, head-to-head, then fewest red/yellow cards and a draw",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "bra-3",
+      "name": "Brazilian National Third Division",
+      "source": [
+        "Brazilian National Third Division"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-17",
+        "last": "2027-10-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "bra-2",
+          "places": [
+            1,
+            4
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Serie C: 20 clubs; in reality a first phase of 20 followed by two groups of 4, from which the top 4 go up; modelled as one table with the top 4 promoted",
+        "Serie D is not in the data, so this is the bottom of the pyramid and nobody goes down",
+        "Brazilian tiebreakers: points, wins, goal difference, goals scored, head-to-head, then fewest red/yellow cards and a draw",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bra-copa",
+      "name": "Copa do Brasil",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-02-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-28",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-08-04"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-08-25",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-15"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-10-27",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-11-10"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "bra-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "bra-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "bra-3",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "in reality the Serie A clubs in the Copa Libertadores join in the third round and the first two rounds are single matches won by the away side on a draw; with only the three national divisions in the data all 60 clubs enter in the first round and the missing state-cup qualifiers show as byes",
+        "the two-legged round of 16 is modelled as a single match to keep the bracket short",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "bra-super",
+      "name": "Supercopa Rei",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-02-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "bra-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "bra-copa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "bra-1",
+        "place": 2
+      },
+      "verify": [
+        "the Serie A champion meets the Copa do Brasil winner, usually in late January or February; date and venue are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "state championships (Campeonato Paulista, Carioca, Mineiro, Gaucho, ...)",
+      "reason": "the regional state leagues that fill January-March are not separate leagues in the data; their clubs are already in the national divisions"
+    }
+  ]
+}

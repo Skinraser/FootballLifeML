@@ -1,0 +1,179 @@
+{
+  "country": 65,
+  "name": "Guinea",
+  "season": {
+    "starts": "2026-10-01",
+    "ends": "2027-07-31",
+    "windows": [
+      {
+        "opens": "2026-09-01",
+        "closes": "2026-11-15"
+      },
+      {
+        "opens": "2027-02-01",
+        "closes": "2027-03-01"
+      }
+    ],
+    "verify": [
+      "Guinea's season has moved around in recent years (the 2025 season started in January); the 2026-27 dates are approximate",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "gui-1",
+      "name": "Guinean Ligue 1",
+      "source": [
+        "Guinean Ligue 1"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-11-21",
+        "last": "2027-07-10"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Ligue 1 Pro has 14 clubs; Horoya AC are the 2025-26 champions",
+        "the bottom clubs really go down to Ligue 2, which is not in the data, so nobody goes down",
+        "match days approximate"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "gui-cn",
+      "name": "Coupe Nationale de Guinée",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-06-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-07-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "gui-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "regional and Ligue 2 clubs also enter; they are not in the data, so the first round is mostly byes",
+        "all dates approximate"
+      ]
+    },
+    {
+      "id": "gui-cl",
+      "name": "Coupe de la Ligue LONAGUI",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-12-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "gui-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the league cup is played by 28 clubs of Ligue 1 and Ligue 2; Ligue 2 is not in the data, so only the 14 Ligue 1 clubs enter and the first round is mostly byes",
+        "the third edition started on 3 July 2026; the dates here are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Supercoupe de Guinée",
+      "reason": "not played regularly enough to confirm for 2026-27"
+    }
+  ],
+  "groups": []
+}

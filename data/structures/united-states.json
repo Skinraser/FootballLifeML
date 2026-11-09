@@ -1,0 +1,185 @@
+{
+  "country": 135,
+  "name": "United States",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-04-23"
+      },
+      {
+        "opens": "2027-07-15",
+        "closes": "2027-08-15"
+      }
+    ],
+    "verify": [
+      "US professional soccer runs on the calendar year; the 2027 season is modelled",
+      "MLS owners have voted to move to a July-to-May calendar from July 2027, with a transitional 2027 season; the change is not modelled here",
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "usa-1",
+      "name": "Major League Soccer",
+      "source": [
+        "Major League Soccer"
+      ],
+      "level": 1,
+      "clubs": 30,
+      "rounds": 1,
+      "dates": {
+        "first": "2027-02-20",
+        "last": "2027-10-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "away_goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the United States has no promotion or relegation: MLS and the USL Championship are separate closed leagues, so both are placed at level 1 with no movement between them",
+        "MLS plays an unbalanced 34-game conference schedule, not a single round-robin; 'rounds': 1 is the closest the format allows",
+        "MLS is split into Eastern and Western conferences and the title is decided by the MLS Cup play-offs; neither is expressible here",
+        "match days are approximate"
+      ]
+    },
+    {
+      "id": "usa-2",
+      "name": "USL Championship",
+      "source": [
+        "USSL Championship Eastern Conference"
+      ],
+      "level": 1,
+      "clubs": 25,
+      "rounds": 1,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-10-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "goal_difference",
+        "goals_for",
+        "away_goals_for",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the data holds the USL Championship under the name of its Eastern Conference; the 25 clubs are taken as the league",
+        "no promotion or relegation exists between the USL Championship and MLS, so it sits at level 1 beside MLS rather than below it",
+        "the USL Championship plays an unbalanced schedule and decides its title in the play-offs",
+        "the USL has voted to introduce promotion and relegation inside its own pyramid from 2028; its other divisions are not in the data",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "usa-oc",
+      "name": "U.S. Open Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "Second round",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Third round",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-08-11",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "usa-2",
+          "selection": "lowest",
+          "count": 25
+        },
+        {
+          "round": "r64",
+          "league": "usa-1",
+          "selection": "lowest",
+          "count": 30
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real U.S. Open Cup also takes in amateur and lower-division clubs, and MLS entry has been partial in recent editions (MLS has fielded a mix of first teams and MLS Next Pro sides); all 30 MLS clubs are entered here",
+        "MLS clubs really join later than the USL Championship clubs; with no lower divisions in the data both leagues are entered in the same round so the bracket resolves, and the surplus shows as byes",
+        "all round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

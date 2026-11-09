@@ -1,0 +1,332 @@
+using System.Globalization;
+using System.Text.Json.Serialization;
+using Dapper;
+using FootballLifeModing.Domain.Model;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Data;
+using Microsoft.Data.Sqlite;
+
+namespace FootballLifeModing.Import.Additions;
+
+/// <summary>What an additions file would add: a club (with its squad) or a player, and where it stands.</summary>
+/// <param name="ExistingId">The database's player of the same name and birth date, who can be moved to the club instead.</param>
+public sealed record PlannedPlayer(string Key, string Name, string BirthDate, string Position, string Nationality, int Age, string Status, string? Problem,
+                                   long? ExistingId = null);
+
+public sealed record PlannedClub(string Key, string Name, string Status, string? Problem, List<string> Sources, List<PlannedPlayer> Players, long? AddedId = null);
+
+public sealed record PlannedSquad(string Club, long? ClubId, string? Problem, List<string> Sources, List<PlannedPlayer> Players);
+
+/// <param name="New">The league isn't in the database yet; accepting a club or a move creates it.</param>
+/// <param name="Moves">Clubs of the database that move into this league (a club's Problem says where it is now).</param>
+public sealed record PlannedLeague(string League, int Level, int RealClubs, long ClubsInData, string? Problem, int EstimateLevel, List<string> Sources,
+                                   List<PlannedClub> Clubs, List<PlannedSquad> Squads, bool New = false, List<PlannedClub>? Moves = null);
+
+public sealed record AdditionsPlan(int Country, string Name, string Researched, List<string> Notes, List<PlannedLeague> Leagues)
+{
+    [JsonIgnore] public IEnumerable<PlannedClub> Clubs => Leagues.SelectMany(l => l.Clubs.Concat(l.Moves ?? []));
+    [JsonIgnore] public IEnumerable<PlannedPlayer> Players => Leagues.SelectMany(l => l.Clubs.SelectMany(c => c.Players).Concat(l.Squads.SelectMany(s => s.Players)));
+}
+
+/// <summary>Status of a planned club or player.</summary>
+public static class AdditionStatus
+{
+    public const string Pending = "pending";
+    public const string Added = "added";
+    /// <summary>The database had the player at another club (or free) and he was moved to this one.</summary>
+    public const string Moved = "moved";
+    public const string Rejected = "rejected";
+    /// <summary>The database already has it (a club of that name in the country, a player of that name and birth date).</summary>
+    public const string Exists = "exists";
+    /// <summary>It can't be added as it is (an unknown league, nationality or position): see the problem.</summary>
+    public const string Invalid = "invalid";
+}
+
+/// <summary>
+/// Reviews and applies additions files (docs/additions.md). Accepting a club adds it with its whole
+/// squad; accepting a player adds him to the club the database already has. Every added player
+/// gets abilities from <see cref="PlayerEstimate"/> at his league's average level and is marked
+/// ratings_estimated. Decisions are kept in the addition table, so a file can be reviewed in parts.
+/// </summary>
+public static class AdditionsImporter
+{
+    public const string Origin = "web research";
+    public static string SourceOf(int country) => $"web:{country}";
+
+    public static AdditionsPlan Plan(WorldDb db, AdditionsFile file)
+    {
+        var source = SourceOf(file.Country);
+        var conn = db.Connection;
+        var decided = conn.Query<(string Item, string Decision, long? EntityId)>("SELECT item, decision, entity_id FROM addition WHERE source = @source", new { source })
+            .ToDictionary(d => d.Item);
+        var decisions = decided.ToDictionary(d => d.Key, d => d.Value.Decision);
+        var nationId = conn.ExecuteScalar<long?>("SELECT id FROM nation WHERE game_id = @g", new { g = file.Country });
+        var nations = conn.Query<(long Id, string Name)>("SELECT id, name FROM nation").ToDictionary(n => n.Name, n => n.Id, StringComparer.OrdinalIgnoreCase);
+        var clubs = conn.Query<(long Id, string Name)>("SELECT id, name FROM club WHERE nation_id = @nationId", new { nationId })
+            .GroupBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Id, StringComparer.OrdinalIgnoreCase);
+        var leagueOf = conn.Query<(long Id, string? League, long? LeagueId)>("""
+                SELECT c.id, co.source_name, c.competition_id FROM club c LEFT JOIN competition co ON co.id = c.competition_id WHERE c.nation_id = @nationId
+                """, new { nationId })
+            .ToDictionary(c => c.Id);
+        var existing = ExistingPlayers(conn, file);
+        var today = DateOnly.FromDateTime(DateTime.Today);
+
+        PlannedPlayer PlanPlayer(string club, PlayerAddition p)
+        {
+            var key = PlayerKey(club, p);
+            var birth = BirthDate(p.BirthDate);
+            string? problem = null;
+            if (birth == null) problem = $"birth date '{p.BirthDate}' isn't yyyy-mm-dd or yyyy";
+            else if (!Schemas.Positions.Contains(p.Position)) problem = $"position '{p.Position}' isn't one of {string.Join(" ", Schemas.Positions)}";
+            else if (p.Nationality.Length > 0 && !nations.ContainsKey(p.Nationality)) problem = $"nationality '{p.Nationality}' isn't a nation in the database";
+            // a bare year can only match on the year
+            var match = birth == null ? null : p.BirthDate.Length == 4 ? p.BirthDate : birth;
+            var hit = match != null && existing.TryGetValue((p.Name.ToLowerInvariant(), match), out var f) ? f : ((long Id, string? Club)?)null;
+            var status = decisions.TryGetValue(key, out var d) ? d
+                : problem != null ? AdditionStatus.Invalid
+                : hit != null ? AdditionStatus.Exists
+                : AdditionStatus.Pending;
+            long? existingId = null;
+            if (status == AdditionStatus.Exists && hit is { } found)
+            {
+                problem = found.Club == null ? "in the database as a free agent" : $"in the database at {found.Club}";
+                // someone already at this very club has nothing to move
+                if (!string.Equals(found.Club, club, StringComparison.OrdinalIgnoreCase)) existingId = found.Id;
+            }
+            var age = birth == null ? 0 : PlayerItem.AgeAt(birth, today);
+            return new PlannedPlayer(key, p.Name, p.BirthDate, p.Position, p.Nationality, age, status, problem, existingId);
+        }
+
+        var leagues = new List<PlannedLeague>();
+        foreach (var l in file.Leagues)
+        {
+            var competitionId = conn.ExecuteScalar<long?>("SELECT id FROM competition WHERE nation_id = @nationId AND source_name = @name",
+                new { nationId, name = l.League });
+            var inData = competitionId == null ? 0 : conn.ExecuteScalar<long>("SELECT count(*) FROM club WHERE competition_id = @competitionId", new { competitionId });
+            string? leagueProblem = nationId == null ? $"country {file.Country} isn't in the database"
+                : competitionId == null && !l.New ? $"'{l.League}' isn't a league of {file.Name} in the database" : null;
+
+            var planned = l.MissingClubs.Select(c =>
+            {
+                var key = ClubKey(l.League, c.Name);
+                var status = decisions.TryGetValue(key, out var d) ? d
+                    : leagueProblem != null ? AdditionStatus.Invalid
+                    : clubs.ContainsKey(c.Name) ? AdditionStatus.Exists
+                    : AdditionStatus.Pending;
+                return new PlannedClub(key, c.Name, status, leagueProblem ?? (status == AdditionStatus.Exists ? "a club of this name is already in the country" : null),
+                    c.Sources, c.Players.Select(p => PlanPlayer(c.Name, p)).ToList(),
+                    status == AdditionStatus.Added && decided.TryGetValue(key, out var a) ? a.EntityId : null);
+            }).ToList();
+
+            var squads = l.SquadAdditions.Select(s =>
+            {
+                long? clubId = clubs.TryGetValue(s.Club, out var id) ? id : null;
+                var players = s.Players.Select(p => PlanPlayer(s.Club, p)).ToList();
+                if (clubId == null) players = players.Select(p => p.Status == AdditionStatus.Pending ? p with { Status = AdditionStatus.Invalid, Problem = "the club isn't in the database" } : p).ToList();
+                return new PlannedSquad(s.Club, clubId, clubId == null ? $"'{s.Club}' isn't a club of {file.Name} in the database" : null, s.Sources, players);
+            }).ToList();
+
+            var moves = l.MovedClubs.Select(m =>
+            {
+                var key = MoveKey(l.League, m.Club);
+                long? clubId = clubs.TryGetValue(m.Club, out var id) ? id : null;
+                var now = clubId is { } c ? leagueOf[c] : default;
+                var status = decisions.TryGetValue(key, out var d) ? d
+                    : leagueProblem != null || clubId == null ? AdditionStatus.Invalid
+                    : competitionId != null && now.LeagueId == competitionId ? AdditionStatus.Exists
+                    : AdditionStatus.Pending;
+                var problem = leagueProblem
+                    ?? (clubId == null ? $"'{m.Club}' isn't a club of {file.Name} in the database"
+                        : status == AdditionStatus.Exists ? "already in this league"
+                        : status == AdditionStatus.Pending ? (now.League == null ? "in no league now" : $"in {now.League} now")
+                        : null);
+                return new PlannedClub(key, m.Club, status, problem, m.Sources, [], clubId);
+            }).ToList();
+
+            leagues.Add(new PlannedLeague(l.League, l.Level, l.RealClubs, inData, leagueProblem, EstimateLevel(conn, competitionId, l.Level), l.Sources,
+                planned, squads, l.New && competitionId == null, moves));
+        }
+        return new AdditionsPlan(file.Country, file.Name, file.Researched, file.Notes, leagues);
+    }
+
+    /// <summary>
+    /// Adds the chosen clubs (each with its whole squad) and players, and moves the chosen players
+    /// the database already has elsewhere to their club (a logged edit, so it can be undone).
+    /// Keys that can't be acted on are skipped. One transaction: all or nothing.
+    /// </summary>
+    public static (int Clubs, int Players, int Moved) Apply(WorldDb db, AdditionsFile file, IReadOnlyCollection<string> keys)
+    {
+        var plan = Plan(db, file);
+        var wanted = keys.ToHashSet();
+        var conn = db.Connection;
+        var source = SourceOf(file.Country);
+        var nationId = conn.ExecuteScalar<long>("SELECT id FROM nation WHERE game_id = @g", new { g = file.Country });
+        var nations = conn.Query<(long Id, string Name)>("SELECT id, name FROM nation").ToDictionary(n => n.Name, n => n.Id, StringComparer.OrdinalIgnoreCase);
+        var at = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        int clubsAdded = 0, playersAdded = 0, playersMoved = 0, clubsMoved = 0;
+
+        using var tx = conn.BeginTransaction();
+        foreach (var (league, plannedLeague) in file.Leagues.Zip(plan.Leagues))
+        {
+            var competitionId = conn.ExecuteScalar<long?>("SELECT id FROM competition WHERE nation_id = @nationId AND source_name = @name",
+                new { nationId, name = league.League }, tx);
+            // a new league comes into the database with the first club that is accepted into it
+            var wantedHere = plannedLeague.Clubs.Concat(plannedLeague.Moves ?? [])
+                .Any(c => wanted.Contains(c.Key) && c.Status == AdditionStatus.Pending);
+            if (competitionId == null && league.New && wantedHere)
+            {
+                competitionId = db.Insert(Schemas.Competition, new Dictionary<string, object?>
+                {
+                    ["name"] = league.League, ["nation_id"] = nationId, ["source_name"] = league.League,
+                }, tx);
+                Record(conn, tx, source, LeagueKey(league.League), "competition", competitionId.Value, at);
+            }
+
+            foreach (var (club, planned) in league.MissingClubs.Zip(plannedLeague.Clubs))
+            {
+                long? clubId = planned.AddedId;
+                if (wanted.Contains(planned.Key) && planned.Status == AdditionStatus.Pending)
+                {
+                    clubId = db.Insert(Schemas.Club, new Dictionary<string, object?>
+                    {
+                        ["name"] = club.Name, ["short_name"] = club.ShortName, ["nation_id"] = nationId,
+                        ["competition_id"] = competitionId, ["home_kit"] = club.HomeKit,
+                    }, tx);
+                    Record(conn, tx, source, planned.Key, "club", clubId.Value, at);
+                    clubsAdded++;
+                    // the squad comes with the club; players the database has elsewhere only when picked
+                    foreach (var (p, pp) in club.Players.Zip(planned.Players))
+                        if (pp.Status == AdditionStatus.Pending)
+                        {
+                            AddPlayer(db, tx, source, pp.Key, p, clubId.Value, nations, plannedLeague.EstimateLevel, at);
+                            playersAdded++;
+                        }
+                }
+                if (clubId != null)
+                    playersMoved += MovePicked(db, tx, source, planned.Players, wanted, clubId.Value, at);
+            }
+
+            // a club the database has elsewhere moves into this league: a logged edit, so it can be undone
+            foreach (var planned in plannedLeague.Moves ?? [])
+            {
+                if (!wanted.Contains(planned.Key) || planned.Status != AdditionStatus.Pending || planned.AddedId is not { } clubId || competitionId == null) continue;
+                db.Update(Schemas.Club, clubId, new Dictionary<string, object?> { ["competition_id"] = competitionId }, Origin, tx);
+                Record(conn, tx, source, planned.Key, "club", clubId, at, AdditionStatus.Moved);
+                clubsMoved++;
+            }
+
+            foreach (var (squad, planned) in league.SquadAdditions.Zip(plannedLeague.Squads))
+            {
+                if (planned.ClubId == null) continue;
+                foreach (var (p, pp) in squad.Players.Zip(planned.Players))
+                {
+                    if (!wanted.Contains(pp.Key) || pp.Status != AdditionStatus.Pending) continue;
+                    AddPlayer(db, tx, source, pp.Key, p, planned.ClubId.Value, nations, plannedLeague.EstimateLevel, at);
+                    playersAdded++;
+                }
+                playersMoved += MovePicked(db, tx, source, planned.Players, wanted, planned.ClubId.Value, at);
+            }
+        }
+        tx.Commit();
+        return (clubsAdded, playersAdded, playersMoved + clubsMoved);
+    }
+
+    /// <summary>Marks clubs or players as rejected, so they stop showing as pending. Returns how many.</summary>
+    public static int Reject(WorldDb db, int country, IReadOnlyCollection<string> keys)
+    {
+        var at = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        using var tx = db.Connection.BeginTransaction();
+        var n = keys.Sum(k => db.Connection.Execute("""
+            INSERT INTO addition (source, item, decision, at) VALUES (@source, @k, 'rejected', @at)
+            ON CONFLICT(source, item) DO NOTHING
+            """, new { source = SourceOf(country), k, at }, tx));
+        tx.Commit();
+        return n;
+    }
+
+    /// <summary>Takes back rejections, so the items are pending again.</summary>
+    public static int Unreject(WorldDb db, int country, IReadOnlyCollection<string> keys) =>
+        keys.Sum(k => db.Connection.Execute("DELETE FROM addition WHERE source = @source AND item = @k AND decision = 'rejected'",
+            new { source = SourceOf(country), k }));
+
+    static void AddPlayer(WorldDb db, SqliteTransaction tx, string source, string key, PlayerAddition p, long clubId,
+                          Dictionary<string, long> nations, int level, string at)
+    {
+        var birth = BirthDate(p.BirthDate)!;
+        var age = PlayerItem.AgeAt(birth, DateOnly.FromDateTime(DateTime.Today));
+        var (height, weight) = PlayerEstimate.Build(p.Position, p.Height);
+        var values = new Dictionary<string, object?>
+        {
+            ["name"] = p.Name, ["birth_date"] = birth, ["birth_date_approx"] = p.BirthDate.Length == 4 ? 1L : 0L,
+            ["nation_id"] = nations.TryGetValue(p.Nationality, out var n) ? n : null, ["club_id"] = clubId, ["ratings_estimated"] = 1L, ["generated"] = p.Generated ? 1L : 0L,
+            ["height"] = (long)height, ["weight"] = (long)weight, ["stronger_foot"] = p.Foot == "Left" ? 1L : 0L,
+            ["weak_foot_usage"] = 1L, ["weak_foot_accuracy"] = 1L, ["form"] = 4L, ["injury_resistance"] = 1L,
+            ["registered_position"] = (long)Array.IndexOf(Schemas.Positions, p.Position),
+        };
+        foreach (var pos in Schemas.Positions)
+            values[Schemas.PositionColumn(pos)] = pos == p.Position ? 2L : p.OtherPositions.Contains(pos) ? 1L : 0L;
+        foreach (var (column, value) in PlayerEstimate.Abilities(p.Position, level, age, $"{p.Name}|{birth}")) values[column] = value;
+        var id = db.Insert(Schemas.Player, values, tx);
+        Record(db.Connection, tx, source, key, "player", id, at);
+    }
+
+    /// <summary>Moves the picked players the database has at another club (or free) to this one.</summary>
+    static int MovePicked(WorldDb db, SqliteTransaction tx, string source, List<PlannedPlayer> players, HashSet<string> wanted, long clubId, string at)
+    {
+        var moved = 0;
+        foreach (var pp in players.Where(p => p.Status == AdditionStatus.Exists && p.ExistingId != null && wanted.Contains(p.Key)))
+        {
+            db.Update(Schemas.Player, pp.ExistingId!.Value, new Dictionary<string, object?> { ["club_id"] = clubId }, Origin, tx);
+            Record(db.Connection, tx, source, pp.Key, "player", pp.ExistingId.Value, at, AdditionStatus.Moved);
+            moved++;
+        }
+        return moved;
+    }
+
+    static void Record(SqliteConnection conn, SqliteTransaction tx, string source, string key, string entity, long id, string at,
+                       string decision = AdditionStatus.Added)
+    {
+        conn.Execute("""
+            INSERT INTO addition (source, item, decision, at, entity, entity_id) VALUES (@source, @key, @decision, @at, @entity, @id)
+            ON CONFLICT(source, item) DO UPDATE SET decision = excluded.decision, at = excluded.at, entity = excluded.entity, entity_id = excluded.entity_id
+            """, new { source, key, decision, at, entity, id }, tx);
+        conn.Execute("INSERT OR IGNORE INTO source_link (entity, entity_id, source, source_id) VALUES (@entity, @id, @source, @key)",
+            new { entity, id, source, key }, tx);
+    }
+
+    /// <summary>The level new players of a league get: the league's average, else a default for its level.</summary>
+    static int EstimateLevel(SqliteConnection conn, long? competitionId, int level)
+    {
+        var avg = competitionId == null ? null : conn.ExecuteScalar<double?>("""
+            SELECT avg(p.level) FROM player p JOIN club c ON c.id = p.club_id WHERE c.competition_id = @competitionId AND p.ratings_estimated = 0
+            """, new { competitionId });
+        return avg is { } a ? (int)Math.Round(a) : PlayerEstimate.DefaultLevel(level);
+    }
+
+    /// <summary>The file's players the database already has (same name and birth date, or birth year when the file gives only that), with the club each is at (null: a free agent).</summary>
+    static Dictionary<(string, string), (long Id, string? Club)> ExistingPlayers(SqliteConnection conn, AdditionsFile file)
+    {
+        var names = file.Leagues.SelectMany(l => l.MissingClubs.SelectMany(c => c.Players).Concat(l.SquadAdditions.SelectMany(s => s.Players)))
+            .Select(p => p.Name).Distinct().ToList();
+        var found = new Dictionary<(string, string), (long, string?)>();
+        foreach (var chunk in names.Chunk(500))
+            foreach (var (id, name, birth, club) in conn.Query<(long, string, string, string?)>(
+                         "SELECT p.id, p.name, p.birth_date, c.name FROM player p LEFT JOIN club c ON c.id = p.club_id WHERE p.name IN @chunk", new { chunk }))
+            {
+                found.TryAdd((name.ToLowerInvariant(), birth), (id, club));
+                if (birth.Length >= 4) found.TryAdd((name.ToLowerInvariant(), birth[..4]), (id, club));
+            }
+        return found;
+    }
+
+    /// <summary>yyyy-MM-dd as it is; a bare year becomes 1 July of it (marked approximate).</summary>
+    static string? BirthDate(string s) =>
+        DateOnly.TryParseExact(s, "yyyy-MM-dd", out _) ? s
+        : s.Length == 4 && int.TryParse(s, out var y) && y is > 1950 and < 2015 ? $"{y}-07-01"
+        : null;
+
+    static string ClubKey(string league, string club) => $"club:{league}/{club}";
+    static string MoveKey(string league, string club) => $"move:{league}/{club}";
+    static string LeagueKey(string league) => $"league:{league}";
+    static string PlayerKey(string club, PlayerAddition p) => $"player:{club}/{p.Name}/{p.BirthDate}";
+}

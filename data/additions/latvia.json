@@ -1,0 +1,67 @@
+{
+  "country": 217,
+  "name": "Latvia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026 (calendar year) as it started. Tonybet Virsliga: usual size 10 (2023-2026 all 10). 2026: Ogre United promoted, FK Metta relegated. All 10 are in the database with 16+ players; nothing to add or remove. Sources: Wikipedia 2026 Latvian Higher League, soccer365.ru competition 642, RSSSF.",
+    "The earlier file's Latvian Future League section was dropped: that league is no longer in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Tonybet Virsliga",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Latvian_Higher_League",
+        "https://soccer365.ru/competitions/642/",
+        "https://rsssf.org/tablesl/let2026.html"
+      ],
+      "line_up": [
+        {
+          "club": "BFC Daugavpils",
+          "db_id": 4522
+        },
+        {
+          "club": "FC RFS",
+          "db_id": 216
+        },
+        {
+          "club": "FK Auda",
+          "db_id": 4590
+        },
+        {
+          "club": "FK Grobiņa",
+          "db_id": 4531
+        },
+        {
+          "club": "FK Liepāja",
+          "db_id": 6831
+        },
+        {
+          "club": "FK Ogre United",
+          "db_id": 7528,
+          "from": "1. līga (2025 champions; not in the database)"
+        },
+        {
+          "club": "FK Tukums 2000",
+          "db_id": 4591
+        },
+        {
+          "club": "FS Jelgava",
+          "db_id": 2703
+        },
+        {
+          "club": "Riga FC",
+          "db_id": 4526
+        },
+        {
+          "club": "SK Super Nova",
+          "db_id": 4540
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

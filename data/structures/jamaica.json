@@ -1,0 +1,67 @@
+{
+  "country": 122,
+  "name": "Jamaica",
+  "season": {
+    "starts": "2026-08-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer-window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "jam-1",
+      "name": "Jamaica Premier League",
+      "source": [
+        "Jamaican Premier League"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-06",
+        "last": "2027-04-11"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the title is decided by a play-off between the top six after the regular season; not expressible here",
+        "the bottom club goes down to the JFF Island-wide League, which is not in the data, so the Premier League is the bottom of the pyramid here",
+        "match days are approximate (the season normally runs from around September to April/May)"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "name": "JFF Champions Cup",
+      "reason": "Jamaica has had no regularly played national knockout cup in recent seasons; the domestic season is decided by the Premier League play-offs, so no cup is modelled."
+    }
+  ]
+}

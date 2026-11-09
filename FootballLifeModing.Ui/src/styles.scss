@@ -1,0 +1,238 @@
+@use '@angular/material' as mat;
+
+// The database: a calm, dark editing tool. Football data (ratings, positions, skills)
+// gets colour; everything else stays quiet. Fonts are bundled, so it works offline.
+
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (theme-type: dark, primary: mat.$green-palette, tertiary: mat.$cyan-palette),
+    typography: (plain-family: 'Inter, sans-serif', brand-family: 'Inter, sans-serif'),
+    density: -2,
+  ));
+
+  // surfaces
+  --bg: #0b0e13;
+  --bg-raised: #10141b;
+  --panel: #141922;
+  --panel-2: #19202b;
+  --line: #232b37;
+  --line-strong: #2f3947;
+  --hover: #1b2230;
+  --text: #e8edf3;
+  --muted: #8a96a6;
+  --faint: #5d6877;
+
+  // accents
+  --accent: #34d399;
+  --accent-strong: #10b981;
+  --accent-soft: rgba(52, 211, 153, .12);
+  --accent-line: rgba(52, 211, 153, .45);
+  --warning: #f5b84b;
+  --warning-soft: rgba(245, 184, 75, .12);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, .12);
+  --info: #60a5fa;
+
+  // pad buttons, in their usual colours
+  --btn-a: #22c55e;
+  --btn-b: #ef4444;
+  --btn-x: #3b82f6;
+  --btn-y: #eab308;
+
+  --radius: 12px;
+  --heading: 'Barlow Condensed', 'Inter', sans-serif;
+
+  // Material surfaces follow ours
+  --mat-sys-surface: var(--panel);
+  --mat-sys-surface-container: var(--panel-2);
+  --mat-sys-surface-container-high: var(--panel-2);
+  --mat-sys-surface-container-highest: #202836;
+  --mat-sys-outline: var(--line-strong);
+  --mat-sys-outline-variant: var(--line);
+  --mat-sys-on-surface: var(--text);
+  --mat-sys-on-surface-variant: var(--muted);
+  --mat-sys-primary: var(--accent);
+  --mat-sys-on-primary: #052e1c;
+  --mat-expansion-container-background-color: transparent;
+  --mat-expansion-header-text-font: var(--heading);
+  --mat-expansion-header-text-size: 15px;
+  --mat-expansion-header-text-weight: 700;
+  --mat-expansion-container-shape: 10px;
+  --mat-select-panel-background-color: var(--panel-2);
+  --mat-autocomplete-background-color: var(--panel-2);
+  --mat-option-selected-state-layer-color: var(--accent-soft);
+  --mat-form-field-outlined-outline-color: var(--line-strong);
+  --mat-tab-active-indicator-color: var(--accent);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(16, 185, 129, .07), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(96, 165, 250, .05), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font: 14px/1.45 Inter, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ---- focus: a clear ring when the pad or keyboard moves, nothing for the mouse ----
+
+body.pad-mode :focus {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+  border-radius: 8px;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+// ---- building blocks ----
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .02), transparent 120px), var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  min-height: 36px;
+
+  .spacer { flex: 1; }
+}
+
+h2.title {
+  font-family: var(--heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  margin: 0;
+
+  .sub {
+    font-family: Inter, sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+}
+
+.muted { color: var(--muted); }
+.warning { color: var(--warning); }
+
+// a button that destroys something
+.danger-button {
+  --mat-button-text-label-text-color: var(--danger);
+  --mat-button-text-state-layer-color: var(--danger);
+  --mat-button-tonal-container-color: var(--danger-soft);
+  --mat-button-tonal-label-text-color: var(--danger);
+  --mat-button-tonal-state-layer-color: var(--danger);
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 8px;
+
+  mat-form-field { flex: 1; }
+  .count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+}
+
+// a small rounded label: states, counts, flags
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+
+  &.good { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  &.warn { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+  &.bad { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+}
+
+// a player rating, coloured by band (the game's 40–99 scale)
+.rating {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font: 700 14px var(--heading);
+  color: #0b0e13;
+  background: #6b7280;
+
+  &.r90 { background: #22d3ee; }
+  &.r80 { background: #34d399; }
+  &.r70 { background: #a3e635; }
+  &.r60 { background: #facc15; }
+  &.r50 { background: #fb923c; }
+  &.r40 { background: #f87171; }
+}
+
+// a pad button in its colour, for the hint bar and buttons
+.pad-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font: 700 11px Inter, sans-serif;
+  color: #0b0e13;
+  background: #cbd5e1;
+
+  &.a { background: var(--btn-a); }
+  &.b { background: var(--btn-b); color: #fff; }
+  &.x { background: var(--btn-x); color: #fff; }
+  &.y { background: var(--btn-y); }
+  &.wide { border-radius: 5px; padding: 0 6px; }
+}
+
+// thin scrollbars that suit the dark panels
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+// Material details
+.mat-expansion-panel {
+  border: 1px solid var(--line);
+  box-shadow: none !important;
+  margin-bottom: 10px !important;
+}
+
+.mat-expansion-panel-header { height: 44px !important; }
+.mat-expansion-panel-header-title { text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+
+.snack-error {
+  --mat-snack-bar-container-color: #451a1a;
+  --mat-snack-bar-supporting-text-color: #fecaca;
+}

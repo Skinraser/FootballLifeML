@@ -1,0 +1,904 @@
+Portugal (228) from /Users/pavelsinaev/Library/Application Support/FL26CareerMode/world.fl26db
+  Portugal Championship - Group A: 14 clubs
+  Portugal Championship - Group B: 14 clubs
+  Portugal Championship - Group C: 14 clubs
+  Portugal Championship - Group D: 14 clubs
+  Portuguese Premier League: 18 clubs
+  Portuguese Second League: 18 clubs
+  Portuguese Third Division - South: 20 clubs
+
+started 2026-07-01 with Sport Lisboa e Benfica
+
+=== season 1, played to 2027-06-30 ===
+
+Portuguese Premier League (Portuguese Premier League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Futebol Clube do Porto         34 24  3  7  76  39  37   75
+    2. Sporting CP                    34 22  6  6  54  33  21   72
+    3. Sport Lisboa e Benfica         34 20  5  9  72  37  35   65
+    4. Gil Vicente                    34 16 10  8  53  38  15   58
+    5. Sporting Clube de Braga        34 16 10  8  48  33  15   58
+    6. Estrela da Amadora SAD         34 17  4 13  51  40  11   55
+    7. Vitória Sport Clube            34 15  9 10  59  54   5   54
+    8. Estoril Praia                  34 12 12 10  50  42   8   48
+    9. Rio Ave Futebol Clube          34 13  9 12  45  48  -3   48
+   10. Famalicão                      34 12  6 16  49  50  -1   42
+   11. Nacional da Madeira            34 11  7 16  32  47 -15   40
+   12. Santa Clara                    34 10  9 15  45  55 -10   39
+   13. Casa Pia Atlético Clube        34  9 11 14  48  56  -8   38
+   14. Futebol Clube de Arouca        34  9 10 15  44  54 -10   37
+   15. Moreirense Futebol Clube       34  8  8 18  42  66 -24   32
+   16. Alverca SAD                    34  7 11 16  38  62 -24   32
+   17. Ac. Viseu                      34  7  9 18  40  59 -19   30
+   18. MRT                            34  5  7 22  28  61 -33   22
+
+Portuguese Second League (Portuguese Second League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Torreense                      34 22  6  6  81  38  43   72
+    2. Futebol Clube de Vizela        34 20  6  8  92  39  53   66
+    3. TND                            34 18  9  7  64  37  27   63
+    4. AVS Futebol SAD                34 17  9  8  67  36  31   60
+    5. Leiria                         34 18  6 10  65  49  16   60
+    6. Lusitânia Lourosa              34 18  5 11  74  47  27   59
+    7. Sporting Clube Farense         34 17  7 10  71  53  18   58
+    8. Académica                      34 16 10  8  57  42  15   58
+    9. Penafiel                       34 16  9  9  74  49  25   57
+   10. Leixões                        34 14 10 10  68  52  16   52
+   11. Amarante Futebol Clube         34 12  8 14  50  49   1   44
+   12. Felgueiras                     34 12  6 16  47  50  -3   42
+   13. Feirense                       34 11  6 17  51  49   2   39
+   14. FC Porto B                     34 10  7 17  49  71 -22   37
+   15. Sport Lisboa e Benfica B       34 10  4 20  57  73 -16   34
+   16. Chaves                         34  7 12 15  53  57  -4   33
+   17. PTM                            34  6  4 24  42  88 -46   22
+   18. Sporting CP B                  34  0  0 34  19 202-183    0
+
+Liga 3 (Portuguese Third Division - South)
+
+  Série A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. P. Ferreira                    18 10  2  6  39  34   5   32
+    2. Varzim Sport Clube             18  8  6  4  33  23  10   30
+    3. Paredes                        18  7  7  4  33  25   8   28
+    4. Sport Clube Vianense           18  8  4  6  38  32   6   28
+    5. Fafe                           18  8  4  6  38  33   5   28
+    6. Trofense                       18  7  4  7  33  32   1   25
+    7. Leça Futebol Clube             18  6  7  5  30  29   1   25
+    8. Vitória SC B                   18  7  3  8  31  33  -2   24
+    9. Marco 09                       18  3  6  9  29  42 -13   15
+   10. S. João Ver                    18  4  1 13  27  48 -21   13
+
+  Série B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Caldas Sport Clube             18  9  7  2  35  23  12   34
+    2. Belenenses                     18 10  2  6  40  23  17   32
+    3. Oliveirense                    18  9  4  5  32  24   8   31
+    4. União de Santarém              18  8  5  5  32  31   1   29
+    5. Atlético CP                    18  6  6  6  23  20   3   24
+    6. Lusitano Ginásio Clube         18  6  5  7  30  25   5   23
+    7. Sp. Covilhã                    18  7  1 10  24  29  -5   22
+    8. Mafra                          18  6  3  9  28  41 -13   21
+    9. Vit. Sernache                  18  4  5  9  27  40 -13   17
+   10. Louletano                      18  4  4 10  26  41 -15   16
+
+  Promotion phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Paredes                        14  8  5  1  26  10  16   29
+    2. Oliveirense                    14  6  4  4  23  19   4   22
+    3. P. Ferreira                    14  6  4  4  23  20   3   22
+    4. Caldas Sport Clube             14  6  3  5  25  19   6   21
+    5. Varzim Sport Clube             14  4  6  4  24  22   2   18
+    6. Belenenses                     14  5  3  6  22  27  -5   18
+    7. Sport Clube Vianense           14  2  6  6  14  26 -12   12
+    8. União de Santarém              14  3  1 10  17  31 -14   10
+
+  Relegation phase A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Trofense                       10  8  1  1  24  10  14   30
+    2. Fafe                           10  6  1  3  16  16   0   25
+    3. Vitória SC B                   10  5  0  5  19  18   1   18
+    4. S. João Ver                    10  4  3  3  21  21   0   16
+    5. Marco 09                       10  2  2  6  10  15  -5   10
+    6. Leça Futebol Clube             10  1  1  8   8  18 -10    8
+
+  Relegation phase B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Atlético CP                    10  5  4  1  15  10   5   25
+    2. Lusitano Ginásio Clube         10  5  3  2  20  10  10   23
+    3. Sp. Covilhã                    10  3  4  3  16  15   1   17
+    4. Mafra                          10  3  2  5  14  17  -3   14
+    5. Vit. Sernache                  10  3  1  6  11  15  -4   12
+    6. Louletano                      10  3  2  5  12  21  -9   12
+
+Portugal Championship - Group A (Portugal Championship - Group A)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Rebordosa Atlético Clube       26 16  5  5  51  30  21   53
+    2. AD Ponte da Barca              26 15  4  7  47  23  24   49
+    3. SC Braga B                     26 13  6  7  41  29  12   45
+    4. SC Maria da Fonte              26 11 10  5  39  28  11   43
+    5. FC Vinhais                     26 11  7  8  39  34   5   40
+    6. GD Chaves B                    26 13  1 12  37  45  -8   40
+    7. Vila Meã                       26  8  9  9  38  41  -3   33
+    8. Brito Sport Clube              26  9  5 12  30  44 -14   32
+    9. Limianos                       26  9  3 14  46  52  -6   30
+   10. FC Maia Lidador                26  8  6 12  40  49  -9   30
+   11. Futebol Clube Tirsense         26  7  8 11  35  33   2   29
+   12. CDC Montalegre                 26  7  7 12  40  47  -7   28
+   13. Bragança                       26  7  6 13  36  51 -15   27
+   14. Celoricense                    26  4 11 11  27  40 -13   23
+
+Portugal Championship - Group B (Portugal Championship - Group B)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Sport Clube Beira-Mar          26 19  2  5  57  25  32   59
+    2. Machico                        26 17  4  5  55  28  27   55
+    3. AD Sanjoanense                 26 14  4  8  48  39   9   46
+    4. Estrela da Calheta FC          26 12  5  9  51  41  10   41
+    5. União Lamas                    26 11  8  7  44  38   6   41
+    6. Cinfães                        26 12  4 10  55  47   8   40
+    7. Salgueiros                     26 11  6  9  47  47   0   39
+    8. Camacha                        26 10  5 11  43  49  -6   35
+    9. Florgrade Football Club        26  8  8 10  45  52  -7   32
+   10. AD Castro Daire                26  7  7 12  28  38 -10   28
+   11. Alpendorada                    26  7  6 13  41  44  -3   27
+   12. AD Ovarense                    26  7  5 14  33  53 -20   26
+   13. Guarda FC                      26  5  6 15  30  52 -22   21
+   14. UD Sousense                    26  3  8 15  22  46 -24   17
+
+Portugal Championship - Group C (Portugal Championship - Group C)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. AD Fazendense                  26 17  3  6  50  41   9   54
+    2. Malveira                       26 15  7  4  58  30  28   52
+    3. Associação Naval 1893          26 16  4  6  55  36  19   52
+    4. O Elvas                        26 15  4  7  45  26  19   49
+    5. Marialvas                      26 14  4  8  52  32  20   46
+    6. Mortágua Futebol Clube         26 11  9  6  55  31  24   42
+    7. AD Nogueirense                 26 13  2 11  50  40  10   41
+    8. Fátima                         26  9  4 13  43  58 -15   31
+    9. GD Os Nazarenos                26  6 11  9  27  33  -6   29
+   10. União da Serra                 26  8  5 13  35  46 -11   29
+   11. Benfica CB                     26  7  6 13  36  46 -10   27
+   12. Oliveira do Hospital           26  7  3 16  33  53 -20   24
+   13. Sertanense FC                  26  5  6 15  33  65 -32   21
+   14. FC Alverca B                   26  2  6 18  20  55 -35   12
+
+Portugal Championship - Group D (Portugal Championship - Group D)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Amora Futebol Clube            26 17  5  4  40  24  16   56
+    2. Vitória FC                     26 14  7  5  47  26  21   49
+    3. Juventude Lajense              26 11  7  8  36  39  -3   40
+    4. Real SC                        26 10  9  7  37  31   6   39
+    5. Imortal DC                     26 11  6  9  45  40   5   39
+    6. Juventude Sport Clube          26 11  6  9  45  41   4   39
+    7. Alcochetense                   26 11  6  9  28  24   4   39
+    8. GD Portel                      26 11  5 10  43  39   4   38
+    9. SC Mineiro Aljustrelense       26  9  6 11  30  35  -5   33
+   10. Lagoa                          26  9  5 12  42  42   0   32
+   11. Futebol Clube de Serpa         26  8  5 13  47  47   0   29
+   12. Sport União Sintrense          26  8  4 14  27  38 -11   28
+   13. Santa Clara B                  26  6  8 12  31  43 -12   26
+   14. 1º Dezembro                    26  3  7 16  30  59 -29   16
+
+  por-3-po1
+    po-final (2027-06-09), 1 tie
+      Chaves                         3-0     P. Ferreira                    Chaves
+
+  por-tl
+    r1 (2026-07-22), 14 ties
+      Sporting CP B                  0-8     Académica                      Académica
+      Amarante Futebol Clube         3-0     Sport Lisboa e Benfica B       Amarante Futebol Clube
+      Felgueiras                     2-0     PTM                            Felgueiras
+      FC Porto B                     3-2     Feirense                       FC Porto B
+      Sporting Clube Farense         goes through without playing
+      Torreense                      goes through without playing
+      Futebol Clube de Vizela        goes through without playing
+      Penafiel                       goes through without playing
+      Leiria                         goes through without playing
+      TND                            goes through without playing
+      Leixões                        goes through without playing
+      Chaves                         goes through without playing
+      Lusitânia Lourosa              goes through without playing
+      AVS Futebol SAD                goes through without playing
+    r2 (2026-08-26), 16 ties
+      Amarante Futebol Clube         2-3     Santa Clara                    Santa Clara
+      Alverca SAD                    4-1     Nacional da Madeira            Alverca SAD
+      Chaves                         1-1     Gil Vicente                    Chaves (penalties)
+      Futebol Clube de Vizela        4-1     Leixões                        Futebol Clube de Vizela
+      Académica                      0-0     Futebol Clube do Porto         Académica (penalties)
+      Felgueiras                     4-2     Rio Ave Futebol Clube          Felgueiras
+      Vitória Sport Clube            3-2     Sporting Clube Farense         Vitória Sport Clube
+      MRT                            2-1     Ac. Viseu                      MRT
+      Sport Lisboa e Benfica         5-0     Casa Pia Atlético Clube        Sport Lisboa e Benfica
+      TND                            2-2     Lusitânia Lourosa              TND (extra time)
+      Torreense                      1-4     Sporting Clube de Braga        Sporting Clube de Braga
+      Famalicão                      2-1     Futebol Clube de Arouca        Famalicão
+      Estoril Praia                  2-1     Penafiel                       Estoril Praia
+      AVS Futebol SAD                2-1     Moreirense Futebol Clube       AVS Futebol SAD
+      Estrela da Amadora SAD         1-2     Sporting CP                    Sporting CP
+      FC Porto B                     0-3     Leiria                         Leiria
+    r3 (2026-11-25), 8 ties
+      Sport Lisboa e Benfica         0-0     Famalicão                      Famalicão (penalties)
+      Chaves                         0-1     MRT                            MRT
+      Santa Clara                    1-0     Futebol Clube de Vizela        Santa Clara
+      AVS Futebol SAD                2-0     Sporting CP                    AVS Futebol SAD
+      TND                            3-2     Vitória Sport Clube            TND
+      Leiria                         3-2     Académica                      Leiria
+      Alverca SAD                    1-0     Sporting Clube de Braga        Alverca SAD
+      Estoril Praia                  5-2     Felgueiras                     Estoril Praia
+    qf (2026-12-16), 4 ties
+      AVS Futebol SAD                2-1     Santa Clara                    AVS Futebol SAD
+      Alverca SAD                    1-2     Estoril Praia                  Estoril Praia
+      Famalicão                      1-0     TND                            Famalicão
+      Leiria                         1-3     MRT                            MRT
+    sf (2027-01-26), 2 ties
+      MRT                            0-4     Estoril Praia                  Estoril Praia
+      Famalicão                      2-3     AVS Futebol SAD                AVS Futebol SAD
+    f (2027-01-27), 1 tie
+      Estoril Praia                  1-3     AVS Futebol SAD                AVS Futebol SAD
+
+  por-tp
+    r1 (2026-09-15), 54 ties
+      GD Os Nazarenos                0-1     Benfica CB                     Benfica CB
+      FC Alverca B                   2-3     Santa Clara B                  Santa Clara B
+      Florgrade Football Club        goes through without playing
+      Alcochetense                   goes through without playing
+      Amora Futebol Clube            goes through without playing
+      Salgueiros                     goes through without playing
+      Cinfães                        goes through without playing
+      Machico                        goes through without playing
+      AD Sanjoanense                 goes through without playing
+      Rebordosa Atlético Clube       goes through without playing
+      Sport Clube Beira-Mar          goes through without playing
+      Camacha                        goes through without playing
+      Juventude Sport Clube          goes through without playing
+      Futebol Clube Tirsense         goes through without playing
+      Associação Naval 1893          goes through without playing
+      Lagoa                          goes through without playing
+      Alpendorada                    goes through without playing
+      Malveira                       goes through without playing
+      Vitória FC                     goes through without playing
+      AD Ovarense                    goes through without playing
+      Marialvas                      goes through without playing
+      O Elvas                        goes through without playing
+      Vila Meã                       goes through without playing
+      Juventude Lajense              goes through without playing
+      Oliveira do Hospital           goes through without playing
+      AD Castro Daire                goes through without playing
+      Celoricense                    goes through without playing
+      Brito Sport Clube              goes through without playing
+      União Lamas                    goes through without playing
+      Limianos                       goes through without playing
+      SC Maria da Fonte              goes through without playing
+      Mortágua Futebol Clube         goes through without playing
+      FC Maia Lidador                goes through without playing
+      Guarda FC                      goes through without playing
+      Sport União Sintrense          goes through without playing
+      1º Dezembro                    goes through without playing
+      Bragança                       goes through without playing
+      CDC Montalegre                 goes through without playing
+      Futebol Clube de Serpa         goes through without playing
+      SC Braga B                     goes through without playing
+      Real SC                        goes through without playing
+      AD Ponte da Barca              goes through without playing
+      UD Sousense                    goes through without playing
+      Estrela da Calheta FC          goes through without playing
+      Fátima                         goes through without playing
+      FC Vinhais                     goes through without playing
+      GD Chaves B                    goes through without playing
+      União da Serra                 goes through without playing
+      Imortal DC                     goes through without playing
+      SC Mineiro Aljustrelense       goes through without playing
+      Sertanense FC                  goes through without playing
+      AD Fazendense                  goes through without playing
+      GD Portel                      goes through without playing
+      AD Nogueirense                 goes through without playing
+    r2 (2026-10-20), 46 ties
+      Sp. Covilhã                    0-1     Sport União Sintrense          Sport União Sintrense
+      P. Ferreira                    4-2     Atlético CP                    P. Ferreira
+      FC Maia Lidador                0-7     AVS Futebol SAD                AVS Futebol SAD
+      Vit. Sernache                  2-4     Torreense                      Torreense
+      Belenenses                     3-1     Futebol Clube de Vizela        Belenenses
+      Lusitano Ginásio Clube         3-2     União Lamas                    Lusitano Ginásio Clube
+      Louletano                      2-2     Varzim Sport Clube             Louletano (extra time)
+      Mafra                          2-1     FC Vinhais                     Mafra
+      AD Nogueirense                 3-0     Fátima                         AD Nogueirense
+      Vitória FC                     3-0     1º Dezembro                    Vitória FC
+      Caldas Sport Clube             2-1     Alpendorada                    Caldas Sport Clube
+      Futebol Clube Tirsense         1-0     S. João Ver                    Futebol Clube Tirsense
+      Guarda FC                      2-0     Rebordosa Atlético Clube       Guarda FC
+      SC Maria da Fonte              3-0     O Elvas                        SC Maria da Fonte
+      PTM                            3-1     Associação Naval 1893          PTM
+      Leça Futebol Clube             5-0     Vila Meã                       Leça Futebol Clube
+      AD Ovarense                    1-1     Sertanense FC                  Sertanense FC (extra time)
+      Lusitânia Lourosa              1-1     UD Sousense                    Lusitânia Lourosa (extra time)
+      Real SC                        2-0     Florgrade Football Club        Real SC
+      AD Fazendense                  4-1     Fafe                           AD Fazendense
+      Amarante Futebol Clube         1-3     Sport Clube Vianense           Sport Clube Vianense
+      Benfica CB                     1-1     Amora Futebol Clube            Amora Futebol Clube (penalties)
+      FC Porto B                     2-2     Salgueiros                     FC Porto B (penalties)
+      SC Mineiro Aljustrelense       1-0     Chaves                         SC Mineiro Aljustrelense
+      Imortal DC                     3-3     Cinfães                        Cinfães (extra time)
+      Estrela da Calheta FC          2-3     Juventude Sport Clube          Juventude Sport Clube
+      Futebol Clube de Serpa         0-3     Sport Clube Beira-Mar          Sport Clube Beira-Mar
+      Oliveira do Hospital           3-1     Brito Sport Clube              Oliveira do Hospital
+      Alcochetense                   0-3     Trofense                       Trofense
+      Leiria                         5-0     SC Braga B                     Leiria
+      AD Sanjoanense                 0-0     Santa Clara B                  Santa Clara B (extra time)
+      Felgueiras                     5-0     Marialvas                      Felgueiras
+      Limianos                       0-3     Oliveirense                    Oliveirense
+      CDC Montalegre                 0-5     Penafiel                       Penafiel
+      Marco 09                       4-1     Sport Lisboa e Benfica B       Marco 09
+      Bragança                       4-3     Sporting Clube Farense         Bragança
+      Paredes                        1-1     Feirense                       Paredes (penalties)
+      GD Chaves B                    0-2     Vitória SC B                   Vitória SC B
+      AD Ponte da Barca              0-0     União de Santarém              União de Santarém (extra time)
+      Celoricense                    0-4     Machico                        Machico
+      Leixões                        0-1     TND                            TND
+      Malveira                       1-2     Lagoa                          Lagoa
+      União da Serra                 2-2     Camacha                        Camacha (penalties)
+      Académica                      2-3     AD Castro Daire                AD Castro Daire
+      Sporting CP B                  0-6     Mortágua Futebol Clube         Mortágua Futebol Clube
+      GD Portel                      1-0     Juventude Lajense              GD Portel
+    r3 (2026-11-17), 32 ties
+      TND                            1-2     Nacional da Madeira            Nacional da Madeira
+      Alverca SAD                    0-1     Oliveirense                    Oliveirense
+      Sporting Clube de Braga        2-0     Trofense                       Sporting Clube de Braga
+      Bragança                       1-2     Futebol Clube Tirsense         Futebol Clube Tirsense
+      Rio Ave Futebol Clube          2-0     Moreirense Futebol Clube       Rio Ave Futebol Clube
+      União de Santarém              2-4     Leiria                         Leiria
+      P. Ferreira                    1-1     Camacha                        P. Ferreira (extra time)
+      Santa Clara                    4-0     Vitória SC B                   Santa Clara
+      Lusitânia Lourosa              1-3     Marco 09                       Marco 09
+      Sporting CP                    3-1     Mortágua Futebol Clube         Sporting CP
+      Estrela da Amadora SAD         8-1     Sport União Sintrense          Estrela da Amadora SAD
+      Sport Lisboa e Benfica         2-0     Leça Futebol Clube             Sport Lisboa e Benfica
+      Belenenses                     0-1     Futebol Clube do Porto         Futebol Clube do Porto
+      Estoril Praia                  5-0     Sport Clube Beira-Mar          Estoril Praia
+      Casa Pia Atlético Clube        1-2     Paredes                        Paredes
+      AVS Futebol SAD                0-1     Lusitano Ginásio Clube         Lusitano Ginásio Clube
+      SC Maria da Fonte              0-0     SC Mineiro Aljustrelense       SC Maria da Fonte (extra time)
+      Guarda FC                      0-1     Santa Clara B                  Santa Clara B
+      Louletano                      4-1     Lagoa                          Louletano
+      Famalicão                      2-0     Cinfães                        Famalicão
+      Felgueiras                     3-1     MRT                            Felgueiras
+      AD Castro Daire                1-1     Torreense                      AD Castro Daire (penalties)
+      Ac. Viseu                      2-0     Vitória FC                     Ac. Viseu
+      Mafra                          0-0     PTM                            Mafra (extra time)
+      Juventude Sport Clube          3-1     Sport Clube Vianense           Juventude Sport Clube
+      Caldas Sport Clube             0-2     Machico                        Machico
+      AD Fazendense                  3-3     Amora Futebol Clube            Amora Futebol Clube (extra time)
+      Sertanense FC                  1-5     FC Porto B                     FC Porto B
+      AD Nogueirense                 1-1     Oliveira do Hospital           Oliveira do Hospital (penalties)
+      Penafiel                       2-1     Real SC                        Penafiel
+      Gil Vicente                    2-1     GD Portel                      Gil Vicente
+      Futebol Clube de Arouca        2-2     Vitória Sport Clube            Vitória Sport Clube (penalties)
+    r4 (2026-12-22), 16 ties
+      Machico                        0-1     Estoril Praia                  Estoril Praia
+      Marco 09                       0-3     Sport Lisboa e Benfica         Sport Lisboa e Benfica
+      Futebol Clube do Porto         3-1     Ac. Viseu                      Futebol Clube do Porto
+      Oliveirense                    1-1     Famalicão                      Famalicão (penalties)
+      Gil Vicente                    2-2     Vitória Sport Clube            Vitória Sport Clube (penalties)
+      Lusitano Ginásio Clube         0-0     Nacional da Madeira            Nacional da Madeira (extra time)
+      AD Castro Daire                0-3     SC Maria da Fonte              SC Maria da Fonte
+      FC Porto B                     0-2     P. Ferreira                    P. Ferreira
+      Mafra                          1-2     Louletano                      Louletano
+      Oliveira do Hospital           2-4     Leiria                         Leiria
+      Paredes                        2-0     Juventude Sport Clube          Paredes
+      Felgueiras                     1-1     Sporting CP                    Felgueiras (penalties)
+      Sporting Clube de Braga        3-0     Rio Ave Futebol Clube          Sporting Clube de Braga
+      Santa Clara B                  1-3     Penafiel                       Penafiel
+      Santa Clara                    5-1     Estrela da Amadora SAD         Santa Clara
+      Futebol Clube Tirsense         3-2     Amora Futebol Clube            Futebol Clube Tirsense
+    r5 (2027-01-19), 8 ties
+      Futebol Clube do Porto         3-1     Louletano                      Futebol Clube do Porto
+      Felgueiras                     2-2     Santa Clara                    Felgueiras (penalties)
+      Sport Lisboa e Benfica         6-1     Penafiel                       Sport Lisboa e Benfica
+      P. Ferreira                    1-4     Sporting Clube de Braga        Sporting Clube de Braga
+      Vitória Sport Clube            0-2     Estoril Praia                  Estoril Praia
+      Leiria                         2-2     Nacional da Madeira            Leiria (extra time)
+      Famalicão                      2-0     SC Maria da Fonte              Famalicão
+      Paredes                        1-1     Futebol Clube Tirsense         Paredes (penalties)
+    qf (2027-02-10), 4 ties
+      Sport Lisboa e Benfica         3-4     Sporting Clube de Braga        Sporting Clube de Braga
+      Leiria                         2-1     Felgueiras                     Leiria
+      Futebol Clube do Porto         2-1     Famalicão                      Futebol Clube do Porto
+      Paredes                        1-1     Estoril Praia                  Estoril Praia (extra time)
+    sf (2027-03-03), 2 ties
+      Futebol Clube do Porto         1-2     Leiria                         Leiria
+      Estoril Praia                  0-4     Sporting Clube de Braga        Sporting Clube de Braga
+    f (2027-06-01), 1 tie
+      Leiria                         1-2     Sporting Clube de Braga        Sporting Clube de Braga
+
+who moved, and what moved them
+  MRT: Portuguese Premier League -> Portuguese Second League (relegated)
+  Leça Futebol Clube: Portuguese Third Division - South -> Portugal Championship - Group B (relegated from the Relegation phase A)
+  Sport Clube Beira-Mar: Portugal Championship - Group B -> Portuguese Third Division - South (promoted)
+  Ac. Viseu: Portuguese Premier League -> Portuguese Second League (relegated)
+  Futebol Clube de Vizela: Portuguese Second League -> Portuguese Premier League (promoted)
+  Marco 09: Portuguese Third Division - South -> Portugal Championship - Group A (relegated from the Relegation phase A)
+  Oliveirense: Portuguese Third Division - South -> Portuguese Second League (promoted from the Promotion phase)
+  Torreense: Portuguese Second League -> Portuguese Premier League (promoted)
+  PTM: Portuguese Second League -> Portuguese Third Division - South (relegated)
+  Louletano: Portuguese Third Division - South -> Portugal Championship - Group D (relegated from the Relegation phase B)
+  Amora Futebol Clube: Portugal Championship - Group D -> Portuguese Third Division - South (promoted)
+  Paredes: Portuguese Third Division - South -> Portuguese Second League (promoted from the Promotion phase)
+  Sporting CP B: Portuguese Second League -> Portuguese Third Division - South (relegated)
+  Vit. Sernache: Portuguese Third Division - South -> Portugal Championship - Group C (relegated from the Relegation phase B)
+  Rebordosa Atlético Clube: Portugal Championship - Group A -> Portuguese Third Division - South (promoted)
+  AD Fazendense: Portugal Championship - Group C -> Portuguese Third Division - South (promoted)
+  [db] Rebordosa Atlético Clube: Portugal Championship - Group A -> Portuguese Third Division - South
+  [db] Sport Clube Beira-Mar: Portugal Championship - Group B -> Portuguese Third Division - South
+  [db] AD Fazendense: Portugal Championship - Group C -> Portuguese Third Division - South
+  [db] Amora Futebol Clube: Portugal Championship - Group D -> Portuguese Third Division - South
+  [db] Ac. Viseu: Portuguese Premier League -> Portuguese Second League
+  [db] MRT: Portuguese Premier League -> Portuguese Second League
+  [db] Futebol Clube de Vizela: Portuguese Second League -> Portuguese Premier League
+  [db] PTM: Portuguese Second League -> Portuguese Third Division - South
+  [db] Sporting CP B: Portuguese Second League -> Portuguese Third Division - South
+  [db] Torreense: Portuguese Second League -> Portuguese Premier League
+  [db] Leça Futebol Clube: Portuguese Third Division - South -> Portugal Championship - Group B
+  [db] Louletano: Portuguese Third Division - South -> Portugal Championship - Group D
+  [db] Marco 09: Portuguese Third Division - South -> Portugal Championship - Group A
+  [db] Oliveirense: Portuguese Third Division - South -> Portuguese Second League
+  [db] Paredes: Portuguese Third Division - South -> Portuguese Second League
+  [db] Vit. Sernache: Portuguese Third Division - South -> Portugal Championship - Group C
+
+every league is the size its file says
+
+=== season 2, played to 2028-06-30 ===
+
+Portuguese Premier League (Portuguese Premier League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Futebol Clube do Porto         34 24  5  5  88  38  50   77
+    2. Sporting Clube de Braga        34 21  8  5  81  46  35   71
+    3. Sporting CP                    34 21  4  9  69  37  32   67
+    4. Sport Lisboa e Benfica         34 18  5 11  68  51  17   59
+    5. Famalicão                      34 15  9 10  58  51   7   54
+    6. Estrela da Amadora SAD         34 15  7 12  53  48   5   52
+    7. Casa Pia Atlético Clube        34 14  8 12  45  42   3   50
+    8. Vitória Sport Clube            34 14  7 13  58  50   8   49
+    9. Santa Clara                    34 13 10 11  62  58   4   49
+   10. Rio Ave Futebol Clube          34 11 10 13  54  54   0   43
+   11. Gil Vicente                    34 12  7 15  54  58  -4   43
+   12. Alverca SAD                    34 12  7 15  39  52 -13   43
+   13. Futebol Clube de Arouca        34 11  9 14  61  49  12   42
+   14. Estoril Praia                  34 12  3 19  49  73 -24   39
+   15. Nacional da Madeira            34  8  9 17  42  69 -27   33
+   16. Futebol Clube de Vizela        34  7 10 17  47  73 -26   31
+   17. Torreense                      34  8  4 22  44  87 -43   28
+   18. Moreirense Futebol Clube       34  5  8 21  48  84 -36   23
+
+Portuguese Second League (Portuguese Second League)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. TND                            34 20  6  8  83  43  40   66
+    2. Ac. Viseu                      34 19  8  7  58  34  24   65
+    3. Sporting Clube Farense         34 17  6 11  57  45  12   57
+    4. Académica                      34 14 11  9  56  47   9   53
+    5. MRT                            34 13 12  9  52  47   5   51
+    6. Lusitânia Lourosa              34 15  5 14  51  50   1   50
+    7. Paredes                        34 15  5 14  44  46  -2   50
+    8. Feirense                       34 13 10 11  45  42   3   49
+    9. Penafiel                       34 13  9 12  49  46   3   48
+   10. Leiria                         34 12 10 12  62  53   9   46
+   11. AVS Futebol SAD                34 12  9 13  50  43   7   45
+   12. Felgueiras                     34 11 12 11  39  44  -5   45
+   13. FC Porto B                     34 13  6 15  45  53  -8   45
+   14. Leixões                        34 12  8 14  49  43   6   44
+   15. Oliveirense                    34  9  8 17  48  59 -11   35
+   16. Chaves                         34  6 14 14  47  64 -17   32
+   17. Amarante Futebol Clube         34  8  6 20  35  73 -38   30
+   18. Sport Lisboa e Benfica B       34  6 11 17  35  73 -38   29
+
+Liga 3 (Portuguese Third Division - South)
+
+  Série A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Trofense                       18 11  3  4  39  29  10   36
+    2. Sport Clube Vianense           18 10  3  5  41  34   7   33
+    3. Varzim Sport Clube             18  8  4  6  38  27  11   28
+    4. P. Ferreira                    18  8  4  6  43  35   8   28
+    5. Fafe                           18  8  4  6  34  31   3   28
+    6. Amora Futebol Clube            18  8  3  7  32  31   1   27
+    7. Rebordosa Atlético Clube       18  6  4  8  29  29   0   22
+    8. Sport Clube Beira-Mar          18  6  4  8  25  28  -3   22
+    9. Vitória SC B                   18  5  2 11  26  48 -22   17
+   10. S. João Ver                    18  4  1 13  30  45 -15   13
+
+  Série B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Caldas Sport Clube             18 10  4  4  38  18  20   34
+    2. Atlético CP                    18 10  4  4  38  22  16   34
+    3. União de Santarém              18 10  3  5  42  32  10   33
+    4. PTM                            18  9  4  5  40  21  19   31
+    5. Belenenses                     18  8  6  4  50  24  26   30
+    6. Sp. Covilhã                    18  7  5  6  39  29  10   26
+    7. Lusitano Ginásio Clube         18  7  5  6  28  24   4   26
+    8. Mafra                          18  8  1  9  39  39   0   25
+    9. AD Fazendense                  18  3  2 13  29  55 -26   11
+   10. Sporting CP B                  18  1  0 17  18  97 -79    3
+
+  Promotion phase
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. P. Ferreira                    14  7  5  2  27  20   7   26
+    2. Varzim Sport Clube             14  8  2  4  28  22   6   26
+    3. PTM                            14  7  2  5  27  30  -3   23
+    4. Trofense                       14  7  1  6  29  27   2   22
+    5. Atlético CP                    14  5  2  7  17  21  -4   17
+    6. União de Santarém              14  3  6  5  26  22   4   15
+    7. Sport Clube Vianense           14  3  6  5  22  21   1   15
+    8. Caldas Sport Clube             14  2  4  8  22  35 -13   10
+
+  Relegation phase A
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Amora Futebol Clube            10  6  1  3  21  17   4   24
+    2. Sport Clube Beira-Mar          10  6  1  3  25  16   9   22
+    3. Fafe                           10  4  3  3  22  21   1   21
+    4. S. João Ver                    10  5  2  3  23  19   4   18
+    5. Rebordosa Atlético Clube       10  2  1  7  13  25 -12   11
+    6. Vitória SC B                   10  2  2  6  14  20  -6   10
+
+  Relegation phase B
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Belenenses                     10  8  1  1  28  11  17   31
+    2. Lusitano Ginásio Clube         10  5  2  3  24  12  12   21
+    3. Sp. Covilhã                    10  4  3  3  19  13   6   20
+    4. AD Fazendense                  10  5  1  4  18  11   7   18
+    5. Mafra                          10  3  1  6  17  21  -4   13
+    6. Sporting CP B                  10  1  0  9   9  47 -38    4
+
+Portugal Championship - Group A (Portugal Championship - Group A)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. SC Braga B                     26 15  6  5  55  30  25   51
+    2. AD Ponte da Barca              26 15  6  5  53  28  25   51
+    3. SC Maria da Fonte              26 14  7  5  49  31  18   49
+    4. Futebol Clube Tirsense         26 13  6  7  49  33  16   45
+    5. Limianos                       26 12  6  8  53  40  13   42
+    6. FC Maia Lidador                26 12  5  9  37  40  -3   41
+    7. FC Vinhais                     26 11  5 10  40  39   1   38
+    8. GD Chaves B                    26 10  3 13  36  45  -9   33
+    9. Marco 09                       26  9  5 12  41  39   2   32
+   10. Vila Meã                       26  9  3 14  41  58 -17   30
+   11. Brito Sport Clube              26  8  5 13  41  55 -14   29
+   12. Celoricense                    26  7  5 14  32  47 -15   26
+   13. CDC Montalegre                 26  7  3 16  29  54 -25   24
+   14. Bragança                       26  4  7 15  33  50 -17   19
+
+Portugal Championship - Group B (Portugal Championship - Group B)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Leça Futebol Clube             26 15  6  5  55  24  31   51
+    2. Camacha                        26 16  3  7  45  27  18   51
+    3. Salgueiros                     26 14  6  6  43  33  10   48
+    4. Alpendorada                    26 13  5  8  48  39   9   44
+    5. Guarda FC                      26 12  6  8  47  37  10   42
+    6. AD Sanjoanense                 26 10  8  8  48  47   1   38
+    7. Florgrade Football Club        26 10  6 10  42  50  -8   36
+    8. Machico                        26  9  8  9  40  36   4   35
+    9. União Lamas                    26  8  8 10  39  44  -5   32
+   10. Estrela da Calheta FC          26  8  5 13  29  37  -8   29
+   11. AD Castro Daire                26  8  3 15  39  58 -19   27
+   12. Cinfães                        26  5  9 12  42  48  -6   24
+   13. UD Sousense                    26  5  8 13  21  46 -25   23
+   14. AD Ovarense                    26  3 11 12  32  44 -12   20
+
+Portugal Championship - Group C (Portugal Championship - Group C)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Vit. Sernache                  26 14  9  3  57  25  32   51
+    2. Associação Naval 1893          26 14  6  6  59  33  26   48
+    3. AD Nogueirense                 26 13  4  9  36  31   5   43
+    4. O Elvas                        26 11 10  5  51  47   4   43
+    5. Mortágua Futebol Clube         26 11  8  7  55  37  18   41
+    6. Marialvas                      26 11  6  9  57  38  19   39
+    7. União da Serra                 26 11  5 10  38  42  -4   38
+    8. GD Os Nazarenos                26 10  6 10  25  30  -5   36
+    9. Oliveira do Hospital           26 10  5 11  51  53  -2   35
+   10. Malveira                       26 11  2 13  47  54  -7   35
+   11. Fátima                         26  9  3 14  34  51 -17   30
+   12. FC Alverca B                   26  6  8 12  23  32  -9   26
+   13. Sertanense FC                  26  8  1 17  44  68 -24   25
+   14. Benfica CB                     26  4  5 17  28  64 -36   17
+
+Portugal Championship - Group D (Portugal Championship - Group D)
+
+  the league, every match it played
+      club                            P  W  D  L  GF  GA  GD  Pts
+    1. Juventude Sport Clube          26 15  4  7  38  21  17   49
+    2. Alcochetense                   26 14  6  6  44  32  12   48
+    3. Real SC                        26 13  6  7  35  22  13   45
+    4. Lagoa                          26 12  7  7  47  33  14   43
+    5. Louletano                      26 13  4  9  50  41   9   43
+    6. Santa Clara B                  26 10  9  7  38  35   3   39
+    7. Futebol Clube de Serpa         26 10  7  9  44  36   8   37
+    8. Vitória FC                     26 11  4 11  42  40   2   37
+    9. Sport União Sintrense          26 10  6 10  39  35   4   36
+   10. Juventude Lajense              26  9  7 10  38  39  -1   34
+   11. 1º Dezembro                    26  7  7 12  39  51 -12   28
+   12. GD Portel                      26  7  6 13  34  49 -15   27
+   13. Imortal DC                     26  6  6 14  33  49 -16   24
+   14. SC Mineiro Aljustrelense       26  3  5 18  17  55 -38   14
+
+  por-3-po1
+    po-final (2028-06-09), 1 tie
+      Chaves                         4-3     PTM                            Chaves
+
+  por-tl
+    r1 (2027-07-27), 14 ties
+      Paredes                        1-0     Académica                      Paredes
+      Amarante Futebol Clube         0-1     Sport Lisboa e Benfica B       Sport Lisboa e Benfica B
+      Feirense                       1-0     Felgueiras                     Feirense
+      FC Porto B                     2-3     Oliveirense                    Oliveirense
+      Sporting Clube Farense         goes through without playing
+      MRT                            goes through without playing
+      Ac. Viseu                      goes through without playing
+      Penafiel                       goes through without playing
+      Leiria                         goes through without playing
+      TND                            goes through without playing
+      Leixões                        goes through without playing
+      Chaves                         goes through without playing
+      Lusitânia Lourosa              goes through without playing
+      AVS Futebol SAD                goes through without playing
+    r2 (2027-08-31), 16 ties
+      Sport Lisboa e Benfica B       0-0     Santa Clara                    Sport Lisboa e Benfica B (penalties)
+      Nacional da Madeira            1-1     Gil Vicente                    Gil Vicente (extra time)
+      Futebol Clube de Vizela        3-4     Futebol Clube de Arouca        Futebol Clube de Arouca
+      Moreirense Futebol Clube       0-1     Chaves                         Chaves
+      Feirense                       0-2     Futebol Clube do Porto         Futebol Clube do Porto
+      Oliveirense                    0-0     Sporting Clube Farense         Sporting Clube Farense (penalties)
+      Famalicão                      2-0     Casa Pia Atlético Clube        Famalicão
+      Ac. Viseu                      2-0     Estrela da Amadora SAD         Ac. Viseu
+      Sporting CP                    1-0     Rio Ave Futebol Clube          Sporting CP
+      Leixões                        1-1     Lusitânia Lourosa              Leixões (extra time)
+      MRT                            2-4     Sporting Clube de Braga        Sporting Clube de Braga
+      Alverca SAD                    0-3     Vitória Sport Clube            Vitória Sport Clube
+      Estoril Praia                  1-2     Leiria                         Leiria
+      AVS Futebol SAD                3-1     Penafiel                       AVS Futebol SAD
+      Torreense                      2-4     Sport Lisboa e Benfica         Sport Lisboa e Benfica
+      Paredes                        2-1     TND                            Paredes
+    r3 (2027-11-30), 8 ties
+      Futebol Clube do Porto         2-0     Famalicão                      Futebol Clube do Porto
+      Chaves                         1-1     Gil Vicente                    Gil Vicente (penalties)
+      Sporting Clube Farense         1-4     Ac. Viseu                      Ac. Viseu
+      AVS Futebol SAD                0-1     Sporting CP                    Sporting CP
+      Leixões                        2-0     Futebol Clube de Arouca        Leixões
+      Leiria                         2-1     Sport Lisboa e Benfica B       Leiria
+      Vitória Sport Clube            3-2     Sport Lisboa e Benfica         Vitória Sport Clube
+      Sporting Clube de Braga        3-0     Paredes                        Sporting Clube de Braga
+    qf (2027-12-15), 4 ties
+      Leixões                        4-4     Gil Vicente                    Leixões (penalties)
+      Sporting CP                    2-6     Futebol Clube do Porto         Futebol Clube do Porto
+      Sporting Clube de Braga        2-1     Leiria                         Sporting Clube de Braga
+      Ac. Viseu                      0-4     Vitória Sport Clube            Vitória Sport Clube
+    sf (2028-01-26), 2 ties
+      Vitória Sport Clube            3-1     Futebol Clube do Porto         Vitória Sport Clube
+      Sporting Clube de Braga        3-1     Leixões                        Sporting Clube de Braga
+    f (2028-02-01), 1 tie
+      Sporting Clube de Braga        1-2     Vitória Sport Clube            Vitória Sport Clube
+
+  por-tp
+    r1 (2027-09-14), 54 ties
+      FC Alverca B                   0-1     Benfica CB                     Benfica CB
+      GD Os Nazarenos                1-2     Santa Clara B                  Santa Clara B
+      Marco 09                       goes through without playing
+      Alcochetense                   goes through without playing
+      Florgrade Football Club        goes through without playing
+      Leça Futebol Clube             goes through without playing
+      Louletano                      goes through without playing
+      AD Sanjoanense                 goes through without playing
+      Salgueiros                     goes through without playing
+      Cinfães                        goes through without playing
+      Machico                        goes through without playing
+      Juventude Sport Clube          goes through without playing
+      Vit. Sernache                  goes through without playing
+      Camacha                        goes through without playing
+      Lagoa                          goes through without playing
+      Marialvas                      goes through without playing
+      Futebol Clube Tirsense         goes through without playing
+      Juventude Lajense              goes through without playing
+      Associação Naval 1893          goes through without playing
+      Oliveira do Hospital           goes through without playing
+      Alpendorada                    goes through without playing
+      Malveira                       goes through without playing
+      Vitória FC                     goes through without playing
+      AD Ovarense                    goes through without playing
+      O Elvas                        goes through without playing
+      Vila Meã                       goes through without playing
+      Limianos                       goes through without playing
+      AD Castro Daire                goes through without playing
+      Celoricense                    goes through without playing
+      Brito Sport Clube              goes through without playing
+      1º Dezembro                    goes through without playing
+      Bragança                       goes through without playing
+      União Lamas                    goes through without playing
+      Futebol Clube de Serpa         goes through without playing
+      SC Maria da Fonte              goes through without playing
+      Mortágua Futebol Clube         goes through without playing
+      FC Maia Lidador                goes through without playing
+      Guarda FC                      goes through without playing
+      Real SC                        goes through without playing
+      SC Braga B                     goes through without playing
+      Sport União Sintrense          goes through without playing
+      AD Ponte da Barca              goes through without playing
+      Fátima                         goes through without playing
+      GD Chaves B                    goes through without playing
+      CDC Montalegre                 goes through without playing
+      UD Sousense                    goes through without playing
+      Estrela da Calheta FC          goes through without playing
+      FC Vinhais                     goes through without playing
+      União da Serra                 goes through without playing
+      Imortal DC                     goes through without playing
+      SC Mineiro Aljustrelense       goes through without playing
+      Sertanense FC                  goes through without playing
+      GD Portel                      goes through without playing
+      AD Nogueirense                 goes through without playing
+    r2 (2027-10-19), 46 ties
+      Sp. Covilhã                    2-1     Mortágua Futebol Clube         Sp. Covilhã
+      Feirense                       4-1     Atlético CP                    Feirense
+      Futebol Clube de Serpa         1-3     AVS Futebol SAD                AVS Futebol SAD
+      Machico                        0-0     MRT                            MRT (penalties)
+      Belenenses                     0-4     Ac. Viseu                      Ac. Viseu
+      Lusitano Ginásio Clube         5-1     Brito Sport Clube              Lusitano Ginásio Clube
+      Louletano                      0-0     Varzim Sport Clube             Varzim Sport Clube (penalties)
+      Mafra                          4-1     Estrela da Calheta FC          Mafra
+      AD Nogueirense                 2-2     UD Sousense                    AD Nogueirense (extra time)
+      Oliveira do Hospital           3-2     FC Maia Lidador                Oliveira do Hospital
+      Caldas Sport Clube             2-1     Juventude Lajense              Caldas Sport Clube
+      Lagoa                          1-2     Florgrade Football Club        Florgrade Football Club
+      SC Maria da Fonte              0-2     Vit. Sernache                  Vit. Sernache
+      União Lamas                    2-3     Vitória FC                     Vitória FC
+      PTM                            1-1     Marialvas                      PTM (extra time)
+      Trofense                       5-0     AD Ovarense                    Trofense
+      Alpendorada                    2-3     Sertanense FC                  Sertanense FC
+      Lusitânia Lourosa              3-0     GD Chaves B                    Lusitânia Lourosa
+      AD Ponte da Barca              1-1     Paredes                        AD Ponte da Barca (extra time)
+      AD Fazendense                  2-0     Fafe                           AD Fazendense
+      Amarante Futebol Clube         1-1     Sport Clube Vianense           Sport Clube Vianense (extra time)
+      Benfica CB                     1-3     Amora Futebol Clube            Amora Futebol Clube
+      FC Porto B                     1-0     AD Sanjoanense                 FC Porto B
+      SC Mineiro Aljustrelense       1-0     Chaves                         SC Mineiro Aljustrelense
+      Imortal DC                     3-1     Salgueiros                     Imortal DC
+      CDC Montalegre                 2-2     Camacha                        CDC Montalegre (extra time)
+      SC Braga B                     1-2     Rebordosa Atlético Clube       Rebordosa Atlético Clube
+      Vila Meã                       3-2     Celoricense                    Vila Meã
+      Leça Futebol Clube             0-2     S. João Ver                    S. João Ver
+      Leiria                         4-1     Sport União Sintrense          Leiria
+      Juventude Sport Clube          1-0     Santa Clara B                  Juventude Sport Clube
+      Felgueiras                     2-1     Malveira                       Felgueiras
+      1º Dezembro                    1-4     Oliveirense                    Oliveirense
+      Real SC                        2-1     Penafiel                       Real SC
+      Marco 09                       1-5     Sport Lisboa e Benfica B       Sport Lisboa e Benfica B
+      Guarda FC                      1-1     Sporting Clube Farense         Sporting Clube Farense (extra time)
+      Alcochetense                   2-0     P. Ferreira                    Alcochetense
+      FC Vinhais                     4-1     Bragança                       FC Vinhais
+      Fátima                         0-3     União de Santarém              União de Santarém
+      AD Castro Daire                2-2     Cinfães                        Cinfães (extra time)
+      Leixões                        1-1     TND                            TND (extra time)
+      Associação Naval 1893          3-0     Futebol Clube Tirsense         Associação Naval 1893
+      União da Serra                 1-1     Sport Clube Beira-Mar          União da Serra (penalties)
+      Académica                      0-1     Limianos                       Limianos
+      Sporting CP B                  2-7     Vitória SC B                   Vitória SC B
+      GD Portel                      2-3     O Elvas                        O Elvas
+    r3 (2027-11-16), 32 ties
+      TND                            1-0     Gil Vicente                    TND
+      Nacional da Madeira            1-4     Feirense                       Feirense
+      Sporting Clube de Braga        2-0     Alcochetense                   Sporting Clube de Braga
+      CDC Montalegre                 1-1     Rebordosa Atlético Clube       CDC Montalegre (penalties)
+      Sporting Clube Farense         3-0     Santa Clara                    Sporting Clube Farense
+      Oliveirense                    1-1     Leiria                         Oliveirense (extra time)
+      Felgueiras                     0-1     Juventude Sport Clube          Juventude Sport Clube
+      Torreense                      6-3     Vila Meã                       Torreense
+      Futebol Clube de Vizela        3-0     Lusitano Ginásio Clube         Futebol Clube de Vizela
+      Sport Lisboa e Benfica         2-0     Vitória SC B                   Sport Lisboa e Benfica
+      Estrela da Amadora SAD         4-0     AD Ponte da Barca              Estrela da Amadora SAD
+      Sporting CP                    4-1     Florgrade Football Club        Sporting CP
+      Mafra                          0-4     Futebol Clube do Porto         Futebol Clube do Porto
+      Estoril Praia                  1-2     Cinfães                        Cinfães
+      Rio Ave Futebol Clube          1-1     Caldas Sport Clube             Rio Ave Futebol Clube (extra time)
+      Lusitânia Lourosa              2-3     Sport Lisboa e Benfica B       Sport Lisboa e Benfica B
+      Limianos                       3-1     União da Serra                 Limianos
+      Real SC                        2-0     AD Nogueirense                 Real SC
+      Amora Futebol Clube            0-2     Associação Naval 1893          Associação Naval 1893
+      Alverca SAD                    4-1     Sp. Covilhã                    Alverca SAD
+      PTM                            0-1     MRT                            MRT
+      O Elvas                        0-2     Casa Pia Atlético Clube        Casa Pia Atlético Clube
+      Ac. Viseu                      1-2     Oliveira do Hospital           Oliveira do Hospital
+      União de Santarém              0-1     AVS Futebol SAD                AVS Futebol SAD
+      Vit. Sernache                  0-3     Trofense                       Trofense
+      Varzim Sport Clube             4-3     Sport Clube Vianense           Varzim Sport Clube
+      SC Mineiro Aljustrelense       2-4     S. João Ver                    S. João Ver
+      Imortal DC                     0-1     FC Porto B                     FC Porto B
+      AD Fazendense                  3-0     Vitória FC                     AD Fazendense
+      Moreirense Futebol Clube       4-1     FC Vinhais                     Moreirense Futebol Clube
+      Futebol Clube de Arouca        7-1     Sertanense FC                  Futebol Clube de Arouca
+      Vitória Sport Clube            2-1     Famalicão                      Vitória Sport Clube
+    r4 (2027-12-21), 16 ties
+      Juventude Sport Clube          1-2     Futebol Clube de Arouca        Futebol Clube de Arouca
+      Varzim Sport Clube             2-3     Sporting CP                    Sporting CP
+      Futebol Clube do Porto         2-0     MRT                            Futebol Clube do Porto
+      Feirense                       2-0     Sporting Clube Farense         Feirense
+      Vitória Sport Clube            3-0     Alverca SAD                    Vitória Sport Clube
+      Sport Lisboa e Benfica B       1-2     Rio Ave Futebol Clube          Rio Ave Futebol Clube
+      Real SC                        2-1     CDC Montalegre                 Real SC
+      FC Porto B                     1-3     AVS Futebol SAD                AVS Futebol SAD
+      Oliveirense                    2-0     Cinfães                        Oliveirense
+      Limianos                       0-7     TND                            TND
+      S. João Ver                    2-4     Associação Naval 1893          Associação Naval 1893
+      Futebol Clube de Vizela        0-0     Sport Lisboa e Benfica         Sport Lisboa e Benfica (penalties)
+      Sporting Clube de Braga        0-0     Casa Pia Atlético Clube        Casa Pia Atlético Clube (extra time)
+      AD Fazendense                  0-4     Moreirense Futebol Clube       Moreirense Futebol Clube
+      Torreense                      1-2     Estrela da Amadora SAD         Estrela da Amadora SAD
+      Oliveira do Hospital           1-1     Trofense                       Oliveira do Hospital (extra time)
+    r5 (2028-01-18), 8 ties
+      Futebol Clube do Porto         5-1     Associação Naval 1893          Futebol Clube do Porto
+      AVS Futebol SAD                1-1     Estrela da Amadora SAD         AVS Futebol SAD (penalties)
+      Sporting CP                    2-1     Moreirense Futebol Clube       Sporting CP
+      Feirense                       3-0     Sport Lisboa e Benfica         Feirense
+      Vitória Sport Clube            5-0     Futebol Clube de Arouca        Vitória Sport Clube
+      TND                            1-1     Rio Ave Futebol Clube          TND (extra time)
+      Casa Pia Atlético Clube        1-2     Real SC                        Real SC
+      Oliveirense                    3-1     Oliveira do Hospital           Oliveirense
+    qf (2028-02-09), 4 ties
+      Sporting CP                    1-2     Vitória Sport Clube            Vitória Sport Clube
+      Feirense                       2-1     Oliveirense                    Feirense
+      Futebol Clube do Porto         1-0     AVS Futebol SAD                Futebol Clube do Porto
+      Real SC                        0-1     TND                            TND
+    sf (2028-03-01), 2 ties
+      Futebol Clube do Porto         2-1     Feirense                       Futebol Clube do Porto
+      TND                            1-1     Vitória Sport Clube            Vitória Sport Clube
+    f (2028-05-30), 1 tie
+      Vitória Sport Clube            0-3     Futebol Clube do Porto         Futebol Clube do Porto
+
+who moved, and what moved them
+  Moreirense Futebol Clube: Portuguese Premier League -> Portuguese Second League (relegated)
+  TND: Portuguese Second League -> Portuguese Premier League (promoted)
+  Amarante Futebol Clube: Portuguese Second League -> Portuguese Third Division - South (relegated)
+  Leça Futebol Clube: Portugal Championship - Group B -> Portuguese Third Division - South (promoted)
+  P. Ferreira: Portuguese Third Division - South -> Portuguese Second League (promoted from the Promotion phase)
+  Ac. Viseu: Portuguese Second League -> Portuguese Premier League (promoted)
+  Varzim Sport Clube: Portuguese Third Division - South -> Portuguese Second League (promoted from the Promotion phase)
+  Torreense: Portuguese Premier League -> Portuguese Second League (relegated)
+  Juventude Sport Clube: Portugal Championship - Group D -> Portuguese Third Division - South (promoted)
+  Sport Lisboa e Benfica B: Portuguese Second League -> Portuguese Third Division - South (relegated)
+  Sporting CP B: Portuguese Third Division - South -> Portugal Championship - Group D (relegated from the Relegation phase B)
+  Vit. Sernache: Portugal Championship - Group C -> Portuguese Third Division - South (promoted)
+  Rebordosa Atlético Clube: Portuguese Third Division - South -> Portugal Championship - Group A (relegated from the Relegation phase A)
+  Mafra: Portuguese Third Division - South -> Portugal Championship - Group C (relegated from the Relegation phase B)
+  Vitória SC B: Portuguese Third Division - South -> Portugal Championship - Group B (relegated from the Relegation phase A)
+  SC Braga B: Portugal Championship - Group A -> Portuguese Third Division - South (promoted)
+  [db] SC Braga B: Portugal Championship - Group A -> Portuguese Third Division - South
+  [db] Leça Futebol Clube: Portugal Championship - Group B -> Portuguese Third Division - South
+  [db] Vit. Sernache: Portugal Championship - Group C -> Portuguese Third Division - South
+  [db] Juventude Sport Clube: Portugal Championship - Group D -> Portuguese Third Division - South
+  [db] Moreirense Futebol Clube: Portuguese Premier League -> Portuguese Second League
+  [db] Torreense: Portuguese Premier League -> Portuguese Second League
+  [db] Ac. Viseu: Portuguese Second League -> Portuguese Premier League
+  [db] Amarante Futebol Clube: Portuguese Second League -> Portuguese Third Division - South
+  [db] Sport Lisboa e Benfica B: Portuguese Second League -> Portuguese Third Division - South
+  [db] TND: Portuguese Second League -> Portuguese Premier League
+  [db] Mafra: Portuguese Third Division - South -> Portugal Championship - Group C
+  [db] P. Ferreira: Portuguese Third Division - South -> Portuguese Second League
+  [db] Rebordosa Atlético Clube: Portuguese Third Division - South -> Portugal Championship - Group A
+  [db] Sporting CP B: Portuguese Third Division - South -> Portugal Championship - Group D
+  [db] Varzim Sport Clube: Portuguese Third Division - South -> Portuguese Second League
+  [db] Vitória SC B: Portuguese Third Division - South -> Portugal Championship - Group B
+
+every league is the size its file says

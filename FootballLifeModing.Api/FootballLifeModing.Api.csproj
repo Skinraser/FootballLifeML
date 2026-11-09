@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FootballLifeModing.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FootballLifeModing.Domain\FootballLifeModing.Domain.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.Data\FootballLifeModing.Data.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.Engine\FootballLifeModing.Engine.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.GameLink\FootballLifeModing.GameLink.csproj" />
+    <ProjectReference Include="..\FootballLifeModing.Import\FootballLifeModing.Import.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

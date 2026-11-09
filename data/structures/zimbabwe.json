@@ -1,0 +1,140 @@
+{
+  "country": 95,
+  "name": "Zimbabwe",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-03-05"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Zimbabwe plays a calendar-year season, so the career's season is 2027",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "zim-1",
+      "name": "Castle Lager Premier Soccer League",
+      "source": [
+        "Zimbabwean Premier Division"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-12-05"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Zimbabwe plays a calendar-year season; 2026 kicked off on 4 March, so 2027's dates are modelled on that",
+        "the Division One regional leagues below are not in the data, so the pyramid stops here and nobody is relegated",
+        "match days are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "zim-cup",
+      "name": "Chibuku Super Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2027-08-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-08-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-09-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-10-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "zim-1",
+          "selection": "lowest",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "zim-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Chibuku Super Cup is the PSL's knockout competition and Zimbabwe's CAF Confederation Cup qualifier; in 2026 two preliminary ties cut 18 clubs to a 16-club first round, which is what is modelled (four lowest-placed clubs in the preliminary round)",
+        "eight clubs are seeded on the first half of the league season; seeding isn't expressible, so the draw is modelled as open",
+        "all round dates are approximate (2026: preliminary round 5 August, first round 15-16 August)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Independence Trophy / Uhuru Cup",
+      "reason": "an invitational one-off match, not a competition with a bracket"
+    }
+  ]
+}

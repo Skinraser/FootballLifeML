@@ -1,0 +1,22 @@
+{
+  "country": 159,
+  "name": "Guyana",
+  "researched": "2026-10-26",
+  "notes": [
+    "GFF Elite League: the 2026 club list could not be found (Wikipedia lists only 2023 clubs; Slingerz won 2025). Database clubs match known Elite League sides; Buxton United, Milerock and Victoria Kings (2023 members) are not in the database but their current participation is unconfirmed, so nothing was added.",
+    "The second tier is not in the database. Small squads (Ann's Grove, Den Amstel, Fruta Conquerors, Police, Santos, Western Tigers) were not filled: no sourced squads found.",
+    "Where the real club count could not be confirmed, real_clubs is set to the database's count (Jamaica Championship: 16, the 2025-26 count; Dominican LDF: 10, the 2025-26 count). The shared web-search budget ran out early in this research, so lower levels and small-squad clubs could only be checked against Wikipedia pages fetched directly; squads for small clubs were not researched."
+  ],
+  "leagues": [
+    {
+      "league": "Guyanese Elite League",
+      "level": 1,
+      "real_clubs": 8,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GFF_Elite_League"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

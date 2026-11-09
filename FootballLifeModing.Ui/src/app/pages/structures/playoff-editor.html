@@ -1,0 +1,95 @@
+@let po = playoff();
+
+<div class="line po-top">
+  <mat-form-field class="medium"><mat-label>Who meets whom</mat-label>
+    <mat-select [value]="po.seeding ?? 'seeded'" (selectionChange)="setSeeding($event.value)">
+      <mat-option value="seeded">Seeded by where they finished</mat-option>
+      <mat-option value="drawn">Drawn at random</mat-option>
+    </mat-select></mat-form-field>
+  <button matButton="tonal" (click)="addRound()">Add a round</button>
+</div>
+
+@if (stages().length === 0) {
+  <p class="hint">This play-off has no rounds written out yet. Add one, and say who enters it and
+    where its winners and its losers go.</p>
+} @else {
+  <mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)"
+                 animationDuration="0" mat-stretch-tabs="false" data-editor>
+    @for (s of stages(); track $index; let i = $index) {
+      <mat-tab [label]="s.name || s.id">
+        <div class="tab">
+          <div class="line">
+            <mat-form-field class="grow"><mat-label>Name</mat-label>
+              <input matInput [ngModel]="s.name" (ngModelChange)="set(s, 'name', $event)" /></mat-form-field>
+            <mat-form-field class="id"><mat-label>Id</mat-label>
+              <input matInput [ngModel]="s.id" (ngModelChange)="set(s, 'id', $event)" /></mat-form-field>
+            <mat-form-field class="small"><mat-label>Legs</mat-label>
+              <mat-select [value]="s.legs ?? 1" (selectionChange)="set(s, 'legs', $event.value)">
+                <mat-option [value]="1">One match</mat-option>
+                <mat-option [value]="2">Two legs</mat-option>
+              </mat-select></mat-form-field>
+            <mat-form-field class="medium"><mat-label>Day</mat-label>
+              <input matInput type="date" [value]="s.date ?? ''"
+                     (change)="set(s, 'date', $any($event.target).value || null)" /></mat-form-field>
+            <button matButton class="icon" (click)="removeRound(i)" aria-label="Remove this round">✕</button>
+          </div>
+
+          <h3>Who plays in it</h3>
+          @for (f of s.from; track $index; let j = $index) {
+            <div class="line pool">
+              @if (f.stage) {
+                <mat-form-field class="medium"><mat-label>From the round</mat-label>
+                  <mat-select [value]="f.stage" (selectionChange)="f.stage = $event.value; changed.emit()">
+                    @for (r of from(s, f.stage); track r.id) { <mat-option [value]="r.id">{{ r.label }}</mat-option> }
+                  </mat-select></mat-form-field>
+                <mat-form-field class="medium"><mat-label>Taking its</mat-label>
+                  <mat-select [value]="f.of ?? 'winners'" (selectionChange)="f.of = $event.value; changed.emit()">
+                    <mat-option value="winners">Winners</mat-option>
+                    <mat-option value="losers">Losers</mat-option>
+                  </mat-select></mat-form-field>
+              } @else {
+                <mat-form-field class="grow"><mat-label>From the table</mat-label>
+                  <mat-select [value]="keyOf(f)" (selectionChange)="setSource(f, $event.value)">
+                    @for (t of tables(); track t.id) { <mat-option [value]="t.id">{{ t.label }}</mat-option> }
+                  </mat-select></mat-form-field>
+                <mat-form-field class="small"><mat-label>From place</mat-label>
+                  <input matInput type="number" min="1" [ngModel]="f.places[0] ?? 1"
+                         (ngModelChange)="setPlaces(f, 0, $event)" /></mat-form-field>
+                <mat-form-field class="small"><mat-label>To place</mat-label>
+                  <input matInput type="number" min="1" [ngModel]="f.places[1] ?? f.places[0] ?? 1"
+                         (ngModelChange)="setPlaces(f, 1, $event)" /></mat-form-field>
+              }
+              <button matButton class="icon" (click)="removePool(s, j)" aria-label="Remove">✕</button>
+            </div>
+          } @empty { <p class="hint">Nobody enters this round yet.</p> }
+          <div class="line">
+            <button matButton="tonal" (click)="addPool(s)">Clubs from a table</button>
+            <button matButton="tonal" (click)="addFromRound(s)" [disabled]="i === 0">Clubs from an earlier round</button>
+          </div>
+
+          <h3>And afterwards</h3>
+          <div class="line">
+            <mat-form-field class="grow"><mat-label>The winners go</mat-label>
+              <mat-select [value]="s.winnersTo ?? ''" (selectionChange)="set(s, 'winnersTo', $event.value || null)">
+                <mat-option value="">Nowhere — they stay where they are</mat-option>
+                @for (r of rounds(); track r.id) {
+                  @if (r.id !== s.id) { <mat-option [value]="r.id">Into the {{ r.label }}</mat-option> }
+                }
+                @for (l of leagues(); track l.id) { <mat-option [value]="l.id">To {{ l.label }}</mat-option> }
+              </mat-select></mat-form-field>
+          </div>
+          <div class="line">
+            <mat-form-field class="grow"><mat-label>The losers go</mat-label>
+              <mat-select [value]="s.losersTo ?? ''" (selectionChange)="set(s, 'losersTo', $event.value || null)">
+                <mat-option value="">Nowhere — they stay where they are</mat-option>
+                @for (r of rounds(); track r.id) {
+                  @if (r.id !== s.id) { <mat-option [value]="r.id">Into the {{ r.label }}</mat-option> }
+                }
+                @for (l of leagues(); track l.id) { <mat-option [value]="l.id">To {{ l.label }}</mat-option> }
+              </mat-select></mat-form-field>
+          </div>
+        </div>
+      </mat-tab>
+    }
+  </mat-tab-group>
+}

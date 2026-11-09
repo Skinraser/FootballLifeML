@@ -1,0 +1,768 @@
+{
+  "country": 204,
+  "name": "England",
+  "researched": "2026-10-27",
+  "notes": [
+    "All seven leagues the database has (Premier League to National League North/South) already hold exactly the clubs that started 2026-27; no club leaves or joins, no new clubs, no squad additions needed (every club has 16+ players in the export; the smallest is Brackley Town with 17).",
+    "Sizes are the long-standing standard ones: Premier League 20 (since 1995-96), EFL Championship/League One/League Two 24 each, National League 24 and National League North/South 24 each (stable for the last several seasons). No club withdrew, was expelled or left a place vacant at the start of 2026-27, so no fill-ins.",
+    "Changes already reflected in the database (2025-26 -> 2026-27): PL up Coventry City, Ipswich Town, Hull City, down West Ham, Burnley, Wolves; Championship up Lincoln City, Cardiff City, Bolton, down Oxford United, Leicester City, Sheffield Wednesday; League One up Bromley, MK Dons, Cambridge United, Notts County, down Exeter, Rotherham, Port Vale, Northampton; League Two up York City, Rochdale, down Harrogate Town, Barrow; National League up AFC Fylde, Kidderminster (North), Hornchurch, Worthing (South), down Brackley Town, Morecambe (North), Braintree Town, Truro City (South); NL South up Folkestone Invicta, Billericay Town, Walton & Hersham, Farnham Town.",
+    "Checked against Wikipedia 2026-27 season pages and soccer365.ru tables (2026/27) for every league.",
+    "Welsh clubs in the English pyramid (Cardiff City, Swansea City, Wrexham, Newport County, Merthyr Town) are kept in their English leagues as in reality."
+  ],
+  "leagues": [
+    {
+      "league": "Premier League",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
+        "https://soccer365.ru/competitions/12/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Bournemouth",
+          "db_id": 242
+        },
+        {
+          "club": "Arsenal",
+          "db_id": 2
+        },
+        {
+          "club": "Aston Villa",
+          "db_id": 8
+        },
+        {
+          "club": "Brentford",
+          "db_id": 253
+        },
+        {
+          "club": "Brighton & Hove Albion",
+          "db_id": 129
+        },
+        {
+          "club": "Chelsea",
+          "db_id": 3
+        },
+        {
+          "club": "Coventry City",
+          "db_id": 254
+        },
+        {
+          "club": "Crystal Palace",
+          "db_id": 131
+        },
+        {
+          "club": "Everton",
+          "db_id": 41
+        },
+        {
+          "club": "Fulham",
+          "db_id": 42
+        },
+        {
+          "club": "Hull City",
+          "db_id": 176
+        },
+        {
+          "club": "Ipswich Town",
+          "db_id": 133
+        },
+        {
+          "club": "Leeds United",
+          "db_id": 5
+        },
+        {
+          "club": "Liverpool",
+          "db_id": 4
+        },
+        {
+          "club": "Manchester City",
+          "db_id": 37
+        },
+        {
+          "club": "Manchester United",
+          "db_id": 1
+        },
+        {
+          "club": "Newcastle United",
+          "db_id": 7
+        },
+        {
+          "club": "Nottingham Forest",
+          "db_id": 136
+        },
+        {
+          "club": "Sunderland",
+          "db_id": 139
+        },
+        {
+          "club": "Tottenham Hotspur",
+          "db_id": 43
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Sky Bet Championship",
+      "level": 2,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_Championship",
+        "https://soccer365.ru/competitions/565/"
+      ],
+      "line_up": [
+        {
+          "club": "Birmingham City",
+          "db_id": 58
+        },
+        {
+          "club": "Blackburn Rovers",
+          "db_id": 40
+        },
+        {
+          "club": "Bolton Wanderers",
+          "db_id": 5558
+        },
+        {
+          "club": "Bristol City",
+          "db_id": 185
+        },
+        {
+          "club": "Burnley",
+          "db_id": 130
+        },
+        {
+          "club": "Cardiff City",
+          "db_id": 5615
+        },
+        {
+          "club": "Charlton Athletic",
+          "db_id": 59
+        },
+        {
+          "club": "Derby County",
+          "db_id": 132
+        },
+        {
+          "club": "Lincoln City",
+          "db_id": 6065
+        },
+        {
+          "club": "Middlesbrough",
+          "db_id": 61
+        },
+        {
+          "club": "Millwall",
+          "db_id": 134
+        },
+        {
+          "club": "Norwich City",
+          "db_id": 135
+        },
+        {
+          "club": "Portsmouth",
+          "db_id": 284
+        },
+        {
+          "club": "Preston North End",
+          "db_id": 255
+        },
+        {
+          "club": "Queens Park Rangers",
+          "db_id": 170
+        },
+        {
+          "club": "Sheffield United",
+          "db_id": 256
+        },
+        {
+          "club": "Southampton",
+          "db_id": 62
+        },
+        {
+          "club": "Stoke City",
+          "db_id": 138
+        },
+        {
+          "club": "Swansea City",
+          "db_id": 189
+        },
+        {
+          "club": "Watford",
+          "db_id": 140
+        },
+        {
+          "club": "West Bromwich Albion",
+          "db_id": 141
+        },
+        {
+          "club": "West Ham United",
+          "db_id": 6
+        },
+        {
+          "club": "Wolverhampton Wanderers",
+          "db_id": 63
+        },
+        {
+          "club": "Wrexham",
+          "db_id": 335
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Sky Bet League One",
+      "level": 3,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_One",
+        "https://soccer365.ru/competitions/567/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Wimbledon",
+          "db_id": 4970
+        },
+        {
+          "club": "Barnsley",
+          "db_id": 5544
+        },
+        {
+          "club": "Blackpool",
+          "db_id": 5557
+        },
+        {
+          "club": "Bradford City",
+          "db_id": 5560
+        },
+        {
+          "club": "Bromley",
+          "db_id": 4916
+        },
+        {
+          "club": "Burton Albion",
+          "db_id": 4274
+        },
+        {
+          "club": "Cambridge United",
+          "db_id": 5614
+        },
+        {
+          "club": "Doncaster Rovers",
+          "db_id": 5678
+        },
+        {
+          "club": "Huddersfield Town",
+          "db_id": 5764
+        },
+        {
+          "club": "Leicester City",
+          "db_id": 60
+        },
+        {
+          "club": "Leyton Orient",
+          "db_id": 6064
+        },
+        {
+          "club": "Luton Town",
+          "db_id": 6068
+        },
+        {
+          "club": "Mansfield Town",
+          "db_id": 6096
+        },
+        {
+          "club": "Milton Keynes Dons",
+          "db_id": 1050
+        },
+        {
+          "club": "Notts County",
+          "db_id": 6149
+        },
+        {
+          "club": "Oxford United",
+          "db_id": 294
+        },
+        {
+          "club": "Peterborough United",
+          "db_id": 6154
+        },
+        {
+          "club": "Plymouth Argyle",
+          "db_id": 6157
+        },
+        {
+          "club": "Reading",
+          "db_id": 6281
+        },
+        {
+          "club": "Sheffield Wednesday",
+          "db_id": 137
+        },
+        {
+          "club": "Stevenage",
+          "db_id": 6329
+        },
+        {
+          "club": "Stockport County",
+          "db_id": 6331
+        },
+        {
+          "club": "Wigan Athletic",
+          "db_id": 6349
+        },
+        {
+          "club": "Wycombe Wanderers",
+          "db_id": 6356
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Sky Bet League Two",
+      "level": 4,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_EFL_League_Two",
+        "https://soccer365.ru/competitions/568/"
+      ],
+      "line_up": [
+        {
+          "club": "Accrington Stanley",
+          "db_id": 441
+        },
+        {
+          "club": "Barnet",
+          "db_id": 5543
+        },
+        {
+          "club": "Bristol Rovers",
+          "db_id": 5563
+        },
+        {
+          "club": "Cheltenham Town",
+          "db_id": 5658
+        },
+        {
+          "club": "Chesterfield",
+          "db_id": 5660
+        },
+        {
+          "club": "Colchester United",
+          "db_id": 5662
+        },
+        {
+          "club": "Crawley Town",
+          "db_id": 5665
+        },
+        {
+          "club": "Crewe Alexandra",
+          "db_id": 5674
+        },
+        {
+          "club": "Exeter City",
+          "db_id": 5684
+        },
+        {
+          "club": "Fleetwood Town",
+          "db_id": 4959
+        },
+        {
+          "club": "Gillingham",
+          "db_id": 5714
+        },
+        {
+          "club": "Grimsby Town",
+          "db_id": 5721
+        },
+        {
+          "club": "Newport County",
+          "db_id": 5439
+        },
+        {
+          "club": "Northampton Town",
+          "db_id": 6144
+        },
+        {
+          "club": "Oldham Athletic",
+          "db_id": 6150
+        },
+        {
+          "club": "Port Vale",
+          "db_id": 6158
+        },
+        {
+          "club": "Rochdale",
+          "db_id": 6283
+        },
+        {
+          "club": "Rotherham United",
+          "db_id": 6284
+        },
+        {
+          "club": "Salford City",
+          "db_id": 4961
+        },
+        {
+          "club": "Shrewsbury Town",
+          "db_id": 6289
+        },
+        {
+          "club": "Swindon Town",
+          "db_id": 6334
+        },
+        {
+          "club": "Tranmere Rovers",
+          "db_id": 6338
+        },
+        {
+          "club": "Walsall",
+          "db_id": 6342
+        },
+        {
+          "club": "York City",
+          "db_id": 6358
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Enterprise National League",
+      "level": 5,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_National_League",
+        "https://soccer365.ru/competitions/566/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Fylde",
+          "db_id": 7099
+        },
+        {
+          "club": "Aldershot Town",
+          "db_id": 5345
+        },
+        {
+          "club": "Altrincham",
+          "db_id": 5542
+        },
+        {
+          "club": "Barrow AFC",
+          "db_id": 5545
+        },
+        {
+          "club": "Boreham Wood",
+          "db_id": 442
+        },
+        {
+          "club": "Boston United",
+          "db_id": 5559
+        },
+        {
+          "club": "Carlisle United",
+          "db_id": 5616
+        },
+        {
+          "club": "Eastleigh",
+          "db_id": 4948
+        },
+        {
+          "club": "FC Halifax Town",
+          "db_id": 7236
+        },
+        {
+          "club": "Forest Green Rovers",
+          "db_id": 440
+        },
+        {
+          "club": "Gateshead",
+          "db_id": 5712
+        },
+        {
+          "club": "Harrogate Town",
+          "db_id": 4901
+        },
+        {
+          "club": "Hartlepool United",
+          "db_id": 5738
+        },
+        {
+          "club": "Hornchurch",
+          "db_id": 3653
+        },
+        {
+          "club": "Kidderminster Harriers",
+          "db_id": 5767
+        },
+        {
+          "club": "Scunthorpe United",
+          "db_id": 6285
+        },
+        {
+          "club": "Solihull Moors",
+          "db_id": 3654
+        },
+        {
+          "club": "Southend United",
+          "db_id": 6315
+        },
+        {
+          "club": "Sutton United",
+          "db_id": 6333
+        },
+        {
+          "club": "Tamworth",
+          "db_id": 4905
+        },
+        {
+          "club": "Wealdstone",
+          "db_id": 4925
+        },
+        {
+          "club": "Woking",
+          "db_id": 6350
+        },
+        {
+          "club": "Worthing",
+          "db_id": 4924
+        },
+        {
+          "club": "Yeovil Town",
+          "db_id": 6357
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Enterprise National League North",
+      "level": 6,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_National_League",
+        "https://soccer365.ru/competitions/425/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Telford United",
+          "db_id": 7100
+        },
+        {
+          "club": "Bedford Town",
+          "db_id": 4933
+        },
+        {
+          "club": "Brackley Town",
+          "db_id": 4907
+        },
+        {
+          "club": "Buxton",
+          "db_id": 4900
+        },
+        {
+          "club": "Chester",
+          "db_id": 3640
+        },
+        {
+          "club": "Chorley",
+          "db_id": 5661
+        },
+        {
+          "club": "Darlington",
+          "db_id": 3644
+        },
+        {
+          "club": "Harborough Town",
+          "db_id": 3643
+        },
+        {
+          "club": "Hebburn Town",
+          "db_id": 4962
+        },
+        {
+          "club": "Hednesford Town",
+          "db_id": 393
+        },
+        {
+          "club": "Hereford",
+          "db_id": 6760
+        },
+        {
+          "club": "King's Lynn Town",
+          "db_id": 7237
+        },
+        {
+          "club": "Macclesfield",
+          "db_id": 2627
+        },
+        {
+          "club": "Marine",
+          "db_id": 6097
+        },
+        {
+          "club": "Merthyr Town",
+          "db_id": 7358
+        },
+        {
+          "club": "Morecambe",
+          "db_id": 6115
+        },
+        {
+          "club": "Oxford City",
+          "db_id": 4918
+        },
+        {
+          "club": "Radcliffe",
+          "db_id": 4898
+        },
+        {
+          "club": "Scarborough Athletic",
+          "db_id": 3657
+        },
+        {
+          "club": "South Shields",
+          "db_id": 6788
+        },
+        {
+          "club": "Southport",
+          "db_id": 6321
+        },
+        {
+          "club": "Spalding United",
+          "db_id": 4932
+        },
+        {
+          "club": "Spennymoor Town",
+          "db_id": 3656
+        },
+        {
+          "club": "Worksop Town",
+          "db_id": 4904
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Enterprise National League South",
+      "level": 6,
+      "real_clubs": 24,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_National_League",
+        "https://soccer365.ru/competitions/425/"
+      ],
+      "line_up": [
+        {
+          "club": "AFC Totton",
+          "db_id": 4947
+        },
+        {
+          "club": "Billericay Town",
+          "db_id": 4275
+        },
+        {
+          "club": "Braintree Town",
+          "db_id": 845
+        },
+        {
+          "club": "Chelmsford City",
+          "db_id": 5618
+        },
+        {
+          "club": "Chesham United",
+          "db_id": 5659
+        },
+        {
+          "club": "Dagenham & Redbridge",
+          "db_id": 5677
+        },
+        {
+          "club": "Dorking Wanderers",
+          "db_id": 3642
+        },
+        {
+          "club": "Dover Athletic",
+          "db_id": 5679
+        },
+        {
+          "club": "Ebbsfleet United",
+          "db_id": 4917
+        },
+        {
+          "club": "Farnborough",
+          "db_id": 3655
+        },
+        {
+          "club": "Farnham Town",
+          "db_id": 6796
+        },
+        {
+          "club": "Folkestone Invicta",
+          "db_id": 4929
+        },
+        {
+          "club": "Hampton & Richmond",
+          "db_id": 4921
+        },
+        {
+          "club": "Hemel Hempstead Town",
+          "db_id": 4926
+        },
+        {
+          "club": "Horsham",
+          "db_id": 4939
+        },
+        {
+          "club": "Maidenhead United",
+          "db_id": 4922
+        },
+        {
+          "club": "Maidstone United",
+          "db_id": 6790
+        },
+        {
+          "club": "Salisbury",
+          "db_id": 4528
+        },
+        {
+          "club": "Slough Town",
+          "db_id": 6314
+        },
+        {
+          "club": "Tonbridge Angels",
+          "db_id": 4912
+        },
+        {
+          "club": "Torquay United",
+          "db_id": 6337
+        },
+        {
+          "club": "Truro City",
+          "db_id": 6789
+        },
+        {
+          "club": "Walton & Hersham",
+          "db_id": 4919
+        },
+        {
+          "club": "Weston-super-Mare",
+          "db_id": 469
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

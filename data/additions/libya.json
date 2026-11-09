@@ -1,0 +1,1389 @@
+{
+  "country": 70,
+  "name": "Libya",
+  "researched": "2026-10-27",
+  "notes": [
+    "Libyan Premier League: 28 clubs in two regional groups of 14. Sizes: about 20 in 2022-23 and 2023-24 (two groups), 35-36 in 2024-25 and 2025-26 (four groups). The 2025-26 season relegated 12 clubs (3 per group, RSSSF), against 4 promoted from the First Division, a deliberate cut to 28. The 2026-27 line-up is from Soccerway's 2026/2027 fixtures (season started mid-October 2026) and matches the 2025-26 final tables (soccer365, RSSSF) less the relegated clubs.",
+    "West group: Ahli Tripoli, Asswehly, Al-Ittihad, Al-Madina, Olympic Azzaweya, Al-Ittihad Misurata, Al-Watan, Assabah, Al-Malaab Al-Libby (Libyan Stadium), Al-Khums, Al-Majd, Al-Shomooa, Shabab Al-Ghar, Al-Bashaer. East group: Ahly Benghazi, Al-Nasr, Al-Akhdar, Al-Hilal, Military Union, Al-Afreeki, Al-Taawon, Darnes, Al-Sadaqa, Al-Tahaddy, Khaleej Sirte, Al-Butnan, Al-Sharara, Al-Jadida (New Benghazi).",
+    "Khaleej Sirte stayed up: the federation's decision 130/2026, following a CAS ruling, put Wefaq Ajdabiya in the relegation place (Erem News). Abu Salim, Al-Murooj and Wefaq Ajdabiya were relegated to the First Division, a level the database doesn't have.",
+    "Benghazi Al-Jadida (Soccerway 'Al Jadida') is Sofascore's 'New Benghazi FC'. Al-Butnan (Tobruk) is Sofascore's 'Al Butnan FC'.",
+    "Squads come from Sofascore team pages only. They are not dated and may still list some players who have left (Khaleej Sirte has 45, Al-Sharara 49). No second squad source was found: Kooora, FotMob and Soccerway have no squads for these clubs. Players the database already has use its name, birth date and nationality, so they are moved on import, among them Aymen Ben Dardaf (from Al-Afreeki), Amer Shahat (from Wefaq Ajdabiya), Kelvin Andoh (from Libyan Stadium), Miloud Bousaoud, Mosaab Kilani and Hamza Al Sengri (from Al-Murooj), Abdullah Shaafie (from Abu Salim), Moataz Al Mahdi (from Al-Hilal), Ahmed Al Gediri (from Al-Shomooa), Moataz Al-Sharif (from Al-Sabah), Ayoub Ballouchy (from Al-Madina) and Ahmed Azaga (from Al-Sadaqa).",
+    "Left out, because their nationality couldn't be confirmed and the database doesn't have them: Khaleej Sirte's Alaeddine Gmach, Moctar Gako, Salif Sanogo, Sofian Abdalla Osman, Papa Medoune, Cheikh Oumar Touré, Adem Chabbi and Omar Ferhat; Al-Butnan's Semiu Fagbayi Olubamidele, Malek Benobaid, Habib Bousalima, Amadou Gueye, Afif Jebali, Mehdi Mesiaf, Younes Kioua, Yusuf Mina and Abdulrahman Yaya; Al-Sharara's Ali Amadou Sanogo, Noureddine Bensaadoune, Ibrahim Dembélé, Sayed Hadji, Omar Hadji and Arbi Souid; New Benghazi's Oscar Simeon Tahi, Idrissa Traore, Ali Ezzeddine, Sharafeddine Attia and Mohamed Mahanna.",
+    "Approximate values: every player without a database match has an approximate birth year from his club's average squad age on Sofascore (Khaleej Sirte 1999, Al-Butnan 2000, Al-Sharara 1997, New Benghazi 1998), and nationality Libya (all are Libyan-named). Positions are Sofascore's broad groups mapped to placeholders (forward CF, midfielder CMF, defender CB, goalkeeper GK).",
+    "2026-10-27: at the user's request, 5 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Libyan Premier League",
+      "level": 1,
+      "real_clubs": 28,
+      "sources": [
+        "https://us.soccerway.com/libya/premier-league/fixtures/",
+        "https://us.soccerway.com/libya/premier-league/results/",
+        "https://soccer365.ru/competitions/644/",
+        "https://rsssf.org/tablesl/lib2026.html",
+        "https://www.eremnews.com/sports/0llzdwe"
+      ],
+      "line_up": [
+        {
+          "club": "Ahli Tripoli",
+          "db_id": 8684
+        },
+        {
+          "club": "Al-Sweehly Sports Club",
+          "db_id": 8719
+        },
+        {
+          "club": "Al-Ittihad Tripoli",
+          "db_id": 8718
+        },
+        {
+          "club": "Al-Madina Tripoli SC",
+          "db_id": 8720
+        },
+        {
+          "club": "Al-Olympic SC",
+          "db_id": 8941
+        },
+        {
+          "club": "Al-Ittihad Misurata SC",
+          "db_id": 8200
+        },
+        {
+          "club": "Al-Watan Sports Club",
+          "db_id": 8524
+        },
+        {
+          "club": "Al-Sabah SC",
+          "db_id": 8559
+        },
+        {
+          "club": "Libyan Stadium SC",
+          "db_id": 8407
+        },
+        {
+          "club": "Al-Khums SC",
+          "db_id": 8198
+        },
+        {
+          "club": "Al-Majd Sports Club",
+          "db_id": 8285
+        },
+        {
+          "club": "Al-Shomooa Sports Club",
+          "db_id": 8406
+        },
+        {
+          "club": "Shabab Al-Ghar SC",
+          "db_id": 8408
+        },
+        {
+          "club": "Al-Bashaer Sports Club",
+          "db_id": 8403,
+          "from": "Libyan First Division (promoted)"
+        },
+        {
+          "club": "Ahly Benghazi",
+          "db_id": 7807
+        },
+        {
+          "club": "Al-Nasr Benghazi",
+          "db_id": 8721
+        },
+        {
+          "club": "Al-Akhdar Sports Club",
+          "db_id": 8722
+        },
+        {
+          "club": "Al-Hilal Benghazi",
+          "db_id": 8724
+        },
+        {
+          "club": "Union Military SC",
+          "db_id": 8560
+        },
+        {
+          "club": "Al-Afreeki Sports Club",
+          "db_id": 8328
+        },
+        {
+          "club": "Al-Taawon Ajdabiya SC",
+          "db_id": 8140
+        },
+        {
+          "club": "Darnes SC",
+          "db_id": 7846
+        },
+        {
+          "club": "Al-Sadaqa SC",
+          "db_id": 8259
+        },
+        {
+          "club": "Al-Tahaddy SC",
+          "db_id": 8725
+        },
+        {
+          "club": "Al-Sharara Sports Club",
+          "db_id": 8723,
+          "from": "Libyan First Division (promoted)"
+        },
+        {
+          "club": "Benghazi Al-Jadida SC",
+          "db_id": 9068,
+          "from": "Libyan First Division (promoted)"
+        },
+        {
+          "club": "Khaleej Sirte SC",
+          "db_id": null,
+          "from": "stayed up after the 2025-26 Group 4 dispute (CAS ruling)"
+        },
+        {
+          "club": "Al-Butnan FC",
+          "db_id": null,
+          "from": "Libyan First Division (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Abu Salim Sports Club",
+          "db_id": 8258,
+          "to_league": null,
+          "why": "relegated to the First Division after 2025-26 (10th of Group 1)"
+        },
+        {
+          "club": "Al-Murooj SC",
+          "db_id": 8726,
+          "to_league": null,
+          "why": "relegated to the First Division after 2025-26 (7th of Group 4)"
+        },
+        {
+          "club": "Wifaq Ajdabiya SC",
+          "db_id": 8402,
+          "to_league": null,
+          "why": "relegated to the First Division after 2025-26 (Group 4, after the CAS ruling)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Khaleej Sirte SC",
+          "short_name": "Khaleej Sirte",
+          "sources": [
+            "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+          ],
+          "players": [
+            {
+              "name": "Bechir Rehibi",
+              "birth_date": "1996-02-29",
+              "nationality": "Tunisia",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ali Marei",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Jebril Mersal Zemrina",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ahmed Al Abbar",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Hamad Egaeim",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ibrahim Hiblo",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Salem Dheifallah",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Emad Bakir",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ahmed Al Jbou",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Abdullah Shou",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ikenna Cooper",
+              "birth_date": "2002-04-30",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Hamza Hammami",
+              "birth_date": "2005-11-11",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Mandela",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Al Okshy",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Aymen Ben Dardaf",
+              "birth_date": "2001-12-31",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ibrahim Al Muntaser",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Emqeil",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Amer Shahat",
+              "birth_date": "1996-01-13",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Belqaid",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Hamza Tarshallo",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Emad Al Zeyani",
+              "birth_date": "1990-11-01",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Marwan Al Tbieni",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mehrez Ben Rajeh",
+              "birth_date": "1996-03-02",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Foued Timoumi",
+              "birth_date": "1995-04-17",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Ahmed Musa Tmbsh",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Al Bedwi",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Esmaida Al Safrani",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Hasan Gadouma",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Al Sharif Lamin",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Abdulqaddous Kashlout",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Abdulrahman Mohammed",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Al Haddad",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Hasan Al Mijberi",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Taqtaq",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Bashir Belqaid",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Mohammed Al Jayer",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            },
+            {
+              "name": "Abdulsalam Ouhida",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Al-Butnan FC",
+          "short_name": "Al-Butnan",
+          "sources": [
+            "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+          ],
+          "players": [
+            {
+              "name": "Kelvin Andoh",
+              "birth_date": "1995-05-19",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Tareq Askenniz",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Idris Razza",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Mangoné Ndiaye",
+              "birth_date": "2002-03-09",
+              "nationality": "Senegal",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Miloud Bousaoud",
+              "birth_date": "1999-10-11",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Ahmed Shuweishin",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Mohammed Abdulkarim",
+              "birth_date": "2000-04-23",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Tayeb Al Obaidi",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Abdulhamid Jamal",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Abdullah Abdulmajid",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Majdi Erteiba",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Abdulbaset Al Sharif",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Abdulhamid Al Saeti",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Barra Fall",
+              "birth_date": "2000-04-21",
+              "nationality": "Senegal",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Mohammed Bousleima",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Jamal Al Saeti",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Khaled Fayez",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-butnan-fc/475155"
+              ]
+            },
+            {
+              "name": "Abdulrahman Al-Maghasi",
+              "birth_date": "2006",
+              "nationality": "Libya",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Wanis",
+              "birth_date": "2000",
+              "nationality": "Libya",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahdi Al-Dersi",
+              "birth_date": "2006",
+              "nationality": "Libya",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rashed Tajouri-Shradi",
+              "birth_date": "2005",
+              "nationality": "Libya",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdelbaset Al-Negnag",
+              "birth_date": "1999",
+              "nationality": "Libya",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Al-Sharara Sports Club",
+          "sources": [
+            "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+          ],
+          "players": [
+            {
+              "name": "Ahmed Al Gediri",
+              "birth_date": "1996-03-26",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Moataz Al-Sharif",
+              "birth_date": "2000-09-11",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Al Amani",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Abdulsalam Al Khayali",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Aboudeeb",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ibrahim El Samouli",
+              "birth_date": "1991-11-11",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ali Al Feid",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Al Mabrouk",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Al Saadi Ekhsheiba",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Abduljalil Emhemmed",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Matouq Baraka",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Fares Neji",
+              "birth_date": "2001-05-19",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Nader Bouajila",
+              "birth_date": "1990-12-22",
+              "nationality": "Tunisia",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Emhemmed Meftah",
+              "birth_date": "1990-07-28",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Abdulraouf Al Magtouf",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ali Al Hajari",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ibrahim Al Shibani",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mohammed Elhadi Kelani",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mutassim Al Burki",
+              "birth_date": "2002-09-17",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mohammed Mahmoud Salem",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Husain Al Tbouli",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Hashim Erheim",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mosaab Kilani",
+              "birth_date": "1994-05-16",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Bahaeddine Othman",
+              "birth_date": "1996-02-03",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Nassim Khedher",
+              "birth_date": "2002-01-22",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mousa Abubaker",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mahmoud Al-Gharib",
+              "birth_date": "2000-08-27",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Osama Hamed",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ibrahim Matouq",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Suleiman Karra",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mahjoub Adham",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Milad Ahmed",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Shanbour",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Baraka",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ahmed Azaga",
+              "birth_date": "1988-08-09",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mohammed Al Aaty",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Mohammed Mansour",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Ismael Khaled",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            },
+            {
+              "name": "Hasan Atiq",
+              "birth_date": "1997",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Benghazi Al-Jadida SC",
+          "sources": [
+            "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+          ],
+          "players": [
+            {
+              "name": "Moataz Al Mahdi",
+              "birth_date": "1990-08-09",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Christ Mbondi",
+              "birth_date": "1992-02-02",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Abdullah Shaafie",
+              "birth_date": "1995-02-16",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Salem Boukhawla",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Munsef Al Tajouri",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Hamza Al Sengri",
+              "birth_date": "1993-05-31",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mohammed Al Rishi",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Fadil Al Esheiby",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Dominique Mevy",
+              "birth_date": "1994-12-26",
+              "nationality": "Côte d'Ivoire",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Saqer Al Gatrani",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Hasan Al Dresi",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Ayoub Ballouchy",
+              "birth_date": "2002-05-15",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mohammed Al Maadani",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mohammed Taha",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Ali Al Agouri",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Omar Al Shaery",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mohammed Erheima Al Tajouri",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mundher Al Zuway",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Faraj Younes",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Abdulsalam Al Werfalli",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Qosai Gargoum",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Soufiane Mestari",
+              "birth_date": "2003-02-13",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Olawale Doyeni",
+              "birth_date": "2004-04-08",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Suhaib Hamad",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Osama Dabsha",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Hesham Nazou",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Hamza Al Gatrani",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mundher Al Amami",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mahdi Al Hasi",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Mohammed Hamad",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Faisal Abdulalim",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Khaled Al Mesmari",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Abed Abdulhalim",
+              "birth_date": "2004",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            },
+            {
+              "name": "Ali Al Werfalli",
+              "birth_date": "1998",
+              "nationality": "Libya",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

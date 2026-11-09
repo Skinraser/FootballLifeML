@@ -1,0 +1,316 @@
+{
+  "country": 227,
+  "name": "Poland",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-08"
+      },
+      {
+        "opens": "2027-02-01",
+        "closes": "2027-03-03"
+      }
+    ],
+    "verify": [
+      "transfer-window dates are approximate (PZPN's summer window normally closes in the first days of September, the winter one at the start of March)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "pol-1",
+      "name": "PKO BP Ekstraklasa",
+      "source": [
+        "PKO Bank Polski Ekstraklasa"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-17",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "pol-2",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "three clubs are relegated (confirmed for 2026/27: three clubs came up into the Ekstraklasa)",
+        "match days are approximate; the Ekstraklasa season normally opens in the second half of July and closes in the second half of May"
+      ]
+    },
+    {
+      "id": "pol-2",
+      "name": "I liga",
+      "source": [
+        "Polish First Division"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "pol-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "pol-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-06"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "pol-3",
+          "places": [
+            16,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "play-off: 3v6 and 4v5 one-off semi-finals on 3 June 2027 at the higher-placed club's ground, final 6 June 2027",
+        "the I liga table marks relegation from 16th place, so three go down"
+      ]
+    },
+    {
+      "id": "pol-3",
+      "name": "II liga",
+      "source": [
+        "Polish Second Division"
+      ],
+      "level": 3,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "pol-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "pol-2",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-13"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "play-off: 3v6 and 4v5 semi-finals 1-2 June 2027, final 5-6 June 2027, at the higher-placed club's ground",
+        "in reality 2nd place is also promoted directly and the play-off adds a third club; that is how it is modelled",
+        "III liga is not in the data, so II liga is the bottom of the pyramid and its relegation and relegation play-offs are dropped",
+        "the play-off's final moved from 2027-06-06 to 2027-06-13: it is 2 rounds a week apart, so the first of them has to fall after 2027-05-30, the league's last match"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "pol-pp",
+      "name": "Puchar Polski",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "Round of 64",
+          "date": "2026-08-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "pol-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "pol-3",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "pol-1",
+          "selection": "lowest",
+          "count": 8
+        },
+        {
+          "round": "r32",
+          "league": "pol-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "in reality the Ekstraklasa clubs all enter in the round of 32 and the early rounds are filled with regional-cup winners from below III liga, which are not in the data; eight Ekstraklasa clubs are entered a round earlier so the bracket resolves",
+        "all round dates are approximate"
+      ]
+    },
+    {
+      "id": "pol-sp",
+      "name": "Superpuchar Polski",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Super Cup",
+          "date": "2026-07-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "pol-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "pol-pp"
+        }
+      ],
+      "verify": [
+        "played as a single match before the league season; the date is approximate"
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "pol-1",
+        "place": 2
+      }
+    }
+  ],
+  "excluded": []
+}

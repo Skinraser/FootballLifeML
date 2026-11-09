@@ -1,0 +1,161 @@
+{
+  "country": 212,
+  "name": "Hungary",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: NB I 12 (unchanged since 2015/16), NB II 16 (federation reform from 2024/25, 2024/25-2026/27 all 16), NB III Northwest 16 (groups of 16 in 2024/25, 2025/26, 2026/27). All three started 2026/27 full; no fill-ins.",
+    "NB I and NB II 2026/27 already match the database (Vasas, Honvéd promoted; Diósgyőr, Kazincbarcika relegated). Checked against Wikipedia, MLSZ adatbank and Soccerway.",
+    "NB III Northwest 2026/27 from MLSZ adatbank, kefoci.hu and Soccerway (all agree on 16). In: 1908 SZAC, Balatonalmádi SE, Király SE, Sárisápi BSE, ZTE FC II (reserve side of ZTE FC, NB I). Out: Balatonfüred (15th) and Zsámbék (16th) relegated from 2025/26; Budaörs and Újpest II play in the Southwest/Southeast groups this season, which the database doesn't have.",
+    "NB III squads: MLSZ adatbank 2026/27 club rosters, keeping players whose current MLSZ club is the club and who were in at least one NB III Northwest match-day squad this season (as of 27 Oct 2026). Exact birth dates from MLSZ player pages. Players the database already has (same birth date and name) use the database's name, nationality and position; several were at other clubs or free agents in the database (e.g. Kárász at Újpest, Herczeg/Csorba/Farkas at ETO FC, Bonilla at ZTE) and accepting moves them, since 2026/27 they play only for these sides.",
+    "APPROXIMATE: MLSZ gives no positions. Goalkeepers were identified from the MLSZ match sheets (the goalkeeper is listed first in a starting line-up, the rest by shirt number); every other player not in the database has CMF as a placeholder. Nationality is not shown by MLSZ: players with Hungarian names are given Hungary; the foreign ZTE II / ETO Akadémia / SZAC youngsters' nationalities are guessed from their names except Haidara (Senegal, confirmed): Ayodele (Nigeria), Pape Pathé Ba (Senegal), Ouattara (Côte d'Ivoire), Musa Manneh (Gambia), Abambila (Ghana), Aliyu Alhassan (Nigeria), Djibril Conte (Guinea), Miloš Milovanović (Serbia). Their given/family name order follows MLSZ (family name first) and may be off for the African players.",
+    "Left out: Paul Anton (ETO FC, one NB III appearance for ETO Akadémia — a first-team player getting minutes); players registered elsewhere now (e.g. Lakos, Petrók, Rózsa, Santos, Musto, López at ZTE FC; Hajczinger, Marong, Mass, Bödő, Giger at ETO FC).",
+    "The database's other NB III groups (Northeast, Southwest, Southeast) don't exist, so their clubs are not added.",
+    "2026-10-27: 'Hungarian Division III - Northwest' was deleted from the database by the user; its entry was removed from this file."
+  ],
+  "leagues": [
+    {
+      "league": "Hungarian Division I",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nemzeti_Bajnoks%C3%A1g_I",
+        "https://adatbank.mlsz.hu/league/67/0/33586/1.html"
+      ],
+      "line_up": [
+        {
+          "club": "Debrecen",
+          "db_id": 379
+        },
+        {
+          "club": "ETO FC Győr",
+          "db_id": 380
+        },
+        {
+          "club": "Ferencvárosi Torna Club",
+          "db_id": 224
+        },
+        {
+          "club": "Honvéd",
+          "db_id": 385,
+          "from": "Hungarian Division II (promoted 2025/26)"
+        },
+        {
+          "club": "Kisvárda FC",
+          "db_id": 4255
+        },
+        {
+          "club": "MTK Budapest FC",
+          "db_id": 386
+        },
+        {
+          "club": "Nyíregyháza",
+          "db_id": 803
+        },
+        {
+          "club": "Paksi Futball Club",
+          "db_id": 6441
+        },
+        {
+          "club": "Puskás Akadémia",
+          "db_id": 4262
+        },
+        {
+          "club": "Vasas Futball Club",
+          "db_id": 394,
+          "from": "Hungarian Division II (promoted 2025/26)"
+        },
+        {
+          "club": "ZTE Football Club",
+          "db_id": 397
+        },
+        {
+          "club": "Újpest Football Club",
+          "db_id": 391
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Hungarian Division II",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://adatbank.mlsz.hu/league/67/0/33587/1.html",
+        "https://ca.soccerway.com/hungary/nb-ii"
+      ],
+      "line_up": [
+        {
+          "club": "BVSC-Zugló",
+          "db_id": 376
+        },
+        {
+          "club": "Diósgyőr",
+          "db_id": 802,
+          "from": "Hungarian Division I (relegated 2025/26)"
+        },
+        {
+          "club": "FC Csákvár",
+          "db_id": 4261
+        },
+        {
+          "club": "FC Nagykanizsa",
+          "db_id": 7454
+        },
+        {
+          "club": "Futball Club Ajka",
+          "db_id": 6439
+        },
+        {
+          "club": "Gyirmót",
+          "db_id": 6444
+        },
+        {
+          "club": "Karcagi Sportegyesület",
+          "db_id": 6440
+        },
+        {
+          "club": "Kazincbarcika Sport Club",
+          "db_id": 6435,
+          "from": "Hungarian Division I (relegated 2025/26)"
+        },
+        {
+          "club": "Kecskeméti TE",
+          "db_id": 4266
+        },
+        {
+          "club": "Kozármisleny FC",
+          "db_id": 4253
+        },
+        {
+          "club": "Mezőkövesd FC",
+          "db_id": 4252
+        },
+        {
+          "club": "Soroksár SC",
+          "db_id": 6437
+        },
+        {
+          "club": "Szeged-GA",
+          "db_id": 4259
+        },
+        {
+          "club": "Szentlőrinc SE",
+          "db_id": 6442
+        },
+        {
+          "club": "Tiszakécskei LC",
+          "db_id": 4264
+        },
+        {
+          "club": "Videoton FC Fehérvár",
+          "db_id": 388
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

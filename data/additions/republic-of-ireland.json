@@ -1,0 +1,121 @@
+{
+  "country": 214,
+  "name": "Republic of Ireland",
+  "researched": "2026-10-27",
+  "notes": [
+    "The League of Ireland runs on the calendar year; the 2026 season (started February 2026) is the current one. Both divisions in the database already match the 2026 line-ups (Wikipedia season pages and soccer365 agree): Dundalk up as 2025 First Division champions, Cork City down. Nothing leaves, nothing is missing, every club has 16+ players.",
+    "Sizes: Premier Division 10 and First Division 10, as in every season 2020-2026. No fill-ins.",
+    "Sligo Rovers were relegated on 9 October 2026, which only affects 2027; ignored as a mid-/end-of-season change.",
+    "There is no national third level (the database's Munster Senior League entries are regional amateur leagues and not in the export)."
+  ],
+  "leagues": [
+    {
+      "league": "Irish Premier Division",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_League_of_Ireland_Premier_Division",
+        "https://soccer365.ru/competitions/625/"
+      ],
+      "line_up": [
+        {
+          "club": "Bohemian F.C.",
+          "db_id": 5452
+        },
+        {
+          "club": "Derry City",
+          "db_id": 5494
+        },
+        {
+          "club": "Drogheda United",
+          "db_id": 725
+        },
+        {
+          "club": "Dundalk F.C.",
+          "db_id": 5518
+        },
+        {
+          "club": "Galway United",
+          "db_id": 5519
+        },
+        {
+          "club": "Shamrock Rovers",
+          "db_id": 5520
+        },
+        {
+          "club": "Shelbourne F.C.",
+          "db_id": 5521
+        },
+        {
+          "club": "Sligo Rovers",
+          "db_id": 5522
+        },
+        {
+          "club": "St. Patrick's Athletic",
+          "db_id": 5523
+        },
+        {
+          "club": "Waterford F.C.",
+          "db_id": 5047
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Irish First Division",
+      "level": 2,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_League_of_Ireland_First_Division",
+        "https://soccer365.ru/competitions/624/"
+      ],
+      "line_up": [
+        {
+          "club": "Athlone Town",
+          "db_id": 5451
+        },
+        {
+          "club": "Bray Wanderers FC",
+          "db_id": 722
+        },
+        {
+          "club": "Cobh Ramblers",
+          "db_id": 5453
+        },
+        {
+          "club": "Cork City",
+          "db_id": 5455
+        },
+        {
+          "club": "Finn Harps",
+          "db_id": 723
+        },
+        {
+          "club": "Kerry F.C.",
+          "db_id": 5055
+        },
+        {
+          "club": "Longford Town",
+          "db_id": 4927
+        },
+        {
+          "club": "Treaty United",
+          "db_id": 2617
+        },
+        {
+          "club": "U.C.D.",
+          "db_id": 724
+        },
+        {
+          "club": "Wexford F.C.",
+          "db_id": 5048
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

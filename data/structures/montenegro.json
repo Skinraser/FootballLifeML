@@ -1,0 +1,205 @@
+{
+  "country": 304,
+  "name": "Montenegro",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-25",
+        "closes": "2027-02-25"
+      }
+    ],
+    "verify": [
+      "transfer-window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mne-1",
+      "name": "Montenegrin First League",
+      "source": [
+        "Montenegrin First League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "mne-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "1. CFL: 10 clubs, 36 rounds (each pair four times)",
+        "last place goes down directly; 9th plays a two-legged play-off against the Second League runner-up",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "mne-2",
+      "name": "Montenegrin Second League",
+      "source": [
+        "Montenegrin Second League"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "mne-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "mne-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "against": {
+            "league": "mne-1",
+            "place": 9
+          },
+          "final": "2027-05-30"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Third League (regional) is not in the data, so the Second League is the bottom of the pyramid",
+        "champion up directly, runner-up into the two-legged play-off with the First League's 9th",
+        "match dates approximate",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-30, 1 round(s) a week apart after the last match on 2027-05-23"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "mne-kup",
+      "name": "Montenegrin Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-09-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-11-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "mne-2",
+          "selection": "all"
+        },
+        {
+          "round": "r16",
+          "league": "mne-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also has Third League and regional clubs in the first round; they are not in the data",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": []
+}

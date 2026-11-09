@@ -1,0 +1,2152 @@
+{
+  "country": 215,
+  "name": "Italy",
+  "researched": "2026-10-27",
+  "notes": [
+    "Line-ups: the database already holds every 2026-27 line-up. Serie A, Serie B and Serie C groups A-C (20 clubs each) match Wikipedia's 2026-27 season pages and soccer365 (competitions 15, 627, 628); Serie D groups A-I (18 each, 162 clubs) match Wikipedia, soccer365 (competition 910), Sky Sport and TuttoMercatoWeb's group lists. No club enters or leaves any league; no fill-ins were needed.",
+    "Sizes: Serie A 20, Serie B 20 and each Serie C group 20 in every recent season (2022-23 to 2026-27). Serie D: 168 clubs in 2024-25, then 162 in nine groups of 18 in 2025-26 and again in 2026-27 (the LND's current format, 'second consecutive season' per Corriere dello Sport), so 18 per group.",
+    "Serie C 2026-27 started full (60): Rimini was excluded during 2025-26 and Ternana did not register; Calcio Foggia 1920 was readmitted in Ternana's place (already in the database's Serie C/C).",
+    "Name matches in the database: 'Parthenope' = SSC Napoli; 'Zebre Under 23' = Juventus Next Gen (Serie C/A; Juventus in Serie A, so the reserve rule holds); 'Lanerossi Vicenza' = Vicenza; 'Ostiamare Lido Calcio' = Ostia Mare; 'Forsempronese 1949' = Fossombrone; 'Costa Orientale Sarda' = COS Sarrabus Ogliastra; 'Latte Dolce' = Sassari Latte Dolce; 'Ternana Calcio' [3352] = the 'Nuova Ternana' that plays Serie D group E after the old club gave up its Serie C place; 'Puteoli Real Normanna' [3043] = 'Real Normanna' (soccer365: Aversa Normanna; Wikipedia: Real Aversa).",
+    "Serie D group G: 'Viterbese 1908' [7664] plays this season under the Serie D title of Certosa / Vigor Campagnano ('Vigor Campagnano Gialloblù', federal name 'Certosa Vigor Campagnano'); Corriere dello Sport lists it as 'Certosa V. Campagnano (leggi Viterbese)', soccer365 as Viterbese. Kept as the database's Viterbese.",
+    "Serie D group H: 'Flegrea Puteolana' [480] is the Turris of Torre del Greco, registered provisionally under the Flegrea Puteolana title (club statement on torrechannel.it; soccer365 and Wikipedia list it as Turris). Kept as db_id 480; its existing 25-player squad was not re-checked against the Turris squad.",
+    "Serie D group F: soccer365 shows 'Matelica Calcio' where every other source has Ancona (Ancona's lineage includes Ancona-Matelica); Ancona [464] kept.",
+    "Reserve sides: Atalanta U23 and Inter U23 (Serie C), Juventus NG ('Zebre Under 23', Serie C) and Milan Futuro (Serie D B) are all below their first teams in Serie A.",
+    "Squad top-ups (clubs under 16 players): Calcio Avola 1949 +19 (club site, exact birth dates); Città di Gela +16; Viterbese 1908 +26 (club's official squad list); Millesimo Calcio +17 (club's pre-season list published by IVG, and match sheets).",
+    "Birth dates: Avola's come from the club's player pages on calcioavola1949.it. Where a player's date wasn't published but the database already has a player of the same name whose career fits (Italian Serie D/C or youth sides, or a rare name), his database birth date is used, so the import recognises and moves him. These are: Gela's Ferrigno, Nardo, Nanapere, Nardella, Scuderi, Rozzi, Di Stefano and Desiato (the last from Reggina, as reported); Viterbese's Beimers (Canadian, in the database at Glentoran), Vinti, Coletta, De Luca, Lauri, Pino, Sbraga, Semeraro, Sini, Barzago, Marrali, Napolano, Putti, Vitolo, Carta, Busatto, Calì, Catania and Umbaca; and Millesimo's Reali, Nenci, Cinquini, Ferraro, Gabelli, Piacenza, Villa and Ghibaudo. A reviewer should check them on the Additions screen. Where the database has two candidates, the one whose last club matches the reports was taken (Di Stefano from Acireale, Semeraro from Gelbison, Busatto from Sangiuliano, Villa born 2002 as reported). Sini was reported as 'classe 1994', but the database's Simone Sini (1992) is at Atletico Lodigiani, the club the report names.",
+    "Year-only (approximate) birth dates: Gela: Tuvè, Cissokho, Argentati (squad-typical guesses), and Canino 2007, Bonaccorso 2010, Gangi 2008 (from reports). Viterbese: Esculino 2004-09-20 (Soccerway), Frasson 2003 (report), and guessed years for Gonzales, Krai, Schmerbock, Tavella, Maurino. Millesimo: guessed years for Conde, Sciascia, Odorico, Ndiaye, Cappellari, Cigliutti, Sicca, Castiglia, Malagrida.",
+    "Club-site dates that differ from the database: Avola's Antonio Butera (club 1994-06-01, database 1994-01-06) and Francesco Palermo (club 1998-09-26, database 1998-06-29, at Sambiase) are probably the same people with a garbled date; the club's date was kept, so on review they may need to be matched by hand rather than added twice.",
+    "Nationalities: Italy for everyone except Santillo Simplicio (Brazil, club site) and Beimers (Canada, database). Cissokho (Senegal) and Latyr Ndiaye (Senegal) are guesses from their names. Italy is a placeholder for Krai, Gonzales and Schmerbock.",
+    "Positions follow each club's role groups (defenders CB, midfielders CMF, forwards CF), so many are placeholders. Exceptions: fullbacks Ferrigno, Nardo, Gangi and Cappellari are RB; Vitolo and Umbaca are AMF.",
+    "Left out: Gela players named only by surname in match reports (Vogiatzis, Ceesay, Lanza, Valenti, Nobile, Pausata, Migliorisi, Scerra, Catanzaro, M. Ferrigno, Cona), and Millesimo's surname-only match-sheet names (Camara, Rubagotti, Piazza, L. Insolito). Millesimo's pre-season list names a 'Matteo Gadau', while the database has 'Giovanni Gadau' (1999); he was not added again.",
+    "Web search budget ran out before the remaining Viterbese, Millesimo and Gela birth dates could be checked; these are the main open items."
+  ],
+  "leagues": [
+    {
+      "league": "Italian Serie A",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A",
+        "https://soccer365.ru/competitions/15/"
+      ],
+      "line_up": [
+        {
+          "club": "AC Milan",
+          "db_id": 21
+        },
+        {
+          "club": "AC Monza",
+          "db_id": 289
+        },
+        {
+          "club": "ACF Fiorentina",
+          "db_id": 24
+        },
+        {
+          "club": "AS Roma",
+          "db_id": 25
+        },
+        {
+          "club": "Atalanta",
+          "db_id": 79
+        },
+        {
+          "club": "Bologna FC 1909",
+          "db_id": 48
+        },
+        {
+          "club": "Cagliari Calcio",
+          "db_id": 109
+        },
+        {
+          "club": "Como 1907",
+          "db_id": 264
+        },
+        {
+          "club": "FC Internazionale Milano",
+          "db_id": 19
+        },
+        {
+          "club": "Frosinone Calcio",
+          "db_id": 271
+        },
+        {
+          "club": "Genoa",
+          "db_id": 110
+        },
+        {
+          "club": "Juventus",
+          "db_id": 20
+        },
+        {
+          "club": "Parma Calcio 1913",
+          "db_id": 23
+        },
+        {
+          "club": "Parthenope",
+          "db_id": 111
+        },
+        {
+          "club": "S.S. Lazio",
+          "db_id": 22
+        },
+        {
+          "club": "Torino",
+          "db_id": 113
+        },
+        {
+          "club": "U.S. Sassuolo Calcio",
+          "db_id": 190
+        },
+        {
+          "club": "Udinese Calcio",
+          "db_id": 49
+        },
+        {
+          "club": "Unione Sportiva Lecce",
+          "db_id": 272
+        },
+        {
+          "club": "Venezia Football Club",
+          "db_id": 268
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Serie BKT",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_B",
+        "https://soccer365.ru/competitions/627/"
+      ],
+      "line_up": [
+        {
+          "club": "Arezzo",
+          "db_id": 3321
+        },
+        {
+          "club": "Ascoli Calcio 1898",
+          "db_id": 466
+        },
+        {
+          "club": "Benevento",
+          "db_id": 3322
+        },
+        {
+          "club": "Calcio Padova",
+          "db_id": 223
+        },
+        {
+          "club": "Carrarese Calcio 1908",
+          "db_id": 263
+        },
+        {
+          "club": "Catanzaro 1929",
+          "db_id": 270
+        },
+        {
+          "club": "Cesena Football Club",
+          "db_id": 173
+        },
+        {
+          "club": "Empoli Football Club",
+          "db_id": 80
+        },
+        {
+          "club": "FC Südtirol",
+          "db_id": 267
+        },
+        {
+          "club": "Hellas Verona FC",
+          "db_id": 114
+        },
+        {
+          "club": "Lanerossi Vicenza",
+          "db_id": 497
+        },
+        {
+          "club": "Mantova 1911",
+          "db_id": 287
+        },
+        {
+          "club": "Modena F.C. 2018 S.R.L",
+          "db_id": 81
+        },
+        {
+          "club": "Palermo F.C.",
+          "db_id": 82
+        },
+        {
+          "club": "Pisa Sporting Club",
+          "db_id": 273
+        },
+        {
+          "club": "S.S. Juve Stabia 1907",
+          "db_id": 230
+        },
+        {
+          "club": "U.S. Avellino 1912",
+          "db_id": 249
+        },
+        {
+          "club": "U.S. Cremonese",
+          "db_id": 265
+        },
+        {
+          "club": "Unione Calcio Sampdoria",
+          "db_id": 83
+        },
+        {
+          "club": "Virtus Entella",
+          "db_id": 269
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie C/B",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_C",
+        "https://soccer365.ru/competitions/628/"
+      ],
+      "line_up": [
+        {
+          "club": "AC Reggiana 1919",
+          "db_id": 266
+        },
+        {
+          "club": "Atalanta Under 23",
+          "db_id": 2929
+        },
+        {
+          "club": "Campobasso Football Club",
+          "db_id": 4449
+        },
+        {
+          "club": "Delfino Pescara",
+          "db_id": 112
+        },
+        {
+          "club": "Forlì",
+          "db_id": 3326
+        },
+        {
+          "club": "Grosseto 1912",
+          "db_id": 7463
+        },
+        {
+          "club": "Gubbio",
+          "db_id": 416
+        },
+        {
+          "club": "Guidonia Montecelio",
+          "db_id": 3101
+        },
+        {
+          "club": "Latina Calcio 1932",
+          "db_id": 6167
+        },
+        {
+          "club": "Livorno 1915",
+          "db_id": 3336
+        },
+        {
+          "club": "Ostiamare Lido Calcio",
+          "db_id": 6773
+        },
+        {
+          "club": "Perugia",
+          "db_id": 483
+        },
+        {
+          "club": "Pianese",
+          "db_id": 4425
+        },
+        {
+          "club": "Pineto Calcio",
+          "db_id": 4403
+        },
+        {
+          "club": "Ravenna",
+          "db_id": 489
+        },
+        {
+          "club": "Sambenedettese",
+          "db_id": 6164
+        },
+        {
+          "club": "Spezia Calcio",
+          "db_id": 177
+        },
+        {
+          "club": "Torres",
+          "db_id": 3350
+        },
+        {
+          "club": "Vado",
+          "db_id": 7453
+        },
+        {
+          "club": "Vis Pesaro 1898",
+          "db_id": 3354
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie C/C",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_C",
+        "https://soccer365.ru/competitions/628/"
+      ],
+      "line_up": [
+        {
+          "club": "AZ Picerno",
+          "db_id": 4413
+        },
+        {
+          "club": "Audace Cerignola",
+          "db_id": 4408
+        },
+        {
+          "club": "Barletta 1922",
+          "db_id": 6778
+        },
+        {
+          "club": "Calcio Foggia 1920",
+          "db_id": 474
+        },
+        {
+          "club": "Casarano Calcio",
+          "db_id": 468
+        },
+        {
+          "club": "Casertana",
+          "db_id": 3323
+        },
+        {
+          "club": "Catania Football Club",
+          "db_id": 3324
+        },
+        {
+          "club": "Cavese 1919",
+          "db_id": 6286
+        },
+        {
+          "club": "Cosenza",
+          "db_id": 472
+        },
+        {
+          "club": "Crotone",
+          "db_id": 6287
+        },
+        {
+          "club": "Giugliano 1928",
+          "db_id": 417
+        },
+        {
+          "club": "Inter Under 23",
+          "db_id": 3211
+        },
+        {
+          "club": "Monopoli",
+          "db_id": 6529
+        },
+        {
+          "club": "Potenza Calcio",
+          "db_id": 4450
+        },
+        {
+          "club": "SSC Bari",
+          "db_id": 108
+        },
+        {
+          "club": "Savoia 1908",
+          "db_id": 494
+        },
+        {
+          "club": "Scafatese Calcio 1922",
+          "db_id": 7469
+        },
+        {
+          "club": "Sorrento Calcio 1945",
+          "db_id": 6775
+        },
+        {
+          "club": "Team Altamura",
+          "db_id": 4455
+        },
+        {
+          "club": "U.S. Salernitana 1919",
+          "db_id": 493
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie C/A",
+      "level": 3,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_C",
+        "https://soccer365.ru/competitions/628/"
+      ],
+      "line_up": [
+        {
+          "club": "A.S. Cittadella S.R.L.",
+          "db_id": 3325
+        },
+        {
+          "club": "AlbinoLeffe",
+          "db_id": 475
+        },
+        {
+          "club": "Alcione Milano",
+          "db_id": 4433
+        },
+        {
+          "club": "Arzignano Valchiampo",
+          "db_id": 4439
+        },
+        {
+          "club": "Calcio Desenzano",
+          "db_id": 2455
+        },
+        {
+          "club": "Carpi",
+          "db_id": 467
+        },
+        {
+          "club": "Dolomiti Bellunesi",
+          "db_id": 2687
+        },
+        {
+          "club": "Folgore Caratese",
+          "db_id": 6806
+        },
+        {
+          "club": "Giana Erminio",
+          "db_id": 6528
+        },
+        {
+          "club": "Lecco 1912",
+          "db_id": 3335
+        },
+        {
+          "club": "Lumezzane",
+          "db_id": 476
+        },
+        {
+          "club": "Novara Football Club",
+          "db_id": 482
+        },
+        {
+          "club": "Ospitaletto Franciacorta",
+          "db_id": 3346
+        },
+        {
+          "club": "Pergolettese 1932",
+          "db_id": 4435
+        },
+        {
+          "club": "Pro Vercelli",
+          "db_id": 3349
+        },
+        {
+          "club": "Renate",
+          "db_id": 990
+        },
+        {
+          "club": "Trento 1921",
+          "db_id": 6166
+        },
+        {
+          "club": "Treviso FBC 1993",
+          "db_id": 7455
+        },
+        {
+          "club": "Union Brescia",
+          "db_id": 3230
+        },
+        {
+          "club": "Zebre Under 23",
+          "db_id": 4464
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. I",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Athletic Club Palermo",
+          "db_id": 2902
+        },
+        {
+          "club": "Calcio Avola 1949",
+          "db_id": 7673
+        },
+        {
+          "club": "CastrumFavara",
+          "db_id": 3047
+        },
+        {
+          "club": "Città di Gela",
+          "db_id": 3333
+        },
+        {
+          "club": "Digiesse PraiaTortora",
+          "db_id": 7684
+        },
+        {
+          "club": "Enna Calcio",
+          "db_id": 6531
+        },
+        {
+          "club": "Licata Calcio",
+          "db_id": 7700
+        },
+        {
+          "club": "Milazzo",
+          "db_id": 6769
+        },
+        {
+          "club": "Modica",
+          "db_id": 7702
+        },
+        {
+          "club": "Nissa F.C.",
+          "db_id": 4409
+        },
+        {
+          "club": "Nuova Igea Virtus",
+          "db_id": 6768
+        },
+        {
+          "club": "Ragusa Calcio",
+          "db_id": 6784
+        },
+        {
+          "club": "Reggina 1914",
+          "db_id": 492
+        },
+        {
+          "club": "Sambiase Calcio 1923",
+          "db_id": 4411
+        },
+        {
+          "club": "Siracusa Calcio 1924",
+          "db_id": 4267
+        },
+        {
+          "club": "Trapani 1905 FC",
+          "db_id": 496
+        },
+        {
+          "club": "Vibonese Calcio",
+          "db_id": 6782
+        },
+        {
+          "club": "Vigor Lamezia",
+          "db_id": 6786
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Calcio Avola 1949",
+          "sources": [
+            "https://www.calcioavola1949.it/groups/263962328722/prima-squadra",
+            "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+            "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+          ],
+          "players": [
+            {
+              "name": "Matheus Santillo Simplicio",
+              "birth_date": "1995-10-12",
+              "nationality": "Brazil",
+              "position": "GK",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/108654379208/matheus-santillo-simplicio",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Ernesto Sperlonga",
+              "birth_date": "2006-04-10",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/252535783624/ernesto-sperlonga",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Gabriele Coletta",
+              "birth_date": "2009-08-13",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/117244313800/gabriele-coletta",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Stefan Alex Dregan",
+              "birth_date": "2005-04-11",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/100064444616/stefan-alex-dregan",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Antonio Butera",
+              "birth_date": "1994-06-01",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/149456568520/antonio-butera",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Cosimo Oliveri",
+              "birth_date": "2004-03-16",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/151604052168/cosimo-oliveri",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Raffaele Spina",
+              "birth_date": "2002-01-07",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/5575164104/raffaele-spina",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Salvatore Langella",
+              "birth_date": "2006-09-27",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/82884575432/salvatore-langella",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Paolo Midolo",
+              "birth_date": "1998-03-06",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/134424182984/paolo-midolo",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Simone Sacco",
+              "birth_date": "2007-10-17",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/143014117576/simone-sacco",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Federico Caruso",
+              "birth_date": "2007-07-20",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/218176045256/federico-caruso",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Francesco Palermo",
+              "birth_date": "1998-09-26",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/246093332680/francesco-palermo",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Andrea Carnemolla",
+              "birth_date": "2009-06-11",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/177373855944/andrea-carnemolla",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Samuele Puglisi",
+              "birth_date": "2002-08-14",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/237503398088/samuele-puglisi",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Sebastiano Uez",
+              "birth_date": "2005-04-12",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/258240037064/sebastiano-uez",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Tommaso Tuzzolino",
+              "birth_date": "2008-01-23",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/65704706248/tommaso-tuzzolino",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Emmanuele Tedesco",
+              "birth_date": "1998-04-17",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/14165098696/emmanuele-tedesco",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Giuseppe Alfò",
+              "birth_date": "2001-10-06",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/115096830152/giuseppe-alfo",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            },
+            {
+              "name": "Christian Calderone",
+              "birth_date": "2008-04-24",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.calcioavola1949.it/groups/263962328722/271863136456/christian-calderone",
+                "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
+                "https://www.reggina1914.it/reggina-avola-le-formazioni-ufficiali/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Città di Gela",
+          "sources": [
+            "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+            "https://quotidianodigela.it/live-gela-milazzo-finita",
+            "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+          ],
+          "players": [
+            {
+              "name": "Andrea Ferrigno",
+              "birth_date": "2001-01-22",
+              "nationality": "Italy",
+              "position": "RB",
+              "sources": [
+                "https://www.tuttoseried.com/2026/07/21/girone-i/gela-ufficiale-il-primo-colpo/",
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Alessandro Nardo",
+              "birth_date": "2007-02-19",
+              "nationality": "Italy",
+              "position": "RB",
+              "sources": [
+                "https://www.corrieredigela.com/2026/08/01/calciomercato-gela-calcio-ufficiale-alessandro-nardo-e-un-nuovo-calciatore-biancazzurro/",
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://www.corrieredigela.com/2026/10/12/il-commento-e-le-pagelle-di-gela-milazzo-1-1/"
+              ]
+            },
+            {
+              "name": "Emmanuel Nanapere",
+              "birth_date": "2001-01-30",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Francesco Nardella",
+              "birth_date": "2004-07-08",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/"
+              ]
+            },
+            {
+              "name": "Dario Scuderi",
+              "birth_date": "1998-06-18",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Antonio Rozzi",
+              "birth_date": "1994-05-28",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita",
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+              ]
+            },
+            {
+              "name": "Rosario Tuvè",
+              "birth_date": "2002",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+              ]
+            },
+            {
+              "name": "Davide Di Stefano",
+              "birth_date": "1999-12-12",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Sega Dansokho Cissokho",
+              "birth_date": "2004",
+              "nationality": "Senegal",
+              "position": "CF",
+              "sources": [
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita",
+                "https://www.corrieredigela.com/2026/10/12/il-commento-e-le-pagelle-di-gela-milazzo-1-1/"
+              ]
+            },
+            {
+              "name": "Samuel Canino",
+              "birth_date": "2007",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+              ]
+            },
+            {
+              "name": "Matteo Bonaccorso",
+              "birth_date": "2010",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+              ]
+            },
+            {
+              "name": "Gaetano Gangi",
+              "birth_date": "2008",
+              "nationality": "Italy",
+              "position": "RB",
+              "sources": [
+                "https://www.seried.it/2026/09/serie-d-tutte-le-trattative-e-ufficialita-del-calciomercato/"
+              ]
+            },
+            {
+              "name": "Vincenzo Camilleri",
+              "birth_date": "1992-03-06",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.lasicilia.it/news/oggi/3063017/l-ex-juventino-enzo-camilleri-giochera-nel-suo-gela-il-difensore-firma-con-il-club-biancazzurro.html",
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Dario Maltese",
+              "birth_date": "1992-09-29",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dario_Maltese_(footballer)",
+                "https://www.lasicilia.it/news/sport/3078024/al-gela-il-ritorno-di-dario-maltese-dopo-la-parentesi-al-trapani-doppio-colpo-in-48-ore-e-riaccende-l-entusiasmo.html",
+                "https://quotidianodigela.it/live-gela-milazzo-finita"
+              ]
+            },
+            {
+              "name": "Christian Argentati",
+              "birth_date": "2003",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/"
+              ]
+            },
+            {
+              "name": "Francesco Desiato",
+              "birth_date": "2005-04-20",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
+                "https://quotidianodigela.it/live-gela-milazzo-finita",
+                "https://www.corrieredigela.com/2026/10/12/il-commento-e-le-pagelle-di-gela-milazzo-1-1/"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Italian Serie D Grp. H",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651",
+        "https://www.corrieredellosport.it/news/calcio/serie-d/2026/08/07-150392294/la_ternana_con_le_toscane",
+        "https://www.torrechannel.it/turris-corallini-nel-girone-h-la-societa-chiarisce-sulla-denominazione-flegrea-puteolana",
+        "https://www.napolike.it/gossip/2026/serie-d-2026-27-calendari-ufficiali-squadre-campane-2-325739"
+      ],
+      "line_up": [
+        {
+          "club": "Bisceglie",
+          "db_id": 7639
+        },
+        {
+          "club": "Brindisi Football Club",
+          "db_id": 7709
+        },
+        {
+          "club": "Ebolitana Calcio 1925",
+          "db_id": 7697
+        },
+        {
+          "club": "FBC Gravina",
+          "db_id": 4444
+        },
+        {
+          "club": "Fidelis Andria 2018",
+          "db_id": 473
+        },
+        {
+          "club": "Flegrea Puteolana",
+          "db_id": 480
+        },
+        {
+          "club": "Francavilla in Sinni",
+          "db_id": 984
+        },
+        {
+          "club": "Gladiator 1924",
+          "db_id": 7711
+        },
+        {
+          "club": "Ischia Calcio",
+          "db_id": 7625
+        },
+        {
+          "club": "Manfredonia Calcio 1932",
+          "db_id": 6779
+        },
+        {
+          "club": "Martina Calcio 1947",
+          "db_id": 6780
+        },
+        {
+          "club": "Melfi 1929",
+          "db_id": 7710
+        },
+        {
+          "club": "Nardò",
+          "db_id": 419
+        },
+        {
+          "club": "Nocerina Calcio 1910",
+          "db_id": 7627
+        },
+        {
+          "club": "Palmese (NA)",
+          "db_id": 7708
+        },
+        {
+          "club": "Puteoli Real Normanna",
+          "db_id": 3043
+        },
+        {
+          "club": "Real Forio 2014",
+          "db_id": 7674
+        },
+        {
+          "club": "Virtus Francavilla",
+          "db_id": 4426
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. G",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651",
+        "https://www.corrieredellosport.it/news/calcio/serie-d/2026/08/07-150392294/la_ternana_con_le_toscane"
+      ],
+      "line_up": [
+        {
+          "club": "Afragolese",
+          "db_id": 6163
+        },
+        {
+          "club": "Albalonga",
+          "db_id": 7638
+        },
+        {
+          "club": "Anzio Calcio 1924",
+          "db_id": 7667
+        },
+        {
+          "club": "Aranova",
+          "db_id": 7675
+        },
+        {
+          "club": "Atletico Lodigiani",
+          "db_id": 7685
+        },
+        {
+          "club": "Budoni",
+          "db_id": 7644
+        },
+        {
+          "club": "Città di Anagni Calcio",
+          "db_id": 7695
+        },
+        {
+          "club": "Costa Orientale Sarda",
+          "db_id": 7635
+        },
+        {
+          "club": "Gelbison",
+          "db_id": 4405
+        },
+        {
+          "club": "Latte Dolce",
+          "db_id": 7659
+        },
+        {
+          "club": "Monastir 1983",
+          "db_id": 7666
+        },
+        {
+          "club": "Paganese",
+          "db_id": 6774
+        },
+        {
+          "club": "Polisportiva Ossese",
+          "db_id": 7683
+        },
+        {
+          "club": "Sarnese 1926",
+          "db_id": 4437
+        },
+        {
+          "club": "Trastevere Calcio",
+          "db_id": 7665
+        },
+        {
+          "club": "Unipomezia 1938",
+          "db_id": 4443
+        },
+        {
+          "club": "Venafro",
+          "db_id": 7630
+        },
+        {
+          "club": "Viterbese 1908",
+          "db_id": 7664
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Viterbese 1908",
+          "sources": [
+            "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+            "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+            "https://etrurianews.it/2026/07/24/viterbese-vigor-campagnano-il-mercato-gialloblu-entra-nel-vivo-bussone-in-panchina-cali-per-lattacco/"
+          ],
+          "players": [
+            {
+              "name": "Milo Beimers",
+              "birth_date": "2008-06-05",
+              "nationality": "Canada",
+              "position": "GK",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            },
+            {
+              "name": "Leonardo Vinti",
+              "birth_date": "2008-12-11",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Jacopo Coletta",
+              "birth_date": "1992-04-19",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Alfonso De Luca",
+              "birth_date": "2006-06-19",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Ivan Esculino",
+              "birth_date": "2004-09-20",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/",
+                "https://it.soccerway.com/giocatore/esculino-ivan/rVYSEqq9/news"
+              ]
+            },
+            {
+              "name": "Valentino Frasson",
+              "birth_date": "2003",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://vibosport.it/due-addii-pesanti-per-il-sambiase-frasson-e-el-diez-umbaca-passano-al-savoia/"
+              ]
+            },
+            {
+              "name": "Sergio A. Gonzales",
+              "birth_date": "2003",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Giacomo Lauri",
+              "birth_date": "2007-03-21",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Kabil Krai",
+              "birth_date": "2004",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            },
+            {
+              "name": "Emiliano Pino",
+              "birth_date": "2004-01-24",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Andrea Sbraga",
+              "birth_date": "1992-01-14",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Francesco Semeraro",
+              "birth_date": "2001-05-01",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Simone Sini",
+              "birth_date": "1992-04-09",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://etrurianews.it/2026/07/24/viterbese-vigor-campagnano-il-mercato-gialloblu-entra-nel-vivo-bussone-in-panchina-cali-per-lattacco/"
+              ]
+            },
+            {
+              "name": "Niccolò Barzago",
+              "birth_date": "2004-09-25",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Massimo Marrali",
+              "birth_date": "2007-03-07",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            },
+            {
+              "name": "Francesco Maurino",
+              "birth_date": "2000",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            },
+            {
+              "name": "Vincenzo Napolano",
+              "birth_date": "2007-09-11",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Lorenzo Putti",
+              "birth_date": "2001-04-08",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Federico Vitolo",
+              "birth_date": "2005-03-03",
+              "nationality": "Italy",
+              "position": "AMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://etrurianews.it/2026/07/24/viterbese-vigor-campagnano-il-mercato-gialloblu-entra-nel-vivo-bussone-in-panchina-cali-per-lattacco/"
+              ]
+            },
+            {
+              "name": "Marc Schmerbock",
+              "birth_date": "2005",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Davide Carta",
+              "birth_date": "2007-04-21",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Tommaso Busatto",
+              "birth_date": "2002-03-21",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/"
+              ]
+            },
+            {
+              "name": "Aimone Calì",
+              "birth_date": "1997-02-11",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://etrurianews.it/2026/07/24/viterbese-vigor-campagnano-il-mercato-gialloblu-entra-nel-vivo-bussone-in-panchina-cali-per-lattacco/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            },
+            {
+              "name": "Gioacchino Catania",
+              "birth_date": "2003-10-06",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Thomas Tavella",
+              "birth_date": "2004",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/"
+              ]
+            },
+            {
+              "name": "Francesco Umbaca",
+              "birth_date": "1997-08-20",
+              "nationality": "Italy",
+              "position": "AMF",
+              "sources": [
+                "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
+                "https://www.tusciaweb.eu/2026/10/la-viterbese-gioca-solo-un-tempo-sassari-finisce-1-1/"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Italian Serie D Grp. C",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Bassano",
+          "db_id": 7691
+        },
+        {
+          "club": "Brian Lignano Calcio",
+          "db_id": 7688
+        },
+        {
+          "club": "Calcio Schio",
+          "db_id": 7661
+        },
+        {
+          "club": "Calvi Noale",
+          "db_id": 7662
+        },
+        {
+          "club": "Campodarsego",
+          "db_id": 7652
+        },
+        {
+          "club": "Cjarlins Muzane",
+          "db_id": 7658
+        },
+        {
+          "club": "Conegliano 1907",
+          "db_id": 7698
+        },
+        {
+          "club": "Este",
+          "db_id": 7633
+        },
+        {
+          "club": "La Rocca Altavilla",
+          "db_id": 7689
+        },
+        {
+          "club": "Lavarian Mortean Esperia",
+          "db_id": 7681
+        },
+        {
+          "club": "Legnago Salus",
+          "db_id": 7704
+        },
+        {
+          "club": "Luparense Football Club",
+          "db_id": 7705
+        },
+        {
+          "club": "Maia Alta Obermais",
+          "db_id": 7651
+        },
+        {
+          "club": "Mestre",
+          "db_id": 7640
+        },
+        {
+          "club": "Sandonà 1922",
+          "db_id": 7641
+        },
+        {
+          "club": "Triestina Calcio 1918",
+          "db_id": 3353
+        },
+        {
+          "club": "Union Clodiense Chioggia",
+          "db_id": 7656
+        },
+        {
+          "club": "Virtus Bolzano",
+          "db_id": 7677
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. F",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Ancona",
+          "db_id": 464
+        },
+        {
+          "club": "Angelana 1930",
+          "db_id": 7696
+        },
+        {
+          "club": "Atletico Ascoli",
+          "db_id": 4465
+        },
+        {
+          "club": "Città di Lanciano F.C.",
+          "db_id": 7637
+        },
+        {
+          "club": "Città di Teramo 1913",
+          "db_id": 3351
+        },
+        {
+          "club": "FC Vigor Senigallia",
+          "db_id": 6772
+        },
+        {
+          "club": "Foligno Calcio",
+          "db_id": 7707
+        },
+        {
+          "club": "Forsempronese 1949",
+          "db_id": 4428
+        },
+        {
+          "club": "Giulianova Calcio 1924",
+          "db_id": 4457
+        },
+        {
+          "club": "K-Sport Montecchio Gallo",
+          "db_id": 7682
+        },
+        {
+          "club": "L'Aquila 1927",
+          "db_id": 418
+        },
+        {
+          "club": "Maceratese 1922",
+          "db_id": 3342
+        },
+        {
+          "club": "Notaresco Calcio 1924",
+          "db_id": 4406
+        },
+        {
+          "club": "Pietralunghese",
+          "db_id": 7660
+        },
+        {
+          "club": "Recanatese",
+          "db_id": 6530
+        },
+        {
+          "club": "Santegidiese 1948",
+          "db_id": 7669
+        },
+        {
+          "club": "Sporting Club Trestina",
+          "db_id": 7653
+        },
+        {
+          "club": "Termoli 1920",
+          "db_id": 6781
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. E",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Aquila Montevarchi 1902",
+          "db_id": 7671
+        },
+        {
+          "club": "Flaminia",
+          "db_id": 7672
+        },
+        {
+          "club": "Follonica Gavorrano",
+          "db_id": 7686
+        },
+        {
+          "club": "GhiviBorgo VDS",
+          "db_id": 7663
+        },
+        {
+          "club": "Grassina",
+          "db_id": 7670
+        },
+        {
+          "club": "Lucchese Calcio",
+          "db_id": 7626
+        },
+        {
+          "club": "Mezzolara",
+          "db_id": 7706
+        },
+        {
+          "club": "Prato",
+          "db_id": 7628
+        },
+        {
+          "club": "Progresso",
+          "db_id": 4431
+        },
+        {
+          "club": "Rondinella Marzocco",
+          "db_id": 7680
+        },
+        {
+          "club": "San Donato Tavarnelle",
+          "db_id": 7650
+        },
+        {
+          "club": "Sasso Marconi",
+          "db_id": 4469
+        },
+        {
+          "club": "Scandicci 1908",
+          "db_id": 7699
+        },
+        {
+          "club": "Seravezza Pozzi Calcio",
+          "db_id": 7657
+        },
+        {
+          "club": "Siena FC",
+          "db_id": 7629
+        },
+        {
+          "club": "Tau Calcio Altopascio",
+          "db_id": 7676
+        },
+        {
+          "club": "Ternana Calcio",
+          "db_id": 3352
+        },
+        {
+          "club": "Terranuova Traiana",
+          "db_id": 7679
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. D",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Arconatese 1926",
+          "db_id": 7646
+        },
+        {
+          "club": "Aurora Pro Patria 1919",
+          "db_id": 3348
+        },
+        {
+          "club": "Casatese Merate",
+          "db_id": 4410
+        },
+        {
+          "club": "Castellanzese 1921",
+          "db_id": 4454
+        },
+        {
+          "club": "Cittadella Vis Modena",
+          "db_id": 4448
+        },
+        {
+          "club": "Città di Pontedera",
+          "db_id": 3347
+        },
+        {
+          "club": "Correggese Calcio 1948",
+          "db_id": 6527
+        },
+        {
+          "club": "Crema 1908",
+          "db_id": 4416
+        },
+        {
+          "club": "Lentigione Calcio",
+          "db_id": 6816
+        },
+        {
+          "club": "Oltrepò FBC Broni",
+          "db_id": 4412
+        },
+        {
+          "club": "Pavia Calcio 1911",
+          "db_id": 3186
+        },
+        {
+          "club": "Pistoiese Football Club",
+          "db_id": 485
+        },
+        {
+          "club": "Pro Sesto",
+          "db_id": 488
+        },
+        {
+          "club": "Sant’Angelo 1907",
+          "db_id": 6771
+        },
+        {
+          "club": "Solbiatese Calcio 1911",
+          "db_id": 7642
+        },
+        {
+          "club": "Tropical Coriano",
+          "db_id": 4427
+        },
+        {
+          "club": "Varese Football Club",
+          "db_id": 7692
+        },
+        {
+          "club": "Varesina Sport C.V.",
+          "db_id": 4430
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. B",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Calcio Brusaporto",
+          "db_id": 4418
+        },
+        {
+          "club": "Calcio Pavonese",
+          "db_id": 7687
+        },
+        {
+          "club": "Caldiero Terme",
+          "db_id": 4429
+        },
+        {
+          "club": "ChievoVerona",
+          "db_id": 471
+        },
+        {
+          "club": "Club Milano",
+          "db_id": 7634
+        },
+        {
+          "club": "Fiorenzuola 1922",
+          "db_id": 7624
+        },
+        {
+          "club": "Leon Monza e Brianza",
+          "db_id": 4471
+        },
+        {
+          "club": "Milan Futuro",
+          "db_id": 3046
+        },
+        {
+          "club": "Nibbiano e Valtidone",
+          "db_id": 7678
+        },
+        {
+          "club": "Piacenza Calcio 1919",
+          "db_id": 484
+        },
+        {
+          "club": "Pro Palazzolo 1913",
+          "db_id": 6807
+        },
+        {
+          "club": "Real Calepina",
+          "db_id": 2454
+        },
+        {
+          "club": "Rovato Vertovese",
+          "db_id": 3116
+        },
+        {
+          "club": "Scanzorosciate Calcio",
+          "db_id": 4452
+        },
+        {
+          "club": "Tritium Calcio 1908",
+          "db_id": 7632
+        },
+        {
+          "club": "Villa Valle",
+          "db_id": 4438
+        },
+        {
+          "club": "Virtus Ciserano",
+          "db_id": 4468
+        },
+        {
+          "club": "Virtus Verona",
+          "db_id": 4401
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Italian Serie D Grp. A",
+      "level": 4,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_D",
+        "https://soccer365.ru/competitions/910/",
+        "https://sport.sky.it/calcio/2026/08/07/serie-d-2026-2027-gironi",
+        "https://www.tuttomercatoweb.com/serie-d/serie-d-9-gironi-stagione-2026-2027-2260651"
+      ],
+      "line_up": [
+        {
+          "club": "Alessandria Calcio 1912",
+          "db_id": 7623
+        },
+        {
+          "club": "Asti",
+          "db_id": 7645
+        },
+        {
+          "club": "Biellese 1902",
+          "db_id": 7694
+        },
+        {
+          "club": "Borgosesia Calcio",
+          "db_id": 7621
+        },
+        {
+          "club": "Bra",
+          "db_id": 6770
+        },
+        {
+          "club": "Celle Varazze F.B.C.",
+          "db_id": 7636
+        },
+        {
+          "club": "Chisola Calcio",
+          "db_id": 7647
+        },
+        {
+          "club": "Derthona FBC 1908",
+          "db_id": 7703
+        },
+        {
+          "club": "Fezzanese",
+          "db_id": 7654
+        },
+        {
+          "club": "Gozzano",
+          "db_id": 7648
+        },
+        {
+          "club": "Imperia Calcio",
+          "db_id": 7693
+        },
+        {
+          "club": "Lascaris",
+          "db_id": 7649
+        },
+        {
+          "club": "Ligorna 1922",
+          "db_id": 7655
+        },
+        {
+          "club": "Millesimo Calcio",
+          "db_id": 7690
+        },
+        {
+          "club": "Saluzzo",
+          "db_id": 7701
+        },
+        {
+          "club": "Sanremese Calcio",
+          "db_id": 7622
+        },
+        {
+          "club": "Sestri Levante 1919",
+          "db_id": 7631
+        },
+        {
+          "club": "Valenzana Mado",
+          "db_id": 7668
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Millesimo Calcio",
+          "sources": [
+            "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+            "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+            "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html"
+          ],
+          "players": [
+            {
+              "name": "Xhaka Conde",
+              "birth_date": "2005",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Alessandro Sciascia",
+              "birth_date": "2006",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Lorenzo Odorico",
+              "birth_date": "2007",
+              "nationality": "Italy",
+              "position": "GK",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d"
+              ]
+            },
+            {
+              "name": "Stefano Reali",
+              "birth_date": "2003-04-01",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Latyr Ndiaye",
+              "birth_date": "2005",
+              "nationality": "Senegal",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d"
+              ]
+            },
+            {
+              "name": "Omar Nenci",
+              "birth_date": "2004-04-21",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.ivg.it/2026/07/serie-d-il-millesimo-si-assicura-omar-nenci-per-la-difesa/",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html"
+              ]
+            },
+            {
+              "name": "Mattia Cinquini",
+              "birth_date": "1990-05-11",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html"
+              ]
+            },
+            {
+              "name": "Marco Ferraro",
+              "birth_date": "2008-03-01",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.ivg.it/2026/07/millesimo-arriva-il-settimo-rinforzo-ufficiale-il-giovane-difensore-marco-ferraro/",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Tommaso Cappellari",
+              "birth_date": "2004",
+              "nationality": "Italy",
+              "position": "RB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html"
+              ]
+            },
+            {
+              "name": "Manuel Cigliutti",
+              "birth_date": "2005",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Alessandro Sicca",
+              "birth_date": "2004",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d"
+              ]
+            },
+            {
+              "name": "Leonardo Gabelli",
+              "birth_date": "2002-04-30",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://www.notiziariocalcio.com/serie-d/millesimo-rinforza-centrocampo-arriva-leonardo-gabelli-371210",
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html"
+              ]
+            },
+            {
+              "name": "Tommaso Piacenza",
+              "birth_date": "2007-04-21",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Davide Villa",
+              "birth_date": "2002-05-06",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.svsport.it/2026/07/03/leggi-notizia/argomenti/calcio-1/articolo/calciomercato-millesimo-arriva-lufficialita-per-davide-villa-ci-ha-davvero-colpiti-nellultim.html",
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html"
+              ]
+            },
+            {
+              "name": "Filippo Castiglia",
+              "birth_date": "2005",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Lorenzo Ghibaudo",
+              "birth_date": "2007-05-11",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
+                "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",
+                "https://www.ilnazionale.it/2026/09/12/leggi-notizia/argomenti/sport-34/articolo/calcio-millesimo-e-il-giorno-dello-storico-esordio-interno-in-serie-d-la-webcronaca-del-match-c.html",
+                "https://www.svsport.it/2026/09/06/leggi-notizia/argomenti/calcio-1/articolo/calcio-esordio-per-il-millesimo-in-serie-d-la-webcronaca-della-trasferta-di-imperia.html"
+              ]
+            },
+            {
+              "name": "Joshua Malagrida",
+              "birth_date": "2005",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

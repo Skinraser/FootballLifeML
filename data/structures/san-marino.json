@@ -1,0 +1,160 @@
+{
+  "country": 231,
+  "name": "San Marino",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-07",
+        "closes": "2027-02-04"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (FSGC runs a summer and a winter registration period)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "smr-1",
+      "name": "San Marino League",
+      "source": [
+        "San Marino League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Campionato Sammarinese is the only league in the country, so nobody goes up or down",
+        "since 2023/24 the title goes to the table leader; the old two-group stage and championship play-off are no longer played and are not modelled",
+        "the data has 16 clubs, including the San Marino Academy side",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "smr-coppa",
+      "name": "Coppa Titano",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-09-23",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2026-10-14"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-02-24"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-31"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "smr-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the holders really get a bye to the quarter-finals and the Academy side does not enter; modelled with all 16 clubs from the round of 16",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "smr-sc",
+      "name": "Supercoppa Sammarinese",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Supercoppa Sammarinese",
+          "date": "2026-08-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "smr-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "smr-coppa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "smr-1",
+        "place": 2
+      },
+      "verify": [
+        "date approximate; played in late August before the league starts"
+      ]
+    }
+  ],
+  "excluded": []
+}

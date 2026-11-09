@@ -1,0 +1,107 @@
+{
+  "country": 15,
+  "name": "Korea DPR",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season used: 2025-26, the current season (the DPR Korea Premier League runs December to about October/November; 2025-26 started on 1 December 2025, 2026-27 hasn't started yet).",
+    "Usual size 12: 2023-24, 2024-25 and 2025-26 all had 12 clubs (2017-18 and 2018-19 had 13 under the old format). 2025-26 = 2024-25 minus Paekkumsan (relegated) plus Kyonggongopsong (promoted); the database has 11 of the 12, so no fill-ins are needed, only Jebi.",
+    "Jebi Sports Group (Pyongyang, KPA Air Force) is the missing 12th club. It is added with an EMPTY squad: no source names a single current (or even recent) Jebi player — Wikipedia, RSSSF, Korean- and English-language searches give only results and the club profile. This is a real gap, not an oversight; players should be added if any source appears.",
+    "Kyonggongopsong (13 players in the database) needs squad additions, but no current squad list exists in any accessible source; nothing added.",
+    "soccer365.ru has no DPR Korea league coverage that could be found; the line-up rests on the Wikipedia season pages (2024-25, 2025-26) and the league page. RSSSF's 2024/25 page is partial and lists no clubs beyond the leaders.",
+    "The second level (DPR Korea Football League 2) isn't in the export, so nothing was done for it.",
+    "2026-10-27 review: Jebi Sports Group left out — no real player of it could be found, and an empty club would only turn the league red. The league stays at 11.",
+    "2026-10-27: at the user's request, 3 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "DPR Premier Football League",
+      "level": 1,
+      "real_clubs": 11,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_DPR_Korea_Premier_Football_League",
+        "https://en.wikipedia.org/wiki/2024%E2%80%9325_DPR_Korea_Premier_Football_League",
+        "https://en.wikipedia.org/wiki/DPR_Korea_Premier_Football_League"
+      ],
+      "line_up": [
+        {
+          "club": "Amrokkang Sports Group",
+          "db_id": 10045
+        },
+        {
+          "club": "April 25 Sports Group",
+          "db_id": 10036
+        },
+        {
+          "club": "Hwaebul Sports Group",
+          "db_id": 9901
+        },
+        {
+          "club": "Kigwancha Sports Group",
+          "db_id": 10052
+        },
+        {
+          "club": "Kyonggongopsong",
+          "db_id": 9839
+        },
+        {
+          "club": "Pyongyang City",
+          "db_id": 10046
+        },
+        {
+          "club": "Rimyongsu Sports Group",
+          "db_id": 10047
+        },
+        {
+          "club": "Ryomyong Sports Group",
+          "db_id": 9919
+        },
+        {
+          "club": "Sobaeksu Sports Group",
+          "db_id": 9840
+        },
+        {
+          "club": "Sonbong Sports Group",
+          "db_id": 9902
+        },
+        {
+          "club": "Wolmido Sports Group",
+          "db_id": 9217
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Kyonggongopsong",
+          "sources": [],
+          "players": [
+            {
+              "name": "O Kuk-Chol",
+              "birth_date": "2006",
+              "nationality": "Korea DPR",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Won Sung-Do",
+              "birth_date": "2001",
+              "nationality": "Korea DPR",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shin Tae-Guk",
+              "birth_date": "2006",
+              "nationality": "Korea DPR",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

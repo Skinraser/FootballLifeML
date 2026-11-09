@@ -1,0 +1,163 @@
+@let c = competition();
+<div class="title-row">
+  <h2>{{ c.name }}</h2>
+  <span class="chip">{{ c.edition || 'no edition' }}</span>
+</div>
+
+<datalist id="entry-stages">
+  @for (s of stages(); track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+</datalist>
+<datalist id="holder-sources">
+  @for (s of holderSources(); track s.id) { <option [value]="s.id">{{ s.name }}</option> }
+</datalist>
+
+<mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)" animationDuration="0" mat-stretch-tabs="false" data-editor>
+
+  <mat-tab label="Basics">
+    <div class="tab narrow">
+      <mat-form-field class="full"><mat-label>Name</mat-label>
+        <input matInput [ngModel]="c.name" (ngModelChange)="set(c, 'name', $event)" /></mat-form-field>
+      <div class="line">
+        <mat-form-field class="medium"><mat-label>Short name</mat-label>
+          <input matInput [ngModel]="c.short" (ngModelChange)="set(c, 'short', $event)" /></mat-form-field>
+        <mat-form-field class="id"><mat-label>Id</mat-label>
+          <input matInput [value]="c.id" (change)="rename($any($event.target).value)" /></mat-form-field>
+      </div>
+      @if (idError()) { <p class="warning">{{ idError() }}</p> }
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Kind</mat-label>
+          <mat-select [value]="c.kind" (selectionChange)="set(c, 'kind', $event.value)">
+            @for (k of data().catalog.competitionKinds; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+          </mat-select></mat-form-field>
+        <mat-form-field class="medium"><mat-label>Edition of the dates</mat-label>
+          <input matInput [ngModel]="c.edition" (ngModelChange)="set(c, 'edition', $event)" placeholder="2026/27" /></mat-form-field>
+      </div>
+      <mat-form-field class="full"><mat-label>Ranks in the access list come from</mat-label>
+        <mat-select [value]="c.entry.ranking" (selectionChange)="set(c.entry, 'ranking', $event.value)">
+          <mat-option [value]="null">No ranking: places are by member</mat-option>
+          @for (r of rankings(); track r.id) { <mat-option [value]="r.id">{{ r.name }}</mat-option> }
+        </mat-select></mat-form-field>
+      <p class="muted described">Rows with a region use that region's ranking instead.</p>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Places">
+    <div class="tab">
+      <p class="muted">Each row gives places to the associations at some ranks, or to named members. A place is a slot the
+        country fills (CH champion, N2 runner-up, CW cup winner, or a berth number) and the stage it enters.</p>
+      @for (r of c.entry.rows; track $index; let i = $index; let last = $last) {
+        <div class="card">
+          <div class="card-head">
+            <span class="n">{{ i + 1 }}</span>
+            @if (rowLabel(r) === 'By rank') {
+              <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>From rank</mat-label>
+                <input matInput type="number" min="1" [ngModel]="r.ranks[0]" (ngModelChange)="setRank(r, 0, $event)" /></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>to</mat-label>
+                <input matInput type="number" min="1" [ngModel]="r.ranks[1]" (ngModelChange)="setRank(r, 1, $event)" /></mat-form-field>
+              @if (body().regions.length) {
+                <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>Region</mat-label>
+                  <mat-select [value]="r.region" (selectionChange)="set(r, 'region', $event.value)">
+                    <mat-option [value]="null">Whole ranking</mat-option>
+                    @for (g of body().regions; track g.id) { <mat-option [value]="g.id">{{ g.name }}</mat-option> }
+                  </mat-select></mat-form-field>
+              }
+            } @else {
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Members</mat-label>
+                <input matInput [value]="r.members.join(' ')" (change)="setMembers(r, $any($event.target).value)" placeholder="BRA ARG" /></mat-form-field>
+            }
+            <span class="grow"></span>
+            <button matButton class="icon" (click)="moveRow(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
+            <button matButton class="icon" (click)="moveRow(i, 1)" [disabled]="last" aria-label="Move down">↓</button>
+            <button matButton class="icon" (click)="removeRow(i)" aria-label="Remove row">✕</button>
+          </div>
+          @for (p of r.places; track $index; let j = $index) {
+            <div class="flow">
+              <mat-form-field subscriptSizing="dynamic" class="small"><mat-label>Slot</mat-label>
+                <input matInput [ngModel]="p.slot" (ngModelChange)="set(p, 'slot', $event.trim())" /></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Count</mat-label>
+                <input matInput type="number" min="1" [ngModel]="p.count" (ngModelChange)="set(p, 'count', num($event, 1)!)" /></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Enters stage</mat-label>
+                <input matInput list="entry-stages" [ngModel]="p.stage" (ngModelChange)="set(p, 'stage', $event.trim())" /></mat-form-field>
+              <button matButton class="icon" (click)="removePlace(r, j)" aria-label="Remove place">✕</button>
+            </div>
+          }
+          <button matButton (click)="addPlace(r)">Add a place</button>
+        </div>
+      }
+      <div class="line">
+        <button matButton="tonal" (click)="addRow(true)">Add a row by rank</button>
+        <button matButton="tonal" (click)="addRow(false)">Add a row by member</button>
+      </div>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Holders and more">
+    <div class="tab">
+      <h3>Title holders</h3>
+      @for (h of c.entry.holders; track $index; let i = $index) {
+        <div class="card">
+          <div class="flow">
+            <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>The</mat-label>
+              <mat-select [value]="h.place" (selectionChange)="set(h, 'place', $event.value)">
+                <mat-option value="winner">Winner</mat-option><mat-option value="runner_up">Runner-up</mat-option>
+              </mat-select></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>of</mat-label>
+              <input matInput list="holder-sources" [ngModel]="h.of" (ngModelChange)="set(h, 'of', $event.trim())" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>enters stage</mat-label>
+              <input matInput list="entry-stages" [ngModel]="h.stage" (ngModelChange)="set(h, 'stage', $event.trim())" /></mat-form-field>
+            <button matButton class="icon" (click)="remove(c.entry.holders, i)" aria-label="Remove holder">✕</button>
+          </div>
+          <mat-checkbox [checked]="h.adds" (change)="set(h, 'adds', $event.checked)">On top of its association's places</mat-checkbox>
+          @if (body().regions.length) {
+            <mat-checkbox [checked]="h.byRegion" (change)="set(h, 'byRegion', $event.checked)">The stage is per region (its region's is used)</mat-checkbox>
+          }
+          <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>Note</mat-label>
+            <input matInput [ngModel]="h.note" (ngModelChange)="set(h, 'note', $event)" /></mat-form-field>
+        </div>
+      }
+      <button matButton="tonal" (click)="addHolder()">Add a holder</button>
+
+      <h3>Extra places</h3>
+      @for (x of c.entry.extra; track $index; let i = $index) {
+        <div class="card">
+          <div class="flow">
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Name</mat-label>
+              <input matInput [ngModel]="x.name" (ngModelChange)="set(x, 'name', $event)" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Count</mat-label>
+              <input matInput type="number" min="1" [ngModel]="x.count" (ngModelChange)="set(x, 'count', num($event, 1)!)" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Enter stage</mat-label>
+              <input matInput list="entry-stages" [ngModel]="x.stage" (ngModelChange)="set(x, 'stage', $event.trim())" /></mat-form-field>
+            <button matButton class="icon" (click)="remove(c.entry.extra, i)" aria-label="Remove">✕</button>
+          </div>
+          <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>Who gets them</mat-label>
+            <input matInput [ngModel]="x.rule" (ngModelChange)="set(x, 'rule', $event)" /></mat-form-field>
+        </div>
+      }
+      <button matButton="tonal" (click)="addExtra()">Add extra places</button>
+
+      <h3>Members with fewer places</h3>
+      @for (m of c.entry.members; track $index; let i = $index) {
+        <div class="flow">
+          <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Code</mat-label>
+            <input matInput [ngModel]="m.code" (ngModelChange)="set(m, 'code', $event.trim().toUpperCase())" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>Only these slots</mat-label>
+            <input matInput [value]="m.only.join(' ')" (change)="set(m, 'only', codes($any($event.target).value))" placeholder="none" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Why</mat-label>
+            <input matInput [ngModel]="m.note" (ngModelChange)="set(m, 'note', $event)" /></mat-form-field>
+          <button matButton class="icon" (click)="remove(c.entry.members, i)" aria-label="Remove">✕</button>
+        </div>
+      }
+      <button matButton="tonal" (click)="addMember()">Add a member rule</button>
+      <p class="muted described top">A member with no slots keeps its rank but gets no places, as an excluded association does.</p>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Notes">
+    <div class="tab narrow">
+      <h3>How places are filled</h3>
+      <app-text-list [items]="c.entry.notes" label="Add a note" (changed)="changed.emit()" />
+      <h3>To verify</h3>
+      <app-text-list [items]="c.verify" label="Something to check" empty="Nothing to verify." (changed)="changed.emit()" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

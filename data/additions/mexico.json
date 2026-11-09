@@ -1,0 +1,516 @@
+{
+  "country": 124,
+  "name": "Mexico",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga MX 2026/27 (Apertura 2026, first matchday): 18 clubs, the usual size (18 every season since 2020/21). Atlante joined by buying Mazatlán FC's registration; Mazatlán FC no longer exists. All 18 are in the database's Mexican First Division already (Atlante included), so nothing changes there.",
+    "Liga de Expansión MX 2026/27: 16 clubs. The league has no fixed size: 16 in 2020/21, 15 in 2024/25 and 2025/26 (earlier seasons not checked); for 2026/27 the Liga MX owners' assembly admitted Cruz Azul Hidalgo, made Jaiba Brava a full member and admitted Alacranes de Durango as a guest club, and approved Celaya's move to Veracruz as Piratas. Since the 16 is the league's own official decision for this season (not a vacancy), 16 is used. Alacranes de Durango plays as a guest, not a full member.",
+    "Liga de Expansión leaving: CD Irapuato (lost its place in June 2026 over a trademark dispute, now outside the two levels in the database) and Mazatlán Fútbol Club (its registration became Atlante's Liga MX place; the club no longer plays). Both go to no league.",
+    "Liga de Expansión names: database 'Atlético Hidalgo' = Cruz Azul Hidalgo, 'CDS Tampico Madero' = Jaiba Brava, 'Coyotes de Tlaxcala FC' = Tlaxcala FC, 'Piratas FC' = Piratas (ex-Celaya), 'UdeG' = Leones Negros UdeG.",
+    "Reserve rule: Tapatío (CD Guadalajara's side) and Cruz Azul Hidalgo (CD Cruz Azul's side) play at level 2, below their first teams at level 1, as the league allows.",
+    "New club Tapatío: the 24-man first-team squad from Wikipedia (as of 25 July 2026), with birth dates from soccer365, Wikipedia and press. Many of these players are in the database under CD Guadalajara (which has 83 players); the import will recognise and move them. Gael García (2004-02-12) matches a player the database has at Club León; sources show the Tapatío forward with that birth date, so he is listed here and the import would move him; check that it is the same person. Positions of Leonardo Jiménez, Juan Pablo Uribe and Samir Inda are approximate (sources split between midfield and forward); Samir Inda's height is unknown.",
+    "No database club in either league has fewer than 16 players, so there are no squad additions.",
+    "2026-10-27: 6 more generated players for clubs still under 16 after applying."
+  ],
+  "leagues": [
+    {
+      "league": "Mexican First Division",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_MX_season",
+        "https://soccer365.ru/competitions/654/"
+      ],
+      "line_up": [
+        {
+          "club": "CD Atlas",
+          "db_id": 10348
+        },
+        {
+          "club": "CD Cruz Azul",
+          "db_id": 10301
+        },
+        {
+          "club": "CD Guadalajara",
+          "db_id": 10357
+        },
+        {
+          "club": "CD Necaxa",
+          "db_id": 10358
+        },
+        {
+          "club": "CD Santos Laguna",
+          "db_id": 10350
+        },
+        {
+          "club": "CF Atlante",
+          "db_id": 10325,
+          "from": "took over Mazatlán FC's Liga MX registration (April 2026)"
+        },
+        {
+          "club": "CF Monterrey",
+          "db_id": 10302
+        },
+        {
+          "club": "CF Puebla de la Franja",
+          "db_id": 10362
+        },
+        {
+          "club": "Club América",
+          "db_id": 10300
+        },
+        {
+          "club": "Club Atlético San Luis",
+          "db_id": 10728
+        },
+        {
+          "club": "Club León",
+          "db_id": 10359
+        },
+        {
+          "club": "Deportivo Toluca",
+          "db_id": 10324
+        },
+        {
+          "club": "Fútbol Club Juárez",
+          "db_id": 10681
+        },
+        {
+          "club": "Pachuca CF",
+          "db_id": 10352
+        },
+        {
+          "club": "Pumas de la UNAM",
+          "db_id": 10360
+        },
+        {
+          "club": "Querétaro FC",
+          "db_id": 10364
+        },
+        {
+          "club": "Tigres de la UANL",
+          "db_id": 10303
+        },
+        {
+          "club": "Tijuana",
+          "db_id": 10367
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Mexican Expansion League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_de_Expansi%C3%B3n_MX_season",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_de_Expansi%C3%B3n_MX_season",
+        "https://soccer365.ru/competitions/655/"
+      ],
+      "line_up": [
+        {
+          "club": "Alacranes de Durango",
+          "db_id": 10980,
+          "from": "guest club, 2025–26 Liga Premier Serie A runner-up"
+        },
+        {
+          "club": "Alebrijes de Oaxaca",
+          "db_id": 10665
+        },
+        {
+          "club": "Atlético Hidalgo",
+          "db_id": 10984,
+          "from": "Cruz Azul Hidalgo, new entrant"
+        },
+        {
+          "club": "CDS Tampico Madero",
+          "db_id": 10365,
+          "from": "Jaiba Brava"
+        },
+        {
+          "club": "Cancún Fútbol Club",
+          "db_id": 10376
+        },
+        {
+          "club": "Club Atlético La Paz",
+          "db_id": 10466
+        },
+        {
+          "club": "Club Atlético Morelia",
+          "db_id": 10349
+        },
+        {
+          "club": "Correcaminos de la UAT",
+          "db_id": 10363
+        },
+        {
+          "club": "Coyotes de Tlaxcala FC",
+          "db_id": 10676,
+          "from": "Tlaxcala FC"
+        },
+        {
+          "club": "Dorados de Sinaloa",
+          "db_id": 10730
+        },
+        {
+          "club": "Mineros de Zacatecas",
+          "db_id": 10675
+        },
+        {
+          "club": "Piratas FC",
+          "db_id": 10983,
+          "from": "ex-Celaya FC, relocated to Veracruz"
+        },
+        {
+          "club": "Tepatitlán Fútbol Club",
+          "db_id": 10682
+        },
+        {
+          "club": "UdeG",
+          "db_id": 10729,
+          "from": "Leones Negros UdeG"
+        },
+        {
+          "club": "Venados Fútbol Club",
+          "db_id": 10680
+        },
+        {
+          "club": "Club Deportivo Tapatío",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "CD Irapuato",
+          "db_id": 10366,
+          "to_league": null,
+          "why": "lost its place in June 2026 over a trademark dispute; outside the levels in the database"
+        },
+        {
+          "club": "Mazatlán Fútbol Club",
+          "db_id": 10375,
+          "to_league": null,
+          "why": "registration sold to Atlante (now in Liga MX); the club no longer plays"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Club Deportivo Tapatío",
+          "short_name": "Tapatío",
+          "sources": [
+            "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+            "https://soccer365.ru/clubs/18737/"
+          ],
+          "players": [
+            {
+              "name": "Diego Delgadillo",
+              "birth_date": "2004-01-21",
+              "nationality": "Mexico",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Rodrigo Parra",
+              "birth_date": "2003-08-30",
+              "nationality": "Mexico",
+              "position": "RB",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Saúl Zamora",
+              "birth_date": "2003-03-26",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "height": 172,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Eduardo García",
+              "birth_date": "2002-07-11",
+              "nationality": "Mexico",
+              "position": "GK",
+              "height": 172,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Carlos Hernández",
+              "birth_date": "2007-04-01",
+              "nationality": "Mexico",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Vladimir Moragrega",
+              "birth_date": "1998-07-26",
+              "nationality": "Mexico",
+              "position": "CF",
+              "height": 188,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Cruz Medina",
+              "birth_date": "2006-09-24",
+              "nationality": "United States",
+              "position": "AMF",
+              "height": 171,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Carlo Soldati",
+              "birth_date": "2005-07-06",
+              "nationality": "Mexico",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Raúl Nuño",
+              "birth_date": "2006-05-04",
+              "nationality": "Mexico",
+              "position": "RB",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Sebastián Esparza",
+              "birth_date": "2004-03-28",
+              "nationality": "Mexico",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Ángel Chávez",
+              "birth_date": "2005-02-19",
+              "nationality": "Mexico",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Jesús Hernández",
+              "birth_date": "2004-01-09",
+              "nationality": "Mexico",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Axel Leyva",
+              "birth_date": "2003-02-08",
+              "nationality": "Mexico",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Matías Cendejas",
+              "birth_date": "2003-01-13",
+              "nationality": "Mexico",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Diego Latorre",
+              "birth_date": "2005-07-18",
+              "nationality": "Mexico",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Carlos Corona",
+              "birth_date": "2004-01-27",
+              "nationality": "Mexico",
+              "position": "DMF",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Daniel Villaseca",
+              "birth_date": "2003-02-05",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Leo Torres",
+              "birth_date": "2004-01-22",
+              "nationality": "United States",
+              "position": "AMF",
+              "height": 173,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo"
+              ]
+            },
+            {
+              "name": "Leonardo Jiménez",
+              "birth_date": "2003-04-01",
+              "nationality": "Mexico",
+              "position": "AMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Juan Pablo Uribe",
+              "birth_date": "2006-06-27",
+              "nationality": "Mexico",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Luis Ledesma",
+              "birth_date": "2004-02-18",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "height": 171,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Brandon Téllez",
+              "birth_date": "2005-02-17",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "height": 191,
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://soccer365.ru/clubs/18737/&tab=squads"
+              ]
+            },
+            {
+              "name": "Samir Inda",
+              "birth_date": "2007-10-07",
+              "nationality": "Mexico",
+              "position": "AMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://www.infobae.com/mexico/deportes/2025/09/24/quien-es-samir-inda-la-joya-de-chivas-que-debuto-con-gol-a-los-17-anos/"
+              ]
+            },
+            {
+              "name": "Gael García",
+              "birth_date": "2004-02-12",
+              "nationality": "Mexico",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
+                "https://canchallena.lanacion.com.ar/jugador/gael-garcia-5gkxss9fh2g95tmamrr5crifo/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Club Deportivo Tapatío",
+          "sources": [],
+          "players": [
+            {
+              "name": "Daniel Rosel",
+              "birth_date": "1994",
+              "nationality": "Mexico",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Antonio Pérez",
+              "birth_date": "2004",
+              "nationality": "Mexico",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jordi Estrada",
+              "birth_date": "1994",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Pena",
+              "birth_date": "1996",
+              "nationality": "Mexico",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Israel Guzmán",
+              "birth_date": "1994",
+              "nationality": "Mexico",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Raúl Palomo",
+              "birth_date": "2006",
+              "nationality": "Mexico",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

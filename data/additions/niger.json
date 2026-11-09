@@ -1,0 +1,96 @@
+{
+  "country": 79,
+  "name": "Niger",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
+    "Super Ligue 2026/27 (16): the database has 7. Missing: AS ZAM de Goudel, Liberté FC, AS Université Abdou Moumouni, Espoir FC (Zinder), JS Tahoua, Urana FC (Arlit), Tagour PC (Dosso), Ni'ima FC (Diffa, promoted), Wombèye AC (Maradi, promoted).",
+    "Second division: the database's 'Nigerien Lower Divisions' (Akokana FC, Nassara AC) couldn't be checked: no 2026/27 list was found.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: all seven database Super Ligue clubs except US Gendarmerie Nationale."
+  ],
+  "leagues": [
+    {
+      "league": "Nigerien Super Ligue",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+      ],
+      "missing_clubs": [
+        {
+          "name": "AS ZAM de Goudel",
+          "short_name": "ZAM",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Liberté FC",
+          "short_name": "Liberté",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "AS Université Abdou Moumouni",
+          "short_name": "AS UAM",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Espoir FC de Zinder",
+          "short_name": "Espoir Zinder",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "JS Tahoua",
+          "short_name": "JS Tahoua",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Urana FC",
+          "short_name": "Urana",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Tagour PC",
+          "short_name": "Tagour",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Ni'ima FC",
+          "short_name": "Ni'ima",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Wombèye AC",
+          "short_name": "Wombèye",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_Niger_de_football_2026-2027"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "country": 116,
+  "name": "El Salvador",
+  "researched": "2026-10-27",
+  "notes": [
+    "Primera División 2026-27 (Apertura 2026): 12 clubs, the usual size (12 in every season since 2019-20's 12-club Apertura through 2025-26; no format change). Line-up checked against soccer365.ru (competition 1261), Wikipedia's 2026-27 season page and ESPN's slv.1 team list: all three give the same 12 clubs.",
+    "Out: CD Hércules San Salvador sold its place to Atlético Balboa (announced 18 June 2026, approved by FESFUT 6 July 2026); Zacatecoluca FC relegated to the Segunda División. Both go to no league (the database has no Salvadoran second level). In: Atlético Balboa (bought Hércules' place) and INCA-Aruba (promoted from the Segunda División, a merger of CD INCA and ADET-Aruba); neither is in the database, so both are new clubs. No fill-in needed.",
+    "Inter F.A. was renamed Internacional Santa Tecla in May 2026; kept under its database id and name.",
+    "New squads come from ESPN's Apertura 2026 registration lists (and Wikipedia's current squad for Balboa). Positions there are only GK/DF/MF/FW, so defenders are CB, midfielders CMF and forwards CF as placeholders. Long registered names (four parts) are shortened to first name + first surname.",
+    "Approximate birth years (squad's typical year, no date published): INCA-Aruba 1996 for Cristofer Maldonado, Kevin Mancía, Balmore Méndez, Franco Chinchilla, Mario Narvaez, Eduardo Pinto, Christopher Najarro, William López, Jaime Delgado, Maynor Pérez, Raymundo Cortez, David Funes, Harold Ruiz, William Escobar, Carlos Herrera, Carlos Trujillo, David Gómez, Mauricio Gómez, Héctor Rodríguez, Diego Martínez, Juan Torres, Lemuel Castillo, Jhonatan Urrutia, Aldair Mckenzie Harris, John Caicedo, Elmer Molina, Marlon Consuegra, Alberto Ramírez; Atlético Balboa 1998 for Álvaro Lizama, Alcides Gómez, Alexander Rodríguez, Nelson Moreno, Juan Benítez, Ariel Romero, Gilberth Parra, Kevin Martínez, Osmaro Orellana, Orlando Martínez, Juan Carlos Hernández, Bayron López, Juan José Hernández, Gil Sánchez, Gabriel Álvarez, Saúl Cabrera, Anthony Díaz, Ronaldo Cabrera, José Canales, Jefferson Díaz, Rodolfo Orellana, Jean Rentería, Manuel Murillo, Yerson Tobar, Franklin Villatoro.",
+    "Nationality left empty where unconfirmed (INCA-Aruba: John Teddy Caicedo Serna, Aldair Mckenzie Harris; Balboa: Manuel Murillo). 'Óscar Arroyo' (ESPN, GK, 1990-01-28) is taken to be the 'Daniel Arroyo' of Wikipedia's Balboa list.",
+    "The earlier file's 'El Salvador Segunda División' entry was dropped: the database has no such league."
+  ],
+  "leagues": [
+    {
+      "league": "El Salvador Primera División",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/1261/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Primera_Divisi%C3%B3n_de_El_Salvador",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/slv.1/teams"
+      ],
+      "line_up": [
+        {
+          "club": "Alianza FC San Salvador",
+          "db_id": 10326
+        },
+        {
+          "club": "CD Águila",
+          "db_id": 10327
+        },
+        {
+          "club": "CD Municipal Limeño",
+          "db_id": 10329
+        },
+        {
+          "club": "CD FAS Santa Ana",
+          "db_id": 10353
+        },
+        {
+          "club": "CD Luis Angel Firpo",
+          "db_id": 10354
+        },
+        {
+          "club": "Inter F.A.",
+          "db_id": 10572
+        },
+        {
+          "club": "CD Platense Zacatecoluca",
+          "db_id": 10923
+        },
+        {
+          "club": "CD Fuerte San Francisco",
+          "db_id": 10932
+        },
+        {
+          "club": "CD Cacahuatique",
+          "db_id": 10961
+        },
+        {
+          "club": "AD Isidro Metapán",
+          "db_id": 10965
+        },
+        {
+          "club": "Atlético Balboa",
+          "db_id": null,
+          "from": "bought CD Hércules' place (Segunda División club, not in the database)"
+        },
+        {
+          "club": "INCA-Aruba",
+          "db_id": null,
+          "from": "Segunda División (promoted 2025-26; not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "CD Hércules San Salvador",
+          "db_id": 10571,
+          "to_league": null,
+          "why": "sold its Primera División place to Atlético Balboa (June 2026)"
+        },
+        {
+          "club": "Zacatecoluca FC",
+          "db_id": 10573,
+          "to_league": null,
+          "why": "relegated to the Segunda División (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Atlético Balboa",
+          "short_name": "Balboa",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa",
+            "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+            "https://soccer365.ru/clubs/35315/"
+          ],
+          "players": [
+            {
+              "name": "Álvaro Lizama",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Óscar Arroyo",
+              "birth_date": "1990-01-28",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1"
+              ],
+              "height": 183
+            },
+            {
+              "name": "Alcides Gómez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Mauricio Cuellar",
+              "birth_date": "1995-06-17",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ],
+              "height": 183
+            },
+            {
+              "name": "Kevin Berrios",
+              "birth_date": "1998-06-08",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1"
+              ]
+            },
+            {
+              "name": "William Molina",
+              "birth_date": "2009-09-26",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ],
+              "height": 173
+            },
+            {
+              "name": "Mario Martínez",
+              "birth_date": "1999-02-20",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Alexander Rodríguez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Nelson Moreno",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Juan Benítez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Ariel Romero",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Ángel Reyes",
+              "birth_date": "2009-03-05",
+              "nationality": "Mexico",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ],
+              "height": 173
+            },
+            {
+              "name": "Ronaldo Royero",
+              "birth_date": "2004-10-11",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ],
+              "height": 168
+            },
+            {
+              "name": "Gilberth Parra",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Kevin Martínez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Osmaro Orellana",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Orlando Martínez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Juan Carlos Hernández",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Bayron López",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Juan José Hernández",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Gil Sánchez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Gabriel Álvarez",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Saúl Cabrera",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Anthony Díaz",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Ronaldo Cabrera",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "José Canales",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Jefferson Díaz",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Rodolfo Orellana",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Edgar Cruz",
+              "birth_date": "1993-11-20",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Víctor Landazuri",
+              "birth_date": "1997-03-04",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Jean Rentería",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Manuel Murillo",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Yerson Tobar",
+              "birth_date": "1998",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/7369/league/SLV.1",
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            },
+            {
+              "name": "Franklin Villatoro",
+              "birth_date": "1998",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Balboa"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "INCA-Aruba",
+          "short_name": "INCA-Aruba",
+          "sources": [
+            "https://en.wikipedia.org/wiki/C.D._INCA-Aruba",
+            "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1",
+            "https://soccer365.ru/clubs/35316/"
+          ],
+          "players": [
+            {
+              "name": "Cristofer Maldonado",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Kevin Mancía",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Balmore Méndez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Franco Chinchilla",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Juan Barahona",
+              "birth_date": "1996-02-12",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ],
+              "height": 170
+            },
+            {
+              "name": "Felix Sánchez",
+              "birth_date": "1990-07-16",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Iván Mancia",
+              "birth_date": "1989-05-01",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ],
+              "height": 183
+            },
+            {
+              "name": "Mario Narvaez",
+              "birth_date": "1996",
+              "nationality": "Paraguay",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Eduardo Pinto",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Christopher Najarro",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "William López",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Jaime Delgado",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Maynor Pérez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Raymundo Cortez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Rodrigo Rivera",
+              "birth_date": "1992-07-10",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ],
+              "height": 175
+            },
+            {
+              "name": "Carlos Anzora",
+              "birth_date": "1992-11-13",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Fernando Quintanilla",
+              "birth_date": "1998-01-02",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ],
+              "height": 175
+            },
+            {
+              "name": "Diego Velásquez",
+              "birth_date": "2003-11-01",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Rafael Inojosa",
+              "birth_date": "2008-03-11",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "David Funes",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Harold Ruiz",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "William Escobar",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Carlos Herrera",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Carlos Trujillo",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "David Gómez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Mauricio Gómez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Héctor Rodríguez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Diego Martínez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Juan Torres",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Lemuel Castillo",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Brayan Paz",
+              "birth_date": "1997-11-14",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ],
+              "height": 170
+            },
+            {
+              "name": "Jhonatan Urrutia",
+              "birth_date": "1996",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1",
+                "https://diario.elmundo.sv/deportes/inca-aruba-ficha-al-colombiano-jhonatan-urrutia-y-a-los-salvadorenos-carlos-anzora-y-juan-barahona"
+              ]
+            },
+            {
+              "name": "Aldair Mckenzie Harris",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "John Caicedo",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Elmer Molina",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Marlon Consuegra",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            },
+            {
+              "name": "Alberto Ramírez",
+              "birth_date": "1996",
+              "nationality": "El Salvador",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132480/league/SLV.1"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

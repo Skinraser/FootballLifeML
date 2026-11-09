@@ -1,0 +1,66 @@
+{
+  "country": 46,
+  "name": "Benin",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
+    "Ligue Pro 2026/27 (18): missing Buffles du Borgou FC, Dynamo FC (Abomey), Bani Gansé FC, Djeffa FC and Panthères FC (both promoted). Same clubs under other names: ASPA Cotonou = 'ASPAC', AS Vallée Omnisports = 'ASVO', US Seme Kraké = 'USS Kraké'. 'SBMP Sports' (champion) is taken to be 'AS Sobemap' (not confirmed).",
+    "The database's Ligue 1 has two clubs with placeholder names, 'YT' (16 players) and 'z<' (12): they may be some of the missing clubs. Check before accepting.",
+    "Relegated after 2025/26 but still in the database's Ligue 1: JS Pobè and Dadjê FC.",
+    "Ligue 2: no 2026/27 list was found, so the database's 'Beninese Lower Divisions' weren't checked.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: most Ligue 1 clubs."
+  ],
+  "leagues": [
+    {
+      "league": "Beninese Ligue 1",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Buffles du Borgou FC",
+          "short_name": "Buffles",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Dynamo FC d'Abomey",
+          "short_name": "Dynamo",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Bani Gansé FC",
+          "short_name": "Bani Gansé",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Djeffa FC",
+          "short_name": "Djeffa",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+          ],
+          "players": []
+        },
+        {
+          "name": "Panthères FC",
+          "short_name": "Panthères",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_du_B%C3%A9nin_de_football_2026-2027"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

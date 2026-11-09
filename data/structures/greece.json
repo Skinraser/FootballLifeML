@@ -1,0 +1,234 @@
+{
+  "country": 211,
+  "name": "Greece",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-04",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer windows are the usual HFF pattern, not this season's circular"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "gre-1",
+      "name": "Greek Super League 1",
+      "source": [
+        "Greek Super League 1"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship play-off",
+            "places": [
+              1,
+              4
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Conference League play-off",
+            "places": [
+              5,
+              8
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation play-out",
+            "places": [
+              9,
+              14
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "halved"
+      },
+      "dates": {
+        "first": "2026-08-22",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "gre-2",
+          "places": [
+            13,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "2 relegated, matching the 2 promoted from Super League 2",
+        "all dates other than the season's start and end are approximate",
+        "26 regular rounds to 21 Mar 2027, then a championship play-off (1-4), a Conference League play-off (5-8) and a relegation play-out (9-14), with the points halved at the split"
+      ]
+    },
+    {
+      "id": "gre-2",
+      "name": "Greek Super League 2",
+      "source": [
+        "Greek Super League 2"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "gre-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "single group of 16 in 2026/27, 30 matches, top 2 promoted, no play-offs",
+        "B teams in the league can be relegated but not promoted; not expressible here",
+        "no relegation: the Gamma Ethniki isn't in the data",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Greek Super Cup",
+      "reason": "not played in recent seasons; no current format to model"
+    }
+  ],
+  "cups": [
+    {
+      "id": "gre-cup",
+      "name": "Greek Football Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-21"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "gre-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "gre-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Gamma Ethniki and amateur entrants aren't in the data, so the early rounds carry byes",
+        "the real competition has a group stage after the opening rounds; modelled as a straight knockout",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ]
+}

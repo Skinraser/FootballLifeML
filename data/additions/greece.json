@@ -1,0 +1,161 @@
+{
+  "country": 211,
+  "name": "Greece",
+  "researched": "2026-10-27",
+  "notes": [
+    "Super League 1 2026-27: 14 clubs, the usual size (14 every season since 2019-20). Line-up = the database's 14 clubs: AEL Larissa and Panserraikos relegated, Iraklis and Kalamata promoted (both already in). Kalamata was first refused a licence by the EPO first-instance body (June 2026) but played the opening matchday (Kalamata v Aris, 22/23 Aug 2026). Every club has 30+ players: no additions.",
+    "Super League 2 2026-27: 16 clubs in one group. Earlier seasons had North/South groups (2025-26), but the single 16-club group is the league's officially agreed new format for 2026-27 (Wikipedia: '16 teams in one group in one phase'), so 16 is used. Line-up = the database's 16 clubs (relegated AEL, Panserraikos; promoted Panthrakikos, Apollon Kalamarias, PAS Pyrgos, Zakynthos; reserve sides PAOK B, Olympiacos B, Asteras Tripolis B, all one level below their first teams). Every club has 24+ players: no additions.",
+    "The earlier file's Gamma Ethniki (level 3) entries are dropped: the database has no level-3 league for Greece, so there is nothing to put them in."
+  ],
+  "leagues": [
+    {
+      "league": "Greek Super League 1",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece",
+        "https://www.iefimerida.gr/spor/super-league-i-proti-agonistiki-sezon-2026-2027"
+      ],
+      "line_up": [
+        {
+          "club": "AE Kifisias",
+          "db_id": 341
+        },
+        {
+          "club": "AEK Athens",
+          "db_id": 104
+        },
+        {
+          "club": "AGS Asteras Tripolis",
+          "db_id": 207
+        },
+        {
+          "club": "APO Levadeiakos",
+          "db_id": 208
+        },
+        {
+          "club": "APS Atromitos Athens",
+          "db_id": 234
+        },
+        {
+          "club": "AS Aris Salonika",
+          "db_id": 194
+        },
+        {
+          "club": "AS PAOK Salonika",
+          "db_id": 159
+        },
+        {
+          "club": "GFS Panetolikos",
+          "db_id": 233
+        },
+        {
+          "club": "GS Iraklis Salonika",
+          "db_id": 7405
+        },
+        {
+          "club": "NPS Volos",
+          "db_id": 232
+        },
+        {
+          "club": "OFI Crete",
+          "db_id": 209
+        },
+        {
+          "club": "Olympiacos SF Piraeus",
+          "db_id": 33
+        },
+        {
+          "club": "PS Kalamata",
+          "db_id": 705
+        },
+        {
+          "club": "Panathinaikos AO",
+          "db_id": 57
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Greek Super League 2",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece_2",
+        "https://rsssf.org/tablesg/grk2026.html",
+        "https://www.parapolitika.gr/sports/article/1743398/epo-den-pire-adeia-gia-ti-super-league-i-kalamata-prostimo-ston-irakli-ta-dedomena-me-tis-omades-tis-super-league-2/"
+      ],
+      "line_up": [
+        {
+          "club": "AE Larisas",
+          "db_id": 337
+        },
+        {
+          "club": "AGS Asteras Tripolis B",
+          "db_id": 3044
+        },
+        {
+          "club": "APO Ellas Syrou",
+          "db_id": 2406
+        },
+        {
+          "club": "APS Zakynthos",
+          "db_id": 6109
+        },
+        {
+          "club": "AS Anagennisi Karditsas",
+          "db_id": 590
+        },
+        {
+          "club": "AS Nestos Chrysoupolis",
+          "db_id": 6085
+        },
+        {
+          "club": "AS PAOK Salonika B",
+          "db_id": 2674
+        },
+        {
+          "club": "Athens Kallithea FC",
+          "db_id": 593
+        },
+        {
+          "club": "GS Marko",
+          "db_id": 609
+        },
+        {
+          "club": "GS Niki Volou",
+          "db_id": 612
+        },
+        {
+          "club": "GSS Panionios",
+          "db_id": 7447
+        },
+        {
+          "club": "MGS Apollon Kalamarias",
+          "db_id": 591
+        },
+        {
+          "club": "MGS Panserraikos",
+          "db_id": 340
+        },
+        {
+          "club": "Olympiacos SF Piraeus B",
+          "db_id": 2673
+        },
+        {
+          "club": "PAS Pyrgos 1968",
+          "db_id": 3238
+        },
+        {
+          "club": "Panthrakikos",
+          "db_id": 6138
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

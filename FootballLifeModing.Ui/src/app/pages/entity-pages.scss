@@ -1,0 +1,33 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 14px;
+  height: 100%;
+
+  &.collapsed { grid-template-columns: minmax(0, 1fr); }
+}
+
+.side {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  min-height: 0;
+
+  &.even { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+.editor-panel { min-height: 0; min-width: 0; }
+
+// what's ticked in a list, and what to do with it
+.ticked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 4px 6px 4px 12px;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  font-size: 13px;
+
+  .spacer { flex: 1; }
+}

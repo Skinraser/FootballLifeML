@@ -1,0 +1,24 @@
+{
+  "country": 63,
+  "name": "Gambia",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit; club lists come from Wikipedia pages fetched directly.",
+    "No 2026/27 club list was found. The database's 16 'Gambian Premier Division' clubs match the 2025/26 league exactly (Hart Football Club = Hart Academy, TMT FC = Today Makes Tomorrow, Bombada = Bombada United). Samger FC and Steve Biko FC were relegated after 2025/26 and Today Makes Tomorrow went to a play-off; the promoted clubs aren't known, so nothing was added.",
+    "Second division: no current list was found, so the database's 'Gambian Lower Divisions' weren't checked.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search."
+  ],
+  "leagues": [
+    {
+      "league": "Gambian Premier Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_Gambie_de_football_2025-2026",
+        "https://en.wikipedia.org/wiki/GFA_League_First_Division"
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

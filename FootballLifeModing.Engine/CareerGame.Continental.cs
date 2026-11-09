@@ -1,0 +1,969 @@
+using Dapper;
+using FootballLifeModing.Domain.Structures;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+using Microsoft.Data.Sqlite;
+
+namespace FootballLifeModing.Engine;
+
+// The confederations' club competitions (docs/continental-competitions.md). Who enters comes from
+// the body's ranking of its associations and from how last season ended at home — champions,
+// runners-up, cup winners. A stage is drawn when its first match day comes round and played over
+// its own dates, and the clubs that come through flow on to the stage the file sends them to,
+// which may belong to another competition of the same body: that is how a club knocked out of the
+// Champions League lands in the Europa League.
+
+public sealed partial class CareerGame
+{
+    /// <summary>A stage of a body, with the competition it belongs to and where it sits in it.</summary>
+    internal sealed record BodyStage(BodyStructure Body, CompetitionDef Competition, StageDef Stage, int Index);
+
+    List<BodyStructure>? _bodies;
+
+    internal List<BodyStructure> Bodies()
+    {
+        if (_bodies != null) return _bodies;
+        if (_structuresDir == null) return _bodies = [];
+        var dir = Path.Combine(_structuresDir, "confederations");
+        return _bodies = Directory.Exists(dir) ? new BodyStore(dir).LoadAllShared().Select(f => f.Structure).ToList() : [];
+    }
+
+    /// <summary>The club competitions the career plays: a confederation's, not FIFA's (those span several years).</summary>
+    /// <summary>
+    /// Every competition a confederation stages for clubs: its cups, and its super cup. A super
+    /// cup is one match between two holders rather than a competition associations have places
+    /// in, so anything that reads what a LEAGUE PLACE is worth filters it back out by its kind
+    /// (<see cref="NationRankings"/>, <see cref="ContinentalPlaces"/>, the season's outcome).
+    /// </summary>
+    internal IEnumerable<(BodyStructure Body, CompetitionDef Competition)> ContinentalCompetitions() =>
+        Bodies().Where(b => b.Kind == "confederation")
+            .SelectMany(b => b.Competitions.Where(c => c.Kind is "club" or "super_cup" && c.Stages.Count > 0).Select(c => (b, c)));
+
+    /// <summary>Every stage of a body by its id, so a flow can name a stage of another of its competitions.</summary>
+    Dictionary<string, BodyStage> StagesOf(BodyStructure body) =>
+        body.Competitions
+            .SelectMany(c => c.Stages.Select((s, i) => new BodyStage(body, c, s, i)))
+            .GroupBy(s => s.Stage.Id)
+            .ToDictionary(g => g.Key, g => g.First());
+
+    // ---- who enters ----
+
+    /// <summary>
+    /// The year a competition's edition is named by: the one its first stage falls in. A
+    /// confederation's year is its own, so this is not the career's season — UEFA's edition runs
+    /// from July to May, CONMEBOL's from February to November.
+    /// </summary>
+    /// <remarks>
+    /// Taken from the whole schedule, not from the file's dates alone: a competition whose file
+    /// only dates its final (AFC's) has its earlier rounds filled in before it, and those are what
+    /// the edition starts with.
+    /// </remarks>
+    static int? FirstYear(CompetitionDef competition)
+    {
+        var schedule = Schedule(competition, 0);
+        return schedule.Count == 0 ? null : schedule.Values.SelectMany(d => d).Min().Year;
+    }
+
+    bool EditionStarted(int edition, string competition) =>
+        _conn.ExecuteScalar<long>("SELECT count(*) FROM career_cont_entry WHERE edition = @edition AND competition = @competition",
+            new { edition, competition }) > 0;
+
+    /// <summary>
+    /// Settles a competition's field for one edition, from the body's ranking of its associations
+    /// and the places those associations' leagues and cups gave out last season.
+    /// </summary>
+    void BeginEdition(BodyStructure body, CompetitionDef competition, int edition, int season)
+    {
+        var rows = new List<object>();
+        // A club takes the first place that selects it; the ones after move down the league. The
+        // clubs already in another of the body's competitions this edition count as taken too: a
+        // club plays in one of them, so a place it would have had passes down, as it really does.
+        // The senior competition is seeded first, since its first round comes round first.
+        var alsoIn = body.Competitions.Select(c => c.Id).ToList();
+        var taken = new HashSet<long>(_conn.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @alsoIn",
+            new { edition, alsoIn }));
+        // the associations as the career ranks them now, best first (CareerGame.Coefficients)
+        var order = LiveOrder(body, competition.Entry.Ranking);
+
+        // the best club of an association that is not in the competition yet
+        long? BestOf(string? code) =>
+            code != null && TopLeagueOf(code) is { } league && NextFree(league.CompetitionId, season, taken) is { } club
+            && taken.Add(club) ? club : null;
+
+        // a place nobody could fill is not lost: it goes to the best club of the best-ranked
+        // association that isn't in yet, which is what the files say happens to a vacated place
+        long? Spare() => order.Select(BestOf).FirstOrDefault(c => c != null);
+
+        // A super cup is not a competition associations have places in: it is one match between
+        // the clubs that won two other competitions. Both have to exist for there to be a match
+        // at all, so a career's first edition — where nobody has won anything yet — simply does
+        // not stage it, rather than filling the places with somebody who earned neither.
+        if (competition.Kind == "super_cup")
+        {
+            var holders = competition.Entry.Holders
+                .Select(h => (h.Stage, Club: HolderOf(h.Of, edition)))
+                .ToList();
+            if (holders.Count < 2 || holders.Any(h => h.Club == null)
+                || holders.Select(h => h.Club).Distinct().Count() < holders.Count)
+                return;
+            Enter(holders.Select(h => new { edition, competition = competition.Id, stage = h.Stage, club = h.Club!.Value }));
+            return;
+        }
+
+        foreach (var row in competition.Entry.Rows)
+        {
+            foreach (var code in AssociationsOf(body, competition, row))
+            {
+                var only = competition.Entry.Members.FirstOrDefault(m => m.Code == code)?.Only;
+                foreach (var place in row.Places)
+                {
+                    if (only != null && !only.Contains(place.Slot)) continue;
+                    for (var n = 0; n < Math.Max(1, place.Count); n++)
+                        if (ClubForSlot(code, place.Slot, n, season, taken) is { } club && taken.Add(club))
+                            rows.Add(new { edition, competition = competition.Id, stage = place.Stage, club });
+                }
+            }
+        }
+        // the holders: the clubs that won this body's competitions in the edition before. A holder
+        // that got in through its league anyway — or that doesn't exist yet, in a career's first
+        // edition — leaves its place behind, and the place is still played for (see Spare).
+        foreach (var holder in competition.Entry.Holders)
+        {
+            var club = HolderOf(holder.Of, edition);
+            // a place that comes on top of the association's (UEFA, CONMEBOL) is played for by
+            // somebody else when its holder is in already; one that comes out of them (AFC, CAF)
+            // simply goes back to the association, and the field is the right size without it
+            var takes = club is { } won && taken.Add(won) ? won : holder.Adds ? Spare() : null;
+            if (takes is { } c)
+                rows.Add(new { edition, competition = competition.Id, stage = holder.Stage, club = c });
+        }
+
+        // the places a body hands out by a rule of its own rather than by an association's rank:
+        // UEFA's European Performance Spots, which the best associations of last season get
+        foreach (var extra in competition.Entry.Extra)
+            for (var n = 0; n < Math.Max(0, extra.Count); n++)
+                if (BestOf(order.Skip(n).FirstOrDefault()) is { } club)
+                    rows.Add(new { edition, competition = competition.Id, stage = extra.Stage, club });
+
+        Enter(rows);
+    }
+
+    /// <summary>The club that won a competition of a body in the edition before this one.</summary>
+    long? HolderOf(string of, int edition)
+    {
+        var id = of.Contains('/') ? of[(of.IndexOf('/') + 1)..] : of;
+        return _conn.ExecuteScalar<long?>(
+            "SELECT club_id FROM career_cont_won WHERE competition = @id AND edition < @edition ORDER BY edition DESC LIMIT 1",
+            new { edition, id });
+    }
+
+    /// <summary>Writes a field down. A competition nobody could be found for is simply not staged.</summary>
+    void Enter(IEnumerable<object> rows)
+    {
+        var all = rows.ToList();
+        if (all.Count == 0) return;
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("""
+            INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@edition, @competition, @stage, @club)
+            """, all, tx);
+        tx.Commit();
+    }
+
+    /// <summary>
+    /// The body's associations, best first, by the ranking the entry rules name. A body that ranks
+    /// its regions apart (AFC's west and east) has a ranking for each.
+    /// </summary>
+    List<string> AssociationOrder(BodyStructure body, string? rankingId, string? region = null)
+    {
+        var ranking = body.Rankings.FirstOrDefault(r => r.Id == rankingId && (region == null || r.Region == region))
+                      ?? body.Rankings.FirstOrDefault(r => r.Of == "association" && r.Region == region)
+                      ?? body.Rankings.FirstOrDefault(r => r.Id == rankingId)
+                      ?? body.Rankings.FirstOrDefault(r => r.Of == "association");
+        if (ranking == null) return [];
+        var weights = ranking.Columns.Select(c => c.Weight).ToList();
+        double Total(RankingRow r) => r.Total ?? r.Values.Select((v, i) => (v ?? 0) * (i < weights.Count ? weights[i] : 1)).Sum();
+        var order = ranking.Table.OrderByDescending(Total).Select(r => r.Code).ToList();
+        // a ranking kept for the whole body, read for one of its regions, counts only that region
+        if (region != null && body.Regions.FirstOrDefault(r => r.Id == region) is { } members)
+            order = order.Where(c => members.Members.Contains(c, StringComparer.OrdinalIgnoreCase)).ToList();
+        return order;
+    }
+
+    /// <summary>The associations an access row is about: the ones ranked in its range, or the ones it names.</summary>
+    IEnumerable<string> AssociationsOf(BodyStructure body, CompetitionDef competition, AccessRow row)
+    {
+        if (row.Members.Count > 0) return row.Members;
+        if (row.Ranks.Count == 0) return [];
+        // the ranking as the career has it, so a country that has done well in Europe really does
+        // climb into another place (CareerGame.Coefficients)
+        var order = LiveOrder(body, competition.Entry.Ranking, row.Region);
+        var from = Math.Max(1, row.Ranks[0]);
+        var to = row.Ranks.Count > 1 ? row.Ranks[^1] : from;
+        return order.Skip(from - 1).Take(Math.Max(0, to - from + 1));
+    }
+
+    /// <summary>
+    /// The club of an association that takes a place: its champion, its runner-up and so on down
+    /// its top league, or the winner of its cup. A place whose club is already in passes to the
+    /// next club down, as it really does.
+    /// </summary>
+    long? ClubForSlot(string code, string slot, int extra, int season, HashSet<long> taken)
+    {
+        var top = TopLeagueOf(code);
+        if (top == null) return null;
+        if (slot is "CW" or "LC")
+        {
+            var cups = top.Country.Cups.Where(c => c.Kind == CupKinds.Knockout).ToList();
+            var cup = slot == "CW" ? cups.FirstOrDefault() : cups.Skip(1).FirstOrDefault();
+            // no cup, or nobody has won it yet: the place goes to the next club in the league
+            if (cup != null && CupWinner(cup.Id, season) is { } won && !taken.Contains(won)) return won;
+            return NextFree(top.CompetitionId, season, taken);
+        }
+        var place = slot switch
+        {
+            "CH" => 1,
+            _ when slot.StartsWith('N') && int.TryParse(slot[1..], out var n) => n,
+            _ when int.TryParse(slot, out var n) => n,
+            _ => 0,
+        };
+        // a berth named after a league of its own (CONCACAF's LMX1, MLS3, CPL2) or earned some
+        // other way: the next club of the association that isn't in yet stands for it, so the
+        // competition has the field it should rather than an empty one
+        if (place == 0) return NextFree(top.CompetitionId, season, taken);
+        var order = FinalOrder(top.CompetitionId, season);
+        // the place passes down past the clubs already in
+        for (var i = place - 1 + extra; i < order.Count; i++)
+            if (!taken.Contains(order[i])) return order[i];
+        return null;
+    }
+
+    long? NextFree(long competitionId, int season, HashSet<long> taken)
+    {
+        var club = FinalOrder(competitionId, season).FirstOrDefault(c => !taken.Contains(c));
+        return club == 0 ? null : club;
+    }
+
+    Dictionary<string, WorldLeague>? _topLeagues;
+
+    /// <summary>An association's first-tier league, by its FIFA code.</summary>
+    WorldLeague? TopLeagueOf(string code)
+    {
+        if (_topLeagues == null)
+        {
+            var codes = _conn.Rows<(long Id, string? Code)>("SELECT id, code FROM nation")
+                .Where(n => n.Code != null).ToDictionary(n => n.Id, n => n.Code!);
+            _topLeagues = WorldLeagues()
+                .Where(l => codes.ContainsKey(l.NationId))
+                .GroupBy(l => codes[l.NationId])
+                .ToDictionary(g => g.Key, g => g.OrderBy(l => l.League.Level).First(), StringComparer.OrdinalIgnoreCase);
+        }
+        return _topLeagues.GetValueOrDefault(code);
+    }
+
+    // ---- drawing and playing a stage ----
+
+    /// <summary>Every continental stage that starts today is drawn and laid out; every match dated today is played.</summary>
+    internal int PlayContinentalDay(DateOnly day)
+    {
+        if (Bodies().Count == 0 || WorldLeagues().Count == 0) return 0;
+        var season = Require().SeasonYear;
+        foreach (var (body, competition) in ContinentalCompetitions())
+        {
+            if (FirstYear(competition) is not { } fileYear) continue;
+            // an edition can run over a year boundary, so today may belong to this year's or last year's
+            foreach (var edition in new[] { day.Year, day.Year - 1 })
+            {
+                var shift = edition - fileYear;
+                var schedule = Schedule(competition, shift, ClosedDays());
+                foreach (var stage in competition.Stages)
+                {
+                    if (!schedule.TryGetValue(stage.Id, out var dates) || dates[0] != day || StageDrawn(edition, competition.Id, stage.Id)) continue;
+                    // the first stage to come round settles the whole edition's field
+                    if (!EditionStarted(edition, competition.Id)) BeginEdition(body, competition, edition, season);
+                    Draw(body, competition, stage, dates, edition);
+                }
+            }
+        }
+        return PlayContinentalMatches(day);
+    }
+
+    /// <summary>Tuesday to Thursday: the nights Europe is played on, so nobody plays twice in three days.</summary>
+    static readonly DayOfWeek[] EuropeanNights = [DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday];
+
+    /// <summary>
+    /// A stage's days moved on to European nights. The leagues have the weekend
+    /// (FixtureGenerator.Spread) and the cups Tuesday and Wednesday, so a club that played on
+    /// Saturday is not out again before Tuesday, which is UEFA's own two rest days.
+    /// </summary>
+    static List<DateOnly> Nights(List<DateOnly> dates, IReadOnlySet<string>? closed)
+    {
+        var nights = new List<DateOnly>();
+        foreach (var d in dates)
+        {
+            var night = Midweek(d, EmptyDays, EuropeanNights, closed);
+            // two match days never fall on the same night; the later one waits a week
+            while (nights.Contains(night)) night = night.AddDays(7);
+            nights.Add(night);
+        }
+        return nights;
+    }
+
+    static readonly HashSet<string> EmptyDays = [];
+
+    static List<DateOnly> StageDates(StageDef stage, int shift) =>
+        stage.Dates.Select(ParseDate).Where(d => d != null)
+            .Select(d => WorldCalendar.AddYears(d!.Value, shift)).Order().ToList();
+
+    /// <summary>How many match days a stage needs, when its file gives none to go by.</summary>
+    static int MatchdaysOf(StageDef stage) => stage.Kind switch
+    {
+        "groups" => Math.Max(1, (Math.Max(2, (stage.Clubs ?? 16) / Math.Max(1, stage.Groups ?? 4)) - 1) * Math.Max(1, stage.Meetings ?? 2)),
+        "league_phase" or "column_league" => Math.Max(1, stage.Matches ?? 8),
+        _ => Math.Max(1, stage.Legs),
+    };
+
+    /// <summary>
+    /// Every stage's match days. Some competitions' files still have stages with no dates (their
+    /// own "verify" lists say so), which would leave them unplayable — and a Champions League that
+    /// never reaches its final is worse than one whose rounds are a fortnight out. Those stages are
+    /// given days between the ones either side of them instead, three weeks apart where there is
+    /// room, which is close enough: only a season's own start and end have to be exact.
+    /// </summary>
+    static Dictionary<string, List<DateOnly>> Schedule(CompetitionDef competition, int shift, IReadOnlySet<string>? closed = null)
+    {
+        var stages = competition.Stages;
+        var dates = stages.Select(s => StageDates(s, shift)).ToList();
+        if (dates.All(d => d.Count == 0)) return [];
+
+        for (var i = 0; i < stages.Count; i++)
+        {
+            if (dates[i].Count > 0) continue;
+            var need = MatchdaysOf(stages[i]);
+            var before = LastBefore(i);
+            var after = FirstAfter(i, out var gap);
+            List<DateOnly> made;
+            if (before is { } from && after is { } to && to > from.AddDays(14))
+            {
+                // room between the stage before and the stage after: spread the days over it
+                var span = (to.AddDays(-14).DayNumber - from.AddDays(14).DayNumber) / Math.Max(1, gap);
+                var start = from.AddDays(14);
+                made = Enumerable.Range(0, need).Select(k => start.AddDays(need == 1 ? span / 2 : k * span / Math.Max(1, need))).ToList();
+            }
+            else if (before is { } f) made = Enumerable.Range(0, need).Select(k => f.AddDays(21 + k * 7)).ToList();
+            else if (after is { } t) made = Enumerable.Range(0, need).Select(k => t.AddDays(-21 * gap - (need - 1 - k) * 7)).ToList();
+            else continue;
+            dates[i] = made;
+        }
+        return stages.Select((s, i) => (s.Id, Dates: Nights(dates[i], closed))).Where(x => x.Dates.Count > 0)
+            .ToDictionary(x => x.Id, x => x.Dates);
+
+        DateOnly? LastBefore(int i)
+        {
+            for (var j = i - 1; j >= 0; j--)
+                if (dates[j].Count > 0) return dates[j][^1];
+            return null;
+        }
+
+        DateOnly? FirstAfter(int i, out int stagesBetween)
+        {
+            stagesBetween = 1;
+            for (var j = i + 1; j < stages.Count; j++)
+            {
+                if (dates[j].Count > 0) return dates[j][0];
+                stagesBetween++;
+            }
+            return null;
+        }
+    }
+
+    bool StageDrawn(int edition, string competition, string stage) =>
+        _conn.ExecuteScalar<long>("SELECT count(*) FROM career_cont_drawn WHERE edition = @edition AND competition = @competition AND stage = @stage",
+            new { edition, competition, stage }) > 0;
+
+    void Draw(BodyStructure body, CompetitionDef competition, StageDef stage, List<DateOnly> dates, int edition)
+    {
+        var pool = _conn.Rows<long>("""
+            SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition AND stage = @stage
+            """, new { edition, competition = competition.Id, stage = stage.Id });
+        var through = AlreadyThrough(body, competition, stage, edition);
+        if (through.Count > 0) pool = pool.Where(c => !through.Contains(c)).ToList();
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("INSERT OR IGNORE INTO career_cont_drawn (edition, competition, stage) VALUES (@edition, @competition, @stage)",
+            new { edition, competition = competition.Id, stage = stage.Id }, tx);
+        if (pool.Count >= 2)
+        {
+            var rng = Seeded.Rng(Require().Seed, 51, HashOf(competition.Id + stage.Id));
+            var strengths = Strengths(pool);
+            var matches = stage.Kind switch
+            {
+                "groups" => GroupMatches(pool, stage, dates, rng),
+                "league_phase" or "column_league" => LeaguePhaseMatches(pool, stage, dates, rng),
+                _ => KnockoutMatches(pool, stage, dates, rng, strengths),
+            };
+            _conn.Execute("""
+                INSERT INTO career_cont_match (edition, competition, stage, grp, matchday, tie, leg, date, home_club_id, away_club_id)
+                VALUES (@edition, @competition, @stage, @Group, @Matchday, @Tie, @Leg, @date, @Home, @Away)
+                """, matches.Select(m => new
+            {
+                edition, competition = competition.Id, stage = stage.Id, m.Group, m.Matchday, m.Tie, m.Leg, date = Iso(m.Date), m.Home, m.Away,
+            }), tx);
+        }
+        tx.Commit();
+        ScheduleYourNights(edition, competition.Id, stage.Id);
+        // a stage nobody reached, or one of a single club, sends its clubs straight on
+        if (pool.Count < 2) Advance(body, competition, stage, edition);
+    }
+
+    /// <summary>
+    /// Teams that do not need the stage they were put in, because they are already in the
+    /// competition it feeds. A Nations League group winner sent to the Euro play-offs who then
+    /// won his qualifying group is in the finals already, and plays no play-off.
+    /// </summary>
+    HashSet<long> AlreadyThrough(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    {
+        var stages = StagesOf(body);
+        var through = new HashSet<long>();
+        foreach (var flow in stage.Out)
+        {
+            if (Target(body, stages, flow.To) is not { } to || to.Competition.Id == competition.Id) continue;
+            var into = edition + (YearOf(to.Competition) - YearOf(competition) ?? 0);
+            foreach (var club in _conn.Rows<long>("""
+                         SELECT club_id FROM career_cont_entry WHERE edition = @into AND competition = @competition
+                         """, new { into, competition = to.Competition.Id }))
+                through.Add(club);
+        }
+        return through;
+    }
+
+    public sealed record ContMatch(int Group, int Matchday, int Tie, int Leg, DateOnly Date, long Home, long Away);
+
+    /// <summary>Knockout ties: the stronger half is drawn against the weaker, one or two legs.</summary>
+    static List<ContMatch> KnockoutMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, Dictionary<long, double> strengths)
+    {
+        var ordered = pool.OrderByDescending(p => strengths.GetValueOrDefault(p, DefaultStrength)).ToList();
+        var half = ordered.Count / 2;
+        var seeded = ordered.Take(half).OrderBy(_ => rng.Next()).ToList();
+        var rest = ordered.Skip(half).OrderBy(_ => rng.Next()).ToList();
+        var list = new List<ContMatch>();
+        for (var i = 0; i < seeded.Count && i < rest.Count; i++)
+        {
+            // the seeded club is at home in the second leg, as the draw usually gives it
+            var legs = Math.Max(1, Math.Min(stage.Legs, dates.Count));
+            if (legs == 1) list.Add(new ContMatch(0, 1, i, 1, dates[0], stage.Neutral ? rest[i] : seeded[i], stage.Neutral ? seeded[i] : rest[i]));
+            else
+            {
+                list.Add(new ContMatch(0, 1, i, 1, dates[0], rest[i], seeded[i]));
+                list.Add(new ContMatch(0, 2, i, 2, dates[1], seeded[i], rest[i]));
+            }
+        }
+        return list;
+    }
+
+    /// <summary>Groups: the clubs are spread over the groups, and each group plays itself home and away.</summary>
+    static List<ContMatch> GroupMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng)
+    {
+        var groups = Math.Max(1, Math.Min(stage.Groups ?? 1, pool.Count / 2));
+        var shuffled = pool.OrderBy(_ => rng.Next()).ToList();
+        var buckets = Enumerable.Range(0, groups).Select(_ => new List<long>()).ToList();
+        for (var i = 0; i < shuffled.Count; i++) buckets[i % groups].Add(shuffled[i]);
+        var list = new List<ContMatch>();
+        foreach (var (clubs, g) in buckets.Select((b, i) => (b, i)))
+        {
+            // a round robin, so every club of the group plays once on each match day — counting a
+            // match at a time would put several of a club's matches on the same day and leave it
+            // with nothing on another
+            var meetings = Math.Max(1, stage.Meetings ?? 2);
+            foreach (var f in RoundRobin(clubs, meetings, rng, dates))
+                list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// A league phase: one table, in which each club plays a set number of the others, half of them
+    /// at home (UEFA's Swiss model). The opponents come from the first rounds of a round robin over
+    /// a shuffled field, so every club plays the same number of matches, nobody meets the same club
+    /// twice, and no club plays twice on a matchday. The draw is not by pot: a club's eight
+    /// opponents are simply eight of the field.
+    /// </summary>
+    public static List<ContMatch> LeaguePhaseDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng) =>
+        LeaguePhaseMatches(pool, stage, dates, rng);
+
+    static List<ContMatch> LeaguePhaseMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng)
+    {
+        var teams = pool.OrderBy(_ => rng.Next()).Select(c => (long?)c).ToList();
+        if (teams.Count % 2 == 1) teams.Add(null);          // a bye, for an odd field
+        var n = teams.Count;
+        var want = Math.Clamp(stage.Matches ?? 6, 1, n - 1);
+        var homes = pool.ToDictionary(p => p, _ => 0);
+        var list = new List<ContMatch>();
+        for (var round = 0; round < want; round++)
+        {
+            for (var i = 0; i < n / 2; i++)
+            {
+                var a = teams[i];
+                var b = teams[n - 1 - i];
+                if (a == null || b == null) continue;
+                // whoever has been at home less often takes the home match
+                var home = homes[a.Value] <= homes[b.Value] ? a.Value : b.Value;
+                var away = home == a.Value ? b.Value : a.Value;
+                homes[home]++;
+                list.Add(new ContMatch(0, round + 1, 0, 1, dates[Math.Min(round, dates.Count - 1)], home, away));
+            }
+            // keep the first team fixed, turn the others one place
+            var last = teams[n - 1];
+            teams.RemoveAt(n - 1);
+            teams.Insert(1, last);
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// A European night of your own is a match you play, like your league and cup matches: it
+    /// goes into the fixture list with no score, and the stage waits for it
+    /// (<see cref="SettleContinentalMatch"/>).
+    /// </summary>
+    void ScheduleYourNights(int edition, string competition, string stage)
+    {
+        var c = Current;
+        if (c == null) return;
+        // a country's qualifiers and its tournament are continental competitions too, so the
+        // country you manage plays its matches the same way your club plays its European nights
+        foreach (var side in new[] { (long?)c.ClubId, c.NationClubId }.OfType<long>())
+            _conn.Execute("""
+                INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, cup_round, cont_match_id, leg)
+                SELECT @season, NULL, m.matchday, m.date, m.home_club_id, m.away_club_id, m.competition, m.stage, m.id, m.leg
+                FROM career_cont_match m
+                WHERE m.edition = @edition AND m.competition = @competition AND m.stage = @stage
+                  AND (m.home_club_id = @club OR m.away_club_id = @club)
+                  AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+                """, new { season = c.Season, edition, competition, stage, club = side });
+    }
+
+    /// <summary>
+    /// A European night of yours once you have played it: the score goes into the match, and a
+    /// stage with nothing left to play is settled the way it would have been anyway.
+    /// </summary>
+    void SettleContinentalMatch(long fixtureId)
+    {
+        var f = _conn.Rows<(long? Match, long? Hg, long? Ag, long? PensHome, long? PensAway)>(
+            "SELECT cont_match_id, home_goals, away_goals, pens_home, pens_away FROM fixture WHERE id = @fixtureId",
+            new { fixtureId }).FirstOrDefault();
+        if (f.Match is not { } id || f.Hg is not { } hg || f.Ag is not { } ag) return;
+        _conn.Execute("""
+            UPDATE career_cont_match SET home_goals = @hg, away_goals = @ag, pens_home = @ph, pens_away = @pa WHERE id = @id
+            """, new { id, hg, ag, ph = f.PensHome, pa = f.PensAway });
+        var m = _conn.Rows<(long Edition, string Competition, string Stage)>(
+            "SELECT edition, competition, stage FROM career_cont_match WHERE id = @id", new { id }).First();
+        if (StageFinished((int)m.Edition, m.Competition, m.Stage)) FinishStage((int)m.Edition, m.Competition, m.Stage);
+    }
+
+    /// <summary>Plays every continental match of the day, then moves on any stage that is finished.</summary>
+    int PlayContinentalMatches(DateOnly day)
+    {
+        var matches = _conn.Rows<(long Id, long Edition, string Competition, string Stage, long Home, long Away)>("""
+            SELECT id, edition, competition, stage, home_club_id, away_club_id FROM career_cont_match
+            WHERE date = @day AND home_goals IS NULL
+              AND id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+            """, new { day = Iso(day) });
+        if (matches.Count == 0) return 0;
+        // a knockout tie's last leg is played under the stage's rule for a level tie, with the
+        // first leg counted in: extra time and the shoot-out happen on the pitch, as in yours.
+        // Legs of one day never belong to the same tie, so each reads only earlier days' legs.
+        var c = Require();
+        var squads = SquadsOf(matches.SelectMany(m => new[] { m.Home, m.Away }), day);
+        var games = matches.Select(m => new WorldGame(m.Home, m.Away, Seeded.Rng(c.Seed, 52, m.Id), ContinentalRules(m.Id))).ToList();
+        var played = PlayWorld(games, squads, c.ClubId);
+        var results = played.Select((r, i) => new
+        {
+            id = matches[i].Id, h = r.HomeGoals, a = r.AwayGoals,
+            eh = r.Goals.Count(g => g.Home && g.Minute > MatchEngine.FullTime),
+            ea = r.Goals.Count(g => !g.Home && g.Minute > MatchEngine.FullTime),
+            ph = r.HomePens == r.AwayPens ? (int?)null : r.HomePens, pa = r.HomePens == r.AwayPens ? (int?)null : r.AwayPens,
+        }).ToList();
+        using (var tx = _conn.BeginTransaction())
+        {
+            // the score is the whole match, extra time in it, as for your own nights
+            _conn.Execute("""
+                UPDATE career_cont_match SET home_goals = @h, away_goals = @a, extra_home_goals = @eh, extra_away_goals = @ea,
+                                             pens_home = @ph, pens_away = @pa
+                WHERE id = @id
+                """, results, tx);
+            // a European night pays both clubs, and the world's clubs are owed it as much as
+            // yours is: before this they got nothing at all and your own club got all of it
+            // (docs/economy.md). A country's qualifier pays nobody — it has no club books.
+            var countries = NationsAmong(matches.SelectMany(m => new[] { m.Home, m.Away }).Distinct().ToList()).ToHashSet();
+            PayContinentalNights(matches.Where(m => !countries.Contains(m.Home) && !countries.Contains(m.Away))
+                .Select(m => (m.Competition, m.Home, m.Away)).ToList(), tx);
+            tx.Commit();
+        }
+        // a country's match is kept against its players too: a cap each, and what it took out of
+        // them, which they carry back to their clubs (CareerGame.Caps)
+        var nations = NationsAmong(matches.SelectMany(m => new[] { m.Home, m.Away }).Distinct().ToList()).ToHashSet();
+        if (nations.Count > 0)
+            SaveInternationals(matches.Zip(played)
+                .Where(x => nations.Contains(x.First.Home))
+                .Select(x => new PlayedInternational(x.First.Home, x.First.Away, x.Second, "international", x.First.Competition))
+                .ToList(), squads, day, c.Seed);
+
+        foreach (var (edition, competition, stage) in matches.Select(m => (m.Edition, m.Competition, m.Stage)).Distinct())
+            if (StageFinished((int)edition, competition, stage)) FinishStage((int)edition, competition, stage);
+        return results.Count;
+    }
+
+    bool StageFinished(int edition, string competition, string stage) =>
+        _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NULL
+            """, new { edition, competition, stage }) == 0;
+
+    void FinishStage(int edition, string competition, string stage)
+    {
+        // the countries' competitions finish a stage the same way the clubs' do
+        var found = ContinentalCompetitions().Concat(NationalCompetitions()).FirstOrDefault(x => x.Competition.Id == competition);
+        if (found.Competition == null) return;
+        var def = found.Competition.Stages.FirstOrDefault(s => s.Id == stage);
+        if (def == null) return;
+        if (def.Kind is "knockout" or "final") DecideTies(edition, competition, stage, def);
+        Advance(found.Body, found.Competition, def, edition);
+    }
+
+    /// <summary>A tie's winner: more goals over its legs, or, level, the side the shoot-out favours.</summary>
+    void DecideTies(int edition, string competition, string stage, StageDef def)
+    {
+        var ties = _conn.Rows<(long Tie, long Home, long Away, long Hg, long Ag, long Leg, long? PensHome, long? PensAway, long? ExtraHome, long? ExtraAway)>("""
+            SELECT tie, home_club_id, away_club_id, home_goals, away_goals, leg, pens_home, pens_away, extra_home_goals, extra_away_goals
+            FROM career_cont_match
+            WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NOT NULL
+            """, new { edition, competition, stage });
+        if (ties.Count == 0) return;
+        using var tx = _conn.BeginTransaction();
+        foreach (var group in ties.GroupBy(t => t.Tie))
+        {
+            // the first leg's home side is the tie's "home": the aggregate is counted its way round
+            var first = group.OrderBy(t => t.Leg).First();
+            var home = first.Home;
+            var away = first.Away;
+            var forHome = group.Sum(t => t.Home == home ? t.Hg : t.Ag);
+            var forAway = group.Sum(t => t.Home == home ? t.Ag : t.Hg);
+            long winner;
+            string? decided = null;
+            var extra = (Home: 0, Away: 0);
+            var pens = (Home: 0, Away: 0);
+            if (forHome == forAway)
+            {
+                // the last leg is where it is settled, and it is played at the other ground
+                var last = group.OrderByDescending(t => t.Leg).First();
+                if (last.PensHome is { } ph && last.PensAway is { } pa && ph != pa)
+                {
+                    var tieHomeWon = last.Home == home ? ph > pa : pa > ph;
+                    winner = tieHomeWon ? home : away;
+                    decided = "penalties";
+                    pens = last.Home == home ? (Home: (int)ph, Away: (int)pa) : (Home: (int)pa, Away: (int)ph);
+                }
+                else
+                {
+                    var rng = Seeded.Rng(Require().Seed, 53, HashOf(competition + stage) * 100 + group.Key);
+                    // extra time is played where the last leg was
+                    var atHome = last.Home == home;
+                    var played = PlayOut(atHome ? home : away, atHome ? away : home, rng,
+                        def.ExtraTime ? CupLevelRules.ExtraTime : CupLevelRules.Penalties);
+                    (winner, decided) = (played.Winner, played.Decided);
+                    extra = atHome ? (played.ExtraHome, played.ExtraAway) : (played.ExtraAway, played.ExtraHome);
+                    pens = atHome ? (played.PensHome, played.PensAway) : (played.PensAway, played.PensHome);
+                }
+            }
+            else
+            {
+                winner = forHome > forAway ? home : away;
+                // level after the ninety minutes of the last leg, and settled in its extra time
+                var last = group.OrderByDescending(t => t.Leg).First();
+                var (eh, ea) = (last.ExtraHome.GetValueOrDefault(), last.ExtraAway.GetValueOrDefault());
+                var (extraForHome, extraForAway) = last.Home == home ? (eh, ea) : (ea, eh);
+                if (eh + ea > 0 && forHome - extraForHome == forAway - extraForAway) decided = "extra time";
+            }
+            _conn.Execute("""
+                UPDATE career_cont_match SET winner_club_id = @winner, decided_by = @decided
+                WHERE edition = @edition AND competition = @competition AND stage = @stage AND tie = @tie
+                """, new { edition, competition, stage, tie = group.Key, winner, decided }, tx);
+            // what extra time and the shoot-out added belongs to the leg they were played in
+            if (decided != null && (extra.Home != 0 || extra.Away != 0 || pens.Home != 0 || pens.Away != 0))
+            {
+                var last = group.OrderByDescending(t => t.Leg).First();
+                var atHome = last.Home == home;
+                _conn.Execute("""
+                    UPDATE career_cont_match SET extra_home_goals = @eh, extra_away_goals = @ea, pens_home = @ph, pens_away = @pa
+                    WHERE edition = @edition AND competition = @competition AND stage = @stage AND tie = @tie AND leg = @leg
+                    """, new
+                {
+                    edition, competition, stage, tie = group.Key, leg = last.Leg,
+                    eh = atHome ? extra.Home : extra.Away, ea = atHome ? extra.Away : extra.Home,
+                    ph = atHome ? pens.Home : pens.Away, pa = atHome ? pens.Away : pens.Home,
+                }, tx);
+            }
+        }
+        tx.Commit();
+    }
+
+    /// <summary>
+    /// The stage a flow names: one of this body's, or "body/stage" for another body's — which is
+    /// how a confederation's qualifying sends its countries on to FIFA's World Cup.
+    /// </summary>
+    BodyStage? Target(BodyStructure body, Dictionary<string, BodyStage> stages, string to)
+    {
+        if (to.Length == 0) return null;
+        if (!to.Contains('/')) return stages.GetValueOrDefault(to);
+        var otherId = to[..to.IndexOf('/')];
+        var stageId = to[(to.IndexOf('/') + 1)..];
+        if (string.Equals(otherId, body.Id, StringComparison.OrdinalIgnoreCase)) return stages.GetValueOrDefault(stageId);
+        var other = Bodies().FirstOrDefault(b => string.Equals(b.Id, otherId, StringComparison.OrdinalIgnoreCase));
+        return other == null ? null : StagesOf(other).GetValueOrDefault(stageId);
+    }
+
+    /// <summary>The year a competition's own file is written for, however it is scheduled.</summary>
+    static int? YearOf(CompetitionDef competition) =>
+        competition.Kind == "national_team" ? TournamentYear(competition) : FirstYear(competition);
+
+    /// <summary>The clubs a finished stage sends on, to the stages its file names — of this competition or another.</summary>
+    void Advance(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    {
+        var stages = StagesOf(body);
+        var rows = new List<object>();
+        foreach (var flow in stage.Out)
+        {
+            // a place in next season's edition isn't this season's business
+            if (flow.Next) continue;
+            var clubs = ClubsLeaving(edition, competition.Id, stage, flow);
+            if (Target(body, stages, flow.To) is not { } to) continue;
+            // a competition the teams go on to may be played in another year than this one:
+            // qualifying that runs through 2028 and 2029 fills a World Cup held in 2030
+            var into = edition + (YearOf(to.Competition) - YearOf(competition) ?? 0);
+            rows.AddRange(clubs.Select(club => new { edition = into, competition = to.Competition.Id, stage = to.Stage.Id, club }));
+        }
+        // the competition's last stage decides it, even where its winner also earns a place elsewhere
+        if (competition.Stages[^1].Id == stage.Id && stage.Kind is "knockout" or "final")
+        {
+            var won = _conn.ExecuteScalar<long?>("""
+                SELECT winner_club_id FROM career_cont_match
+                WHERE edition = @edition AND competition = @competition AND stage = @stage AND winner_club_id IS NOT NULL LIMIT 1
+                """, new { edition, competition = competition.Id, stage = stage.Id });
+            if (won is { } club)
+                _conn.Execute("INSERT OR REPLACE INTO career_cont_won (edition, competition, club_id) VALUES (@edition, @competition, @club)",
+                    new { edition, competition = competition.Id, club });
+        }
+        Enter(rows);
+    }
+
+    List<long> ClubsLeaving(int edition, string competition, StageDef stage, Flow flow)
+    {
+        if (flow.Who is "winners" or "losers")
+        {
+            var ties = _conn.Rows<(long Home, long Away, long? Winner)>("""
+                SELECT home_club_id, away_club_id, winner_club_id FROM career_cont_match
+                WHERE edition = @edition AND competition = @competition AND stage = @stage AND leg = 1
+                """, new { edition, competition, stage = stage.Id });
+            return ties.Where(t => t.Winner != null)
+                .Select(t => flow.Who == "winners" ? t.Winner!.Value : t.Winner == t.Home ? t.Away : t.Home)
+                .ToList();
+        }
+        // places: of each group, or of the one table a league phase makes
+        var from = flow.Places.Count > 0 ? flow.Places[0] : 1;
+        var to = flow.Places.Count > 1 ? flow.Places[^1] : from;
+        var tables = StandingsOf(edition, competition, stage.Id);
+        var picked = tables.SelectMany(g => g.Value.Skip(from - 1).Take(Math.Max(0, to - from + 1))
+            .Select((club, i) => (Club: club, Place: from + i)));
+        if (flow.Best is { } best) picked = picked.OrderBy(p => p.Place).Take(best);
+        return picked.Select(p => p.Club).ToList();
+    }
+
+    /// <summary>A stage's table (or one per group): points, goal difference, goals scored.</summary>
+    internal Dictionary<int, List<long>> StandingsOf(int edition, string competition, string stage)
+    {
+        var rows = ContinentalStandings(edition, competition, stage);
+        return rows.GroupBy(r => r.Group).ToDictionary(g => g.Key, g => g.Select(r => r.ClubId).ToList());
+    }
+
+    internal List<ContStandingRow> ContinentalStandings(int edition, string competition, string stage)
+    {
+        var matches = _conn.Rows<(long Group, long Home, string HomeName, long Away, string AwayName, long? Hg, long? Ag)>("""
+            SELECT m.grp, m.home_club_id, h.name, m.away_club_id, a.name, m.home_goals, m.away_goals
+            FROM career_cont_match m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
+            WHERE m.edition = @edition AND m.competition = @competition AND m.stage = @stage
+            """, new { edition, competition, stage });
+        var rows = new Dictionary<(long Group, long Club), ContStandingRow>();
+        foreach (var m in matches)
+        {
+            Seed(m.Group, m.Home, m.HomeName);
+            Seed(m.Group, m.Away, m.AwayName);
+            if (m.Hg is not { } hg || m.Ag is not { } ag) continue;
+            Add(m.Group, m.Home, (int)hg, (int)ag);
+            Add(m.Group, m.Away, (int)ag, (int)hg);
+        }
+        return rows.Values
+            .GroupBy(r => r.Group)
+            .SelectMany(g => g.OrderByDescending(r => r.Points).ThenByDescending(r => r.GoalsFor - r.GoalsAgainst)
+                .ThenByDescending(r => r.GoalsFor).ThenBy(r => r.Club, StringComparer.OrdinalIgnoreCase)
+                .Select((r, i) => r with { Position = i + 1 }))
+            .OrderBy(r => r.Group).ThenBy(r => r.Position)
+            .ToList();
+
+        void Seed(long group, long club, string name) =>
+            rows.TryAdd((group, club), new ContStandingRow((int)group, 0, club, name, 0, 0, 0, 0, 0, 0, 0));
+
+        void Add(long group, long club, int scored, int conceded)
+        {
+            var r = rows[(group, club)];
+            rows[(group, club)] = r with
+            {
+                Played = r.Played + 1,
+                Won = r.Won + (scored > conceded ? 1 : 0),
+                Drawn = r.Drawn + (scored == conceded ? 1 : 0),
+                Lost = r.Lost + (scored < conceded ? 1 : 0),
+                GoalsFor = r.GoalsFor + scored,
+                GoalsAgainst = r.GoalsAgainst + conceded,
+                Points = r.Points + (scored > conceded ? 3 : scored == conceded ? 1 : 0),
+            };
+        }
+    }
+
+    /// <summary>
+    /// A club's continental matches, for the calendar and the fixture list. Like a cup tie these
+    /// are not rows of <c>fixture</c>, so their ids are negative and nothing opens them.
+    /// </summary>
+    public List<FixtureView> ContinentalFixtures(long clubId)
+    {
+        EnsureWorldSeason();
+        var c = Current;
+        if (c == null) return [];
+        var names = ContinentalCompetitions().ToDictionary(x => x.Competition.Id, x => x.Competition);
+        if (names.Count == 0) return [];
+        var rows = _conn.Rows<ContFixtureRow>("""
+            SELECT m.id AS Id, m.competition AS Competition, m.stage AS Stage, m.date AS Date,
+                   m.home_club_id AS HomeId, h.name AS Home, m.away_club_id AS AwayId, a.name AS Away,
+                   m.home_goals AS HomeGoals, m.away_goals AS AwayGoals, m.pens_home AS PensHome, m.pens_away AS PensAway
+            FROM career_cont_match m JOIN club h ON h.id = m.home_club_id JOIN club a ON a.id = m.away_club_id
+            WHERE (m.home_club_id = @clubId OR m.away_club_id = @clubId) AND m.date >= @from
+              AND m.id NOT IN (SELECT cont_match_id FROM fixture WHERE cont_match_id IS NOT NULL)
+            ORDER BY m.date, m.id
+            """, new { clubId, from = Iso(SeasonCalendar.Start(c.SeasonYear)) });
+        return rows
+            .Where(m => names.ContainsKey(m.Competition))
+            .Select(m =>
+            {
+                var comp = names[m.Competition];
+                var stage = comp.Stages.FirstOrDefault(s => s.Id == m.Stage)?.Name ?? m.Stage;
+                // kept clear of the cup ties' ids, which are the tie's own id doubled
+                return new FixtureView(-(1_000_000_000 + m.Id), 0, m.Date, m.HomeId, m.Home, m.AwayId, m.Away,
+                    (int?)m.HomeGoals, (int?)m.AwayGoals, null, m.HomeId == MyClub(c) || m.AwayId == MyClub(c),
+                    null, comp.Name, WorldCalendar.Continental, stage, CupBadge.Kind, CupBadge.IdOf(comp.Id),
+                    (int?)m.PensHome, (int?)m.PensAway);
+            })
+            .ToList();
+    }
+
+    sealed record ContFixtureRow(long Id, string Competition, string Stage, string Date, long HomeId, string Home, long AwayId, string Away,
+                                 long? HomeGoals, long? AwayGoals, long? PensHome = null, long? PensAway = null);
+
+    // ---- reading one ----
+
+    /// <summary>
+    /// A continental competition's edition: every stage, its table or its ties. The edition shown
+    /// is the one being played, or the last one that was.
+    /// </summary>
+    /// <param name="of">The edition to read, or the latest one when none is given.</param>
+    public ContinentalView? Continental(string id, int? of = null)
+    {
+        EnsureWorldSeason();
+        var body = id.Contains('/') ? id[..id.IndexOf('/')] : null;
+        var wanted = id.Contains('/') ? id[(id.IndexOf('/') + 1)..] : id;
+        // the clubs' competitions and the countries' are read the same way: they are kept in the
+        // same tables, because a national team is a row of the club table (CareerGame.Nations).
+        // The body is part of what is asked for: a competition id is unique today, but it was not
+        // always, and a screen that asks for one body's competition must not be given another's.
+        var found = ContinentalCompetitions().Concat(NationalCompetitions())
+            .FirstOrDefault(x => x.Competition.Id == wanted && (body == null || x.Body.Id == body));
+        if (found.Competition == null) return null;
+        var c = Current;
+        var national = found.Competition.Kind == "national_team";
+        if (c == null || (national ? TournamentYear(found.Competition) : FirstYear(found.Competition)) is not { } fileYear) return null;
+        var edition = of ?? (_conn.ExecuteScalar<long?>(
+                                 "SELECT max(edition) FROM career_cont_entry WHERE competition = @competition", new { competition = wanted })
+                             is { } e ? (int)e : c.Date.Year);
+        var shift = edition - fileYear;
+        var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club").ToDictionary(x => x.Id, x => x.Name);
+
+        var schedule = national ? TournamentSchedule(found.Competition, shift) : Schedule(found.Competition, shift, ClosedDays());
+        var stages = found.Competition.Stages.Select(s =>
+        {
+            var dates = schedule.GetValueOrDefault(s.Id) ?? [];
+            var matches = _conn.Rows<ContMatchRow>("""
+                SELECT id AS Id, grp AS Grp, matchday AS Matchday, tie AS Tie, leg AS Leg, date AS Date,
+                       home_club_id AS HomeId, away_club_id AS AwayId, home_goals AS HomeGoals, away_goals AS AwayGoals,
+                       winner_club_id AS WinnerId, decided_by AS DecidedBy, pens_home AS PensHome, pens_away AS PensAway
+                FROM career_cont_match WHERE edition = @edition AND competition = @competition AND stage = @stage
+                ORDER BY grp, matchday, tie, leg
+                """, new { edition, competition = found.Competition.Id, stage = s.Id });
+            var table = s.Kind is "groups" or "league_phase" or "column_league"
+                ? ContinentalStandings(edition, found.Competition.Id, s.Id)
+                : [];
+            return new ContStageView(s.Id, s.Name, s.Kind, dates.Count > 0 ? Iso(dates[0]) : null,
+                dates.Count > 1 ? Iso(dates[^1]) : null, s.Legs, s.Groups ?? 0,
+                matches.Select(m => m.View(names)).ToList(), table);
+        }).ToList();
+
+        var winner = _conn.ExecuteScalar<long?>("SELECT club_id FROM career_cont_won WHERE edition = @edition AND competition = @competition",
+            new { edition, competition = found.Competition.Id });
+        return new ContinentalView($"{found.Body.Id}/{found.Competition.Id}", found.Competition.Name, found.Body.Name,
+            EditionLabel(found.Competition, edition), stages, winner == null ? null : names.GetValueOrDefault(winner.Value),
+            national ? [] : CountriesIn(stages));
+    }
+
+    /// <summary>The countries whose clubs play in this edition, and which clubs they are, for the screen to filter by.</summary>
+    List<ContCountry> CountriesIn(IReadOnlyList<ContStageView> stages)
+    {
+        var clubs = stages.SelectMany(s => s.Matches.SelectMany(m => new[] { m.HomeId, m.AwayId }).Concat(s.Table.Select(r => r.ClubId)))
+            .Distinct().ToList();
+        if (clubs.Count == 0) return [];
+        return _conn.Rows<(long Club, long Nation, string Name)>("""
+                SELECT c.id, n.id, n.name FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.id IN @clubs
+                """, new { clubs })
+            .GroupBy(r => (r.Nation, r.Name))
+            .Select(g => new ContCountry(g.Key.Nation, g.Key.Name, g.Select(r => r.Club).ToList()))
+            .OrderBy(c => c.Name, StringComparer.Ordinal).ToList();
+    }
+
+    /// <summary>"2027", or "2026/27" for an edition that runs over the turn of the year.</summary>
+    static string EditionLabel(CompetitionDef competition, int edition)
+    {
+        var dates = Schedule(competition, 0).Values.SelectMany(d => d).ToList();
+        if (dates.Count == 0) return edition.ToString();
+        return dates.Max().Year > dates.Min().Year ? $"{edition}/{(edition + 1) % 100:00}" : edition.ToString();
+    }
+
+    sealed record ContMatchRow(long Id, long Grp, long Matchday, long Tie, long Leg, string Date, long HomeId, long AwayId,
+                               long? HomeGoals, long? AwayGoals, long? WinnerId, string? DecidedBy,
+                               long? PensHome, long? PensAway)
+    {
+        public ContMatchView View(Dictionary<long, string> names) => new((int)Grp, (int)Matchday, (int)Tie, (int)Leg, Date,
+            HomeId, names.GetValueOrDefault(HomeId, "?"), AwayId, names.GetValueOrDefault(AwayId, "?"),
+            (int?)HomeGoals, (int?)AwayGoals, WinnerId, DecidedBy, (int?)PensHome, (int?)PensAway);
+    }
+}
+
+public sealed record ContStandingRow(int Group, int Position, long ClubId, string Club, int Played, int Won, int Drawn, int Lost,
+                                     int GoalsFor, int GoalsAgainst, int Points);
+
+/// <param name="PensHome">The shoot-out, when the tie came to one; null when it didn't.</param>
+public sealed record ContMatchView(int Group, int Matchday, int Tie, int Leg, string Date, long HomeId, string Home,
+                                   long AwayId, string Away, int? HomeGoals, int? AwayGoals, long? WinnerId, string? DecidedBy,
+                                   int? PensHome = null, int? PensAway = null);
+
+public sealed record ContStageView(string Id, string Name, string Kind, string? From, string? To, int Legs, int Groups,
+                                   IReadOnlyList<ContMatchView> Matches, IReadOnlyList<ContStandingRow> Table);
+
+/// <param name="Countries">The countries whose clubs take part, with those clubs; empty for a competition of national teams.</param>
+public sealed record ContinentalView(string Id, string Name, string Body, string Edition, IReadOnlyList<ContStageView> Stages, string? Winner,
+                                     IReadOnlyList<ContCountry> Countries);
+
+/// <summary>A country in a continental competition: our nation id (for the flag), its name, and its clubs taking part.</summary>
+public sealed record ContCountry(long NationId, string Name, IReadOnlyList<long> Clubs);

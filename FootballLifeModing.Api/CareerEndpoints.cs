@@ -1,0 +1,227 @@
+using FootballLifeModing.Engine;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+
+namespace FootballLifeModing.Api;
+
+/// <param name="File">The save's file name, as the list gives it.</param>
+public sealed record SaveRequest(string? File, string? Name = null);
+
+/// <param name="Players">The players picked for your country's squad this window.</param>
+public sealed record SquadPickRequest(IReadOnlyList<long> Players);
+
+/// <param name="Name">What to call the save; it becomes the file name.</param>
+public sealed record NewSaveRequest(string Manager, long ClubId, string? Name);
+
+/// <summary>The career app's API: everything goes through <see cref="CareerGame"/> on the open save.</summary>
+static class CareerEndpoints
+{
+    public static void MapCareer(RouteGroupBuilder api)
+    {
+        var g = api.MapGroup("/career");
+
+        g.MapGet("", (World w) => Run(w, c => c.Info()));
+
+        // ---- the saved careers, one database a save (Api.SaveStore) ----
+        var saves = g.MapGroup("/saves");
+        saves.MapGet("", (World w, SaveStore s) => s.All(w.Db.Path));
+        saves.MapPost("/open", async (World w, SaveStore s, SaveRequest r) =>
+        {
+            var path = s.PathOf(r.File ?? throw new ArgumentException("which save?"));
+            if (!File.Exists(path)) throw new ArgumentException("no such save");
+            await w.Reopen(path);
+            return await Run(w, c => c.Info());
+        });
+        // a new save is the world copied under a name; the career is then started in the copy, so
+        // the world itself is never played in
+        saves.MapPost("/new", async (World w, SaveStore s, NewSaveRequest r) =>
+        {
+            var path = s.Create(r.Name ?? "");
+            await w.Reopen(path);
+            return await Run(w, c => c.Start(r.Manager, r.ClubId));
+        });
+        saves.MapPost("/rename", (SaveStore s, SaveRequest r) =>
+            new { file = Path.GetFileName(s.Rename(r.File ?? "", r.Name ?? "")) });
+        saves.MapPost("/delete", (World w, SaveStore s, SaveRequest r) =>
+        {
+            var path = s.PathOf(r.File ?? "");
+            if (string.Equals(Path.GetFullPath(path), Path.GetFullPath(w.Db.Path), StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("that save is open; open another one first");
+            s.Delete(r.File!);
+            return new { deleted = r.File };
+        });
+        // Choosing a country, a league and a club is done against the WORLD, not the database that
+        // happens to be open: a new career is the world copied (SaveStore.Create), so a chooser
+        // reading an open save would offer the leagues and clubs of a world two seasons old — one
+        // whose divisions have moved, and which may not even hold a league the world has since
+        // gained. What you pick from is now what you get.
+        g.MapGet("/nations", (World w, SaveStore s) => OnWorld(w, s, c => c.PlayableNations()));
+        g.MapGet("/leagues", (World w, SaveStore s, long? nationId) => OnWorld(w, s, c => c.Leagues(nationId)));
+        g.MapGet("/leagues/{id:long}/clubs", (World w, SaveStore s, long id) => OnWorld(w, s, c => c.Clubs(id)));
+        g.MapPost("/start", (World w, StartCareerRequest r) => Run(w, c => c.Start(r.Manager, r.ClubId)));
+        // ending a career can't be undone, so the database is copied first
+        g.MapPost("/end", async (World w) =>
+        {
+            var snapshot = await w.Run(db => db.Snapshot(w.SnapshotsDir, "before ending the career"));
+            await Run(w, c => { c.End(); return true; });
+            return new { snapshot };
+        });
+
+        g.MapGet("/home", (World w) => Run(w, c => c.Home()));
+        g.MapPost("/continue", (World w) => Run(w, c => c.Continue()));
+        // the same, a day at a time, so the calendar shows each day as it is done
+        g.MapPost("/continue-step", (World w) => Run(w, c => c.ContinueStep()));
+        g.MapPost("/simulate-to", (World w, SimulateToRequest r) => Run(w, c => c.SimulateTo(r.Date, r.BudgetMs is > 0 ? TimeSpan.FromMilliseconds(r.BudgetMs.Value) : null)));
+        // Continue begins the next season itself when the one being played is over, so nothing in
+        // the app presses this; it stays because a season is still a thing that can be begun.
+        g.MapPost("/next-season", (World w) => Run(w, c => c.NextSeason()));
+
+        g.MapGet("/inbox", (World w) => Run(w, c => c.Inbox()));
+        g.MapPost("/inbox/{id:long}/read", (World w, long id) => Run(w, c => { c.MarkRead(id); return true; }));
+        g.MapPost("/inbox/read", (World w) => Run(w, c => { c.MarkAllRead(); return true; }));
+
+        // the warnings the screen has to put in front of you, and saying it has (CareerGame.Importance)
+        g.MapGet("/alerts", (World w) => Run(w, c => c.Alerts()));
+        g.MapPost("/alerts/seen", (World w, SeenRequest r) => Run(w, c => { c.MarkSeen(r.Ids ?? []); return true; }));
+
+        g.MapGet("/squad", (World w, long? clubId) => Run(w, c => c.SquadList(clubId)));
+        g.MapGet("/players/{id:long}", (World w, long id) => Run(w, c => c.Player(id)));
+        g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
+        g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
+
+        g.MapGet("/tactics", (World w) => Run(w, c => c.Tactics()));
+        g.MapPut("/tactics", (World w, TacticsRequest r) => Run(w, c => c.SetTactics(r.Formation, r.Players)));
+        g.MapPost("/tactics/auto", (World w, AutoPickRequest r) => Run(w, c => c.AutoPick(r.Formation)));
+        g.MapPut("/tactics/instructions", (World w, InstructionsView i) => Run(w, c => c.SetInstructions(i)));
+
+        // a match you watch: it plays a few minutes at a time, and waits at half-time and at the end
+        g.MapGet("/fixtures/{id:long}/live", (World w, long id) => Run(w, c => c.Live(id)));
+        g.MapPost("/fixtures/{id:long}/live/advance", (World w, long id, int? minutes) => Run(w, c => c.Advance(id, minutes ?? 1)));
+        g.MapPost("/fixtures/{id:long}/live/sub", (World w, long id, SubRequest r) => Run(w, c => c.LiveSubstitute(id, r.Off, r.On)));
+        g.MapPost("/fixtures/{id:long}/live/finish", (World w, long id) => Run(w, c => c.FinishLive(id)));
+        g.MapDelete("/fixtures/{id:long}/live", (World w, long id) => Run(w, c => { c.AbandonLive(id); return true; }));
+
+        // a club's season is its league, its cups and whatever it is playing in Europe; asking for
+        // "all" or for one round is asking about the league, and leaves the cups out
+        g.MapGet("/fixtures", (World w, long? clubId, int? round, bool? all, int? season) =>
+            Run(w, c =>
+            {
+                // the club whose matches are yours is the one you manage now: a career between
+                // jobs has none, and its old club's fixtures are not its own any more
+                var club = all == true ? null : clubId ?? c.MyClubId();
+                if (all != true && club == null) return [];
+                var league = c.Fixtures(club, round, season: season);
+                // a season of its own is the league's alone: the cups are read on their own screen,
+                // and the cup fixtures here are only ever the ones still to be played
+                if (club is not { } id || round != null || season != null) return league;
+                // your league, the cup ties you play yourself, and the ones the world plays for you
+                return league.Concat(c.YourCupFixtures(id)).Concat(c.CupFixtures(id)).Concat(c.ContinentalFixtures(id))
+                    .OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList();
+            }));
+        // the cup rounds your club is in but hasn't been drawn for, so the calendar can pencil them in
+        g.MapGet("/cup-dates", (World w, long? clubId) => Run(w, c => c.CupDates(clubId ?? c.MyClubId() ?? 0)));
+
+        g.MapGet("/fixtures/{id:long}", (World w, long id) => Run(w, c => c.Match(id)));
+        g.MapPost("/fixtures/{id:long}/simulate", (World w, long id) => Run(w, c => c.Simulate(id)));
+        g.MapPost("/fixtures/{id:long}/result", (World w, long id, ResultRequest r) => Run(w, c => c.EnterResult(id, r.Home, r.Away)));
+        // id names the league to read, for a club playing a group another league owns; without
+        // one it is the club's own league
+        g.MapGet("/table", (World w, int? season, string? phase, bool? regularOnly, long? id) =>
+            Run(w, c => c.Table(competitionId: id, regularOnly: regularOnly ?? false, phase: phase, season: season)));
+        // the parts of the season that have a table of their own: a split, a championship group
+        g.MapGet("/table/phases", (World w, long? id, int? season) =>
+            Run(w, c => c.LeaguePhases(id ?? c.Info().CompetitionId ?? 0, season)));
+        // which places of your league lead into Europe, Asia or Africa this season
+        g.MapGet("/table/places", (World w) => Run(w, c => c.TablePlaces()));
+        // The competitions your own club is in, and how each of them stands. Each takes a season,
+        // so the screen can look back over the ones already played; without one it is this season.
+        g.MapGet("/seasons", (World w) => Run(w, c => c.Seasons()));
+        g.MapGet("/competitions", (World w, int? season) => Run(w, c => c.MyCompetitions(season)));
+        g.MapGet("/competitions/cup", (World w, string id, int? season) => Run(w, c => c.Cup(id, season)));
+        // how a season ended for your league: champions, who went up and down, who is in Europe
+        g.MapGet("/competitions/outcome", (World w, long? id, int? season) =>
+            Run(w, c => c.SeasonOutcome(id ?? c.Info().CompetitionId ?? 0, season)));
+        g.MapGet("/competitions/continental", (World w, string id, int? season) => Run(w, c => c.Continental(id, season)));
+        g.MapGet("/leaders", (World w) => Run(w, c => c.Leaders()));
+        g.MapGet("/awards", (World w) => Run(w, c => c.Awards()));
+        g.MapGet("/scorers", (World w) => Run(w, c => c.Scorers()));
+
+        g.MapGet("/transfers/search", (World w, string? text, int? position, int? maxAge, int? minLevel, long? maxValue) =>
+            Run(w, c => c.Search(text, position, maxAge, minLevel, maxValue)));
+        g.MapGet("/shortlist", (World w) => Run(w, c => c.Shortlist()));
+        g.MapPut("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, true); return true; }));
+        g.MapDelete("/shortlist/{id:long}", (World w, long id) => Run(w, c => { c.SetShortlisted(id, false); return true; }));
+        g.MapPost("/transfers/offer", (World w, OfferRequest r) => Run(w, c => c.Offer(r.PlayerId, r.Fee, r.Wage, r.Years)));
+        g.MapGet("/offers", (World w) => Run(w, c => c.Offers()));
+        g.MapPost("/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptOffer(id) }));
+        g.MapPost("/offers/{id:long}/reject", (World w, long id) => Run(w, c => { c.RejectOffer(id); return true; }));
+        // asking a bidding club for more than it offered: it pays, it improves, or it walks away
+        g.MapPost("/offers/{id:long}/counter", (World w, long id, CounterRequest r) => Run(w, c => c.CounterOffer(id, r.Fee)));
+        g.MapGet("/transfers", (World w) => Run(w, c => c.Transfers()));
+
+        g.MapGet("/loans", (World w) => Run(w, c => c.Loans()));
+        g.MapPost("/loans/borrow", (World w, BorrowRequest r) => Run(w, c => c.Borrow(r.PlayerId, r.WageShare, r.OptionFee)));
+        g.MapPost("/loans/out", (World w, SendOutRequest r) => Run(w, c => c.SendOut(r.PlayerId, r.WageShare)));
+        g.MapPost("/loans/{playerId:long}/recall", (World w, long playerId) => Run(w, c => c.Recall(playerId)));
+
+        g.MapGet("/training", (World w) => Run(w, c => c.Training()));
+        g.MapPost("/training", (World w, TrainingRequest r) => Run(w, c => c.SetTraining(r.Emphasis, r.Intensity)));
+        g.MapPost("/training/focus", (World w, FocusRequest r) => Run(w, c => c.SetFocus(r.PlayerId, r.Focus)));
+
+        g.MapGet("/staff", (World w) => Run(w, c => c.Staff()));
+        g.MapPost("/staff/{id:long}/hire", (World w, long id) => Run(w, c => c.Hire(id)));
+        g.MapPost("/staff/{id:long}/sack", (World w, long id) => Run(w, c => c.Sack(id)));
+
+        g.MapGet("/club", (World w) => Run(w, c => c.Club()));
+        g.MapGet("/club/finances", (World w, long? clubId) => Run(w, c => c.FinanceHistory(clubId)));
+        // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
+        g.MapGet("/club/sponsors", (World w) => Run(w, c => c.Sponsors()));
+        g.MapPost("/club/sponsors/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptSponsor(id) }));
+        g.MapGet("/manager", (World w) => Run(w, c => c.Manager()));
+
+        // the manager market: the jobs open around the world, the ones you are talking to clubs
+        // about, and leaving the one you have
+        g.MapGet("/jobs", (World w) => Run(w, c => c.Jobs()));
+        g.MapPost("/jobs/{clubId:long}/apply", (World w, long clubId) => Run(w, c => new { message = c.Apply(clubId) }));
+        g.MapPost("/jobs/offers/{id:long}/accept", (World w, long id) => Run(w, c => new { message = c.AcceptJob(id) }));
+        g.MapPost("/jobs/offers/{id:long}/decline", (World w, long id) => Run(w, c => new { message = c.DeclineJob(id) }));
+        g.MapPost("/jobs/resign", (World w, string? job) => Run(w, c => new { message = c.Resign(job ?? "club") }));
+
+        // the country you manage, if you manage one: where it stands, its squad and its matches
+        g.MapGet("/country", (World w) => Run(w, c => c.Country()));
+        g.MapPut("/country/squad", (World w, SquadPickRequest r) => Run(w, c => new { picked = c.PickNationalSquad(r.Players) }));
+        g.MapPost("/country/matches/{id:long}/simulate", (World w, long id) => Run(w, c => new { message = c.SimulateInternational(id) }));
+        g.MapPost("/country/matches/{id:long}/result", (World w, long id, ResultRequest r) =>
+            Run(w, c => new { message = c.EnterInternationalResult(id, r.Home, r.Away) }));
+    }
+
+    // the structure files come with the database: with them the career plays the whole world, not just your league
+    static Task<T> Run<T>(World w, Func<CareerGame, T> work) => w.Run(db => work(new CareerGame(db, w.Structures.Dir)));
+
+    /// <summary>The same, over the world template rather than whichever database is open.</summary>
+    static Task<T> OnWorld<T>(World w, SaveStore s, Func<CareerGame, T> work) =>
+        w.RunOn(s.World, db => work(new CareerGame(db, w.Structures.Dir)));
+}
+
+public sealed record StartCareerRequest(string Manager, long ClubId);
+public sealed record TacticsRequest(string Formation, List<long?> Players);
+public sealed record AutoPickRequest(string? Formation);
+public sealed record ResultRequest(int Home, int Away);
+public sealed record SubRequest(long Off, long On);
+public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Years);
+
+/// <summary>What you want for a player another club has bid for.</summary>
+public sealed record CounterRequest(long Fee);
+public sealed record BorrowRequest(long PlayerId, int WageShare, long? OptionFee);
+public sealed record TrainingRequest(string Emphasis, string Intensity);
+public sealed record FocusRequest(long PlayerId, string Focus);
+public sealed record SendOutRequest(long PlayerId, int WageShare);
+public sealed record RenewRequest(long Wage, int Years);
+
+/// <param name="Ids">The warnings the screen has shown, which are not to be shown again.</param>
+public sealed record SeenRequest(IReadOnlyList<long>? Ids);
+
+/// <param name="Date">The day to run the career on to, yyyy-MM-dd.</param>
+/// <param name="BudgetMs">How long one call may work before it answers; short for a run shown day by day.</param>
+public sealed record SimulateToRequest(string Date, int? BudgetMs = null);

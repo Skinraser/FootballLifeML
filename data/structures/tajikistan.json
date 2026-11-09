@@ -1,0 +1,159 @@
+{
+  "country": 41,
+  "name": "Tajikistan",
+  "season": {
+    "starts": "2027-03-01",
+    "ends": "2027-11-20",
+    "windows": [
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-03-20"
+      },
+      {
+        "opens": "2027-06-20",
+        "closes": "2027-07-20"
+      }
+    ],
+    "verify": [
+      "Tajik football runs in calendar years; the 2026 season ran 6 Mar - 17 Oct 2026, so the career's season is modelled as the 2027 season",
+      "TFF registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tjk-1",
+      "name": "Tajikistani High League",
+      "source": [
+        "Tajikistani High League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-03-06",
+        "last": "2027-10-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Higher League grew to 12 clubs in 2026; in reality the bottom club goes down and the 11th plays off against the First League runner-up",
+        "the Tajikistan First League is not in the data, so the Higher League is the whole pyramid and nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "tjk-cup",
+      "name": "Tajikistan Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-06-16",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-06-30"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-08-18",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-01"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "tjk-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the real cup also takes First League and regional clubs; only the 12 Higher League clubs are in the data, so the first round has four byes",
+        "round dates are approximate"
+      ]
+    },
+    {
+      "id": "tjk-super",
+      "name": "Tajik Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2027-03-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "tjk-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "tjk-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "tjk-1",
+        "place": 2
+      },
+      "verify": [
+        "the league champion meets the Tajikistan Cup winner; the 2026 edition was played on 23 May, so the date here is approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

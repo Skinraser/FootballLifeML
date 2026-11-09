@@ -1,0 +1,147 @@
+# The match engine
+
+Status: 2026-10-28. Code: `FootballLifeModing.Engine/Sim/MatchEngine.cs`, `Sim/Abilities.cs`.
+Calibration: `FootballLifeModing.Tests/MatchCalibrationTests.cs`.
+
+## How a match is played
+
+A match is a run of **possessions** on a running clock (seconds). The ball is in one of four
+zones from the side with it: its own third, midfield, the final third, the other box. Each step of
+a possession is an **action**, and every action is a **duel between two players**: the one on the
+ball (or the one it's meant for) and the opponent who meets him there.
+
+| Action | Where | Attacker's numbers | Defender's numbers | If it fails |
+|---|---|---|---|---|
+| Short pass (keep the ball) | any third | passing | pressing | turnover, or out |
+| Pass forward | own third → box | passing + the receiver's movement | marking | cut out where it was going |
+| Carry | own third, midfield | dribbling, pace | tackling | tackled, or fouled |
+| Long ball | own third, midfield | lofted pass + the target's aerial play or pace | aerial defending | won by the defence, or out |
+| Through ball | final third | passing + the runner's movement and pace | marking (a high line helps the runner) | cut out, or offside |
+| Take-on into the box | final third | dribbling | tackling | tackled, fouled (penalty), or a corner |
+| Cross | final third (wide players most) | crossing, then the target's heading | marking, then aerial defending and the keeper's claiming | cleared, a corner, or the second ball |
+| Shot from distance | final third | long shooting | (keeper) | blocked, wide, saved |
+| Counter-attack | after winning the ball | pace + the passer | marking, worse if their side has men forward | a tactical foul (often a booking) |
+
+- **The odds of a duel.** Each action has its own base odds. Each ability point of difference
+  moves them by 2%, and both sides' plans shift them further. On top come home advantage, being
+  a man down, and the last half hour, when legs and concentration go.
+- **What the players bring.** They play with their real 25 abilities, minus being out of position,
+  tiredness (from match fitness and from the minutes played) and bad form.
+- **Who meets whom.** Who is on the ball depends on the zone: defenders and the keeper at the back,
+  midfielders in the middle, forwards up top. His opponent is chosen the same way, from the
+  same flank more often than not: a left winger usually meets the other side's right-back.
+- **Shots.** A shot is worth what such a chance is usually worth (its **xG**):
+  - an ordinary shot in the box 0.105
+  - a cut-back 0.24
+  - one-on-one 0.28
+  - a header 0.11
+  - a corner header 0.085
+  - long range 0.032
+  - a penalty 0.76
+  - a rebound 0.30
+
+  How much room the shooter had adjusts it. Whether it goes in then depends on the shooter's
+  finishing against the keeper's shot-stopping, measured from the usual gap between them in the
+  real data (keepers rate about 6 above their level, shooters below theirs). So goals match xG
+  over a season, and a great finisher beats it.
+- **Set pieces.** Corners, free kicks (a few shot directly, most crossed), penalties, rebounds,
+  blocks, saves and goal kicks each restart play in the right place.
+- **Fouls and cards.** They come from duels the defender loses, by his temper next to his own
+  level: aggression above his level means more fouls. Pressing and tactical fouls on a counter
+  add more; most fouls are free kicks, and a few in the box are penalties.
+- **Instructions:**
+  - **Mentality:** sending men forward makes the final third easier for you and harder for them at
+    the back, and sitting deep the opposite.
+  - **Pressing:** pressing high wins the ball higher, fouls more and tires players.
+  - **Defensive line:** a high line lets through balls and long balls in; a deep one closes them.
+  - **Passing:** short passing keeps the ball and arrives better placed; direct football skips the
+    midfield.
+  - **Tempo and width:** fast tempo means fewer, quicker passes; a wide side crosses more.
+  - **Counter:** breaks more often.
+  - **Game state:** a computer-run side sits on a lead late on and chases a deficit.
+  - **Computer managers** each have a style of their own (an attacking pressing side, a deep
+    counter-attacking one, a fast direct one, and so on). Each instruction moves a match by a few
+    tenths of a goal, so that a league of mixed styles still scores like a real one.
+- **Substitutions.** An injured player is replaced once, at once. Tired legs are replaced in the
+  last half hour. No side ever has more than 11 on the pitch: the old engine could fill one
+  injury several times over.
+
+## Every match in the world
+
+Every match is played by this engine: your own, every other league's, the domestic cups, the
+league play-offs and the continental competitions (`CareerGame.WorldSeason.cs`, `PlayWorld`).
+There is no shortcut from team ratings any more.
+
+- **Squads.** Each club fields its own players as they are on the day: injured and banned men
+  miss out, tired ones play worse. The computer picks its best XI in its formation and the best of
+  the rest for the bench.
+- **Stand-ins.** A club the database has too few players for, or no fit keeper, gets typical
+  players of its own level (negative ids). They play, but are never saved as players.
+- **What is kept.** A world league match is saved like one of yours: score, scorers, cards,
+  injuries, every player's line and the match stats. It changes the players' fitness, form and
+  bans too. A world cup or continental tie keeps its score, extra time and shoot-out, but no
+  player lines, because it has no fixture of its own.
+- **Ties.** A first leg or a group match is just a match. The match that settles a tie is played
+  under its round's rule, with the first leg counted in: extra time and penalties on the pitch,
+  or straight to penalties. A round that is replayed plays the replay at the other ground. A final
+  at a neutral ground has no home edge (`MatchState.Neutral`).
+- **Speed.** The matches of a day are played in parallel and saved in one batch (`Save` over a
+  list). On the real career (about 72,000 world league matches a season) the rest of a season,
+  5 December to 30 June, took 4 min 11 s: 40,062 league matches plus every cup and continental
+  round. That was on a busy machine, so roughly 6 ms per match all told. The database grows by
+  about 100 MB for those 40,000 matches.
+
+## What a tie's score means
+
+A knockout tie carries three numbers, and the difference between them is where most of the bugs
+in this area have come from.
+
+- **The score** — `home_goals` / `away_goals`.
+- **What extra time added** — `extra_home_goals` / `extra_away_goals`, stored the *tie's* way
+  round even for a second leg played the other way round.
+- **The shoot-out** — `pens_home` / `pens_away`, which is never part of a score. A tie that
+  never went to penalties is written `0–0`, so a level pair is how we know there wasn't one.
+
+A match that goes to extra time finishes at 120 minutes, so **the post-extra-time score is the
+result**; the ninety minutes are the footnote. Anywhere a tie is shown, the number in the score
+column includes extra time, marked `a.e.t.`, with the shoot-out beside it in brackets:
+`1–0 (a.e.t.)`, `2–2 (a.e.t., 6–5p)`, and over two legs `2–1 (3–2, a.e.t.)`
+(`career/app/core/cup-legs.ts`).
+
+### The two tables do not agree, and that is known
+
+| | `career_cup_tie` (domestic cups) | `career_cont_match` (continental) |
+|---|---|---|
+| `home_goals` | the **ninety minutes only** | the **whole match**, extra time already in it |
+| `extra_*` | **added** to the score | a **subset** of the score, there so it can be said |
+
+`PlayTieMatch` makes the first explicit — `(h, a) = (r.HomeGoals - extraHome, r.AwayGoals -
+extraAway)` — and `PlayWorldContinental` makes the second, with a comment saying so.
+
+Worse, the continental table uses **both** conventions in the same two columns: the path that
+plays a match stores the full score, while the path that settles a tie still level after both
+legs' ninety minutes writes its extra time to the last leg *additively*, without adding it to
+`home_goals`. A row cannot be told apart from the two, so nothing reading it can safely add
+extra time in: doing so double-counts the common case. Continental scores are therefore left
+alone until the engine settles on one convention, and only the domestic cups show `a.e.t.`.
+
+## Calibration (per team per match)
+
+| | Engine, equal sides | Real squads, AI styles (Championship pairs) | World season, real career | Real |
+|---|---|---|---|---|
+| Goals | 1.34 | 1.5–1.75 | 1.72 | 1.3–1.65 |
+| Shots / on target | 11.9 / 4.1 | 13–15 / 4.5–5 | 12.7 / – | 12.5–13.5 / 4.3–4.7 |
+| xG | 1.43 | 1.6–1.8 | 1.57 | ≈ goals |
+| Corners / fouls | 5.0 / 12.0 | 5.2 / 11–12 | – / 12.8 | 5 / 11–12 |
+| Yellows / reds / penalties | 1.86 / 0.076 / 0.15 | 1.7 / 0.065 / 0.17 | | 1.8–2.1 / 0.07 / 0.15 |
+| Home win / draw | 42 / 24 % | | 45 / 21 % | 44 / 26 % |
+| Ball in play | 54 min | 53 min | | 54–56 min |
+
+- **The whole world** scores 3.4 goals a match, a little above top leagues (2.6–3.3). The lower
+  divisions pull it up: many of their clubs have keepers far below the rest of the side, and
+  matches with such a keeper average 4.6. Goals run about 9% above xG for the same reason.
+- **The AI styles** together score 2.8 a match between equal synthetic sides, against 2.7 for two
+  default sides.
+- **A gap of 12 levels** (about two divisions) wins 2.6–0.6 away from home, and by four or more
+  goals about one time in five.
+- **Speed:** about 1.5 ms per match for the engine alone.

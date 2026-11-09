@@ -1,0 +1,23 @@
+{
+ "country": 98,
+ "name": "Congo",
+ "researched": "2026-10-26",
+ "notes": [
+  "The 2024/25 Ligue 1 was not completed (fr.wikipedia), and no 2025/26 or 2026/27 club list or squads could be found (Soccerway shows only CAF fixtures of Diables Noirs and Otohô; GSA's latest season is 2023/24).",
+  "Nothing added. Database clubs with fewer than 16 players (AS Red Stars, AS Vegas, CARA, Diables Noirs, Kondzo, Inter Club, JS Talangaï, V Club Mokanda, Étoile du Congo) have no current published squad.",
+  "Level 2 is not in the database: skipped."
+ ],
+ "leagues": [
+  {
+   "league": "Congolese Championnat National",
+   "level": 1,
+   "real_clubs": 11,
+   "sources": [
+    "https://fr.wikipedia.org/wiki/Championnat_du_Congo_de_football_2024-2025",
+    "https://globalsportsarchive.com/en/soccer/team/as-otoho/34375/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

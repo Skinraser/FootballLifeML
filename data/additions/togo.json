@@ -1,0 +1,660 @@
+{
+  "country": 91,
+  "name": "Togo",
+  "researched": "2026-10-27",
+  "notes": [
+    "Togolese First Division = D1 Lonato, 14 clubs (its 7th straight season at 14, per fr.wikipedia). The 2026/27 season starts on 22 November 2026; fr.wikipedia lists the 12 clubs kept from 2025/26 and the FTF's D2 play-off final report (11 October 2026) names the two promoted clubs: D2 champion SARA FC de Bafilo and runner-up JCA (Jeunesse Club d'Agoè-Nyivé), both 'celebrating promotion to D1'. Neither is in the database.",
+    "Same clubs under other names: ASC Kozah = 'ASC Kara', AS Kozah = 'ASKO de Kara', EF Lomé = 'Étoile Filante de Lomé', Tambo FC = 'AS Tambo', AS Togo-Port = 'Athlétic Club Barracuda' (the club renamed itself AC Barracuda in 2023; Wikipedia still uses AS Togo-Port, Global Sports Archive and soccer365 use Barracuda), Espoir FC (Tsévié) = 'Espoir Football Club de Zio'.",
+    "Relegated after 2025/26 (13th and 14th): AS OTR and Espoir FC. Division 2 isn't in the database, so they leave with to_league null.",
+    "Squads are thin: Togolese squads aren't published. SARA FC and JCA have only the 4 players each named in the FTF report of the D2 final; their birth dates are the approximate year 2000 (no ages published) and positions come from the match report (goalkeepers named as such, scorers as CF, the rest CMF placeholders). Sylvain Karango (SARA FC, a new signing per his coach) shares his name with the database's Barracuda player Sylvain Karango (2002-12-14); no source confirms it is the same man, so he has the approximate year 2000 and the reviewer may want to move the database player instead.",
+    "Squad top-ups: Dynamic Togolais gets the 5 players of its 2025/26 Global Sports Archive list (2026/27 hasn't started; approximate years from GSA ages, line-only positions as GK/CB/CMF placeholders). GSA's 'Dodzi Amékoudji' (age 32) is listed as Kokouvi Amékoudji 1993-12-19, the database's ASC Kara player: the FTF's A' squad list names him in full as 'AMEKOUDI Kokouvi Dodzi (ASCK)', the same club the database has him at, so the import moves him to Dynamic. Unisport de Sokodé gets Abdou Moutalabou Ouattara, named as a forward in the FTF report of its April 2026 Independence Cup semi-final (approximate year 2000); the other Unisport players in that report are already in the database. AS Tambo (12) couldn't be topped up: no current list or match report naming new Tambo players was found. Dynamic Togolais (12 after the top-up), Unisport (14) and Tambo (12) stay below 16.",
+    "2026-10-27: at the user's request, 46 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players.",
+    "2026-10-27: 1 more generated players for clubs still under 16 after applying."
+  ],
+  "leagues": [
+    {
+      "league": "Togolese First Division",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_du_Togo_de_football_2026-2027",
+        "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/",
+        "https://soccer365.ru/competitions/1143/"
+      ],
+      "line_up": [
+        {
+          "club": "AC Sèmassi",
+          "db_id": 8810
+        },
+        {
+          "club": "AS Binah",
+          "db_id": 8182
+        },
+        {
+          "club": "AS Gbohloé-su des Lacs",
+          "db_id": 8184
+        },
+        {
+          "club": "AS Tambo",
+          "db_id": 7900
+        },
+        {
+          "club": "ASC Kara",
+          "db_id": 8181
+        },
+        {
+          "club": "ASKO de Kara",
+          "db_id": 8736
+        },
+        {
+          "club": "Athlétic Club Barracuda",
+          "db_id": 7907
+        },
+        {
+          "club": "Dynamic Togolais FC",
+          "db_id": 8734
+        },
+        {
+          "club": "Entente II de Lomé",
+          "db_id": 8737
+        },
+        {
+          "club": "Gomido FC de Kpalimé",
+          "db_id": 8809
+        },
+        {
+          "club": "Unisport FC de Sokodé",
+          "db_id": 8054
+        },
+        {
+          "club": "Étoile Filante de Lomé",
+          "db_id": 8735
+        },
+        {
+          "club": "SARA FC de Bafilo",
+          "db_id": null,
+          "from": "Division 2 (champion 2025/26)"
+        },
+        {
+          "club": "JCA Agoè-Nyivé",
+          "db_id": null,
+          "from": "Division 2 (runner-up 2025/26)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "AS OTR",
+          "db_id": 8145,
+          "to_league": null,
+          "why": "relegated to Division 2 after 2025/26 (13th)"
+        },
+        {
+          "club": "Espoir Football Club de Zio",
+          "db_id": 8183,
+          "to_league": null,
+          "why": "relegated to Division 2 after 2025/26 (14th)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "SARA FC de Bafilo",
+          "short_name": "SARA FC",
+          "sources": [
+            "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+          ],
+          "players": [
+            {
+              "name": "Sylvain Karango",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Adnane Tchassama",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Kokouvi Boko",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CMF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Sani Moumouni",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "GK",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Kévin Amékoudji",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lucien Togbui",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joël Adjana",
+              "birth_date": "2002",
+              "nationality": "Togo",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roger Younous",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Assane Arcadi",
+              "birth_date": "2005",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thierry Fiasse",
+              "birth_date": "1993",
+              "nationality": "Togo",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kokou Lawson",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nafiou Broohm",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hokon Agoudanou",
+              "birth_date": "1999",
+              "nationality": "Togo",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yassir Kerime",
+              "birth_date": "1999",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mawouko Sapé",
+              "birth_date": "2003",
+              "nationality": "Togo",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gamal Lawson",
+              "birth_date": "2006",
+              "nationality": "Togo",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hadi Yeboah",
+              "birth_date": "2003",
+              "nationality": "Togo",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dermane Sama",
+              "birth_date": "2001",
+              "nationality": "Togo",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sani Younous",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdoullatif Vondoamé",
+              "birth_date": "2002",
+              "nationality": "Togo",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Basile Sewonou",
+              "birth_date": "1998",
+              "nationality": "Togo",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Seyram Aholou",
+              "birth_date": "1993",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "JCA Agoè-Nyivé",
+          "short_name": "JCA",
+          "sources": [
+            "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/",
+            "https://www.ftftogo.com/deuxieme-division-maranatha-vs-jca-la-sanction-sportive-confirmee-lamende-allegee/"
+          ],
+          "players": [
+            {
+              "name": "Kokou Atoko",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "GK",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Komlan Koya",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Yao Donné Sivanyo",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CMF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Oniwana Agbao",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CMF",
+              "sources": [
+                "https://www.ftftogo.com/d2-nationale-sylvain-karango-offre-le-trophee-de-champion-a-sara-fc-de-bafilo-vainqueur-3-1-face-a-la-jca/"
+              ]
+            },
+            {
+              "name": "Achiraf Fofana",
+              "birth_date": "2003",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Komlan Alafari",
+              "birth_date": "2003",
+              "nationality": "Togo",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Faozame Attey",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sébastien Yoma",
+              "birth_date": "2003",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jamal Ahoda",
+              "birth_date": "2004",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Koffitsé Dakonam",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Latifou Tchakeï",
+              "birth_date": "2004",
+              "nationality": "Togo",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bassitou Harley",
+              "birth_date": "2005",
+              "nationality": "Togo",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nanwal Ajavon",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Wogodo",
+              "birth_date": "1995",
+              "nationality": "Togo",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mouhamed Kolani",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kwadjo Adohoun",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rachid Gbényo",
+              "birth_date": "2001",
+              "nationality": "Togo",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aderigbigbé Ouro-Agoro",
+              "birth_date": "1998",
+              "nationality": "Togo",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Napo Agbégniadan",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sévérin Oubda",
+              "birth_date": "1994",
+              "nationality": "Togo",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sadate Ogodjo",
+              "birth_date": "1999",
+              "nationality": "Togo",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Malik Ouattara",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Dynamic Togolais FC",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
+          ],
+          "players": [
+            {
+              "name": "Kossi Adry",
+              "birth_date": "1987",
+              "nationality": "Togo",
+              "position": "GK",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kossi-adry/335487/",
+                "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
+              ]
+            },
+            {
+              "name": "Kossi Adegnon",
+              "birth_date": "1994",
+              "nationality": "Togo",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/kossi-adegnon/184017/",
+                "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
+              ]
+            },
+            {
+              "name": "Maklibè Kouloun",
+              "birth_date": "1987",
+              "nationality": "Togo",
+              "position": "CB",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/maklibe-kouloun/124896/",
+                "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
+              ]
+            },
+            {
+              "name": "Sapol Mani",
+              "birth_date": "1991",
+              "nationality": "Togo",
+              "position": "CMF",
+              "height": 169,
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/sapol-mani/68060/",
+                "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad"
+              ]
+            },
+            {
+              "name": "Kokouvi Amékoudji",
+              "birth_date": "1993-12-19",
+              "nationality": "Togo",
+              "position": "CMF",
+              "sources": [
+                "https://globalsportsarchive.com/en/soccer/athlete/dodzi-amekoudji/310700/",
+                "https://globalsportsarchive.com/en/soccer/team/dynamic-togolais-fc/12681/squad",
+                "https://www.ftftogo.com/eperviers-a-le-selectionneur-kader-coubadja-toure-devoile-la-liste-des-joueurs-retenus-pour-le-match-amical-face-a-lalgerie/"
+              ]
+            },
+            {
+              "name": "Justin Tchazodi",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sébastien Sonhaye",
+              "birth_date": "1994",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Thomas Noutekpo",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Baki Gobitaka",
+              "birth_date": "2002",
+              "nationality": "Togo",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Unisport FC de Sokodé",
+          "sources": [
+            "https://www.ftftogo.com/coupe-de-lindependance-2026-lasck-simpose-a-lusure-face-a-unisport-et-file-en-finale/"
+          ],
+          "players": [
+            {
+              "name": "Abdou Moutalabou Ouattara",
+              "birth_date": "2000",
+              "nationality": "Togo",
+              "position": "CF",
+              "sources": [
+                "https://www.ftftogo.com/coupe-de-lindependance-2026-lasck-simpose-a-lusure-face-a-unisport-et-file-en-finale/"
+              ]
+            },
+            {
+              "name": "Bilali Yabouri",
+              "birth_date": "1993",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Avelete Mesanvi",
+              "birth_date": "1993",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "AS Tambo",
+          "sources": [],
+          "players": [
+            {
+              "name": "Arafate Amenyido",
+              "birth_date": "1997",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kennedy Hounlete",
+              "birth_date": "2005",
+              "nationality": "Togo",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zachée Adoyi",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kokou-Méssan Ouro-Bodi",
+              "birth_date": "1993",
+              "nationality": "Togo",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Dynamic Togolais FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Malik Lantam",
+              "birth_date": "1996",
+              "nationality": "Togo",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

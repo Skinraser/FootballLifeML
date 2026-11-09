@@ -1,0 +1,80 @@
+{
+  "country": 17,
+  "name": "Kuwait",
+  "researched": "2026-10-27",
+  "notes": [
+    "Kuwaiti Premier League 2026-27: 12 clubs. It had 10 clubs in recent seasons, but the Kuwait FA officially expanded it to 12 for 2026-27 with no relegation (Wikipedia 2026-27 page, Kuwait Times/KUNA). Sulaibikhat (First Division champion) and Al-Sahel (runner-up) move up from the database's Kuwaiti First Division.",
+    "Kuwaiti First Division 2026-27: 7 clubs (Wikipedia 2026-27 page and Al-Rai, start of season). It had 8 in 2025-26; with two promoted, none relegated and no level below, 6 remain and the new Ministry of Interior club Ittihad Al-Shorta (founded 16 Aug 2026) joined. There is no lower division to fill an eighth place from, so 7 is used.",
+    "Ittihad Al-Shorta (new club) has only 5 confirmed players: Nawaf Al-Shammari (GK, Wikipedia squad), Salem Al-Houli (scored its first league goal, Wikipedia), Omar Zakri (Tunisian), Abdulrahman Al-Tararwa and Fayez Al-Dhafiri (scorers v Sporty, Crown Prince Cup play-off, Al-Anba). No fuller squad list was found (Al-Seyassah article on pressreader blocked). All five birth dates are approximate (1998, no ages published); all positions except Al-Shammari's are the CMF placeholder.",
+    "No line-up club of either league has fewer than 16 players in the database, so no squad additions.",
+    "2026-10-27: at the user's request, 17 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players.",
+    "2026-10-27: the Kuwaiti First Division was deleted from the database at the user's request (7 clubs, its real size; no other Kuwaiti clubs exist to fill it)."
+  ],
+  "leagues": [
+    {
+      "league": "Kuwaiti Premier League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Kuwaiti_Premier_League",
+        "https://kuwaittimes.com/article/48517/sports/football/sulaibikhat-sahel-promoted-to-zain-premier-league/",
+        "https://kuwaittimes.com/article/48641/sports/football/zain-league-kicks-off-for-its-65th-season/"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Arabi Sporting Club",
+          "db_id": 9284
+        },
+        {
+          "club": "Al-Jahra Sporting Club",
+          "db_id": 9255
+        },
+        {
+          "club": "Al-Naser Sporting Club",
+          "db_id": 9300
+        },
+        {
+          "club": "Al-Qadsia Sporting Club",
+          "db_id": 9285
+        },
+        {
+          "club": "Al-Salmiya Sporting Club",
+          "db_id": 9288
+        },
+        {
+          "club": "Al-Shabab Sporting Club",
+          "db_id": 9298
+        },
+        {
+          "club": "Al-Tadamun Sporting Club",
+          "db_id": 9286
+        },
+        {
+          "club": "Fahaheel",
+          "db_id": 9296
+        },
+        {
+          "club": "Kazma Sporting Club",
+          "db_id": 9287
+        },
+        {
+          "club": "Kuwait Sporting Club",
+          "db_id": 9108
+        },
+        {
+          "club": "Sulaibikhat",
+          "db_id": 9301,
+          "from": "Kuwaiti First Division (2025-26 champion)"
+        },
+        {
+          "club": "Al-Sahel Sporting Club",
+          "db_id": 9299,
+          "from": "Kuwaiti First Division (2025-26 runner-up)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

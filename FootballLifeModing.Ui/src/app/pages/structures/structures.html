@@ -1,0 +1,132 @@
+<!-- every country with clubs -->
+<section class="panel countries">
+  <mat-form-field subscriptSizing="dynamic"><mat-label>Search countries (Y)</mat-label>
+    <input matInput data-search [(ngModel)]="search" (ngModelChange)="refilter()" /></mat-form-field>
+  <div class="two">
+    <mat-form-field subscriptSizing="dynamic"><mat-label>Confederation</mat-label>
+      <mat-select [(ngModel)]="confederation" (ngModelChange)="refilter()">
+        <mat-option [value]="null">All</mat-option>
+        @for (c of confederations; track c) { <mat-option [value]="c">{{ c }}</mat-option> }
+      </mat-select></mat-form-field>
+    <mat-form-field subscriptSizing="dynamic"><mat-label>State</mat-label>
+      <mat-select [(ngModel)]="stateFilter" (ngModelChange)="refilter()">
+        <mat-option [value]="null">Any</mat-option>
+        <mat-option value="not-started">Not started</mat-option>
+        <mat-option value="in-progress">In progress</mat-option>
+        <mat-option value="complete">Complete</mat-option>
+      </mat-select></mat-form-field>
+  </div>
+  <div class="list" data-list>
+    <div class="group-label">Confederations and FIFA</div>
+    @for (b of bodies(); track b.id) {
+      <button class="country" [class.selected]="b.id === bodyId()" (click)="chooseBody(b.id)"
+              [attr.tabindex]="b.id === bodyId() ? 0 : -1">
+        <span class="name">{{ b.name }}<small>{{ b.competitions }} competitions{{ b.verify ? ' · ' + b.verify + ' to verify' : '' }}</small></span>
+        <span class="chip" [class.good]="b.problems === 0" [class.warn]="b.problems > 0">
+          {{ b.problems === 0 ? 'Complete' : b.problems + ' to fix' }}</span>
+      </button>
+    }
+    <div class="group-label">Countries</div>
+    @for (c of shownCountries(); track c.gameId) {
+      <button class="country" [class.selected]="c.gameId === country()?.gameId" (click)="choose(c)"
+              [attr.tabindex]="c.gameId === country()?.gameId ? 0 : -1">
+        <span class="name">{{ c.name }}<small>{{ c.leagues }} leagues · {{ c.clubs.toLocaleString() }} clubs</small></span>
+        <span class="chip" [class.good]="c.state === 'complete'" [class.warn]="c.state === 'in-progress'">
+          {{ c.state === 'complete' ? 'Complete' : c.state === 'in-progress' ? c.problems + ' to fix' : 'Not started' }}</span>
+      </button>
+    }
+  </div>
+</section>
+
+@if (bodyId(); as id) {
+<app-body-view [id]="id" (saved)="refreshBodies()" />
+} @else {
+<!-- the chosen country: its parts, as an outline -->
+<section class="panel outline">
+  <div class="o-head">
+    <div class="o-name">
+      <h2 class="title">{{ country()?.name }}</h2>
+      @if (structure(); as s) { <small>Season {{ nice(s.season.starts) }} – {{ nice(s.season.ends) }}</small> }
+    </div>
+    @if (dirty()) { <span class="chip warn">Unsaved</span> }
+  </div>
+  @if (structure()) {
+    <div class="o-save">
+      <button matButton (click)="revert()" [disabled]="!dirty()">Revert</button>
+      <button matButton="filled" (click)="save()" [disabled]="!dirty()"><span class="pad-btn x">X</span> Save {{ country()?.name }}</button>
+    </div>
+  }
+
+  @if (structure(); as s) {
+    <nav class="o-list" aria-label="Country parts">
+      <button class="o-item" [class.on]="view() === 'overview'" (click)="showView('overview')">
+        <span>Overview</span>
+        @if (problems().length) { <span class="chip bad">{{ problems().length }}</span> }
+      </button>
+      <button class="o-item" [class.on]="view() === 'pyramid'" (click)="showView('pyramid')"><span>Pyramid</span></button>
+
+      <div class="o-label">Leagues</div>
+      @for (row of pyramid(); track row.level) {
+        @for (card of row.leagues; track card.league.id) {
+          <button class="o-item" [class.on]="view() === 'item' && card.league.id === leagueId()" (click)="openLeague(card.league.id)" [title]="card.detail">
+            <span class="lv">{{ row.level }}</span>
+            <span class="nm">{{ card.league.name }}<small>{{ card.detail }}</small></span>
+            @if (card.problems) { <span class="chip bad">{{ card.problems }}</span> } @else { <span class="n">{{ card.league.clubs }}</span> }
+          </button>
+        }
+      }
+
+      <div class="o-label">Cups</div>
+      @for (card of cupCards(); track card.cup.id) {
+        <button class="o-item" [class.on]="view() === 'item' && card.cup.id === leagueId()" (click)="openLeague(card.cup.id, 0)">
+          <span class="nm">{{ card.cup.name }}<small>{{ card.detail }}</small></span>
+          @if (card.problems) { <span class="chip bad">{{ card.problems }}</span> }
+        </button>
+      } @empty { <p class="muted small">No cups yet.</p> }
+    </nav>
+
+    <div class="actions">
+      <button matButton="tonal" (click)="addLeague(league()?.level)" [title]="league() ? 'A league beside ' + league()!.name : 'A new bottom level'">+ League</button>
+      <button matButton="tonal" (click)="addLeague()">+ Level</button>
+      <button matButton="tonal" (click)="addCup('knockout')">+ Cup</button>
+      <button matButton="tonal" (click)="addCup('single_match')">+ Super cup</button>
+    </div>
+  } @else if (country()) {
+    <p class="muted">No structure yet.</p>
+  }
+</section>
+
+<!-- what the outline points at -->
+<section class="panel editor">
+  @if (structure(); as s) {
+    @if (view() === 'overview') {
+      <app-country-overview [structure]="s" [problems]="problems()" [leaguePreviews]="leaguePreviews()" [playoffPreviews]="playoffPreviews()"
+                            [cupPreviews]="cupPreviews()" [version]="version()" (open)="openLeague($event)" (changed)="changed()" />
+    } @else if (view() === 'pyramid') {
+      <app-pyramid-view [structure]="s" [problemsOf]="problemsByLeague()" [version]="version()" (pick)="openLeague($event)" />
+    } @else if (league(); as l) {
+      <app-league-editor [league]="l" [structure]="s" [sources]="data()!.sources" [catalog]="catalog()!"
+                         [leaguePreviews]="leaguePreviews()" [playoffPreviews]="playoffPreviews()"
+                         [problems]="problemsByLeague()[l.id] ?? 0" [version]="version()" [(tab)]="tab"
+                         (changed)="changed()" (open)="openLeague($event)" (remove)="removeLeague()" />
+    } @else if (cup(); as c) {
+      <app-cup-editor [cup]="c" [structure]="s" [catalog]="catalog()!" [preview]="cupPreviews()[c.id]" [problems]="problemsByLeague()[c.id] ?? 0"
+                      [version]="version()" [(tab)]="tab" (changed)="changed()" (open)="openLeague($event)" (remove)="removeCup()" />
+    } @else {
+      <p class="muted">Choose a league or cup in the outline, or add one.</p>
+    }
+  } @else if (country() && data()) {
+    <div class="start">
+      <h2 class="title">{{ country()!.name }} has no structure yet</h2>
+      <p>A draft makes one league for each league name in the data, ordered by how strong their players are, with the club
+        counts filled in. Levels, parallel leagues, dates and who goes up and down still have to be checked: every league is
+        marked to verify.</p>
+      <p class="muted">{{ country()!.leagues }} leagues, {{ country()!.clubs.toLocaleString() }} clubs in the data</p>
+      <div class="actions">
+        <button matButton="filled" (click)="start(true)">Draft from its leagues</button>
+        <button matButton (click)="start(false)">Start empty</button>
+      </div>
+    </div>
+  }
+</section>
+}

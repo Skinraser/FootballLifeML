@@ -1,0 +1,2775 @@
+{
+ "id": "caf",
+ "name": "CAF",
+ "kind": "confederation",
+ "confederation": "CAF",
+ "reference": "docs/continental/caf.md",
+ "regions": [],
+ "rankings": [
+  {
+   "id": "caf-association",
+   "name": "5-year association ranking",
+   "of": "association",
+   "method": "caf_association",
+   "seasons": 5,
+   "truncate": false,
+   "fixed": "after_finals",
+   "decides": "Next season's places: the top 12 enter two clubs in each competition",
+   "points": {
+    "cl_winner": 6,
+    "cl_runner_up": 5,
+    "cl_semi_final": 4,
+    "cl_quarter_final": 3,
+    "cl_group_third": 2,
+    "cl_group_fourth": 1,
+    "cc_winner": 5,
+    "cc_runner_up": 4,
+    "cc_semi_final": 3,
+    "cc_quarter_final": 2,
+    "cc_group_third": 1,
+    "cc_group_fourth": 0.5
+   },
+   "columns": [
+    {
+     "label": "2021/22 CL",
+     "weight": 1
+    },
+    {
+     "label": "2021/22 CC",
+     "weight": 1
+    },
+    {
+     "label": "2022/23 CL",
+     "weight": 2
+    },
+    {
+     "label": "2022/23 CC",
+     "weight": 2
+    },
+    {
+     "label": "2023/24 CL",
+     "weight": 3
+    },
+    {
+     "label": "2023/24 CC",
+     "weight": 3
+    },
+    {
+     "label": "2024/25 CL",
+     "weight": 4
+    },
+    {
+     "label": "2024/25 CC",
+     "weight": 4
+    },
+    {
+     "label": "2025/26 CL",
+     "weight": 5
+    },
+    {
+     "label": "2025/26 CC",
+     "weight": 5
+    }
+   ],
+   "table": [
+    {
+     "code": "EGY",
+     "values": [
+      7,
+      4,
+      8,
+      2.5,
+      7,
+      7,
+      10,
+      4,
+      6,
+      6
+     ]
+    },
+    {
+     "code": "MAR",
+     "values": [
+      9,
+      5,
+      8,
+      2,
+      2,
+      4,
+      5,
+      5,
+      9,
+      5
+     ]
+    },
+    {
+     "code": "ALG",
+     "values": [
+      7,
+      1,
+      6,
+      5,
+      2,
+      3,
+      5,
+      5,
+      3,
+      8
+     ]
+    },
+    {
+     "code": "RSA",
+     "values": [
+      5,
+      4,
+      4,
+      3,
+      4,
+      1.5,
+      9,
+      3,
+      6,
+      2
+     ]
+    },
+    {
+     "code": "TAN",
+     "values": [
+      0,
+      2,
+      3,
+      4,
+      6,
+      0,
+      2,
+      4,
+      3,
+      1.5
+     ]
+    },
+    {
+     "code": "TUN",
+     "values": [
+      5,
+      1,
+      4,
+      2,
+      6,
+      1,
+      3,
+      0.5,
+      4,
+      0
+     ]
+    },
+    {
+     "code": "ANG",
+     "values": [
+      5,
+      0,
+      2,
+      0,
+      3,
+      1.5,
+      2,
+      2,
+      2,
+      0
+     ]
+    },
+    {
+     "code": "COD",
+     "values": [
+      0,
+      3,
+      1,
+      2,
+      4,
+      0,
+      2,
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "code": "SDN",
+     "values": [
+      3,
+      0,
+      3,
+      0,
+      2,
+      0,
+      3,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "code": "MLI",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      1,
+      0.5,
+      3,
+      1
+     ]
+    },
+    {
+     "code": "CIV",
+     "values": [
+      0,
+      1,
+      0,
+      3,
+      3,
+      0,
+      1,
+      2,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "NGA",
+     "values": [
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "values": [
+      0,
+      5,
+      0,
+      0.5,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CGO",
+     "values": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "code": "ZAM",
+     "values": [
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0.5
+     ]
+    },
+    {
+     "code": "GHA",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GUI",
+     "values": [
+      1,
+      0,
+      2,
+      0,
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BOT",
+     "values": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MTN",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SEN",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "KEN",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "CMR",
+     "values": [
+      0,
+      0.5,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MOZ",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TOG",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "UGA",
+     "values": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SWZ",
+     "values": [
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "NIG",
+     "values": [
+      0,
+      0.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BDI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BEN",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BFA",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CHA",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CPV",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CTA",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "DJI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "EQG",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ERI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ETH",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GAB",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GAM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GNB",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LBR",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LES",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MAD",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MRI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MWI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "NAM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "RWA",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SEY",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SLE",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SOM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SSD",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "STP",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ZIM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": [
+    "how CAF breaks ties between associations",
+    "the associations with no points are listed alphabetically"
+   ]
+  },
+  {
+   "id": "caf-club",
+   "name": "5-year club ranking",
+   "of": "club",
+   "method": "caf_club",
+   "seasons": 5,
+   "truncate": false,
+   "fixed": "after_finals",
+   "decides": "Byes, preliminary pots and group pots",
+   "points": {
+    "cl_winner": 6,
+    "cl_runner_up": 5,
+    "cl_semi_final": 4,
+    "cl_quarter_final": 3,
+    "cl_group_third": 2,
+    "cl_group_fourth": 1,
+    "cc_winner": 5,
+    "cc_runner_up": 4,
+    "cc_semi_final": 3,
+    "cc_quarter_final": 2,
+    "cc_group_third": 1,
+    "cc_group_fourth": 0.5
+   },
+   "columns": [
+    {
+     "label": "2021/22",
+     "weight": 1
+    },
+    {
+     "label": "2022/23",
+     "weight": 2
+    },
+    {
+     "label": "2023/24",
+     "weight": 3
+    },
+    {
+     "label": "2024/25",
+     "weight": 4
+    },
+    {
+     "label": "2025/26",
+     "weight": 5
+    }
+   ],
+   "table": [
+    {
+     "code": "RSA",
+     "name": "Mamelodi Sundowns",
+     "values": [
+      3,
+      4,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Al Ahly",
+     "values": [
+      5,
+      6,
+      6,
+      4,
+      3
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "Espérance de Tunis",
+     "values": [
+      3,
+      4,
+      5,
+      3,
+      4
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "RS Berkane",
+     "values": [
+      5,
+      0,
+      4,
+      5,
+      4
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "USM Alger",
+     "values": [
+      0,
+      5,
+      3,
+      2,
+      5
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Zamalek",
+     "values": [
+      2,
+      2,
+      5,
+      2,
+      4
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Pyramids",
+     "values": [
+      2,
+      2,
+      1,
+      6,
+      3
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "ASFAR Rabat",
+     "values": [
+      0,
+      2,
+      0,
+      3,
+      5
+     ]
+    },
+    {
+     "code": "SDN",
+     "name": "Al-Hilal",
+     "values": [
+      2,
+      2,
+      2,
+      3,
+      3
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "CR Belouizdad",
+     "values": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Simba",
+     "values": [
+      2,
+      3,
+      3,
+      4,
+      1
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Young Africans",
+     "values": [
+      0,
+      4,
+      3,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "Wydad AC",
+     "values": [
+      6,
+      5,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Petro de Luanda",
+     "values": [
+      4,
+      2,
+      3,
+      0,
+      2
+     ]
+    },
+    {
+     "code": "CIV",
+     "name": "ASEC Mimosas",
+     "values": [
+      1,
+      3,
+      3,
+      2,
+      0
+     ]
+    },
+    {
+     "code": "MLI",
+     "name": "Stade Malien",
+     "values": [
+      0,
+      0,
+      2,
+      0.5,
+      3
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "MC Alger",
+     "values": [
+      0,
+      0,
+      0,
+      3,
+      2
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Al-Masry",
+     "values": [
+      2,
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Orlando Pirates",
+     "values": [
+      4,
+      0,
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "TP Mazembe",
+     "values": [
+      3,
+      0.5,
+      4,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "Raja CA",
+     "values": [
+      3,
+      3,
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "code": "MAR",
+     "name": "Olympic Safi",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      3
+     ]
+    },
+    {
+     "code": "NGA",
+     "name": "Rivers United",
+     "values": [
+      0,
+      2,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Stellenbosch",
+     "values": [
+      0,
+      0,
+      0,
+      3,
+      0.5
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "Maniema Union",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "CS Constantine",
+     "values": [
+      0,
+      0,
+      0,
+      3,
+      0
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Sagrada Esperança",
+     "values": [
+      1,
+      0,
+      1,
+      2,
+      0
+     ]
+    },
+    {
+     "code": "CGO",
+     "name": "AS Otôho",
+     "values": [
+      1,
+      0,
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "JS Kabylie",
+     "values": [
+      0,
+      3,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "ZAM",
+     "name": "Power Dynamos",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      2
+     ]
+    },
+    {
+     "code": "MLI",
+     "name": "Djoliba",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    {
+     "code": "GHA",
+     "name": "Dreams FC",
+     "values": [
+      0,
+      0,
+      3,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "Saint-Éloi Lupopo",
+     "values": [
+      0,
+      1,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "EGY",
+     "name": "Future",
+     "values": [
+      0,
+      0.5,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "name": "Abu Salim",
+     "values": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "MTN",
+     "name": "FC Nouadhibou",
+     "values": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Marumo Gallants",
+     "values": [
+      0,
+      3,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Azam",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Kaizer Chiefs",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "TAN",
+     "name": "Singida Black Stars",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "Étoile du Sahel",
+     "values": [
+      2,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GUI",
+     "name": "Horoya",
+     "values": [
+      1,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Bravos do Maquis",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "NGA",
+     "name": "Enyimba",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "SEN",
+     "name": "ASC Jaraaf",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Lunda Sul",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "CIV",
+     "name": "Stade d'Abidjan",
+     "values": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "code": "BOT",
+     "name": "Jwaneng Galaxy",
+     "values": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "US Monastir",
+     "values": [
+      0,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "ES Sétif",
+     "values": [
+      4,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "CGO",
+     "name": "Diables Noirs",
+     "values": [
+      0,
+      1,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "CS Sfaxien",
+     "values": [
+      1,
+      0,
+      0,
+      0.5,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "name": "Al Hilal Benghazi",
+     "values": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TUN",
+     "name": "Club Africain",
+     "values": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GHA",
+     "name": "Medeama",
+     "values": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "Sekhukhune United",
+     "values": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SDN",
+     "name": "Al-Merrikh",
+     "values": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "name": "Al-Ahli Tripoli",
+     "values": [
+      3,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "KEN",
+     "name": "Nairobi United",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "CIV",
+     "name": "San Pédro",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "ZAM",
+     "name": "ZESCO United",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "CMR",
+     "name": "Coton Sport",
+     "values": [
+      0.5,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BOT",
+     "name": "Orapa United",
+     "values": [
+      0,
+      0,
+      0,
+      0.5,
+      0
+     ]
+    },
+    {
+     "code": "MOZ",
+     "name": "Black Bulls",
+     "values": [
+      0,
+      0,
+      0,
+      0.5,
+      0
+     ]
+    },
+    {
+     "code": "MLI",
+     "name": "Real Bamako",
+     "values": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "TOG",
+     "name": "ASKO Kara",
+     "values": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "UGA",
+     "name": "Vipers",
+     "values": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "AS Vita Club",
+     "values": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "name": "Al Ittihad",
+     "values": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "AmaZulu",
+     "values": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ANG",
+     "name": "Académica do Lobito",
+     "values": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GUI",
+     "name": "Académie SOAR",
+     "values": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "RSA",
+     "name": "SuperSport United",
+     "values": [
+      0,
+      0,
+      0.5,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "COD",
+     "name": "DC Motema Pembe",
+     "values": [
+      0,
+      0.5,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LBY",
+     "name": "Al Akhdar",
+     "values": [
+      0,
+      0.5,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ALG",
+     "name": "JS Saoura",
+     "values": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "ZAM",
+     "name": "Zanaco",
+     "values": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "NIG",
+     "name": "USGN",
+     "values": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "SWZ",
+     "name": "Royal Leopards",
+     "values": [
+      0.5,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "competitions": [
+  {
+   "id": "caf-wcq",
+   "name": "FIFA World Cup qualification",
+   "short": "World Cup qualifying",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "caf-wcq-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Every CAF association enters"
+    ]
+   },
+   "stages": [
+    {
+     "id": "caf-wcq-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 54,
+     "groups": 9,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-09-20",
+      "2028-09-24",
+      "2028-09-28",
+      "2028-10-02",
+      "2028-11-14",
+      "2028-11-18",
+      "2029-03-20",
+      "2029-03-24",
+      "2029-06-05",
+      "2029-06-09"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 9,
+       "to": "fifa/wc-gs",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 1,
+       "to": "fifa/wc-ipo",
+       "next": false
+      }
+     ],
+     "notes": [
+      "Played over the international windows of 2028 and 2029"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "Nine groups of six, winners through and the best runner-up to the play-off tournament; the real 2030 format was not published"
+   ]
+  },
+  {
+   "id": "afcon-q",
+   "name": "Africa Cup of Nations qualification",
+   "short": "AFCON qualifying",
+   "kind": "national_team",
+   "edition": "2027",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "afcon-q-gs",
+        "count": 48
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Every CAF association enters; the three co-hosts play their group too"
+    ]
+   },
+   "stages": [
+    {
+     "id": "afcon-q-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 48,
+     "groups": 12,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2026-09-24",
+      "2026-10-02",
+      "2026-11-11",
+      "2026-11-15",
+      "2027-03-24",
+      "2027-03-28"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "afcon-gs",
+       "next": false
+      }
+     ],
+     "notes": [
+      "CAF's own matchday windows: 21 September - 6 October 2026, 9-17 November 2026, 22-30 March 2027"
+     ],
+     "verify": [
+      "In reality Kenya, Uganda and Tanzania are already qualified as co-hosts, so only one other team comes through each of their groups; here all twelve groups send their top two"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "afcon",
+   "name": "Africa Cup of Nations",
+   "short": "AFCON",
+   "kind": "national_team",
+   "edition": "2027",
+   "entry": {
+    "rows": [],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "The whole field comes through qualifying (afcon-q)",
+     "Co-hosts: Kenya, Uganda and Tanzania"
+    ]
+   },
+   "stages": [
+    {
+     "id": "afcon-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 24,
+     "groups": 6,
+     "meetings": 1,
+     "pots": 4,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2027-06-19",
+      "2027-06-23",
+      "2027-06-27"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "afcon-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "best": 4,
+       "to": "afcon-r16",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "afcon-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "advance": 8,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-07-01"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "afcon-qf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "afcon-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-07-06"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "afcon-sf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "afcon-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-07-10"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "afcon-f",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "afcon-f",
+     "name": "Final",
+     "kind": "knockout",
+     "clubs": 2,
+     "advance": 1,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-07-17"
+     ],
+     "out": [],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "The opening match is 19 June and the final 17 July 2027 (CAF); the match days in between are spread over the tournament, not taken from a published schedule"
+   ]
+  },
+  {
+   "id": "cl",
+   "name": "CAF Champions League",
+   "short": "CL",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "ranking": "caf-association",
+    "rows": [
+     {
+      "ranks": [
+       1,
+       12
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "cl-r1",
+        "count": 1
+       },
+       {
+        "slot": "N2",
+        "stage": "cl-r1",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       54
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CH",
+        "stage": "cl-r1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "cl",
+      "place": "winner",
+      "stage": "cl-r1",
+      "by_region": false,
+      "adds": false,
+      "note": "Enters automatically, but its association still has at most 2 clubs; with 1 place only the holder enters"
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "If the champion or runner-up can't enter, the next league club may take the place"
+    ]
+   },
+   "stages": [
+    {
+     "id": "cl-r1",
+     "name": "First preliminary round",
+     "kind": "knockout",
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "regional",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cl-r2",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-04",
+      "2026-09-11"
+     ],
+     "notes": [
+      "The best-ranked clubs (club ranking) skip to the second round: 64 minus the entrants",
+      "Drawn by geography; an unranked club meeting a ranked one is at home first"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cl-r2",
+     "name": "Second preliminary round",
+     "kind": "knockout",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "regional",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cl-gs",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-10-16",
+      "2026-10-23"
+     ],
+     "notes": [
+      "Drawn together with the first round, as a bracket; clubs with a bye host the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cl-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 4,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_away_goals",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "away_goals_for",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "max_two_per_association"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "cl-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-11-27",
+      "2026-12-04",
+      "2026-12-18",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22"
+     ],
+     "notes": [
+      "Pots by club ranking; with only two clubs tied, head-to-head away goals come before re-applying"
+     ],
+     "verify": [
+      "how CAF limits clubs of one association in a group now (at most 2 in the 2019 rules)"
+     ]
+    },
+    {
+     "id": "cl-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_group_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cl-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-02-26",
+      "2027-03-05"
+     ],
+     "notes": [
+      "Group winners against runners-up, who are at home first; clubs of one association can meet"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cl-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "open",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cl-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-09",
+      "2027-04-16"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cl-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [],
+     "notes": [],
+     "verify": [
+      "the dates (9–31 May 2027)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "cc",
+   "name": "CAF Confederation Cup",
+   "short": "CC",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "ranking": "caf-association",
+    "rows": [
+     {
+      "ranks": [
+       1,
+       12
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "cc-r1",
+        "count": 1
+       },
+       {
+        "slot": "N3",
+        "stage": "cc-r1",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       54
+      ],
+      "members": [],
+      "places": [
+       {
+        "slot": "CW",
+        "stage": "cc-r1",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "cc",
+      "place": "winner",
+      "stage": "cc-r1",
+      "by_region": false,
+      "adds": false,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "A cup winner already in the CL passes its place to the next best league club (in practice; the rules say the cup runner-up)"
+    ]
+   },
+   "stages": [
+    {
+     "id": "cc-r1",
+     "name": "First preliminary round",
+     "kind": "knockout",
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "regional",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cc-r2",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-09-04",
+      "2026-09-11"
+     ],
+     "notes": [
+      "The best-ranked clubs (club ranking) skip to the second round: 64 minus the entrants",
+      "Drawn by geography; an unranked club meeting a ranked one is at home first"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cc-r2",
+     "name": "Second preliminary round",
+     "kind": "knockout",
+     "clubs": 32,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "regional",
+     "draw_rules": [
+      "same_association_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cc-gs",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-10-16",
+      "2026-10-23"
+     ],
+     "notes": [
+      "Drawn together with the first round, as a bracket; clubs with a bye host the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cc-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 4,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_away_goals",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "away_goals_for",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "max_two_per_association"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "cc-qf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2026-11-27",
+      "2026-12-04",
+      "2026-12-18",
+      "2027-01-08",
+      "2027-01-15",
+      "2027-01-22"
+     ],
+     "notes": [
+      "Pots by club ranking; with only two clubs tied, head-to-head away goals come before re-applying"
+     ],
+     "verify": [
+      "how CAF limits clubs of one association in a group now (at most 2 in the 2019 rules)"
+     ]
+    },
+    {
+     "id": "cc-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_group_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cc-sf",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-02-26",
+      "2027-03-05"
+     ],
+     "notes": [
+      "Group winners against runners-up, who are at home first; clubs of one association can meet"
+     ],
+     "verify": []
+    },
+    {
+     "id": "cc-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "open",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "cc-final",
+       "next": false
+      }
+     ],
+     "dates": [
+      "2027-04-09",
+      "2027-04-16"
+     ],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "cc-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": true,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [],
+     "notes": [],
+     "verify": [
+      "the dates (9–31 May 2027)"
+     ]
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "csc",
+   "name": "CAF Super Cup",
+   "short": "Super Cup",
+   "kind": "super_cup",
+   "edition": "2026",
+   "entry": {
+    "rows": [],
+    "holders": [
+     {
+      "of": "cl",
+      "place": "winner",
+      "stage": "csc-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     },
+     {
+      "of": "cc",
+      "place": "winner",
+      "stage": "csc-final",
+      "by_region": false,
+      "adds": true,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": []
+   },
+   "stages": [
+    {
+     "id": "csc-final",
+     "name": "Super Cup",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2026-11-08"
+     ],
+     "venue": "Loftus Versfeld, Pretoria",
+     "notes": [
+      "In the CL winner's capital unless CAF picks another venue; 90 minutes, then penalties"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the regulations are the 2019 text: finals have been two legs since 2022/23 and the CL→CC play-off was scrapped in 2023/24",
+  "away goals are under review (May 2026)"
+ ]
+}

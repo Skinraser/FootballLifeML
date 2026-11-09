@@ -1,0 +1,250 @@
+{
+  "country": 92,
+  "name": "Tunisia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate (FTF normally runs a summer window through September and a winter one in January)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "tun-1",
+      "name": "Ligue Professionnelle 1",
+      "source": [
+        "Ligue Professionnelle 1"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-12",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "tun-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "2025/26 was played as a single table of 16 with three relegated; cut to two here so that the two Ligue 2 group winners coming up balance the clubs going down",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tun-2a",
+      "name": "Ligue Professionnelle 2 - Group A",
+      "source": [
+        "Ligue Professionnelle 2 - Group A"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-19",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "tun-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Ligue 2 is two groups of 14; each group winner goes up",
+        "the third tier (Ligue 3) is not in the data, so nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "tun-2b",
+      "name": "Ligue Professionnelle 2 - Group B",
+      "source": [
+        "Ligue Professionnelle 2 - Group B"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-19",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "tun-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "each group winner goes up",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "tun-cup",
+      "name": "Tunisian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-12-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "tun-2a",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "tun-2b",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "tun-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "round dates are approximate; the amateur rounds that really open the cup are not in the data, so the early rounds have byes"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Tunisian Super Cup",
+      "reason": "not played in most recent seasons; left out rather than invented"
+    }
+  ]
+}

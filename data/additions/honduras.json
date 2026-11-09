@@ -1,0 +1,5031 @@
+{
+  "country": 121,
+  "name": "Honduras",
+  "researched": "2026-10-27",
+  "notes": [
+    "Liga Nacional 2026-27 (Apertura 2026): 12 clubs. The size went from 11 (2025-26: 10 plus Choloma added before the season) to 12 by the clubs' unanimous decision at the LIII Asamblea Ordinaria on 19 June 2026, which also picked Atlético Independiente (Siguatepeque) as the invited club, so 12 is an officially agreed format change. Checked against soccer365.ru (competition 598), es.wikipedia Torneo Apertura 2026 (Honduras) and ESPN's hon.1 team list.",
+    "Liga Nacional moves: CD Victoria La Ceiba relegated (10th) to the Liga de Ascenso; Estrella Roja (Danlí; the database's Estrella Roja Araulí) promoted; Atlético Independiente invited. Both incoming clubs come from the database's Liga de Ascenso by db_id. Genesis Policía Nacional is Génesis PN (Comayagua/La Paz).",
+    "Estrella Roja top-up from ESPN's Apertura 2026 registration list (players the database already has at the club left out). Positions there are only GK/DF/MF/FW: defenders CB, midfielders CMF, forwards CF as placeholders; one unlisted position (Selvin Licona) CMF. Long registered names shortened to first name + first surname. Approximate birth year 1998 (squad's typical year) for: Selvin Licona, Víctor Moreira, José Paz, Leo Juárez, Edgar Sabillón, Franklin Murillo, Jimmy López Chimilio, Elian Amador, Micher Antúnez, Cristhian Sierra, Joseph Yahir Padilla, Brayan Rosales, Raúl Benítez, José Gutiérrez, Éder Méndez, Arnol Ávila, Óscar Rosales, Jarry Esteban Duarte, Edilson Gómez, Bryan Rosales, Dagoberto Durón, Leonel Valladares. Nationality Honduras assumed where ESPN gives none, except Nahuel Luna (Argentina, as in the database), Raúl Benítez (Argentina, ESPN) and Didier Viveros (left empty). Jared Velásquez is taken to be the database's Jared Velázquez (2003-02-17, now at CD Hondupino) and given that date so he is moved.",
+    "Liga de Ascenso 2026-27: 34 clubs in three regional groups (A 12, B 11, C 11), from es.wikipedia's 2026-27 participant list; all 16 octavos qualifiers named by Deportes TVC (24 Oct 2026) are in it. The infobox there still says 36 and 'three groups of twelve' (older text). This level has no fixed size: 2024-25 had about 30-35 clubs in four zones, 2025-26 about 36 in six groups, 2026-27 34 in three groups, so real_clubs is this season's real count and there is no fill-in.",
+    "Liga de Ascenso clubs leaving: Atlético Independiente and Estrella Roja Araulí to the Liga Nacional; CD Atlético Junior relegated to the Liga Mayor (La Prensa, March 2026); CD Real Juventud (Santa Bárbara) presumably the 'CD Real (Santa Bárbara)' relegated in the same list; CD San Juan Huracán, FC Leones HT6, Olimpia Occidental and Oro Verde FC are not in any 2026-27 group (relegated at the end of 2025-26 or category sold; the exact reason could not be confirmed). Palestino FC took over Atlético Esperanzano's category. CD Victoria comes down from the Liga Nacional.",
+    "Honduras Lower Leagues was deleted from the database by the user, so it has no entry.",
+    "NOT DONE: squads for the 18 new Liga de Ascenso clubs (San Rafael, Real Tegus, AFFI Academia, CD FAS San Lorenzo, CD Cedeño, Eagles Sport, INFOP, CD Brasilia, Pumas FC, Palestino FC, Cruz Azul Opoa, Espartano FC, Juventud Yoreña, CD Suyapa, Santa Rosa FC, Municipal San Esteban, Roma FC, Estrella FC) — no published squad lists were found (no ESPN/FotMob/soccer365 coverage of the second level, Wikipedia club pages only have 2010s squads); they are listed with empty squads. Also not done: squad top-ups for the Ascenso clubs under 16 players (Arsenal SAO 4, Boca Juniors de Tocoa 4, Gimnástico 4, Hondupino 11, Parrillas One 14, Pirata 3, Social Sol 3, Cuervos 1, Deportes Savio 6, Juventus de Roatán 2, Meluca 7, Tela 1).",
+    "2026-10-27: at the user's request, 528 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Liga Nacional de Honduras",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/598/",
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_(Honduras)",
+        "https://www.tunota.com/deportes/liga-nacional-confirma-torneo-de-12-equipos-para-la-temporada-2026-2027-2026-06-19",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/hon.1/teams"
+      ],
+      "line_up": [
+        {
+          "club": "CD Choloma",
+          "db_id": 10935
+        },
+        {
+          "club": "CD Marathón",
+          "db_id": 10656
+        },
+        {
+          "club": "CD Olimpia Tegucigalpa",
+          "db_id": 10334
+        },
+        {
+          "club": "CD Real España",
+          "db_id": 10337
+        },
+        {
+          "club": "FC Motagua",
+          "db_id": 10657
+        },
+        {
+          "club": "Genesis Policía Nacional",
+          "db_id": 10540
+        },
+        {
+          "club": "Juticalpa FC",
+          "db_id": 10928
+        },
+        {
+          "club": "Lobos UPNFM FC",
+          "db_id": 10941
+        },
+        {
+          "club": "Olancho FC",
+          "db_id": 10944
+        },
+        {
+          "club": "Platense FC",
+          "db_id": 10658
+        },
+        {
+          "club": "Estrella Roja Araulí",
+          "db_id": 10948,
+          "from": "Liga de Ascenso de Honduras (promoted 2025-26)"
+        },
+        {
+          "club": "Atlético Independiente",
+          "db_id": 10904,
+          "from": "Liga de Ascenso de Honduras (invited by the league, June 2026)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "CD Victoria La Ceiba",
+          "db_id": 10659,
+          "to_league": "Liga de Ascenso de Honduras",
+          "why": "relegated (10th in 2025-26)"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Estrella Roja Araulí",
+          "sources": [
+            "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+          ],
+          "players": [
+            {
+              "name": "Selvin Licona",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Víctor Moreira",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "José Paz",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Leo Juárez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Edgar Sabillón",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Franklin Murillo",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Jimmy López Chimilio",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Elian Amador",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Frelys López",
+              "birth_date": "1995-03-01",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Micher Antúnez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Jared Velázquez",
+              "birth_date": "2003-02-17",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Cristhian Sierra",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Joseph Yahir Padilla",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Brayan Rosales",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Didier Viveros",
+              "birth_date": "1994-05-12",
+              "nationality": "",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Nahuel Luna",
+              "birth_date": "1996-02-14",
+              "nationality": "Argentina",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Cristian Calix",
+              "birth_date": "1999-09-09",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ],
+              "height": 165
+            },
+            {
+              "name": "Raúl Benítez",
+              "birth_date": "1998",
+              "nationality": "Argentina",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Maikel García",
+              "birth_date": "1999-04-11",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "José Gutiérrez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Éder Méndez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Arnol Ávila",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Óscar Rosales",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Jarry Esteban Duarte",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Edilson Gómez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Bryan Rosales",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Dagoberto Durón",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            },
+            {
+              "name": "Leonel Valladares",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "sources": [
+                "https://www.espn.com/soccer/team/squad/_/id/132449/league/HON.1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "league": "Liga de Ascenso de Honduras",
+      "level": 2,
+      "real_clubs": 34,
+      "sources": [
+        "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras",
+        "https://www.deportestvc.com/liga-nacional/octavos-final-liga-ascenso-honduras-apertura-2026-victoria-vida-2026-10-24",
+        "https://www.laprensa.hn/deportes/liga-ascenso-honduras-definidos-cruces-octavos-final-descendidos-JA29924278"
+      ],
+      "line_up": [
+        {
+          "club": "CD Hondupino",
+          "db_id": 10541
+        },
+        {
+          "club": "CD Gimnástico",
+          "db_id": 10947
+        },
+        {
+          "club": "Arsenal SAO",
+          "db_id": 10435
+        },
+        {
+          "club": "Meluca Campamento FC",
+          "db_id": 10469
+        },
+        {
+          "club": "CD Pirata",
+          "db_id": 10500
+        },
+        {
+          "club": "CD Honduras Progreso",
+          "db_id": 10940
+        },
+        {
+          "club": "Deportes Savio FC",
+          "db_id": 10723
+        },
+        {
+          "club": "CD Parrillas One",
+          "db_id": 10937
+        },
+        {
+          "club": "Cuervos FC",
+          "db_id": 10538
+        },
+        {
+          "club": "CD Victoria La Ceiba",
+          "db_id": 10659,
+          "from": "Liga Nacional de Honduras (relegated 2025-26)"
+        },
+        {
+          "club": "CDS Vida",
+          "db_id": 10660
+        },
+        {
+          "club": "Real Sociedad Tocoa",
+          "db_id": 10907
+        },
+        {
+          "club": "CA Boca Juniors de Tocoa",
+          "db_id": 10946
+        },
+        {
+          "club": "FC Juventus de Roatán",
+          "db_id": 10536
+        },
+        {
+          "club": "CD Social Sol",
+          "db_id": 10925
+        },
+        {
+          "club": "Tela FC",
+          "db_id": 10945
+        },
+        {
+          "club": "San Rafael",
+          "db_id": null,
+          "from": "group A, El Pedernal (not in the database)"
+        },
+        {
+          "club": "Real Tegus",
+          "db_id": null,
+          "from": "group A, Tegucigalpa (not in the database)"
+        },
+        {
+          "club": "AFFI Academia",
+          "db_id": null,
+          "from": "group A, Choluteca (not in the database)"
+        },
+        {
+          "club": "CD FAS San Lorenzo",
+          "db_id": null,
+          "from": "group A, San Lorenzo (not in the database)"
+        },
+        {
+          "club": "CD Cedeño",
+          "db_id": null,
+          "from": "group A, Marcovia (not in the database)"
+        },
+        {
+          "club": "Eagles Sport",
+          "db_id": null,
+          "from": "group A, Taulabé (not in the database)"
+        },
+        {
+          "club": "INFOP",
+          "db_id": null,
+          "from": "group A, Tegucigalpa (not in the database)"
+        },
+        {
+          "club": "CD Brasilia",
+          "db_id": null,
+          "from": "group B, Río Lindo (not in the database)"
+        },
+        {
+          "club": "Pumas FC",
+          "db_id": null,
+          "from": "group B, Las Vegas (not in the database)"
+        },
+        {
+          "club": "Palestino FC",
+          "db_id": null,
+          "from": "group B, Choloma (not in the database)"
+        },
+        {
+          "club": "Cruz Azul Opoa",
+          "db_id": null,
+          "from": "group B, San Juan de Opoa (not in the database)"
+        },
+        {
+          "club": "Espartano FC",
+          "db_id": null,
+          "from": "group B, San José de Colinas (not in the database)"
+        },
+        {
+          "club": "Juventud Yoreña",
+          "db_id": null,
+          "from": "group B, Yoro (not in the database)"
+        },
+        {
+          "club": "CD Suyapa",
+          "db_id": null,
+          "from": "group B, Villanueva (not in the database)"
+        },
+        {
+          "club": "Santa Rosa FC",
+          "db_id": null,
+          "from": "group C, La Masica (not in the database)"
+        },
+        {
+          "club": "Municipal San Esteban",
+          "db_id": null,
+          "from": "group C, San Esteban (not in the database)"
+        },
+        {
+          "club": "Roma FC",
+          "db_id": null,
+          "from": "group C, Sonaguera (not in the database)"
+        },
+        {
+          "club": "Estrella FC",
+          "db_id": null,
+          "from": "group C, José Santos Guardiola (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Atlético Independiente",
+          "db_id": 10904,
+          "to_league": "Liga Nacional de Honduras",
+          "why": "invited to the expanded Liga Nacional"
+        },
+        {
+          "club": "Estrella Roja Araulí",
+          "db_id": 10948,
+          "to_league": "Liga Nacional de Honduras",
+          "why": "promoted"
+        },
+        {
+          "club": "CD Atlético Junior",
+          "db_id": 10927,
+          "to_league": null,
+          "why": "relegated to the Liga Mayor (not in the database)"
+        },
+        {
+          "club": "CD Real Juventud",
+          "db_id": 10921,
+          "to_league": null,
+          "why": "relegated to the Liga Mayor (listed as CD Real, Santa Bárbara)"
+        },
+        {
+          "club": "CD San Juan Huracán",
+          "db_id": 10499,
+          "to_league": null,
+          "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
+        },
+        {
+          "club": "FC Leones HT6",
+          "db_id": 10958,
+          "to_league": null,
+          "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
+        },
+        {
+          "club": "Olimpia Occidental",
+          "db_id": 10537,
+          "to_league": null,
+          "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
+        },
+        {
+          "club": "Oro Verde FC",
+          "db_id": 10467,
+          "to_league": null,
+          "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "San Rafael",
+          "short_name": "San Rafael",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Dereck Maldonado",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aarón Canales",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Bodden",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erick Obando",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yeer García",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduard Álvarez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Franklin León",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hendrick Güity",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alder Flores",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Francisco Rodriguez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arnol Maldonado",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Romero",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeferson Martinez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zohet Alvarado",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Deyron Bardales",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Shalton Fúnez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erick Bodden",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Isaac Canales",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diego Corrales",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jordi Padilla",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Júnior Urmeneta",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Danny Padilla",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Real Tegus",
+          "short_name": "Real Tegus",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Abner Paredes",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Quioto",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nixon Arzú",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Danny Altamirano",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andric Vásquez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Milton Nuñez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abner Garcia",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lin Crisanto",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erling Acosta",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rolly Flores",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ever Franco",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jhony Rodriguez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rollin Bermúdez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Oseguera",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ever Sánchez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Izaguirre",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Horacio Nuñez",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julián Castro",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pedro Güiti",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ángel Facussé",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maynor Sánches",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michaell Róchez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "AFFI Academia",
+          "short_name": "AFFI Academia",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Angel Paguada",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marel Núñez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Clinton Rocha",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristopher Rubi",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Allan Cáceres",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson Hernández",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Palacios",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mikel Romero",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ricardo Róchez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kilmar Palma",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Leonardo Arriaga",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diego Zavala",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emilio López",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jack Ramírez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Leonel Urmeneta",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Danilo Urbina",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diego Perelló",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin Velasquez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Daylor Alvarado",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Clayvin Castellanos",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Colón",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wálter Chavez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CD FAS San Lorenzo",
+          "short_name": "CD FAS San Lorenzo",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Edgar Bernárdez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michael Bengoche",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Canelas",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Clinton Ramírez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Caleb Leverón",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Bennett",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Matute",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elian Bonilla",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristopher Zapata",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Constantino Garcia",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Harrison Moya",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Pike",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristofer Moya",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Isaac López",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Card",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elias Murillo",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Selvin Roque",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aaron Sánchez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Douglas Romero",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saúl Flores",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rossel Valladares",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jerry Muñoz",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CD Cedeño",
+          "short_name": "CD Cedeño",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Randy Fernández",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Óscar Canales",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Érick Bernárdez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edrick Félix",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mike Guevara",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erling Garrido",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Bueso",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Martinez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kilmar Crisanto",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristian Ruíz",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Ramos",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kemsie Róchez",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Noé Solórzano",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristopher Caminos",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yostin Argueta",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeffry Turcios",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Fiallos",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maverick Gutiérrez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristopher Velásquez",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ariel Mejía",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Johny Betanco",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wenderley Martínez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Eagles Sport",
+          "short_name": "Eagles Sport",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Michaell Caminos",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arnold Batiz",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Fuentes",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nelson Martínez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Orbin Lobo",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Ramírez",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Danny Fonseca",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eliud Miranda",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jonathan Vargas",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Antony Rivera",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Santos Banegas",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Érick Arriola",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aaron Vega",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roger Paz",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julián Rocha",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Cálix",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denis Rodríguez",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Martínez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Vega",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anthony Sabillón",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maynor Guillen",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aldo Flores",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "INFOP",
+          "short_name": "INFOP",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Didier Oliva",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Caminos",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amilcar Santos",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mario Centeno",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristian Salinas",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Justin Paguada",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anthony Rodriguez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juanes Martínez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yervis Maldonado",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maycol Delgado",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Benavidez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Centeno",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Gaboriell",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Roque",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Orlando Crisanto",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeferson Moncada",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yosimar Pineda",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Johnny Mejía",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jared Toro",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elder Ciru",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oslin Acosta",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josué Barrios",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CD Brasilia",
+          "short_name": "CD Brasilia",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Carlos Cabrera",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maylor Vargas",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Deifer Solórzano",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abner Canales",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Velásquez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Foslyn Galo",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Giancarlos Palma",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jhen Romero",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Clayvin Cabrera",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Román Zepeda",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Garcia",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Selvin Alvarez",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pedro Alvarado",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Walter Reyes",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Aguilera",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alenis Ordoñez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Turcios",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rosendo Vazquez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ferdinand Mejia",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Delgado",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dabirson Mendoza",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jarol Valentín",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Pumas FC",
+          "short_name": "Pumas FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Michael Chirinos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yeison Navarro",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Milton Villanueva",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Batiz",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brion Lucas",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Delson Castro",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gerson Vásquez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jarvin Vazquez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abner Lacayo",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Víctor Aguilar",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angelo Tatun",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Canales",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Axell Hernández",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roberto Bengtson",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aldo Ramírez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gerson Caminos",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Grandez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Russel Róchez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kelvin Contreras",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jacell Murillo",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Rochez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Araúz",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Palestino FC",
+          "short_name": "Palestino FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Dixon Palacios",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erick Wood",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Miguel Garcia",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dixon Arriola",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ramón Ciru",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angelo Palacios",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jorge Suazo",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Medardo Manzanares",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alfredo Mejía",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Patrick Martínez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alexy Barrios",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kilmar Fúnez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "André López",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wisdom Gotay",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Darwin Zavala",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josman Ávila",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mathias Núñez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Sauceda",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Ciru",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jordin Flores",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Giancarlos Rodas",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jairo Maldonado",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Cruz Azul Opoa",
+          "short_name": "Cruz Azul Opoa",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Eliaquim Bernárdez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Héctor Cruz",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yunny Salas",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Sánchez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abner Decas",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Argueta",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jarvin Canelas",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maynor Hernández",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Selvin Aguilera",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin Rivas",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yexon Arriola",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osman Velasquez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kolton Meléndez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Moncada",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jonathan Muñoz",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juanes Bonilla",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristopher Garcia",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wesly Jhonson",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Oliva",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Avner Róchez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Clinton Hernández",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Garcia",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Espartano FC",
+          "short_name": "Espartano FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Rossel Casildo",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wálter Bonilla",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mikel Batrez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marcelo Antúnez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sebastián Facussé",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pedro Monico",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Aguilar",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jairo Contreras",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gabriel Zapata",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Allan Turcios",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Azael Fernández",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Calix",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Javier Carranza",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Najar",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Odual Kelly",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Crisanto",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pedro Maldonado",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diondre Maldonado",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jorge Cabrera",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Crisanto",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Espinal",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jhow Delgado",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Juventud Yoreña",
+          "short_name": "Juventud Yoreña",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Brayan Elvir",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Castillo",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Félix Zelaya",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Canales",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alex Oseguera",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mikel López",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zohet Gónzalez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin Diego",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aldo Alvarez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin González",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rodolfo Mejía",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maverick Velázquez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Centeno",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emerson Ramírez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Willsy Mayorquín",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Muñoz",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alan Villafranca",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeancarlo Barahona",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Garcia",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ángel Santos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Enne Osorio",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ángel Peña",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "CD Suyapa",
+          "short_name": "CD Suyapa",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Lesther Kelly",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Oyuela",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Cubas",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Casildo",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maynor Róchez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alexander Avila",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kenrick Gutiérrez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaylor Ávila",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Leonel Salgado",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Riky Tejada",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ted Ortiz",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Odual Canales",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaime Maradiaga",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alexander Antúnez",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Darwin Paguada",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Medardo Fonseca",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Keny Palma",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Devron Oliva",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Norberto Sánchez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaime Lanza",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jack Bengoche",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roy Rubi",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Santa Rosa FC",
+          "short_name": "Santa Rosa FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Cholby Núñez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kilmar Ramos",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Junior Bodden",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brandon Arriaga",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Richard Matute",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Oseguera",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Axel Flores",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alex Elvir",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rubilio Ramos",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Andric Lanza",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jairo Zepeda",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Johann Dixon",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Klifox Timoteo",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Santos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cristofer Díaz",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maycol Roque",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osman Toro",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ricardo Hernandez",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Arriaga",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jafeht Rodríguez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Cruz",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eddie Chávez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Municipal San Esteban",
+          "short_name": "Municipal San Esteban",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Nelson López",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Axell Flores",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kolton Ventura",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dayron Navas",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeffri Vargas",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Anariba",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mike Núñez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Derick Euceda",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Patrick Woods",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erlin Hernández",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Sánchez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Óscar Núñez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josué Velasquez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sandro González",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edgar Martinez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Vaquedano",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Norlan Santos",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jefry López",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Klifox Argueta",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jerry Gutiérrez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kemsie Arzú",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wisdom Suazo",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Roma FC",
+          "short_name": "Roma FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Jorge Urbina",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Franco Garcia",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Christian Zepeda",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Ardon",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Milton Ramírez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduardo Contreras",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arlis Garcia",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juanes Rivas",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jairo Velasquez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Danny Velásquez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Contreras",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roy Herrera",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Arnaldo Dominguez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ted Pineda",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Gómez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Rodriguez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dereck Turcios",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Germán Álvarez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeancarlo Meléndez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mikel Guerra",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Víctor Güity",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Najar",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Estrella FC",
+          "short_name": "Estrella FC",
+          "sources": [
+            "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
+          ],
+          "players": [
+            {
+              "name": "Wilson López",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denil Acosta",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yosimar Castellanos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Micher Orellana",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Ávila",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anthony Torres",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ángel Montero",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josue Tilguath",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin David",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Francisco Lobo",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Daylor Moncada",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Leonel Canales",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Miranda",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Everson Benavidez",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin Fernández",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Juarez",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ricardo Zúñiga",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pavel Osorto",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diego Zelaya",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Norman Valladares",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Allans León",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yethson Moya",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "CD Hondupino",
+          "sources": [],
+          "players": [
+            {
+              "name": "Alex Flores",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gustavo Chirinos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maverick Enamorado",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maikel Arana",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alex Card",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CD Gimnástico",
+          "sources": [],
+          "players": [
+            {
+              "name": "Alberth Morales",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Junior Palacios",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Diondre Ayala",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Reuben Reyes",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abner Sacaza",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lesther Chirinos",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jhen Forbes",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Solano",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Antony Orellana",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kenneth Bernárdez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yustin Quaye",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Norlan Figueroa",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Arsenal SAO",
+          "sources": [],
+          "players": [
+            {
+              "name": "Santos Solano",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Émerson Díaz",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elmer Smith",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maycol Vega",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Darío Funez",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Francisco Ardon",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brandon Flores",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Canales",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "César Cabrera",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Desther Hernández",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rosendo Colón",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Gaboriell",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Meluca Campamento FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Stedman Estrada",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Antúnez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilker Tejeda",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moises Martinez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osmar Reyes",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ángel Paredes",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "George Ortiz",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marco Sauceda",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oscar Quiróz",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CD Pirata",
+          "sources": [],
+          "players": [
+            {
+              "name": "Alex Elis",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denis Méndez",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Orlando Gómez",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Josué Chávez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alberth Rivas",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Reiniery Lalín",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kolton Castillo",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Euceda",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Héctor Rosales",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jafer Garcia",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roy Santos",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pablo Zúniga",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "César Pinto",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Deportes Savio FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Edrick Sánchez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jonathan Barahona",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yasser Maradiaga",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Zúniga",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Zúñiga",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Espinoza",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marlon Argueta",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Derek Castellanos",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduardo Forbes",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rigoberto Johnson",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CD Parrillas One",
+          "sources": [],
+          "players": [
+            {
+              "name": "Ofir Moncada",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yostin Moreira",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Cuervos FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Héctor Ávila",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marco Estrada",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angel Cortéz",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Sanchez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dester Róchez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amilcar Rivas",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kenneth Rivas",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "César Crisanto",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Diego",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jeferson Zelaya",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Sáenz",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dixón Torres",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Ávila",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Haroy Vásquez",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gerson Mejía",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CA Boca Juniors de Tocoa",
+          "sources": [],
+          "players": [
+            {
+              "name": "Deifer Perez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Milton Peña",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jerrick Martínez",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Pinto",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Matute",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moisés Padilla",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Henry Arriaga",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Pablo Oliva",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Carlos Garrido",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "César Bardales",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nayrobi Crisanto",
+              "birth_date": "1993",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kelly Gonzalez",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "FC Juventus de Roatán",
+          "sources": [],
+          "players": [
+            {
+              "name": "Nelson Ramos",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maylor Cabrera",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Delgado",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elí Oyuela",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alexy Velásquez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Darixon Lalín",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Murillo",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Celio Solórzano",
+              "birth_date": "2003",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yasser Flores",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilson Sáenz",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Anthony Mejia",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Raul Cacho",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin Gómez",
+              "birth_date": "1997",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joshua Cabrera",
+              "birth_date": "1999",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "CD Social Sol",
+          "sources": [],
+          "players": [
+            {
+              "name": "Gregory Rodríguez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Denis Galo",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elkin Pereira",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jason Orellana",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wilker Rodríguez",
+              "birth_date": "2002",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Félix Alvarenga",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Johnny Palma",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "George Bernardez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yeison Díaz",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erling Mencia",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Erling Medina",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aldo Santos",
+              "birth_date": "1996",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gianfranco Bernárdez",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Tela FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Jaime Monico",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Melquisedec Portillo",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jordin Vargas",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Cesar Ortiz",
+              "birth_date": "1994",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Albert Velásquez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yemerson Álvarez",
+              "birth_date": "1995",
+              "nationality": "Honduras",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Justin Cavachuela",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moisés Palacios",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osmar Velasquez",
+              "birth_date": "1998",
+              "nationality": "Honduras",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wálter Turcios",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Haroy Oseguera",
+              "birth_date": "2004",
+              "nationality": "Honduras",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Georgie Grant",
+              "birth_date": "2005",
+              "nationality": "Honduras",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sergio Barahona",
+              "birth_date": "2000",
+              "nationality": "Honduras",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jerry Reyes",
+              "birth_date": "2006",
+              "nationality": "Honduras",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Figueroa",
+              "birth_date": "2001",
+              "nationality": "Honduras",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "country": 311,
+  "name": "Kosovo",
+  "researched": "2026-10-27",
+  "notes": [
+    "Kosovan Superleague: 10 clubs (10 in every season since 2021-22, when it was reduced from 12). 2026-27 line-up per Wikipedia and soccer365 (started 14/15 Aug 2026): identical to the database's 10 clubs (Vushtrria and Feronikeli promoted; Ferizaj and Prishtina e Re relegated, both not in the database). Every club has 30+ players. No change.",
+    "The Kosovo First League is not a league of this database; the earlier file's entry for it was dropped."
+  ],
+  "leagues": [
+    {
+      "league": "Kosovan Superleague",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Football_Superleague_of_Kosovo",
+        "https://soccer365.ru/competitions/1041/",
+        "https://rsssf.org/tablesk/kosovo2026.html"
+      ],
+      "line_up": [
+        {
+          "club": "FC Ballkani",
+          "db_id": 6811
+        },
+        {
+          "club": "FC Drenica",
+          "db_id": 3377
+        },
+        {
+          "club": "FC Drita Gjilan",
+          "db_id": 6813
+        },
+        {
+          "club": "FC Feronikeli 74",
+          "db_id": 7490,
+          "from": "Kosovo First League (promoted 2025-26; not in the database)"
+        },
+        {
+          "club": "FC Malisheva",
+          "db_id": 3658
+        },
+        {
+          "club": "FC Prishtina",
+          "db_id": 6814
+        },
+        {
+          "club": "FC Vushtrria",
+          "db_id": 7494,
+          "from": "Kosovo First League (promoted 2025-26; not in the database)"
+        },
+        {
+          "club": "KF Dukagjini Klinë",
+          "db_id": 3378
+        },
+        {
+          "club": "KF Llapi Podujevë",
+          "db_id": 6812
+        },
+        {
+          "club": "SC Gjilani",
+          "db_id": 3376
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

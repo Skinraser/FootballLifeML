@@ -1,0 +1,183 @@
+{
+  "country": 119,
+  "name": "Guatemala",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-08-15"
+      },
+      {
+        "opens": "2026-12-15",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "Guatemala plays an Apertura (July-December) and a Clausura (January-May); transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "gua-1",
+      "name": "Liga Nacional de Guatemala",
+      "source": [
+        "Liga Nacional de Guatemala"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2026-07-18",
+              "last": "2026-11-08"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                6
+              ],
+              "format": "legs2",
+              "final": "2026-12-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-10",
+              "last": "2027-04-18"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                6
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "gua-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "match dates are approximate (Apertura from mid-July, Clausura ending in May)",
+        "two clubs went down and two came up at the end of 2025/26",
+        "the top six of each tournament play the liguilla: 1st and 2nd go straight to the semi-finals and 3rd-6th play the quarter-finals, two legs a round (Wikipedia, Liga Nacional de Guatemala)"
+      ]
+    },
+    {
+      "id": "gua-2",
+      "name": "Primera División de Ascenso Guatemala",
+      "source": [
+        "Primera División de Ascenso Guatemala"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2026-07-25",
+              "last": "2026-12-06"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-05-16"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-25",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "wins",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "gua-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "relegation to the Segunda División is not modelled: that league isn't in the data",
+        "match dates are approximate",
+        "an Apertura and a Clausura; the two promoted clubs are really decided by their title play-offs and a deciding match, so the file promotes the top two of the table over both"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Copa de Guatemala",
+      "reason": "Guatemala has had no regular national cup since the Copa de Guatemala was discontinued; no current format could be confirmed"
+    }
+  ]
+}

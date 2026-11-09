@@ -1,0 +1,34 @@
+{
+  "country": 85,
+  "name": "Sierra Leone",
+  "researched": "2026-10-26",
+  "notes": [
+    "Web search hit its usage limit before this country was researched; club lists come from Wikipedia season pages fetched directly. Missing clubs are listed with empty squads: web search was unavailable (usage limit) and no Wikipedia/federation page lists a 2026/27 squad with birth dates.",
+    "No 2026/27 club list was found. Based on 2025/26 (18 clubs), with Freetown City, Luawa, Freetonians SLIFA and Abacha City relegated, 14 clubs remain; the promoted clubs aren't known. Of the 14, only Diamond Stars FC (Koidu) is missing. 'FC Kallon' = Kallon FC, 'Star Sport Academy' = Star Sports.",
+    "Freetonians SLIFA was relegated after 2025/26 but is still in the database's Premier League.",
+    "Second division isn't in the database: skipped.",
+    "Squad additions for database clubs with fewer than 16 players were not made: no current squad lists with birth dates could be found without web search. Affected: all database clubs except East End Lions."
+  ],
+  "leagues": [
+    {
+      "league": "Sierra Leonean Premier League",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://fr.wikipedia.org/wiki/Championnat_de_Sierra_Leone_de_football_2025-2026",
+        "https://en.wikipedia.org/wiki/Sierra_Leone_National_Premier_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Diamond Stars FC",
+          "short_name": "Diamond Stars",
+          "sources": [
+            "https://fr.wikipedia.org/wiki/Championnat_de_Sierra_Leone_de_football_2025-2026"
+          ],
+          "players": []
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

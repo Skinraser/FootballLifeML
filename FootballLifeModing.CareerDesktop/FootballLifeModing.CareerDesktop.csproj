@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FL26Career</AssemblyName>
+    <RootNamespace>FootballLifeModing.CareerDesktop</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FootballLifeModing.Shell\FootballLifeModing.Shell.csproj" />
+  </ItemGroup>
+
+  <!--
+    The career's Angular UI is built with the app, so running this project from Rider always shows the
+    current UI. Only when its sources changed; set SkipUiBuild=true to leave it out.
+  -->
+  <PropertyGroup>
+    <UiDir>$(MSBuildThisFileDirectory)..\FootballLifeModing.Ui\</UiDir>
+    <UiConfiguration Condition="'$(Configuration)' == 'Release'">production</UiConfiguration>
+    <UiConfiguration Condition="'$(Configuration)' != 'Release'">development</UiConfiguration>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <UiSources Include="$(UiDir)career\**\*;$(UiDir)src\**\*;$(UiDir)angular.json;$(UiDir)package.json;$(UiDir)tsconfig*.json" />
+  </ItemGroup>
+
+  <Target Name="InstallCareerUi" BeforeTargets="BuildCareerUi" Condition="'$(SkipUiBuild)' != 'true' And !Exists('$(UiDir)node_modules')">
+    <Exec Command="npm install" WorkingDirectory="$(UiDir)" />
+  </Target>
+
+  <Target Name="BuildCareerUi" BeforeTargets="Build" Condition="'$(SkipUiBuild)' != 'true'"
+          Inputs="@(UiSources)" Outputs="$(UiDir)dist\fl26-career\browser\index.html">
+    <Exec Command="npx ng build fl26-career --configuration $(UiConfiguration)" WorkingDirectory="$(UiDir)" />
+    <Touch Files="$(UiDir)dist\fl26-career\browser\index.html" />
+  </Target>
+
+</Project>

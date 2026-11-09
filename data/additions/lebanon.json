@@ -1,0 +1,847 @@
+{
+  "country": 19,
+  "name": "Lebanon",
+  "researched": "2026-10-27",
+  "notes": [
+    "Lebanese Premier League 2026-27: 12 clubs (12 every recent season; the LFA's plan to cut to 10 was reversed on 26 August 2026). In: Akhaa Ahli Aley (the database's Ikhaa Ahli) and Tripoli, promoted. Out: Bourj and Racing Beirut, relegated to the Second Division. 'Al-Hikma' on soccer365 is La Sagesse.",
+    "Mabarra withdrew on 2 September 2026, before the season, and dissolved its football teams; by agreement Chabab Ghazieh took its place, with Ghazieh's players registered under the Mabarra name until the renaming is done. The club that really plays is Chabab Ghazieh [10099], so it's in the line-up and Al-Mabarra Club [10061] leaves (no league). soccer365 shows the place as 'Al-Mabarra'.",
+    "Lebanese Second Division 2026-27: usual size 12 (12 registered in 2025-26 and the years before). The known line-up is 11: the eight clubs that stayed (Ahli Nabatieh, Irshad Chehim, Ittihad Haret Naameh, Rissala Toura, Hilal Nasr, Salam Zgharta, Shabab Baalbek; Chabab Ghazieh moved up), Bourj and Racing Beirut (relegated), and Ghad Afdal and Ijtimaii (promoted from the 2025-26 Third Division; Ghad Afdal won it). Chabab Ghazieh's Second Division place became free when it took Mabarra's place. I couldn't find whether the LFA filled it, nor the 2025-26 Third Division final table (its play-off third place) to pick a fill-in, so the league is left at 11 clubs. This needs a decision or a source.",
+    "Out of the Second Division: Akhaa Ahli Aley and Tripoli (promoted), BFA Sporting (relegated in 2025-26) and Okhwa Kharayeb (withdrew before 2025-26 and was relegated). The Third Division isn't in the database.",
+    "Squads: Ghad Afdal and Ijtimaii are added without players. No squad list was found for either (no Wikipedia squad, no soccer365 page, the LFA site is out of date). Al-Ittihad SC Haret (8 players) and Hilal Al-Nasser (14) also couldn't be topped up for the same reason.",
+    "Bourj (3 players) gets its Wikipedia squad as of 6 October 2026 (20 more players). Birth dates: exact where the database already has a Lebanese player of the same name (Hassan Hazime, Tarek Turkmani, Joseph Aoun, Mohammad Iskandar, Hussein Hawi, Ouday Chmouri, Issa Bazzi, Ali Reslan; moved on import), otherwise the approximate year 2000. Common names (Mohamad Hamdan, Ali Sabra) weren't matched. Positions follow Wikipedia's GK/DF/MF/FW (DF = CB, MF = CMF, FW = CF).",
+    "2026-10-27: at the user's request, 54 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Lebanese Premier League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/643/",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lebanese_Premier_League",
+        "https://en.wikipedia.org/wiki/Chabab_Ghazieh_SC"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Ahed Football Club",
+          "db_id": 9248
+        },
+        {
+          "club": "Al-Ansar Football Club",
+          "db_id": 9226
+        },
+        {
+          "club": "Al-Riyadi Al-Aabbasiah",
+          "db_id": 10097
+        },
+        {
+          "club": "Club Sportif La Sagesse",
+          "db_id": 9263
+        },
+        {
+          "club": "Jwaya Club",
+          "db_id": 10095
+        },
+        {
+          "club": "Nejmeh Sporting Club",
+          "db_id": 9245
+        },
+        {
+          "club": "Safa Sporting Club",
+          "db_id": 9246
+        },
+        {
+          "club": "Shabab Sahel",
+          "db_id": 10062
+        },
+        {
+          "club": "Tadamoun",
+          "db_id": 9247
+        },
+        {
+          "club": "Ikhaa Ahli",
+          "db_id": 9249,
+          "from": "Lebanese Second Division"
+        },
+        {
+          "club": "Tripoli Sporting Club",
+          "db_id": 9825,
+          "from": "Lebanese Second Division"
+        },
+        {
+          "club": "Chabab Ghazieh",
+          "db_id": 10099,
+          "from": "Lebanese Second Division (took over Mabarra's place)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Racing Beirut",
+          "db_id": 10059,
+          "to_league": "Lebanese Second Division",
+          "why": "relegated"
+        },
+        {
+          "club": "Bourj Football Club",
+          "db_id": 10060,
+          "to_league": "Lebanese Second Division",
+          "why": "relegated"
+        },
+        {
+          "club": "Al-Mabarra Club",
+          "db_id": 10061,
+          "to_league": null,
+          "why": "withdrew on 2 September 2026 and dissolved its football teams; Chabab Ghazieh took its place"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Lebanese Second Division",
+      "level": 2,
+      "real_clubs": 11,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lebanese_Second_Division",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Lebanese_Second_Division",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lebanese_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Ahli Nabatieh",
+          "db_id": 10096
+        },
+        {
+          "club": "Al-Irshad Shheem",
+          "db_id": 9940
+        },
+        {
+          "club": "Al-Ittihad SC Haret",
+          "db_id": 10093
+        },
+        {
+          "club": "Al-Risala Toura",
+          "db_id": 10098
+        },
+        {
+          "club": "Hilal Al-Nasser",
+          "db_id": 10094
+        },
+        {
+          "club": "Salam Zgharta",
+          "db_id": 9262
+        },
+        {
+          "club": "Shabab Baalbek",
+          "db_id": 9706
+        },
+        {
+          "club": "Bourj Football Club",
+          "db_id": 10060,
+          "from": "Lebanese Premier League"
+        },
+        {
+          "club": "Racing Beirut",
+          "db_id": 10059,
+          "from": "Lebanese Premier League"
+        },
+        {
+          "club": "Ghad Afdal",
+          "db_id": null,
+          "from": "Lebanese Third Division (champions)"
+        },
+        {
+          "club": "Al Ijtimaii",
+          "db_id": null,
+          "from": "Lebanese Third Division (promoted via play-offs)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Ikhaa Ahli",
+          "db_id": 9249,
+          "to_league": "Lebanese Premier League",
+          "why": "promoted (2025-26 champions)"
+        },
+        {
+          "club": "Tripoli Sporting Club",
+          "db_id": 9825,
+          "to_league": "Lebanese Premier League",
+          "why": "promoted"
+        },
+        {
+          "club": "Chabab Ghazieh",
+          "db_id": 10099,
+          "to_league": "Lebanese Premier League",
+          "why": "took over Mabarra's Premier League place"
+        },
+        {
+          "club": "BFA Sporting",
+          "db_id": 9867,
+          "to_league": null,
+          "why": "relegated to the Third Division (not in the database)"
+        },
+        {
+          "club": "Al-Kharayeb",
+          "db_id": 9891,
+          "to_league": null,
+          "why": "withdrew in 2025-26 and was relegated to the Third Division (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Ghad Afdal",
+          "short_name": "Ghad Afdal",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Lebanese_Third_Division"
+          ],
+          "players": [
+            {
+              "name": "Mahmoud Barakat",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Hourani",
+              "birth_date": "1997",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jad Hasan",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bahaa Salameh",
+              "birth_date": "2004",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Reslan",
+              "birth_date": "1996",
+              "nationality": "Lebanon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Aoukar",
+              "birth_date": "1996",
+              "nationality": "Lebanon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Charbel Halal",
+              "birth_date": "1995",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Hajj",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hussain Slim",
+              "birth_date": "1999",
+              "nationality": "Lebanon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmad Sabbagh",
+              "birth_date": "2005",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julien Itawi",
+              "birth_date": "2006",
+              "nationality": "Lebanon",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmoud Mirsalehi",
+              "birth_date": "1998",
+              "nationality": "Lebanon",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samer Taki",
+              "birth_date": "1994",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jihad Chakroun",
+              "birth_date": "2005",
+              "nationality": "Lebanon",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yasser Atwi",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Shakra",
+              "birth_date": "1995",
+              "nationality": "Lebanon",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ihab Hammoud",
+              "birth_date": "1998",
+              "nationality": "Lebanon",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Elio Kdouh",
+              "birth_date": "2004",
+              "nationality": "Lebanon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Reda",
+              "birth_date": "1996",
+              "nationality": "Lebanon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saad Hammoud",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bilal Zakaria",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Jawhari",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Al Ijtimaii",
+          "short_name": "Ijtimaii",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Al_Ijtimaii_SC"
+          ],
+          "players": [
+            {
+              "name": "Kassem Diab",
+              "birth_date": "1994",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Roudy Rahhal",
+              "birth_date": "1994",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Imad Mazraani",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Halal",
+              "birth_date": "1995",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Chokor",
+              "birth_date": "1997",
+              "nationality": "Lebanon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hasan Al-Faour",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaled Aish",
+              "birth_date": "1997",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Fakher",
+              "birth_date": "1999",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hussein Taktouk",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Hoteit",
+              "birth_date": "1994",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Mjalli",
+              "birth_date": "2006",
+              "nationality": "Lebanon",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Chemali",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jad Chidiac",
+              "birth_date": "2005",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jad Haidar",
+              "birth_date": "1998",
+              "nationality": "Lebanon",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdelnasser Selman",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Choum",
+              "birth_date": "1998",
+              "nationality": "Lebanon",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hasan Bechara",
+              "birth_date": "1997",
+              "nationality": "Lebanon",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayman Al-Mel",
+              "birth_date": "1997",
+              "nationality": "Lebanon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Sarkis",
+              "birth_date": "1996",
+              "nationality": "Lebanon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hasan Doheini",
+              "birth_date": "1999",
+              "nationality": "Lebanon",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmoud Basma",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Saleh",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Bourj Football Club",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Bourj_FC"
+          ],
+          "players": [
+            {
+              "name": "Hassan Hazime",
+              "birth_date": "1996-03-14",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Toufic Nahle",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Hassan Fardos",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Mohamad Hamdan",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Ali Hareb",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Mohammad Fneich",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Abdallah Hijazi",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Issa Khreis",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Sami Maanaki",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Ahmad Hamad",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Tarek Turkmani",
+              "birth_date": "2003-11-11",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Ali Reslan",
+              "birth_date": "2006-12-27",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Elijess Ghanem",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Joseph Aoun",
+              "birth_date": "2003-07-21",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Mohammad Iskandar",
+              "birth_date": "2007-08-14",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Ali Sabra",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Mohammad Nasserdine",
+              "birth_date": "2000",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Hussein Hawi",
+              "birth_date": "2003-09-24",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Ouday Chmouri",
+              "birth_date": "2005-01-12",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            },
+            {
+              "name": "Issa Bazzi",
+              "birth_date": "2000-12-18",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Bourj_FC"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Al-Ittihad SC Haret",
+          "sources": [],
+          "players": [
+            {
+              "name": "Abdelrahman El-Hindi",
+              "birth_date": "1999",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khalil Najdi",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Angelo Sharara",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Kaafarani",
+              "birth_date": "2003",
+              "nationality": "Lebanon",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Karim Hammoudi",
+              "birth_date": "1996",
+              "nationality": "Lebanon",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Aish",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kazzem Asaad",
+              "birth_date": "1999",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ralph Hana",
+              "birth_date": "1993",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Hilal Al-Nasser",
+          "sources": [],
+          "players": [
+            {
+              "name": "Karim Moghnieh",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maher Chaer",
+              "birth_date": "2001",
+              "nationality": "Lebanon",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

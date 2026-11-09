@@ -1,0 +1,72 @@
+{
+  "country": 8,
+  "name": "Hong Kong",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season used: 2026-27, line-up at the first matchday.",
+    "The database's Hong Kong Premier League matches the 2026-27 season exactly: the ten clubs of 2025-26 plus Sha Tin, promoted from the First Division (no club was relegated after 2025-26). Eastern SC and Eastern District are two separate clubs, both in it.",
+    "Size: the HKPL size is set each year by the HKFA (8 in 2020-21 and 2021-22, 10 in 2022-23, 11 in 2023-24, 9 in 2024-25, 10 in 2025-26, 11 in 2026-27); there is no fixed standard, so this season's official 11 (top 10 of 2025-26 + 1 promoted, per the HKFA format) is used. No fill-in.",
+    "Level 2 (Hong Kong First Division) isn't in the database. No squad additions: every club has 16+ players."
+  ],
+  "leagues": [
+    {
+      "league": "Hong Kong Premier League",
+      "level": 1,
+      "real_clubs": 11,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Hong_Kong_Premier_League",
+        "https://soccer365.ru/competitions/599/2026-2027/",
+        "https://en.wikipedia.org/wiki/Hong_Kong_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "Eastern District",
+          "db_id": 10160
+        },
+        {
+          "club": "Eastern Sports Club",
+          "db_id": 9277
+        },
+        {
+          "club": "Hong Kong Football Club",
+          "db_id": 9280
+        },
+        {
+          "club": "Hong Kong Rangers Football Club",
+          "db_id": 9279
+        },
+        {
+          "club": "Kitchee Sports Club",
+          "db_id": 9278
+        },
+        {
+          "club": "Kowloon City",
+          "db_id": 10058
+        },
+        {
+          "club": "Lee Man Football Club",
+          "db_id": 9918
+        },
+        {
+          "club": "North District",
+          "db_id": 10113
+        },
+        {
+          "club": "Sha Tin",
+          "db_id": 10299
+        },
+        {
+          "club": "Southern District",
+          "db_id": 10159
+        },
+        {
+          "club": "Tai Po Football Club",
+          "db_id": 10158
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

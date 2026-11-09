@@ -1,0 +1,233 @@
+{
+  "country": 213,
+  "name": "Iceland",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-04-15"
+      },
+      {
+        "opens": "2027-07-14",
+        "closes": "2027-08-15"
+      }
+    ],
+    "verify": [
+      "Iceland plays a calendar-year season (April to October); the next one is 2027",
+      "registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ice-1",
+      "name": "Besta deild karla",
+      "source": [
+        "Icelandic Premier Division"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-10-02"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ice-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the real competition plays 22 rounds and then splits into a championship and a relegation group of 6; the model plays a straight double round-robin",
+        "the bottom two go down",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "ice-2",
+      "name": "Lengjudeild karla (1. deild)",
+      "source": [
+        "Icelandic First Division"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-17",
+        "last": "2027-09-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ice-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the top two go up; the real league relegates to the 2. deild, which isn't in the data",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "ice-cup",
+      "name": "Mjólkurbikar karla (Icelandic Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "First round",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-06-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-07-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-08-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-18",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "ice-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "ice-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup is open to every KSÍ club and starts with several rounds of lower-division clubs, who aren't in the data; the 24 clubs here enter one round, eight of them with a bye",
+        "the final is at Laugardalsvöllur, Reykjavík",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "ice-sc",
+      "name": "Meistarakeppni KSÍ (Super Cup)",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Super Cup",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "ice-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "ice-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "ice-1",
+        "place": 2
+      },
+      "verify": [
+        "played shortly before the league season starts, between the previous year's league champion and cup winner",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "2. deild and lower",
+      "reason": "not in the data"
+    },
+    {
+      "source": "Deildabikar (League Cup)",
+      "reason": "a pre-season group competition; its group stage can't be expressed as a knockout bracket"
+    }
+  ]
+}

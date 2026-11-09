@@ -1,0 +1,2094 @@
+{
+  "country": 202,
+  "name": "Czechia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: Chance Liga 16 and Chance Národní liga 16 (unchanged for many seasons); ČFL group A 16 (two groups of 16 since 2019-20; 2025-26 group A ran with 17 because Slavia C took the place of Sokol Živanice, a one-off). The database has 16 + 16 + 17.",
+    "Czech First Division 2026-27: the database line-up is right. Zbrojovka Brno promoted as Národní liga champion; Karviná administratively relegated (match-fixing case, appeal withdrawn 28 June 2026) and its place went to Artis Brno after Táborsko declined; Dukla Prague relegated. No fill-in needed.",
+    "Czech Second Division 2026-27: the database line-up is right (Dukla and Karviná down; Kladno, Česká Lípa and Třinec up; Zbrojovka, Artis, České Budějovice, Chrudim and Sparta B out).",
+    "ČFL A 2026-27 (16): Hostouň, Petřín Plzeň and Táborsko B finished 15th-17th in 2025-26 and were relegated to the Divize (not in the database). FK Benešov and Povltavská FA were promoted from Divize A and are added as new clubs; neither is anywhere in this database. Sources: Wikipedia Bohemian Football League page, betexplorer group A team list, and the league tables on fkbenesov.cz and fklokopraha.cz (all list the same 16).",
+    "České Budějovice B (no league in the database) was relegated from ČFL A because its first team was demoted into the same group; left without a league.",
+    "Approximate values: Czech club sites give no birth dates (except slavia.cz), so for Benešov, Povltavská FA, Admira, Aritma, Králův Dvůr, Loko and Písek the birth_date is the year 2026 minus the age shown on Soccerway (or BeSoccer); it can be one year off. Players with no age anywhere get the squad's typical year: Pavel Roháč (2000), Lukáš Novák (2002), Paul Karch (2003), Simon Klomínek (2004), Dominik Šmerda (2004), Kristián Řezanina (2006, from Soccerway age 20).",
+    "Positions are only GK/CB/CMF/CF (club sites and Soccerway give goalkeeper/defender/midfielder/forward).",
+    "Names from Soccerway come without diacritics; Czech diacritics were restored from club sites and match reports where shown (Admira, Benešov, PFA, Loko, Písek, Slavia) and otherwise by the usual Czech spelling (mostly Aritma and Králův Dvůr), so a few accents may be off.",
+    "Nationalities: Czechia unless the name or a source clearly says otherwise; foreign ones are best guesses from the name (Nazarenko, Shatkovskyi, Vovk, Rudavskyi: Ukraine; Tatdanov, Berezutskiy: Russia; Ademuwagun: Nigeria; Arendáč: Slovakia; Marandici: Moldova; Ielitro: Italy; Candela: Spain; Khapava: Georgia). Divine Zulu (Loko) and Sebastian Peake (PFA) are given Czechia as a placeholder. Slavia C nationalities, heights and dates are from slavia.cz and exact.",
+    "Aritma and Loko lists come from Soccerway's season squad pages (players who appeared), cross-checked with match reports on aritma.cz and the Loko site roster; Soccerway can still carry a player who left in the summer. Left out: Carlo Maione (Soccerway lists him at Aritma, but the Loko site and the database have him at Loko); Lukáš Hrabák (Soccerway age 21) because the database already has a Lukáš Hrabák at Aritma; \"Zwonaka Moravec\" (Králův Dvůr) whose name could not be confirmed.",
+    "Dávid Kalanin (2007-05-17, in the database at Slavia Prague C) is in Povltavská FA's 2026-27 roster and is listed there, so the import moves him; Slavia C's other database players are still on slavia.cz's U20 roster except Aleš Březina, Boris Koffi, David Hubička, Gabriel Holub, Michal Švec, Ondřej Kopecký and Vladislav Němec, who are no longer listed there (left in place).",
+    "Earlier research (2026-10-26) covered CFL B and MSFL, which this database does not have; those parts were dropped.",
+    "46 listed players are already in the database (same name and date) at other clubs and would be moved on import, mostly loans: Sparta Prague/Sparta B youngsters at Loko (Sivok, Holinka, Lášek, Kerl, Kaczmarek) and Benešov (Ondroušek); Viktoria Žižkov players at Aritma (Marandici, Janovský, Obal, Biegon, Patka); Plzeň B and České Budějovice B players at Písek; Slavia first-team youngsters on slavia.cz's U20 roster at Slavia C. Where the database had the same name with a birth year within one of the Soccerway age, its exact date was used.",
+    "2026-10-27: at the user's request, 1 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Czech First Division",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Czech_First_League",
+        "https://www.flashscore.com.br/noticias/fotbal-chance-liga-v-chance-lize-budou-dva-brnenske-kluby-artis-vyuzil-nabidky/dUUpxQGs/",
+        "https://tn.nova.cz/sport/clanek/651202-uz-je-jasno-karvina-ucinila-stanovisko-k-padu-do-druhe-ligy"
+      ],
+      "line_up": [
+        {
+          "club": "Artis Brno",
+          "db_id": 5220,
+          "from": "Czech Second Division (3rd 2025-26, took Karviná's place)"
+        },
+        {
+          "club": "Baník Ostrava",
+          "db_id": 693
+        },
+        {
+          "club": "Bohemians 1905",
+          "db_id": 4516
+        },
+        {
+          "club": "Hradec Kralové",
+          "db_id": 4545
+        },
+        {
+          "club": "Jablonec",
+          "db_id": 4519
+        },
+        {
+          "club": "Mladá Boleslav",
+          "db_id": 853
+        },
+        {
+          "club": "Pardubice",
+          "db_id": 5215
+        },
+        {
+          "club": "SK Slavia Praha",
+          "db_id": 296
+        },
+        {
+          "club": "Sigma Olomouc",
+          "db_id": 4546
+        },
+        {
+          "club": "Slovan Liberec",
+          "db_id": 4547
+        },
+        {
+          "club": "Slovácko",
+          "db_id": 827
+        },
+        {
+          "club": "Sparta Prague",
+          "db_id": 39
+        },
+        {
+          "club": "Teplice",
+          "db_id": 695
+        },
+        {
+          "club": "Viktoria Plzeň",
+          "db_id": 4551
+        },
+        {
+          "club": "Zbrojovka Brno",
+          "db_id": 4517,
+          "from": "Czech Second Division (champion 2025-26)"
+        },
+        {
+          "club": "Zlín",
+          "db_id": 4518
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Czech Second Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Czech_National_Football_League",
+        "https://rsssf.org/tablest/tsje2026.html"
+      ],
+      "line_up": [
+        {
+          "club": "Arsenal Česká Lípa",
+          "db_id": 5204,
+          "from": "ČFL B"
+        },
+        {
+          "club": "Baník Ostrava B",
+          "db_id": 858
+        },
+        {
+          "club": "Dukla Prague",
+          "db_id": 5201,
+          "from": "Czech First Division (relegated)"
+        },
+        {
+          "club": "Karviná",
+          "db_id": 694,
+          "from": "Czech First Division (administratively relegated)"
+        },
+        {
+          "club": "Kladno",
+          "db_id": 871,
+          "from": "ČFL A (champion)"
+        },
+        {
+          "club": "Opava",
+          "db_id": 812
+        },
+        {
+          "club": "Prostějov",
+          "db_id": 855
+        },
+        {
+          "club": "Příbram",
+          "db_id": 486
+        },
+        {
+          "club": "Slavia Kroměříž",
+          "db_id": 893
+        },
+        {
+          "club": "Slavia Prague B",
+          "db_id": 872
+        },
+        {
+          "club": "Táborsko",
+          "db_id": 880
+        },
+        {
+          "club": "Třinec",
+          "db_id": 854,
+          "from": "MSFL"
+        },
+        {
+          "club": "Viktoria Žižkov",
+          "db_id": 4561
+        },
+        {
+          "club": "Vlašim",
+          "db_id": 3584
+        },
+        {
+          "club": "Vysočina Jihlava",
+          "db_id": 852
+        },
+        {
+          "club": "Ústí nad Labem",
+          "db_id": 883
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Czech Third Division CFL A",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bohemian_Football_League",
+        "https://www.betexplorer.com/football/czech-republic/3-cfl-group-a/",
+        "https://rsssf.org/tablest/tsje2026.html",
+        "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov"
+      ],
+      "line_up": [
+        {
+          "club": "Admira Prague",
+          "db_id": 865
+        },
+        {
+          "club": "Aritma Prague",
+          "db_id": 884
+        },
+        {
+          "club": "Bohemians 1905 B",
+          "db_id": 3583
+        },
+        {
+          "club": "Dukla Prague B",
+          "db_id": 3593
+        },
+        {
+          "club": "Jiskra Domažlice",
+          "db_id": 3586
+        },
+        {
+          "club": "Králův Dvůr",
+          "db_id": 5216
+        },
+        {
+          "club": "Loko Prague",
+          "db_id": 5217
+        },
+        {
+          "club": "Motorlet Prague",
+          "db_id": 882
+        },
+        {
+          "club": "Písek",
+          "db_id": 5202
+        },
+        {
+          "club": "Příbram B",
+          "db_id": 875
+        },
+        {
+          "club": "Slavia Prague C",
+          "db_id": 3184
+        },
+        {
+          "club": "Sparta Prague B",
+          "db_id": 857,
+          "from": "Czech Second Division (relegated 2025-26)"
+        },
+        {
+          "club": "Viktoria Plzeň B",
+          "db_id": 5212
+        },
+        {
+          "club": "České Budějovice",
+          "db_id": 4520,
+          "from": "Czech Second Division (administratively relegated 2025-26)"
+        },
+        {
+          "club": "FK Benešov",
+          "db_id": null,
+          "from": "Divize A (promoted)"
+        },
+        {
+          "club": "Povltavská FA",
+          "db_id": null,
+          "from": "Divize A (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Hostouň",
+          "db_id": 3604,
+          "to_league": null,
+          "why": "15th in 2025-26, relegated to the Divize (not in the database)"
+        },
+        {
+          "club": "Petřín Plzeň",
+          "db_id": 5221,
+          "to_league": null,
+          "why": "16th in 2025-26, relegated to the Divize (not in the database)"
+        },
+        {
+          "club": "Táborsko B",
+          "db_id": 877,
+          "to_league": null,
+          "why": "17th in 2025-26, relegated to the Divize (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FK Benešov",
+          "short_name": "Benešov",
+          "sources": [
+            "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+            "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+            "https://es.besoccer.com/equipo/plantilla/benesov",
+            "https://www.betexplorer.com/football/czech-republic/3-cfl-group-a/"
+          ],
+          "players": [
+            {
+              "name": "Petr Husták",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Jakub Schummer",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Stanislav Vokurka",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Jakub Vosáhlo",
+              "birth_date": "1996",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Pavel Roháč",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Pavel Pilík",
+              "birth_date": "1992",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Štěpán Starý",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Ondřej Máca",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Martin Sládek",
+              "birth_date": "2004-07-19",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Adam Lupač",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Tomáš Pilík",
+              "birth_date": "1989",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Dominik Dušek",
+              "birth_date": "2002-03-14",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Martin Doležal",
+              "birth_date": "2004-10-09",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Petr Hampl",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Viktor Liška",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Filip Šindler",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Martin Cettl",
+              "birth_date": "2005-04-07",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Ondřej Soukup",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Radek Ondroušek",
+              "birth_date": "2008-06-02",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Michael Ředina",
+              "birth_date": "2005-10-06",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Matěj Tesařík",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Ondřej Kubiš",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            },
+            {
+              "name": "Alex Thomas Trenkwitz",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
+                "https://us.soccerway.com/team/benesov/SfOWozo9/squad/",
+                "https://es.besoccer.com/equipo/plantilla/benesov"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Povltavská FA",
+          "short_name": "Povltavská",
+          "sources": [
+            "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+            "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/",
+            "https://www.betexplorer.com/football/czech-republic/3-cfl-group-a/"
+          ],
+          "players": [
+            {
+              "name": "Dávid Kalanin",
+              "birth_date": "2007-05-17",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Matyáš Kořének",
+              "birth_date": "2002-06-10",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Šimon Hrodek",
+              "birth_date": "2007-06-09",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Martin Müller",
+              "birth_date": "2008",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Matěj Vlasák",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Zaza Khapava",
+              "birth_date": "1998",
+              "nationality": "Georgia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Dominik Kuzma",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Tobiáš Benedikt",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Michal Nový",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Lukáš Novák",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Adam Brůna",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Filip Drobílek",
+              "birth_date": "1994-03-20",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Filip Mareš",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Tomáš Spousta",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Adam Novotný",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Lukáš Jakobovský",
+              "birth_date": "1989",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Denis Budínský",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Šimon Nikl",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Tomáš Froněk",
+              "birth_date": "1991-08-19",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Sebastian Peake",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Milan Macek",
+              "birth_date": "1996",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.pfa.cz/cs/s/13-muzstva/1-povltavska",
+                "https://us.soccerway.com/team/povltavska-fa/xWEw127i/squad/"
+              ]
+            },
+            {
+              "name": "Oliver Čermák",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Admira Prague",
+          "sources": [
+            "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+            "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+          ],
+          "players": [
+            {
+              "name": "Viliam Hynek",
+              "birth_date": "2001-08-13",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Jiří Vlček",
+              "birth_date": "2004-01-08",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Lukáš Horálek",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Matyáš Lána",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Adam Čížek",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Miroslav Horák",
+              "birth_date": "1996",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Petr Marek",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Václav Pavlíček",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Kyrylo Nazarenko",
+              "birth_date": "2002",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Marek Arendáč",
+              "birth_date": "2000",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Jakub Mráz",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Martin Čácha",
+              "birth_date": "1997",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Alex Wesolowsky",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Magomedali Tatdanov",
+              "birth_date": "2003",
+              "nationality": "Russia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Aleks Shatkovskyi",
+              "birth_date": "2007",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Adam Ďurdík",
+              "birth_date": "2007-05-26",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "František Suchý",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Paul Karch",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Adam Vais",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Vojtěch Burýšek",
+              "birth_date": "1997",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Nikolas Dobiáš",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Viktor Záruba",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            },
+            {
+              "name": "Daniel Ademuwagun",
+              "birth_date": "2004",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
+                "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Aritma Prague",
+          "sources": [
+            "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+            "https://aritma.cz/muzi-a"
+          ],
+          "players": [
+            {
+              "name": "Mathias Kolda",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Maxim Marandici",
+              "birth_date": "2007-06-30",
+              "nationality": "Moldova",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "David Roub",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Samuel Tůma",
+              "birth_date": "2008",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Filip Vácha",
+              "birth_date": "2005-02-10",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Adam Vích",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Martin Bedrna",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Teodoro Ielitro",
+              "birth_date": "2000",
+              "nationality": "Italy",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Václav Janovský",
+              "birth_date": "2005-10-24",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "David Klusák",
+              "birth_date": "1994",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Tomáš Lauko",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Adam Novotný",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Vojtěch Severa",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Jakub Spica",
+              "birth_date": "2004-11-29",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Daniel Dostál",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Štěpán Dostál",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Michal Dvořák",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Šimon Jícha",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Stanislav Kubr",
+              "birth_date": "1998",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Michal Kuthan",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Jan Mareš",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Rudolf Obal",
+              "birth_date": "2008-10-05",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "David Rohlík",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Vojtěch Sedláček",
+              "birth_date": "2006-10-28",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Marek Stožický",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Nikolas Wacker",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Erik Biegon",
+              "birth_date": "2004-04-29",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Matyáš Kubů",
+              "birth_date": "1999",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Vojtěch Musil",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Vojtěch Patka",
+              "birth_date": "2006-04-22",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            },
+            {
+              "name": "Tobiáš Štěrba",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
+                "https://aritma.cz/muzi-a"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Králův Dvůr",
+          "sources": [
+            "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+            "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+          ],
+          "players": [
+            {
+              "name": "Jan Sutr",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Filip Benda",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Josef Bouček",
+              "birth_date": "1997",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Jakub Liška",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Jaroslav Tregler",
+              "birth_date": "1995-12-01",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Dmytro Vovk",
+              "birth_date": "2003",
+              "nationality": "Ukraine",
+              "position": "CB",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "David Bezděk",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "David Čížek",
+              "birth_date": "1992",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "David Eichler",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Václav Kalina",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Daniel Křemenák",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Petr Novák",
+              "birth_date": "2002-02-14",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Matyáš Plot",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Michal Provod",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Jan Slabý",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Lukáš Vostárek",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Andrey Berezutskiy",
+              "birth_date": "2004",
+              "nationality": "Russia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Patrik Brandner",
+              "birth_date": "1994-01-04",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Karel Houha",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            },
+            {
+              "name": "Pavel Ladra",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://us.soccerway.com/team/kraluv-dvur/IPEU3St0/squad/",
+                "https://www.cabelici.cz/news/749/86/PROVOD-ZACHRaNIL-BOD/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Loko Prague",
+          "sources": [
+            "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+            "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+          ],
+          "players": [
+            {
+              "name": "Simon Klomínek",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Erik Kolář",
+              "birth_date": "2004-02-17",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Dominik Kerl",
+              "birth_date": "2007-06-24",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Vojtěch Venc",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Bohdan Rudavskyi",
+              "birth_date": "2001",
+              "nationality": "Ukraine",
+              "position": "CB",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Philipp Tvaroh",
+              "birth_date": "1999-02-24",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Miguel Candela",
+              "birth_date": "1999",
+              "nationality": "Spain",
+              "position": "CB",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "André Thomas Sivok",
+              "birth_date": "2009-06-30",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Marek Nedvěd",
+              "birth_date": "2003",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Tadeáš Vančura",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Dominik Šmerda",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Adam Gruntorád",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "David Boháč",
+              "birth_date": "2005-08-15",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Vilém Holinka",
+              "birth_date": "2008-03-18",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Josef Jakab",
+              "birth_date": "1997-07-12",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Filip Kaczmarek",
+              "birth_date": "2007-01-06",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "David Lášek",
+              "birth_date": "2008-08-18",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            },
+            {
+              "name": "Divine Zulu",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fklokopraha.cz/tym/34-atym/soupiska",
+                "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Písek",
+          "sources": [
+            "https://www.fcpisek.cz/roster",
+            "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+          ],
+          "players": [
+            {
+              "name": "Tomáš Lerch",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Adam Schánělec",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Vojtěch Bartizal",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Jakub Kašpar",
+              "birth_date": "2004",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Jiří Kuchař",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Marek Maroušek",
+              "birth_date": "2005",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Miroslav Mařík",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CB",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Libor Bastl",
+              "birth_date": "2003-12-20",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Jakub Kucharik",
+              "birth_date": "2006-04-21",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Filip Lörincz",
+              "birth_date": "2004-12-10",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Josef Obdržal",
+              "birth_date": "2001",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Adam Sedláček",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Marek Kalousek",
+              "birth_date": "2000",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Martin Prášek",
+              "birth_date": "2003-09-06",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "David Šátava",
+              "birth_date": "2007",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            },
+            {
+              "name": "Jan Vítovec",
+              "birth_date": "2002",
+              "nationality": "Czechia",
+              "position": "CF",
+              "sources": [
+                "https://www.fcpisek.cz/roster",
+                "https://us.soccerway.com/team/pisek/6smE5lCm/squad/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Slavia Prague C",
+          "sources": [
+            "https://www.slavia.cz/cze/rosters/32"
+          ],
+          "players": [
+            {
+              "name": "Jan Lažek",
+              "birth_date": "2008-10-26",
+              "nationality": "Czechia",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3894",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Kristián Řezanina",
+              "birth_date": "2006",
+              "nationality": "Czechia",
+              "position": "GK",
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/4039",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Ondřej Suchý",
+              "birth_date": "2009-03-16",
+              "nationality": "Czechia",
+              "position": "GK",
+              "height": 195,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3760",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Ondřej Červenka",
+              "birth_date": "2008-01-13",
+              "nationality": "Czechia",
+              "position": "CB",
+              "height": 189,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3228",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Isaiah Chinedu",
+              "birth_date": "2007-07-29",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "height": 179,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3983",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Yacouba Guitteye",
+              "birth_date": "2008-04-12",
+              "nationality": "Mali",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/4100",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Jakub Kratochvíl",
+              "birth_date": "2009-01-25",
+              "nationality": "Czechia",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3237",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Lamine Cissé",
+              "birth_date": "2009-07-18",
+              "nationality": "France",
+              "position": "CMF",
+              "height": 183,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/4040",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Jan Drašnar",
+              "birth_date": "2008-06-10",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "height": 184,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3612",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Aleksa Ilinčić",
+              "birth_date": "2009-01-24",
+              "nationality": "Croatia",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3234",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Ondřej Mašek",
+              "birth_date": "2009-04-02",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "height": 176,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3240",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Vít Skokan",
+              "birth_date": "2008-04-15",
+              "nationality": "Czechia",
+              "position": "CMF",
+              "height": 173,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3186",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Jan Fuksa",
+              "birth_date": "2008-02-06",
+              "nationality": "Czechia",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3231",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Matěj Kotrba",
+              "birth_date": "2007-11-29",
+              "nationality": "Czechia",
+              "position": "CF",
+              "height": 189,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3455",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Jakub Šmiga",
+              "birth_date": "2008-04-13",
+              "nationality": "Czechia",
+              "position": "CF",
+              "height": 181,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3560",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            },
+            {
+              "name": "Matyáš Tomek",
+              "birth_date": "2008-11-01",
+              "nationality": "Czechia",
+              "position": "CF",
+              "height": 186,
+              "sources": [
+                "https://www.slavia.cz/cze/player/32/3918",
+                "https://www.slavia.cz/cze/rosters/32"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

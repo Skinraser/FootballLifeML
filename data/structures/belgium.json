@@ -1,0 +1,442 @@
+{
+  "country": 197,
+  "name": "Belgium",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-09",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer windows are the usual Belgian dates (9 June - 1 Sep 2026, 1 Jan - 2 Feb 2027); approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "bel-1",
+      "name": "Jupiler Pro League",
+      "source": [
+        "Jupiler Pro League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bel-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "2026/27 is the first season back to a plain 18-club double round-robin with no championship play-offs (the play-off era ended after 2025/26)",
+        "the two bottom clubs go down; the U23 relegation exemption was abolished before this season",
+        "tiebreakers: wins, then goal difference, then goals scored; a decider is played for the title or a European place"
+      ]
+    },
+    {
+      "id": "bel-2",
+      "name": "Belgian Challenger Pro League",
+      "source": [
+        "Belgian Challenger Pro League"
+      ],
+      "level": 2,
+      "clubs": 15,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bel-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "bel-3",
+          "places": [
+            14,
+            15
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the data has 15 clubs (reserve/U23 sides excluded), so the season is a 15-club double round-robin rather than the real 16",
+        "in reality only the champion is promoted outright and relegation depends on licences; set to 2 up and 2 down so the level-3 champions (ACFF and VV) balance"
+      ]
+    },
+    {
+      "id": "bel-3a",
+      "name": "Belgian First National Division - ACFF",
+      "source": [
+        "Belgian First National Division - ACFF"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Promotion group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bel-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the fourth tier is not in the data, so nobody is relegated",
+        "Division 1 FFA (ex-ACFF), the French-speaking half of the third tier",
+        "22 regular rounds, then a top-six promotion group and a bottom-six relegation group, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ],
+      "region": "ffa"
+    },
+    {
+      "id": "bel-3b",
+      "name": "Belgian First National Division - VV",
+      "source": [
+        "Belgian First National Division - VV"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "bel-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Division 1 VV, the Flemish half of the third tier: 16 clubs, plain double round-robin, no play-offs",
+        "the fourth tier is not in the data, so nobody is relegated"
+      ],
+      "region": "vv"
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "bel-cup",
+      "name": "Belgian Cup (Croky Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "Round of 64",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-03",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "bel-1",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "bel-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "bel-3a",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "bel-3b",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup has six qualifying rounds for amateur clubs, Challenger Pro League clubs entering in round 5 and Pro League clubs in round 6 (round of 32); with only four leagues in the data every club enters at the round of 64 and the spare places are byes",
+        "round dates are approximate; the final is traditionally played at the King Baudouin Stadium around 1 May"
+      ]
+    },
+    {
+      "id": "bel-sc",
+      "name": "Belgian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Belgian Super Cup",
+          "date": "2026-07-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "bel-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "bel-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "bel-1",
+        "place": 2
+      },
+      "verify": [
+        "played the week before the league starts; date approximate",
+        "champion v cup winner; if one club wins both, the league runner-up takes the second place"
+      ]
+    }
+  ],
+  "excluded": [],
+  "verify": [
+    "Belgium's third tier is two parallel leagues (FFA and VV) at the same level; the draft had them as levels 3 and 4"
+  ],
+  "regions": [
+    {
+      "id": "ffa",
+      "name": "Francophone (FFA, until April 2026 ACFF)",
+      "clubs": [
+        "Charleroi",
+        "R Standard de Liège",
+        "RAAL La Louvière",
+        "RSC Anderlecht",
+        "Union SG",
+        "KAS Eupen",
+        "R Excelsior Virton",
+        "RFC Liège",
+        "RFC Seraing",
+        "RSC Anderlecht Futures",
+        "Royal Francs Borains",
+        "Cercle Sportif Onhaye",
+        "FC Flénu",
+        "Olympic Club Charleroi",
+        "RAEC Mons",
+        "RFC Meux",
+        "RSC Habay-La-Neuve",
+        "RU Tubize-Braine",
+        "RWDM Brussels",
+        "SL16 FC",
+        "Union Rochefortoise FC",
+        "Union SG B",
+        "Zébra Élites"
+      ],
+      "verify": [
+        "the licence a club holds decides which third-level league it plays in; Brussels clubs (Anderlecht, Union SG, RWDM) and German-speaking Eupen hold Francophone licences"
+      ]
+    },
+    {
+      "id": "vv",
+      "name": "Flemish (VV)",
+      "clubs": [
+        "Club Brugge KV",
+        "K Racing Club Genk",
+        "K Sint-Truidense VV",
+        "KAA Gent",
+        "KSV Cercle Brugge",
+        "KV Kortrijk",
+        "KVC Westerlo",
+        "Lommel SK",
+        "Oud-Heverlee Leuven",
+        "R Antwerp FC",
+        "SK Beveren",
+        "SV Zulte Waregem",
+        "Yellow Red KV Mechelen",
+        "Beerschot",
+        "Club NXT",
+        "FCV Dender EH",
+        "Jong Genk",
+        "Jong KAA Gent",
+        "KSC Lokeren",
+        "Patro Eisden",
+        "SK Lierse",
+        "Sporting Hasselt",
+        "Hoogstraten VV",
+        "Jong Cercle",
+        "K Lyra-Lierse",
+        "KFC Dessel Sport",
+        "KFC Houtvenne",
+        "KFC Merelbeke",
+        "KSK Heist",
+        "KVK Tienen",
+        "KVV Thes Sport",
+        "KVV Zelzate",
+        "OH Leuven U23",
+        "R Knokke FC",
+        "Racing Club Harelbeke",
+        "Royal FC Mandel United",
+        "SK Roeselare",
+        "SV Belisia Bilzen"
+      ],
+      "verify": []
+    }
+  ]
+}

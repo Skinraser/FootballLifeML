@@ -1,0 +1,188 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Dapper;
+using FootballLifeModing.Domain.Structures;
+using FootballLifeModing.Data;
+using Microsoft.AspNetCore.Routing;
+
+namespace FootballLifeModing.Api;
+
+/// <summary>
+/// The crests and flags: reading one out of data/badges, and asking for the ones a league needs
+/// to be downloaded. The UI draws a crest from the club's initials when there isn't a picture,
+/// so nothing here has to succeed for the career to work.
+/// </summary>
+static class BadgeEndpoints
+{
+    public static void MapBadges(RouteGroupBuilder api)
+    {
+        var g = api.MapGroup("/badges");
+
+        g.MapGet("/{kind}/{id:long}", async (World w, BadgeStore store, string kind, long id) =>
+        {
+            if (!BadgeStore.Kinds.Contains(kind)) return Results.NotFound();
+            var file = store.FileOf(kind, id);
+            // most of the world's lower divisions have no logo anywhere, so a league without one
+            // wears its country's flag rather than a pair of initials
+            if (!File.Exists(file) && await FlagOf(w, store, kind, id) is { } flag) file = flag;
+            // the picture never changes under its id, so the browser can keep it
+            return File.Exists(file)
+                ? Results.File(file, "image/png", enableRangeProcessing: false, lastModified: File.GetLastWriteTimeUtc(file))
+                : Results.NotFound();
+        });
+
+        // which ids have a picture, so a list can be drawn without asking for each one
+        g.MapGet("/have/{kind}", (BadgeStore store, string kind) =>
+            BadgeStore.Kinds.Contains(kind) && Directory.Exists(Path.Combine(store.Dir, kind))
+                ? Directory.EnumerateFiles(Path.Combine(store.Dir, kind), "*.png")
+                    .Select(f => long.TryParse(Path.GetFileNameWithoutExtension(f), out var id) ? id : -1).Where(id => id > 0).ToList()
+                : []);
+
+        // the database is read first and let go of, so a long download doesn't hold up the rest of the app
+        g.MapPost("/nations", async (World w, BadgeFetcher f, CancellationToken token) =>
+        {
+            var nations = await w.Run(db => db.Connection.Rows<(long Id, string Name)>(
+                    "SELECT DISTINCT n.id, n.name FROM nation n JOIN competition c ON c.nation_id = n.id ORDER BY n.name")
+                .Select(n => new BadgeTarget("nations", n.Id, n.Name)).ToList());
+            return await f.Nations(nations, token);
+        });
+
+        // the cups of the structure files, which have no competition of their own to be fetched with
+        g.MapPost("/cups", async (World w, BadgeFetcher f, BadgeStore store, string? country, CancellationToken token) =>
+        {
+            store.Reload();
+            var found = 0;
+            var already = 0;
+            var missing = new List<string>();
+            foreach (var structure in Cups(w, country))
+            {
+                var report = await f.Logos(structure.Country, structure.Targets, token);
+                found += report.Found;
+                already += report.Already;
+                missing.AddRange(report.NotFound);
+            }
+            return new BadgeReport(found, missing.Count, already, missing);
+        });
+
+        g.MapPost("/competitions/{id:long}", async (World w, BadgeFetcher f, BadgeStore store, long id, CancellationToken token) =>
+        {
+            // aliases.json is read again here, so a name you have just corrected takes effect
+            store.Reload();
+            var work = await w.Run(db =>
+            {
+                var comp = db.Connection.Rows<(long Id, string Name, string Nation)>(
+                    "SELECT c.id, c.name, n.name FROM competition c JOIN nation n ON n.id = c.nation_id WHERE c.id = @id", new { id })
+                    .FirstOrDefault();
+                if (comp.Name == null) return null;
+                var targets = db.Connection.Rows<(long Id, string Name)>(
+                        "SELECT id, name FROM club WHERE competition_id = @id ORDER BY name", new { id })
+                    .Select(c => new BadgeTarget("clubs", c.Id, c.Name))
+                    .Prepend(new BadgeTarget("competitions", comp.Id, comp.Name)).ToList();
+                return new { comp.Nation, Targets = targets };
+            });
+            return work == null ? Results.NotFound() : Results.Ok(await f.Logos(work.Nation, work.Targets, token));
+        });
+
+        // every league in the database, in the background; it can be stopped and started again
+        g.MapGet("/all", (BadgeJob job) => job.State());
+        g.MapPost("/all", (World w, BadgeJob job, bool? missing) => job.Start(w, missing ?? false)
+            ? Results.Ok(job.State())
+            : Results.Conflict(new { error = "a run is already going" }));
+        g.MapDelete("/all", (BadgeJob job) => { job.Stop(); return job.State(); });
+
+        g.MapGet("/where", (BadgeStore store) => new
+        {
+            store.Dir, index = store.IndexFile, aliases = store.AliasesFile, unmatched = store.UnmatchedFile,
+            have = store.Counts(), count = store.Index.Count,
+        });
+    }
+
+    /// <summary>
+    /// Every country's cups as badge targets, in the country's own name so the catalogue is
+    /// looked in the right place. A super cup is a cup here: it is a trophy with a badge.
+    /// </summary>
+    internal static List<(string Country, List<BadgeTarget> Targets)> Cups(World w, string? country = null)
+    {
+        var countries = w.Structures.LoadAllShared().Select(f => f.Structure)
+            .Select(s => (Country: s.Name, Targets: s.Cups
+                .Select(c => new BadgeTarget(CupBadge.Kind, CupBadge.IdOf(c.Id), c.Name)).ToList()));
+        // the confederations' own competitions — the Champions League and its like — are badges
+        // of the same sort; no country holds them, so they are looked for across the catalogue
+        var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure)
+            .Select(b => (Country: b.Name, Targets: b.Competitions
+                .Select(c => new BadgeTarget(CupBadge.Kind, CupBadge.IdOf(c.Id), c.Name)).ToList()));
+        return countries.Concat(bodies)
+            .Where(x => x.Targets.Count > 0 && (country is null or "" || string.Equals(x.Country, country, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+    }
+
+    /// <summary>Which nation a league belongs to, remembered so a missing logo costs one query.</summary>
+    static readonly Dictionary<long, long?> Nations = [];
+
+    /// <summary>The same for the cups, which have no row in the database to ask.</summary>
+    static readonly SemaphoreSlim OneReader = new(1, 1);
+    static Dictionary<long, long?>? _cupNations;
+
+    /// <summary>
+    /// The flag of the country a competition is played in, if that flag has been downloaded.
+    /// Most of the world's lower divisions and smaller cups have no logo anywhere, and a country's
+    /// flag says more about one than two letters of its name do. A competition no country holds —
+    /// the Champions League and its like — has none, and keeps its initials.
+    /// </summary>
+    static async Task<string?> FlagOf(World w, BadgeStore store, string kind, long id)
+    {
+        var nation = kind switch
+        {
+            "competitions" => await LeagueNation(w, id),
+            CupBadge.Kind => await CupNation(w, id),
+            _ => null,
+        };
+        if (nation is not { } nationId) return null;
+        var flag = store.FileOf("nations", nationId);
+        return File.Exists(flag) ? flag : null;
+    }
+
+    static async Task<long?> LeagueNation(World w, long competition)
+    {
+        bool known;
+        long? nation;
+        lock (Nations) known = Nations.TryGetValue(competition, out nation);
+        if (known) return nation;
+        nation = await w.Run(db => db.Connection.Rows<long?>(
+            "SELECT nation_id FROM competition WHERE id = @id", new { id = competition }).FirstOrDefault());
+        lock (Nations) Nations[competition] = nation;
+        return nation;
+    }
+
+    /// <summary>
+    /// Every cup's country, read from the structure files once: a cup is named there, not in the
+    /// database, so there is nothing to look one up by. A confederation's competitions are in the
+    /// same list under the body's name, which matches no country, and so get no flag.
+    /// </summary>
+    static async Task<long?> CupNation(World w, long badge)
+    {
+        if (_cupNations is { } known) return known.GetValueOrDefault(badge);
+        await OneReader.WaitAsync();
+        try
+        {
+            if (_cupNations == null)
+            {
+                var nations = await w.Run(db => db.Connection.Rows<(long Id, string Name)>("SELECT id, name FROM nation")
+                    .GroupBy(n => n.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToDictionary(g => g.Key, g => g.First().Id, StringComparer.OrdinalIgnoreCase));
+                var map = new Dictionary<long, long?>();
+                foreach (var (country, targets) in Cups(w))
+                {
+                    var nation = nations.TryGetValue(country, out var found) ? found : (long?)null;
+                    foreach (var target in targets) map[target.Id] = nation;
+                }
+                _cupNations = map;
+            }
+        }
+        finally
+        {
+            OneReader.Release();
+        }
+        return _cupNations.GetValueOrDefault(badge);
+    }
+}

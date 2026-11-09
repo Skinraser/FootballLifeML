@@ -1,0 +1,164 @@
+{
+  "country": 93,
+  "name": "Uganda",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-08-27"
+      },
+      {
+        "opens": "2027-01-04",
+        "closes": "2027-02-04"
+      }
+    ],
+    "verify": [
+      "FUFA registration periods are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "uga-1",
+      "name": "Uganda Premier League",
+      "source": [
+        "Uganda Premier League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "18 clubs in 2026/27 (up from 16, with four promoted); reports say four will go down at the end of the season to return to 16",
+        "no relegation here: the FUFA Big League isn't in the data",
+        "the league must finish by mid-May because of AFCON 2027",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "uga-cup",
+      "name": "Stanbic Uganda Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "Round of 64",
+          "date": "2027-02-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Round of 32",
+          "date": "2027-02-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "uga-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Big League and regional entrants that make up most of the round of 64 aren't in the data, so the early rounds carry byes",
+        "dates follow the 2025/26 edition's calendar",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "uga-sc",
+      "name": "FUFA Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "FUFA Super Cup",
+          "date": "2026-08-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "uga-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "uga-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "uga-1",
+        "place": 2
+      },
+      "verify": [
+        "league champions against the Uganda Cup winners, played a few days before the league starts; date approximate"
+      ]
+    }
+  ]
+}

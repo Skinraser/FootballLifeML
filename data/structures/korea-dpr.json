@@ -1,0 +1,180 @@
+{
+  "country": 15,
+  "name": "Korea DPR",
+  "season": {
+    "starts": "2026-12-01",
+    "ends": "2027-10-31",
+    "windows": [
+      {
+        "opens": "2026-12-01",
+        "closes": "2027-02-28"
+      },
+      {
+        "opens": "2027-06-01",
+        "closes": "2027-06-30"
+      }
+    ],
+    "verify": [
+      "DPR Korea seasons have run roughly from December to October; dates are approximate, little is published",
+      "transfer windows are invented: no registration periods are published"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "prk-1",
+      "name": "DPR Premier Football League",
+      "source": [
+        "DPR Premier Football League"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-12-12",
+        "last": "2027-10-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "11 clubs in the data (the league has usually had 12-13), modelled as a double round-robin; the real format and calendar are only partly reported",
+        "relegation is to the DPR Korea Football League 2, which is not in the data, so nobody is relegated",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "prk-hwa",
+      "name": "Hwaebul Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2027-05-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-06-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-19",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "prk-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Hwaebul Cup, played since 2013 and treated here as the main domestic cup; all 11 league clubs enter the first round and the spare places are byes",
+        "dates are invented: the schedule is not published outside DPR Korea"
+      ]
+    },
+    {
+      "id": "prk-mgd",
+      "name": "Man'gyongdae Prize",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2027-03-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "prk-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Man'gyongdae Prize tournament, played in March and April around 15 April; modelled as a knockout of the league's clubs",
+        "dates are approximate and the real format (group stage in some years) is not confirmed"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "DPR Korea Championship",
+      "reason": "the September national championship also takes provincial and armed-forces sides that are not in the data"
+    }
+  ],
+  "verify": []
+}

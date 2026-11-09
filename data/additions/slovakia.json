@@ -1,0 +1,937 @@
+{
+  "country": 234,
+  "name": "Slovakia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Sizes: Niké liga 12 and 2. liga 16, unchanged over the last several seasons; both started 2026-27 at full size, no fill-ins.",
+    "Slovak First Division 2026-27: the database line-up is right. Dukla Banská Bystrica promoted as 2. liga champion, Tatran Prešov relegated (lost the play-off to Komárno). Sources: Wikipedia 2026-27 Niké liga, teraz.sk.",
+    "Slovak Second Division 2026-27: Slávia TU Košice was relegated to the 3. liga East (not in the database) and leaves; MFK Bytča (3. liga Central champion) is the missing club and is added. Galanta (West) and Humenné (East) were the other promoted clubs and are already in the database. Tatran Prešov came down from the Niké liga. Sources: Wikipedia 2026-27 2. liga, forzapitch 2. liga table (16 clubs, no Slávia), futbalnet.",
+    "'ŠK Slovan Bratislava U21' is taken to be Slovan Bratislava B; Žilina B and Slovan B play one level below their first teams, so the reserve rule holds.",
+    "Squads come from the Slovak FA registration system (futbalnet on sportnet.sme.sk), researched 2026-10-26: positions only GK/CB/CMF/CF, birth dates are years only (approximate), no heights or feet. Where the database already has the same person (same name, birth year within one), his exact database date is used so the import recognises and moves him.",
+    "Added with approximate values: Robert Severa (Bytča), Marek Beránek and Miroslav Tomek (Galanta) are on futbalnet without a shown nationality or position: nationality Slovakia and position CMF are placeholders.",
+    "Issah Mohammed (2006) is registered on futbalnet both at Žilina B and Bytča (loan); he is listed only at Bytča.",
+    "Žilina B: futbalnet lists every registered senior of the club; only players born 2003 or later were kept, to avoid first-team players.",
+    "Earlier research (2026-10-26) also covered a level-3 Slovak Lower Division, which this database does not have; that part was dropped."
+  ],
+  "leagues": [
+    {
+      "league": "Slovak First Division",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Slovak_First_Football_League",
+        "https://www.teraz.sk/sport/majster-slovan-vedie-o-pat-bodov-pred/656949-clanok.html"
+      ],
+      "missing_clubs": [],
+      "squad_additions": [],
+      "line_up": [
+        {
+          "club": "AS Trenčín",
+          "db_id": 820
+        },
+        {
+          "club": "Banská Bystrica",
+          "db_id": 2162,
+          "from": "Slovak Second Division (champion 2025-26)"
+        },
+        {
+          "club": "Dun. Streda",
+          "db_id": 2159
+        },
+        {
+          "club": "FC Košice",
+          "db_id": 5655
+        },
+        {
+          "club": "FC Spartak Trnava",
+          "db_id": 2178
+        },
+        {
+          "club": "FK Železiarne Podbrezová",
+          "db_id": 6459
+        },
+        {
+          "club": "KFC Komárno",
+          "db_id": 5653
+        },
+        {
+          "club": "MFK Ružomberok",
+          "db_id": 821
+        },
+        {
+          "club": "MFK Skalica",
+          "db_id": 5647
+        },
+        {
+          "club": "MFK Zemplín Michalovce",
+          "db_id": 6466
+        },
+        {
+          "club": "MŠK Žilina",
+          "db_id": 2175
+        },
+        {
+          "club": "ŠK Slovan Bratislava",
+          "db_id": 281
+        }
+      ],
+      "leaving": []
+    },
+    {
+      "league": "Slovak Second Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_2._Liga_(Slovakia)",
+        "https://forzapitch.com/leagues/slovacchia/2-liga-1",
+        "https://sportnet.sme.sk/futbalnet/k/mfk-bytca/tim/dospeli-m-a/tabulky/"
+      ],
+      "missing_clubs": [
+        {
+          "name": "MFK Bytča",
+          "short_name": "Bytča",
+          "sources": [
+            "https://sportnet.sme.sk/futbalnet/k/mfk-bytca/tim/dospeli-m-a/hraci/",
+            "https://en.wikipedia.org/wiki/MFK_Byt%C4%8Da"
+          ],
+          "players": [
+            {
+              "name": "Adrián Tkáč",
+              "birth_date": "1995",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6571a586dc8b72382df5a5/adrian-tkac/"
+              ]
+            },
+            {
+              "name": "Tobias Fuka",
+              "birth_date": "2005",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658a5986dc8b7238334033/tobias-fuka/"
+              ]
+            },
+            {
+              "name": "Erik Trautenberger",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65940f86dc8b723834d0fd/erik-trautenberger/"
+              ]
+            },
+            {
+              "name": "Andrej Knapec",
+              "birth_date": "2005",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6580a886dc8b7238318b60/andrej-knapec/"
+              ]
+            },
+            {
+              "name": "Vasyl Subotenko",
+              "birth_date": "2003",
+              "nationality": "Ukraine",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/62220ca45324cae380b834b4/vasyl-subotenko/"
+              ]
+            },
+            {
+              "name": "Kiano Falcao Casamalhuapa",
+              "birth_date": "2006",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/66f7009c20ce36d070915a4e/kianofalcao-casamalhuapa/"
+              ]
+            },
+            {
+              "name": "Robert Petrus",
+              "birth_date": "1994-01-13",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d656f1f86dc8b72382d6caf/robert-petrus/"
+              ]
+            },
+            {
+              "name": "Saleh Haruna",
+              "birth_date": "2006-01-01",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/699d48e82d75b679881fae5f/saleh-haruna/"
+              ]
+            },
+            {
+              "name": "Orion Patrick Mc Hugh",
+              "birth_date": "2001",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a69f7fca9b7c73915b9e0ab/orionpatrickmc-hugh/"
+              ]
+            },
+            {
+              "name": "Richard Hečko",
+              "birth_date": "2003",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657d8786dc8b723830d0e4/richard-hecko/"
+              ]
+            },
+            {
+              "name": "Matej Pavlík",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6581db86dc8b723831bd09/matej-pavlik/"
+              ]
+            },
+            {
+              "name": "Patrik Jakubík",
+              "birth_date": "2003-10-27",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65838186dc8b7238320c46/patrik-jakubik/"
+              ]
+            },
+            {
+              "name": "Rastislav Planeta",
+              "birth_date": "1985",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d655c6186dc8b723829c85d/rastislav-planeta/"
+              ]
+            },
+            {
+              "name": "Alex Mičienka",
+              "birth_date": "2006",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658de286dc8b723833de5a/alex-micienka/"
+              ]
+            },
+            {
+              "name": "Jakub Hrtánek",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65820186dc8b723831c2e1/jakub-hrtanek/"
+              ]
+            },
+            {
+              "name": "Samuel Kaštan",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65853886dc8b72383255ba/samuel-kastan/"
+              ]
+            },
+            {
+              "name": "Cesar Gustavo Luna Olmos",
+              "birth_date": "2006",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/69b2bfd22d75b679882142ff/cesargustavoluna-olmos/"
+              ]
+            },
+            {
+              "name": "Gabriel Gaňa",
+              "birth_date": "2003",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657a8e86dc8b72383015bb/gabriel-gana/"
+              ]
+            },
+            {
+              "name": "Jozef Chrenko",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658ee886dc8b7238340b3d/jozef-chrenko/"
+              ]
+            },
+            {
+              "name": "Arthur Miroslav Boženík",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6596e886dc8b723835303a/arthurmiroslav-bozenik/"
+              ]
+            },
+            {
+              "name": "Matej Zajac",
+              "birth_date": "2005",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65873a86dc8b723832b1ba/matej-zajac/"
+              ]
+            },
+            {
+              "name": "Michal Hrmo",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d5696ee9a5ee058dc02bdc0/michal-hrmo/"
+              ]
+            },
+            {
+              "name": "Gabriel Leonard Danuleasa",
+              "birth_date": "2003",
+              "nationality": "Romania",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a6c9429a9b7c73915ba8295/gabrielleonard-danuleasa/"
+              ]
+            },
+            {
+              "name": "Tobias Čongrády",
+              "birth_date": "2003-10-31",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657d8a86dc8b723830d2a0/tobias-congrady/"
+              ]
+            },
+            {
+              "name": "Issah Mohammed",
+              "birth_date": "2006-04-06",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/69970e8fee0d7d0fc5730f1a/issah-mohammed/"
+              ]
+            },
+            {
+              "name": "Solomon Gyan",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6aaa4a7cda066579ea668657/solomon-gyan/"
+              ]
+            },
+            {
+              "name": "Daniel Hundak",
+              "birth_date": "2000-06-23",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657b5186dc8b7238304ca5/daniel-hundak/"
+              ]
+            },
+            {
+              "name": "Alejandro Quiroz Laosa",
+              "birth_date": "2007",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a630187901ea953037e7be2/alejandroquiroz-laosa/"
+              ]
+            },
+            {
+              "name": "Luis Felipe Leal Dias",
+              "birth_date": "1997",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5e14d9327ad8b85a6baf2184/luisfelipeleal-dias/"
+              ]
+            },
+            {
+              "name": "Robert Severa",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/k/mfk-bytca/tim/dospeli-m-a/hraci/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "FC Slovan Galanta",
+          "sources": [
+            "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
+          ],
+          "players": [
+            {
+              "name": "Maxim Adam Amrich",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65825386dc8b723831d1bb/maximadam-amrich/"
+              ]
+            },
+            {
+              "name": "Filip Vavro",
+              "birth_date": "2006",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65862f86dc8b7238327f28/filip-vavro/"
+              ]
+            },
+            {
+              "name": "Kristián Mego",
+              "birth_date": "2002",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65759086dc8b72382ec9d1/kristian-mego/"
+              ]
+            },
+            {
+              "name": "David Murár",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657e2f86dc8b723830fcbf/david-murar/"
+              ]
+            },
+            {
+              "name": "Jozef Balog",
+              "birth_date": "2002",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65821886dc8b723831c90c/jozef-balog/"
+              ]
+            },
+            {
+              "name": "Martin Slaninka",
+              "birth_date": "1996-03-26",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65741686dc8b72382e78fc/martin-slaninka/"
+              ]
+            },
+            {
+              "name": "Michal Cehula",
+              "birth_date": "2001",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d5695729a5ee058dc02b53f/michal-cehula/"
+              ]
+            },
+            {
+              "name": "Oliver Patrnčiak",
+              "birth_date": "2003-12-14",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65891986dc8b7238330551/oliver-patrnciak/"
+              ]
+            },
+            {
+              "name": "Ronald Kočík",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d657fd186dc8b72383163de/ronald-kocik/"
+              ]
+            },
+            {
+              "name": "Damian Biliczký",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65932a86dc8b723834b48d/damian-biliczky/"
+              ]
+            },
+            {
+              "name": "Samuel Benovič",
+              "birth_date": "2001",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65758e86dc8b72382ec7f5/samuel-benovic/"
+              ]
+            },
+            {
+              "name": "Martinko Macák",
+              "birth_date": "2007-10-04",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658c7e86dc8b7238339cd8/martinko-macak/"
+              ]
+            },
+            {
+              "name": "Roman Kollárik",
+              "birth_date": "2006",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65895186dc8b72383310dc/roman-kollarik/"
+              ]
+            },
+            {
+              "name": "Jakub Jordán Jokel",
+              "birth_date": "2004-08-11",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65825586dc8b723831d266/jakubjordan-jokel/"
+              ]
+            },
+            {
+              "name": "Marcell Árki",
+              "birth_date": "2005-06-28",
+              "nationality": "Hungary",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a9fd1640c8c39fc24af05ab/marcell-arki/"
+              ]
+            },
+            {
+              "name": "Patrik Müllner",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65788386dc8b72382f8e5b/patrik-mullner/"
+              ]
+            },
+            {
+              "name": "Dárius Rusko",
+              "birth_date": "2004",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65758f86dc8b72382ec953/darius-rusko/"
+              ]
+            },
+            {
+              "name": "Nentaka Danjuma Bangs",
+              "birth_date": "2006",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6982503c13c8446fe667d1b8/nentakadanjuma-bangs/"
+              ]
+            },
+            {
+              "name": "Muhammed Bajo",
+              "birth_date": "2002",
+              "nationality": "Gambia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6425829748779bb6010f54ed/muhammed-bajo/"
+              ]
+            },
+            {
+              "name": "Lukáš Botlo",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658cc386dc8b723833acdb/lukas-botlo/"
+              ]
+            },
+            {
+              "name": "Marek Beránek",
+              "birth_date": "2003-05-16",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
+              ]
+            },
+            {
+              "name": "Miroslav Tomek",
+              "birth_date": "2001-11-01",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "MŠK Žilina B",
+          "sources": [
+            "https://sportnet.sme.sk/futbalnet/k/msk-zilina/tim/dospeli-m-b/hraci/"
+          ],
+          "players": [
+            {
+              "name": "Tamás Tarcsi",
+              "birth_date": "2007-10-26",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6587eb86dc8b723832d042/tamas-tarcsi/"
+              ]
+            },
+            {
+              "name": "Michal Kopál",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d5697799a5ee058dc02c0f4/michal-kopal/"
+              ]
+            },
+            {
+              "name": "Bruno Valko",
+              "birth_date": "2010",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6596ea86dc8b723835308d/bruno-valko/"
+              ]
+            },
+            {
+              "name": "Peter Turianský",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "GK",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65974286dc8b7238353eb6/peter-turiansky/"
+              ]
+            },
+            {
+              "name": "Matúš Pavlík",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658f0386dc8b7238341016/matus-pavlik/"
+              ]
+            },
+            {
+              "name": "Lukáš Žilinčík",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6590f886dc8b7238346621/lukas-zilincik/"
+              ]
+            },
+            {
+              "name": "Michal Svoboda",
+              "birth_date": "2005-02-15",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d5696a19a5ee058dc02bc02/michal-svoboda/"
+              ]
+            },
+            {
+              "name": "Tadeáš Korenčík",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658e8386dc8b723833fb3e/tadeas-korencik/"
+              ]
+            },
+            {
+              "name": "Johan Per Magnus Albin",
+              "birth_date": "2003",
+              "nationality": "Sweden",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a97d8950c8c39fc24ae2fd6/johanpermagnus-albin/"
+              ]
+            },
+            {
+              "name": "Sebastian Pavlus",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65935c86dc8b723834ba20/sebastian-pavlus/"
+              ]
+            },
+            {
+              "name": "Yusif Haruna Nablise",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a870c0fe79286beb27ae81e/yusifharuna-nablise/"
+              ]
+            },
+            {
+              "name": "Marcus Arnold Traore",
+              "birth_date": "2006",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/67b826ffb5188503be28ef58/marcusarnold-traore/"
+              ]
+            },
+            {
+              "name": "Ben Sowah Adjei",
+              "birth_date": "2008",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/6a63529d901ea953037ea3b4/bensowah-adjei/"
+              ]
+            },
+            {
+              "name": "Mário Charamza",
+              "birth_date": "2010",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6593b386dc8b723834c72f/mario-charamza/"
+              ]
+            },
+            {
+              "name": "Abdul Majid Ibrahim",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/69959c2fee0d7d0fc57304d8/abdulmajid-ibrahim/"
+              ]
+            },
+            {
+              "name": "Dominik Pecsuk",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658b3486dc8b7238336783/dominik-pecsuk/"
+              ]
+            },
+            {
+              "name": "Marko Václavek",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65946b86dc8b723834dd4c/marko-vaclavek/"
+              ]
+            },
+            {
+              "name": "Róbert Petruška",
+              "birth_date": "2006-08-07",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6584a286dc8b72383238d1/robert-petruska/"
+              ]
+            },
+            {
+              "name": "Tobias Hrobárik",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65969786dc8b72383523db/tobias-hrobarik/"
+              ]
+            },
+            {
+              "name": "Tobias Kopecký",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658d3286dc8b723833c07c/tobias-kopecky/"
+              ]
+            },
+            {
+              "name": "Alex Vrábel",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CMF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65942986dc8b723834d502/alex-vrabel/"
+              ]
+            },
+            {
+              "name": "Lukáš Prokop",
+              "birth_date": "2004-10-12",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d6584ae86dc8b7238323ab1/lukas-prokop/"
+              ]
+            },
+            {
+              "name": "Talla Diouf",
+              "birth_date": "2007",
+              "nationality": "Senegal",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/69cbeb052d75b679882290bd/talla-diouf/"
+              ]
+            },
+            {
+              "name": "Dominik Kmeť",
+              "birth_date": "2007",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658c9d86dc8b723833a501/dominik-kmet/"
+              ]
+            },
+            {
+              "name": "Šimon Koribský",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658b2186dc8b7238336260/simon-koribsky/"
+              ]
+            },
+            {
+              "name": "Gianluigi Barčík",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d65962486dc8b7238351395/gianluigi-barcik/"
+              ]
+            },
+            {
+              "name": "Marco Prekop",
+              "birth_date": "2009",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658e4986dc8b723833eedd/marco-prekop/"
+              ]
+            },
+            {
+              "name": "Patrik Baleja",
+              "birth_date": "2007-07-23",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658e2186dc8b723833e81a/patrik-baleja/"
+              ]
+            },
+            {
+              "name": "Lukáš Michalík",
+              "birth_date": "2008",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658e2186dc8b723833e81e/lukas-michalik/"
+              ]
+            },
+            {
+              "name": "František Kóša",
+              "birth_date": "2006-03-02",
+              "nationality": "Slovakia",
+              "position": "CF",
+              "sources": [
+                "https://sportnet.sme.sk/futbalnet/clen/5d658d7886dc8b723833cdbf/frantisek-kosa/"
+              ]
+            }
+          ]
+        }
+      ],
+      "line_up": [
+        {
+          "club": "FC Petržalka",
+          "db_id": 742
+        },
+        {
+          "club": "FC Slovan Galanta",
+          "db_id": 5656,
+          "from": "3. liga West (champion)"
+        },
+        {
+          "club": "FC TATRAN Prešov",
+          "db_id": 2180,
+          "from": "Slovak First Division (relegated 2025-26)"
+        },
+        {
+          "club": "FC ŠTK 1914 Šamorín",
+          "db_id": 5639
+        },
+        {
+          "club": "FK Humenné",
+          "db_id": 2157,
+          "from": "3. liga East (champion)"
+        },
+        {
+          "club": "FK Inter Bratislava",
+          "db_id": 2169
+        },
+        {
+          "club": "Lehota pod Vtáčnikom",
+          "db_id": 3177
+        },
+        {
+          "club": "Liptovský Mikuláš",
+          "db_id": 5623
+        },
+        {
+          "club": "MFK Zvolen",
+          "db_id": 5638
+        },
+        {
+          "club": "MŠK Považská Bystrica",
+          "db_id": 2769
+        },
+        {
+          "club": "MŠK Žilina B",
+          "db_id": 5632
+        },
+        {
+          "club": "OFK Malženice",
+          "db_id": 2852
+        },
+        {
+          "club": "Pohronie",
+          "db_id": 5640
+        },
+        {
+          "club": "Zlaté Moravce",
+          "db_id": 6461
+        },
+        {
+          "club": "ŠK Slovan Bratislava U21",
+          "db_id": 6464
+        },
+        {
+          "club": "MFK Bytča",
+          "db_id": null,
+          "from": "3. liga Central (champion)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Slávia TU Košice",
+          "db_id": 2735,
+          "to_league": null,
+          "why": "relegated to the 3. liga East after 2025-26 (not in the database)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+<!-- every country file the research wrote -->
+<section class="panel countries">
+  <mat-form-field subscriptSizing="dynamic"><mat-label>Search countries (Y)</mat-label>
+    <input matInput data-search [(ngModel)]="search" (ngModelChange)="refilter()" /></mat-form-field>
+  <mat-form-field subscriptSizing="dynamic"><mat-label>Show</mat-label>
+    <mat-select [(ngModel)]="show" (ngModelChange)="refilter()">
+      <mat-option value="open">With something to review</mat-option>
+      <mat-option value="all">Every country researched</mat-option>
+    </mat-select></mat-form-field>
+  <div class="totals muted">{{ totals().clubs }} clubs and {{ totals().players }} players to review</div>
+  <div class="list" data-list>
+    @for (r of shownRows(); track r.file) {
+      <button class="country" [class.selected]="r.country != null && r.country === country()" (click)="choose(r)"
+              [attr.tabindex]="r.country === country() ? 0 : -1">
+        <span class="name">{{ r.name ?? r.file }}<small>{{ r.error ?? (r.leagues + ' leagues · researched ' + r.researched) }}</small></span>
+        <span class="chip" [class]="rowChip(r).cls">{{ rowChip(r).text }}</span>
+      </button>
+    } @empty {
+      <p class="muted empty">Nothing to review. Research files go in data/additions.</p>
+    }
+  </div>
+</section>
+
+<!-- the chosen country -->
+<section class="panel detail">
+  @if (plan(); as p) {
+    <div class="head">
+      <h2 class="title">{{ p.name }}<span class="sub">researched {{ p.researched }}</span></h2>
+      <span class="spacer"></span>
+      <button matButton (click)="pickAll()">Pick all to review</button>
+      <button matButton (click)="clearPicks()" [disabled]="!selected().size">Clear</button>
+    </div>
+    <div class="actions">
+      <span class="muted">{{ selectedPending().length }} picked to add{{ selectedMoves().length ? ' · ' + selectedMoves().length + ' to move' : '' }}{{ selectedRejected().length ? ' · ' + selectedRejected().length + ' rejected' : '' }}</span>
+      <span class="spacer"></span>
+      @if (selectedRejected().length) {
+        <button matButton (click)="unreject()" [disabled]="busy()">Back to review</button>
+      }
+      <button matButton class="danger" (click)="reject()" [disabled]="busy() || !selectedPending().length">Reject</button>
+      <button matButton="filled" (click)="accept()" [disabled]="busy() || !(selectedPending().length + selectedMoves().length)">
+        <span class="pad-btn x">X</span> Add to the database</button>
+    </div>
+
+    <div class="scroll">
+      @if (p.notes.length) {
+        <div class="notes">
+          <h3>Research notes</h3>
+          <ul>@for (n of p.notes; track $index) { <li>{{ n }}</li> }</ul>
+        </div>
+      }
+
+      @for (l of p.leagues; track l.league) {
+        <div class="league">
+          <div class="league-head">
+            <span class="level"><b>{{ l.level }}</b>Level</span>
+            <span class="name">{{ l.league }}<small>{{ l.realClubs }} real clubs · {{ l.new ? 'a new league: created with the first club you add' : l.clubsInData + ' in the database' }}</small></span>
+            <span class="rating" [class]="ratingClass(l.estimateLevel)" title="Level added players get">{{ l.estimateLevel }}</span>
+            @if (leaguePending(l)) { <button matButton (click)="pickAll(l)">Pick league</button> }
+          </div>
+          @if (l.problem) { <p class="problem">{{ l.problem }}</p> }
+          @if (l.sources.length) {
+            <p class="sources">@for (s of l.sources; track $index) { <span [title]="s">{{ host(s) }}</span> }</p>
+          }
+
+          @if (l.moves?.length) {
+            <h4>Clubs that move here</h4>
+            @for (m of l.moves; track m.key) {
+              <div class="item" [class.picked]="isSelected(m.key)">
+                <button class="pick" (click)="toggle(m)" [disabled]="!pickable(m)">
+                  <span class="box">{{ isSelected(m.key) ? '✓' : '' }}</span>
+                  <span class="name">{{ m.name }}<small>{{ m.problem }}</small></span>
+                  <span class="chip" [class]="statusClass(m.status)">{{ statusText(m.status) }}</span>
+                </button>
+              </div>
+            }
+          }
+
+          @if (l.clubs.length) {
+            <h4>Missing clubs</h4>
+            @for (c of l.clubs; track c.key) {
+              <div class="item" [class.picked]="isSelected(c.key)">
+                <button class="pick" (click)="toggle(c)" [disabled]="!pickable(c)">
+                  <span class="box">{{ isSelected(c.key) ? '✓' : '' }}</span>
+                  <span class="name">{{ c.name }}<small>{{ clubPlayersLabel(c) }}{{ c.problem ? ' · ' + c.problem : '' }}</small></span>
+                  <span class="chip" [class]="statusClass(c.status)">{{ statusText(c.status) }}</span>
+                </button>
+                @if (movableCount(c)) { <button matButton (click)="pickMoves(c)">Pick {{ movableCount(c) }} to move</button> }
+                <button matButton (click)="toggleExpanded(c.key)">{{ expanded().has(c.key) ? 'Hide squad' : 'Squad' }}</button>
+              </div>
+              @if (expanded().has(c.key)) {
+                <div class="squad">
+                  @for (pl of c.players; track pl.key) {
+                    <div class="player" [class.picked]="isSelected(pl.key)">
+                      @if (movable(pl)) {
+                        <button class="move" (click)="toggle(pl)" [attr.aria-label]="'Move ' + pl.name + ' here'">{{ isSelected(pl.key) ? '✓' : '' }}</button>
+                      } @else { <span class="pos">{{ pl.position }}</span> }
+                      <span class="pname">{{ pl.name }}</span>
+                      <span class="muted">{{ pl.nationality }}</span>
+                      <span class="muted">{{ pl.birthDate }} · {{ pl.age }}</span>
+                      <span class="chip" [class]="statusClass(pl.status)" [title]="pl.problem ?? ''">{{ statusLabel(pl) }}</span>
+                      @if (pl.problem) { <span class="where" [class.bad]="pl.status === 'invalid'">{{ pl.problem }}</span> }
+                    </div>
+                  }
+                  @if (c.sources.length) {
+                    <p class="sources">@for (s of c.sources; track $index) { <span [title]="s">{{ host(s) }}</span> }</p>
+                  }
+                </div>
+              }
+            }
+          }
+
+          @for (s of l.squads; track s.club) {
+            <h4>Missing from {{ s.club }}</h4>
+            @if (s.problem) { <p class="problem">{{ s.problem }}</p> }
+            @for (pl of s.players; track pl.key) {
+              <div class="item" [class.picked]="isSelected(pl.key)">
+                <button class="pick" (click)="toggle(pl)" [disabled]="!pickable(pl)">
+                  <span class="box">{{ isSelected(pl.key) ? '✓' : '' }}</span>
+                  <span class="pos">{{ pl.position }}</span>
+                  <span class="name">{{ pl.name }}<small>{{ pl.nationality }} · {{ pl.birthDate }} · {{ pl.age }}{{ pl.problem ? ' · ' + pl.problem : '' }}</small></span>
+                  <span class="chip" [class]="statusClass(pl.status)">{{ statusLabel(pl) }}</span>
+                </button>
+              </div>
+            }
+          }
+
+          @if (!l.clubs.length && !l.squads.length && !l.moves?.length) { <p class="muted">Nothing missing.</p> }
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="muted empty">Pick a country.</p>
+  }
+</section>

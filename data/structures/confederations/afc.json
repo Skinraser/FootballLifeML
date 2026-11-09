@@ -1,0 +1,2868 @@
+{
+ "id": "afc",
+ "name": "AFC",
+ "kind": "confederation",
+ "confederation": "AFC",
+ "reference": "docs/continental/afc.md",
+ "regions": [
+  {
+   "id": "west",
+   "name": "West (West, South and Central zones)",
+   "members": [
+    "KSA",
+    "UAE",
+    "IRN",
+    "QAT",
+    "UZB",
+    "JOR",
+    "IRQ",
+    "BHR",
+    "OMA",
+    "KUW",
+    "TKM",
+    "TJK",
+    "KGZ",
+    "LBN",
+    "IND",
+    "BAN",
+    "SYR",
+    "MDV",
+    "BHU",
+    "PLE",
+    "NEP",
+    "AFG",
+    "SRI",
+    "YEM",
+    "PAK"
+   ]
+  },
+  {
+   "id": "east",
+   "name": "East (East and ASEAN zones)",
+   "members": [
+    "JPN",
+    "KOR",
+    "THA",
+    "CHN",
+    "AUS",
+    "MAS",
+    "SIN",
+    "VIE",
+    "CAM",
+    "IDN",
+    "HKG",
+    "PHI",
+    "TPE",
+    "MYA",
+    "MNG",
+    "PRK",
+    "LAO",
+    "MAC",
+    "BRU",
+    "TLS",
+    "GUM",
+    "NMI"
+   ]
+  }
+ ],
+ "rankings": [
+  {
+   "id": "afc-west",
+   "name": "Association ranking, West",
+   "of": "association",
+   "method": "afc_association",
+   "region": "west",
+   "seasons": 8,
+   "decimals": 3,
+   "truncate": false,
+   "fixed": "season_end",
+   "decides": "Places two seasons later: 2025/26 sets 2027/28",
+   "points": {
+    "acle_preliminary_win": 0.3,
+    "acle_preliminary_draw": 0.15,
+    "acl2_preliminary_win": 0.2,
+    "acl2_preliminary_draw": 0.1,
+    "acgl_preliminary_win": 0.1,
+    "acgl_preliminary_draw": 0.05,
+    "acgl_preliminary_out": 0.5,
+    "win": 3,
+    "draw": 1,
+    "group_bonus": 3,
+    "round_of_16_bonus": 3,
+    "quarter_final_bonus": 1.5,
+    "acgl_quarter_final_bonus": 3,
+    "semi_final_bonus": 1.5,
+    "final_bonus": 1.5,
+    "acl2_share": 0.6667,
+    "acgl_share": 0.3333
+   },
+   "columns": [
+    {
+     "label": "2017",
+     "weight": 0.3
+    },
+    {
+     "label": "2018",
+     "weight": 0.4
+    },
+    {
+     "label": "2019",
+     "weight": 0.5
+    },
+    {
+     "label": "2021",
+     "weight": 0.6
+    },
+    {
+     "label": "2022",
+     "weight": 0.7
+    },
+    {
+     "label": "2023/24",
+     "weight": 0.8
+    },
+    {
+     "label": "2024/25",
+     "weight": 0.9
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "KSA",
+     "values": [
+      18.6,
+      10,
+      26.35,
+      20.95,
+      19.075,
+      27.1,
+      34.542,
+      31.1
+     ]
+    },
+    {
+     "code": "UAE",
+     "values": [
+      11.35,
+      8.1,
+      7.633,
+      14.4,
+      8.083,
+      25.5,
+      16.4,
+      19.55
+     ]
+    },
+    {
+     "code": "IRN",
+     "values": [
+      16.2,
+      18.85,
+      11.5,
+      14.225,
+      13.25,
+      9.3,
+      13.274,
+      16.102
+     ]
+    },
+    {
+     "code": "QAT",
+     "values": [
+      13.4,
+      19.85,
+      15.9,
+      7.3,
+      13.5,
+      8.1,
+      14.701,
+      15.896
+     ]
+    },
+    {
+     "code": "UZB",
+     "values": [
+      5.05,
+      9.4,
+      9,
+      8.96,
+      10.057,
+      11.25,
+      10.333,
+      6.76
+     ]
+    },
+    {
+     "code": "JOR",
+     "values": [
+      4.9,
+      7.633,
+      7.967,
+      4.893,
+      6,
+      5.415,
+      12,
+      12.555
+     ]
+    },
+    {
+     "code": "IRQ",
+     "values": [
+      8.933,
+      8.633,
+      8.3,
+      3.25,
+      7.45,
+      7.473,
+      8.5,
+      11.086
+     ]
+    },
+    {
+     "code": "BHR",
+     "values": [
+      3.467,
+      1.633,
+      2.5,
+      5.51,
+      5.215,
+      7.02,
+      7.583,
+      7.207
+     ]
+    },
+    {
+     "code": "OMA",
+     "values": [
+      2.2,
+      1.583,
+      1.433,
+      0,
+      6.795,
+      9.78,
+      9,
+      6.722
+     ]
+    },
+    {
+     "code": "KUW",
+     "values": [
+      0,
+      0,
+      3.433,
+      7.07,
+      4.16,
+      3.165,
+      8.075,
+      9.572
+     ]
+    },
+    {
+     "code": "TKM",
+     "values": [
+      4.483,
+      7.583,
+      5.267,
+      3.125,
+      2.64,
+      3.463,
+      7.45,
+      6.494
+     ]
+    },
+    {
+     "code": "TJK",
+     "values": [
+      12.9,
+      4.433,
+      3,
+      4.97,
+      2.493,
+      2.23,
+      3.276,
+      5.774
+     ]
+    },
+    {
+     "code": "KGZ",
+     "values": [
+      1.4,
+      0.15,
+      2.433,
+      0.835,
+      0.565,
+      11.83,
+      4.6,
+      6.158
+     ]
+    },
+    {
+     "code": "LBN",
+     "values": [
+      0.833,
+      3.933,
+      6.933,
+      2.67,
+      1.525,
+      4.84,
+      4.5,
+      5.806
+     ]
+    },
+    {
+     "code": "IND",
+     "values": [
+      6.25,
+      4.417,
+      3.217,
+      3.677,
+      4.797,
+      3.453,
+      6.5,
+      1.338
+     ]
+    },
+    {
+     "code": "BAN",
+     "values": [
+      1.333,
+      1.433,
+      6.933,
+      2.79,
+      3.76,
+      4.73,
+      1.5,
+      2.433
+     ]
+    },
+    {
+     "code": "SYR",
+     "values": [
+      5.933,
+      2,
+      3.133,
+      1.785,
+      2.89,
+      1.4,
+      2.5,
+      1
+     ]
+    },
+    {
+     "code": "MDV",
+     "values": [
+      4.3,
+      4.3,
+      0,
+      0.2,
+      2.03,
+      2.64,
+      1.5,
+      0.5
+     ]
+    },
+    {
+     "code": "BHU",
+     "values": [
+      0.15,
+      0.15,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      3.6,
+      2.544
+     ]
+    },
+    {
+     "code": "PLE",
+     "values": [
+      0.2,
+      0.15,
+      2.967,
+      0.835,
+      0.61,
+      0.1,
+      2.5,
+      0
+     ]
+    },
+    {
+     "code": "NEP",
+     "values": [
+      0,
+      0,
+      0.667,
+      0.2,
+      0.1,
+      0.2,
+      0.5,
+      0
+     ]
+    },
+    {
+     "code": "AFG",
+     "values": [
+      0.15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "code": "SRI",
+     "values": [
+      0.1,
+      0,
+      0.35,
+      0.1,
+      0.2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "YEM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "PAK",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": [
+    "which clubs divide the main-stage average",
+    "2020 doesn't count; the 2017 season stands in for it (AFC Competitions Committee, 2020 and 2022)"
+   ]
+  },
+  {
+   "id": "afc-east",
+   "name": "Association ranking, East",
+   "of": "association",
+   "method": "afc_association",
+   "region": "east",
+   "seasons": 8,
+   "decimals": 3,
+   "truncate": false,
+   "fixed": "season_end",
+   "decides": "Places two seasons later: 2025/26 sets 2027/28",
+   "points": {
+    "acle_preliminary_win": 0.3,
+    "acle_preliminary_draw": 0.15,
+    "acl2_preliminary_win": 0.2,
+    "acl2_preliminary_draw": 0.1,
+    "acgl_preliminary_win": 0.1,
+    "acgl_preliminary_draw": 0.05,
+    "acgl_preliminary_out": 0.5,
+    "win": 3,
+    "draw": 1,
+    "group_bonus": 3,
+    "round_of_16_bonus": 3,
+    "quarter_final_bonus": 1.5,
+    "acgl_quarter_final_bonus": 3,
+    "semi_final_bonus": 1.5,
+    "final_bonus": 1.5,
+    "acl2_share": 0.6667,
+    "acgl_share": 0.3333
+   },
+   "columns": [
+    {
+     "label": "2017",
+     "weight": 0.3
+    },
+    {
+     "label": "2018",
+     "weight": 0.4
+    },
+    {
+     "label": "2019",
+     "weight": 0.5
+    },
+    {
+     "label": "2021",
+     "weight": 0.6
+    },
+    {
+     "label": "2022",
+     "weight": 0.7
+    },
+    {
+     "label": "2023/24",
+     "weight": 0.8
+    },
+    {
+     "label": "2024/25",
+     "weight": 0.9
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "JPN",
+     "values": [
+      21.85,
+      13.85,
+      21.8,
+      17.875,
+      20.088,
+      21.35,
+      27.97,
+      30.375
+     ]
+    },
+    {
+     "code": "KOR",
+     "values": [
+      9.95,
+      18.35,
+      13.6,
+      22.75,
+      15.8,
+      22.35,
+      14.762,
+      14.333
+     ]
+    },
+    {
+     "code": "THA",
+     "values": [
+      15.05,
+      16.2,
+      5.05,
+      8.5,
+      11.11,
+      8.567,
+      14.875,
+      16.208
+     ]
+    },
+    {
+     "code": "CHN",
+     "values": [
+      24.567,
+      16.2,
+      17.35,
+      0.8,
+      0.5,
+      11.9,
+      10.25,
+      7.383
+     ]
+    },
+    {
+     "code": "AUS",
+     "values": [
+      5.9,
+      7.3,
+      2.6,
+      0,
+      7.9,
+      10.593,
+      12.796,
+      17.667
+     ]
+    },
+    {
+     "code": "MAS",
+     "values": [
+      4.395,
+      3.633,
+      4.45,
+      4,
+      9.677,
+      6.213,
+      15.511,
+      12.083
+     ]
+    },
+    {
+     "code": "SIN",
+     "values": [
+      5.138,
+      5.617,
+      4.133,
+      0,
+      3.253,
+      3.64,
+      14.833,
+      14.5
+     ]
+    },
+    {
+     "code": "VIE",
+     "values": [
+      2.8,
+      3.267,
+      10.752,
+      6,
+      5.3,
+      5.4,
+      11.333,
+      8.667
+     ]
+    },
+    {
+     "code": "CAM",
+     "values": [
+      1.683,
+      2.25,
+      1,
+      0,
+      2.07,
+      5.62,
+      11,
+      10.1
+     ]
+    },
+    {
+     "code": "IDN",
+     "values": [
+      0,
+      4.1,
+      5.045,
+      0,
+      3.96,
+      3.56,
+      7.204,
+      11.033
+     ]
+    },
+    {
+     "code": "HKG",
+     "values": [
+      1.75,
+      3.3,
+      3.65,
+      7.333,
+      6.587,
+      4.9,
+      3.333,
+      4.333
+     ]
+    },
+    {
+     "code": "PHI",
+     "values": [
+      8.12,
+      5.843,
+      4.782,
+      2.6,
+      0.3,
+      0.6,
+      3.667,
+      5.875
+     ]
+    },
+    {
+     "code": "TPE",
+     "values": [
+      0,
+      0,
+      0.333,
+      2,
+      0,
+      5.145,
+      6.05,
+      3.6
+     ]
+    },
+    {
+     "code": "MYA",
+     "values": [
+      1.3,
+      4.062,
+      1.6,
+      0,
+      0,
+      1.64,
+      7.15,
+      2.05
+     ]
+    },
+    {
+     "code": "MNG",
+     "values": [
+      0,
+      0.1,
+      0.1,
+      0,
+      0.1,
+      5.08,
+      2.2,
+      3.6
+     ]
+    },
+    {
+     "code": "PRK",
+     "values": [
+      3.433,
+      7.433,
+      11.067,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LAO",
+     "values": [
+      0.15,
+      0.15,
+      0.333,
+      0,
+      0,
+      0.1,
+      1.65,
+      1.55
+     ]
+    },
+    {
+     "code": "MAC",
+     "values": [
+      0,
+      4,
+      0,
+      0,
+      0,
+      1.37,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRU",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "TLS",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GUM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "NMI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "competitions": [
+  {
+   "id": "afc-wcq",
+   "name": "FIFA World Cup qualification",
+   "short": "World Cup qualifying",
+   "kind": "national_team",
+   "edition": "2028",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "all",
+        "stage": "afc-wcq-gs",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Every AFC association enters"
+    ]
+   },
+   "stages": [
+    {
+     "id": "afc-wcq-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 46,
+     "groups": 8,
+     "meetings": 2,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2028-09-20",
+      "2028-09-24",
+      "2028-09-28",
+      "2028-10-02",
+      "2028-11-14",
+      "2028-11-18",
+      "2029-03-20",
+      "2029-03-24",
+      "2029-06-05",
+      "2029-06-09"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "best": 8,
+       "to": "fifa/wc-gs",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 1,
+       "to": "fifa/wc-ipo",
+       "next": false
+      }
+     ],
+     "notes": [
+      "Played over the international windows of 2028 and 2029"
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "Eight groups in one round rather than the AFC's real three rounds; the 2030 format was not published"
+   ]
+  },
+  {
+   "id": "asian-cup",
+   "name": "AFC Asian Cup",
+   "short": "Asian Cup",
+   "kind": "national_team",
+   "edition": "2027",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [],
+      "members": [
+       "KSA"
+      ],
+      "places": [
+       {
+        "slot": "host",
+        "stage": "ac-gs",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [],
+      "members": [],
+      "places": [
+       {
+        "slot": "ranking",
+        "stage": "ac-gs",
+        "count": 23
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Hosts: Saudi Arabia",
+     "Qualifying for 2027 was over before a 2026/27 career begins, so the other 23 places go to the AFC's best in the ranking"
+    ]
+   },
+   "stages": [
+    {
+     "id": "ac-gs",
+     "name": "Group stage",
+     "kind": "groups",
+     "clubs": 24,
+     "groups": 6,
+     "meetings": 1,
+     "pots": 4,
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "goal_difference",
+      "goals_for",
+      "fair_play",
+      "fifa_ranking"
+     ],
+     "draw": "pots",
+     "dates": [
+      "2027-01-07",
+      "2027-01-12",
+      "2027-01-17"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "ac-r16",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        3,
+        3
+       ],
+       "best": 4,
+       "to": "ac-r16",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ac-r16",
+     "name": "Round of 16",
+     "kind": "knockout",
+     "clubs": 16,
+     "advance": 8,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-01-22"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ac-qf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ac-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "advance": 4,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-01-26"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ac-sf",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ac-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "advance": 2,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-01-30"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "ac-f",
+       "next": false
+      }
+     ],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "ac-f",
+     "name": "Final",
+     "kind": "knockout",
+     "clubs": 2,
+     "advance": 1,
+     "extra_time": true,
+     "penalties": true,
+     "neutral": true,
+     "draw": "fixed",
+     "dates": [
+      "2027-02-05"
+     ],
+     "out": [],
+     "legs": 1,
+     "away_goals": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw_rules": [],
+     "notes": [],
+     "verify": []
+    }
+   ],
+   "verify": [
+    "The tournament runs 7 January to 5 February 2027 in Riyadh, Jeddah and Al Khobar (AFC); the match days in between are spread over it",
+    "The 24 finalists are the AFC's best in the ranking, not the teams that really qualified"
+   ]
+  },
+  {
+   "id": "acle",
+   "name": "AFC Champions League Elite",
+   "short": "ACLE",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [
+       1,
+       1
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "acle-ps-west",
+        "count": 1
+       },
+       {
+        "slot": "5",
+        "stage": "acle-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       2,
+       2
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "acle-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       3,
+       3
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       4,
+       4
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       5,
+       5
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       7
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       1,
+       1
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "acle-ps-east",
+        "count": 1
+       },
+       {
+        "slot": "5",
+        "stage": "acle-ps-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       2,
+       2
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "4",
+        "stage": "acle-ps-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       3,
+       3
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "3",
+        "stage": "acle-ls-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       4,
+       4
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ls-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       5,
+       5
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acle-ps-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ls-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       7
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acle-ps-east",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "acle",
+      "place": "winner",
+      "stage": "acle-ls",
+      "by_region": true,
+      "adds": false,
+      "note": "Takes one of its association's places, or an extra one if the association has none of this kind"
+     },
+     {
+      "of": "acl2",
+      "place": "winner",
+      "stage": "acle-ps",
+      "by_region": true,
+      "adds": false,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Slots are the association's own order of its clubs: its top seed must be its league champion",
+     "Only clubs in the top half of the league can qualify on league position; cup winners can always",
+     "At most 6 clubs per association in all three competitions; ACLE at most 5 (3 direct, 2 preliminary), ACL2 2, ACGL 2",
+     "Unused places go to the highest-ranked eligible association of the same region",
+     "An association that fails the AFC's criteria has its direct places turned into preliminary places"
+    ]
+   },
+   "stages": [
+    {
+     "id": "acle-ps-west",
+     "name": "Preliminary stage, West",
+     "kind": "knockout",
+     "region": "west",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-ls-west",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "acl2-gs-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acle-ps-east",
+     "name": "Preliminary stage, East",
+     "kind": "knockout",
+     "region": "east",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-ls-east",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "acl2-gs-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acle-ls-west",
+     "name": "League stage, West",
+     "kind": "column_league",
+     "region": "west",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "matches": 8,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "wins",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "grid_columns",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        8
+       ],
+       "to": "acle-r16-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "4 home and 4 away matches against 8 different clubs: a 4×4 grid, each club hosting the column to its right and visiting the one to its left",
+      "Matchdays 1–6 between 14 Sep and 8 Dec 2026, 7–8 between 8 and 17 Feb 2027"
+     ],
+     "verify": [
+      "how the pots are made (reported: association rank and club order)"
+     ]
+    },
+    {
+     "id": "acle-ls-east",
+     "name": "League stage, East",
+     "kind": "column_league",
+     "region": "east",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "matches": 8,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "goal_difference",
+      "goals_for",
+      "wins",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart",
+      "grid_columns",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        8
+       ],
+       "to": "acle-r16-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acle-r16-west",
+     "name": "Round of 16, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-qf",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "1v8, 2v7, 3v6, 4v5; the lower-ranked club hosts the first leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acle-r16-east",
+     "name": "Round of 16, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-qf",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acle-qf",
+     "name": "Quarter-finals",
+     "kind": "knockout",
+     "clubs": 8,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "open",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-sf",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Centralised in Saudi Arabia from here on; drawn across regions, but the two regions' top seeds can't meet before the final"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acle-sf",
+     "name": "Semi-finals",
+     "kind": "knockout",
+     "clubs": 4,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acle-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acle-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": true,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-05-01"
+     ],
+     "venue": "Saudi Arabia",
+     "notes": [],
+     "verify": [
+      "the 2027 venue"
+     ]
+    }
+   ],
+   "verify": [
+    "the ACLE play-off for places 7–10 recommended from 2027/28 (top 6 straight to the round of 16)"
+   ]
+  },
+  {
+   "id": "acl2",
+   "name": "AFC Champions League Two",
+   "short": "ACL2",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [
+       1,
+       1
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "6",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       2,
+       2
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "5",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       3,
+       3
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "4",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       4,
+       4
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "3",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       5,
+       5
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "3",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       7
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acl2-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       8,
+       10
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acl2-gs-west",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acl2-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       11,
+       12
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acl2-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       1,
+       1
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "6",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       2,
+       2
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "5",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       3,
+       3
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "4",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       4,
+       4
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "3",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       5,
+       5
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "3",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       6,
+       6
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       7,
+       7
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acl2-gs-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       8,
+       10
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acl2-gs-east",
+        "count": 1
+       },
+       {
+        "slot": "2",
+        "stage": "acl2-ps-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       11,
+       12
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acl2-ps-east",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [
+     {
+      "of": "acgl",
+      "place": "winner",
+      "stage": "acl2-gs",
+      "by_region": true,
+      "adds": false,
+      "note": ""
+     },
+     {
+      "of": "acgl",
+      "place": "runner_up",
+      "stage": "acl2-ps",
+      "by_region": true,
+      "adds": false,
+      "note": ""
+     }
+    ],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Slots are the association's own order of its clubs: its top seed must be its league champion"
+    ]
+   },
+   "stages": [
+    {
+     "id": "acl2-ps-west",
+     "name": "Preliminary stage, West",
+     "kind": "knockout",
+     "region": "west",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-gs-west",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "acgl-gs-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acl2-ps-east",
+     "name": "Preliminary stage, East",
+     "kind": "knockout",
+     "region": "east",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-gs-east",
+       "next": false
+      },
+      {
+       "who": "losers",
+       "places": [],
+       "to": "acgl-gs-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acl2-gs-west",
+     "name": "Group stage, West",
+     "kind": "groups",
+     "region": "west",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 4,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart_if_possible",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "acl2-r16-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-gs-east",
+     "name": "Group stage, East",
+     "kind": "groups",
+     "region": "east",
+     "clubs": 16,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 4,
+     "meetings": 2,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart_if_possible",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "acl2-r16-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-r16-west",
+     "name": "Round of 16, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_group_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-qf-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "A group winner against another group's runner-up; the winner hosts the second leg"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acl2-r16-east",
+     "name": "Round of 16, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "seeded",
+     "draw_rules": [
+      "same_group_apart"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-qf-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-qf-west",
+     "name": "Quarter-finals, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-sf-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-qf-east",
+     "name": "Quarter-finals, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-sf-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-sf-west",
+     "name": "Semi-final, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-sf-east",
+     "name": "Semi-final, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acl2-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acl2-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-05-15"
+     ],
+     "notes": [
+      "The venue is chosen by bidding"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl",
+   "name": "AFC Challenge League",
+   "short": "ACGL",
+   "kind": "club",
+   "edition": "2026/27",
+   "entry": {
+    "rows": [
+     {
+      "ranks": [
+       11,
+       12
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acgl-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       13
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acgl-gs-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       14,
+       25
+      ],
+      "region": "west",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acgl-ps-west",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       11,
+       12
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "2",
+        "stage": "acgl-ps-east",
+        "count": 1
+       }
+      ]
+     },
+     {
+      "ranks": [
+       13,
+       22
+      ],
+      "region": "east",
+      "members": [],
+      "places": [
+       {
+        "slot": "1",
+        "stage": "acgl-ps-east",
+        "count": 1
+       }
+      ]
+     }
+    ],
+    "holders": [],
+    "extra": [],
+    "members": [],
+    "notes": [
+     "Slots are the association's own order of its clubs: its top seed must be its league champion"
+    ]
+   },
+   "stages": [
+    {
+     "id": "acgl-ps-west",
+     "name": "Preliminary stage, West",
+     "kind": "knockout",
+     "region": "west",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-gs-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-ps-east",
+     "name": "Preliminary stage, East",
+     "kind": "knockout",
+     "region": "east",
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [
+      "same_association_apart_if_possible"
+     ],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-gs-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-gs-west",
+     "name": "Group stage, West",
+     "kind": "groups",
+     "region": "west",
+     "clubs": 12,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 3,
+     "meetings": 1,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart_if_possible",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        1
+       ],
+       "to": "acgl-qf-west",
+       "next": false
+      },
+      {
+       "who": "places",
+       "places": [
+        2,
+        2
+       ],
+       "best": 1,
+       "to": "acgl-qf-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Centralised: single round robin at one venue"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-gs-east",
+     "name": "Group stage, East",
+     "kind": "groups",
+     "region": "east",
+     "clubs": 8,
+     "legs": 2,
+     "extra_time": false,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "groups": 2,
+     "meetings": 1,
+     "pots": 4,
+     "points": {},
+     "tiebreakers": [
+      "points",
+      "h2h_points",
+      "h2h_goal_difference",
+      "h2h_goals_for",
+      "h2h_reapply",
+      "goal_difference",
+      "goals_for",
+      "shootout",
+      "fair_play",
+      "draw_lots"
+     ],
+     "draw": "pots",
+     "draw_rules": [
+      "same_association_apart_if_possible",
+      "region_only"
+     ],
+     "out": [
+      {
+       "who": "places",
+       "places": [
+        1,
+        2
+       ],
+       "to": "acgl-qf-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "Centralised: single round robin at one venue"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-qf-west",
+     "name": "Quarter-finals, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-sf-west",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "The pairings depend on which group's runner-up goes through"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-qf-east",
+     "name": "Quarter-finals, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 4,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-sf-east",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [
+      "1D v 2E and 1E v 2D"
+     ],
+     "verify": []
+    },
+    {
+     "id": "acgl-sf-west",
+     "name": "Semi-final, West",
+     "kind": "knockout",
+     "region": "west",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acgl-sf-east",
+     "name": "Semi-final, East",
+     "kind": "knockout",
+     "region": "east",
+     "clubs": 2,
+     "legs": 2,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "fixed",
+     "draw_rules": [],
+     "out": [
+      {
+       "who": "winners",
+       "places": [],
+       "to": "acgl-final",
+       "next": false
+      }
+     ],
+     "dates": [],
+     "notes": [],
+     "verify": []
+    },
+    {
+     "id": "acgl-final",
+     "name": "Final",
+     "kind": "final",
+     "clubs": 2,
+     "legs": 1,
+     "extra_time": true,
+     "away_goals": false,
+     "penalties": true,
+     "neutral": false,
+     "points": {},
+     "tiebreakers": [],
+     "draw": "",
+     "draw_rules": [],
+     "out": [],
+     "dates": [
+      "2027-05-08"
+     ],
+     "notes": [
+      "The venue is chosen by bidding"
+     ],
+     "verify": []
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the match dates of the preliminary and group stages (Wikipedia gives only ranges)"
+ ]
+}

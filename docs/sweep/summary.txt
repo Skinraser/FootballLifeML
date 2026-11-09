@@ -1,0 +1,131 @@
+OK   191 Albania
+OK   44 Algeria
+OK   192 Andorra
+OK   45 Angola
+OK   144 Argentina
+OK   193 Armenia
+OK   162 Australia
+OK   194 Austria
+OK   195 Azerbaijan
+OK   2 Bahrain
+OK   196 Belarus
+OK   197 Belgium
+OK   145 Bolivia
+OK   198 Bosnia and Herzegovina
+OK   47 Botswana
+OK   146 Brazil
+OK   199 Bulgaria
+OK   48 Burkina Faso
+OK   6 Cambodia
+OK   50 Cameroon
+OK   110 Canada
+OK   147 Chile
+OK   7 China PR
+OK   148 Colombia
+OK   112 Costa Rica
+OK   200 Croatia
+OK   201 Cyprus
+OK   202 Czechia
+OK   56 Côte d'Ivoire
+OK   203 Denmark
+OK   115 Dominican Republic
+OK   149 Ecuador
+OK   58 Egypt
+OK   116 El Salvador
+OK   204 England
+OK   205 Estonia
+OK   61 Ethiopia
+OK   206 Faroe Islands
+OK   207 Finland
+OK   208 France
+OK   209 Georgia
+OK   210 Germany
+OK   64 Ghana
+OK   245 Gibraltar
+OK   211 Greece
+OK   119 Guatemala
+OK   65 Guinea
+OK   121 Honduras
+OK   8 Hong Kong
+OK   212 Hungary
+OK   213 Iceland
+OK   9 India
+OK   10 Indonesia
+OK   11 Iran
+OK   12 Iraq
+OK   189 Israel
+OK   215 Italy
+OK   122 Jamaica
+OK   13 Japan
+OK   14 Jordan
+OK   216 Kazakhstan
+OK   67 Kenya
+OK   15 Korea DPR
+OK   16 Korea Republic
+OK   311 Kosovo
+OK   17 Kuwait
+OK   40 Kyrgyzstan
+OK   217 Latvia
+OK   19 Lebanon
+OK   70 Libya
+OK   219 Lithuania
+OK   220 Luxembourg
+OK   21 Malaysia
+OK   222 Malta
+OK   124 Mexico
+OK   223 Moldova
+OK   304 Montenegro
+OK   76 Morocco
+OK   77 Mozambique
+OK   224 Netherlands
+OK   166 New Zealand
+OK   127 Nicaragua
+OK   80 Nigeria
+OK   221 North Macedonia
+OK   225 Northern Ireland
+OK   226 Norway
+OK   26 Oman
+OK   128 Panama
+OK   150 Paraguay
+OK   151 Peru
+OK   227 Poland
+OK   228 Portugal
+OK   30 Qatar
+OK   214 Republic of Ireland
+OK   229 Romania
+OK   230 Russia
+OK   81 Rwanda
+OK   231 San Marino
+OK   31 Saudi Arabia
+OK   232 Scotland
+OK   83 Senegal
+OK   303 Serbia
+OK   32 Singapore
+OK   234 Slovakia
+OK   235 Slovenia
+OK   86 Somalia
+OK   87 South Africa
+OK   236 Spain
+OK   237 Sweden
+OK   238 Switzerland
+OK   34 Syria
+OK   41 Tajikistan
+OK   90 Tanzania
+OK   36 Thailand
+OK   91 Togo
+OK   133 Trinidad and Tobago
+OK   92 Tunisia
+OK   42 Turkmenistan
+OK   190 Türkiye
+OK   93 Uganda
+OK   239 Ukraine
+OK   37 United Arab Emirates
+OK   135 United States
+OK   152 Uruguay
+OK   240 Uzbekistan
+OK   153 Venezuela
+OK   38 Vietnam
+OK   241 Wales
+OK   94 Zambia
+OK   95 Zimbabwe
+done: 130 ok, 0 failed, 130 countries

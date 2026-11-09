@@ -1,0 +1,125 @@
+{
+  "country": 86,
+  "name": "Somalia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "season dates are approximate: recent Somali Premier League seasons have run from around October to June, almost entirely in Mogadishu",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "som-1",
+      "name": "Somali Premier Division",
+      "source": [
+        "Somali Premier Division"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-16",
+        "last": "2027-06-12"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "12 clubs, double round-robin; the Somali FA has also used group stages in some seasons",
+        "relegation is to the Somali Second Division, which is not in the data, so nobody is relegated",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "som-cup",
+      "name": "Somalia Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "First round",
+          "date": "2026-12-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "som-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Somalia Cup also takes second-division and regional clubs; only the top flight is in the data, so its 12 clubs start the first round and the spare places are byes",
+        "round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Somalia Super Cup",
+      "reason": "played only intermittently and with no reliable recent edition; not modelled"
+    }
+  ],
+  "verify": []
+}

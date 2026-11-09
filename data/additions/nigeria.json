@@ -1,0 +1,865 @@
+{
+  "country": 80,
+  "name": "Nigeria",
+  "researched": "2026-10-27",
+  "notes": [
+    "Nigerian Premier League: 20 clubs (NPFL has had 20 clubs every season since 2023/24; 2026/27 per Wikipedia and soccer365, which agree club for club). All 20 are in the database; Remo Stars (relegated) moves to Second Division A.",
+    "NNL 2026/27 (starts 31 October 2026) has four conferences: A and B (South) of 9 clubs, C and D (North) of 8 (34 clubs), as drawn by the NNL on 21 August 2026 (Wikipedia; bsnsports.com.ng). The database has only two level-2 leagues; 'Nigerian Second Division A' is taken as Conference A and 'Second Division B' as Conference B. Conferences C and D aren't in the database: their clubs (El-Kanemi Warriors, Wikki Tourists, etc.) leave with to_league null.",
+    "Size: the southern conferences had 11 clubs each in 2024/25, 10 in 2025/26 and 9 in 2026/27; the NNL sets the conference sizes each season with the total number of clubs (34 for 2026/27, fixed by the league board, with a new two-conference format already announced for 2027/28). 9 is therefore taken as this season's official size and no fill-ins were made.",
+    "Status purchases before 2026/27 (Wikipedia, bsnsports draw list): Calabar Rovers ('Rovers F.C. of Calabar') bought OYC FC's Conference A place; Abia Comets bought Right2Win FC's Conference B place; Akubudike FC (a separate, privately owned Anambra club) bought Solution FC's place (dailypost.ng, 21 Oct 2026). Solution F.C. of Anambra therefore leaves the NNL (to_league null); Akubudike is added as a new club.",
+    "Reserve sides: Beyond Limits FA is Remo Stars' academy side. In 2026/27 both are at level 2 (Remo Stars in Conference A, Beyond Limits in Conference B). The NNL allowed this and marks Beyond Limits as ineligible for promotion as a reserve side; the database doesn't link the two clubs, so this follows reality.",
+    "New clubs Eko United F.C., Dokkar Khairu F.C. and Akubudike F.C. have no players: the web-search budget was used up, no squad page (Global Sports Archive, soccer365, nlo.ng, Wikipedia) lists their 2026/27 players, and Eko United says it recruited 30 new players for 2026/27, so its earlier NLO signings weren't used. Their squads still need to be found.",
+    "No squad top-ups were needed: every line-up club has at least 16 players in the database.",
+    "2026-10-27: at the user's request, 66 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Nigerian Premier League",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_Premier_Football_League",
+        "https://soccer365.ru/competitions/665/"
+      ],
+      "line_up": [
+        {
+          "club": "Abia Warriors F.C.",
+          "db_id": 8022
+        },
+        {
+          "club": "Barau F.C.",
+          "db_id": 8506
+        },
+        {
+          "club": "Bendel Insurance F.C.",
+          "db_id": 7994
+        },
+        {
+          "club": "Doma United F.C.",
+          "db_id": 8372
+        },
+        {
+          "club": "Enugu Rangers",
+          "db_id": 8632
+        },
+        {
+          "club": "Enyimba Aba F.C.",
+          "db_id": 8623
+        },
+        {
+          "club": "Ikorodu City F.C.",
+          "db_id": 8106
+        },
+        {
+          "club": "Inter Lagos F.C.",
+          "db_id": 8468
+        },
+        {
+          "club": "Kano Pillars F.C.",
+          "db_id": 8818
+        },
+        {
+          "club": "Katsina United F.C.",
+          "db_id": 8154
+        },
+        {
+          "club": "Kun Khalifat F.C.",
+          "db_id": 8416
+        },
+        {
+          "club": "Kwara United F.C.",
+          "db_id": 8815
+        },
+        {
+          "club": "Nasarawa United F.C.",
+          "db_id": 8958
+        },
+        {
+          "club": "Niger Tornadoes F.C.",
+          "db_id": 8816
+        },
+        {
+          "club": "Plateau United F.C.",
+          "db_id": 8631
+        },
+        {
+          "club": "Ranchers Bees",
+          "db_id": 8817
+        },
+        {
+          "club": "Rivers United F.C.",
+          "db_id": 8132
+        },
+        {
+          "club": "Shooting Stars S.C.",
+          "db_id": 7838
+        },
+        {
+          "club": "Sporting Lagos F.C.",
+          "db_id": 8413
+        },
+        {
+          "club": "Warri Wolves F.C.",
+          "db_id": 8630
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Remo Stars F.C.",
+          "db_id": 8163,
+          "to_league": "Nigerian Second Division A",
+          "why": "relegated to the NNL after 2025/26, drawn into Conference A"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Nigerian Second Division A",
+      "level": 2,
+      "real_clubs": 9,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
+        "https://bsnsports.com.ng/post/NNL-2026-27-Draw--Remo-Stars--Beyond-Limits--Lobi-Stars-Headline-Conference-Groups"
+      ],
+      "line_up": [
+        {
+          "club": "Remo Stars F.C.",
+          "db_id": 8163,
+          "from": "Nigerian Premier League"
+        },
+        {
+          "club": "Crown F.C. Ogbomosho",
+          "db_id": 7819
+        },
+        {
+          "club": "Godswill Akpabio FC",
+          "db_id": 8527
+        },
+        {
+          "club": "Edel F.C. of Oba",
+          "db_id": 8448
+        },
+        {
+          "club": "Sunshine Stars F.C.",
+          "db_id": 8820
+        },
+        {
+          "club": "Heartland F.C.",
+          "db_id": 8627
+        },
+        {
+          "club": "Abeokuta Stormers S.C.",
+          "db_id": 8298,
+          "from": "Nigerian Second Division B"
+        },
+        {
+          "club": "Rovers F.C. of Calabar",
+          "db_id": 8626,
+          "from": "Nigerian Second Division B (bought OYC FC's Conference A place)"
+        },
+        {
+          "club": "Eko United F.C.",
+          "db_id": null,
+          "from": "Nationwide League One (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Abia Comets F.C.",
+          "db_id": 8209,
+          "to_league": "Nigerian Second Division B",
+          "why": "drawn into Conference B"
+        },
+        {
+          "club": "Bayelsa United F.C.",
+          "db_id": 8967,
+          "to_league": "Nigerian Second Division B",
+          "why": "drawn into Conference B"
+        },
+        {
+          "club": "Beyond Limits FA",
+          "db_id": 8057,
+          "to_league": "Nigerian Second Division B",
+          "why": "drawn into Conference B"
+        },
+        {
+          "club": "Smart City F.C. of Lagos",
+          "db_id": 8374,
+          "to_league": "Nigerian Second Division B",
+          "why": "drawn into Conference B"
+        },
+        {
+          "club": "El-Kanemi Warriors F.C.",
+          "db_id": 8624,
+          "to_league": null,
+          "why": "in NNL Conference C (North), not in the database"
+        },
+        {
+          "club": "Wikki Tourists",
+          "db_id": 8633,
+          "to_league": null,
+          "why": "in NNL Conference D (North), not in the database"
+        },
+        {
+          "club": "Gateway United F.C.",
+          "db_id": 8960,
+          "to_league": null,
+          "why": "relegated to the Nationwide League One after 2025/26"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Eko United F.C.",
+          "short_name": "Eko United",
+          "home_kit": "plain #ffd700 #000000 #ffd700",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
+            "https://bsnsports.com.ng/post/NNL-2026-27-Draw--Remo-Stars--Beyond-Limits--Lobi-Stars-Headline-Conference-Groups",
+            "https://www.tvcnews.tv/eko-united-targets-promotion-sustainable-development-in-nnl-debut/"
+          ],
+          "players": [
+            {
+              "name": "Hussaini Alabi",
+              "birth_date": "1995",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yunusa Fatai",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulrasaq Uzoigwe",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Ubankanma",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Oluwabusola",
+              "birth_date": "2003",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sodiq Arinze",
+              "birth_date": "1997",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Uche Mahmuny",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Ebatomara",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Vince Wotlai",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alex Benkin",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Patrick Olafimihan",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tunde Garba",
+              "birth_date": "2002",
+              "nationality": "Nigeria",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Martins Chukwudi",
+              "birth_date": "2006",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdullahi Timothy",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Udealor Obiora",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayomide Awakan",
+              "birth_date": "2006",
+              "nationality": "Nigeria",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "A. Lawrence",
+              "birth_date": "1997",
+              "nationality": "Nigeria",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emeka Nikinandal",
+              "birth_date": "1997",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jibril Namitanie",
+              "birth_date": "1999",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kalio Aliyu",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "James Ajanni",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Baba Jeleel",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Nigerian Second Division B",
+      "level": 2,
+      "real_clubs": 9,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
+        "https://bsnsports.com.ng/post/NNL-2026-27-Draw--Remo-Stars--Beyond-Limits--Lobi-Stars-Headline-Conference-Groups",
+        "https://dailypost.ng/2026/10/21/nnl-akubudike-fc-acquire-solution-fc-slot-2/"
+      ],
+      "line_up": [
+        {
+          "club": "Akwa United F.C.",
+          "db_id": 8583
+        },
+        {
+          "club": "Abakaliki F.C.",
+          "db_id": 8529
+        },
+        {
+          "club": "Ekiti United F.C.",
+          "db_id": 8268
+        },
+        {
+          "club": "Bayelsa United F.C.",
+          "db_id": 8967,
+          "from": "Nigerian Second Division A"
+        },
+        {
+          "club": "Beyond Limits FA",
+          "db_id": 8057,
+          "from": "Nigerian Second Division A"
+        },
+        {
+          "club": "Abia Comets F.C.",
+          "db_id": 8209,
+          "from": "Nigerian Second Division A (bought Right2Win FC's place)"
+        },
+        {
+          "club": "Smart City F.C. of Lagos",
+          "db_id": 8374,
+          "from": "Nigerian Second Division A"
+        },
+        {
+          "club": "Dokkar Khairu F.C.",
+          "db_id": null,
+          "from": "Nationwide League One (promoted)"
+        },
+        {
+          "club": "Akubudike F.C.",
+          "db_id": null,
+          "from": "bought Solution FC's NNL place"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Abeokuta Stormers S.C.",
+          "db_id": 8298,
+          "to_league": "Nigerian Second Division A",
+          "why": "drawn into Conference A"
+        },
+        {
+          "club": "Rovers F.C. of Calabar",
+          "db_id": 8626,
+          "to_league": "Nigerian Second Division A",
+          "why": "drawn into Conference A (bought OYC FC's place)"
+        },
+        {
+          "club": "First Bank F.C.",
+          "db_id": 8909,
+          "to_league": null,
+          "why": "relegated to the Nationwide League One after 2025/26"
+        },
+        {
+          "club": "Osun United F.C., Osogbo",
+          "db_id": 8153,
+          "to_league": null,
+          "why": "relegated to the Nationwide League One after 2025/26"
+        },
+        {
+          "club": "Solution F.C. of Anambra",
+          "db_id": 8471,
+          "to_league": null,
+          "why": "Anambra State withdrew funding; its NNL place was sold to Akubudike FC"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Dokkar Khairu F.C.",
+          "short_name": "Dokkar Khairu",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
+            "https://bsnsports.com.ng/post/NNL-2026-27-Draw--Remo-Stars--Beyond-Limits--Lobi-Stars-Headline-Conference-Groups"
+          ],
+          "players": [
+            {
+              "name": "Ambrose Hamza",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samson Mohammed",
+              "birth_date": "2004",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Olaoye Ethaghara",
+              "birth_date": "2003",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Oluwatobi Audu",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Muritala Tijani",
+              "birth_date": "1995",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abba Samson",
+              "birth_date": "2004",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Chinedu Fahad",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hogan Ayoade",
+              "birth_date": "1995",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ollie Adamu",
+              "birth_date": "2002",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kelvin Otu-Bassey",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nura Lasisi",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michael Abdulrasheed",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ajibose Olaleke",
+              "birth_date": "1994",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Awoniyi",
+              "birth_date": "2000",
+              "nationality": "Nigeria",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joseph Ogunjimi",
+              "birth_date": "2003",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Solomon Olawale",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rowland Ani",
+              "birth_date": "2004",
+              "nationality": "Nigeria",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tunde Muhammad",
+              "birth_date": "1997",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Chinaza Uchendu",
+              "birth_date": "2006",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Benjamin Nwoye",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jamiu Emenike",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Vector",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Akubudike F.C.",
+          "short_name": "Akubudike",
+          "sources": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
+            "https://dailypost.ng/2026/10/21/nnl-akubudike-fc-acquire-solution-fc-slot-2/"
+          ],
+          "players": [
+            {
+              "name": "Matthew Samuel",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Anasoh",
+              "birth_date": "2004",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Uwem Bakare",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Olasunkunmi Okirikpo",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ismael Okonji",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Stephen Onen",
+              "birth_date": "2003",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Emmanuel Babuwa",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahim Alaekwe",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abubakar Akpoveta",
+              "birth_date": "2003",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Samuel Obodo",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Ali",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayo Ladapo",
+              "birth_date": "2000",
+              "nationality": "Nigeria",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Johnson Fredrick",
+              "birth_date": "2005",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yannick Sunday",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Paschal Osayi",
+              "birth_date": "2001",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nwafor Goodluck",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Evidence Osuji",
+              "birth_date": "1995",
+              "nationality": "Nigeria",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayomide Chinedu",
+              "birth_date": "2006",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Segun Oyedokun",
+              "birth_date": "2002",
+              "nationality": "Nigeria",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Gift Ihionu",
+              "birth_date": "1997",
+              "nationality": "Nigeria",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jimmy Okoh",
+              "birth_date": "1993",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brandon Ocheche",
+              "birth_date": "1996",
+              "nationality": "Nigeria",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

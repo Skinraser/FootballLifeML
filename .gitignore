@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+.idea/
+
+# The Angular front end
+FootballLifeModing.Ui/node_modules/
+FootballLifeModing.Ui/dist/
+FootballLifeModing.Ui/.angular/
+
+# Crests and logos, which the app downloads for itself (data/badges, 178 MB). Delete this line
+# to keep them in the repository instead.
+data/badges/
+
+# The NewLife distribution the world was imported from: third-party zips, not ours to carry.
+NewLife-1.5b7/
+
+# Databases. The world and every save live in ~/Library/Application Support/FL26CareerMode,
+# never in the tree, but a stray copy should not be committed by accident.
+*.fl26db
+*.fl26db-wal
+*.fl26db-shm
+
+# macOS
+.DS_Store

@@ -1,0 +1,268 @@
+namespace FootballLifeModing.Engine;
+
+// What the career's screens show. Plain records; the API sends them as they are.
+
+public sealed record CareerInfo(bool Started, string? Manager = null, long? ClubId = null, string? Club = null, long? CompetitionId = null,
+                                string? Competition = null, string? Nation = null, string? Date = null, string? Season = null, int Unread = 0,
+                                string? Window = null, int Confidence = 0, bool SeasonOver = false, int? Position = null,
+                                // between jobs: the club named above is the one you were last at
+                                bool Managing = true);
+
+/// <summary>
+/// A match on a screen. <paramref name="Kind"/> says which competition it belongs to — league,
+/// cup or continental. <paramref name="BadgeKind"/> and <paramref name="BadgeId"/> are what its
+/// logo is drawn by, whichever of data/badges' folders it is kept in. A cup or continental match has a negative
+/// <paramref name="Id"/>: it is a tie of its own table, not a row of <c>fixture</c>, and nothing
+/// but the calendar can open it.
+/// </summary>
+/// <param name="PensHome">The shoot-out, when the match came to one; null when it didn't.</param>
+public sealed record FixtureView(long Id, int Round, string Date, long HomeId, string Home, long AwayId, string Away,
+                                 int? HomeGoals, int? AwayGoals, string? PlayedBy, bool Yours,
+                                 long? CompetitionId = null, string? Competition = null,
+                                 string Kind = "league", string? Stage = null,
+                                 string? BadgeKind = null, long? BadgeId = null,
+                                 int? PensHome = null, int? PensAway = null);
+
+public sealed record GoalView(int Minute, long ClubId, string? Scorer, string? Assist);
+
+public sealed record PlayerLineView(long PlayerId, string Name, long ClubId, string Position, bool Started, int MinuteOn, int MinuteOff,
+                                    int Goals, int Assists, int Yellow, int Red, bool Injured, double? Rating);
+
+/// <param name="Kind">yellow, red, injury, or sub (Player comes on for Other).</param>
+public sealed record EventView(int Minute, string Kind, long ClubId, string Player, string? Other);
+
+public sealed record MatchStatsView(double HomePossession, int HomeShots, int AwayShots, int HomeOnTarget, int AwayOnTarget,
+                                    int HomeCorners, int AwayCorners, int HomeFouls, int AwayFouls, double HomeXg, double AwayXg);
+
+public sealed record MatchView(FixtureView Fixture, IReadOnlyList<GoalView> Goals, double? HomeStrength, double? AwayStrength,
+                               IReadOnlyList<PlayerLineView> Players, IReadOnlyList<EventView> Events, MatchStatsView? Stats = null);
+
+/// <summary>The manager's instructions, each one an index into its list of choices.</summary>
+public sealed record InstructionsView(int Mentality, int Pressing, int Line, int Tempo, int Width, int Passing, bool Counter)
+{
+    public static readonly IReadOnlyList<string> Mentalities = ["Very defensive", "Defensive", "Balanced", "Attacking", "Very attacking"];
+    public static readonly IReadOnlyList<string> Pressings = ["Low press", "Standard press", "High press"];
+    public static readonly IReadOnlyList<string> Lines = ["Deep line", "Normal line", "High line"];
+    public static readonly IReadOnlyList<string> Tempos = ["Slow", "Normal", "Fast"];
+    public static readonly IReadOnlyList<string> Widths = ["Narrow", "Normal", "Wide"];
+    public static readonly IReadOnlyList<string> Passings = ["Short passing", "Mixed passing", "Direct passing"];
+}
+
+/// <summary>A player on the pitch or on the bench while the match is going on.</summary>
+public sealed record LivePlayerView(long PlayerId, string Name, string Position, bool OnPitch, int MinuteOn, int MinuteOff,
+                                    int Goals, int Assists, int Yellow, int Red, bool Injured, int Fitness, int Shots);
+
+public sealed record FeedView(int Minute, string Kind, bool? Home, string Text);
+
+/// <param name="Stopped">Why it is waiting for you: "half-time", "full-time", or null while it runs.</param>
+/// <param name="PensHome">The shoot-out, once the match has come to one; null while it hasn't.</param>
+public sealed record LiveView(FixtureView Fixture, int Minute, int HomeGoals, int AwayGoals, bool Yours, bool YoursIsHome,
+                              IReadOnlyList<FeedView> Feed, MatchStatsView Stats, IReadOnlyList<LivePlayerView> Pitch,
+                              IReadOnlyList<LivePlayerView> Bench, int SubsUsed, int SubsLeft, InstructionsView Instructions,
+                              bool Finished, string? Stopped, int? PensHome = null, int? PensAway = null);
+
+public sealed record LeaderRow(long PlayerId, string Player, long ClubId, string Club, string Position, int Apps, int Minutes, int Goals, int Assists,
+                               int Yellow, int Red, double? Rating);
+
+public sealed record AwardView(string Season, string Award, long PlayerId, string Player, string? Club, string? Value);
+
+/// <summary>
+/// A match as FL26 reports it, in the career's ids: the score, and as much detail as the game
+/// link could read (none, until the reader of the game's match data exists).
+/// </summary>
+public sealed record GameResult(int HomeGoals, int AwayGoals, int? PkHome = null, int? PkAway = null,
+                                IReadOnlyList<GamePlayerLine>? Players = null, IReadOnlyList<GameEvent>? Events = null);
+
+public sealed record GamePlayerLine(long PlayerId, long ClubId, bool Started, int MinuteOn, int MinuteOff, int Goals, int Assists, int Yellow, int Red,
+                                   bool Injured, double? Rating);
+
+/// <param name="Type">goal, penalty, own_goal, yellow, red, injury or sub.</param>
+public sealed record GameEvent(int Minute, string Type, long ClubId, long? PlayerId = null, long? AssistId = null, long? PlayerOff = null, long? PlayerOn = null);
+
+/// <param name="Group">The group of a split, once the league has split; null while it is one table.</param>
+public sealed record StandingRow(int Position, long ClubId, string Club, int Played, int Won, int Drawn, int Lost,
+                                 int GoalsFor, int GoalsAgainst, int Points, string Form, bool Yours, string? Group = null)
+{
+    public int GoalDifference => GoalsFor - GoalsAgainst;
+}
+
+public sealed record ScorerRow(long PlayerId, string Player, string Club, int Goals, int Assists);
+
+/// <param name="Importance">
+/// <see cref="CareerGame.Importance"/>: how much it matters, which is what decides whether the
+/// calendar runs past it, stops on it, or stops and puts it on the screen.
+/// </param>
+public sealed record MessageView(long Id, string Date, string Kind, string Subject, string Body, bool Read, string? LinkKind, long? LinkId,
+                                 string Importance = CareerGame.Importance.Normal);
+
+/// <param name="Potential">What the staff think he can become, as a range; only for your players.</param>
+/// <param name="LevelChange">Since the season began.</param>
+/// <param name="Unavailable">Why he can't play now (injured, banned), if he can't.</param>
+public sealed record SquadRow(long Id, string Name, string Position, string Line, int Age, int Level, long Value, long Wage,
+                              int Goals, int Assists, string? Slot, string? ContractEnds, string? Status, string? Potential, int LevelChange,
+                              int Apps = 0, int Minutes = 0, double? Rating = null, int Yellow = 0, int Red = 0, int Fitness = 100, double Form = 6.5,
+                              string? Unavailable = null,
+                              /// <summary>"On loan from Example FC", or "At Example FC until …" for one of yours who is out.</summary>
+                              string? Loan = null);
+
+public sealed record ContractView(long Wage, string Starts, string Ends, long? ReleaseClause, string Status);
+
+/// <summary>What he asks to sign: with you (a transfer) or again (a renewal).</summary>
+public sealed record TermsView(long Wage, int MaxYears, string Status, bool Renewal);
+
+public sealed record OfferView(long Id, string Date, long PlayerId, string Player, long BuyerId, string Buyer, long Fee, long Value, string Expires);
+
+/// <summary>
+/// What came back when you asked a bidding club for more: "paid" (he has gone for it), "improved"
+/// (they have put <see cref="Fee"/> on the table instead) or "withdrawn" (the bid is gone).
+/// </summary>
+public sealed record CounterResult(string Answer, long Fee, string Message);
+
+public sealed record LabelValue(string Label, int Value);
+
+public sealed record PlayerCard(long Id, string Name, string Position, int Age, string BirthDate, int Level, long? ClubId, string? Club, string? Nation,
+                                long Value, long Wage, int Height, string Foot, IReadOnlyList<LabelValue> Abilities,
+                                IReadOnlyList<LabelValue> Positions, IReadOnlyList<string> Skills, int Goals, int Assists,
+                                bool Yours, bool Shortlisted, long? Asking, ContractView? Contract, TermsView? Terms,
+                                string? Potential, int LevelChange, bool Retired, int Apps = 0, int Minutes = 0, double? Rating = null,
+                                int Fitness = 100, double Form = 6.5, string? Unavailable = null);
+
+public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere);
+
+public sealed record FormationView(string Name, IReadOnlyList<SlotView> Slots);
+
+public sealed record TacticsView(string Formation, IReadOnlyList<string> Formations, IReadOnlyList<SlotView> Slots, double Strength,
+                                 IReadOnlyList<SquadRow> Bench, int StrengthRank, int Clubs, InstructionsView Instructions,
+                                 IReadOnlyList<LabelValue> Shape);
+
+public sealed record TransferTarget(long Id, string Name, string Position, int Age, int Level, long? ClubId, string? Club, string? Nation,
+                                    long Value, bool Shortlisted);
+
+public sealed record TransferRecordView(long Id, string Date, long PlayerId, string Player, string? From, string? To, long Fee);
+
+/// <param name="Answer">accepted, countered, rejected, or terms (the club agreed, the player wants more).</param>
+public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null);
+
+/// <param name="Stadium">What the ground holds.</param>
+/// <param name="GateMatch">What a home match brings in.</param>
+/// <param name="Ticket">What one head through the turnstile is worth.</param>
+/// <param name="Income">What the club is reckoned to earn over a whole season.</param>
+/// <param name="Season">What it has actually taken and spent since the season began.</param>
+public sealed record FinanceView(long Balance, long TransferBudget, long WageBudget, long WageBill, long SquadValue,
+                                 int Stadium, long GateMatch, long Ticket, IncomeView Income, LedgerView Season);
+
+/// <param name="Club">The club he is at, for a player of yours out on loan; the club that owns him for one you have in.</param>
+public sealed record LoanView(long PlayerId, string Name, string Position, int Level, int Age, string Club,
+                              string Until, int WageShare, long? OptionFee);
+
+public sealed record LoansView(IReadOnlyList<LoanView> Out, IReadOnlyList<LoanView> In);
+
+/// <param name="Quality">What his staff are worth at the job on their own.</param>
+/// <param name="Effective">What they are worth with the assistant's help.</param>
+public sealed record StaffRoleView(string Role, string Title, string What, int Quality, int Effective, int Have, int Room);
+
+public sealed record StaffMember(long Id, string Role, string Name, string Title, int Quality, long Wage, int Age,
+                                 string? ContractEnds, bool Yours);
+
+public sealed record StaffScreen(IReadOnlyList<StaffRoleView> Roles, IReadOnlyList<StaffMember> Mine,
+                                 IReadOnlyList<StaffMember> Market);
+
+public sealed record TrainingPlayer(long Id, string Name, string Position, int Age, int Level, string? Potential, string Focus);
+
+/// <param name="Recovery">Fitness your players get back in a day.</param>
+/// <param name="InjuryRisk">The chance, in a week, that one of them is hurt in training, as a percentage.</param>
+public sealed record TrainingView(string Emphasis, string Intensity, IReadOnlyList<string> Emphases,
+                                  IReadOnlyList<string> Intensities, IReadOnlyList<string> Focuses,
+                                  IReadOnlyList<TrainingPlayer> Squad, int Coaching, int Goalkeeping, int Fitness,
+                                  int Physio, int Youth, int Assistant, double Recovery, double InjuryRisk);
+
+public sealed record LoanResult(bool Done, string Text);
+
+public sealed record IncomeView(long Gate, long Tv, long Commercial, long Total);
+
+/// <param name="Profit">What is left of the season's takings once it has paid for itself.</param>
+public sealed record LedgerView(long Gate, long Tv, long Commercial, long Prize, long TransfersIn,
+                                long Wages, long Running, long TransfersOut, long Profit);
+
+public sealed record SeasonFinanceView(string Season, long Income, long Gate, long Tv, long Commercial, long Prize, long TransfersIn,
+                                       long Costs, long Wages, long Running, long TransfersOut, long Profit, long Balance);
+
+/// <summary>
+/// The board: how it feels about you, and what it has asked of you this season. Expectation and
+/// TargetPosition are the league objective's own words and number, read back as the board wrote
+/// them rather than worked out afresh here; Objectives carries all of them, the cups and Europe
+/// included (docs/objectives.md).
+/// </summary>
+public sealed record BoardView(int Confidence, string Mood, string Expectation, int TargetPosition, int? Position,
+                               int StrengthRank, int Clubs, IReadOnlyList<ObjectiveView> Objectives);
+
+public sealed record ClubView(long Id, string Name, string? Nation, string? Competition, FinanceView Finances, BoardView Board, int Squad);
+
+public sealed record SeasonRow(string Season, string Club, string Competition, int Position, int Points, int Confidence);
+
+/// <param name="Reputation">How big a manager you are, 0-100, on the same scale as a club's.</param>
+/// <param name="Within">Whether the job is within your reach, so you may apply for it.</param>
+public sealed record VacancyView(long ClubId, string Club, string? Competition, string? Nation, string Reason,
+                                 string Closes, int Reputation, bool Within, bool Talking, string Kind = "club");
+
+/// <param name="Kind">application (you asked them) or approach (they asked you).</param>
+/// <param name="By">The day they answer, for an application; the day it is off the table, for an offer.</param>
+/// <param name="Job">"club" or "nation".</param>
+public sealed record JobOfferView(long Id, long ClubId, string Club, string? Competition, string Kind, string Date,
+                                  string By, int Reputation, string? Note, string Job = "club");
+
+/// <param name="Why">How the spell ended: resigned, sacked, left for another club; empty while it goes on.</param>
+public sealed record SpellView(string Club, string Started, string? Ended, string Why, (int Played, int Won, int Drawn, int Lost) Record,
+                               string Kind = "club");
+
+/// <param name="UnemployedSince">The day you left your last job, while you are between jobs.</param>
+/// <param name="Country">The country you manage as well, if you manage one.</param>
+/// <param name="Ceiling">
+/// The biggest job that will look at you today: your reputation plus the reach your form has
+/// earned you (<see cref="CareerGame.ReachFor"/>).
+/// </param>
+public sealed record JobsView(bool Managing, string? Club, int Reputation, string? UnemployedSince,
+                              IReadOnlyList<VacancyView> Vacancies, IReadOnlyList<JobOfferView> Talking,
+                              IReadOnlyList<SpellView> Spells, string? Country = null, int Ceiling = 0);
+
+/// <param name="Window">The international window open today, if one is; null the rest of the year.</param>
+/// <param name="Since">The day you took the country.</param>
+/// <param name="Picked">The players in the squad for the open window.</param>
+public sealed record CountryView(long Id, string Name, int Rank, double Points, string? Window, string? Since,
+                                 (int Played, int Won, int Drawn, int Lost) Record,
+                                 IReadOnlyList<CareerGame.NationalPlayerView> Pool, IReadOnlyList<long> Picked,
+                                 IReadOnlyList<CareerGame.InternationalView> Matches);
+
+/// <param name="Standing">
+/// How big a job your own club is on the same 0-100 scale, so the screen can say where you are
+/// managing against what you are worth.
+/// </param>
+/// <param name="History">Every move your reputation has made, newest first (docs/reputation.md).</param>
+/// <param name="Ceiling">The biggest job that will look at you today.</param>
+public sealed record ManagerView(string Name, int Reputation, string Club, string StartedAt, string Since, IReadOnlyList<SeasonRow> Seasons,
+                                 int Played, int Won, int Drawn, int Lost, bool Managing = true,
+                                 IReadOnlyList<SpellView>? Spells = null,
+                                 IReadOnlyList<CareerGame.ReputationChange>? History = null, int Standing = 0,
+                                 int Ceiling = 0);
+
+public sealed record HomeView(CareerInfo Career, FixtureView? Next, MatchView? Last, IReadOnlyList<FixtureView> Recent,
+                              IReadOnlyList<StandingRow> Table, IReadOnlyList<MessageView> Messages, BoardView? Board, FinanceView? Finances);
+
+/// <param name="Stopped">
+/// Why time stopped: "match" (your match is today), "day" (a matchday without you), "news"
+/// (something you should act on, such as a contract running out) or "season-end".
+/// </param>
+/// <param name="Alerts">
+/// The warnings raised on the day it stopped — <see cref="CareerGame.Importance.Alert"/> — for the
+/// screen to put in front of you. Empty on an ordinary day.
+/// </param>
+/// <param name="More">It stopped only because it was asked for one day at a time (ContinueStep), and the
+/// same Continue goes on from here: the screen shows the day and asks for the next.</param>
+public sealed record ContinueResult(string Date, string Stopped, int Simulated, string Text,
+                                    IReadOnlyList<MessageView>? Alerts = null, bool More = false);
+
+public sealed record NationChoice(long Id, string Name, string? Code, int Leagues, long Clubs);
+
+public sealed record LeagueChoice(long Id, string Name, string Nation, long Clubs, long NationId = 0, string? NationCode = null);
+
+public sealed record ClubChoice(long Id, string Name, int Players, int Strength, long SquadValue, string Expectation);

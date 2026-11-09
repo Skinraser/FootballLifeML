@@ -1,0 +1,315 @@
+France (208) from /Users/pavelsinaev/Library/Application Support/FL26CareerMode/world.fl26db
+  French National: 18 clubs
+  French National 2 - A: 16 clubs
+  French National 2 - B: 16 clubs
+  French National 2 - C: 16 clubs
+  Ligue 1 McDonald's: 18 clubs
+  Ligue 2 BKT: 18 clubs
+
+started 2026-07-01 with AS Monaco
+
+=== season 1, played to 2027-06-30 ===
+
+Ligue 1 (Ligue 1 McDonald's)
+   1. OGC Nice                      34   69
+   2. Paris Saint-Germain           34   68
+   3. Paris FC                      34   63
+   4. FC Lorient                    34   61
+   5. RC Lens                       34   55
+   6. Olympique Lyonnais            34   53
+   7. LOSC Lille                    34   53
+   8. Stade Brestois 29             34   51
+   9. AS Monaco                     34   51
+  10. Angers SCO                    34   49
+  11. Stade Rennais FC              34   45
+  12. RC Strasbourg Alsace          34   44
+  13. Toulouse FC                   34   43
+  14. Le Mans FC                    34   42
+  15. Olympique de Marseille        34   33
+  16. Havre AC                      34   27
+  17. AJ Auxerre                    34   24
+  18. ESTAC Troyes                  34   20
+
+Ligue 2 (Ligue 2 BKT)
+   1. Pau FC                        34   69
+   2. FC Nantes                     34   63
+   3. Rodez Aveyron Football        34   60
+   4. Red Star FC                   34   53
+   5. FC Sochaux-Montbéliard        34   52
+   6. FC Annecy                     34   51
+   7. AS Saint-Étienne              34   51
+   8. Dijon FCO                     34   51
+   9. En Avant Guingamp             34   50
+  10. Stade de Reims                34   49
+  11. USL Dunkerque                 34   45
+  12. Stade Lavallois MFC           34   43
+  13. AS Nancy Lorraine             34   40
+  14. FC Metz                       34   38
+  15. US Boulogne CO                34   34
+  16. Grenoble Foot 38              34   33
+  17. Montpellier Hérault SC        34   32
+  18. Clermont Foot 63              34   31
+
+Ligue 3 (French National)
+   1. FC Versailles                 34   67
+   2. Paris 13 Atlético             34   64
+   3. Valenciennes FC               34   61
+   4. FC Villefranche               34   57
+   5. Stade Malherbe Caen           34   55
+   6. SC Bastia                     34   54
+   7. US Orléans                    34   51
+   8. Football Club Rouen 1899      34   48
+   9. Football Club Fleury 91       34   48
+  10. US Concarneau                 34   47
+  11. Amiens SC                     34   43
+  12. Vendée FC La Roche            34   42
+  13. Le Puy Foot 43                34   38
+  14. US Thionville Lusitanos       34   38
+  15. AS Cannes                     34   38
+  16. Quevilly-Rouen Metropole      34   37
+  17. SC Aubagne Air Bel            34   34
+  18. Bourg en Bresse 01            34   28
+
+National 1 - Group A (French National 2 - A)
+   1. Aviron Bayonnais              30   63
+   2. US Saint-Malo                 30   57
+   3. Stade Briochin                30   57
+   4. US Avranches                  30   55
+   5. Vendée Herbiers Football      30   51
+   6. SCS Locminé                   30   49
+   7. Olympique Saumur FC           30   49
+   8. Football Club de Chauray      30   46
+   9. US Granville                  30   44
+  10. Angoulême Charente FC         30   44
+  11. Voltigeurs Châteaubriant      30   32
+  12. Dinan Léhon FC                30   32
+  13. Le Poiré-sur-Vie VF           30   25
+  14. Tarbes Pyrénées Football      30   25
+  15. FC Lorient II                 30   23
+  16. Garde Saint-Ivy Pontivy       30   18
+
+National 1 - Group B (French National 2 - B)
+   1. FC Chambly Oise               30   68
+   2. AS Furiani-Agliani            30   58
+   3. US Créteil-Lusitanos          30   55
+   4. US Pays du Valois             30   49
+   5. Entente Feignies Aulnoye      30   48
+   6. Football Club Borgo           30   44
+   7. Biesheim ASC                  30   42
+   8. Football Club Montlouis       30   40
+   9. FC SR Haguenau                30   40
+  10. St-Pryvé St-Hilaire FC        30   39
+  11. US Lusitanos Saint-Maur       30   35
+  12. SAS Epinal                    30   33
+  13. US Chantilly                  30   33
+  14. Racing CFF                    30   30
+  15. Stadium Racing Colmar         30   30
+  16. Football Club Dieppois        30   26
+
+National 1 - Group C (French National 2 - C)
+   1. Bourges Football Club         30   61
+   2. Châteauroux                   30   58
+   3. EFC Fréjus Saint-Raphaël      30   54
+   4. AS Saint-Priest               30   53
+   5. Nîmes Olympique               30   53
+   6. Hyères 83 Football Club       30   44
+   7. GOAL FC                       30   42
+   8. Istres FC                     30   42
+   9. ESTAC Troyes II               30   42
+  10. Andrézieux-Bouthéon FC        30   41
+  11. GFA Rumilly-Vallières 74      30   38
+  12. Limonest Dardilly             30   36
+  13. Sporting Club Toulon          30   33
+  14. Canet Roussillon FC           30   32
+  15. Lyon - La Duchère             30   24
+  16. Hauts Lyonnais                30   11
+
+ties
+  fra-2-po1 po-r1: Rodez Aveyron Football v (a bye) -1--1 -> Rodez Aveyron Football
+  fra-2-po1 po-r1: Red Star FC v FC Sochaux-Montbéliard 2-3 -> FC Sochaux-Montbéliard
+  fra-2-po1 po-semi: Rodez Aveyron Football v FC Sochaux-Montbéliard 1-0 -> Rodez Aveyron Football
+  fra-2-po1 po-final: Havre AC v Rodez Aveyron Football 1-2 -> Rodez Aveyron Football
+  fra-3-po1 po-r1: Valenciennes FC v SC Bastia 1-0 -> Valenciennes FC
+  fra-3-po1 po-r1: FC Villefranche v Stade Malherbe Caen 0-2 -> Stade Malherbe Caen
+  fra-3-po1 po-semi: Valenciennes FC v Stade Malherbe Caen 2-1 -> Valenciennes FC
+  fra-3-po1 po-final: Grenoble Foot 38 v Valenciennes FC 0-1 -> Valenciennes FC
+  fra-cdf r8: US Créteil-Lusitanos v Tarbes Pyrénées Football 2-2 -> US Créteil-Lusitanos
+  fra-cdf r8: Quevilly-Rouen Metropole v SAS Epinal 0-2 -> SAS Epinal
+  fra-cdf r8: Châteauroux v Football Club de Chauray 1-0 -> Châteauroux
+  fra-cdf r8: Dijon FCO v Stade Briochin 2-2 -> Stade Briochin
+  fra-cdf r8: Clermont Foot 63 v Lyon - La Duchère 3-1 -> Clermont Foot 63
+  fra-cdf r8: US Orléans v GFA Rumilly-Vallières 74 0-3 -> GFA Rumilly-Vallières 74
+  fra-cdf r8: Football Club Montlouis v Vendée FC La Roche 4-2 -> Football Club Montlouis
+  fra-cdf r8: Dinan Léhon FC v US Lusitanos Saint-Maur 0-1 -> US Lusitanos Saint-Maur
+  fra-cdf r8: Vendée Herbiers Football v Voltigeurs Châteaubriant 2-1 -> Vendée Herbiers Football
+  fra-cdf r8: Red Star FC v Istres FC 3-0 -> Red Star FC
+  fra-cdf r8: Stade Malherbe Caen v En Avant Guingamp 0-2 -> En Avant Guingamp
+  fra-cdf r8: US Chantilly v Montpellier Hérault SC 2-2 -> Montpellier Hérault SC
+  fra-cdf r8: Angoulême Charente FC v SCS Locminé 0-0 -> Angoulême Charente FC
+  fra-cdf r8: Hyères 83 Football Club v US Boulogne CO 2-3 -> US Boulogne CO
+  fra-cdf r8: FC Annecy v Amiens SC 2-1 -> FC Annecy
+  fra-cdf r8: Garde Saint-Ivy Pontivy v FC SR Haguenau 3-3 -> FC SR Haguenau
+  fra-cdf r8: Andrézieux-Bouthéon FC v Nîmes Olympique 1-1 -> Andrézieux-Bouthéon FC
+  fra-cdf r8: Football Club Borgo v Le Puy Foot 43 1-0 -> Football Club Borgo
+  fra-cdf r8: Canet Roussillon FC v US Avranches 0-2 -> US Avranches
+  fra-cdf r8: Bourg en Bresse 01 v Valenciennes FC 1-0 -> Bourg en Bresse 01
+  fra-cdf r8: Stadium Racing Colmar v AS Saint-Priest 2-2 -> Stadium Racing Colmar
+  fra-cdf r8: Rodez Aveyron Football v St-Pryvé St-Hilaire FC 5-2 -> Rodez Aveyron Football
+  fra-cdf r8: SC Bastia v AS Cannes 0-2 -> AS Cannes
+  fra-cdf r8: AS Furiani-Agliani v FC Lorient II 5-0 -> AS Furiani-Agliani
+  fra-cdf r8: US Pays du Valois v US Granville 1-1 -> US Granville
+  fra-cdf r8: Limonest Dardilly v Bourges Football Club 1-4 -> Bourges Football Club
+  fra-cdf r8: Olympique Saumur FC v USL Dunkerque 0-2 -> USL Dunkerque
+  fra-cdf r8: Hauts Lyonnais v FC Villefranche 0-3 -> FC Villefranche
+  fra-cdf r8: US Thionville Lusitanos v Entente Feignies Aulnoye 1-0 -> US Thionville Lusitanos
+  fra-cdf r8: Football Club Fleury 91 v Stade Lavallois MFC 0-3 -> Stade Lavallois MFC
+  fra-cdf r8: Biesheim ASC v Football Club Rouen 1899 2-0 -> Biesheim ASC
+  fra-cdf r8: FC Chambly Oise v Aviron Bayonnais 1-2 -> Aviron Bayonnais
+  fra-cdf r8: Le Poiré-sur-Vie VF v Football Club Dieppois 0-2 -> Football Club Dieppois
+  fra-cdf r8: Paris 13 Atlético v Racing CFF 2-1 -> Paris 13 Atlético
+  fra-cdf r8: SC Aubagne Air Bel v FC Versailles 1-1 -> FC Versailles
+  fra-cdf r8: US Concarneau v ESTAC Troyes II 2-0 -> US Concarneau
+  fra-cdf r8: EFC Fréjus Saint-Raphaël v GOAL FC 0-0 -> EFC Fréjus Saint-Raphaël
+  fra-cdf r8: US Saint-Malo v Sporting Club Toulon 1-2 -> Sporting Club Toulon
+  fra-cdf r8: AS Saint-Étienne v (a bye) -1--1 -> AS Saint-Étienne
+  fra-cdf r8: FC Nantes v (a bye) -1--1 -> FC Nantes
+  fra-cdf r8: FC Metz v (a bye) -1--1 -> FC Metz
+  fra-cdf r8: Stade de Reims v (a bye) -1--1 -> Stade de Reims
+  fra-cdf r8: FC Sochaux-Montbéliard v (a bye) -1--1 -> FC Sochaux-Montbéliard
+  fra-cdf r8: AS Nancy Lorraine v (a bye) -1--1 -> AS Nancy Lorraine
+  fra-cdf r8: Pau FC v (a bye) -1--1 -> Pau FC
+  fra-cdf r8: Grenoble Foot 38 v (a bye) -1--1 -> Grenoble Foot 38
+  fra-cdf r64: FC Sochaux-Montbéliard v FC SR Haguenau 4-0 -> FC Sochaux-Montbéliard
+  fra-cdf r64: Le Mans FC v Red Star FC 1-3 -> Red Star FC
+  fra-cdf r64: Angers SCO v ESTAC Troyes 4-0 -> Angers SCO
+  fra-cdf r64: AS Monaco v Olympique Lyonnais 0-0 -> Olympique Lyonnais
+  fra-cdf r64: US Lusitanos Saint-Maur v AS Nancy Lorraine 1-4 -> AS Nancy Lorraine
+  fra-cdf r64: AJ Auxerre v Football Club Borgo 1-0 -> AJ Auxerre
+  fra-cdf r64: Stade Briochin v Stadium Racing Colmar 4-2 -> Stade Briochin
+  fra-cdf r64: AS Cannes v Football Club Montlouis 1-1 -> Football Club Montlouis
+  fra-cdf r64: Toulouse FC v US Thionville Lusitanos 1-1 -> Toulouse FC
+  fra-cdf r64: AS Furiani-Agliani v Vendée Herbiers Football 2-0 -> AS Furiani-Agliani
+  fra-cdf r64: FC Lorient v Sporting Club Toulon 4-0 -> FC Lorient
+  fra-cdf r64: FC Versailles v AS Saint-Étienne 0-3 -> AS Saint-Étienne
+  fra-cdf r64: Clermont Foot 63 v Stade Brestois 29 1-1 -> Clermont Foot 63
+  fra-cdf r64: Stade de Reims v Football Club Dieppois 2-2 -> Stade de Reims
+  fra-cdf r64: US Granville v RC Strasbourg Alsace 1-3 -> RC Strasbourg Alsace
+  fra-cdf r64: FC Villefranche v GFA Rumilly-Vallières 74 1-3 -> GFA Rumilly-Vallières 74
+  fra-cdf r64: EFC Fréjus Saint-Raphaël v Stade Lavallois MFC 0-2 -> Stade Lavallois MFC
+  fra-cdf r64: Rodez Aveyron Football v US Avranches 1-0 -> Rodez Aveyron Football
+  fra-cdf r64: Grenoble Foot 38 v FC Annecy 1-1 -> Grenoble Foot 38
+  fra-cdf r64: USL Dunkerque v Bourg en Bresse 01 4-0 -> USL Dunkerque
+  fra-cdf r64: Paris FC v SAS Epinal 6-0 -> Paris FC
+  fra-cdf r64: Stade Rennais FC v RC Lens 1-0 -> Stade Rennais FC
+  fra-cdf r64: Biesheim ASC v Olympique de Marseille 0-3 -> Olympique de Marseille
+  fra-cdf r64: Pau FC v US Concarneau 1-1 -> US Concarneau
+  fra-cdf r64: FC Nantes v Paris 13 Atlético 1-2 -> Paris 13 Atlético
+  fra-cdf r64: FC Metz v En Avant Guingamp 1-3 -> En Avant Guingamp
+  fra-cdf r64: Aviron Bayonnais v LOSC Lille 1-2 -> LOSC Lille
+  fra-cdf r64: Montpellier Hérault SC v Havre AC 0-2 -> Havre AC
+  fra-cdf r64: Bourges Football Club v Angoulême Charente FC 6-1 -> Bourges Football Club
+  fra-cdf r64: OGC Nice v Paris Saint-Germain 2-0 -> OGC Nice
+  fra-cdf r64: US Boulogne CO v Andrézieux-Bouthéon FC 4-0 -> US Boulogne CO
+  fra-cdf r64: US Créteil-Lusitanos v Châteauroux 1-2 -> Châteauroux
+  fra-cdf r32: US Boulogne CO v USL Dunkerque 1-1 -> USL Dunkerque
+  fra-cdf r32: Bourges Football Club v Paris 13 Atlético 1-2 -> Paris 13 Atlético
+  fra-cdf r32: Grenoble Foot 38 v Angers SCO 1-1 -> Angers SCO
+  fra-cdf r32: OGC Nice v FC Sochaux-Montbéliard 3-2 -> OGC Nice
+  fra-cdf r32: Paris FC v Stade Lavallois MFC 1-1 -> Paris FC
+  fra-cdf r32: AS Saint-Étienne v Stade de Reims 3-0 -> AS Saint-Étienne
+  fra-cdf r32: US Concarneau v FC Lorient 1-0 -> US Concarneau
+  fra-cdf r32: Olympique Lyonnais v Stade Rennais FC 3-1 -> Olympique Lyonnais
+  fra-cdf r32: Havre AC v RC Strasbourg Alsace 1-0 -> Havre AC
+  fra-cdf r32: Châteauroux v Toulouse FC 1-2 -> Toulouse FC
+  fra-cdf r32: GFA Rumilly-Vallières 74 v Clermont Foot 63 0-3 -> Clermont Foot 63
+  fra-cdf r32: Olympique de Marseille v Red Star FC 2-1 -> Olympique de Marseille
+  fra-cdf r32: Football Club Montlouis v AS Nancy Lorraine 2-1 -> Football Club Montlouis
+  fra-cdf r32: AJ Auxerre v Stade Briochin 4-1 -> AJ Auxerre
+  fra-cdf r32: LOSC Lille v AS Furiani-Agliani 3-1 -> LOSC Lille
+  fra-cdf r32: Rodez Aveyron Football v En Avant Guingamp 0-1 -> En Avant Guingamp
+  fra-cdf r16: US Concarneau v OGC Nice 0-1 -> OGC Nice
+  fra-cdf r16: Angers SCO v Olympique de Marseille 4-1 -> Angers SCO
+  fra-cdf r16: Paris FC v LOSC Lille 2-2 -> Paris FC
+  fra-cdf r16: Paris 13 Atlético v USL Dunkerque 1-3 -> USL Dunkerque
+  fra-cdf r16: AJ Auxerre v Havre AC 2-0 -> AJ Auxerre
+  fra-cdf r16: Toulouse FC v Olympique Lyonnais 4-0 -> Toulouse FC
+  fra-cdf r16: AS Saint-Étienne v En Avant Guingamp 0-1 -> En Avant Guingamp
+  fra-cdf r16: Clermont Foot 63 v Football Club Montlouis 4-0 -> Clermont Foot 63
+  fra-cdf qf: Paris FC v AJ Auxerre 1-3 -> AJ Auxerre
+  fra-cdf qf: Angers SCO v En Avant Guingamp 4-2 -> Angers SCO
+  fra-cdf qf: USL Dunkerque v OGC Nice 1-1 -> OGC Nice
+  fra-cdf qf: Toulouse FC v Clermont Foot 63 1-2 -> Clermont Foot 63
+  fra-cdf sf: Clermont Foot 63 v AJ Auxerre 2-1 -> Clermont Foot 63
+  fra-cdf sf: Angers SCO v OGC Nice 2-0 -> Angers SCO
+  fra-cdf f: Clermont Foot 63 v Angers SCO 1-1 -> Clermont Foot 63
+
+who moved, and what moved them
+  AJ Auxerre: Ligue 1 McDonald's -> Ligue 2 BKT (relegated)
+  Montpellier Hérault SC: Ligue 2 BKT -> French National (relegated)
+  FC Nantes: Ligue 2 BKT -> Ligue 1 McDonald's (promoted)
+  Clermont Foot 63: Ligue 2 BKT -> French National (relegated)
+  Havre AC: Ligue 1 McDonald's -> Ligue 2 BKT (lost the Ligue 2 BKT promotion play-off)
+  ESTAC Troyes: Ligue 1 McDonald's -> Ligue 2 BKT (relegated)
+  Valenciennes FC: French National -> Ligue 2 BKT (won the French National promotion play-off)
+  Grenoble Foot 38: Ligue 2 BKT -> French National (lost the French National promotion play-off)
+  Rodez Aveyron Football: Ligue 2 BKT -> Ligue 1 McDonald's (won the Ligue 2 BKT promotion play-off)
+  Pau FC: Ligue 2 BKT -> Ligue 1 McDonald's (promoted)
+  Bourg en Bresse 01: French National -> French National 2 - C (relegated)
+  Paris 13 Atlético: French National -> Ligue 2 BKT (promoted)
+  Bourges Football Club: French National 2 - C -> French National (promoted)
+  SC Aubagne Air Bel: French National -> French National 2 - B (relegated)
+  FC Versailles: French National -> Ligue 2 BKT (promoted)
+  Quevilly-Rouen Metropole: French National -> French National 2 - A (relegated)
+  Aviron Bayonnais: French National 2 - A -> French National (promoted)
+  FC Chambly Oise: French National 2 - B -> French National (promoted)
+  [db] Bourg en Bresse 01: French National -> French National 2 - A
+  [db] FC Versailles: French National -> Ligue 2 BKT
+  [db] Paris 13 Atlético: French National -> Ligue 2 BKT
+  [db] Quevilly-Rouen Metropole: French National -> French National 2 - C
+  [db] SC Aubagne Air Bel: French National -> French National 2 - B
+  [db] Valenciennes FC: French National -> Ligue 2 BKT
+  [db] Angoulême Charente FC: French National 2 - A -> French National 2 - B
+  [db] Aviron Bayonnais: French National 2 - A -> French National
+  [db] Football Club de Chauray: French National 2 - A -> French National 2 - C
+  [db] Garde Saint-Ivy Pontivy: French National 2 - A -> French National 2 - B
+  [db] Le Poiré-sur-Vie VF: French National 2 - A -> French National 2 - C
+  [db] Olympique Saumur FC: French National 2 - A -> French National 2 - C
+  [db] Tarbes Pyrénées Football: French National 2 - A -> French National 2 - C
+  [db] US Avranches: French National 2 - A -> French National 2 - C
+  [db] US Saint-Malo: French National 2 - A -> French National 2 - C
+  [db] Vendée Herbiers Football: French National 2 - A -> French National 2 - C
+  [db] Voltigeurs Châteaubriant: French National 2 - A -> French National 2 - C
+  [db] AS Furiani-Agliani: French National 2 - B -> French National 2 - A
+  [db] Biesheim ASC: French National 2 - B -> French National 2 - A
+  [db] Entente Feignies Aulnoye: French National 2 - B -> French National 2 - C
+  [db] FC Chambly Oise: French National 2 - B -> French National
+  [db] Football Club Dieppois: French National 2 - B -> French National 2 - C
+  [db] Football Club Montlouis: French National 2 - B -> French National 2 - A
+  [db] Racing CFF: French National 2 - B -> French National 2 - A
+  [db] St-Pryvé St-Hilaire FC: French National 2 - B -> French National 2 - C
+  [db] US Chantilly: French National 2 - B -> French National 2 - A
+  [db] US Lusitanos Saint-Maur: French National 2 - B -> French National 2 - C
+  [db] US Pays du Valois: French National 2 - B -> French National 2 - C
+  [db] AS Saint-Priest: French National 2 - C -> French National 2 - B
+  [db] Bourges Football Club: French National 2 - C -> French National
+  [db] Canet Roussillon FC: French National 2 - C -> French National 2 - B
+  [db] Châteauroux: French National 2 - C -> French National 2 - B
+  [db] EFC Fréjus Saint-Raphaël: French National 2 - C -> French National 2 - A
+  [db] ESTAC Troyes II: French National 2 - C -> French National 2 - A
+  [db] GFA Rumilly-Vallières 74: French National 2 - C -> French National 2 - B
+  [db] GOAL FC: French National 2 - C -> French National 2 - B
+  [db] Hyères 83 Football Club: French National 2 - C -> French National 2 - A
+  [db] Istres FC: French National 2 - C -> French National 2 - B
+  [db] Limonest Dardilly: French National 2 - C -> French National 2 - A
+  [db] Lyon - La Duchère: French National 2 - C -> French National 2 - A
+  [db] Nîmes Olympique: French National 2 - C -> French National 2 - B
+  [db] Sporting Club Toulon: French National 2 - C -> French National 2 - B
+  [db] AJ Auxerre: Ligue 1 McDonald's -> Ligue 2 BKT
+  [db] ESTAC Troyes: Ligue 1 McDonald's -> Ligue 2 BKT
+  [db] Havre AC: Ligue 1 McDonald's -> Ligue 2 BKT
+  [db] Clermont Foot 63: Ligue 2 BKT -> French National
+  [db] FC Nantes: Ligue 2 BKT -> Ligue 1 McDonald's
+  [db] Grenoble Foot 38: Ligue 2 BKT -> French National
+  [db] Montpellier Hérault SC: Ligue 2 BKT -> French National
+  [db] Pau FC: Ligue 2 BKT -> Ligue 1 McDonald's
+  [db] Rodez Aveyron Football: Ligue 2 BKT -> Ligue 1 McDonald's

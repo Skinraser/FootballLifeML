@@ -1,0 +1,190 @@
+{
+  "country": 148,
+  "name": "Colombia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Both leagues already hold exactly the clubs that started the 2026 seasons; nothing moves and no club is missing. Every club has 35+ players in the database, so no squads were topped up.",
+    "Sizes: Primera A has had 20 clubs every season 2015-2026 and Primera B 16 clubs in 2021-2026 (2026: 20 and 16); no club withdrew or was excluded at the start of 2026, so there are no fill-ins.",
+    "2026 changes already in the database: Cúcuta Deportivo and Jaguares promoted from the 2025 Primera B; Envigado and Unión Magdalena relegated from the 2025 Primera A.",
+    "Name matches: 'Talento Dorado S.A.' = Águilas Doradas; 'IDBDC Albinegro S.A.' = Internacional de Bogotá (ex La Equidad); 'Independiente de Yumbo' = Independiente Yumbo / Independiente Valle del Cauca (ex Atlético Huila, moved to Yumbo in January 2026 and to Palmira in July 2026); 'Leones F.C.' = Itagüí Leones; 'Atlético de Cali F.C.' = Atlético.",
+    "Line-ups checked against Wikipedia's 2026 season pages and soccer365.ru (competitions 544 and 545); both agree."
+  ],
+  "leagues": [
+    {
+      "league": "Colombian First Division",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Categoría_Primera_A_season",
+        "https://soccer365.ru/competitions/544/"
+      ],
+      "line_up": [
+        {
+          "club": "Alianza Fútbol Club S.A.",
+          "db_id": 11124
+        },
+        {
+          "club": "América de Cali S.A.",
+          "db_id": 11051
+        },
+        {
+          "club": "Atlético Bucaramanga",
+          "db_id": 11125
+        },
+        {
+          "club": "Atlético Nacional S.A.",
+          "db_id": 11070
+        },
+        {
+          "club": "Boyacá Chicó F.C.",
+          "db_id": 11071
+        },
+        {
+          "club": "Club Llaneros S.A.",
+          "db_id": 11129
+        },
+        {
+          "club": "Cúcuta Deportivo",
+          "db_id": 11856,
+          "from": "Colombian Second Division"
+        },
+        {
+          "club": "Deportes Tolima",
+          "db_id": 11084
+        },
+        {
+          "club": "Deportivo Cali",
+          "db_id": 11101
+        },
+        {
+          "club": "Deportivo Pasto",
+          "db_id": 11102
+        },
+        {
+          "club": "Deportivo Pereira",
+          "db_id": 11127
+        },
+        {
+          "club": "Fortaleza F.C.",
+          "db_id": 11128
+        },
+        {
+          "club": "IDBDC Albinegro S.A.",
+          "db_id": 11105
+        },
+        {
+          "club": "Independiente Medellín",
+          "db_id": 11075
+        },
+        {
+          "club": "Independiente Santa Fe",
+          "db_id": 11106
+        },
+        {
+          "club": "Jaguares de Córdoba",
+          "db_id": 11991,
+          "from": "Colombian Second Division"
+        },
+        {
+          "club": "Junior",
+          "db_id": 11081
+        },
+        {
+          "club": "Millonarios F.C.",
+          "db_id": 11052
+        },
+        {
+          "club": "Once Caldas S.A.",
+          "db_id": 11080
+        },
+        {
+          "club": "Talento Dorado S.A.",
+          "db_id": 11104
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Colombian Second Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Torneo_DIMAYOR",
+        "https://soccer365.ru/competitions/545/"
+      ],
+      "line_up": [
+        {
+          "club": "Atlético de Cali F.C.",
+          "db_id": 11817
+        },
+        {
+          "club": "Barranquilla F.C.",
+          "db_id": 11919
+        },
+        {
+          "club": "Boca Juniors de Cali F.C.",
+          "db_id": 11916
+        },
+        {
+          "club": "Bogotá Fútbol Club S.A.",
+          "db_id": 11859
+        },
+        {
+          "club": "Deportes Quindío S.A.",
+          "db_id": 11220
+        },
+        {
+          "club": "Envigado F.C.",
+          "db_id": 11103,
+          "from": "Colombian First Division"
+        },
+        {
+          "club": "Independiente de Yumbo",
+          "db_id": 11814
+        },
+        {
+          "club": "Internacional Palmira",
+          "db_id": 11673
+        },
+        {
+          "club": "Leones F.C.",
+          "db_id": 11858
+        },
+        {
+          "club": "Orsomarso S.C.",
+          "db_id": 11995
+        },
+        {
+          "club": "Patriotas Boyacá S.A.",
+          "db_id": 11920
+        },
+        {
+          "club": "Real Cartagena",
+          "db_id": 11219
+        },
+        {
+          "club": "Real Cundinamarca F.C.",
+          "db_id": 11649
+        },
+        {
+          "club": "Real Santander",
+          "db_id": 11986
+        },
+        {
+          "club": "Tigres Fútbol Club S.A.",
+          "db_id": 11918
+        },
+        {
+          "club": "Unión Magdalena S.A.",
+          "db_id": 11130,
+          "from": "Colombian First Division"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

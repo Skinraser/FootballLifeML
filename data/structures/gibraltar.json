@@ -1,0 +1,178 @@
+{
+  "country": 245,
+  "name": "Gibraltar",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (UEFA's standard registration periods)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "gib-1",
+      "name": "Gibraltar Football League",
+      "source": [
+        "Gibraltar Football League"
+      ],
+      "level": 1,
+      "clubs": 11,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship Group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Challenge Group",
+            "places": [
+              7,
+              11
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "no relegation: the Gibraltar Football League is the only national league and the bottom of the career pyramid (the GFA's second tier is not in the data)",
+        "the Challenge Group winner enters a play-off with the clubs placed 3rd-6th for a Conference League place; it decides no promotion or relegation, so it is left out",
+        "season runs 21 Aug 2026 to 25 Apr 2027",
+        "tiebreakers: points, head-to-head points, head-to-head goal difference, fair play; overall goal difference and goals scored are inserted before fair play as the catalog has no closer match",
+        "11 clubs, 20 regular rounds, then a six-club Championship Group and a five-club Challenge Group, each pair meeting once more, points carried over in full"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "gib-rock",
+      "name": "Rock Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-21",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "gib-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all 11 league clubs enter; the first round plays the ties needed to reach eight and the rest get byes",
+        "round dates approximate; the Rock Cup is played at the Victoria Stadium / Europa Point"
+      ]
+    },
+    {
+      "id": "gib-prc",
+      "name": "Pepe Reyes Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Pepe Reyes Cup",
+          "date": "2026-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "gib-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "gib-rock"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "gib-1",
+        "place": 2
+      },
+      "verify": [
+        "Gibraltar's super cup, between the league champion and the Rock Cup winner; date approximate (it opens the season, about a week before the league)"
+      ]
+    }
+  ]
+}

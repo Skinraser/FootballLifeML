@@ -1,0 +1,930 @@
+{
+  "country": 2,
+  "name": "Bahrain",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: 2026-27 as it started (Premier League 26-27 August 2026, First Division 13 September 2026).",
+    "Premier League: usual size 12 (12 clubs in 2022-23, 2023-24, 2024-25, 2025-26 and 2026-27 per soccer365 tables). 2025-26: Al-Shabab and Bahrain SC relegated directly; the 9th/10th-placed Budaiya and Al-Najma played a play-off group with Manama and Al-Ittihad: Al-Najma (stayed) and Manama (promoted) won it, Budaiya went down. Al-Ittifaq (Maqaba, First Division champions) and East Riffa (runners-up) promoted. Line-up confirmed by soccer365 and the Daily Tribune's opening-round article.",
+    "First Division (the database's 'Bahrain First Division', the second tier): usual size 12 (2024-25 and 2025-26 had 12; the BFA draw for 2026-27 lists 12): Budaiya, Al-Shabab, Bahrain SC (relegated), Al-Ittihad, Al-Hala, Buri, Umm Al-Hassam, Isa Town, Busaiteen, Al-Tadamun (Buri), Ittihad Al-Reef and Qalali. Buri and Al-Tadamun Buri are two different clubs (both appear separately in the 2024-25 table and the 2026-27 draw). soccer365 has no Bahraini second-tier coverage, so the line-up rests on GDN (BFA draw) and the 2025-26 promotion reports.",
+    "Squads NOT topped up (not done, no source): Al-Ittihad (9), Al-Tadamun Buri (4), Buri (3), Busaiteen (6), Essa Town (10), Ittihad Al-Reef (2), Qalali (1), Umm Al-Hassam (6). No accessible source publishes current squads of the Bahraini second tier: soccer365 doesn't cover it, fotmob doesn't, GDN match reports name no players, and Sofascore (which lists a few names without birth dates, e.g. Isa Town) couldn't be used. These clubs need players from another source.",
+    "2026-10-27: at the user's request, 87 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Bahrain Premier League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/478/",
+        "https://www.newsofbahrain.com/sports/140052.html",
+        "https://www.gdnonline.com/Details/1396242/Najma-and-Budaiya-pip-rivals",
+        "https://en.wikipedia.org/wiki/2025–26_Bahraini_Premier_League"
+      ],
+      "line_up": [
+        {
+          "club": "A'ali Club",
+          "db_id": 9860
+        },
+        {
+          "club": "Al-Ahli Club Manama",
+          "db_id": 10022
+        },
+        {
+          "club": "Al-Hidd Sports Club",
+          "db_id": 9851
+        },
+        {
+          "club": "Al-Khaldiya",
+          "db_id": 9562
+        },
+        {
+          "club": "Al-Muharraq Club",
+          "db_id": 9190
+        },
+        {
+          "club": "Al-Najma Sports Club",
+          "db_id": 10072
+        },
+        {
+          "club": "Al-Riffa Sports Club",
+          "db_id": 10067
+        },
+        {
+          "club": "Malkiya Club",
+          "db_id": 10024
+        },
+        {
+          "club": "Sitra Club",
+          "db_id": 10071
+        },
+        {
+          "club": "Al-Manama Club",
+          "db_id": 10073,
+          "from": "Bahrain First Division (won the 2025-26 promotion/relegation play-off)"
+        },
+        {
+          "club": "East Riffa Club",
+          "db_id": 10026,
+          "from": "Bahrain First Division (runners-up 2025-26)"
+        },
+        {
+          "club": "Al-Ittifaq Club Maqaba",
+          "db_id": 10074,
+          "from": "Bahrain First Division (champions 2025-26)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Al-Bahrain Sports Club",
+          "db_id": 10029,
+          "to_league": "Bahrain First Division",
+          "why": "relegated (12th in 2025-26)"
+        },
+        {
+          "club": "Al-Shabab Club",
+          "db_id": 10068,
+          "to_league": "Bahrain First Division",
+          "why": "relegated (11th in 2025-26)"
+        },
+        {
+          "club": "Budaiya Club",
+          "db_id": 10027,
+          "to_league": "Bahrain First Division",
+          "why": "relegated via the 2025-26 promotion/relegation play-off"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Bahrain First Division",
+      "level": 2,
+      "real_clubs": 12,
+      "sources": [
+        "https://www.gdnonline.com/Details/1401915/BFA-to-hold-official-draws-for-national-competitions",
+        "https://www.gdnonline.com/Details/1396242/Najma-and-Budaiya-pip-rivals",
+        "https://en.wikipedia.org/wiki/2024–25_Bahraini_Second_Division"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Hala Sports Club",
+          "db_id": 10030
+        },
+        {
+          "club": "Al-Ittihad",
+          "db_id": 10070
+        },
+        {
+          "club": "Al-Tadamun Buri Club",
+          "db_id": 10069
+        },
+        {
+          "club": "Buri",
+          "db_id": 9693
+        },
+        {
+          "club": "Busaiteen Sports Club",
+          "db_id": 10028
+        },
+        {
+          "club": "Essa Town Club",
+          "db_id": 10025
+        },
+        {
+          "club": "Ittihad Al-Reef",
+          "db_id": 9692
+        },
+        {
+          "club": "Qalali Club",
+          "db_id": 10023
+        },
+        {
+          "club": "Umm Al-Hassam",
+          "db_id": 9694
+        },
+        {
+          "club": "Budaiya Club",
+          "db_id": 10027,
+          "from": "Bahrain Premier League (relegated)"
+        },
+        {
+          "club": "Al-Shabab Club",
+          "db_id": 10068,
+          "from": "Bahrain Premier League (relegated)"
+        },
+        {
+          "club": "Al-Bahrain Sports Club",
+          "db_id": 10029,
+          "from": "Bahrain Premier League (relegated)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Al-Manama Club",
+          "db_id": 10073,
+          "to_league": "Bahrain Premier League",
+          "why": "promoted via the 2025-26 play-off"
+        },
+        {
+          "club": "East Riffa Club",
+          "db_id": 10026,
+          "to_league": "Bahrain Premier League",
+          "why": "promoted (runners-up 2025-26)"
+        },
+        {
+          "club": "Al-Ittifaq Club Maqaba",
+          "db_id": 10074,
+          "to_league": "Bahrain Premier League",
+          "why": "promoted (champions 2025-26)"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Al-Ittihad",
+          "sources": [],
+          "players": [
+            {
+              "name": "Mohamed Mohsin",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ramzi Mohamed",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Al-Sherooqi",
+              "birth_date": "1994",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kameel Al-Qassab",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khalil Abdalnabi",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mehdi Al-Kaabi",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Al-Hayki",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Al-Tadamun Buri Club",
+          "sources": [],
+          "players": [
+            {
+              "name": "Jasim Al-Sherooqi",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jamal Taha",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Isa",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Jameel",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulla Abdulla",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ammar Naji",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Alawi",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Aburawais",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mujtaba Abdul-Amir",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Al-Malood",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kameel Dadalla",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Faisal",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Buri",
+          "sources": [],
+          "players": [
+            {
+              "name": "Hakeem Al-Kaabi",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Talal Hazaa",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Haza'a",
+              "birth_date": "2000",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hani Yaqoob",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Husain Hazaa",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Duaij",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulaziz Al-Asfoor",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abbas Tawfiq",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Tarrada",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Al-Obaidli",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eyad Hashem",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Ebrahim",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Younes Issa",
+              "birth_date": "2000",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Busaiteen Sports Club",
+          "sources": [],
+          "players": [
+            {
+              "name": "Jasim Sahwan",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulrahman Sabit",
+              "birth_date": "2006",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jasim Abdulhameed",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hasan Saleh",
+              "birth_date": "2006",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Husain Eid",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Jameel",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdullah Sahwan",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdullah Abdullatif",
+              "birth_date": "2005",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Issa",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmood Fawaz",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Essa Town Club",
+          "sources": [],
+          "players": [
+            {
+              "name": "Abdulla Al-Karrani",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kameel Al-Samhari",
+              "birth_date": "2004",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yusuf Ghazi",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaled Faleh",
+              "birth_date": "2000",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Saber",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ebrahim Humood",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Ittihad Al-Reef",
+          "sources": [],
+          "players": [
+            {
+              "name": "Yahya Ameen",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Fardan",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hesham Al-Shamsi",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amine Al-Naar",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abderrahman Abdulmalik",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hussain Marhoon",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Ghaleb",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yusuf Al-Naar",
+              "birth_date": "1994",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saleh Muneer",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahim Jaffar",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Saeed Abdulla",
+              "birth_date": "2000",
+              "nationality": "Bahrain",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zayed Abdulnabi",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khalifa Al-Asfoor",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammad Al-Khalasi",
+              "birth_date": "1993",
+              "nationality": "Bahrain",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Qalali Club",
+          "sources": [],
+          "players": [
+            {
+              "name": "Rashed Tariq",
+              "birth_date": "2001",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulrahman Bughammar",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zayed Fawaz",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abbas Isa",
+              "birth_date": "2001",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulwahab Fardan",
+              "birth_date": "2004",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Al-Qadhaib",
+              "birth_date": "2000",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulrahman Benadi",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulaziz Saber",
+              "birth_date": "1994",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Ayyash",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nawaf Issa",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hakeem Husain",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Talal Faraj",
+              "birth_date": "2003",
+              "nationality": "Bahrain",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulla Al-Ebedli",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Waleed Al-Kaabi",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaled Gadban",
+              "birth_date": "2002",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Umm Al-Hassam",
+          "sources": [],
+          "players": [
+            {
+              "name": "Sayed Fouad",
+              "birth_date": "2001",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Rashid",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jamal Bagayoko",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdullah Abbood",
+              "birth_date": "1995",
+              "nationality": "Bahrain",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Baqer Al-Hayam",
+              "birth_date": "1998",
+              "nationality": "Bahrain",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Al-Dakheel",
+              "birth_date": "1996",
+              "nationality": "Bahrain",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Ameen",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulla Al-Alawi",
+              "birth_date": "2006",
+              "nationality": "Bahrain",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sayed Al-Amer",
+              "birth_date": "1999",
+              "nationality": "Bahrain",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ramzi Sahwan",
+              "birth_date": "1997",
+              "nationality": "Bahrain",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

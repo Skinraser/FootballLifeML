@@ -1,0 +1,914 @@
+{
+  "country": 236,
+  "name": "Spain",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "winter window 2 Jan-2 Feb 2027 is from LaLiga's site only",
+      "RFEF leagues may register players outside these windows under their own rules"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "esp-1",
+      "name": "LaLiga",
+      "source": [
+        "Spanish First Division"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "esp-2",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "matchday 1 is staggered 15-27 Aug 2026 (clubs with players in the World Cup semi-finals play later)"
+      ]
+    },
+    {
+      "id": "esp-2",
+      "name": "LaLiga Hypermotion (Segunda División)",
+      "source": [
+        "Spanish Second Division"
+      ],
+      "level": 2,
+      "clubs": 22,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-06-06"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis2-final1",
+          "final": "2027-06-20"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "esp-3",
+          "places": [
+            19,
+            22
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off final is two-legged in reality (semis and final both home and away, 9-20 June 2027); the catalog has no semis2-final2, so semis2-final1 is used and 'final' is the second-leg date",
+        "reserve teams (Real Sociedad B, Celta Fortuna) can't be promoted to LaLiga; their places pass to the next club, which the format can't express",
+        "relegated go to whichever Primera Federación group fits geographically (groups are redrawn each summer); here: the group each club played in last"
+      ]
+    },
+    {
+      "id": "esp-3a",
+      "name": "Primera Federación Group 1",
+      "source": [
+        "Spanish Federation First Division A"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis2-final1",
+          "final": "2027-06-20"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "esp-4",
+          "places": [
+            16,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (30 May-20 Jun 2027) is one 8-club bracket across both groups (2nd-5th of each, crossed: a group's club meets the other group's), semi-finals and finals both two-legged, 2 promoted; modelled as one 4-club play-off per group with a one-match final",
+        "level after extra time in the play-off: the better-placed club goes through (no penalties)",
+        "reserve teams can't be promoted if the first team is in Segunda (or relegated into it); their place passes to the next club",
+        "matchday 1 played 27-31 Aug 2026; the RFEF calendar says 29-30 Aug, Wikipedia 28 Aug",
+        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names"
+      ]
+    },
+    {
+      "id": "esp-3b",
+      "name": "Primera Federación Group 2",
+      "source": [
+        "Spanish Federation First Division B"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis2-final1",
+          "final": "2027-06-20"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "esp-4",
+          "places": [
+            16,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (30 May-20 Jun 2027) is one 8-club bracket across both groups (2nd-5th of each, crossed: a group's club meets the other group's), semi-finals and finals both two-legged, 2 promoted; modelled as one 4-club play-off per group with a one-match final",
+        "level after extra time in the play-off: the better-placed club goes through (no penalties)",
+        "reserve teams can't be promoted if the first team is in Segunda (or relegated into it); their place passes to the next club",
+        "matchday 1 played 27-31 Aug 2026; the RFEF calendar says 29-30 Aug, Wikipedia 28 Aug",
+        "group 1 = data's 'First Division A' (Arenas Getxo, Barakaldo, Lugo, Ponferradina, ...), group 2 = 'First Division B' (Zaragoza, Murcia, Hércules, ...): matched by club names"
+      ]
+    },
+    {
+      "id": "esp-4a",
+      "name": "Segunda Federación Group 1",
+      "source": [
+        "Spanish Federation Second Group 1"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-3",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (2nd-5th of all 5 groups, 20 clubs) is national: two two-legged rounds drawn across groups (better placed v worse placed, same-group ties avoided), 5 promoted; modelled as one 4-club play-off per group",
+        "level after extra time in the play-off: the better-placed club goes through",
+        "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
+        "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
+      ]
+    },
+    {
+      "id": "esp-4b",
+      "name": "Segunda Federación Group 2",
+      "source": [
+        "Spanish Federation Second Group 2"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-3",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (2nd-5th of all 5 groups, 20 clubs) is national: two two-legged rounds drawn across groups (better placed v worse placed, same-group ties avoided), 5 promoted; modelled as one 4-club play-off per group",
+        "level after extra time in the play-off: the better-placed club goes through",
+        "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
+        "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
+      ]
+    },
+    {
+      "id": "esp-4c",
+      "name": "Segunda Federación Group 3",
+      "source": [
+        "Spanish Federation Second Group 3"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-3",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (2nd-5th of all 5 groups, 20 clubs) is national: two two-legged rounds drawn across groups (better placed v worse placed, same-group ties avoided), 5 promoted; modelled as one 4-club play-off per group",
+        "level after extra time in the play-off: the better-placed club goes through",
+        "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
+        "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
+        "the data has 19 clubs for 18 places: one club is extra (perhaps a 2025/26 club that went down or up, e.g. Murcia B next to Murcia Imperial)",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
+      ]
+    },
+    {
+      "id": "esp-4d",
+      "name": "Segunda Federación Group 4",
+      "source": [
+        "Spanish Federation Second Group 4"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-3",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (2nd-5th of all 5 groups, 20 clubs) is national: two two-legged rounds drawn across groups (better placed v worse placed, same-group ties avoided), 5 promoted; modelled as one 4-club play-off per group",
+        "level after extra time in the play-off: the better-placed club goes through",
+        "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
+        "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
+      ]
+    },
+    {
+      "id": "esp-4e",
+      "name": "Segunda Federación Group 5",
+      "source": [
+        "Spanish Federation Second Group 5"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-05",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "esp-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "esp-3",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "tiebreakers: two clubs level go to h2h goal difference, then goal difference, goals scored, fair play, a neutral-ground play-off; three or more go to h2h points first (a mini-table), then the same; h2h only counts once all matches between them are played",
+        "play-off (2nd-5th of all 5 groups, 20 clubs) is national: two two-legged rounds drawn across groups (better placed v worse placed, same-group ties avoided), 5 promoted; modelled as one 4-club play-off per group",
+        "level after extra time in the play-off: the better-placed club goes through",
+        "last match day: 34 rounds from 5-6 Sep 2026; 9 May 2027 is assumed (Tercera Group 8 ends then; the 2025/26 play-offs began 9 May)",
+        "promoted clubs go to whichever Primera Federación group fits geographically; here: the group each played in last, or the one short of clubs",
+        "the data has 15 of the 18 clubs",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 2 round(s) a week apart after the last match on 2027-05-09"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Spanish Regional Division",
+      "reason": "a 68-club bucket of regional (level 6+) clubs from all regions; the data can't split it into the real regional leagues"
+    },
+    {
+      "source": "Spanish Superlliga Catalana",
+      "reason": "level 6 regional league (Lliga Elit): 11 clubs, all with fewer than 16 players"
+    },
+    {
+      "source": "Spanish Preferente Menorca",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Extremeña Gr. 4",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Sevilla",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Regional Preferente Cantabria",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish División Honor Álava",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Extremeña Gr. 3",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Catalana Gr. 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Almería",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Tenerife",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Madrid Gr. 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Federación Valenciana Gr.4",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Las Palmas",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Regional Preferente Mallorca",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Lliga Comunitat Valenciana 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Madrid Gr. 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Federación Valenciana Gr.3",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish 1ª Regional Castilla y León Gr.A",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish División Honor Andalucía Gr. 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Regional Preferente Aragón Gr. 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Lliga Comunitat Valenciana 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Extremeña Gr. 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish División Honor Andalucía Gr. 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Regional Ibiza-Formentera",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Autonómica Navarra",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish 1ª Autonómica Pref. Castilla-La Mancha G1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Catalana Gr. 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Autonómica Galicia Sur",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Territorial Preferente Murcia",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Córdoba",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish División Honor Vizcaya",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Federación Asturiana",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Preferente Autonómica Galicia Norte",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Federación Valenciana Gr.1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Granada",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Regional Preferente Aragón Gr. 1",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish 1ª Autonómica Pref. Castilla-La Mancha G2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Cádiz",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Málaga",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish 1ª Regional Castilla y León Gr.B",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Autonómica Melilla",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Jaén",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Primera Andaluza Gr. Huelva",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish Regional Preferente Navarra Gr. 2",
+      "reason": "regional fragment (level 6 or 7): a handful of clubs, almost all with fewer than 16 players, far short of the real league"
+    },
+    {
+      "source": "Spanish U19 Division 1 Group 1",
+      "reason": "youth (U19 División de Honor) fragment"
+    },
+    {
+      "source": "Spanish U19 Division 1 Group 3",
+      "reason": "youth (U19 División de Honor) fragment"
+    },
+    {
+      "source": "Spanish U19 Division 1 Group 4",
+      "reason": "youth (U19 División de Honor) fragment"
+    },
+    {
+      "source": "Spanish U19 Division 1 Group 5",
+      "reason": "youth (U19 División de Honor) fragment"
+    },
+    {
+      "source": "Supercopa de España",
+      "reason": "4 clubs (LaLiga top two and the Copa del Rey finalists), semi-finals and final; the format has no 4-club super cup yet"
+    },
+    {
+      "source": "Copa Federación (Copa RFEF)",
+      "reason": "starts with regional qualifying run by each regional federation, and its national phase is entered by Primera/Segunda Federación clubs not in the Copa del Rey plus the regional winners; the entry rules can't be expressed"
+    }
+  ],
+  "cups": [
+    {
+      "id": "esp-cdr",
+      "name": "Copa del Rey",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-12-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-12-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-01-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-02-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-03"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-04-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "esp-1",
+          "selection": "highest",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "esp-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "esp-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "esp-3a",
+          "selection": "highest",
+          "count": 6
+        },
+        {
+          "round": "r1",
+          "league": "esp-3b",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "esp-4a",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "esp-4b",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "esp-4c",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "esp-4d",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "esp-4e",
+          "selection": "highest",
+          "count": 5
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "126 clubs in reality, qualified by 2025/26 final places: all 20 LaLiga and 21 non-reserve Segunda clubs, the top 5 non-reserve of each Primera Federación group plus the best by coefficient (11), the top 5 non-reserve of each Segunda Federación group (25), the 18 Tercera group winners and 7 best runners-up (25), the 4 Copa Federación semi-finalists and 20 regional clubs. Modelled with this season's leagues: 'highest' rows stand for last season's places (clubs since promoted or relegated are approximated)",
+        "the 7 best Tercera runners-up, the 4 Copa Federación semi-finalists and the 20 regional clubs (with their two-legged preliminary round, 26-27 Sep 2026) aren't expressible or not in the data, so the first round has 92 clubs instead of 112 and byes even it out",
+        "the 4 Supercopa clubs (2026/27: Atlético Madrid, Barcelona, Real Madrid, Real Sociedad) enter in the round of 32; modelled as LaLiga's 4 highest-placed",
+        "reserve teams can't enter",
+        "the lower-tier club hosts every round up to the quarter-finals; same tier: the first drawn",
+        "first round played 27-29 Oct 2026; round of 16 and quarter-final dates (6 and 13 Jan 2027) as reported, check against the Supercopa week",
+        "final at La Cartuja, Seville"
+      ]
+    }
+  ]
+}

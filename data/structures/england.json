@@ -1,0 +1,857 @@
+{
+  "country": 204,
+  "name": "England",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-15",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "transfer window dates for 2026/27"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "eng-1",
+      "name": "Premier League",
+      "source": [
+        "Premier League"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals",
+        "playoff"
+      ],
+      "relegation": [
+        {
+          "to": "eng-2",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "verify": [
+        "tiebreakers after goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "bottom": false
+    },
+    {
+      "id": "eng-2",
+      "name": "Championship",
+      "source": [
+        "Sky Bet Championship"
+      ],
+      "level": 2,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-14",
+        "last": "2027-05-01"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-1",
+          "places": [
+            3,
+            8
+          ],
+          "format": "eliminator2-semis2-final1",
+          "final": "2027-05-29"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "eng-3",
+          "places": [
+            22,
+            24
+          ]
+        }
+      ],
+      "verify": [
+        "play-off final date",
+        "eliminator ties hosted by the higher-placed club (reported, not final)",
+        "tiebreakers after goals_for"
+      ],
+      "bottom": false
+    },
+    {
+      "id": "eng-3",
+      "name": "League One",
+      "source": [
+        "Sky Bet League One"
+      ],
+      "level": 3,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-2",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis2-final1",
+          "final": "2027-05-30"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "eng-4",
+          "places": [
+            21,
+            24
+          ]
+        }
+      ],
+      "verify": [
+        "play-off final date",
+        "tiebreakers after goals_for"
+      ],
+      "bottom": false
+    },
+    {
+      "id": "eng-4",
+      "name": "League Two",
+      "source": [
+        "Sky Bet League Two"
+      ],
+      "level": 4,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-08"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-3",
+          "places": [
+            1,
+            3
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-3",
+          "places": [
+            4,
+            7
+          ],
+          "format": "semis2-final1",
+          "final": "2027-05-31"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "eng-5",
+          "places": [
+            23,
+            24
+          ]
+        }
+      ],
+      "verify": [
+        "play-off final date",
+        "tiebreakers after goals_for"
+      ],
+      "bottom": false
+    },
+    {
+      "id": "eng-5",
+      "name": "National League",
+      "source": [
+        "Enterprise National League"
+      ],
+      "level": 5,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-04-24"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-4",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-4",
+          "places": [
+            2,
+            7
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-05-15"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "eng-6",
+          "places": [
+            21,
+            24
+          ]
+        }
+      ],
+      "verify": [
+        "last match day",
+        "relegated places: 4 by the pyramid's numbers (2 down from League Two + 4 up from North/South), one source showed 3",
+        "play-off dates",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+      ],
+      "bottom": false
+    },
+    {
+      "id": "eng-6n",
+      "name": "National League North",
+      "source": [
+        "Enterprise National League North"
+      ],
+      "level": 6,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-04-24"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-5",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-5",
+          "places": [
+            2,
+            7
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-05-15"
+        }
+      ],
+      "relegation": [],
+      "verify": [
+        "dates",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+      ],
+      "bottom": true
+    },
+    {
+      "id": "eng-6s",
+      "name": "National League South",
+      "source": [
+        "Enterprise National League South"
+      ],
+      "level": 6,
+      "clubs": 24,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-04-24"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "eng-5",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "eng-5",
+          "places": [
+            2,
+            7
+          ],
+          "format": "qf1-semis1-final1",
+          "final": "2027-05-15"
+        }
+      ],
+      "relegation": [],
+      "verify": [
+        "dates",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-15, 3 round(s) a week apart after the last match on 2027-04-24"
+      ],
+      "bottom": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "eng-6",
+      "level": 6,
+      "leagues": [
+        "eng-6n",
+        "eng-6s"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": false,
+      "verify": [
+        "its groups are geographic and the federation redraws them each summer. The career has no club locations, so it cannot redraw them: sharing the clubs out by strength would send a club across the country, and leaving them where they are is the closer of the two"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "English South West Peninsula Premier Division West",
+      "reason": "level 10 fragment: 7 clubs with 1 to 3 players each, and nothing between it and level 7"
+    },
+    {
+      "source": "EFL Trophy",
+      "reason": "needs the Premier League and Championship under-21 academy teams, which aren't in the data"
+    }
+  ],
+  "cups": [
+    {
+      "id": "eng-fa",
+      "name": "FA Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "q2",
+          "name": "Second qualifying round",
+          "date": "2026-09-19",
+          "legs": 1,
+          "if_level": "replay",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "q3",
+          "name": "Third qualifying round",
+          "date": "2026-10-03",
+          "legs": 1,
+          "if_level": "replay",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "q4",
+          "name": "Fourth qualifying round",
+          "date": "2026-10-17",
+          "legs": 1,
+          "if_level": "replay",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-07",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-12-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2027-01-09",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round",
+          "date": "2027-02-13",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r5",
+          "name": "Fifth round",
+          "date": "2027-03-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-24",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "q2",
+          "league": "eng-6n",
+          "selection": "all"
+        },
+        {
+          "round": "q2",
+          "league": "eng-6s",
+          "selection": "all"
+        },
+        {
+          "round": "q4",
+          "league": "eng-5",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "eng-3",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "eng-4",
+          "selection": "all"
+        },
+        {
+          "round": "r3",
+          "league": "eng-1",
+          "selection": "all"
+        },
+        {
+          "round": "r3",
+          "league": "eng-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "replays in the qualifying rounds in 2026/27 (no replays from the first round on since 2024/25)",
+        "the extra preliminary and preliminary rounds (levels 8 to 10) aren't in the data, so the qualifying rounds have fewer clubs than the real ones and byes even the bracket out",
+        "semi-finals at Wembley"
+      ]
+    },
+    {
+      "id": "eng-lc",
+      "name": "EFL Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-08-01",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-08",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-08-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-09-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-12-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-01-12",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-02-02"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-03-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r3",
+          "league": "eng-1",
+          "selection": "in_continental",
+          "count": 9
+        },
+        {
+          "round": "r2",
+          "league": "eng-1",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "eng-4",
+          "selection": "promoted_in",
+          "count": 2
+        },
+        {
+          "round": "pr",
+          "league": "eng-4",
+          "selection": "lowest",
+          "count": 2
+        },
+        {
+          "round": "r1",
+          "league": "eng-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "eng-3",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "eng-4",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "preliminary round date, and who plays it (the 2 clubs promoted into League Two and its 2 lowest that stayed)",
+        "exact match days: only the weeks are published (first round w/c 3 Aug, third w/c 7 and 14 Sep, quarter-finals w/c 14 Dec, semi-final legs w/c 11 Jan and 1 Feb)",
+        "penalties straight after 90 minutes in every round but the final",
+        "Premier League clubs in Europe enter in the third round (9 in 2026/27)"
+      ]
+    },
+    {
+      "id": "eng-ft",
+      "name": "FA Trophy",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-11-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Third round",
+          "date": "2026-12-12",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r4",
+          "name": "Fourth round",
+          "date": "2027-01-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r5",
+          "name": "Fifth round",
+          "date": "2027-02-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-16",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r2",
+          "league": "eng-6n",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "eng-6s",
+          "selection": "all"
+        },
+        {
+          "round": "r3",
+          "league": "eng-5",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "for levels 5 to 8; level 8 and the rounds before the third qualifying round aren't in the data",
+        "the rounds each level enters, taken from a Wikipedia page flagged as possibly machine-written",
+        "penalties straight after 90 minutes before the final, and the final at Wembley"
+      ]
+    },
+    {
+      "id": "eng-cs",
+      "name": "Community Shield",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Community Shield",
+          "date": "2026-08-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "eng-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "eng-fa"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "eng-1",
+        "place": 2
+      },
+      "verify": [
+        "2026 is played at the Principality Stadium, Cardiff (Wembley unavailable)"
+      ]
+    }
+  ]
+}

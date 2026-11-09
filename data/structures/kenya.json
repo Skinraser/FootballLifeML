@@ -1,0 +1,137 @@
+{
+  "country": 67,
+  "name": "Kenya",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "the Kenyan season runs August to May; registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ken-1",
+      "name": "FKF Premier League",
+      "source": [
+        "Kenyan Premier Division"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the National Super League (second tier) isn't in the data, so nobody is relegated; in reality the bottom clubs go down",
+        "standings order is points, goal difference, goals scored, as in the FKF rules",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "ken-cup",
+      "name": "FKF President's Cup (Mozzart Bet Cup)",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-10-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "ken-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup is open to clubs from every tier and from the counties, who aren't in the data; the 18 Premier League clubs enter the round of 32, fourteen of them with a bye",
+        "the winner takes Kenya's CAF Confederation Cup place; round dates are approximate",
+        "match days and cup round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "FKF Super Cup",
+      "reason": "not played as a settled annual competition"
+    },
+    {
+      "source": "National Super League and county leagues",
+      "reason": "not in the data"
+    }
+  ]
+}

@@ -1,0 +1,716 @@
+{
+  "country": 86,
+  "name": "Somalia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season: the latest Somali First Division season that has started is 2025/26 (played 26 Apr - 14 Aug 2026 per Soccerway); no 2026/27 matches are listed yet, so the 2025/26 line-up is used.",
+    "Usual size 12 (Wikipedia: 12 clubs; soccer365 lists 12 for every season it shows; Soccerway 2025/26: 12).",
+    "2025/26 line-up (Soccerway; GSA league standings): Badbaado, Dekedaha, Elman, Gaadiidka, Gantaalaha Afgooye, Heegan, Horseed, Jazeera, Jeenyo, Jubba, Mogadishu City, Raadsan. Out: KIGS SC (not in the 2025/26 league; level 2 is not in the database). New: Jazeera SC and FC Gantaalaha (Afgooye).",
+    "soccer365 has no Somali season after 2024/25 kept up (it shows the same 12 clubs, with Gasco and Madbakada instead of Jubba and Gantaalaha, for every season), so it could only confirm the size and ten of the clubs.",
+    "Jazeera SC and FC Gantaalaha are added WITHOUT players: no squad is published on GSA, soccer365 or Soccerway. FC Badbaado (5 players), Jubba Football Club (1) and Raadsan SC (12) remain under 16: no current squad found anywhere (GSA's Raadsan squad is from 2022). These squads still need to be found.",
+    "2026-10-27: at the user's request, 74 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Somali Premier Division",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://www.soccerway.com/somalia/national-league/",
+        "https://globalsportsarchive.com/en/soccer/team/horseed-sc/15548/",
+        "https://soccer365.ru/competitions/1516/"
+      ],
+      "line_up": [
+        {
+          "club": "Dekedaha",
+          "db_id": 8589
+        },
+        {
+          "club": "Elman SC",
+          "db_id": 8588
+        },
+        {
+          "club": "FC Badbaado",
+          "db_id": 8590
+        },
+        {
+          "club": "Gaadiidka FC",
+          "db_id": 8102
+        },
+        {
+          "club": "Heegan",
+          "db_id": 8072
+        },
+        {
+          "club": "Horseed",
+          "db_id": 8104
+        },
+        {
+          "club": "Jeenyo United",
+          "db_id": 8073
+        },
+        {
+          "club": "Jubba Football Club",
+          "db_id": 8472
+        },
+        {
+          "club": "Mogadishu City Club",
+          "db_id": 8261
+        },
+        {
+          "club": "Raadsan SC",
+          "db_id": 8223
+        },
+        {
+          "club": "Jazeera SC",
+          "db_id": null
+        },
+        {
+          "club": "FC Gantaalaha",
+          "db_id": null
+        }
+      ],
+      "leaving": [
+        {
+          "club": "KIGS SC",
+          "db_id": 8489,
+          "to_league": null,
+          "why": "not in the 2025/26 Somali First Division (level 2 is not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Jazeera SC",
+          "short_name": "Jazeera",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/jazeera-sc/13832/",
+            "https://soccer365.ru/clubs/18489/"
+          ],
+          "players": [
+            {
+              "name": "Bashir Hassan",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Feysal Haji",
+              "birth_date": "1997",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kedar Ibrahim",
+              "birth_date": "1994",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Idiris Koofi",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamse Hasan",
+              "birth_date": "2004",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Mohudin",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eisa Jalla",
+              "birth_date": "2005",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Maaney Seyga",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Farhan Hassan",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Idiris Abdi",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Hasan",
+              "birth_date": "1995",
+              "nationality": "Somalia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Aleleey",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Abio",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Shariff",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Saeed",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Salim Osman",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Noor Ahmed",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ismail Omar",
+              "birth_date": "1996",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Feysal Barre",
+              "birth_date": "2006",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Abdulle",
+              "birth_date": "1994",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Seyga Hussein",
+              "birth_date": "2005",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Baba Amin",
+              "birth_date": "1998",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "FC Gantaalaha",
+          "short_name": "Gantaalaha",
+          "sources": [
+            "https://globalsportsarchive.com/en/soccer/team/fc-gantaalaha/73575/"
+          ],
+          "players": [
+            {
+              "name": "Hassan Boss",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdifataah Abdulkadir",
+              "birth_date": "2004",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdirahman Ushey",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hussein Othman",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulahi Ahmed",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ayuub Okacha",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Basey",
+              "birth_date": "1997",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jaffar Abdulahi",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sadam Walic",
+              "birth_date": "2006",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yasin Ibrahim",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Said Musse",
+              "birth_date": "2005",
+              "nationality": "Somalia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Khalif",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Ahmed",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abd-El-Aziz Abdi",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdiaziz Yuusuf",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nor Yusuf",
+              "birth_date": "1995",
+              "nationality": "Somalia",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdi Hassan",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bakar Ahmed",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdikarim Mohammed",
+              "birth_date": "2006",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdiaziz Isse",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Omar Menez",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khalid Cuud",
+              "birth_date": "1995",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "FC Badbaado",
+          "sources": [],
+          "players": [
+            {
+              "name": "Yasin Said",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yassir Ibrahim",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nuur Othman",
+              "birth_date": "1994",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ashraf Abdikadir",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Sulub",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdikadir Habib",
+              "birth_date": "1996",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdulkadir Ali",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Nuur Omar",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Muhudin Silva",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khalid Nuur",
+              "birth_date": "1998",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahad Shaqeeste",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Jubba Football Club",
+          "sources": [],
+          "players": [
+            {
+              "name": "Idiris Osman",
+              "birth_date": "1995",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Aweys Haji",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdirahman Hassan",
+              "birth_date": "1993",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zakariya Abdulkarim",
+              "birth_date": "1994",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Zaki Diini",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wali Abdulahi",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdirahman Jaylani",
+              "birth_date": "2006",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdirahman Jipril",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Nuh",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Madar Abdulle",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Duad Yare",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdirahman Shufali",
+              "birth_date": "2006",
+              "nationality": "Somalia",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Idiris Haji",
+              "birth_date": "2000",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Feysal Ahmed",
+              "birth_date": "2003",
+              "nationality": "Somalia",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sadiq Hussein",
+              "birth_date": "2001",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Raadsan SC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Naef Bikey",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Barre",
+              "birth_date": "1997",
+              "nationality": "Somalia",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Diyabi",
+              "birth_date": "2002",
+              "nationality": "Somalia",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamud Mamaan",
+              "birth_date": "1999",
+              "nationality": "Somalia",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "country": 121,
+  "name": "Honduras",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-01",
+        "closes": "2026-08-15"
+      },
+      {
+        "opens": "2026-12-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer windows are approximate (one before each of the Apertura and the Clausura)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "hon-1",
+      "name": "Liga Nacional de Honduras",
+      "source": [
+        "Liga Nacional de Honduras"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 2,
+            "dates": {
+              "first": "2026-08-01",
+              "last": "2026-11-15"
+            },
+            "playoff": {
+              "name": "Final stage",
+              "places": [
+                1,
+                6
+              ],
+              "format": "legs2",
+              "final": "2026-12-20"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 2,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-04-18"
+            },
+            "playoff": {
+              "name": "Final stage",
+              "places": [
+                1,
+                6
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "hon-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "relegation is decided on the aggregate Apertura+Clausura table: the last club goes down",
+        "match dates are approximate",
+        "APPROXIMATED: the top six really play two triangular groups whose winners meet in a two-legged final; the same six are played here as a knockout, the top two byed into the semi-finals"
+      ]
+    },
+    {
+      "id": "hon-2",
+      "name": "Liga de Ascenso de Honduras",
+      "source": [
+        "Liga de Ascenso de Honduras"
+      ],
+      "level": 2,
+      "clubs": 34,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "hon-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real Liga de Ascenso is played in regional groups with Apertura and Clausura champions meeting for the single promotion place; the data holds all 34 clubs as one league, modelled as a single table whose winner goes up",
+        "the third tier is not in the data, so nobody is relegated"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Copa de Honduras",
+      "reason": "Honduras has had no regular national cup since the Copa Presidente was discontinued; no domestic cup is modelled"
+    }
+  ],
+  "verify": [
+    "no domestic cup: the Honduran season is only the Apertura and Clausura championships"
+  ]
+}

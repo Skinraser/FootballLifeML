@@ -1,0 +1,166 @@
+{
+  "country": 37,
+  "name": "United Arab Emirates",
+  "researched": "2026-10-27",
+  "notes": [
+    "ADNOC Pro League 2026-27: 14 clubs (14 in every season 2018-19 to 2026-27). Hatta and Dubai United promoted, Al Bataeh and Dibba Al-Fujairah relegated; the database already has exactly this line-up. Checked against Wikipedia 2026-27 season page and the kooora UAE table.",
+    "UAE First Division 2026-27: 15 clubs (15 in 2020-21, 2025-26 and 2026-27; the UAE FA calendar gives 28 rounds). Line-up from Al Khaleej (20 Aug 2026, start of season) and the Soccerway 2026/27 fixtures: identical to the database. Out since 2025-26: Hatta and Dubai United (promoted), Al-Majd and Masfout (relegated, RSSSF). In: Al Bataeh, Dibba Al-Fujairah (relegated from Pro League), Palm City and Forte Virtus (up from the Second Division). RSSSF marks Dubai City (13th) as relegated in 2025-26, but it started 2026-27 in the First Division (both line-up sources), so it stays.",
+    "The UAE Second Division (level 3) was deleted from the database by the user; it isn't covered. Al-Majd and Masfout, relegated to it, are no longer in the database.",
+    "No club in either league has fewer than 16 players, so nothing was added."
+  ],
+  "leagues": [
+    {
+      "league": "ADNOC Pro League",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_UAE_Pro_League",
+        "https://www.kooora.com/كرة-القدم/دولة/الامارات-العربية-المتحدة/UAE",
+        "https://www.albayan.ae/sports/uae-stadiums/1461251"
+      ],
+      "line_up": [
+        {
+          "club": "Ajman Club",
+          "db_id": 10195
+        },
+        {
+          "club": "Al-Ain FC",
+          "db_id": 9132
+        },
+        {
+          "club": "Al-Dhafra",
+          "db_id": 10193
+        },
+        {
+          "club": "Al-Jazira",
+          "db_id": 9341
+        },
+        {
+          "club": "Al-Nasr",
+          "db_id": 9340
+        },
+        {
+          "club": "Al-Wahda",
+          "db_id": 9334
+        },
+        {
+          "club": "Al-Wasl",
+          "db_id": 9151
+        },
+        {
+          "club": "Baniyas",
+          "db_id": 10156
+        },
+        {
+          "club": "Dubai United",
+          "db_id": 9552,
+          "from": "UAE First Division (2025-26 runner-up)"
+        },
+        {
+          "club": "Hatta Sports Club",
+          "db_id": 9336,
+          "from": "UAE First Division (2025-26 champion)"
+        },
+        {
+          "club": "Kalba",
+          "db_id": 9747
+        },
+        {
+          "club": "Khorfakkan",
+          "db_id": 10021
+        },
+        {
+          "club": "Shabab Al-Ahli Dubai FC",
+          "db_id": 9920
+        },
+        {
+          "club": "Sharjah FC",
+          "db_id": 9155
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "UAE First Division",
+      "level": 2,
+      "real_clubs": 15,
+      "sources": [
+        "https://ru.soccerway.com/united-arab-emirates/division-1",
+        "https://www.alkhaleej.ae/2026-08-20/رياضة/رياضة-الإمارات/اليوم-انطلاق-دوري-الأولى-ورحلة-الصعود-إلى-المحترفين",
+        "https://rsssf.org/tablesu/uae2026.html",
+        "https://www.aletihad.ae/news/الرياضي/4673696/روزنامة-اتحاد-الكرة-ترسم-ملامح-موسم-2026-2027"
+      ],
+      "line_up": [
+        {
+          "club": "Al-Arabi",
+          "db_id": 9342
+        },
+        {
+          "club": "Al-Bataeh",
+          "db_id": 9893,
+          "from": "ADNOC Pro League (relegated 2025-26)"
+        },
+        {
+          "club": "Al-Dhaid",
+          "db_id": 10189
+        },
+        {
+          "club": "Al-Hamriya",
+          "db_id": 10194
+        },
+        {
+          "club": "Al-Ittifaq Football Club",
+          "db_id": 9569
+        },
+        {
+          "club": "Al-Jazeerah Al-Hamra",
+          "db_id": 10192
+        },
+        {
+          "club": "Al-Orooba",
+          "db_id": 9339
+        },
+        {
+          "club": "Dibba Al-Fujairah Club",
+          "db_id": 10191,
+          "from": "ADNOC Pro League (relegated 2025-26)"
+        },
+        {
+          "club": "Dibba Al-Hisn",
+          "db_id": 9338
+        },
+        {
+          "club": "Dubai City Football Club",
+          "db_id": 9551
+        },
+        {
+          "club": "Emirates",
+          "db_id": 9337
+        },
+        {
+          "club": "FC Palm City",
+          "db_id": 9794,
+          "from": "UAE Second Division (2025-26 champion, as 'Palm 365')"
+        },
+        {
+          "club": "Forte Virtus",
+          "db_id": 9785,
+          "from": "UAE Second Division (promoted 2025-26)"
+        },
+        {
+          "club": "Fujairah Football Club",
+          "db_id": 9335
+        },
+        {
+          "club": "Gulf United",
+          "db_id": 9678
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "country": 148,
+  "name": "Colombia",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2026-12-10",
+        "closes": "2027-02-10"
+      },
+      {
+        "opens": "2027-06-15",
+        "closes": "2027-07-20"
+      }
+    ],
+    "verify": [
+      "Colombia plays a calendar-year season (Apertura Jan-Jun, Finalizacion Jul-Dec); the 2026 season is nearly over, so the career's first season is 2027",
+      "transfer window dates approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "col-1",
+      "name": "Categoria Primera A",
+      "source": [
+        "Colombian First Division"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-01-22",
+        "last": "2027-12-12"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "col-2",
+          "places": [
+            19,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "two relegated, decided on the three-season average of first-stage points, not the single-season table; modelled as the bottom two",
+        "the season is two tournaments (Apertura and Finalizacion), each with a group phase and a final; modelled as one double round-robin",
+        "match dates approximate"
+      ]
+    },
+    {
+      "id": "col-2",
+      "name": "Torneo BetPlay Dimayor (Primera B)",
+      "source": [
+        "Colombian Second Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-06",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "col-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "two promoted (the Apertura and Finalizacion winners, or a final between them); modelled as the top two of one table",
+        "no level below in the data: Primera B is the lowest professional division, so nobody goes down",
+        "match dates approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "col-copa",
+      "name": "Copa BetPlay Dimayor",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-02-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-02-24"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-03-24"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-07-14",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-07-28"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-08-25",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-09-08"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-29",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-10-20"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-10",
+          "legs": 2,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-11-24"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "col-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "col-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "Primera B clubs start in the first round, Primera A clubs join in the second; the real cup also gives the Libertadores clubs a later entry, which is not modelled",
+        "round dates approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Superliga Colombiana",
+      "reason": "played between the Apertura and Finalizacion champions - two places in the same league, which the super cup format (one league place plus a cup winner) can't express"
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "country": 213,
+  "name": "Iceland",
+  "researched": "2026-10-27",
+  "notes": [
+    "Besta deild karla 2026 (12) matches the database club for club: Þór Akureyri (2025 1. deild champions) and Keflavík (play-off winners) in place of Vestri and Afturelding, which the database already has in the Icelandic First Division. Size 12 every season since 2008.",
+    "Icelandic First Division = 1. deild karla (Lengjudeild), 12 clubs every season. 2026 (KSÍ table): Afturelding, Þróttur R., Fylkir, HK, Njarðvík, Leiknir R., ÍR, Grótta, Vestri, Völsungur, Grindavík, Ægir. No vacancy, no fill-in.",
+    "Selfoss and Fjölnir (11th and 12th in the 2025 1. deild) play the 2026 2. deild (level 3, not in the database): leaving with to_league null. Grótta and Ægir (promoted from the 2025 2. deild) are new, squads reused from the earlier research.",
+    "Birth dates are mostly APPROXIMATE YEARS from KSÍ player pages; full dates only where Soccerway/Wikipedia give them. Positions from Soccerway/Wikipedia squad groups (defender = CB, midfielder = CMF, forward = CF).",
+    "Ægir: Paul Leonard Skoczylas (DF, USA per Wikipedia), Sæmundur Hólm Gilbertsson (MF per Wikipedia), Ómar Castaldo Einarsson and Anton Breki Viktorsson (KSÍ-registered, 17 and 3 league games) are now included; Einarsson's and Viktorsson's position (CMF) is a placeholder, all four birth dates are KSÍ years.",
+    "Ægir's Alfredo Arguello Sanabria is given as Iceland (Wikipedia and Soccerway list him under Iceland).",
+    "All other line-up clubs have 16+ players in the database, so no squad additions."
+  ],
+  "leagues": [
+    {
+      "league": "Icelandic Premier Division",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Besta_deild_karla",
+        "https://en.wikipedia.org/wiki/2025_1._deild_karla"
+      ],
+      "line_up": [
+        {
+          "club": "Akranes",
+          "db_id": 401
+        },
+        {
+          "club": "Breiðablik",
+          "db_id": 398
+        },
+        {
+          "club": "FH Hafnarfjörður",
+          "db_id": 399
+        },
+        {
+          "club": "Fram",
+          "db_id": 400
+        },
+        {
+          "club": "KA Akureyri",
+          "db_id": 4399
+        },
+        {
+          "club": "KR Reykjavík",
+          "db_id": 404
+        },
+        {
+          "club": "Keflavík",
+          "db_id": 402,
+          "from": "1. deild (play-off winners 2025)"
+        },
+        {
+          "club": "Stjarnan",
+          "db_id": 407
+        },
+        {
+          "club": "Valur",
+          "db_id": 409
+        },
+        {
+          "club": "Víkingur Reykjavík",
+          "db_id": 456
+        },
+        {
+          "club": "ÍBV",
+          "db_id": 403
+        },
+        {
+          "club": "Þór Akureyri",
+          "db_id": 408,
+          "from": "1. deild (champions 2025)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Icelandic First Division",
+      "level": 2,
+      "real_clubs": 12,
+      "sources": [
+        "https://www.ksi.is/oll-mot/mot?id=7025540",
+        "https://en.wikipedia.org/wiki/2025_1._deild_karla",
+        "https://en.wikipedia.org/wiki/2026_Besta_deild_karla"
+      ],
+      "line_up": [
+        {
+          "club": "Afturelding",
+          "db_id": 6498,
+          "from": "Besta deild (relegated 2025)"
+        },
+        {
+          "club": "Fylkir",
+          "db_id": 710
+        },
+        {
+          "club": "Grindavík",
+          "db_id": 709
+        },
+        {
+          "club": "HK Kópavogur",
+          "db_id": 6501
+        },
+        {
+          "club": "Leiknir Reykjavík",
+          "db_id": 6499
+        },
+        {
+          "club": "Njarðvík",
+          "db_id": 6502
+        },
+        {
+          "club": "Vestri",
+          "db_id": 4269,
+          "from": "Besta deild (relegated 2025)"
+        },
+        {
+          "club": "Völsungur",
+          "db_id": 6500
+        },
+        {
+          "club": "ÍR Reykjavík",
+          "db_id": 817
+        },
+        {
+          "club": "Þróttur Reykjavík",
+          "db_id": 3694
+        },
+        {
+          "club": "Grótta",
+          "db_id": null,
+          "from": "2. deild (promoted 2025)"
+        },
+        {
+          "club": "Ægir",
+          "db_id": null,
+          "from": "2. deild (promoted 2025)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Fjölnir",
+          "db_id": 6503,
+          "to_league": null,
+          "why": "12th in the 2025 1. deild, relegated to the 2. deild (level 3, not in the database)"
+        },
+        {
+          "club": "Selfoss",
+          "db_id": 6497,
+          "to_league": null,
+          "why": "11th in the 2025 1. deild, relegated to the 2. deild (level 3, not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Grótta",
+          "short_name": "Grótta",
+          "sources": [
+            "https://www.ksi.is/oll-mot/mot/lid?id=6031&competitionId=7025540",
+            "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+          ],
+          "players": [
+            {
+              "name": "Alexander Arnarsson",
+              "birth_date": "2005",
+              "nationality": "Iceland",
+              "position": "GK",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=53426",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Guðmundur Rafn Ingason",
+              "birth_date": "2004",
+              "nationality": "Iceland",
+              "position": "GK",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=47440",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Dagur Bjarkason",
+              "birth_date": "2006",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=66053",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Jónatan Ari Bragason",
+              "birth_date": "2006",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=72556",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Emil Skúli Einarsson",
+              "birth_date": "2003",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=47132",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Tristan Freyr Ingólfsson",
+              "birth_date": "1999",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=68388",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Hrannar Ingi Magnússon",
+              "birth_date": "2005",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=51950",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Caden Robert McLagan",
+              "birth_date": "2002",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=87921",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Nökkvi Már Nökkvason",
+              "birth_date": "2000",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=47459",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Patrik Orri Pétursson",
+              "birth_date": "2000",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=6107",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Einar Tómas Sveinbjarnarson",
+              "birth_date": "1999",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=52954",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Halldór Hilmir Thorsteinson",
+              "birth_date": "2007-08-16",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=60230",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Kristján Tómas Björnsson",
+              "birth_date": "2010",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=77994",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Viktor Orri Guðmundsson",
+              "birth_date": "2007",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=65397",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Elmar Freyr Hauksson",
+              "birth_date": "2006",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=57633",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Grímur Ingi Jakobsson",
+              "birth_date": "2003",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=77415",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Mattías Kjeld",
+              "birth_date": "2009",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=71233",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Birgir Davíðsson Scheving",
+              "birth_date": "2009",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=71133",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Alexander Emil Stefánsson",
+              "birth_date": "2006",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=59689",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Björgvin Brimi Andrésson",
+              "birth_date": "2008",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=60394",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Andri Freyr Jónasson",
+              "birth_date": "1998",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=34043",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Axel Sigurðarson",
+              "birth_date": "1998",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=55295",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Björgvin Stefánsson",
+              "birth_date": "1994",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=3527",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            },
+            {
+              "name": "Kristófer Dan Þórðarson",
+              "birth_date": "2000",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=5065",
+                "https://us.soccerway.com/team/grotta/Sj0HcpLj/squad/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ægir",
+          "short_name": "Ægir",
+          "sources": [
+            "https://www.ksi.is/oll-mot/mot/lid?id=5219&competitionId=7025540",
+            "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+            "https://en.wikipedia.org/wiki/Knattspyrnuf%C3%A9lagi%C3%B0_%C3%86gir"
+          ],
+          "players": [
+            {
+              "name": "Ibrahima Jallow",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "GK",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=83430",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/jallow-ibrahima/jaEDwrbJ/"
+              ]
+            },
+            {
+              "name": "Gabriel Michael Thull",
+              "birth_date": "2001-03-22",
+              "nationality": "United States",
+              "position": "GK",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=87130",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/thull-gabriel/jgiS4Uz3/"
+              ]
+            },
+            {
+              "name": "Haukur Logi Tryggvason",
+              "birth_date": "2007",
+              "nationality": "Iceland",
+              "position": "GK",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=79471",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Stefan Dabetic",
+              "birth_date": "1988-07-23",
+              "nationality": "Montenegro",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=75415",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/dabetic-stefan/trgC3GEA/"
+              ]
+            },
+            {
+              "name": "Baptiste Gateau",
+              "birth_date": "2000-05-08",
+              "nationality": "France",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=87739",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/gateau-baptiste/I18ilZje/"
+              ]
+            },
+            {
+              "name": "Benedikt Darri Gunnarsson",
+              "birth_date": "2003",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=48742",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Alfredo Ivan Arguello Sanabria",
+              "birth_date": "1999-04-24",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=54906",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/sanabria-alfredo/tnOt1y4Q/"
+              ]
+            },
+            {
+              "name": "Daníel Karl Þrastarson",
+              "birth_date": "2004",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=49151",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Hilmar Óli Viggósson",
+              "birth_date": "2007",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=86017",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Einar Breki Sverrisson",
+              "birth_date": "2005",
+              "nationality": "Iceland",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=54536",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/breki-sverrisson-einar/Uc9R1e6E/"
+              ]
+            },
+            {
+              "name": "Rúnar Gauti Gíslason",
+              "birth_date": "2008",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=78260",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Atli Rafn Guðbjartsson",
+              "birth_date": "1998",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=32985",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Sigurður Óli Guðjónsson",
+              "birth_date": "2002",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=32425",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Marko Panic",
+              "birth_date": "2004",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=58003",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Dajan Ponjevic",
+              "birth_date": "1989-02-10",
+              "nationality": "Serbia",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=89502",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/ponjevic-dajan/x2hDEDd9/"
+              ]
+            },
+            {
+              "name": "Sigurður Pétur Stefánsson",
+              "birth_date": "2003",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=70340",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Nikola Kristinn Stojanovic",
+              "birth_date": "2000",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=32878",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Kristinn Ásgeir Þorbergsson",
+              "birth_date": "2003",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=57575",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Benedikt Þór Viðarsson",
+              "birth_date": "2007",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=84545",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Harley Bryn Willard",
+              "birth_date": "1997-09-04",
+              "nationality": "Scotland",
+              "position": "AMF",
+              "height": 180,
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=77990",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://en.wikipedia.org/wiki/Harley_Willard"
+              ]
+            },
+            {
+              "name": "Jordan Adeyemo",
+              "birth_date": "2000-07-02",
+              "nationality": "Republic of Ireland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=88110",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/",
+                "https://us.soccerway.com/player/adeyemo-jordan/ph5lgL9F/"
+              ]
+            },
+            {
+              "name": "Kristinn Bjarni Andrason",
+              "birth_date": "2006",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=78875",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Bjarki Rúnar Jónínuson",
+              "birth_date": "1999",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=52505",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Markús Máni Jónsson",
+              "birth_date": "2002",
+              "nationality": "Iceland",
+              "position": "CF",
+              "sources": [
+                "https://www.ksi.is/leikmenn/leikmadur?id=77178",
+                "https://us.soccerway.com/team/aegir/bPw9An1q/squad/"
+              ]
+            },
+            {
+              "name": "Paul Leonard Skoczylas",
+              "birth_date": "2002",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://www.ksi.is/oll-mot/mot/lid?id=5219&competitionId=7025540",
+                "https://en.wikipedia.org/wiki/Knattspyrnuf%C3%A9lagi%C3%B0_%C3%86gir"
+              ]
+            },
+            {
+              "name": "Sæmundur Hólm Gilbertsson",
+              "birth_date": "2008",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/oll-mot/mot/lid?id=5219&competitionId=7025540",
+                "https://en.wikipedia.org/wiki/Knattspyrnuf%C3%A9lagi%C3%B0_%C3%86gir"
+              ]
+            },
+            {
+              "name": "Ómar Castaldo Einarsson",
+              "birth_date": "2001",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/oll-mot/mot/lid?id=5219&competitionId=7025540"
+              ]
+            },
+            {
+              "name": "Anton Breki Viktorsson",
+              "birth_date": "2000",
+              "nationality": "Iceland",
+              "position": "CMF",
+              "sources": [
+                "https://www.ksi.is/oll-mot/mot/lid?id=5219&competitionId=7025540"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

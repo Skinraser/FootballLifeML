@@ -1,0 +1,185 @@
+{
+  "country": 232,
+  "name": "Scotland",
+  "researched": "2026-10-27",
+  "notes": [
+    "All four SPFL divisions already match the real 2026-27 line-ups as they started (Wikipedia season pages and soccer365 agree): St Johnstone up and Livingston down between Premiership and Championship; Inverness CT and Stenhousemuir up, Airdrieonians and Ross County down between Championship and League One; East Kilbride up and Kelty Hearts down between League One and League Two. The database already has every club in its right league, so nothing leaves.",
+    "Sizes: Premiership 12, Championship 10, League One 10, League Two 10, unchanged for many seasons (2021-22 to 2026-27 all the same). No fill-ins.",
+    "Squad additions only for League Two's Edinburgh City (12 in the database) and Forfar Athletic (15).",
+    "Edinburgh City: Wikipedia squad (as of 1 July 2026) cross-checked with soccer365's squad; soccer365 also lists a number of 2025-26 players (Daramola, Sula, McArthur, Mair, etc.) not on the 2026-27 list, left out. Approximate birth years (no date found): Euan Glasgow 2007, Freddie Rowe 2006, Stanley Wilson 2008, Tommy North 2007 (Hearts/Dunfermline youth loans), Casey Bunker 2003, Shea Dowie 2003 (squad typical). Euan Glasgow: one 2025 report had him on loan at Montrose; Wikipedia's 2026 list has him at Edinburgh City.",
+    "Forfar Athletic: Wikipedia squad (as of 10 September 2026) cross-checked with Sportschau's squad page (birth dates) and soccer365. Jack Wyllie's birth date differs (soccer365 2007-07-10, Sportschau 2007-08-10); soccer365 used. Tyler Gadsden (spelled 'Gadsen' on Wikipedia) has no birth date: approximate 2006. Hector Ashworth is only on Sportschau. Jack Corr and Conlin McKeever (Sportschau only, no birth date, not on Wikipedia) left out as unconfirmed.",
+    "2026-10-27: 'William Hill League 2' was deleted from the database by the user; its entry was removed from this file."
+  ],
+  "leagues": [
+    {
+      "league": "William Hill Premiership",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Premiership",
+        "https://soccer365.ru/competitions/695/"
+      ],
+      "line_up": [
+        {
+          "club": "Aberdeen",
+          "db_id": 163
+        },
+        {
+          "club": "Celtic",
+          "db_id": 31
+        },
+        {
+          "club": "Dundee",
+          "db_id": 238
+        },
+        {
+          "club": "Dundee United",
+          "db_id": 164
+        },
+        {
+          "club": "Falkirk",
+          "db_id": 319
+        },
+        {
+          "club": "Heart Of Midlothian",
+          "db_id": 165
+        },
+        {
+          "club": "Hibernian",
+          "db_id": 166
+        },
+        {
+          "club": "Kilmarnock",
+          "db_id": 198
+        },
+        {
+          "club": "Motherwell",
+          "db_id": 199
+        },
+        {
+          "club": "Rangers",
+          "db_id": 32
+        },
+        {
+          "club": "St Johnstone",
+          "db_id": 1090
+        },
+        {
+          "club": "St Mirren",
+          "db_id": 200
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "William Hill Championship",
+      "level": 2,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_Championship",
+        "https://soccer365.ru/competitions/692/"
+      ],
+      "line_up": [
+        {
+          "club": "Arbroath",
+          "db_id": 1063
+        },
+        {
+          "club": "Ayr United",
+          "db_id": 1064
+        },
+        {
+          "club": "Dunfermline Athletic",
+          "db_id": 1073
+        },
+        {
+          "club": "Greenock Morton",
+          "db_id": 1079
+        },
+        {
+          "club": "Inverness CT",
+          "db_id": 1081
+        },
+        {
+          "club": "Livingston",
+          "db_id": 320
+        },
+        {
+          "club": "Partick Thistle",
+          "db_id": 1083
+        },
+        {
+          "club": "Queen's Park",
+          "db_id": 1087
+        },
+        {
+          "club": "Raith Rovers",
+          "db_id": 1088
+        },
+        {
+          "club": "Stenhousemuir",
+          "db_id": 1091
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "William Hill League 1",
+      "level": 3,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Scottish_League_One",
+        "https://soccer365.ru/competitions/693/"
+      ],
+      "line_up": [
+        {
+          "club": "Airdrieonians",
+          "db_id": 5033
+        },
+        {
+          "club": "Alloa Athletic",
+          "db_id": 1061
+        },
+        {
+          "club": "Cove Rangers",
+          "db_id": 1070
+        },
+        {
+          "club": "East Fife",
+          "db_id": 1074
+        },
+        {
+          "club": "East Kilbride",
+          "db_id": 5551
+        },
+        {
+          "club": "Hamilton Academical",
+          "db_id": 1080
+        },
+        {
+          "club": "Montrose",
+          "db_id": 1082
+        },
+        {
+          "club": "Peterhead",
+          "db_id": 1084
+        },
+        {
+          "club": "Queen Of The South",
+          "db_id": 1086
+        },
+        {
+          "club": "Ross County",
+          "db_id": 1089
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

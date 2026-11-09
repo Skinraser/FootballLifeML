@@ -1,0 +1,169 @@
+{
+  "country": 7,
+  "name": "China PR",
+  "researched": "2026-10-27",
+  "notes": [
+    "Season used: 2026 (calendar year), line-ups as the season started in March 2026.",
+    "Both leagues already match reality exactly: the database's Chinese Super League = 2026 Chinese Super League (16 clubs; Liaoning Tieren and Chongqing Tonglianglong = 'CQ TL Loong' promoted, Meizhou Hakka and Changchun Yatai relegated) and Chinese National First Division = 2026 China League One (16 clubs; Ningbo = former Shanghai Jiading Huilong, 'Ningbo Professional'; Guangdong GZ-Power = 'GD GuaZ Power'; Guangxi Hengchen and Wuxi Wugo promoted from League Two; Guangxi Pingguo and Qingdao Red Lions relegated to League Two).",
+    "Size: 16 clubs in both leagues in 2024, 2025 and 2026 (Wikipedia season pages, soccer365.ru). No club withdrew before the 2026 season; point deductions (several CSL and League One clubs) don't affect the line-ups, so no fill-ins.",
+    "No changes and no squad additions: every club has 16+ players."
+  ],
+  "leagues": [
+    {
+      "league": "Chinese Super League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Chinese_Super_League",
+        "https://soccer365.ru/competitions/542/2026/"
+      ],
+      "line_up": [
+        {
+          "club": "Beijing Guo'an",
+          "db_id": 9089
+        },
+        {
+          "club": "CQ TL Loong",
+          "db_id": 9699
+        },
+        {
+          "club": "Chengdu Rongcheng",
+          "db_id": 9093
+        },
+        {
+          "club": "Dalian Yingbo",
+          "db_id": 9117
+        },
+        {
+          "club": "Henan FC",
+          "db_id": 9110
+        },
+        {
+          "club": "Liaoning Tieren",
+          "db_id": 9735
+        },
+        {
+          "club": "Qingdao Hainiu",
+          "db_id": 9090
+        },
+        {
+          "club": "Qingdao West Coast",
+          "db_id": 9104
+        },
+        {
+          "club": "Shandong Taishan",
+          "db_id": 9107
+        },
+        {
+          "club": "Shanghai Port",
+          "db_id": 9105
+        },
+        {
+          "club": "Shanghai Shenhua",
+          "db_id": 9111
+        },
+        {
+          "club": "Shenzhen Peng City",
+          "db_id": 9115
+        },
+        {
+          "club": "Tianjin Jinmen Tiger",
+          "db_id": 9112
+        },
+        {
+          "club": "Wuhan Three Towns",
+          "db_id": 9092
+        },
+        {
+          "club": "Yunnan Yukun",
+          "db_id": 9116
+        },
+        {
+          "club": "Zhejiang FC",
+          "db_id": 9113
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Chinese National First Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_China_League_One",
+        "https://soccer365.ru/competitions/541/2026/"
+      ],
+      "line_up": [
+        {
+          "club": "Changchun Yatai",
+          "db_id": 9091
+        },
+        {
+          "club": "Dalian K'un City",
+          "db_id": 9736
+        },
+        {
+          "club": "Foshan Nanshi",
+          "db_id": 9733
+        },
+        {
+          "club": "GD GuaZ Power",
+          "db_id": 9734
+        },
+        {
+          "club": "Guangxi Hengchen",
+          "db_id": 10291
+        },
+        {
+          "club": "Jiangxi Dingnan United",
+          "db_id": 9762
+        },
+        {
+          "club": "Meizhou Hakka",
+          "db_id": 9114
+        },
+        {
+          "club": "Nanjing City",
+          "db_id": 9944
+        },
+        {
+          "club": "Nantong Zhiyun",
+          "db_id": 9907
+        },
+        {
+          "club": "Ningbo Professional",
+          "db_id": 10294
+        },
+        {
+          "club": "Shaanxi Union",
+          "db_id": 9721
+        },
+        {
+          "club": "Shenzhen Juniors",
+          "db_id": 9708
+        },
+        {
+          "club": "Shijiazhuang Gongfu",
+          "db_id": 9695
+        },
+        {
+          "club": "Suzhou Dongwu",
+          "db_id": 9903
+        },
+        {
+          "club": "Wuxi Wugo",
+          "db_id": 10290
+        },
+        {
+          "club": "Yanbian Longding",
+          "db_id": 9941
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

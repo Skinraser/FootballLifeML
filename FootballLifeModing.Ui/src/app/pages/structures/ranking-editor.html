@@ -1,0 +1,145 @@
+@let r = ranking();
+<div class="title-row">
+  <h2>{{ r.name }}</h2>
+  <span class="chip">{{ r.table.length }} {{ ofClubs() ? 'clubs' : r.of === 'national_team' ? 'teams' : 'ranked' }}</span>
+</div>
+
+<mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)" animationDuration="0" mat-stretch-tabs="false" data-editor>
+
+  <mat-tab label="Basics">
+    <div class="tab narrow">
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Name</mat-label>
+          <input matInput [ngModel]="r.name" (ngModelChange)="set(r, 'name', $event)" /></mat-form-field>
+        <mat-form-field class="id"><mat-label>Id</mat-label>
+          <input matInput [value]="r.id" (change)="rename($any($event.target).value)" /></mat-form-field>
+      </div>
+      @if (idError()) { <p class="warning">{{ idError() }}</p> }
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Formula</mat-label>
+          <mat-select [value]="r.method" (selectionChange)="set(r, 'method', $event.value)">
+            @for (m of data().catalog.rankingMethods; track m.key) { <mat-option [value]="m.key">{{ m.label }}</mat-option> }
+          </mat-select></mat-form-field>
+        <mat-form-field class="medium"><mat-label>Ranks</mat-label>
+          <mat-select [value]="r.of" (selectionChange)="set(r, 'of', $event.value)">
+            <mat-option value="association">Associations</mat-option>
+            <mat-option value="club">Clubs</mat-option>
+            <mat-option value="national_team">National teams</mat-option>
+          </mat-select></mat-form-field>
+      </div>
+      <p class="muted described">{{ method()?.description }}</p>
+      <div class="line">
+        @if (body().regions.length) {
+          <mat-form-field class="medium"><mat-label>Region</mat-label>
+            <mat-select [value]="r.region" (selectionChange)="set(r, 'region', $event.value)">
+              <mat-option [value]="null">Whole body</mat-option>
+              @for (g of body().regions; track g.id) { <mat-option [value]="g.id">{{ g.name }}</mat-option> }
+            </mat-select></mat-form-field>
+        }
+        <mat-form-field class="small"><mat-label>Seasons</mat-label>
+          <input matInput type="number" min="1" [ngModel]="r.seasons" (ngModelChange)="set(r, 'seasons', num($event, 1, true))" placeholder="running" /></mat-form-field>
+        <mat-form-field class="small"><mat-label>Decimals</mat-label>
+          <input matInput type="number" min="0" [ngModel]="r.decimals" (ngModelChange)="set(r, 'decimals', num($event, 0, true))" /></mat-form-field>
+        <mat-checkbox [checked]="r.truncate" (change)="set(r, 'truncate', $event.checked)">Cut, not rounded</mat-checkbox>
+      </div>
+      <mat-form-field class="full"><mat-label>Fixed for use</mat-label>
+        <input matInput [ngModel]="r.fixed" (ngModelChange)="set(r, 'fixed', $event)" placeholder="season_end, mid_december, before_each_draw…" /></mat-form-field>
+      <mat-form-field class="full"><mat-label>What it decides</mat-label>
+        <input matInput [ngModel]="r.decides" (ngModelChange)="set(r, 'decides', $event)" /></mat-form-field>
+
+      <h3>Columns</h3>
+      <p class="muted described">The table's columns as the body publishes them, oldest season first. A row's total is each
+        value times its column's weight, added up.</p>
+      @for (c of r.columns; track $index; let i = $index) {
+        <div class="points">
+          <mat-form-field subscriptSizing="dynamic"><mat-label>Column</mat-label>
+            <input matInput [ngModel]="c.label" (ngModelChange)="set(c, 'label', $event)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic"><mat-label>Weight</mat-label>
+            <input matInput type="number" step="any" [ngModel]="c.weight" (ngModelChange)="set(c, 'weight', +$event)" /></mat-form-field>
+          <button matButton class="icon" (click)="removeColumn(i)" aria-label="Remove column">✕</button>
+        </div>
+      }
+      <button matButton="tonal" (click)="addColumn()">Add a column</button>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Table">
+    <div class="tab">
+      <div class="line">
+        <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Find</mat-label>
+          <input matInput [ngModel]="find()" (ngModelChange)="find.set($event)" [placeholder]="ofClubs() ? 'club or association' : 'association'" /></mat-form-field>
+        <button matButton="tonal" (click)="addRow()">Add {{ ofClubs() ? 'a club' : 'a row' }}</button>
+      </div>
+      @if (r.table.length === 0) {
+        <p class="muted">Nothing in the table yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table class="ranking">
+            <thead>
+              <tr>
+                <th class="rank">#</th>
+                @if (ofClubs()) { <th>Club</th> }
+                <th>Association</th>
+                @for (c of r.columns; track $index) {
+                  <th class="num">{{ c.label }}@if (c.weight !== 1) { <small>×{{ c.weight }}</small> }</th>
+                }
+                <th class="num">Total</th>
+                @if (places(); as p) { @for (c of p.columns; track $index) { <th class="num place" [title]="'Places in ' + c">{{ c }}</th> } }
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (x of shown(); track x.row) {
+                <tr>
+                  <td class="rank">{{ x.rank }}</td>
+                  @if (ofClubs()) {
+                    <td><input class="cell name" [value]="x.row.name ?? ''" (change)="setName(x.row, $any($event.target).value)" aria-label="Club" /></td>
+                  }
+                  <td class="assoc">
+                    <input class="cell code" [value]="x.row.code" (change)="setCode(x.row, $any($event.target).value)" aria-label="Association code" />
+                    <span>{{ nation(x.row.code) }}@if (!ofClubs() && x.row.name) { <small class="muted"> · {{ x.row.name }}</small> }</span>
+                  </td>
+                  @for (c of r.columns; track $index; let i = $index) {
+                    <td class="num"><input class="cell value" inputmode="decimal" [value]="value(x.row.values[i])"
+                                           (change)="setValue(x.row, i, $any($event.target).value)" [attr.aria-label]="c.label" /></td>
+                  }
+                  <td class="num total" [class.floored]="x.floored" [title]="x.floored ? 'The floor: 20% of its association\'s coefficient' : ''">{{ format(x.total) }}@if (x.floored) { <sup>*</sup> }</td>
+                  @if (places(); as p) { @for (n of p.counts.get(x.row); track $index) { <td class="num place">{{ n || '' }}</td> } }
+                  <td><button class="remove" (click)="removeRow(x.row)" aria-label="Remove row">✕</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      <p class="muted described top">Totals and ranks are worked out from the values; equal totals go to the better latest
+        season.@if (ranking().method === 'uefa_club') { A total marked * is the floor: 20% of the association's coefficient. } The career starts from this table, and the access list's ranks count down it.</p>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="Numbers">
+    <div class="tab narrow">
+      <p class="muted">The formula's numbers by name: points per result, bonuses, competition weights.</p>
+      @for (p of points(); track p.key) {
+        <div class="points">
+          <mat-form-field subscriptSizing="dynamic"><mat-label>Name</mat-label>
+            <input matInput [value]="p.key" (change)="renamePoint(p.key, $any($event.target).value)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic"><mat-label>Value</mat-label>
+            <input matInput type="number" step="any" [ngModel]="p.value" (ngModelChange)="setPoint(p.key, $event)" /></mat-form-field>
+          <button matButton class="icon" (click)="removePoint(p.key)" aria-label="Remove">✕</button>
+        </div>
+      }
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Add a number</mat-label>
+          <input matInput [(ngModel)]="newPoint" (keydown.enter)="addPoint()" placeholder="win_bonus" /></mat-form-field>
+        <button matButton="tonal" (click)="addPoint()" [disabled]="!newPoint.trim()">Add</button>
+      </div>
+    </div>
+  </mat-tab>
+
+  <mat-tab label="To verify">
+    <div class="tab narrow">
+      <app-text-list [items]="r.verify" label="Something to check" empty="Nothing to verify." (changed)="changed.emit()" />
+    </div>
+  </mat-tab>
+</mat-tab-group>

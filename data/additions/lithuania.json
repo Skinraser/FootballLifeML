@@ -1,0 +1,1529 @@
+{
+  "country": 219,
+  "name": "Lithuania",
+  "researched": "2026-10-27",
+  "leagues": [
+    {
+      "league": "TOPsport A lyga",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Toplyga",
+        "https://soccer365.ru/competitions/646/",
+        "https://rsssf.org/tablesl/lito2026.html"
+      ],
+      "line_up": [
+        {
+          "club": "FK Žalgiris",
+          "db_id": 526
+        },
+        {
+          "club": "FK Kauno Žalgiris",
+          "db_id": 4523
+        },
+        {
+          "club": "FC Hegelmann",
+          "db_id": 2745
+        },
+        {
+          "club": "FK Sūduva",
+          "db_id": 4583
+        },
+        {
+          "club": "FK Panevėžys",
+          "db_id": 4527
+        },
+        {
+          "club": "FK Banga",
+          "db_id": 713
+        },
+        {
+          "club": "FC Džiugas",
+          "db_id": 714
+        },
+        {
+          "club": "FA Šiauliai",
+          "db_id": 4533
+        },
+        {
+          "club": "FK TransINVEST",
+          "db_id": 2749
+        },
+        {
+          "club": "FK Riteriai",
+          "db_id": 4543,
+          "from": "no league in the database; started the 2026 season, withdrew mid-season"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Lithuanian I League",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://1lyga.lt/turnyrine-lentele/",
+        "https://soccer365.ru/competitions/645/",
+        "https://rsssf.org/tablesl/lito2026.html",
+        "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026"
+      ],
+      "line_up": [
+        {
+          "club": "BFA",
+          "db_id": 4538
+        },
+        {
+          "club": "DFK Dainava",
+          "db_id": 4529
+        },
+        {
+          "club": "FA Šiauliai B",
+          "db_id": 2440
+        },
+        {
+          "club": "FC Be1",
+          "db_id": 3171
+        },
+        {
+          "club": "FC Hegelmannn B",
+          "db_id": 2746
+        },
+        {
+          "club": "FC Neptūnas",
+          "db_id": 2441
+        },
+        {
+          "club": "FK Atmosfera",
+          "db_id": 4534
+        },
+        {
+          "club": "FK Babrungas",
+          "db_id": 4582
+        },
+        {
+          "club": "FK Ekranas",
+          "db_id": 503
+        },
+        {
+          "club": "FK Jonava",
+          "db_id": 4535
+        },
+        {
+          "club": "FK Kauno Žalgiris B",
+          "db_id": 4532
+        },
+        {
+          "club": "FK Minija",
+          "db_id": 4544
+        },
+        {
+          "club": "FK Tauras",
+          "db_id": 715
+        },
+        {
+          "club": "FK Žalgiris B",
+          "db_id": 527
+        },
+        {
+          "club": "FK TransINVEST B",
+          "db_id": null
+        },
+        {
+          "club": "FK Garliava",
+          "db_id": null,
+          "from": "Lithuanian II League A Division (not in the database)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "FK Nevėžis",
+          "db_id": 4581,
+          "to_league": null,
+          "why": "plays the 2026 II Lyga A divizionas (not in the database)"
+        },
+        {
+          "club": "FK Panevėžys B",
+          "db_id": 4542,
+          "to_league": null,
+          "why": "plays the 2026 II Lyga A divizionas (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "FK TransINVEST B",
+          "short_name": "TransINVEST B",
+          "sources": [
+            "https://1lyga.lt/klubas/fk-transinvest-b/",
+            "https://fktransinvest.lt/i-lygos-komanda/"
+          ],
+          "players": [
+            {
+              "name": "Hideyasu Tanaka",
+              "birth_date": "2003-07-06",
+              "nationality": "Japan",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://1lyga.lt/zaidejas/hideyasu-tanaka/317481/",
+                "https://www.soccerway.com/player/tanaka-hideyasu/lhV6XsLF/",
+                "https://toplyga.lt/zaidejas/hideyasu-tanaka"
+              ]
+            },
+            {
+              "name": "Augustas Tamaševičius",
+              "birth_date": "2006-01-26",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://1lyga.lt/zaidejas/augustas-tamasevicius/11083/",
+                "https://www.soccerway.com/player/tamasevicius-augustas/dpHdDxO4/",
+                "https://toplyga.lt/zaidejas/augustas-tamasevicius"
+              ]
+            },
+            {
+              "name": "Nojus Petkus",
+              "birth_date": "2007-10-20",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 190,
+              "sources": [
+                "https://1lyga.lt/zaidejas/nojus-petkus/39789/",
+                "https://www.soccerway.com/player/petkus-nojus/dr6h6T15/",
+                "https://toplyga.lt/zaidejas/nojus-petkus"
+              ]
+            },
+            {
+              "name": "Domantas Šluta",
+              "birth_date": "2004-10-01",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/domantas-sluta/6922/",
+                "https://www.soccerway.com/player/sluta-domantas/dj1o6llg/",
+                "https://toplyga.lt/zaidejas/domantas-sluta"
+              ]
+            },
+            {
+              "name": "Kiril Levšin",
+              "birth_date": "1996-09-08",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/kiril-levsin/6571/",
+                "https://toplyga.lt/zaidejas/kiril-levsin"
+              ]
+            },
+            {
+              "name": "Tomas Steponavičius",
+              "birth_date": "2007-07-02",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "height": 187,
+              "sources": [
+                "https://1lyga.lt/zaidejas/tomas-steponavicius/63554/",
+                "https://www.soccerway.com/player/steponavicius-tomas/pETOwFBk/",
+                "https://toplyga.lt/zaidejas/tomas-steponavicius"
+              ]
+            },
+            {
+              "name": "Joris Donauskas",
+              "birth_date": "2008-03-06",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "sources": [
+                "https://1lyga.lt/zaidejas/joris-donauskas/44800/",
+                "https://www.soccerway.com/player/donauskas-joris/WI9R5FnD/",
+                "https://toplyga.lt/zaidejas/joris-donauskas"
+              ]
+            },
+            {
+              "name": "Karolis Šutovičius",
+              "birth_date": "2006-07-05",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/karolis-sutovicius/48788/",
+                "https://toplyga.lt/zaidejas/karolis-sutovicius"
+              ]
+            },
+            {
+              "name": "Artiom Šankin",
+              "birth_date": "2008-02-03",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/artiom-sankin/46780/",
+                "https://www.soccerway.com/player/sankin-artiom/r97SfiNi/",
+                "https://toplyga.lt/zaidejas/artiom-sankin"
+              ]
+            },
+            {
+              "name": "Lukas Gujis",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/lukas-gujis/8474/"
+              ]
+            },
+            {
+              "name": "Ąžuolas Rojus Strazdas",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/azuolas-rojus-strazdas/40004/"
+              ]
+            },
+            {
+              "name": "Julius Plančiūnas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/julius-planciunas/6705/"
+              ]
+            },
+            {
+              "name": "Patrikas Žvinys",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/patrikas-zvinys/10018/"
+              ]
+            },
+            {
+              "name": "Benediktas Žilo",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/benediktas-zilo/15815/"
+              ]
+            },
+            {
+              "name": "Emilis Liubinas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/emilis-liubinas/40390/"
+              ]
+            },
+            {
+              "name": "Domantas Mackevičius",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/domantas-mackevicius/40386/"
+              ]
+            },
+            {
+              "name": "Paulius Urbelionis",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/paulius-urbelionis/40385/"
+              ]
+            },
+            {
+              "name": "Nelijus Verbickas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/nelijus-verbickas/15698/"
+              ]
+            },
+            {
+              "name": "Giedrius Onuškevičius",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/giedrius-onuskevicius/10007/"
+              ]
+            },
+            {
+              "name": "Dovydas Griška",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/dovydas-griska/15211/"
+              ]
+            },
+            {
+              "name": "Ivan Byhar",
+              "birth_date": "2006",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ivan-byhar/335849/"
+              ]
+            },
+            {
+              "name": "Kiril Ambrusevič",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/kiril-ambrusevic/37933/"
+              ]
+            },
+            {
+              "name": "Norvilas Galadauskas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/norvilas-galadauskas/15655/"
+              ]
+            },
+            {
+              "name": "Ervin Balabanov",
+              "birth_date": "2009",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ervin-balabanov/37050/"
+              ]
+            },
+            {
+              "name": "Domantas Olšauskas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/domantas-olsauskas/92040/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FK Garliava",
+          "short_name": "Garliava",
+          "sources": [
+            "https://1lyga.lt/klubas/fk-garliava/",
+            "https://soccer365.ru/competitions/645/"
+          ],
+          "players": [
+            {
+              "name": "Dominykas Valeckas",
+              "birth_date": "2003",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "sources": [
+                "https://1lyga.lt/zaidejas/dominykas-valeckas/7627/"
+              ]
+            },
+            {
+              "name": "Martynas Ražanauskas",
+              "birth_date": "2006",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "sources": [
+                "https://1lyga.lt/zaidejas/martynas-razanauskas/10841/"
+              ]
+            },
+            {
+              "name": "Šarūnas Kilijonas",
+              "birth_date": "1985",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "sources": [
+                "https://1lyga.lt/zaidejas/sarunas-kilijonas/304744/"
+              ]
+            },
+            {
+              "name": "Nojus Akinis",
+              "birth_date": "2004-03-15",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 174,
+              "sources": [
+                "https://1lyga.lt/zaidejas/nojus-akinis/10892/",
+                "https://toplyga.lt/zaidejas/nojus-akinis"
+              ]
+            },
+            {
+              "name": "Tomas Rakašius",
+              "birth_date": "1998-01-28",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 194,
+              "sources": [
+                "https://1lyga.lt/zaidejas/tomas-rakasius/9629/",
+                "https://toplyga.lt/zaidejas/tomas-rakasius"
+              ]
+            },
+            {
+              "name": "Motiejus Simonaitis",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/motiejus-simonaitis/10856/"
+              ]
+            },
+            {
+              "name": "Lukas Pilionis",
+              "birth_date": "1993",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/lukas-pilionis/1892/"
+              ]
+            },
+            {
+              "name": "Martin Alfonso Genskowski Ugalde",
+              "birth_date": "2002",
+              "nationality": "Chile",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/martin-alfonso-genskowski-ugalde/329389/"
+              ]
+            },
+            {
+              "name": "Taeu Chang",
+              "birth_date": "2003",
+              "nationality": "Korea Republic",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/taeu-chang/324920/"
+              ]
+            },
+            {
+              "name": "Pijus Sudakovas",
+              "birth_date": "2004",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/pijus-sudakovas/10894/"
+              ]
+            },
+            {
+              "name": "Titas Pranauskas",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/titas-pranauskas/11784/"
+              ]
+            },
+            {
+              "name": "Džiugas Čečkauskas",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/dziugas-ceckauskas/8770/"
+              ]
+            },
+            {
+              "name": "Ignas Ambrazevičius",
+              "birth_date": "2006",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ignas-ambrazevicius/15377/"
+              ]
+            },
+            {
+              "name": "Simas Gedžiūnas",
+              "birth_date": "2000-12-02",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/simas-gedziunas/8342/",
+                "https://toplyga.lt/zaidejas/simas-gedziunas"
+              ]
+            },
+            {
+              "name": "Justas Paštukas",
+              "birth_date": "2005-07-16",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "https://1lyga.lt/zaidejas/justas-pastukas/14869/",
+                "https://toplyga.lt/zaidejas/justas-pastukas"
+              ]
+            },
+            {
+              "name": "Martin Ignacio Del Campo Perez",
+              "birth_date": "2004",
+              "nationality": "Chile",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/martin-ignacio-del-campo-perez/335118/"
+              ]
+            },
+            {
+              "name": "Airimas Pilipavičius",
+              "birth_date": "2006-08-06",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/airimas-pilipavicius/15203/",
+                "https://toplyga.lt/zaidejas/airimas-pilipavicius"
+              ]
+            },
+            {
+              "name": "Kajus Valukonis",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/kajus-valukonis/7830/"
+              ]
+            },
+            {
+              "name": "Lukas Odincovas",
+              "birth_date": "2000-09-20",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/lukas-odincovas/4337/",
+                "https://toplyga.lt/zaidejas/lukas-odincovas"
+              ]
+            },
+            {
+              "name": "Ernestas Januš Zdanovič",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ernestas-janus-zdanovic/15699/"
+              ]
+            },
+            {
+              "name": "Matas Kvedarauskas",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/matas-kvedarauskas/9620/"
+              ]
+            },
+            {
+              "name": "Mantas Bogdanovas",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/mantas-bogdanovas/14766/"
+              ]
+            },
+            {
+              "name": "Changhun Song",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/changhun-song/335207/"
+              ]
+            },
+            {
+              "name": "Maksym Lukashevych",
+              "birth_date": "2008",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/maksym-lukashevych/333207/"
+              ]
+            },
+            {
+              "name": "Caio Da Cruz Oliveira Queiroz",
+              "birth_date": "2002",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/caio-da-cruz-oliveira-queiroz/338567/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "DFK Dainava",
+          "sources": [
+            "https://1lyga.lt/klubas/dfk-dainava/",
+            "https://www.soccerway.com/team/dainava-alytus/OnVA3S0I/squad/"
+          ],
+          "players": [
+            {
+              "name": "Vasaris Vasiliauskas",
+              "birth_date": "2007-02-01",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/vasaris-vasiliauskas/38825/",
+                "https://www.soccerway.com/player/vasiliauskas-vasaris/rqfDLueC/"
+              ]
+            },
+            {
+              "name": "Kristupas Mantinis",
+              "birth_date": "2002-01-23",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://1lyga.lt/zaidejas/kristupas-mantinis/8039/",
+                "https://www.soccerway.com/player/mantinis-kristupas/0WacwsDr/",
+                "https://toplyga.lt/zaidejas/kristupas-mantinis"
+              ]
+            },
+            {
+              "name": "Dovydas Jansonas",
+              "birth_date": "2002-08-27",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 172,
+              "sources": [
+                "https://1lyga.lt/zaidejas/dovydas-jansonas/3082/",
+                "https://www.soccerway.com/player/jansonas-dovydas/6maEkilE/",
+                "https://toplyga.lt/zaidejas/dovydas-jansonas"
+              ]
+            },
+            {
+              "name": "Stanislav Morarenko",
+              "birth_date": "2001-08-03",
+              "nationality": "Ukraine",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/stanislav-morarenko/331263/",
+                "https://www.soccerway.com/player/morarenko-stanislav/lEEpWDwG/"
+              ]
+            },
+            {
+              "name": "Vladyslav Shapoval",
+              "birth_date": "2001-04-15",
+              "nationality": "Ukraine",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/vladyslav-shapoval/335928/",
+                "https://www.soccerway.com/player/shapoval-vladyslav/Wj3LbWPD/"
+              ]
+            },
+            {
+              "name": "Abou Sow",
+              "birth_date": "2003-12-24",
+              "nationality": "Senegal",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/abou-sow/336755/",
+                "https://www.soccerway.com/player/abou-sow/E9qphX7r/"
+              ]
+            },
+            {
+              "name": "Simas Civilka",
+              "birth_date": "2005-03-06",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 172,
+              "sources": [
+                "https://1lyga.lt/zaidejas/simas-civilka/10019/",
+                "https://toplyga.lt/zaidejas/simas-civilka"
+              ]
+            },
+            {
+              "name": "Pijus Čepononis",
+              "birth_date": "2005",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/pijus-cepononis/39074/"
+              ]
+            },
+            {
+              "name": "Danil Belosokhov",
+              "birth_date": "2006",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/danil-belosokhov/335853/"
+              ]
+            },
+            {
+              "name": "Baffour Nana Asare",
+              "birth_date": "2007",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/baffour-nana-asare/338161/"
+              ]
+            },
+            {
+              "name": "Oleksandr Horodenko",
+              "birth_date": "2000",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/oleksandr-horodenko/338162/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FA Šiauliai B",
+          "sources": [
+            "https://1lyga.lt/klubas/fa-siauliai-b/"
+          ],
+          "players": [
+            {
+              "name": "Kristupas Keršys",
+              "birth_date": "2003-09-06",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 196,
+              "sources": [
+                "https://1lyga.lt/zaidejas/kristupas-kersys/29594/",
+                "https://www.soccerway.com/player/kersys-kritupas/Mue00H6F/",
+                "https://toplyga.lt/zaidejas/kristupas-kersys"
+              ]
+            },
+            {
+              "name": "Justas Petravičius",
+              "birth_date": "1996-01-10",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://1lyga.lt/zaidejas/justas-petravicius/1678/",
+                "https://toplyga.lt/zaidejas/justas-petravicius"
+              ]
+            },
+            {
+              "name": "Grantas Jaseliūnas",
+              "birth_date": "2003-01-07",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://1lyga.lt/zaidejas/grantas-jaseliunas/3576/",
+                "https://toplyga.lt/zaidejas/grantas-jaseliunas"
+              ]
+            },
+            {
+              "name": "Vilius Jucys",
+              "birth_date": "2006-02-23",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/vilius-jucys/7108/",
+                "https://toplyga.lt/zaidejas/vilius-jucys"
+              ]
+            },
+            {
+              "name": "Ugnius Vaitiekaitis",
+              "birth_date": "2006-08-27",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://1lyga.lt/zaidejas/ugnius-vaitiekaitis/14864/",
+                "https://www.soccerway.com/player/vaitiekaitis-ugnius/fqgxbCIl/",
+                "https://toplyga.lt/zaidejas/ugnius-vaitiekaitis"
+              ]
+            },
+            {
+              "name": "Matas Gasiūnas",
+              "birth_date": "2003-06-12",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 172,
+              "sources": [
+                "https://1lyga.lt/zaidejas/matas-gasiunas/4663/",
+                "https://toplyga.lt/zaidejas/matas-gasiunas"
+              ]
+            },
+            {
+              "name": "Gabijus Micevičius",
+              "birth_date": "2003-04-25",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://1lyga.lt/zaidejas/gabijus-micevicius/10631/",
+                "https://www.soccerway.com/player/micevicius-gabijus/z5HQqakm/",
+                "https://toplyga.lt/zaidejas/gabijus-micevicius"
+              ]
+            },
+            {
+              "name": "Gustas Geštautas",
+              "birth_date": "2007-02-27",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://1lyga.lt/zaidejas/gustas-gestautas/7102/",
+                "https://toplyga.lt/zaidejas/gustas-gestautas"
+              ]
+            },
+            {
+              "name": "Edgaras Bierontas",
+              "birth_date": "2007-10-03",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 188,
+              "sources": [
+                "https://1lyga.lt/zaidejas/edgaras-bierontas/15851/",
+                "https://www.soccerway.com/player/bierontas-edgaras/vquJhKwh/",
+                "https://toplyga.lt/zaidejas/edgaras-bierontas"
+              ]
+            },
+            {
+              "name": "Grantas Dūdėnas",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/grantas-dudenas/10672/"
+              ]
+            },
+            {
+              "name": "Ivan Lifentsev",
+              "birth_date": "2007",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ivan-lifentsev/325258/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FC Hegelmannn B",
+          "sources": [
+            "https://1lyga.lt/klubas/fc-hegelmann-b/",
+            "https://fchegelmann.com/b-komanda/"
+          ],
+          "players": [
+            {
+              "name": "Lukas Kolendo",
+              "birth_date": "2007-08-08",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/lukas-kolendo/44990/",
+                "https://www.soccerway.com/player/kolendo-lukas/GWEm51D4/",
+                "https://toplyga.lt/zaidejas/lukas-kolendo",
+                "https://fchegelmann.com/player/lukas-kolendo/"
+              ]
+            },
+            {
+              "name": "Mantas Sendžikas",
+              "birth_date": "2006-04-18",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 179,
+              "sources": [
+                "https://1lyga.lt/zaidejas/mantas-sendzikas/15476/",
+                "https://fchegelmann.com/player/mantas-sendzikas/"
+              ]
+            },
+            {
+              "name": "Rokas Sinkevičius",
+              "birth_date": "2006-07-13",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/rokas-sinkevicius/15478/",
+                "https://www.soccerway.com/player/sinkevicius-rokas/WEkGzDbk/",
+                "https://toplyga.lt/zaidejas/rokas-sinkevicius",
+                "https://fchegelmann.com/player/rokas-sinkevicius/"
+              ]
+            },
+            {
+              "name": "Justas Žukovskis",
+              "birth_date": "2006-11-06",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://1lyga.lt/zaidejas/justas-zukovskis/11074/",
+                "https://fchegelmann.com/player/justas-zukovskis/"
+              ]
+            },
+            {
+              "name": "Deimantas Kontenis",
+              "birth_date": "2001-01-04",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/deimantas-kontenis/7777/",
+                "https://toplyga.lt/zaidejas/deimantas-kontenis"
+              ]
+            },
+            {
+              "name": "Arminas Čekuolis",
+              "birth_date": "2006-07-20",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://1lyga.lt/zaidejas/arminas-cekuolis/6496/",
+                "https://fchegelmann.com/player/arminas-cekuolis/"
+              ]
+            },
+            {
+              "name": "Arminas Slivinskas",
+              "birth_date": "2006-09-28",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://1lyga.lt/zaidejas/arminas-slivinskas/12916/",
+                "https://fchegelmann.com/player/arminas-slivinskas/"
+              ]
+            },
+            {
+              "name": "Ukwubile Raphael Chukwurah",
+              "birth_date": "1992-05-17",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://1lyga.lt/zaidejas/ukwubile-raphael-chukwurah/315138/",
+                "https://fchegelmann.com/player/ukwubile-raphael-chukwurah/"
+              ]
+            },
+            {
+              "name": "Kyle Aidan Mendes",
+              "birth_date": "2007-10-20",
+              "nationality": "New Zealand",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/kyle-aidan-mendes/335780/",
+                "https://www.soccerway.com/player/mendes-kyle-aidan/E3hOk42d/"
+              ]
+            },
+            {
+              "name": "Matas Dagys",
+              "birth_date": "2008-03-24",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/matas-dagys/40609/",
+                "https://fchegelmann.com/player/matas-dagys/"
+              ]
+            },
+            {
+              "name": "Ignas Kulokas",
+              "birth_date": "2008-10-14",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 181,
+              "sources": [
+                "https://1lyga.lt/zaidejas/ignas-kulokas/40054/",
+                "https://fchegelmann.com/player/ignas-kulokas/"
+              ]
+            },
+            {
+              "name": "Pijus Kalvaitis",
+              "birth_date": "2007-04-13",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 187,
+              "sources": [
+                "https://1lyga.lt/zaidejas/pijus-kalvaitis/15479/",
+                "https://fchegelmann.com/player/pijus-kalvaitis/"
+              ]
+            },
+            {
+              "name": "Nojus Stelmokas",
+              "birth_date": "2008-03-14",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 191,
+              "sources": [
+                "https://1lyga.lt/zaidejas/nojus-stelmokas/38130/",
+                "https://www.soccerway.com/player/stelmokas-nojus/rsJAZ2uQ/",
+                "https://toplyga.lt/zaidejas/nojus-stelmokas",
+                "https://fchegelmann.com/player/nojus-stelmokas/"
+              ]
+            },
+            {
+              "name": "Arnas Rudžionis",
+              "birth_date": "2008-12-10",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://1lyga.lt/zaidejas/arnas-rudzionis/38120/",
+                "https://fchegelmann.com/player/arnas-rudzionis/"
+              ]
+            },
+            {
+              "name": "Redas Matekonis",
+              "birth_date": "2007-05-05",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 193,
+              "sources": [
+                "https://1lyga.lt/zaidejas/redas-matekonis/15372/",
+                "https://fchegelmann.com/player/redas-matekonis/"
+              ]
+            },
+            {
+              "name": "Nandas Šrederis",
+              "birth_date": "2006-07-20",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 189,
+              "sources": [
+                "https://1lyga.lt/zaidejas/nandas-srederis/10402/",
+                "https://fchegelmann.com/player/nandas-srederis/"
+              ]
+            },
+            {
+              "name": "Adrijus Ašmonas",
+              "birth_date": "2008-05-23",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 173,
+              "sources": [
+                "https://1lyga.lt/zaidejas/adrijus-asmonas/130000/",
+                "https://fchegelmann.com/player/adrijus-asmonas/"
+              ]
+            },
+            {
+              "name": "Arnas Kemežys",
+              "birth_date": "2008-04-06",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 176,
+              "sources": [
+                "https://1lyga.lt/zaidejas/arnas-kemezys/38133/",
+                "https://fchegelmann.com/player/arnas-kemezys/"
+              ]
+            },
+            {
+              "name": "Zeze Keita",
+              "birth_date": "2005-03-31",
+              "nationality": "Germany",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://1lyga.lt/zaidejas/zeze-keita/337675/",
+                "https://fchegelmann.com/player/zeze-keita/"
+              ]
+            },
+            {
+              "name": "Domas Mažeika",
+              "birth_date": "2008-10-31",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://1lyga.lt/zaidejas/domas-mazeika/38121/",
+                "https://fchegelmann.com/player/domas-mazeika/"
+              ]
+            },
+            {
+              "name": "Naglis Vėlavičius",
+              "birth_date": "2007-08-19",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 177,
+              "sources": [
+                "https://1lyga.lt/zaidejas/naglis-velavicius/44606/",
+                "https://fchegelmann.com/player/naglis-velavicius/"
+              ]
+            },
+            {
+              "name": "Karolis Januša",
+              "birth_date": "2006-05-24",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "height": 190,
+              "sources": [
+                "https://1lyga.lt/zaidejas/karolis-janusa/15378/",
+                "https://fchegelmann.com/player/karolis-janusa/"
+              ]
+            },
+            {
+              "name": "Klaidas Juškevičius",
+              "birth_date": "2007-07-31",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "height": 181,
+              "sources": [
+                "https://1lyga.lt/zaidejas/klaidas-juskevicius/14777/",
+                "https://fchegelmann.com/player/klaidas-juskevicius/"
+              ]
+            },
+            {
+              "name": "Domas Sinkevičius",
+              "birth_date": "2008-03-17",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "https://1lyga.lt/zaidejas/domas-sinkevicius/15385/",
+                "https://www.soccerway.com/player/domas-sinkevicius/YeauJYRr/",
+                "https://toplyga.lt/zaidejas/domas-sinkevicius",
+                "https://fchegelmann.com/player/domas-sinkevicius/"
+              ]
+            },
+            {
+              "name": "Mark Shpyra",
+              "birth_date": "2007-06-07",
+              "nationality": "Ukraine",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://1lyga.lt/zaidejas/mark-shpyra/338701/",
+                "https://fchegelmann.com/player/mark-shpyra/"
+              ]
+            },
+            {
+              "name": "Rokas Bagdonavičius",
+              "birth_date": "2004-01-20",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "height": 191,
+              "sources": [
+                "https://fchegelmann.com/player/rokas-bagdonavicius/"
+              ]
+            },
+            {
+              "name": "Elingas Jonavičius",
+              "birth_date": "2006-02-10",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 184,
+              "sources": [
+                "https://fchegelmann.com/player/elingas-jonavicius/"
+              ]
+            },
+            {
+              "name": "Dominykas Pašilys",
+              "birth_date": "2004-09-19",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://fchegelmann.com/player/dominykas-pasilys/"
+              ]
+            },
+            {
+              "name": "Danielius Sapitavičius",
+              "birth_date": "2006-05-29",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 189,
+              "sources": [
+                "https://fchegelmann.com/player/danielius-sapitavicius/"
+              ]
+            },
+            {
+              "name": "Lukas Jonaitis",
+              "birth_date": "2006-10-30",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://fchegelmann.com/player/lukas-jonaitis/"
+              ]
+            },
+            {
+              "name": "Matas Dalinkevičius",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/matas-dalinkevicius/38263/"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "FK Kauno Žalgiris B",
+          "sources": [
+            "https://1lyga.lt/klubas/fk-kauno-zalgiris-b/"
+          ],
+          "players": [
+            {
+              "name": "Vėjas Brazys",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/vejas-brazys/40900/"
+              ]
+            },
+            {
+              "name": "Matas Bružas",
+              "birth_date": "2006",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/matas-bruzas/11054/"
+              ]
+            },
+            {
+              "name": "Vilius Dovydas",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/vilius-dovydas/63054/"
+              ]
+            },
+            {
+              "name": "Jonas Jankauskas",
+              "birth_date": "2007",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/jonas-jankauskas/15026/"
+              ]
+            },
+            {
+              "name": "Jonas Vižinis",
+              "birth_date": "2006",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/jonas-vizinis/14919/"
+              ]
+            },
+            {
+              "name": "Dominykas Zubavičius",
+              "birth_date": "2010",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/dominykas-zubavicius/43031/"
+              ]
+            },
+            {
+              "name": "Davis Eberechukwu Akusobi",
+              "birth_date": "2007",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/davis-eberechukwu-akusobi/336001/"
+              ]
+            },
+            {
+              "name": "Victor Chidiadi Okechukwu",
+              "birth_date": "2007",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/victor-chidiadi-okechukwu/336003/"
+              ]
+            },
+            {
+              "name": "Ibrahim Gambo",
+              "birth_date": "2008",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/ibrahim-gambo/336011/"
+              ]
+            },
+            {
+              "name": "Al-Amin Muhammad Khalid",
+              "birth_date": "2008",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/al-amin-muhammad-khalid/336002/"
+              ]
+            },
+            {
+              "name": "Mangirdas Venckus",
+              "birth_date": "2009",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/mangirdas-venckus/42971/"
+              ]
+            },
+            {
+              "name": "Edvinas Kaškelevičius",
+              "birth_date": "2003",
+              "nationality": "Lithuania",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "FK Žalgiris B",
+          "sources": [
+            "https://1lyga.lt/klubas/fk-zalgiris-b/"
+          ],
+          "players": [
+            {
+              "name": "Dominykas Aršulis",
+              "birth_date": "2008-04-21",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/dominykas-arsulis/45332/",
+                "https://fkzalgiris.lt/player/dominykas-arsulis/"
+              ]
+            },
+            {
+              "name": "Vytis Pavilonis",
+              "birth_date": "2007-01-01",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://1lyga.lt/zaidejas/vytis-pavilonis/42317/",
+                "https://www.soccerway.com/player/pavilonis-vytis/2BwVbfvK/",
+                "https://toplyga.lt/zaidejas/vytis-pavilonis",
+                "https://fkzalgiris.lt/player/vytis-pavilonis/"
+              ]
+            },
+            {
+              "name": "Younn Zahary",
+              "birth_date": "1998",
+              "nationality": "France",
+              "position": "CB",
+              "height": 192,
+              "sources": [
+                "https://1lyga.lt/zaidejas/younn-zahary/321666/",
+                "https://www.soccerway.com/player/zahary-younn/p4XZypz0/",
+                "https://toplyga.lt/zaidejas/younn-zahary",
+                "https://fkzalgiris.lt/player/younn-zahary/"
+              ]
+            },
+            {
+              "name": "Rokas Bassus",
+              "birth_date": "2007-09-02",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/rokas-bassus/44535/",
+                "https://fkzalgiris.lt/player/rokas-bassus/"
+              ]
+            },
+            {
+              "name": "Simas Grabauskas",
+              "birth_date": "2008-01-04",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/simas-grabauskas/47115/",
+                "https://fkzalgiris.lt/player/simas-grabauskas/"
+              ]
+            },
+            {
+              "name": "Rokas Kursevičius",
+              "birth_date": "2008-12-07",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/rokas-kursevicius/41880/",
+                "https://fkzalgiris.lt/player/rokas-kursevicius/"
+              ]
+            },
+            {
+              "name": "Vakaris Bradūnas",
+              "birth_date": "2008-05-06",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/vakaris-bradunas/15319/",
+                "https://fkzalgiris.lt/player/vakaris-bradunas/"
+              ]
+            },
+            {
+              "name": "Benas Bruzga",
+              "birth_date": "2008-12-05",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/benas-bruzga/41881/",
+                "https://fkzalgiris.lt/player/benas-bruzga/"
+              ]
+            },
+            {
+              "name": "Nedas Klimavičius",
+              "birth_date": "2005-02-10",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://1lyga.lt/zaidejas/nedas-klimavicius/4830/",
+                "https://toplyga.lt/zaidejas/nedas-klimavicius",
+                "https://fkzalgiris.lt/player/nedas-klimavicius/"
+              ]
+            },
+            {
+              "name": "Dariuš Stankevičius",
+              "birth_date": "2004-06-10",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "height": 184,
+              "sources": [
+                "https://1lyga.lt/zaidejas/darius-stankevicius/10259/",
+                "https://toplyga.lt/zaidejas/darius-stankevicius",
+                "https://fkzalgiris.lt/player/darius-stankevicius/"
+              ]
+            },
+            {
+              "name": "Karolis Chrustaliov",
+              "birth_date": "2008-08-06",
+              "nationality": "Lithuania",
+              "position": "CF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/karolis-chrustaliov/39755/",
+                "https://toplyga.lt/zaidejas/karolis-chrustaliov"
+              ]
+            },
+            {
+              "name": "Adomas Zavadskas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CB",
+              "sources": [
+                "https://1lyga.lt/zaidejas/adomas-zavadskas/86580/"
+              ]
+            },
+            {
+              "name": "Lukas Steckas",
+              "birth_date": "2008",
+              "nationality": "Lithuania",
+              "position": "CMF",
+              "sources": [
+                "https://1lyga.lt/zaidejas/lukas-steckas/39425/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Season: 2026 (calendar year) as it started (Toplyga from 21 February 2026).",
+    "TOPsport A lyga (Toplyga): usual size 10 (2022-2025 all 10). The 2026 season started with 10: the top nine of 2025 plus promoted TransINVEST (Dainava relegated). FK Riteriai started the season and withdrew mid-season (results annulled), so per the start-of-season rule it is in the line-up; it is in the database without a league (16 players). soccer365.ru now shows only 9 because of the withdrawal.",
+    "Lithuanian I League: usual size 16; the 2026 season started with 16 (1lyga.lt, soccer365.ru competition 645, RSSSF). In: FK TransINVEST B and FK Garliava (both new to the database). Out to the II Lyga A divizionas (not in the database): FK Nevėžis and FK Panevėžys B. Reserve sides (Žalgiris B, Kauno Žalgiris B, Hegelmann B, Šiauliai B, TransINVEST B) play one level below their first teams.",
+    "Squads from 1lyga.lt 2026 rosters; birth dates from toplyga.lt/soccerway where a player has a profile, otherwise an approximate year from the age 1lyga.lt shows (2026 minus age). Positions are 1lyga.lt's broad groups (GK/defender/midfielder/forward -> GK/CB/CMF/CF); players listed only as 'Žaidėjai' get CMF as a placeholder. Approximate values: DFK Dainava: Pijus Čepononis (birth year, position); DFK Dainava: Danil Belosokhov (birth year, position); DFK Dainava: Baffour Nana Asare (birth year, position); DFK Dainava: Oleksandr Horodenko (birth year, position); FA Šiauliai B: Grantas Dūdėnas (birth year, position); FA Šiauliai B: Ivan Lifentsev (birth year, position); FC Hegelmannn B: Matas Dalinkevičius (birth year); FK Kauno Žalgiris B: Vėjas Brazys (birth year, position); FK Kauno Žalgiris B: Matas Bružas (birth year, position); FK Kauno Žalgiris B: Vilius Dovydas (birth year, position); FK Kauno Žalgiris B: Jonas Jankauskas (birth year, position); FK Kauno Žalgiris B: Jonas Vižinis (birth year, position); FK Kauno Žalgiris B: Dominykas Zubavičius (birth year, position); FK Kauno Žalgiris B: Davis Eberechukwu Akusobi (birth year, position); FK Kauno Žalgiris B: Victor Chidiadi Okechukwu (birth year, position); FK Kauno Žalgiris B: Ibrahim Gambo (birth year, position); FK Kauno Žalgiris B: Al-Amin Muhammad Khalid (birth year, position); FK Kauno Žalgiris B: Mangirdas Venckus (birth year, position); FK Žalgiris B: Adomas Zavadskas (birth year); FK Žalgiris B: Lukas Steckas (birth year); FK TransINVEST B: Lukas Gujis (birth year); FK TransINVEST B: Ąžuolas Rojus Strazdas (birth year); FK TransINVEST B: Julius Plančiūnas (birth year); FK TransINVEST B: Patrikas Žvinys (birth year); FK TransINVEST B: Benediktas Žilo (birth year); FK TransINVEST B: Emilis Liubinas (birth year); FK TransINVEST B: Domantas Mackevičius (birth year); FK TransINVEST B: Paulius Urbelionis (birth year); FK TransINVEST B: Nelijus Verbickas (birth year); FK TransINVEST B: Giedrius Onuškevičius (birth year); FK TransINVEST B: Dovydas Griška (birth year); FK TransINVEST B: Ivan Byhar (birth year, position); FK TransINVEST B: Kiril Ambrusevič (birth year, position); FK TransINVEST B: Norvilas Galadauskas (birth year, position); FK TransINVEST B: Ervin Balabanov (birth year, position); FK TransINVEST B: Domantas Olšauskas (birth year, position); FK Garliava: Dominykas Valeckas (birth year); FK Garliava: Martynas Ražanauskas (birth year); FK Garliava: Šarūnas Kilijonas (birth year); FK Garliava: Motiejus Simonaitis (birth year); FK Garliava: Lukas Pilionis (birth year); FK Garliava: Martin Alfonso Genskowski Ugalde (birth year); FK Garliava: Pijus Sudakovas (birth year); FK Garliava: Titas Pranauskas (birth year); FK Garliava: Džiugas Čečkauskas (birth year); FK Garliava: Ignas Ambrazevičius (birth year); FK Garliava: Martin Ignacio Del Campo Perez (birth year); FK Garliava: Kajus Valukonis (birth year); FK Garliava: Ernestas Januš Zdanovič (birth year); FK Garliava: Matas Kvedarauskas (birth year, position); FK Garliava: Mantas Bogdanovas (birth year, position); FK Garliava: Maksym Lukashevych (birth year, position); FK Garliava: Caio Da Cruz Oliveira Queiroz (birth year, position); FK Garliava: Taeu Chang, Changhun Song (nationality Korea Republic inferred from the name; 1lyga.lt gives none).",
+    "Younn Zahary (FK Žalgiris B): soccerway 1998-10-20 vs toplyga.lt 1998-10-08; only the year is given.",
+    "FK Kauno Žalgiris B ends with 15 players (4 in the database + 11 added): the whole 14-man 1lyga.lt roster is covered; no further players could be found.",
+    "The earlier file's II League A Division section was dropped: that league is no longer in the database. Squad additions for Nevėžis and Panevėžys B were dropped since they left the I League.",
+    "2026-10-27: at the user's request, 1 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ]
+}

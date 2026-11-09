@@ -1,0 +1,72 @@
+// a ranking table, laid out like the ones the confederations publish
+.table-wrap {
+  overflow: auto;
+  max-height: calc(100vh - 330px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table.ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--panel-2);
+    color: var(--muted);
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    padding: 8px 4px;
+    border-bottom: 1px solid var(--line-strong);
+
+    small { margin-left: 3px; color: var(--faint); font-weight: 500; }
+
+    // a season's two columns ("2021/22 CL") wrap onto two lines rather than widen the table
+    &.num { white-space: normal; line-height: 1.25; vertical-align: bottom; }
+  }
+
+  td { padding: 1px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tbody tr:hover { background: var(--hover); }
+
+  .rank { width: 22px; text-align: right; color: var(--muted); }
+  .num { text-align: right; }
+  .total { font-weight: 700; color: var(--text); }
+  .total.floored { color: var(--muted); }
+  sup { color: var(--warning); }
+  .place { color: var(--muted); width: 34px; }
+  th.place { font-size: 11px; }
+  .assoc { display: flex; align-items: center; gap: 2px; min-width: 110px; }
+
+  .remove {
+    all: unset;
+    cursor: pointer;
+    padding: 2px 6px;
+    color: var(--faint);
+    border-radius: 6px;
+
+    &:hover, &:focus { color: var(--warning); background: var(--panel); }
+  }
+}
+
+// the editable cells look like plain text until focused
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  padding: 4px 3px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: var(--text);
+  font: inherit;
+
+  &:hover { border-color: var(--line-strong); }
+  &:focus { border-color: var(--accent); background: var(--panel); }
+
+  &.code { width: 38px; font-weight: 600; }
+  &.name { width: 190px; font-weight: 600; }
+  &.value { width: 56px; text-align: right; }
+}

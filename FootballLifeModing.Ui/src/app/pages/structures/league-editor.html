@@ -1,0 +1,577 @@
+@let l = league();
+<div class="top lhead">
+  <div class="who">
+    <div class="crumb">{{ structure().name }} · Level {{ l.level }} of {{ levelCount() }} · <code>{{ l.id }}</code></div>
+    <h1>{{ l.name }}</h1>
+    <div class="facts">
+      <span class="chip">{{ l.clubs }} clubs</span>
+      <span class="chip">{{ shape() }}</span>
+      <span class="chip">{{ matches() }} matches a club</span>
+      <span class="chip">{{ nice(l.dates.first) }} → {{ nice(l.dates.last) }}</span>
+    </div>
+  </div>
+  <div class="state">
+    @if (problems()) { <span class="chip bad">{{ problems() }} to fix</span> } @else { <span class="chip good">✓ Plays its calendar</span> }
+    @if (l.verify.length) { <span class="chip warn">{{ l.verify.length }} to verify</span> }
+    <button matButton class="danger-button" (click)="remove.emit()">Remove league</button>
+  </div>
+</div>
+
+<mat-tab-group [selectedIndex]="tab()" (selectedIndexChange)="tab.set($event)" animationDuration="0" mat-stretch-tabs="false" data-editor>
+
+  <!-- ================= Overview ================= -->
+  <mat-tab label="Overview">
+    <div class="page">
+      <div class="cols">
+        <div class="main-col">
+          <section class="box">
+            <div class="box-head"><h3>The season at a glance</h3>
+              <span class="hint">A bar for each table its clubs play · orange a play-off · dashed a group of another league</span></div>
+            <app-timeline [start]="structure().season.starts" [end]="structure().season.ends" [rows]="timeline()" />
+          </section>
+
+          <section class="box">
+            <div class="box-head"><h3>Where its clubs end up</h3><button matButton="tonal" (click)="tab.set(2)">Edit up &amp; down</button></div>
+            <div class="fates">
+              @for (t of fates(); track $index) {
+                <div class="fate">
+                  <div class="lbl">{{ t.name }}</div>
+                  <div class="where">{{ t.where }}{{ t.where ? ' · ' : '' }}{{ t.size }} clubs</div>
+                  <div class="places">
+                    @for (r of t.rows; track $index) {
+                      <div class="place" [attr.data-kind]="r.kind"><b>{{ placeRun(r.places) }}</b><span>{{ r.text }}</span><span class="mark">{{ icons[r.kind] }}</span></div>
+                    }
+                  </div>
+                  @if (t.foreign) { <button class="link" (click)="open.emit(t.league)">Played in {{ nameOf(t.league) }} · open it</button> }
+                </div>
+              }
+            </div>
+          </section>
+        </div>
+
+        <div class="side-col">
+          <section class="box">
+            <div class="box-head"><h3>Tied to</h3></div>
+            <div class="tied">
+              @for (t of tiedTo(); track t.league.id) {
+                <button class="link-card" (click)="open.emit(t.league.id)">
+                  <div class="row"><b>{{ t.league.name }}</b><span class="muted small-text">Level {{ t.league.level }} · {{ t.league.clubs }} clubs</span></div>
+                  @for (r of t.rels; track $index) { <div class="sub"><span [attr.data-kind]="r.kind" class="ic">{{ relationIcon(r) }}</span> {{ r.text }}</div> }
+                </button>
+              } @empty { <p class="hint-text">No other league sends clubs here or takes them.</p> }
+            </div>
+          </section>
+          <section class="box">
+            <div class="box-head"><h3>Numbers</h3></div>
+            <div class="stats">
+              <div><b>{{ totalMatches() }}</b><span>matches in all</span></div>
+              <div><b>{{ matches() }}</b><span>matches a club</span></div>
+              <div><b>{{ l.points.win }} · {{ l.points.draw }} · {{ l.points.loss }}</b><span>points W · D · L</span></div>
+              <div><b [class.warning]="sourceClubs() !== l.clubs">{{ sourceClubs() }}/{{ l.clubs }}</b><span>clubs in the data</span></div>
+            </div>
+          </section>
+          <section class="box">
+            <div class="box-head"><h3>To verify</h3>@if (l.verify.length) { <button matButton (click)="tab.set(5)">All {{ l.verify.length }}</button> }</div>
+            <ul class="few">
+              @for (n of l.verify.slice(0, 3); track $index) { <li>{{ n }}</li> } @empty { <li class="muted">Nothing to verify.</li> }
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+
+  <!-- ================= Season format ================= -->
+  <mat-tab label="Season format">
+    <div class="page">
+      <section class="box">
+        <div class="line">
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Name</mat-label>
+            <input matInput [ngModel]="l.name" (ngModelChange)="setName($event)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="small"><mat-label>Level</mat-label>
+            <input matInput type="number" min="1" max="20" [ngModel]="l.level" (ngModelChange)="setLevel($event)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="small"><mat-label>Clubs</mat-label>
+            <input matInput type="number" min="2" max="64" [ngModel]="l.clubs" (ngModelChange)="setClubs($event)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Each pair meets</mat-label>
+            <mat-select [value]="l.rounds" (selectionChange)="setRounds($event.value)">
+              @for (r of rounds; track $index) { <mat-option [value]="$index + 1">{{ r }}</mat-option> }
+            </mat-select></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>How the season is played</mat-label>
+            <mat-select [value]="phases()?.kind ?? ''" (selectionChange)="setPhaseKind($event.value)">
+              @for (k of catalog().phaseKinds; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
+            </mat-select></mat-form-field>
+        </div>
+      </section>
+
+      @if (phases(); as ph) {
+        @if (ph.kind === 'stages') {
+          <div class="cols">
+            <section class="box main-col">
+              <div class="box-head"><h3>Stages and groups</h3><span class="hint">Click a group to edit it · numbers are worked out as you edit</span></div>
+              <div class="stages">
+                @for (c of stageCols(); track c.i) {
+                  @if (c.i > 0) { <div class="arrow" aria-hidden="true">→</div> }
+                  <div class="stage">
+                    <div class="stage-head"><span class="lbl">Stage {{ c.i + 1 }}{{ c.st.name ? ' · ' + c.st.name : '' }}</span>
+                      <span class="muted small-text">{{ nice(c.st.dates.first) }} – {{ nice(c.st.dates.last) }}</span></div>
+                    @for (x of c.groups; track x.gi) {
+                      <button class="gcard" [class.on]="chosenCol()?.col?.i === c.i && chosenCol()?.g?.gi === x.gi" [class.bad]="x.p?.note"
+                              (click)="choose(c.i, x.gi)">
+                        <span class="row"><b>{{ x.g.name || c.st.name || 'One table' }}</b><span class="muted">{{ x.p?.clubs ?? stageGroupSize(c.i, x.gi) }} clubs</span></span>
+                        @if (x.p; as p) { <span class="sub">{{ meets(p.rounds) }} · {{ p.perClub }} matches each · {{ p.matches }} in all</span> }
+                        @if (x.p?.from) { <span class="sub from">From {{ x.p!.from }}</span> }
+                        @if (x.p?.note) { <span class="sub warning">{{ x.p!.note }}</span> }
+                      </button>
+                    }
+                    <button matButton (click)="addStageGroup(c.i)">+ Group in this stage</button>
+                  </div>
+                }
+              </div>
+              <div class="line under"><button matButton="tonal" (click)="addStage()">+ Stage</button>
+                <span class="muted small-text">Promotion and relegation are read from the last stage's tables.</span></div>
+
+              @if (elsewhere().length) {
+                <div class="lbl elsewhere-head">Its clubs also play</div>
+                @for (t of elsewhere(); track $index) {
+                  <button class="gcard foreign" (click)="open.emit(t.league)">
+                    <span class="row"><b>{{ t.name }}</b><span class="muted">{{ t.size }} clubs</span></span>
+                    <span class="sub">{{ t.where }} · edited there, click to open it</span>
+                  </button>
+                }
+              }
+            </section>
+
+            @if (chosenCol(); as sel) {
+              @let st = sel.col.st; @let i = sel.col.i; @let g = sel.g.g; @let gi = sel.g.gi;
+              <section class="box side-col inspector">
+                <div><div class="lbl">Editing</div><h3 class="ins-title">{{ g.name || st.name || 'One table' }}</h3>
+                  <div class="muted small-text">Stage {{ i + 1 }}{{ st.name ? ' · ' + st.name : '' }}</div></div>
+
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Group name</mat-label>
+                  <input matInput [ngModel]="g.name" (ngModelChange)="setStageGroup(i, gi, { name: $event })" placeholder="One table, no name" /></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Each pair meets</mat-label>
+                  <mat-select [value]="g.rounds" (selectionChange)="setStageGroup(i, gi, { rounds: $event.value })">
+                    @for (r of rounds; track $index) { <mat-option [value]="$index + 1">{{ r }}</mat-option> }
+                  </mat-select></mat-form-field>
+                @if (i > 0) {
+                  <mat-form-field subscriptSizing="dynamic"><mat-label>Points it starts with</mat-label>
+                    <mat-select [value]="g.carry ?? ''" (selectionChange)="setStageGroup(i, gi, { carry: $event.value || null })">
+                      <mat-option value="">As the stage says ({{ st.carry }})</mat-option>
+                      @for (c of catalog().phaseCarries; track c.key) { <mat-option [value]="c.key">{{ c.label }}</mat-option> }
+                    </mat-select></mat-form-field>
+                  <mat-checkbox [checked]="!!g.among" (change)="setStageGroup(i, gi, { among: $event.checked })">
+                    Only its own clubs' matches count towards what it carries in</mat-checkbox>
+                }
+
+                <div class="lbl">Its clubs</div>
+                @if (!g.from.length) { <p class="hint-text">Dealt from the league's own clubs{{ st.groups.length > 1 ? ', shared between the stage’s groups' : '' }}.</p> }
+                @for (f of g.from; track $index; let fi = $index) {
+                  <div class="from-row">
+                    <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>From</mat-label>
+                      <mat-select [value]="f.league ?? ''" (selectionChange)="setFrom(i, gi, fi, { league: $event.value || null })">
+                        <mat-option value="">{{ l.name }}</mat-option>
+                        @for (o of otherLeagues(); track o.id) { <mat-option [value]="o.id">{{ o.name }}</mat-option> }
+                      </mat-select></mat-form-field>
+                    <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Its group</mat-label>
+                      <input matInput [ngModel]="f.group ?? ''" (ngModelChange)="setFrom(i, gi, fi, { group: $event || null })" placeholder="The stage before" /></mat-form-field>
+                    <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>From</mat-label>
+                      <input matInput type="number" min="1" [ngModel]="f.places[0]" (ngModelChange)="setFromPlace(i, gi, fi, 0, $event)" /></mat-form-field>
+                    <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>to</mat-label>
+                      <input matInput type="number" min="1" [ngModel]="f.places[1]" (ngModelChange)="setFromPlace(i, gi, fi, 1, $event)" /></mat-form-field>
+                    <button matButton class="icon" (click)="removeFrom(i, gi, fi)" aria-label="Remove these clubs">✕</button>
+                  </div>
+                }
+                <button matButton="tonal" (click)="addFrom(i, gi)">+ Clubs from a table</button>
+
+                @if (sel.g.p; as p) {
+                  <div class="stats ins-stats">
+                    <div><b>{{ p.clubs }}</b><span>clubs</span></div>
+                    <div><b>{{ p.perClub }}</b><span>matches each</span></div>
+                    <div><b>{{ p.matches }}</b><span>matches</span></div>
+                  </div>
+                }
+
+                <div class="lbl">The stage</div>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Stage name</mat-label>
+                  <input matInput [ngModel]="st.name" (ngModelChange)="setStage(i, { name: $event })" /></mat-form-field>
+                <mat-form-field subscriptSizing="dynamic"><mat-label>Points from the stage before</mat-label>
+                  <mat-select [value]="st.carry" (selectionChange)="setStage(i, { carry: $event.value })">
+                    @for (c of catalog().phaseCarries; track c.key) { <mat-option [value]="c.key">{{ c.label }}</mat-option> }
+                  </mat-select></mat-form-field>
+                <div class="line">
+                  <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>First match day</mat-label>
+                    <input matInput type="date" [value]="st.dates.first" (change)="setStageDate(i, 'first', $any($event.target).value)" /></mat-form-field>
+                  <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Last match day</mat-label>
+                    <input matInput type="date" [value]="st.dates.last" (change)="setStageDate(i, 'last', $any($event.target).value)" /></mat-form-field>
+                </div>
+                <div class="line">
+                  <button matButton class="danger-button" (click)="removeStageGroup(i, gi); choose(i, 0)" [disabled]="st.groups.length < 2">Remove group</button>
+                  <button matButton class="danger-button" (click)="removeStage(i); choose(0, 0)" [disabled]="stageCols().length < 2">Remove stage</button>
+                </div>
+              </section>
+            }
+          </div>
+        } @else {
+          <section class="box legacy">
+            @if (ph.kind === 'split') {
+          <p class="muted described">Each pair meets {{ league().rounds }} time(s) above, then the clubs split into these groups and play on.</p>
+          <mat-form-field class="full"><mat-label>Points from the regular rounds</mat-label>
+            <mat-select [value]="ph.carry" (selectionChange)="setPhase({ carry: $event.value })">
+              @for (c of catalog().phaseCarries; track c.key) { <mat-option [value]="c.key">{{ c.label }}</mat-option> }
+            </mat-select></mat-form-field>
+          @for (g of ph.groups; track $index; let i = $index) {
+            <div class="line">
+              <mat-form-field class="grow"><mat-label>Group {{ i + 1 }}</mat-label>
+                <input matInput [ngModel]="g.name" (ngModelChange)="setGroup(i, { name: $event })" /></mat-form-field>
+              <mat-form-field class="small"><mat-label>Down to place</mat-label>
+                <input matInput type="number" min="2" [max]="league().clubs" [ngModel]="g.places[1]"
+                       (ngModelChange)="setGroupEnd(i, $event)" [disabled]="i === ph.groups.length - 1" /></mat-form-field>
+              <mat-form-field class="grow"><mat-label>Its pairs then meet</mat-label>
+                <mat-select [value]="g.rounds" (selectionChange)="setGroup(i, { rounds: $event.value })">
+                  @for (r of rounds; track $index) { <mat-option [value]="$index + 1">{{ r }}</mat-option> }
+                </mat-select></mat-form-field>
+            </div>
+            <p class="muted small-text">{{ places(g.places[0], g.places[1]) }} · {{ joinedSize(i) }} clubs</p>
+            <div class="line indented">
+              <mat-checkbox [checked]="!!g.among" (change)="setGroup(i, { among: $event.checked })">
+                Only its own clubs' matches count towards what it carries in</mat-checkbox>
+              <mat-form-field class="grow"><mat-label>Points it takes in</mat-label>
+                <mat-select [value]="g.carry ?? ''" (selectionChange)="setGroup(i, { carry: $event.value || null })">
+                  <mat-option value="">As the split says ({{ ph.carry }})</mat-option>
+                  @for (c of catalog().phaseCarries; track c.key) { <mat-option [value]="c.key">{{ c.label }}</mat-option> }
+                </mat-select></mat-form-field>
+            </div>
+            @for (j of g.join ?? []; track $index; let k = $index) {
+              <div class="line indented">
+                <mat-form-field class="grow"><mat-label>Joined by</mat-label>
+                  <mat-select [value]="j.league" (selectionChange)="setJoin(i, k, { league: $event.value })">
+                    @for (o of otherLeagues(); track o.id) { <mat-option [value]="o.id">{{ o.name }}</mat-option> }
+                  </mat-select></mat-form-field>
+                <mat-form-field class="small"><mat-label>From place</mat-label>
+                  <input matInput type="number" min="1" [ngModel]="j.places[0]" (ngModelChange)="setJoinPlace(i, k, 0, $event)" /></mat-form-field>
+                <mat-form-field class="small"><mat-label>to place</mat-label>
+                  <input matInput type="number" min="1" [ngModel]="j.places[1]" (ngModelChange)="setJoinPlace(i, k, 1, $event)" /></mat-form-field>
+                <button matButton class="icon" (click)="removeJoin(i, k)" aria-label="Remove this joining league">✕</button>
+              </div>
+            }
+            @if (otherLeagues().length) {
+              <button matButton="tonal" class="indented" (click)="addJoin(i)">Clubs of another league join this group</button>
+            }
+          }
+            } @else {
+          <mat-form-field class="full"><mat-label>Promotion and relegation are read from</mat-label>
+            <mat-select [value]="ph.table" (selectionChange)="setPhase({ table: $event.value })">
+              @for (t of catalog().phaseTables; track t.key) { <mat-option [value]="t.key">{{ t.label }}</mat-option> }
+            </mat-select></mat-form-field>
+          @for (t of ph.tournaments; track $index; let i = $index) {
+            <div class="line">
+              <mat-form-field class="grow"><mat-label>Tournament {{ i + 1 }}</mat-label>
+                <input matInput [ngModel]="t.name" (ngModelChange)="setTournament(i, { name: $event })" /></mat-form-field>
+              <mat-form-field class="grow"><mat-label>Its pairs meet</mat-label>
+                <mat-select [value]="t.rounds" (selectionChange)="setTournament(i, { rounds: $event.value })">
+                  @for (r of rounds; track $index) { <mat-option [value]="$index + 1">{{ r }}</mat-option> }
+                </mat-select></mat-form-field>
+            </div>
+            <div class="line">
+              <mat-form-field class="grow"><mat-label>Its first match day</mat-label>
+                <input matInput type="date" [value]="t.dates.first" (change)="setTournamentDate(i, 'first', $any($event.target).value)" /></mat-form-field>
+              <mat-form-field class="grow"><mat-label>Its last match day</mat-label>
+                <input matInput type="date" [value]="t.dates.last" (change)="setTournamentDate(i, 'last', $any($event.target).value)" /></mat-form-field>
+            </div>
+          }
+            }
+          </section>
+        }
+      } @else {
+        <section class="box">
+          <div class="one-table">
+            <b>One table</b>
+            <span class="muted">{{ l.clubs }} clubs · each pair meets {{ meets(l.rounds).toLowerCase() }} · {{ matches() }} matches each · {{ totalMatches() }} in all</span>
+          </div>
+        </section>
+      }
+    </div>
+  </mat-tab>
+
+  <!-- ================= Up & down ================= -->
+  <mat-tab label="Up &amp; down">
+    <div class="page">
+      <div class="cols">
+        <section class="box ladders">
+          <div class="box-head"><h3>What each place leads to</h3></div>
+          @for (t of deciding(); track $index) {
+            <div class="ladder">
+              <div class="row"><span class="lbl">{{ t.name }}</span><span class="muted small-text">{{ t.where }}{{ t.where ? ' · ' : '' }}{{ t.size }} clubs</span></div>
+              <div class="places">
+                @for (r of t.rows; track $index) {
+                  <div class="place" [attr.data-kind]="r.kind">
+                    <b>{{ placeRun(r.places) }}</b><span>{{ r.text }}</span>
+                    @if (r.owner && r.owner !== l.id) { <button class="who-sets link" (click)="open.emit(r.owner)">set in {{ nameOf(r.owner) }}</button> }
+                    @else if (r.owner) { <span class="who-sets">set here</span> } @else { <span></span> }
+                  </div>
+                }
+              </div>
+            </div>
+          } @empty { <p class="hint-text">Nobody goes up or down from this league yet.</p> }
+          <div class="key"><span><i class="up"></i>up</span><span><i class="po"></i>play-off</span><span><i class="down"></i>down</span><span><i class="jo"></i>plays in another league</span></div>
+        </section>
+
+        <div class="main-col">
+          <section class="box movement">
+            <div class="box-head"><h3>Set in this league's own table</h3></div>
+      @if (!movement()) {
+        <div class="note">This league's movement was written by hand in a way this screen can't show.
+          <button matButton="tonal" (click)="resetMovement()">Reset movement</button></div>
+      } @else {
+        @let m = movement()!;
+        @if (!isTop()) {
+          <h3>Going up</h3>
+          <div class="line">
+            <mat-form-field class="small"><mat-label>Promoted directly</mat-label>
+              <input matInput type="number" min="0" max="12" [ngModel]="m.up" (ngModelChange)="move({ up: num($event, 0) })" /></mat-form-field>
+            <mat-form-field class="grow"><mat-label>to</mat-label>
+              <mat-select [value]="m.upTo" (selectionChange)="move({ upTo: $event.value })" placeholder="No league one level up">
+                @for (t of upTargets(); track t.id) { <mat-option [value]="t.id">{{ t.label }}</mat-option> }
+              </mat-select></mat-form-field>
+          </div>
+          <div class="ties">
+            @for (t of m.playoffs; track $index; let i = $index) {
+              <div class="tie">
+                <div class="line">
+                  <mat-form-field class="grow"><mat-label>Play-off {{ i + 1 }}</mat-label>
+                    <mat-select [value]="t.format" (selectionChange)="setTie(i, { format: $event.value })">
+                      @for (f of catalog().playoffFormats; track f.key) { <mat-option [value]="f.key">{{ f.label }}</mat-option> }
+                    </mat-select></mat-form-field>
+                  @if (sized(t)) {
+                    <mat-form-field class="small"><mat-label>Clubs in it</mat-label>
+                      <input matInput type="number" min="2" max="32" [ngModel]="t.teams ?? 0"
+                             (ngModelChange)="setTieTeams(i, $event)" /></mat-form-field>
+                  }
+                  <mat-form-field class="medium"><mat-label>Final</mat-label>
+                    <input matInput type="date" [value]="t.final ?? ''" (change)="setTie(i, { final: $any($event.target).value || null })" /></mat-form-field>
+                  <button matButton class="icon" (click)="removeTie(i)" aria-label="Remove this play-off">✕</button>
+                </div>
+                <p class="muted described">{{ formatOf(t)?.description }}</p>
+                @if (t.group) {
+                  <p class="muted described">Its clubs are the places of <b>{{ t.group }}</b>{{ t.in ? ' in ' + t.in : '' }},
+                    not of this league's own table.</p>
+                }
+                <div class="line">
+                  <mat-checkbox [checked]="!!t.against" (change)="setAgainst(i, $event.checked)">
+                    A club of the league above plays in it to stay up</mat-checkbox>
+                  @if (t.against; as a) {
+                    <mat-form-field class="small" subscriptSizing="dynamic"><mat-label>Its place there</mat-label>
+                      <input matInput type="number" min="1" [ngModel]="a.place" (ngModelChange)="setAgainstPlace(i, $event)" /></mat-form-field>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+          <button matButton="tonal" (click)="addTie()">
+            {{ m.playoffs.length ? 'Another play-off for one more place' : 'The next places play off for one more promotion' }}</button>
+        }
+        @if (regions().length) {
+          <div class="line">
+            <mat-form-field class="grow"><mat-label>The region it is the league of</mat-label>
+              <mat-select [value]="league().region ?? ''" (selectionChange)="setRegion($event.value)">
+                <mat-option value="">Not a league of one region</mat-option>
+                @for (r of regions(); track r.id) { <mat-option [value]="r.id">{{ r.name }}</mat-option> }
+              </mat-select></mat-form-field>
+          </div>
+          <p class="muted described">Where a level is played side by side by one league per region, a club
+            dropping into it joins its own region's league. Which clubs are in which region is kept with the
+            country, not here.</p>
+        }
+        <h3>Going down</h3>
+        <mat-checkbox [checked]="m.bottom" (change)="move({ bottom: $event.checked })">Bottom of the pyramid: nobody goes down</mat-checkbox>
+        @if (!m.bottom) {
+          <div class="line">
+            <mat-form-field class="small"><mat-label>Relegated</mat-label>
+              <input matInput type="number" min="0" max="12" [ngModel]="m.down" (ngModelChange)="move({ down: num($event, 0) })" /></mat-form-field>
+            <mat-form-field class="grow"><mat-label>to</mat-label>
+              <mat-select [value]="m.downTo" (selectionChange)="move({ downTo: $event.value })" placeholder="No league one level down">
+                @for (t of downTargets(); track t.id) { <mat-option [value]="t.id">{{ t.label }}</mat-option> }
+              </mat-select></mat-form-field>
+          </div>
+          <div class="ties">
+            @for (t of m.relegationPlayoffs; track $index; let i = $index) {
+              <div class="tie">
+                <div class="line">
+                  <mat-form-field class="grow"><mat-label>Play-off to stay up {{ i + 1 }}</mat-label>
+                    <mat-select [value]="t.format" (selectionChange)="setDropTie(i, { format: $event.value })">
+                      @for (f of catalog().playoffFormats; track f.key) { <mat-option [value]="f.key">{{ f.label }}</mat-option> }
+                    </mat-select></mat-form-field>
+                  @if (sized(t)) {
+                    <mat-form-field class="small"><mat-label>Clubs in it</mat-label>
+                      <input matInput type="number" min="2" max="32" [ngModel]="t.teams ?? 0"
+                             (ngModelChange)="setTieTeams(i, $event, true)" /></mat-form-field>
+                  }
+                  <mat-form-field class="medium"><mat-label>Final</mat-label>
+                    <input matInput type="date" [value]="t.final ?? ''" (change)="setDropTie(i, { final: $any($event.target).value || null })" /></mat-form-field>
+                  <button matButton class="icon" (click)="removeDropTie(i)" aria-label="Remove this play-off">✕</button>
+                </div>
+                <p class="muted described">The club beaten in it goes down; the winner keeps its place.</p>
+              </div>
+            }
+          </div>
+          <button matButton="tonal" (click)="addDropTie()">
+            {{ m.relegationPlayoffs.length ? 'Another play-off for one more place' : 'The places above play off to stay up' }}</button>
+        }
+      }
+      <div class="summary"><span class="muted">In the final table</span><p>{{ summary() }}</p></div>
+          </section>
+
+          @for (b of playoffBoards(); track $index) {
+            <section class="box">
+              <div class="box-head">
+                <div><h3>{{ b.mine ? b.name : b.ownerName + " · " + b.name }}</h3><div class="muted small-text">{{ b.rounds.length }} round{{ b.rounds.length === 1 ? '' : 's' }}</div></div>
+                @if (b.mine) { <span class="chip">Set here</span> }
+                @else { <button matButton="tonal" (click)="open.emit(b.owner)">Set in {{ b.ownerName }} · open</button> }
+              </div>
+              <div class="bracket">
+                @for (r of b.rounds; track $index; let last = $last) {
+                  <div class="round" [class.final]="last" [class.bad]="r.note">
+                    <div class="lbl">{{ r.stage }}{{ r.date ? ' · ' + nice(r.date) : '' }}</div>
+                    <div class="who">{{ r.from || '—' }}</div>
+                    <div class="muted small-text">{{ r.clubs }} clubs · {{ r.legs === 2 ? 'two legs' : 'one match' }}</div>
+                    <div class="small-text">Winners → {{ r.winners }}</div>
+                    <div class="small-text muted">Losers → {{ r.losers }}</div>
+                    @if (r.note) { <div class="small-text warning">{{ r.note }}</div> }
+                  </div>
+                }
+              </div>
+            </section>
+          }
+
+          <section class="box">
+            <div class="box-head"><h3>Play-offs written out round by round</h3></div>
+            <p class="hint-text">A round says who enters it and what becomes of the clubs that win and lose it: another round of the same
+              play-off, or a league. That is how one play-off can send some clubs up, some down, and the rest into its next round.</p>
+      @for (po of league().playoffs; track $index; let i = $index) {
+        @if ((po.stages?.length ?? 0) === 0) {
+          <div class="line">
+            <span class="muted">{{ po.for === 'relegation' ? 'Relegation' : 'Promotion' }} play-off {{ i + 1 }}
+              — set by its format, not written out</span>
+            <button matButton="tonal" (click)="writeOutRounds(i)">Write its rounds out</button>
+          </div>
+        }
+      }
+
+      @if (staged().length) {
+        <mat-tab-group [selectedIndex]="openPlayoff()" (selectedIndexChange)="openPlayoff.set($event)"
+                       animationDuration="0" mat-stretch-tabs="false">
+          @for (po of staged(); track $index; let i = $index) {
+            <mat-tab [label]="(po.for === 'relegation' ? 'Relegation' : 'Promotion') + ' ' + (i + 1)">
+              <app-playoff-editor [playoff]="po" [league]="league()" [structure]="structure()"
+                                  [version]="version()" [(tab)]="openRound" (changed)="changed.emit()" />
+            </mat-tab>
+          }
+        </mat-tab-group>
+      }
+      <div class="line"><button matButton="tonal" (click)="addStagedPlayoff()">Add a play-off</button></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </mat-tab>
+
+  <!-- ================= Clubs ================= -->
+  <mat-tab label="Clubs">
+    <div class="page">
+      <section class="box">
+        <div class="box-head">
+          <div><h3>{{ sourceClubs() }} of {{ l.clubs }} places filled</h3><div class="muted small-text">Its clubs come from these competitions of the game data. One of them can feed only one league here.</div></div>
+          <button matButton="tonal" (click)="setClubs(sourceClubs())" [disabled]="sourceClubs() === l.clubs || !sourceClubs()">Use {{ sourceClubs() }} as the league size</button>
+        </div>
+        <div class="fill"><i [style.width.%]="Math.min(100, (sourceClubs() / l.clubs) * 100)" [class.over]="sourceClubs() > l.clubs"></i></div>
+        <div class="sources">
+          @for (s of chosenSources(); track s.name) {
+            <button class="src on" (click)="toggleSource(s.name, false)" [attr.aria-pressed]="true">✓ {{ s.name }} · {{ s.clubs }}</button>
+          }
+          @for (s of otherSources(); track s.name) {
+            <button class="src" (click)="toggleSource(s.name, true)" [attr.aria-pressed]="false">+ {{ s.name }} · {{ s.clubs }}@if (s.usedBy) { <small> · in {{ s.usedBy }}</small> }</button>
+          }
+        </div>
+      </section>
+      <div class="club-lists">
+        @for (s of chosenSources(); track s.name) {
+          <section class="box">
+            <div class="box-head"><h3>{{ s.name }}</h3><span class="hint">strongest first · best eleven</span></div>
+            @for (c of s.clubList; track c.name) {
+              <div class="club"><span>{{ c.name }}</span><span [class]="'rating ' + band(c.strength)" [title]="'Mean level of its best eleven: ' + (c.strength | number: '1.0-1')">{{ c.strength | number: '1.0-0' }}</span></div>
+            } @empty { <p class="hint-text">No clubs in the data.</p> }
+          </section>
+        } @empty { <p class="hint-text">Choose the competitions its clubs come from.</p> }
+      </div>
+    </div>
+  </mat-tab>
+
+  <!-- ================= Points & tiebreakers ================= -->
+  <mat-tab label="Points &amp; tiebreakers">
+    <div class="page">
+      <div class="cols">
+        <section class="box side-col">
+          <div class="box-head"><h3>Points</h3></div>
+          <div class="line">
+            <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>Win</mat-label>
+              <input matInput type="number" min="0" max="5" [ngModel]="l.points.win" (ngModelChange)="setPoints('win', $event)" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>Draw</mat-label>
+              <input matInput type="number" min="0" max="5" [ngModel]="l.points.draw" (ngModelChange)="setPoints('draw', $event)" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="num"><mat-label>Loss</mat-label>
+              <input matInput type="number" min="0" max="5" [ngModel]="l.points.loss" (ngModelChange)="setPoints('loss', $event)" /></mat-form-field>
+          </div>
+          <div class="box-head dates-head"><h3>Dates</h3></div>
+          <div class="line">
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>First match day</mat-label>
+              <input matInput type="date" [value]="l.dates.first" (change)="setFirst($any($event.target).value)" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Last match day</mat-label>
+              <input matInput type="date" [value]="l.dates.last" (change)="setLast($any($event.target).value)" /></mat-form-field>
+          </div>
+        </section>
+        <section class="box main-col">
+          <div class="box-head"><h3>When clubs are level on points</h3></div>
+      <p class="muted">Clubs level on points are separated by these rules, in this order.</p>
+      <div cdkDropList class="rules" (cdkDropListDropped)="dropTiebreaker($event)">
+        @for (t of tiebreakers(); track t.key; let i = $index) {
+          <div class="rule" cdkDrag>
+            <span class="n">{{ i + 1 }}</span>
+            <div class="text"><b>{{ t.label }}</b><span class="muted">{{ t.description }}</span></div>
+            <button matButton class="icon" (click)="moveTiebreaker(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
+            <button matButton class="icon" (click)="moveTiebreaker(i, 1)" [disabled]="i === tiebreakers().length - 1" aria-label="Move down">↓</button>
+            <button matButton class="icon" (click)="removeTiebreaker(i)" aria-label="Remove">✕</button>
+          </div>
+        }
+      </div>
+      <div class="line">
+        <mat-form-field class="grow"><mat-label>Add a rule</mat-label>
+          <mat-select [(ngModel)]="tiebreakerToAdd">
+            @for (t of availableTiebreakers(); track t.key) { <mat-option [value]="t.key">{{ t.label }}</mat-option> }
+          </mat-select></mat-form-field>
+        <button matButton="tonal" (click)="addTiebreaker()" [disabled]="!tiebreakerToAdd">Add</button>
+      </div>
+      <mat-form-field class="full"><mat-label>Or start from a common order</mat-label>
+        <mat-select (selectionChange)="preset($event.value)">
+          @for (p of catalog().presets; track p.name) { <mat-option [value]="p.keys">{{ p.name }}</mat-option> }
+        </mat-select></mat-form-field>
+        </section>
+      </div>
+    </div>
+  </mat-tab>
+
+  <!-- ================= To verify ================= -->
+  <mat-tab [label]="'To verify' + (l.verify.length ? ' · ' + l.verify.length : '')">
+    <div class="page">
+      <section class="box checklist">
+        <div class="box-head"><h3>Not yet confirmed</h3><span class="hint">These don't stop the league from playing. Tick one off when an official source confirms it.</span></div>
+        @for (n of l.verify; track $index) {
+          <label><input type="checkbox" (change)="removeNote($index)" /><span>{{ n }}</span><span></span></label>
+        } @empty { <p class="hint-text">Nothing to verify.</p> }
+        <div class="line add">
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Something to check</mat-label>
+            <input matInput [(ngModel)]="newNote" (keydown.enter)="addNote()" /></mat-form-field>
+          <button matButton="tonal" (click)="addNote()" [disabled]="!newNote.trim()">Add</button>
+        </div>
+      </section>
+    </div>
+  </mat-tab>
+</mat-tab-group>

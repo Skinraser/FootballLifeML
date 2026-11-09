@@ -1,0 +1,58 @@
+{
+  "country": 32,
+  "name": "Singapore",
+  "researched": "2026-10-27",
+  "notes": [
+    "Singapore Premier League 2026/27: 8 clubs. Size decision: 9 clubs in 2023 and 2024/25 (including Brunei's DPMM), 8 in 2025/26 and 2026/27 after DPMM returned to Malaysia; the SPL is a closed league with no promotion, so its size is set by the FAS's club admissions and 8 is the current agreed format. No fill-in.",
+    "FC Jurong is the renamed Albirex Niigata (Singapore) (database name kept). The database already holds exactly this line-up; nothing leaves, nothing is missing.",
+    "Every club has 39 or more players in the database, so no squad top-ups."
+  ],
+  "leagues": [
+    {
+      "league": "Singaporean Premier League",
+      "level": 1,
+      "real_clubs": 8,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Singapore_Premier_League",
+        "https://soccer365.ru/competitions/700/"
+      ],
+      "line_up": [
+        {
+          "club": "Albirex Niigata (Singapore) FC",
+          "db_id": 9161
+        },
+        {
+          "club": "Balestier Khalsa FC",
+          "db_id": 10172
+        },
+        {
+          "club": "Geylang International FC",
+          "db_id": 10018
+        },
+        {
+          "club": "Hougang United FC",
+          "db_id": 9874
+        },
+        {
+          "club": "Lion City Sailors FC",
+          "db_id": 9154
+        },
+        {
+          "club": "Tampines Rovers FC",
+          "db_id": 9106
+        },
+        {
+          "club": "Tanjong Pagar United FC",
+          "db_id": 9252
+        },
+        {
+          "club": "Young Lions",
+          "db_id": 10173
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

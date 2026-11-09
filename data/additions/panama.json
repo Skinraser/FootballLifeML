@@ -1,0 +1,75 @@
+{
+  "country": 128,
+  "name": "Panama",
+  "researched": "2026-10-27",
+  "notes": [
+    "LPF 2026: 12 clubs (Conferencia Este: Plaza Amador, Árabe Unido, UMECIT, Tauro, Sporting San Miguelito, Alianza; Oeste: San Francisco, Veraguas United, Independiente, Universitario, Herrera, Unión Coclé). Usual size 12 (the LPF has had 12 clubs in its recent seasons; Atlético Nacional only took part in the 2025 Clausura as a guest). The line-up equals the database's: Unión Coclé promoted (Liga Prom 2025 super-final winner over Atlético Nacional), so no changes.",
+    "All 12 clubs have 22 or more players in the database, so no squad top-ups. The database has no second level for Panama, so the earlier research on the Liga Prom is dropped."
+  ],
+  "leagues": [
+    {
+      "league": "Liga Panameña de Futbol",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_(Panam%C3%A1)",
+        "https://www.laestrella.com.pa/deportes/union-cocle-super-campeon-de-la-liga-prom-y-asciende-a-la-lpf-DL17940829",
+        "https://www.prensa.com/deportes/union-cocle-asciende-a-la-lpf-tras-vencer-al-atletico-nacional/"
+      ],
+      "line_up": [
+        {
+          "club": "ACS Deportiva Alianza FC",
+          "db_id": 10647
+        },
+        {
+          "club": "CA Independiente",
+          "db_id": 10773
+        },
+        {
+          "club": "CD Plaza Amador",
+          "db_id": 10649
+        },
+        {
+          "club": "CD Árabe Unido",
+          "db_id": 10650
+        },
+        {
+          "club": "Club Deportivo Universitario",
+          "db_id": 10800
+        },
+        {
+          "club": "Herrera Fútbol Club",
+          "db_id": 10792
+        },
+        {
+          "club": "San Francisco FC",
+          "db_id": 10652
+        },
+        {
+          "club": "Sporting San Miguelito",
+          "db_id": 10899
+        },
+        {
+          "club": "Tauro FC",
+          "db_id": 10653
+        },
+        {
+          "club": "UMECIT FC",
+          "db_id": 10436
+        },
+        {
+          "club": "Union Cocle Futbol Club",
+          "db_id": 10805,
+          "from": "Liga Prom (2025 champion, not in the database)"
+        },
+        {
+          "club": "Veraguas United",
+          "db_id": 10784
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    }
+  ]
+}

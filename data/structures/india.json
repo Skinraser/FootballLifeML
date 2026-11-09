@@ -1,0 +1,126 @@
+{
+  "country": 9,
+  "name": "India",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-10-30"
+      },
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "AIFF registration periods are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ind-1",
+      "name": "Indian National Division",
+      "source": [
+        "Indian National Division"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-30",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the data's single Indian league, 14 clubs, modelled as a double round-robin",
+        "the real pyramid relegates to a second tier (I-League 2) that isn't in the data, so nobody goes down",
+        "Indian top-flight relegation has been suspended in several recent seasons",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Durand Cup",
+      "reason": "its field is mostly armed-forces, state and invited foreign teams that aren't in the data"
+    }
+  ],
+  "cups": [
+    {
+      "id": "ind-sc",
+      "name": "Super Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-04-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "ind-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the AIFF Super Cup is India's main knockout cup, played at the end of the season at a single venue; with 14 clubs the round of 16 carries 2 byes",
+        "in reality a qualifying round trims the field; not modelled",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ]
+}

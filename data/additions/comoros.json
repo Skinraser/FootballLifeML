@@ -1,0 +1,22 @@
+{
+ "country": 54,
+ "name": "Comoros",
+ "researched": "2026-10-26",
+ "notes": [
+  "The database has only the Ndzuani (Anjouan) island league. No current club list or squads for it could be found; GSA covers only the national final phase (2025/26 Championnat des Comores: Volcan Club, Djabal, US Zilimadjou, Angelus, Amical, Atomic Ngome, Elan Club, Étoile des Comores, Hantsindzi, FC Malé, FC Chouani, Fekandza) with 0-1 players for most clubs.",
+  "Nothing added."
+ ],
+ "leagues": [
+  {
+   "league": "Comorian Premier League - Ndzuani",
+   "level": 1,
+   "real_clubs": 5,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Comoros_Premier_League",
+    "https://globalsportsarchive.com/en/soccer/team/volcan-club/15542/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

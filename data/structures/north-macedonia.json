@@ -1,0 +1,217 @@
+{
+  "country": 221,
+  "name": "North Macedonia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-05"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mkd-1",
+      "name": "North Macedonian First League",
+      "source": [
+        "North Macedonian First League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "mkd-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs meeting three times (33 matchdays); the last season also used a split after 22 rounds, which isn't modelled",
+        "match dates are approximate",
+        "the 10th goes down; the 8th and 9th play two-legged ties against the Second League's 3rd and 2nd"
+      ]
+    },
+    {
+      "id": "mkd-2",
+      "name": "North Macedonian Second League",
+      "source": [
+        "North Macedonian Second League"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-15",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "mkd-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "mkd-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "final": "2027-06-02",
+          "against": {
+            "league": "mkd-1",
+            "place": 9
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "mkd-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-02",
+          "against": {
+            "league": "mkd-1",
+            "place": 8
+          }
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "relegation to the Third League is outside the data",
+        "match dates are approximate",
+        "the champion goes up; the 2nd and 3rd play two-legged ties against the First League's 9th and 8th"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "mkd-cup",
+      "name": "Macedonian Football Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-07"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-21",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-05-05"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "mkd-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "mkd-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Third League clubs, which aren't in the data; the 24 clubs of the top two levels enter at the first round and the early rounds have byes",
+        "round dates are approximate; quarter-finals and semi-finals are two-legged, the final one match"
+      ]
+    }
+  ]
+}

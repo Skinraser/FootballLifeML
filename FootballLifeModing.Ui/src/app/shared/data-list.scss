@@ -1,0 +1,135 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.head, .row {
+  display: grid;
+  gap: 12px;
+  padding: 0 12px;
+  align-items: center;
+}
+
+.head {
+  height: 32px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--faint);
+  border-bottom: 1px solid var(--line);
+}
+
+.viewport {
+  flex: 1;
+  min-height: 120px;
+  margin-top: 4px;
+}
+
+.row {
+  position: relative;
+  height: 38px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  transition: background .12s;
+
+  &:hover { background: var(--hover); }
+
+  &.selected {
+    background: linear-gradient(90deg, var(--accent-soft), rgba(52, 211, 153, .04));
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+  }
+}
+
+.row[data-mark] {
+  // a band at the left edge, the colour the legend gives that place
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--mark, transparent);
+  }
+
+  &[data-mark='1'] { --mark: #34d399; }
+  &[data-mark='2'] { --mark: #60a5fa; }
+  &[data-mark='3'] { --mark: #a78bfa; }
+  &[data-mark='4'] { --mark: #fbbf24; }
+  &[data-mark='5'] { --mark: #f472b6; }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  opacity: .75;
+
+  &[data-state='playing-today'] { background: var(--accent-soft, rgba(52, 211, 153, .14)); color: var(--accent); opacity: 1; }
+  &[data-state='underway'] { background: rgba(96, 165, 250, .14); color: #60a5fa; opacity: 1; }
+  &[data-state='not-started'] { opacity: .6; }
+  &[data-state='finished'] { opacity: .5; }
+}
+
+.row.flagged {
+  background: var(--danger-soft);
+  color: var(--danger);
+
+  .muted { color: var(--danger); opacity: .75; }
+  &:hover { background: rgba(248, 113, 113, .18); }
+
+  &.selected {
+    background: linear-gradient(90deg, rgba(248, 113, 113, .24), rgba(248, 113, 113, .06));
+    &::before { background: var(--danger); }
+  }
+}
+
+.tickbox {
+  margin-left: -10px;
+  --mat-checkbox-state-layer-size: 32px;
+}
+
+.cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// a cell with a crest keeps the picture and the text on one line
+.cell:has(fl-crest) {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.strong { font-weight: 600; }
+.muted { color: var(--muted); }
+.end { text-align: end; }
+.center { text-align: center; }
+.tick { color: var(--accent); font-weight: 700; }
+
+.empty {
+  color: var(--muted);
+  padding: 16px 12px;
+}

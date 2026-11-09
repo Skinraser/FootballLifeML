@@ -1,0 +1,55 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+/// <summary>A player as the game link exports him: his place in the squad order and his shirt.</summary>
+/// <param name="Role">xi, bench or reserve.</param>
+public sealed record MatchSquadPlayer(long PlayerId, string Name, string Position, int Shirt, string Role);
+
+public sealed record MatchSquad(long ClubId, string Club, string ShortName, IReadOnlyList<MatchSquadPlayer> Players);
+
+/// <summary>What FL26 needs for one of your matches: both squads in order, and the competition's rules.</summary>
+public sealed record MatchPlan(long FixtureId, MatchSquad Home, MatchSquad Away, int MatchMinutes, bool ExtraTime, bool Penalties);
+
+// What the game link (FootballLifeModing.GameLink) asks of the career.
+public sealed partial class CareerGame
+{
+    /// <summary>
+    /// Your next (or any unplayed) match's two squads as they'd play now: the XI first in
+    /// formation order (so the game's first eleven are the XI), the bench, then the rest by level.
+    /// Players who can't play go last.
+    /// </summary>
+    public MatchPlan MatchSquads(long fixtureId)
+    {
+        var c = Require();
+        var f = _conn.Rows<(long Home, long Away, long? Goals)>(
+            "SELECT home_club_id, away_club_id, home_goals FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
+        if (f.Home == 0) throw new KeyNotFoundException($"no fixture {fixtureId}");
+        var mine = AtWork(c);
+        if (f.Home != mine && f.Away != mine) throw new InvalidOperationException("only your own matches are played in FL26");
+        if (f.Goals != null) throw new InvalidOperationException("that match has been played");
+        // a league match is over at ninety minutes; a knockout tie that has to have a winner
+        // today is played to a finish, so the game is told to allow extra time and penalties
+        var rules = RulesFor(fixtureId);
+        return new MatchPlan(fixtureId, SquadFor(f.Home), SquadFor(f.Away), rules.Minutes, rules.ExtraTime, rules.Penalties);
+    }
+
+    MatchSquad SquadFor(long clubId)
+    {
+        var c = Require();
+        var squad = Squad(clubId, c.Date);
+        var side = SideOf(clubId, squad);
+        var xi = side.Lineup.Filled.ToList();
+        var used = xi.Select(x => x.Player.Id).Concat(side.Bench.Select(b => b.Id)).ToHashSet();
+        var rest = squad.Where(p => !used.Contains(p.Id)).OrderBy(p => p.Available ? 0 : 1).ThenByDescending(p => p.Level);
+        var ordered = xi.Select(x => (x.Player, Position: x.Slot.Position, Role: "xi"))
+            .Concat(side.Bench.Select(b => (Player: b, b.Position, Role: "bench")))
+            .Concat(rest.Select(p => (Player: p, p.Position, Role: "reserve")))
+            .Select((x, i) => new MatchSquadPlayer(x.Player.Id, x.Player.Name, Positions.Names[x.Position], i + 1, x.Role)).ToList();
+        var names = _conn.QuerySingle<(string Name, string? Short)>("SELECT name, short_name FROM club WHERE id = @clubId", new { clubId });
+        var shortName = string.IsNullOrWhiteSpace(names.Short) ? new string(names.Name.Where(char.IsLetter).Take(3).ToArray()) : names.Short!;
+        return new MatchSquad(clubId, names.Name, shortName.ToUpperInvariant(), ordered);
+    }
+}

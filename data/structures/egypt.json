@@ -1,0 +1,268 @@
+{
+  "country": 58,
+  "name": "Egypt",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-20"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "the 2026/27 Premier League kicked off on 21 August 2026",
+      "transfer window dates are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "egy-1",
+      "name": "Egyptian Premier Division",
+      "source": [
+        "Egyptian Premier Division"
+      ],
+      "level": 1,
+      "clubs": 20,
+      "rounds": 1,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship group",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation group",
+            "places": [
+              7,
+              20
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-06-20"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "egy-2",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "four clubs are due to go down in 2026/27 as the league shrinks to 19, against three coming up; trimmed to three down so the league keeps its size",
+        "tiebreaker order is approximate",
+        "match dates are approximate",
+        "2026/27 uses a split: a single round-robin, then a championship group of the top six and a relegation group of the other fourteen, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "egy-2",
+      "name": "Egyptian Second Division",
+      "source": [
+        "Egyptian Second Division"
+      ],
+      "level": 2,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play",
+        "draw_lots"
+      ],
+      "promotion": [
+        {
+          "to": "egy-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "egy-1",
+          "places": [
+            3,
+            6
+          ],
+          "format": "semis1-final1",
+          "final": "2027-06-18"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the second tier really runs in regional groups (Second Division A); the data has one league of 20, so it is modelled as a single table",
+        "two go up directly and a third place is decided by a play-off among the clubs behind them",
+        "relegation to Second Division B is outside the data",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "egy-cup",
+      "name": "Egypt Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-11-15",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2026-12-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "egy-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "egy-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup also takes Second Division B and amateur clubs, which aren't in the data; the 40 clubs of the two leagues enter at the first round and the early rounds have byes",
+        "round dates are approximate; the cup is often finished after the league"
+      ]
+    },
+    {
+      "id": "egy-sc",
+      "name": "Egyptian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-11-05",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "egy-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "egy-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "egy-1",
+        "place": 2
+      },
+      "verify": [
+        "the league champion against the Egypt Cup winner; the match is often played abroad and the date moves every year"
+      ]
+    }
+  ]
+}

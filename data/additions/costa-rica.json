@@ -1,0 +1,607 @@
+{
+  "country": 112,
+  "name": "Costa Rica",
+  "researched": "2026-10-27",
+  "notes": [
+    "Primera División 2026-27 (Apertura 2026, started late July 2026): 10 clubs. Usual size: the league had 12 clubs traditionally (up to 2024-25); 2025-26 was played with 10 after Guanacasteca and Santos de Guápiles lost their licences, and the UNAFUT assembly officially decided to keep 10 clubs for 2026-27 (Apertura 2026/Clausura 2027), with 12 only being considered for 2027-28. So real_clubs = 10.",
+    "Primera line-up equals the database's: Inter San Carlos promoted (Liga de Ascenso champion), Guadalupe relegated (last in the 2025-26 aggregate table), Escorpiones de Belén took the place of Municipal Liberia (licence denied). AD San Carlos started with its licence suspended over a CCSS debt (its first match was forfeited) but remained a club of the league.",
+    "Liga de Ascenso 2026-27: usual size 16 (16 clubs applied for licences; relegation is from 16th of the 16-club aggregate table). It started on 31 July 2026 with 15 (Group A 7: Palmares, Grecia, Jicaral, Quepos, Rosario, Sarchí, Santa Cruz; Group B 8: Aserrí, Pococí, Carmelita, Guadalupe, Moravia, Pitbull, Santa Ana, Uruguay) because Municipal Liberia, relegated from the Primera after losing its licence, was then denied the Ascenso licence too. The database has the Ascenso as one league, so both groups are in it.",
+    "Fill-in for the vacant 16th place: the level below (Linafa) has no single final table; its 2025-26 champion AD Rosario (Naranjo) was promoted, so the place goes to the 2025-26 Linafa Clausura final runner-up Municipal Coto Brus (lost 0-0, 1-3 to Rosario). This is a rule-based fill-in; Coto Brus does not really play in the Liga de Ascenso.",
+    "Leaving the Liga de Ascenso: Deportivo Upala FC (relegated to Linafa, replaced by the Linafa champion) and Municipal Liberia (licence denied). Neither level is in the database.",
+    "Santa Cruz PFA is the club playing as Santa Cruz (Breakers) / PFA Antioquia; Pitbulls FC is Pitbulls de Santa Bárbara (licensed as A.D. Barva) - both assumed to be the same entities as the database's clubs.",
+    "Thin squads (no squad list found anywhere: no Wikipedia squad, the Liga de Ascenso has no reachable registration list, Soccerway/Flashscore squad pages are not readable): AD Rosario has only 6 players (Linafa final and semi-final scorers, June 2026), Municipal Coto Brus only 1 (its scorer in the Linafa final). Approximate values: birth years of Keyrrom Arauz, Rubén Silva, Luis Zúñiga, Aimar Camacho and Joshua Morales are guesses from a typical squad year; all positions of these new players are the CMF placeholder. Luis Alfredo Rodriguez (1993-02-06) and Keylor Ramírez (2000-01-09) use the birth dates of the free agents of those names in the database, assumed to be the same players.",
+    "Squad top-ups not done: Pitbulls FC (12 players) and Santa Cruz PFA (15) - no sourced current squad found.",
+    "2026-10-27: at the user's request, 42 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Primera División de Costa Rica",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Liga_FPD",
+        "https://observador.cr/nueva-temporada-del-futbol-de-costa-rica-seguira-con-10-equipos-estas-son-las-fechas-del-torneo-despues-del-mundial/",
+        "https://observador.cr/goleada-morada-y-triunfo-en-la-mesa-marcaron-el-arranque-del-apertura-2026/",
+        "https://www.teletica.com/liga-de-ascenso/inter-san-carlos-lo-consigue-y-es-el-nuevo-inquilino-de-la-primera-division_409330",
+        "https://www.diarioextra.com/noticia/oficial-ya-se-tomo-una-decision-con-respecto-al-futuro-de-liberia/"
+      ],
+      "line_up": [
+        {
+          "club": "AD San Carlos",
+          "db_id": 10710
+        },
+        {
+          "club": "ADM Pérez Zeledón",
+          "db_id": 10709
+        },
+        {
+          "club": "Alajuelense",
+          "db_id": 10356
+        },
+        {
+          "club": "CS Cartaginés",
+          "db_id": 10332
+        },
+        {
+          "club": "CS Herediano",
+          "db_id": 10351
+        },
+        {
+          "club": "Club Deportivo Saprissa",
+          "db_id": 10333
+        },
+        {
+          "club": "Escorpiones de Belén FC",
+          "db_id": 10429,
+          "from": "Liga de Ascenso de Costa Rica (took Municipal Liberia's place, licence denied)"
+        },
+        {
+          "club": "Inter de San Carlos",
+          "db_id": 10523,
+          "from": "Liga de Ascenso de Costa Rica (champion 2025-26)"
+        },
+        {
+          "club": "Puntarenas FC",
+          "db_id": 10765
+        },
+        {
+          "club": "Sporting FC (CRC)",
+          "db_id": 10790
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Liga de Ascenso de Costa Rica",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://crhoy.com/deportes/liga-de-ascenso-inicia-su-camino-estos-son-todos-los-detalles/",
+        "https://crhoy.com/deportes/14-de-los-16-equipos-obtuvieron-aval-para-disputar-la-liga-de-ascenso/",
+        "https://www.calciomercato.com/squadra/rosario/partite/CVs1ykm6uNsYsoV59C36z",
+        "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
+      ],
+      "line_up": [
+        {
+          "club": "AD Aserri",
+          "db_id": 10771
+        },
+        {
+          "club": "AD COFUTPA Palmares",
+          "db_id": 10789
+        },
+        {
+          "club": "AD Cariari Pococi",
+          "db_id": 10770
+        },
+        {
+          "club": "AD Carmelita",
+          "db_id": 10707
+        },
+        {
+          "club": "AD Sarchí",
+          "db_id": 10465
+        },
+        {
+          "club": "CS Uruguay",
+          "db_id": 10767
+        },
+        {
+          "club": "Guadalupe FC",
+          "db_id": 10768,
+          "from": "Primera División de Costa Rica (relegated 2025-26)"
+        },
+        {
+          "club": "Jicaral - Sercoba",
+          "db_id": 10788
+        },
+        {
+          "club": "Moravia",
+          "db_id": 10799
+        },
+        {
+          "club": "Municipal Grecia",
+          "db_id": 10766
+        },
+        {
+          "club": "Municipal Santa Ana",
+          "db_id": 10796
+        },
+        {
+          "club": "Pitbulls FC",
+          "db_id": 10581
+        },
+        {
+          "club": "Quepos Cambute FC",
+          "db_id": 10463
+        },
+        {
+          "club": "Santa Cruz PFA",
+          "db_id": 10496
+        },
+        {
+          "club": "AD Rosario",
+          "db_id": null,
+          "from": "Linafa (third level, not in the database): 2025-26 champion"
+        },
+        {
+          "club": "Municipal Coto Brus",
+          "db_id": null,
+          "from": "Linafa (third level, not in the database): fill-in for Municipal Liberia, 2025-26 runner-up"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Deportivo Upala FC",
+          "db_id": 10524,
+          "to_league": null,
+          "why": "relegated to Linafa (16th of the 2025-26 aggregate table; not in the database)"
+        },
+        {
+          "club": "Municipal Liberia",
+          "db_id": 10712,
+          "to_league": null,
+          "why": "relegated from the Primera after losing its licence, then denied the Liga de Ascenso licence for 2026-27"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "AD Rosario",
+          "short_name": "Rosario",
+          "sources": [
+            "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/",
+            "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+          ],
+          "players": [
+            {
+              "name": "Keyrrom Arauz",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
+              ]
+            },
+            {
+              "name": "Luis Alfredo Rodriguez",
+              "birth_date": "1993-02-06",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
+              ]
+            },
+            {
+              "name": "Rubén Silva",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/",
+                "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+              ]
+            },
+            {
+              "name": "Luis Zúñiga",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+              ]
+            },
+            {
+              "name": "Keylor Ramírez",
+              "birth_date": "2000-01-09",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+              ]
+            },
+            {
+              "name": "Aimar Camacho",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+              ]
+            },
+            {
+              "name": "Isaac Valverde",
+              "birth_date": "1993",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Tejada",
+              "birth_date": "1995",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Victor Garita",
+              "birth_date": "1997",
+              "nationality": "Costa Rica",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Brayan Gutiérrez",
+              "birth_date": "1996",
+              "nationality": "Costa Rica",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jonathan Mora",
+              "birth_date": "2001",
+              "nationality": "Costa Rica",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Smith",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Patrick Segura",
+              "birth_date": "2006",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Joandrick Ruiz",
+              "birth_date": "1994",
+              "nationality": "Costa Rica",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Marvin Garita",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jordy Guzmán",
+              "birth_date": "2003",
+              "nationality": "Costa Rica",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Justin Quirós",
+              "birth_date": "2005",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Edwin Ramírez",
+              "birth_date": "2004",
+              "nationality": "Costa Rica",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luis Peraza",
+              "birth_date": "2006",
+              "nationality": "Costa Rica",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "José Solorzano",
+              "birth_date": "1993",
+              "nationality": "Costa Rica",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kevin Ochoa",
+              "birth_date": "1997",
+              "nationality": "Costa Rica",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Luigui Viquez",
+              "birth_date": "2003",
+              "nationality": "Costa Rica",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Municipal Coto Brus",
+          "short_name": "Coto Brus",
+          "sources": [
+            "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/",
+            "https://www.nacion.com/puro-deporte/exjugadores-de-saprissa-y-alajuelense-buscan-el/J3P2RI55YFG43BY77UJ3C2R6YI/story/"
+          ],
+          "players": [
+            {
+              "name": "Joshua Morales",
+              "birth_date": "2000",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "sources": [
+                "https://crhoy.com/deportes/rosario-logra-el-ascenso-y-jugara-en-segunda-division/"
+              ]
+            },
+            {
+              "name": "Marvin Myrie",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Wagner Gutiérrez",
+              "birth_date": "1996",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "William Durán",
+              "birth_date": "2003",
+              "nationality": "Costa Rica",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Eduardo Cerdas",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jose Prieto",
+              "birth_date": "2002",
+              "nationality": "Costa Rica",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Manfred Jimenez",
+              "birth_date": "1994",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Reiby Barrantes",
+              "birth_date": "1993",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Julio Juárez",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bryan Garita",
+              "birth_date": "1994",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Lopsang Reyes",
+              "birth_date": "2001",
+              "nationality": "Costa Rica",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mario Venegas",
+              "birth_date": "1996",
+              "nationality": "Costa Rica",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Dario Aguilar",
+              "birth_date": "1995",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Michael Farguarson",
+              "birth_date": "2001",
+              "nationality": "Costa Rica",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Owen López",
+              "birth_date": "1998",
+              "nationality": "Costa Rica",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jairo Azofeifa",
+              "birth_date": "1993",
+              "nationality": "Costa Rica",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jose López",
+              "birth_date": "1996",
+              "nationality": "Costa Rica",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Juan Sanabria",
+              "birth_date": "2003",
+              "nationality": "Costa Rica",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Jean Viales",
+              "birth_date": "2006",
+              "nationality": "Costa Rica",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sebastían Rodríguez",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Steven Vega",
+              "birth_date": "1996",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Rodolfo Johnson",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Pitbulls FC",
+          "sources": [],
+          "players": [
+            {
+              "name": "Jake Montenegro",
+              "birth_date": "2001",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osvaldo Viquez",
+              "birth_date": "1995",
+              "nationality": "Costa Rica",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "David Drummond",
+              "birth_date": "1998",
+              "nationality": "Costa Rica",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "John Enríquez",
+              "birth_date": "2000",
+              "nationality": "Costa Rica",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "club": "Santa Cruz PFA",
+          "sources": [],
+          "players": [
+            {
+              "name": "Pedro Moraga",
+              "birth_date": "1999",
+              "nationality": "Costa Rica",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

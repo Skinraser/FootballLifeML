@@ -1,0 +1,3815 @@
+{
+ "country": 239,
+ "name": "Ukraine",
+ "researched": "2026-10-26",
+ "notes": [
+  "Levels 1-3 of 2026/27: Premier League (16), First League (16), Second League (Group A 9, Group B 9).",
+  "Premier League: all 16 clubs present; FC Kharkiv is the database's \"Metalist 1925 Kharkiv\" (renamed 15 June 2026). First League: all 16 present.",
+  "Second League: database has only Podillia Khmelnytskyi and Rukh Lviv in Group A and SC Metalurh Zaporizhzhia in Group B; the other 15 clubs are added with their current PFL registration lists (pfl.ua). PFL gives broad roles only (goalkeeper/defender/midfielder/forward), mapped to GK/CB/CMF/CF; names transliterated from Ukrainian (national system); foreign players' Latin spellings for a few Africans/Brazilians are best guesses from the Ukrainian spelling.",
+  "Vorskla Poltava (database: \"Ukrainian Amateur League - Group 2\", 14 players) lost its professional licence and is out of scope (level 4+); not extended.",
+  "Squad lists include all players registered for the season (Sambir-Nyva-2, Oleksandriia-2 and Poltava-2 are reserve teams with 33-34 registered players)."
+ ],
+ "leagues": [
+  {
+   "league": "Ukrainian Premier League",
+   "level": 1,
+   "real_clubs": 16,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Premier_League"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Ukrainian First League",
+   "level": 2,
+   "real_clubs": 16,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_First_League",
+    "https://pfl.ua/team"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Ukrainian Second League - Group A",
+   "level": 3,
+   "real_clubs": 9,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League",
+    "https://pfl.ua/team"
+   ],
+   "missing_clubs": [
+    {
+     "name": "FC Bratslav Vinnytsia",
+     "short_name": "Bratslav",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Bratslav_Vinnytsia",
+      "https://pfl.ua/team/view/1592",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Nikita Bahinskyi",
+       "birth_date": "2006-02-22",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Oleksii Bandurin",
+       "birth_date": "1998-03-25",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Andrii Bohoslavskyi",
+       "birth_date": "1998-12-22",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Valerii Voskonian",
+       "birth_date": "1994-04-06",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Valentyn Koreshkov",
+       "birth_date": "1999-02-17",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Maksym Kulish",
+       "birth_date": "1999-01-31",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Yurii Maksymenko",
+       "birth_date": "1981-12-19",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Illia Moskovchenko",
+       "birth_date": "2007-04-10",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Oleksandr Nasonov",
+       "birth_date": "1992-04-28",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Vladyslav Nekhtii",
+       "birth_date": "1991-12-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Michael Obamina",
+       "birth_date": "2003-04-11",
+       "nationality": "Nigeria",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Valentyn Ovcharuk",
+       "birth_date": "2003-02-01",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Oleksandr Piatov",
+       "birth_date": "1996-07-28",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Ruslan Palamar",
+       "birth_date": "1993-08-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Vadym Panasiuk",
+       "birth_date": "2005-08-10",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Orest Panchyshyn",
+       "birth_date": "2000-06-10",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Andrii Petryk",
+       "birth_date": "2002-07-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Vladyslav Solovei",
+       "birth_date": "2002-03-10",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Maksym Strads",
+       "birth_date": "2002-07-19",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Pavlo Fedosov",
+       "birth_date": "1996-08-14",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Volodymyr Shvets",
+       "birth_date": "2004-04-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Vladyslav Shkolnyi",
+       "birth_date": "2002-03-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Taras Shtokal",
+       "birth_date": "2006-01-29",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      },
+      {
+       "name": "Dmytro Yashchenko",
+       "birth_date": "2004-08-19",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1592"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Dinaz Vyshhorod",
+     "short_name": "Dinaz",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Dinaz_Vyshhorod",
+      "https://pfl.ua/team/view/907",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Ivan Bykhovchenko",
+       "birth_date": "2008-03-20",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Mykyta Boiev",
+       "birth_date": "2007-08-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Nikita Honcharov",
+       "birth_date": "2008-08-26",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Andrii Hurin",
+       "birth_date": "2008-02-23",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Nikita Dorosh",
+       "birth_date": "2007-04-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Oleksandr Zaitsev",
+       "birth_date": "2006-11-12",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Daniil Zbrytskyi",
+       "birth_date": "2007-12-31",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Yevhen Zeva",
+       "birth_date": "2007-11-12",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Oleksandr Kantur",
+       "birth_date": "2007-01-28",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Oleksandr Kozintsev",
+       "birth_date": "2006-08-12",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Volodymyr Kononenko",
+       "birth_date": "2007-02-07",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Mykhail Latuta",
+       "birth_date": "2007-09-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Arsienii Matviienko",
+       "birth_date": "2007-11-14",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Denys Ostapchuk",
+       "birth_date": "2007-11-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Denys Palii",
+       "birth_date": "2006-07-20",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Vadym Penknyi",
+       "birth_date": "2008-10-25",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Daniil Pilhanchuk",
+       "birth_date": "2006-03-31",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Denys Politun",
+       "birth_date": "2009-08-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Dmytro Ponomarenko",
+       "birth_date": "2004-01-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Oleksandr Radchenko",
+       "birth_date": "2007-04-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Daniil Savin",
+       "birth_date": "2005-06-29",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Kyrylo Senko",
+       "birth_date": "2005-12-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Artem Sidelnikov",
+       "birth_date": "2008-02-22",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Andrii Soroka",
+       "birth_date": "2007-07-30",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Mykhailo Tovt",
+       "birth_date": "2008-08-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Vladyslav Shuliak",
+       "birth_date": "2007-10-07",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      },
+      {
+       "name": "Mykhailo Shust",
+       "birth_date": "2006-06-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/907"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Dnister Zalishchyky",
+     "short_name": "Dnister",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Dnister_Zalishchyky",
+      "https://pfl.ua/team/view/917",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Stanislav Batsman",
+       "birth_date": "2001-01-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Dmytro Bobyk",
+       "birth_date": "2000-09-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Yaroslav Vakhil",
+       "birth_date": "2008-05-03",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Ivan Diachynskyi",
+       "birth_date": "2004-06-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Illia Yershov",
+       "birth_date": "2004-01-24",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Serhii Zaiets",
+       "birth_date": "2001-10-03",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Yurii Zakharkiv",
+       "birth_date": "1996-03-21",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Ivan Kiriienko",
+       "birth_date": "2003-04-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Artem Kolesnyk",
+       "birth_date": "2008-01-10",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Vitalii Kuzniak",
+       "birth_date": "2004-07-15",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Mykola Landiak",
+       "birth_date": "2004-05-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Volodymyr Lukianchenko",
+       "birth_date": "2002-06-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Andrii Malashchuk",
+       "birth_date": "1999-02-15",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Mykyta Mykhailenko",
+       "birth_date": "2002-03-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Serhii Miserzhy",
+       "birth_date": "2000-04-13",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Vasyl Palahniuk",
+       "birth_date": "1991-03-07",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Bohdan Sahaidak",
+       "birth_date": "2004-11-04",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Vladyslav Smerechuk",
+       "birth_date": "2007-06-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Oleh Trakalo",
+       "birth_date": "1998-02-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Artem Umanets",
+       "birth_date": "2002-05-03",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Taras Chervonetskyi",
+       "birth_date": "1995-06-11",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      },
+      {
+       "name": "Andrii Shyshyhin",
+       "birth_date": "1994-12-13",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/917"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Nyva Vinnytsia",
+     "short_name": "Nyva V.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Nyva_Vinnytsia",
+      "https://pfl.ua/team/view/1175",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Oleksandr Balokin",
+       "birth_date": "2009-09-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Oleksandr Boriachuk",
+       "birth_date": "1991-04-25",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Anton Vlasenko",
+       "birth_date": "2003-05-31",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Dmytro Yevchev",
+       "birth_date": "2006-10-18",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Artur Zahorulko",
+       "birth_date": "1993-02-13",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Denys Zaichenko",
+       "birth_date": "2004-02-06",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Oleksandr Kalinin",
+       "birth_date": "2002-03-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Kostiantyn Kolchin",
+       "birth_date": "2005-11-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Dmytro Koshliak",
+       "birth_date": "2006-11-07",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Kyryl Kudyna",
+       "birth_date": "2008-07-15",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Yevhen Mezhenskyi",
+       "birth_date": "1999-01-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Oleksandr Melnyk",
+       "birth_date": "2006-05-05",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Ícaro Mendes Riela",
+       "birth_date": "2005-11-13",
+       "nationality": "Brazil",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Yevhenii Moroz",
+       "birth_date": "1994-05-08",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Mykyta Nemetskov",
+       "birth_date": "2006-09-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Artur Petlenko",
+       "birth_date": "2004-07-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Nikita Petruk",
+       "birth_date": "2003-06-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Vladyslav Pohorilyi",
+       "birth_date": "2003-09-03",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Ivan Ponomarenko",
+       "birth_date": "1998-05-10",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Nazar Popov",
+       "birth_date": "2006-01-18",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Ivan Riabyi",
+       "birth_date": "2006-04-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Dmytro Chyhur",
+       "birth_date": "2006-01-27",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      },
+      {
+       "name": "Yaroslav Yakymchuk",
+       "birth_date": "2006-09-15",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1175"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Skala 1911 Stryi",
+     "short_name": "Skala 1911",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Skala_Stryi_(1911)",
+      "https://pfl.ua/team/view/1556",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Vladyslav Babanin",
+       "birth_date": "2002-09-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Andrii Vasyltsiv",
+       "birth_date": "2009-11-11",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Andrii Vilkhovyi",
+       "birth_date": "2005-09-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Sviatoslav Vorobiak",
+       "birth_date": "2008-01-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Ihor Vorobiak",
+       "birth_date": "2005-06-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Vadym Vuikiv",
+       "birth_date": "2009-04-30",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Dmytro Holosenko",
+       "birth_date": "2008-12-16",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Ivan Zhumiha",
+       "birth_date": "2004-06-07",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Denys Zavhorodnii",
+       "birth_date": "1991-01-15",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Oleh Krynytskyi",
+       "birth_date": "2004-08-12",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Maksym Lekhiv",
+       "birth_date": "2006-04-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Maksym Matsiievskyi",
+       "birth_date": "2004-09-28",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Denys Obraziuk",
+       "birth_date": "2008-01-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Ivan Pastukh",
+       "birth_date": "1998-03-18",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Artem Petryk",
+       "birth_date": "2005-06-14",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Petro Pryhoda",
+       "birth_date": "2005-07-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Maksym Sivirukhin",
+       "birth_date": "2007-03-09",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Vitalii Slavetskyi",
+       "birth_date": "2001-01-01",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Oleksandr Fetko",
+       "birth_date": "2005-02-10",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Vladyslav Chernenko",
+       "birth_date": "2006-01-25",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      },
+      {
+       "name": "Prince Chibueze",
+       "birth_date": "2002-03-15",
+       "nationality": "Nigeria",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1556"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "SC Vilkhivtsi",
+     "short_name": "Vilkhivtsi",
+     "sources": [
+      "https://en.wikipedia.org/wiki/SC_Vilkhivtsi",
+      "https://pfl.ua/team/view/1566",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Mykhailo Abramov",
+       "birth_date": "2001-07-20",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Yehor Bazarov",
+       "birth_date": "2001-09-16",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Nazarii Bohomaz",
+       "birth_date": "2000-01-12",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Sviatoslav Botskiv",
+       "birth_date": "2004-10-25",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Ihor Vahin",
+       "birth_date": "1993-08-04",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Andrii Havryliuk",
+       "birth_date": "2002-12-12",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Oleksandr Hlahola",
+       "birth_date": "1997-07-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Volodymyr Hrachov",
+       "birth_date": "1997-12-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Dmytro Humeniak",
+       "birth_date": "2001-05-15",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Vasyl Debych",
+       "birth_date": "2005-03-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Vadym Dmytrochenko",
+       "birth_date": "1996-04-06",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Arsenii Zhylenko",
+       "birth_date": "2007-04-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Edvard Kobak",
+       "birth_date": "2002-04-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Dmytro Kosach",
+       "birth_date": "2005-03-12",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Andrii Kotsan",
+       "birth_date": "2007-09-02",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Rostyslav Kulykov",
+       "birth_date": "2008-07-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Bohdan Maksymenko",
+       "birth_date": "2005-09-01",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Dmytro Niemchaninov",
+       "birth_date": "1990-01-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Serhii Panasenko",
+       "birth_date": "1992-03-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Andrii Raliuchenko",
+       "birth_date": "1995-06-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Nazar Sapiha",
+       "birth_date": "2005-05-13",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Viacheslav Sobosloi",
+       "birth_date": "2008-06-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Ivan Stankovych",
+       "birth_date": "2002-02-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Maksym Tereshchenko",
+       "birth_date": "2005-06-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Myroslav Trofymiuk",
+       "birth_date": "2001-04-08",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Vladyslav Funduk",
+       "birth_date": "2004-04-24",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Illia Tsurkan",
+       "birth_date": "2002-04-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      },
+      {
+       "name": "Mykhailo Shestakov",
+       "birth_date": "1990-04-12",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1566"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Sambir-Nyva-2 Ternopil",
+     "short_name": "Sambir-Nyva-2",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Nyva-2_Ternopil",
+      "https://pfl.ua/team/view/1567",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Markiian Bakus",
+       "birth_date": "2006-01-20",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Bohdan Bidzinskyi",
+       "birth_date": "2005-04-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Yurii Boliuk",
+       "birth_date": "2006-01-13",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Artem Borys",
+       "birth_date": "2005-05-02",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Bohdan-Yulian Vyshynskyi",
+       "birth_date": "2005-02-27",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Haiduk",
+       "birth_date": "2005-03-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Andrii Demianchuk",
+       "birth_date": "2006-12-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Andrii Demydenko",
+       "birth_date": "2003-10-30",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Ostap Dobroshtan",
+       "birth_date": "2007-01-30",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Anton Dudik",
+       "birth_date": "2005-01-10",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Ivanov",
+       "birth_date": "2009-06-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Nazar Kasarda",
+       "birth_date": "2005-06-27",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Kostiantyn Kvas",
+       "birth_date": "2005-06-03",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Kramarchuk",
+       "birth_date": "2006-04-17",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Ivan-Marko Kurylyshyn",
+       "birth_date": "2007-06-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Andrii Lukach",
+       "birth_date": "2007-12-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Luchak",
+       "birth_date": "2009-02-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Ishkhan Matevosian",
+       "birth_date": "2006-04-24",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Illia Matiichak",
+       "birth_date": "2008-03-06",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Volodymyr Matusevych",
+       "birth_date": "2002-07-20",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Vladyslav Mendruk",
+       "birth_date": "2006-01-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Yurii Mykhailiv",
+       "birth_date": "2005-01-31",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Vitalii Mykhailiv",
+       "birth_date": "2005-10-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Roman Mykhailiv",
+       "birth_date": "2003-01-30",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Ivan Moryliak",
+       "birth_date": "2007-10-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Dmytro Paruta",
+       "birth_date": "2008-06-18",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Ivan Paslavskyi",
+       "birth_date": "2009-07-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Pezhynskyi",
+       "birth_date": "2005-06-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Dmytro Pokas",
+       "birth_date": "2006-08-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Denys Rezepov",
+       "birth_date": "2002-02-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Vladyslav Romaniuk",
+       "birth_date": "2007-09-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym Uhryniuk",
+       "birth_date": "2006-02-27",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Volodymyr Sharun",
+       "birth_date": "2004-05-11",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      },
+      {
+       "name": "Maksym-Liubomyr Shuta",
+       "birth_date": "2005-02-19",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1567"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": []
+  },
+  {
+   "league": "Ukrainian Second League - Group B",
+   "level": 3,
+   "real_clubs": 9,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League",
+    "https://pfl.ua/team"
+   ],
+   "missing_clubs": [
+    {
+     "name": "FC Avanhard Lozova",
+     "short_name": "Avanhard",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Avanhard_Lozova",
+      "https://pfl.ua/team/view/765",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Maksym Bilous",
+       "birth_date": "2002-05-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Roman Borovyk",
+       "birth_date": "1996-08-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Yevhen Veprytskyi",
+       "birth_date": "2002-01-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Oleh Volovyk",
+       "birth_date": "2000-01-20",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Vladislav Halushka",
+       "birth_date": "1995-07-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Maksym Herasymov",
+       "birth_date": "2005-01-04",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Oleksandr Hladkyi",
+       "birth_date": "1987-08-24",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Yurii Hlushchuk",
+       "birth_date": "1995-01-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Kyrylo Hrebeniuk",
+       "birth_date": "2000-05-30",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Maksym Zhychykov",
+       "birth_date": "1992-11-07",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Oleksandr Mihunov",
+       "birth_date": "1994-04-13",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Mykyta Poliuliakh",
+       "birth_date": "1993-03-15",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Yevhen Selin",
+       "birth_date": "1988-05-09",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Daniil Smirnov",
+       "birth_date": "2004-05-05",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Yevhenii Sokolan",
+       "birth_date": "1991-10-18",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Eduard Sukhomlyn",
+       "birth_date": "1997-09-10",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Pavlo Cherevatenko",
+       "birth_date": "1993-03-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Oleksii Shvets",
+       "birth_date": "2001-04-12",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Serhii Shestakov",
+       "birth_date": "1990-04-12",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Bohdan Shmyhelskyi",
+       "birth_date": "1993-12-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      },
+      {
+       "name": "Valerii Yurchuk",
+       "birth_date": "1990-04-12",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/765"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Trostianets",
+     "short_name": "Trostianets",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Trostianets",
+      "https://pfl.ua/team/view/1539",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Artur Bobita",
+       "birth_date": "2003-05-10",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Andrii Bohdanov",
+       "birth_date": "1990-01-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Ruslan Buriak",
+       "birth_date": "1998-12-01",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Bohdan Vasetskyi",
+       "birth_date": "2001-05-29",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Vladyslav Vasylchenko",
+       "birth_date": "2004-09-18",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Nazar Velychko",
+       "birth_date": "2007-11-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Vadym Hordiichuk",
+       "birth_date": "2004-04-16",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Vitalii Koltsov",
+       "birth_date": "1994-03-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Dmytro Kostiuchenko",
+       "birth_date": "2004-01-12",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Valentyn Lastovka",
+       "birth_date": "2005-02-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Artem Matus",
+       "birth_date": "2003-06-12",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Yurii Myziuk",
+       "birth_date": "1999-02-17",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Andrii Mikhnenko",
+       "birth_date": "2006-09-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Artem Novopashyn",
+       "birth_date": "2009-12-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Kyrylo Popovych",
+       "birth_date": "2007-02-22",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Andrii Slipukhin",
+       "birth_date": "2000-10-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Oleksandr Taranenko",
+       "birth_date": "2005-05-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Vadym Taranushych",
+       "birth_date": "1998-02-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Maksym Chehlov",
+       "birth_date": "1999-08-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Oleh Chervontsev",
+       "birth_date": "1994-09-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Nnabuige Chukwuemeka",
+       "birth_date": "2002-01-13",
+       "nationality": "Nigeria",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Serhii Shapoval",
+       "birth_date": "1986-06-29",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      },
+      {
+       "name": "Oleksandr Shmyharov",
+       "birth_date": "2005-09-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1539"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Oleksandriia-2",
+     "short_name": "Oleksandriia-2",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Oleksandriya-2",
+      "https://pfl.ua/team/view/1565",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Davyd Bilyi",
+       "birth_date": "2006-07-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Anton Varshavskyi",
+       "birth_date": "2008-03-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Danyil Vlasiuk",
+       "birth_date": "2005-01-03",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Kuzma Vlasiuk",
+       "birth_date": "2008-10-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Hlieb Volvach",
+       "birth_date": "2009-04-14",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Danylo Harazha",
+       "birth_date": "2006-02-02",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Daniel Hasenu",
+       "birth_date": "2007-04-26",
+       "nationality": "Ghana",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Maksym Holubovskyi",
+       "birth_date": "2009-04-04",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Yevhenii Horbatov",
+       "birth_date": "2009-02-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Yefim Hordon",
+       "birth_date": "2008-05-30",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Oleksandr Hruzyn",
+       "birth_date": "2008-04-25",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Jonatan Da Silva",
+       "birth_date": "2005-02-22",
+       "nationality": "Brazil",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Kelvin Daik",
+       "birth_date": "2007-09-01",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Viktor Dolhyi",
+       "birth_date": "2004-01-02",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Danylo Zaiets",
+       "birth_date": "2007-06-22",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Maksym Kartashev",
+       "birth_date": "2008-08-06",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Dmytrii Kremchanin",
+       "birth_date": "2005-03-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Vladyslav Kulov",
+       "birth_date": "2009-06-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Andrii Kurlatov",
+       "birth_date": "2009-07-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Illia Liashko",
+       "birth_date": "2009-07-31",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Oleksandr Melnyk",
+       "birth_date": "2000-02-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Petro Nesterenko",
+       "birth_date": "2009-10-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Vladyslav Omelchenko",
+       "birth_date": "2007-12-22",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Arsenii Plaksa",
+       "birth_date": "2008-04-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Kiril Polishchuk",
+       "birth_date": "2009-04-06",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Ivan Polozhyi",
+       "birth_date": "2006-06-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Artur Rudyk",
+       "birth_date": "2007-11-09",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Mykyta Stovba",
+       "birth_date": "2008-05-17",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Ali Khalilov",
+       "birth_date": "2007-01-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Danylo Khan",
+       "birth_date": "2006-02-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Denys Khmelovskyi",
+       "birth_date": "2006-02-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Artem Khovaniuk",
+       "birth_date": "2006-07-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Dmytro Chernysh",
+       "birth_date": "2004-08-10",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      },
+      {
+       "name": "Oleksii Yavdoshyn (Bets)",
+       "birth_date": "2007-07-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1565"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Atlet Kyiv",
+     "short_name": "Atlet",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Atlet_Kyiv",
+      "https://pfl.ua/team/view/1577",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Mykhailo Bilozerov",
+       "birth_date": "2006-10-18",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Nazar Harkusha",
+       "birth_date": "1996-05-18",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Danylo Hohol",
+       "birth_date": "2005-05-26",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Anton Hordeiev",
+       "birth_date": "2005-06-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Yevhenii Danylenko",
+       "birth_date": "2005-03-28",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Maksym Kavun",
+       "birth_date": "2003-09-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Mykhailo Kliatskyi",
+       "birth_date": "2004-02-25",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Rostyslav Kovalov",
+       "birth_date": "2005-08-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Maksym Komarenko",
+       "birth_date": "2003-07-17",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Maksym Kramarenko",
+       "birth_date": "2004-01-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Oleksandr Krytskyi",
+       "birth_date": "2002-04-15",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Kyrylo Kruzhaiev",
+       "birth_date": "2007-12-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Vladyslav Kulakevych",
+       "birth_date": "2001-08-30",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Vitalii Myts",
+       "birth_date": "2006-03-08",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Nikita Movchan",
+       "birth_date": "2002-05-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Ivan Murashenko",
+       "birth_date": "2006-06-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Nazar Ovramenko",
+       "birth_date": "2009-01-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Stanislav Oksenenko",
+       "birth_date": "2006-04-25",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Dmytro Panasiuk",
+       "birth_date": "2009-07-01",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Andrii Pysarevskyi",
+       "birth_date": "2009-10-28",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Nazar Presich",
+       "birth_date": "2003-09-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Anton Ryzhenko",
+       "birth_date": "2008-01-25",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Nazar Semerenko",
+       "birth_date": "2008-09-25",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Serhii Stepanov",
+       "birth_date": "2004-06-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Artem Strilets",
+       "birth_date": "2002-01-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Danyil Tyshchenko",
+       "birth_date": "2002-03-16",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Illia Khavro",
+       "birth_date": "2008-08-01",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Dmytro Khavro",
+       "birth_date": "2009-11-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Serhii Chenbai",
+       "birth_date": "1992-11-06",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Serhii Shyshkin",
+       "birth_date": "1999-10-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Illia Shpachenko",
+       "birth_date": "2005-11-02",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      },
+      {
+       "name": "Daniil Yushko",
+       "birth_date": "2005-01-08",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1577"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Rebel Kyiv",
+     "short_name": "Rebel",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Rebel_Kyiv",
+      "https://pfl.ua/team/view/1579",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Bohdan Andrukhiv",
+       "birth_date": "2004-02-22",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Maksym Babiichuk",
+       "birth_date": "1994-04-28",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Anton Bohdan",
+       "birth_date": "2003-03-11",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Denys Bredelov",
+       "birth_date": "2006-03-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Oleksii Bryzhenko",
+       "birth_date": "1998-07-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Hlib Harbar",
+       "birth_date": "2005-12-02",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Yurii Hezelo",
+       "birth_date": "2002-08-09",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Oleksii Hryshko",
+       "birth_date": "2009-03-24",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Yevhenii Debelko",
+       "birth_date": "2004-04-14",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Vadym Zhuravel",
+       "birth_date": "2002-05-03",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Denys Zelentsov",
+       "birth_date": "2008-09-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Yehor Kapustian",
+       "birth_date": "2004-01-30",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Semen Kliuchyk",
+       "birth_date": "1997-12-23",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Maksym Kudelin",
+       "birth_date": "2006-04-30",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Rostyslav Kulenko",
+       "birth_date": "2008-07-31",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Volodymyr Lazarets",
+       "birth_date": "2010-10-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Ivan Lazarets",
+       "birth_date": "2004-04-19",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Mykola Neskei",
+       "birth_date": "2001-12-18",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Danylo Panov",
+       "birth_date": "2003-09-03",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Illia Sosnytskyi",
+       "birth_date": "2007-01-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Viacheslav Stavnychyi",
+       "birth_date": "2003-07-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      },
+      {
+       "name": "Illia Yakovliev",
+       "birth_date": "2008-10-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1579"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "CFC Penuel Kryvyi Rih",
+     "short_name": "Penuel",
+     "sources": [
+      "https://en.wikipedia.org/wiki/CFC_Penuel_Kryvyi_Rih",
+      "https://pfl.ua/team/view/1580",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Nazar Bairuk",
+       "birth_date": "2004-07-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Akym Baranovskyi",
+       "birth_date": "2007-09-15",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Yaroslav Blahun",
+       "birth_date": "2009-02-17",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Denys Boiko",
+       "birth_date": "2006-06-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Bohdan Bokulev",
+       "birth_date": "2004-04-27",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Dmytro Bondarenko",
+       "birth_date": "2009-09-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Yehor Vereshchaka",
+       "birth_date": "2010-03-19",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Nazar Horovyi",
+       "birth_date": "2008-09-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Illia Kaplunov",
+       "birth_date": "2006-03-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Maksym Kapustin",
+       "birth_date": "2009-01-12",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Mykhailo Klepko",
+       "birth_date": "2006-02-06",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Oleksii Liashchenko",
+       "birth_date": "2006-03-30",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Denys Makala",
+       "birth_date": "1999-03-14",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Oleksandr Markevych",
+       "birth_date": "2003-08-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Serhii Matko",
+       "birth_date": "2002-01-28",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Ivan Matsiiuk",
+       "birth_date": "2004-12-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Maksymilian Mostovyi",
+       "birth_date": "2009-01-31",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Nikita Nefedov",
+       "birth_date": "2008-01-16",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Serhii Nosovskyi",
+       "birth_date": "2006-04-28",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Oleksandr Oriekhovskyi",
+       "birth_date": "2005-03-28",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Daniil Petrunich",
+       "birth_date": "2002-10-17",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Nazarii Pylypenko",
+       "birth_date": "2007-02-21",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Vladyslav Pylypenko",
+       "birth_date": "2003-03-27",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Rostyslav Poliukhovych",
+       "birth_date": "2006-02-07",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Bohdan Smetanka",
+       "birth_date": "2006-10-25",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Bohdan Tarasenko",
+       "birth_date": "2005-04-20",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Kyrylo Tymoshenko",
+       "birth_date": "2003-01-04",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Eduard Khachatrian",
+       "birth_date": "2008-11-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      },
+      {
+       "name": "Hlib Cherevatyi",
+       "birth_date": "2002-05-18",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1580"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "FC Carbon Cherkasy",
+     "short_name": "Carbon",
+     "sources": [
+      "https://en.wikipedia.org/wiki/FC_Carbon_Cherkasy",
+      "https://pfl.ua/team/view/1593",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Maksym Averianov",
+       "birth_date": "1997-07-22",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Artem Bilous",
+       "birth_date": "1995-12-18",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vadym Buhai",
+       "birth_date": "2005-03-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vitalii Vlasenko",
+       "birth_date": "2002-05-15",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vladyslav Harnaha",
+       "birth_date": "2000-02-25",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Matvii Hlushchenko",
+       "birth_date": "2003-09-29",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Serhii Diedov",
+       "birth_date": "1994-06-19",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Nazar Dudnyk",
+       "birth_date": "2008-08-05",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Matvii Zherebetskyi",
+       "birth_date": "2008-06-15",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Volodymyr Ivanets",
+       "birth_date": "2007-01-02",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Matvii Ilin",
+       "birth_date": "2008-04-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vladyslav Karashchuk",
+       "birth_date": "2009-06-01",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Illia Kozubenko",
+       "birth_date": "2004-02-22",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Pavlo Lazarenko",
+       "birth_date": "2003-07-10",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Rostyslav Lymarenko",
+       "birth_date": "2009-05-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Nikita Martseniuk",
+       "birth_date": "2004-01-24",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Danylo Matsiuta",
+       "birth_date": "1995-12-26",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Bohdan Myshenko",
+       "birth_date": "1994-12-29",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Mykhailo Mishchenko",
+       "birth_date": "2006-01-13",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Volodymyr Tanchyk",
+       "birth_date": "1991-10-17",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vadym Tenzhytskyi",
+       "birth_date": "1999-11-17",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Kyrylo Tkach",
+       "birth_date": "2004-08-15",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Serhii Cheberiak",
+       "birth_date": "2001-06-20",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Vadym Chornyi",
+       "birth_date": "1998-02-13",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Kostiantyn Shkolnyi",
+       "birth_date": "2002-03-06",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      },
+      {
+       "name": "Bohdan Shukhman",
+       "birth_date": "2000-04-08",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1593"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "SC Poltava-2",
+     "short_name": "Poltava-2",
+     "sources": [
+      "https://en.wikipedia.org/wiki/SC_Poltava-2",
+      "https://pfl.ua/team/view/1594",
+      "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ukrainian_Second_League"
+     ],
+     "players": [
+      {
+       "name": "Tymur Babych",
+       "birth_date": "2008-09-16",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Artem Bezprozvannyi",
+       "birth_date": "2008-04-09",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Ivan Bilan",
+       "birth_date": "2008-12-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Davyd Blahodarnyi",
+       "birth_date": "2006-07-27",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Yaroslav Burakov",
+       "birth_date": "2005-06-07",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleksandr Vivdych",
+       "birth_date": "2003-02-22",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Artem Haiduk",
+       "birth_date": "2008-03-26",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Daniil Yermolov",
+       "birth_date": "2000-12-03",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Illia Zhadan",
+       "birth_date": "2006-01-23",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Hlib Ziniar",
+       "birth_date": "2006-12-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Dmytro Ivanov",
+       "birth_date": "2008-04-06",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Kostiantyn Komarnytskyi",
+       "birth_date": "2007-09-14",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Vitalii Kravchenko",
+       "birth_date": "2009-10-13",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Nikita Krokhmal",
+       "birth_date": "2006-03-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleh Liubchenko",
+       "birth_date": "2007-04-02",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Daniil Medvediev",
+       "birth_date": "2007-01-17",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleh Novakovskyi",
+       "birth_date": "2008-04-12",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Zakhar Opryshko",
+       "birth_date": "2008-07-21",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleksandr Petrunyk",
+       "birth_date": "2006-09-25",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Vladyslav Piddubnyi",
+       "birth_date": "2007-06-03",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleksii Plys",
+       "birth_date": "2005-04-04",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Rostyslav Prokopenko",
+       "birth_date": "2006-06-02",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Andrii Pustovit",
+       "birth_date": "2008-03-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Andrii Savenkov",
+       "birth_date": "1996-12-12",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Maksym Starushko",
+       "birth_date": "2008-09-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Serhii Stoliazh",
+       "birth_date": "2008-06-11",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Oleh Surdov",
+       "birth_date": "2007-10-13",
+       "nationality": "Ukraine",
+       "position": "GK",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Serhii Tkachuk",
+       "birth_date": "2006-04-03",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Yurii Tlumak",
+       "birth_date": "2002-07-11",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Kyrylo Tokar",
+       "birth_date": "2008-07-16",
+       "nationality": "Ukraine",
+       "position": "CF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Yevhenii Troian",
+       "birth_date": "2008-12-10",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Yan Shevchenko",
+       "birth_date": "2006-06-23",
+       "nationality": "Ukraine",
+       "position": "CMF",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      },
+      {
+       "name": "Kyrylo Shtereveria",
+       "birth_date": "2008-09-18",
+       "nationality": "Ukraine",
+       "position": "CB",
+       "sources": [
+        "https://pfl.ua/team/view/1594"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": []
+  }
+ ]
+}

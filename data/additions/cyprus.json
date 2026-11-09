@@ -1,0 +1,1345 @@
+{
+  "country": 201,
+  "name": "Cyprus",
+  "researched": "2026-10-27",
+  "notes": [
+    "First Division 2026-27: 14 clubs, the usual size (14 since 2019-20). Line-up = the database's 14 clubs (promoted Nea Salamina, Karmiotissa, Omonia 29M; relegated Akritas Chlorakas, Ethnikos Achna, Enosis Paralimni; Krasava ENY Ypsonas = 'EN Ypsona', AEK Larnaca = 'AE Kition Larnakas'). No changes, every club has 28+ players.",
+    "Second Division 2026-27: 16 clubs, the usual size (16 since 2022-23). Line-up = the database's 16 clubs, confirmed by the CFA standings (competition 68156043) and Wikipedia. No changes.",
+    "Squad additions for the six Second Division clubs under 16 players (Ethnikos Achnas 8, Iraklis Gerolakkou 10, AE Pano Polemidion 12, Akritas Chlorakas 14, Chalkanoras Idaliou 15, Ermis Aradippou 15). Membership from the clubs' Wikipedia squads (as of 15 Sep 2026) and the CFA 2026/27 rosters; AE Pano Polemidion has no Wikipedia squad, so its additions come from the CFA roster only.",
+    "APPROXIMATE values: the CFA hides birth dates, and most of these players have no profile with one. Exact dates only for players with Wikipedia articles (carried over from the earlier research), Petru Costin (Soccerway) and players already in the database (Labros Genethliou, Andreas Theokli, Antonis Gaitanidis). Years derived from Soccerway's stated ages: Frixos Michailidis 2005, Marcelo Alves 2007, Lefteris Alambritis 1996, Vilmar Júnior 1995, Andreas Asimenos 2004, Leonidas Leonidou 2008. Nicolas Diguiny 1988 (from memory of the French player's career; not checked against a source). Theoklitos Polychroniou and Georgios Jokić Skafi 2005 (youth loanees). Every other added player has the placeholder year 2000 (typical year of these squads).",
+    "APPROXIMATE positions: Wikipedia gives only GK/DF/MF/FW (DF->CB, MF->CMF, FW->CF). The CFA-only players (all of AE Pano Polemidion except the GK Andreas Theokli, plus Odysseas Spyridis at Chalkanoras and Efthymios Efthymiou at Ermis) have CMF as a placeholder. AE Pano Polemidion's Zaid Asfar is set to Cyprus as a placeholder (nationality not published); Alexandre Llovet and Nicolas Diguiny are set to France from their names/careers (not confirmed).",
+    "Moves by name and birth date on import: Labros Genethliou (database at Akritas Chlorakas) to Ermis Aradippou; Andreas Theokli (database at Akritas) to AE Pano Polemidion; Antonis Gaitanidis (database at Greek club GAS Anagennisi Artas) to Iraklis Gerolakkou. Christos Charalambous on the AE Pano Polemidion CFA roster is left out (may be the same registration as Iraklis Gerolakkou's Christos Charalabous).",
+    "The earlier file's Cypriot Third Division entry is dropped: the database has no level-3 league for Cyprus."
+  ],
+  "leagues": [
+    {
+      "league": "Cypriot First Division",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026–27_Cypriot_First_Division",
+        "https://en.wikipedia.org/wiki/2025–26_Cypriot_Second_Division",
+        "https://www.cfa.com.cy/Gr/competitions/68124755"
+      ],
+      "line_up": [
+        {
+          "club": "AE Kition Larnakas",
+          "db_id": 4481
+        },
+        {
+          "club": "AE Limassol",
+          "db_id": 4482
+        },
+        {
+          "club": "ALS Omonoia 29 M",
+          "db_id": 2658
+        },
+        {
+          "club": "APOEL Nicosia",
+          "db_id": 218
+        },
+        {
+          "club": "Anorthosis Famagusta",
+          "db_id": 4483
+        },
+        {
+          "club": "Apollon Limassol",
+          "db_id": 4493
+        },
+        {
+          "club": "Aris Limassol",
+          "db_id": 4495
+        },
+        {
+          "club": "EN Ypsona",
+          "db_id": 3628
+        },
+        {
+          "club": "Karmiotissa",
+          "db_id": 3626
+        },
+        {
+          "club": "Nea Salamis Famagusta",
+          "db_id": 4508
+        },
+        {
+          "club": "Olympiakos Nicosia",
+          "db_id": 4511
+        },
+        {
+          "club": "Omonoia Aradippou",
+          "db_id": 4513
+        },
+        {
+          "club": "Omonoia Nicosia",
+          "db_id": 219
+        },
+        {
+          "club": "Pafos FC",
+          "db_id": 336
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Cypriot Second Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cypriot_Second_Division",
+        "https://www.cfa.com.cy/Gr/competitions/68156043"
+      ],
+      "line_up": [
+        {
+          "club": "AE Pano Polemidion",
+          "db_id": 7461
+        },
+        {
+          "club": "AO Agias Napas",
+          "db_id": 1026
+        },
+        {
+          "club": "APE Akrotiriou",
+          "db_id": 3629
+        },
+        {
+          "club": "ASI Lysis",
+          "db_id": 1025
+        },
+        {
+          "club": "Akritas Chlorakas",
+          "db_id": 1024
+        },
+        {
+          "club": "Anagennisi Deryneias",
+          "db_id": 7456
+        },
+        {
+          "club": "Chalkanoras Idaliou",
+          "db_id": 6153
+        },
+        {
+          "club": "Digenis Akritas Morfou",
+          "db_id": 971
+        },
+        {
+          "club": "Doxa THOI Katokopias",
+          "db_id": 970
+        },
+        {
+          "club": "EN Paralimniou",
+          "db_id": 4515
+        },
+        {
+          "club": "Ermis Aradippou",
+          "db_id": 7457
+        },
+        {
+          "club": "Ethnikos Achnas",
+          "db_id": 4503
+        },
+        {
+          "club": "Iraklis Gerolakkou",
+          "db_id": 1410
+        },
+        {
+          "club": "MEAP Pera Choriou Nisou",
+          "db_id": 6152
+        },
+        {
+          "club": "PAEE Keryneias",
+          "db_id": 1027
+        },
+        {
+          "club": "Spartakos Kitiou",
+          "db_id": 3625
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Ethnikos Achnas",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997",
+            "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+          ],
+          "players": [
+            {
+              "name": "Timotheos Pavlou",
+              "birth_date": "1994-09-08",
+              "nationality": "Cyprus",
+              "position": "RB",
+              "other_positions": [
+                "RWF"
+              ],
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://en.wikipedia.org/wiki/Timotheos_Pavlou"
+              ]
+            },
+            {
+              "name": "Vagner Gonçalves",
+              "birth_date": "1994-07-19",
+              "nationality": "Cape Verde",
+              "position": "CF",
+              "height": 169,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://en.wikipedia.org/wiki/Vagner_Gonçalves_(Cape_Verdean_footballer)"
+              ]
+            },
+            {
+              "name": "Giannis Bastianos",
+              "birth_date": "1998-04-29",
+              "nationality": "Greece",
+              "position": "RWF",
+              "other_positions": [
+                "LWF"
+              ],
+              "height": 173,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://en.wikipedia.org/wiki/Giannis_Bastianos"
+              ]
+            },
+            {
+              "name": "Andreas Neofytou",
+              "birth_date": "1998-07-07",
+              "nationality": "Cyprus",
+              "position": "DMF",
+              "other_positions": [
+                "CB"
+              ],
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://en.wikipedia.org/wiki/Andreas_Neofytou"
+              ]
+            },
+            {
+              "name": "Demetris Stylianides",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC"
+              ]
+            },
+            {
+              "name": "Giorgos Andreou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+              ]
+            },
+            {
+              "name": "Frixos Michailidis",
+              "birth_date": "2005",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+              ]
+            },
+            {
+              "name": "Marcelo Alves",
+              "birth_date": "2007",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997",
+                "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+              ]
+            },
+            {
+              "name": "Amir Ismaïl",
+              "birth_date": "2000",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Lefteris Alambritis",
+              "birth_date": "1996",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997",
+                "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+              ]
+            },
+            {
+              "name": "Anastasios Okkarides",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Konstantinos Koumpari",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Antonis Christaki",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC"
+              ]
+            },
+            {
+              "name": "Theodosis Siathas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Christos Pasiardis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Jordan Robinand",
+              "birth_date": "2000",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Giorgos Kousiappa",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Vilmar Júnior",
+              "birth_date": "1995",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997",
+                "https://us.soccerway.com/teams/cyprus/ethnikos-achna-fc/521"
+              ]
+            },
+            {
+              "name": "Aladje N'Djai",
+              "birth_date": "2000",
+              "nationality": "Guinea-Bissau",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997"
+              ]
+            },
+            {
+              "name": "Kristian Yordanov",
+              "birth_date": "2000",
+              "nationality": "Bulgaria",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC"
+              ]
+            },
+            {
+              "name": "Lefteris Chatzikonstanti",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC"
+              ]
+            },
+            {
+              "name": "Michalis Parlatas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Akritas Chlorakas",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126",
+            "https://us.soccerway.com/teams/cyprus/akritas-chloraka/7563/squad/"
+          ],
+          "players": [
+            {
+              "name": "Hamed Dramé",
+              "birth_date": "2001-06-13",
+              "nationality": "France",
+              "position": "CB",
+              "height": 193,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://en.wikipedia.org/wiki/Hamed_Dramé"
+              ]
+            },
+            {
+              "name": "Matheus Clemente",
+              "birth_date": "1998-06-10",
+              "nationality": "Portugal",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://en.wikipedia.org/wiki/Matheus_Clemente"
+              ]
+            },
+            {
+              "name": "Theocharis Pozatzidis",
+              "birth_date": "1999-02-18",
+              "nationality": "Greece",
+              "position": "CF",
+              "height": 193,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://en.wikipedia.org/wiki/Theocharis_Pozatzidis"
+              ]
+            },
+            {
+              "name": "Eric Appiah",
+              "birth_date": "2001-05-08",
+              "nationality": "Ghana",
+              "position": "CF",
+              "height": 174,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://en.wikipedia.org/wiki/Eric_Appiah"
+              ]
+            },
+            {
+              "name": "Kypros Christoforou",
+              "birth_date": "1993-04-24",
+              "nationality": "Cyprus",
+              "position": "RB",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://en.wikipedia.org/wiki/Kypros_Christoforou"
+              ]
+            },
+            {
+              "name": "Michael Dellios",
+              "birth_date": "2000",
+              "nationality": "Greece",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126"
+              ]
+            },
+            {
+              "name": "Andreas Asimenos",
+              "birth_date": "2004",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126",
+                "https://us.soccerway.com/teams/cyprus/akritas-chloraka/7563/squad/"
+              ]
+            },
+            {
+              "name": "Georgios Jokić Skafi",
+              "birth_date": "2005",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126"
+              ]
+            },
+            {
+              "name": "Vasilis Demosthenous",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126",
+                "https://us.soccerway.com/teams/cyprus/akritas-chloraka/7563/squad/"
+              ]
+            },
+            {
+              "name": "Pavlos Charidimou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126"
+              ]
+            },
+            {
+              "name": "Andreas Christou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126"
+              ]
+            },
+            {
+              "name": "Andreas Konstantinou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas"
+              ]
+            },
+            {
+              "name": "Leonidas Leonidou",
+              "birth_date": "2008",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://us.soccerway.com/teams/cyprus/akritas-chloraka/7563/squad/"
+              ]
+            },
+            {
+              "name": "Ellinas Sofroniou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41126"
+              ]
+            },
+            {
+              "name": "Beter Nashed",
+              "birth_date": "2000",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Akritas_Chlorakas"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Chalkanoras Idaliou",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+          ],
+          "players": [
+            {
+              "name": "Angelis Angeli",
+              "birth_date": "1989-05-31",
+              "nationality": "Cyprus",
+              "position": "RB",
+              "other_positions": [
+                "CB"
+              ],
+              "height": 189,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://en.wikipedia.org/wiki/Angelis_Angeli"
+              ]
+            },
+            {
+              "name": "Baron Kibamba",
+              "birth_date": "1998-03-23",
+              "nationality": "Congo",
+              "position": "CB",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://en.wikipedia.org/wiki/Baron_Kibamba"
+              ]
+            },
+            {
+              "name": "Christos Askotis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou"
+              ]
+            },
+            {
+              "name": "Prince Ofire",
+              "birth_date": "2000",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Louis Irodotou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Andreas Christoforou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Emilios Evagorou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Loukas Sakka",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Andreas Xynisteris",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Evripidis Pepis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Issa Konstantinidis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Georgios Pelaselas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou"
+              ]
+            },
+            {
+              "name": "Ernest Słupski",
+              "birth_date": "2000",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            },
+            {
+              "name": "Sokratis Christou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou"
+              ]
+            },
+            {
+              "name": "Elisseos Stylianou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou"
+              ]
+            },
+            {
+              "name": "Filippos Kokkinoftas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Chalkanoras_Idaliou"
+              ]
+            },
+            {
+              "name": "Odysseas Spyridis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41145"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Ermis Aradippou",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+          ],
+          "players": [
+            {
+              "name": "Nani Soares",
+              "birth_date": "1991-09-17",
+              "nationality": "Guinea-Bissau",
+              "position": "CB",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 188,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://en.wikipedia.org/wiki/Nani_Soares"
+              ]
+            },
+            {
+              "name": "Nikolas Mattheou",
+              "birth_date": "1998-05-07",
+              "nationality": "Cyprus",
+              "position": "RWF",
+              "other_positions": [
+                "LWF"
+              ],
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://en.wikipedia.org/wiki/Nikolas_Mattheou"
+              ]
+            },
+            {
+              "name": "Alexandros Antoniou",
+              "birth_date": "1999-09-03",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://en.wikipedia.org/wiki/Alexandros_Antoniou"
+              ]
+            },
+            {
+              "name": "Alexandros Karmiris",
+              "birth_date": "2000",
+              "nationality": "Greece",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Giorgos Kondylis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Stylianos Kallenos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Jakub Kieliszewski",
+              "birth_date": "2000",
+              "nationality": "Poland",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Konstantinos Michailidis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Michalis Chatziprodromou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC"
+              ]
+            },
+            {
+              "name": "Bryce Richards",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Ali Trawally",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Zacharias Panagiotou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Aristos Ttanos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC"
+              ]
+            },
+            {
+              "name": "Theoklitos Polychroniou",
+              "birth_date": "2005",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC"
+              ]
+            },
+            {
+              "name": "Sergios Chatzidimitriou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Konstantinos Kyzi",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC"
+              ]
+            },
+            {
+              "name": "Junior Djile",
+              "birth_date": "2000",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Badr Oulad Abdellah",
+              "birth_date": "2000",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Emmanuel Mendy",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Labros Genethliou",
+              "birth_date": "2004-09-28",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Andreas Kamaris",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            },
+            {
+              "name": "Savvas Stavrinou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ermis_Aradippou_FC"
+              ]
+            },
+            {
+              "name": "Efthymios Efthymiou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/41047"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Iraklis Gerolakkou",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+          ],
+          "players": [
+            {
+              "name": "Christos Charalabous",
+              "birth_date": "1981-10-03",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://en.wikipedia.org/wiki/Christos_Charalabous"
+              ]
+            },
+            {
+              "name": "Eva Wankewai",
+              "birth_date": "1996-12-25",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://en.wikipedia.org/wiki/Rooney_Eva_Wankewai"
+              ]
+            },
+            {
+              "name": "Antonis Gaitanidis",
+              "birth_date": "2000-03-18",
+              "nationality": "Greece",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Anatoliy Zubovskiy",
+              "birth_date": "2000",
+              "nationality": "Belarus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou"
+              ]
+            },
+            {
+              "name": "Andreas Schizas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Theodoros Papapanagiotou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Sotiris Kaiafas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Leonidas Varnava",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Christoforos Charalampous",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Savvas Papadopoulos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Michalis Chatzigeorgiou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Kyriakos Sotiriou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Nektarios Kattos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Konstantinos Menikou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Giorgos Sokratous",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Christos Savva",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Andreas Konstantinou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou"
+              ]
+            },
+            {
+              "name": "Ioannis Chatzigiannis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou"
+              ]
+            },
+            {
+              "name": "Ghillian Ilaria",
+              "birth_date": "2000",
+              "nationality": "Cape Verde",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            },
+            {
+              "name": "Victor Drenea",
+              "birth_date": "2000",
+              "nationality": "Romania",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou"
+              ]
+            },
+            {
+              "name": "Cristobal Di Ruggiero",
+              "birth_date": "2000",
+              "nationality": "Colombia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Iraklis_Gerolakkou",
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/40999"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "AE Pano Polemidion",
+          "sources": [
+            "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+          ],
+          "players": [
+            {
+              "name": "Xenios Pilavas",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Ioannis Polyviou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Petru Costin",
+              "birth_date": "1997-07-08",
+              "nationality": "Moldova",
+              "position": "CB",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399",
+                "https://gr.soccerway.com/player/costin-petru/63VUHLkE/"
+              ]
+            },
+            {
+              "name": "Zaid Asfar",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Michalis Konstantinidis",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Nicolas Diguiny",
+              "birth_date": "1988",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Konstantinos Michail",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Nikolas Chatzivarnava",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Rafail Georgiou",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Panagiotis Gordon Charalambous",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Stavros Kitos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Alexandre Llovet",
+              "birth_date": "2000",
+              "nationality": "France",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Stefanos Kittos",
+              "birth_date": "2000",
+              "nationality": "Cyprus",
+              "position": "CMF",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399"
+              ]
+            },
+            {
+              "name": "Andreas Theokli",
+              "birth_date": "2001-07-23",
+              "nationality": "Cyprus",
+              "position": "GK",
+              "sources": [
+                "https://www.cfa.com.cy/Gr/clubprofile/68156046/80399",
+                "https://us.soccerway.com/teams/cyprus/akritas-chloraka/7563/squad/"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

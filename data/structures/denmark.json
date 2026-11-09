@@ -1,0 +1,298 @@
+{
+  "country": 203,
+  "name": "Denmark",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "transfer windows follow the usual Danish dates and are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "den-1",
+      "name": "3F Superliga",
+      "source": [
+        "3F Superliga"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "den-2",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the bottom 2 of the relegation round go down to the 1st Division; no relegation play-off in the 2026/27 rules found",
+        "season runs 24 Jul 2026 - 30 May 2027 (Wikipedia); the other dates are approximate",
+        "22 regular rounds, then a 6-club championship round and a 6-club relegation round of 10 matches each, points carried over in full"
+      ]
+    },
+    {
+      "id": "den-2",
+      "name": "Betinia Liga",
+      "source": [
+        "Betinia Liga"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 2
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "den-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "den-3",
+          "places": [
+            11,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "1st Division (Betinia Liga): 12 clubs, top 2 promoted, bottom 2 relegated",
+        "all dates except the season's start and end are approximate",
+        "the same shape as the Superliga: 22 regular rounds, then two groups of six, points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    },
+    {
+      "id": "den-3",
+      "name": "CampoBet 2. Division",
+      "source": [
+        "CampoBet 2. Division"
+      ],
+      "level": 3,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-08",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "den-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the real 2. Division is bigger (two groups plus promotion and relegation rounds); the data has 12 clubs, modelled as one table",
+        "2 up to match the 1st Division's 2 relegated places",
+        "the Denmark Series below is not in the data, so this is the bottom of the pyramid and nobody goes down",
+        "all dates except the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "den-cup",
+      "name": "DBU Pokalen",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-25",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-07",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-14"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "den-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "den-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "den-3",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "fallback": null,
+      "verify": [
+        "the real cup starts with around 90 clubs from the Denmark Series and below; only the three leagues in the data (36 clubs) enter, so the first round is mostly byes",
+        "the final is traditionally played on Ascension Day at Parken, Copenhagen; round dates are approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

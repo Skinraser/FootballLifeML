@@ -1,0 +1,185 @@
+{
+  "country": 222,
+  "name": "Malta",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer window dates are the usual Maltese ones; not checked against the 2026/27 MFA circular"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mal-1",
+      "name": "Maltese Premier League",
+      "source": [
+        "Maltese Premier League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Relegation round",
+            "places": [
+              7,
+              12
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-21",
+        "last": "2027-05-15"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Challenge League (second tier) isn't in the data, so nobody is relegated",
+        "match days and cup round dates are approximate",
+        "the real Premier League has 16 clubs; the data has 12, which the file keeps, so the split's groups are of six rather than eight",
+        "the regular rounds, then a championship round and a relegation round with the points carried over in full",
+        "the number of meetings each group of the split plays is approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "mal-cup",
+      "name": "Maltese FA Trophy",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-11-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-01-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-17",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r16",
+          "league": "mal-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real FA Trophy also takes Challenge League and Amateur League clubs, which aren't in the data; the 12 Premier League clubs enter the round of 16, four of them with a bye",
+        "the final is at the National Stadium, Ta' Qali",
+        "match days and cup round dates are approximate"
+      ]
+    },
+    {
+      "id": "mal-sc",
+      "name": "Maltese Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Super Cup",
+          "date": "2026-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "mal-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "mal-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "mal-1",
+        "place": 2
+      },
+      "verify": [
+        "league champion against FA Trophy winner, played at the National Stadium before the season; date approximate"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Challenge League and Amateur League",
+      "reason": "not in the data"
+    }
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "country": 153,
+  "name": "Venezuela",
+  "researched": "2026-10-27",
+  "notes": [
+    "Venezuela plays a calendar-year season; the 2026 season as it started was used.",
+    "Liga FUTVE (level 1): 14 clubs, as in 2024, 2025 and 2026. 2026 line-up confirmed on soccer365.ru (competition 437, Apertura and Clausura tables) and the English Wikipedia season page. Changes against the database: Anzoátegui FC (in the top flight since 2025, when it replaced Angostura) and Trujillanos FC (2025 Liga FUTVE 2 champion) move up from the Second Division; Angostura FC leaves (denied a top-flight licence for 2025, played the 2025 Segunda and then left professional football; not in either 2026 league). Yaracuyanos (relegated after 2025) is already in the Second Division in the database. No withdrawals before the start.",
+    "Liga FUTVE 2 (level 2): 17 clubs in two groups (Centro Occidental 9, Centro Oriental 8), confirmed on soccer365.ru (competition 732), es.wikipedia and balonazos.com. Size decision: 2023, 2024 and 2025 each had 16 clubs; the league itself set the 2026 format with 17 (one club rests each round), so 17 is used as the officially agreed size for this season. No rule removes a club, so nothing was dropped; the user may prefer 16 here.",
+    "Second Division changes: in Atlético Ávila / Ávila FC (new club, Caracas, Estadio Brígido Iriarte) and Zamora FC B (Zamora FC's reserve side, took Titanes' place), both new to the database; Deportivo Lara, Atlético Barinas and Yaracuyanos are already in the database league. Out: Anzoátegui and Trujillanos (to the Premier Division), Fundación AIFI (not in Liga FUTVE 2 in 2025 or 2026) and Héroes de Falcón (stopped operating after 2025), both to no league. Titanes (2025 runner-up, gave its place to Zamora B) isn't in the database.",
+    "Reserve rule: Zamora FC B (level 2) is below Zamora FC (level 1); Academia Puerto Cabello B and Monagas SC B likewise. Zamora FC B should be linked to Zamora Fútbol Club [11985] as its team above when it is added (the additions format has no field for it).",
+    "Ávila FC squad: from the full match sheet of Ávila 0-2 Deportivo Miranda (March 2026, balonazos.com: 11 starters, 4 substitutes used, 7 unused) plus scorers from soccer365.ru and balonazos (Víctor Saya, José Bello, Diego Márquez). Ávila uses many players on loan from top-flight clubs; most were matched to database players by name and position, using the database's birth dates (Jean Carlos Polo and Brayan Matamoros confirmed by soccer365 birth dates, Pedro Fulco and Maike Villero by La Nación profiles). Importing them moves them from their database clubs (Caracas, Carabobo, La Guaira, Metropolitanos, UCV, Academia Puerto Cabello, Real Frontera, Deportivo Miranda).",
+    "Ávila approximate values: birth year 2005 (the squad's typical year) and CMF placeholder position for Yaniel Mejías, Diego Reina, Javier Roldán, Gabriele Di Nardo, Samuel Blanco, Diego Pichardo, Luis Ruiz, Alejandro Delgado, Yonaiker Linarez and Diego Márquez; 2004 for José Bello. José Bello and Diego Márquez have namesakes in the database (Barquisimeto 2004-03-03 and Real Frontera 2005-05-13) that may be the same players; identity unconfirmed, so approximate years were used. Edmundo Larez (Deportivo Miranda in the database, 2008) and Romer Revilla (Real Frontera, 2007) were matched to the database by their uncommon names; Gabriele Di Nardo's nationality is assumed Venezuelan.",
+    "Zamora FC B squad: only 12 players found (365Scores squad page, two also among soccer365 scorers); the squad warning is accepted because no fuller list exists online. Birth dates for Jean Exime, Gabriel Estasio and Julio Patiño come from database namesakes with the same positions; the other nine are approximate (2006, the reserve side's typical year), positions from 365Scores. Héctor Manrique has a database namesake at Caracas (2006-07-29) that wasn't confirmed as the same player, so an approximate year was used. Scorers listed only by initial on soccer365 (E. Rincón, J. Arenas, J. Barragán, J. Flores, R. Patiño) were not added; J. Flores and R. Patiño may be José Flores and Roberth Patiño of Zamora's first team in the database.",
+    "Level 3 (Liga FUTVE 3) is not in the database.",
+    "2026-10-27 review: the user chose the usual 16 for the Second Division, so the newest addition, Zamora FC B, is left out."
+  ],
+  "leagues": [
+    {
+      "league": "Venezuelan Premier Division",
+      "level": 1,
+      "real_clubs": 14,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026_Liga_FUTVE",
+        "https://en.wikipedia.org/wiki/2025_Liga_FUTVE",
+        "https://soccer365.ru/competitions/437/"
+      ],
+      "line_up": [
+        {
+          "club": "Academia Puerto Cabello",
+          "db_id": 12058
+        },
+        {
+          "club": "Carabobo",
+          "db_id": 11953
+        },
+        {
+          "club": "Caracas Fútbol Club",
+          "db_id": 11191
+        },
+        {
+          "club": "Deportivo La Guaira",
+          "db_id": 12053
+        },
+        {
+          "club": "Deportivo Rayo Zuliano",
+          "db_id": 11492
+        },
+        {
+          "club": "Deportivo Táchira F.C.",
+          "db_id": 11078
+        },
+        {
+          "club": "Estudiantes de Mérida",
+          "db_id": 11192
+        },
+        {
+          "club": "Metropolitanos",
+          "db_id": 11954
+        },
+        {
+          "club": "Monagas Sport Club",
+          "db_id": 11952
+        },
+        {
+          "club": "Portuguesa Fútbol Club",
+          "db_id": 11955
+        },
+        {
+          "club": "UCV",
+          "db_id": 12075
+        },
+        {
+          "club": "Zamora Fútbol Club",
+          "db_id": 11985
+        },
+        {
+          "club": "Anzoátegui Fútbol Club",
+          "db_id": 11677,
+          "from": "Venezuelan Second Division (in the top flight since 2025, replacing Angostura)"
+        },
+        {
+          "club": "Trujillanos Fútbol Club",
+          "db_id": 11956,
+          "from": "Venezuelan Second Division (2025 Liga FUTVE 2 champion)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Angostura Fútbol Club",
+          "db_id": 12917,
+          "to_league": null,
+          "why": "lost its top-flight licence for 2025 (Anzoátegui took its place); played the 2025 Segunda, then left professional football - in no 2026 league"
+        }
+      ],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Venezuelan Second Division",
+      "level": 2,
+      "real_clubs": 16,
+      "sources": [
+        "https://soccer365.ru/competitions/732/",
+        "https://es.wikipedia.org/wiki/Segunda_Divisi%C3%B3n_de_Venezuela_2026",
+        "https://www.balonazos.com/liga-futve-2-2026-calendario-nuevos-equipos-y-el-regreso-del-deportivo-lara/",
+        "https://ligafutve.org/"
+      ],
+      "line_up": [
+        {
+          "club": "A.C Club Deportivo Atletico Barinas",
+          "db_id": 12935
+        },
+        {
+          "club": "Academia Puerto Cabello B",
+          "db_id": 12804
+        },
+        {
+          "club": "Aragua Fútbol Club",
+          "db_id": 12838
+        },
+        {
+          "club": "Atlético El Vigía",
+          "db_id": 12875
+        },
+        {
+          "club": "Barquisimeto Sport Club",
+          "db_id": 12803
+        },
+        {
+          "club": "Bolívar Sports Club",
+          "db_id": 12564
+        },
+        {
+          "club": "Deportivo Lara",
+          "db_id": 12876
+        },
+        {
+          "club": "Deportivo Miranda",
+          "db_id": 12682
+        },
+        {
+          "club": "Dynamo Puerto",
+          "db_id": 12925
+        },
+        {
+          "club": "Marítimo La Guaira",
+          "db_id": 12681
+        },
+        {
+          "club": "Mineros de Guayana",
+          "db_id": 12127
+        },
+        {
+          "club": "Monagas Sport Club B",
+          "db_id": 12919
+        },
+        {
+          "club": "Real Frontera S.C.",
+          "db_id": 12920
+        },
+        {
+          "club": "Ureña Sport Club",
+          "db_id": 12918
+        },
+        {
+          "club": "Yaracuyanos F.C.",
+          "db_id": 12916,
+          "from": "Venezuelan Premier Division (relegated after 2025, already in this league in the database)"
+        },
+        {
+          "club": "Ávila FC",
+          "db_id": null,
+          "from": "new club (founded 2025)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Anzoátegui Fútbol Club",
+          "db_id": 11677,
+          "to_league": "Venezuelan Premier Division",
+          "why": "in the top flight since 2025"
+        },
+        {
+          "club": "Trujillanos Fútbol Club",
+          "db_id": 11956,
+          "to_league": "Venezuelan Premier Division",
+          "why": "promoted as 2025 Liga FUTVE 2 champion"
+        },
+        {
+          "club": "Fundación AIFI",
+          "db_id": 12924,
+          "to_league": null,
+          "why": "not in Liga FUTVE 2 in 2025 or 2026 (last in the 2024 Segunda)"
+        },
+        {
+          "club": "Héroes de Falcón",
+          "db_id": 12644,
+          "to_league": null,
+          "why": "stopped operating after the 2025 season"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Ávila FC",
+          "short_name": "Ávila",
+          "sources": [
+            "https://forovinotinto.com/equipos/perfil.php?id=aav",
+            "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+            "https://soccer365.ru/clubs/34555/",
+            "https://ligafutve.org/team/avila/"
+          ],
+          "players": [
+            {
+              "name": "Pedro Fulco",
+              "birth_date": "2005-01-26",
+              "nationality": "Venezuela",
+              "position": "GK",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://www.365scores.com/football/team/atletico-avila-fc-94038/squad"
+              ],
+              "height": 180
+            },
+            {
+              "name": "Piero Mollica",
+              "birth_date": "2005-03-01",
+              "nationality": "Venezuela",
+              "position": "CB",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 183
+            },
+            {
+              "name": "Denny Reina",
+              "birth_date": "2007-11-23",
+              "nationality": "Venezuela",
+              "position": "CB",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 186
+            },
+            {
+              "name": "Gabriel Molina",
+              "birth_date": "2005-08-06",
+              "nationality": "Venezuela",
+              "position": "LB",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://www.365scores.com/football/team/atletico-avila-fc-94038/squad"
+              ],
+              "height": 180
+            },
+            {
+              "name": "Maike Villero",
+              "birth_date": "2001-01-28",
+              "nationality": "Venezuela",
+              "position": "DMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://soccer365.ru/clubs/34555/",
+                "https://canchallena.lanacion.com.ar/jugador/maike-villero-cykl5dz1d2v4qc2pit2med27e/"
+              ],
+              "height": 181
+            },
+            {
+              "name": "Daniel Padilla",
+              "birth_date": "2005-06-26",
+              "nationality": "Venezuela",
+              "position": "DMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 170
+            },
+            {
+              "name": "Diego Ramunno",
+              "birth_date": "1998-12-04",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 181
+            },
+            {
+              "name": "Diego Reyes",
+              "birth_date": "2005-05-09",
+              "nationality": "Venezuela",
+              "position": "DMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://www.sofascore.com/football/team/atletico-avila-fc/1173345"
+              ],
+              "height": 177
+            },
+            {
+              "name": "Noel Alejandro Sanvicente",
+              "birth_date": "2004-06-10",
+              "nationality": "Venezuela",
+              "position": "CF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 183
+            },
+            {
+              "name": "Jean Carlos Polo",
+              "birth_date": "2005-07-18",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://soccer365.ru/players/2486926/"
+              ],
+              "height": 165
+            },
+            {
+              "name": "Yaniel Mejías",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://soccer365.ru/clubs/34555/"
+              ]
+            },
+            {
+              "name": "Edmundo Larez",
+              "birth_date": "2008-07-17",
+              "nationality": "Venezuela",
+              "position": "LWF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 176
+            },
+            {
+              "name": "Diego Reina",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Javier Roldán",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Gabriele Di Nardo",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Romer Revilla",
+              "birth_date": "2007-11-16",
+              "nationality": "Venezuela",
+              "position": "CF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://soccer365.ru/clubs/34555/"
+              ],
+              "height": 187
+            },
+            {
+              "name": "Samuel Blanco",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Willians Galeno",
+              "birth_date": "2004-01-20",
+              "nationality": "Venezuela",
+              "position": "CB",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ],
+              "height": 186
+            },
+            {
+              "name": "Diego Pichardo",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Luis Ruiz",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Alejandro Delgado",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Yonaiker Linarez",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/"
+              ]
+            },
+            {
+              "name": "Brayan Matamoros",
+              "birth_date": "2005-06-18",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/avila-fc-no-pudo-de-local-y-cayo-por-2-0-ante-el-dvo-miranda-en-el-estadio-olimpico/",
+                "https://soccer365.ru/players/2520009/",
+                "https://www.365scores.com/football/team/atletico-avila-fc-94038/squad"
+              ],
+              "height": 181
+            },
+            {
+              "name": "Víctor Saya",
+              "birth_date": "2007-01-10",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/34555/"
+              ],
+              "height": 165
+            },
+            {
+              "name": "José Bello",
+              "birth_date": "2004",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/bolivar-sc-vencio-por-3-2-al-avila-fc-en-el-estadio-brigido-iriarte-en-la-liga-futve-2/",
+                "https://soccer365.ru/clubs/34555/"
+              ]
+            },
+            {
+              "name": "Diego Márquez",
+              "birth_date": "2005",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://www.balonazos.com/bolivar-sc-vencio-por-3-2-al-avila-fc-en-el-estadio-brigido-iriarte-en-la-liga-futve-2/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

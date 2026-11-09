@@ -1,0 +1,897 @@
+{
+  "country": 210,
+  "name": "Germany",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-01"
+      }
+    ],
+    "verify": [
+      "summer window reported as 30 June / 1 July - 1 September 2026 (20:00), winter 1 January - 1 February 2027 (press reports, not the DFL text)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ger-1",
+      "name": "Bundesliga",
+      "source": [
+        "Bundesliga"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ger-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "16th plays the 2. Bundesliga's 3rd over two legs (27 and 31 May 2027), modelled on the 2. Bundesliga's play-off",
+        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played"
+      ]
+    },
+    {
+      "id": "ger-2",
+      "name": "2. Bundesliga",
+      "source": [
+        "Bundesliga 2"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ger-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ger-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "against": {
+            "league": "ger-1",
+            "place": 16
+          },
+          "final": "2027-05-31"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "ger-3",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "relegation play-off v Bundesliga 16th: 27 May (at the 2. Bundesliga club) and 31 May 2027; dates from Wikipedia",
+        "16th plays the 3. Liga's 3rd over two legs (28 May and 1 June 2027), modelled on the 3. Liga's play-off",
+        "last match day 23 May 2027 from Wikipedia",
+        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played"
+      ]
+    },
+    {
+      "id": "ger-3",
+      "name": "3. Liga",
+      "source": [
+        "3. Liga"
+      ],
+      "level": 3,
+      "clubs": 20,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ger-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ger-2",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "against": {
+            "league": "ger-2",
+            "place": 16
+          },
+          "final": "2027-06-01"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "ger-4",
+          "places": [
+            18,
+            20
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "APPROXIMATED: really 17th-20th go down directly (4) and 4 Regionalliga champions come up (Südwest, West, the rotating Nordost spot, plus the winner of the Nord v Bayern champions' two-legged play-off). The format can't make two lower leagues play each other, so here 18th-20th go down and 17th / 16th each play a two-legged play-off against the Regionalliga Nord / Bayern champions (modelled on those leagues). On average 4 clubs still change places.",
+        "reserve teams (Hoffenheim II, VfB Stuttgart II in 2026/27) can't be promoted or play in the 2. Bundesliga play-off; if a reserve team is relegated when its first team drops to the 3. Liga it is forced down: not modelled",
+        "relegation play-off v 2. Bundesliga 16th: 28 May and 1 June 2027 (Wikipedia)",
+        "last match day",
+        "tiebreakers: DFB/DFL order is points, goal difference, goals scored, head-to-head aggregate score, head-to-head away goals, away goals scored, then a play-off; 'aggregate score' is modelled as h2h_goal_difference (the catalog's Germany preset uses h2h_points), and the head-to-head steps only count once both matches are played"
+      ]
+    },
+    {
+      "id": "ger-4n",
+      "name": "Regionalliga Nord",
+      "source": [
+        "German Regional Division North"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-31",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ger-3",
+          "places": [
+            1,
+            1
+          ],
+          "format": "final2",
+          "against": {
+            "league": "ger-3",
+            "place": 17
+          },
+          "final": "2027-05-23"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "APPROXIMATED: in 2026/27 the Nord champion plays the Bayern champion over two legs for the 4th 3. Liga place; modelled as a two-legged play-off against the 3. Liga's 17th (see 3. Liga)",
+        "last match day not published in the sources read",
+        "reserve teams can't be promoted to the 3. Liga",
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-23, 1 round(s) a week apart after the last match on 2027-05-16"
+      ],
+      "region": "nord"
+    },
+    {
+      "id": "ger-4no",
+      "name": "Regionalliga Nordost",
+      "source": [
+        "German Regional Division Northeast"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ger-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Nordost champion has the rotating direct promotion place in 2026/27 (Wikipedia, Berliner Zeitung); not confirmed on dfb.de",
+        "last match day",
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+      ],
+      "region": "nordost"
+    },
+    {
+      "id": "ger-4w",
+      "name": "Regionalliga West",
+      "source": [
+        "German Regional Division West"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-31",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ger-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "season ends 23 May 2027 (Wikipedia); winter break extended past carnival",
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+      ],
+      "region": "west"
+    },
+    {
+      "id": "ger-4sw",
+      "name": "Regionalliga Südwest",
+      "source": [
+        "German Regional Division Southwest"
+      ],
+      "level": 4,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-07",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "ger-3",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "last match day",
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed"
+      ],
+      "region": "suedwest"
+    },
+    {
+      "id": "ger-4by",
+      "name": "Regionalliga Bayern",
+      "source": [
+        "German Regional Division Bavaria"
+      ],
+      "level": 4,
+      "clubs": 19,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-23",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_goal_difference",
+        "h2h_away_goals",
+        "away_goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "ger-3",
+          "places": [
+            1,
+            1
+          ],
+          "format": "final2",
+          "against": {
+            "league": "ger-3",
+            "place": 16
+          },
+          "final": "2027-05-29"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "APPROXIMATED: the Bayern champion plays the Nord champion over two legs for the 4th 3. Liga place; modelled as a two-legged play-off against the 3. Liga's 16th (see 3. Liga)",
+        "last match day",
+        "reserve teams can't be promoted and can't enter the DFB-Pokal",
+        "tiebreakers taken from the DFB rules for the 3. Liga; the regional association's own order not confirmed",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-05-29, 1 round(s) a week apart after the last match on 2027-05-22"
+      ],
+      "region": "bayern"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ger-4",
+      "level": 4,
+      "leagues": [
+        "ger-4n",
+        "ger-4no",
+        "ger-4w",
+        "ger-4sw",
+        "ger-4by"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": true,
+      "verify": []
+    }
+  ],
+  "excluded": [
+    {
+      "source": "German U19 Division Group A",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group B",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group C",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group D",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group E",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group F",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group G",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division Group H",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Middle Rhine",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Oberliga Baden-Württemberg",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Regional Div. Northeast",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Bavaria",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Lower Division",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Westphalia",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Regional Div. North",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Hessia",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Lower Rhine",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "German U19 Division 2 Regional Div. Southwest",
+      "reason": "U19 youth league (DFB-Nachwuchsliga / U19 regional leagues), not part of the senior pyramid"
+    },
+    {
+      "source": "Bremen-Liga",
+      "reason": "not in the data (one of the 14 Oberligas, feeds the Regionalliga Nord promotion round)"
+    },
+    {
+      "source": "Verbandspokale (21 regional association cups)",
+      "reason": "regional amateur cups, mostly for clubs below level 5 not in the data; their winners' DFB-Pokal places are approximated by Regionalliga clubs"
+    },
+    {
+      "source": "DFB-Pokal der Frauen / youth cups",
+      "reason": "not men's senior competitions"
+    }
+  ],
+  "cups": [
+    {
+      "id": "ger-pokal",
+      "name": "DFB-Pokal",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-10-27",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-12-01",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-02-02",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-29",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "ger-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ger-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "ger-3",
+          "selection": "highest",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "ger-4n",
+          "selection": "highest",
+          "count": 5
+        },
+        {
+          "round": "r1",
+          "league": "ger-4no",
+          "selection": "highest",
+          "count": 6
+        },
+        {
+          "round": "r1",
+          "league": "ger-4w",
+          "selection": "highest",
+          "count": 4
+        },
+        {
+          "round": "r1",
+          "league": "ger-4sw",
+          "selection": "highest",
+          "count": 7
+        },
+        {
+          "round": "r1",
+          "league": "ger-4by",
+          "selection": "highest",
+          "count": 2
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "APPROXIMATED: the real 64 are last season's 18 Bundesliga + 18 2. Bundesliga clubs, the 3. Liga's top 4, the 21 regional cup winners and 3 extra places (Bavaria, Lower Saxony, Westphalia). The regional cups aren't in the data, so their 24 places go to the best-placed Regionalliga clubs of each region by the associations it covers (Nord 5, Nordost 6, West 4, Südwest 7, Bayern 2); some real entrants are Oberliga or lower clubs",
+        "reserve teams can't enter, and 'highest' may pick one; 'all' of the Bundesliga / 2. Bundesliga and 'highest' of the 3. Liga use this season's leagues, not last season's",
+        "first round really spread over 21-24 August and 1-2 September 2026; quarter-finals over 2-3 and 9-10 February 2027; semi-finals 20-21 April 2027",
+        "draw: first round two pots, amateur / 3. Liga / bottom-four 2. Bundesliga clubs at home; later rounds a lower-league club hosts a professional one; the format only has 'home of the club drawn first'",
+        "final at the Olympiastadion, Berlin"
+      ]
+    },
+    {
+      "id": "ger-sc",
+      "name": "Franz Beckenbauer Supercup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "f",
+          "name": "Supercup",
+          "date": "2026-08-22",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "ger-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "ger-pokal"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "ger-1",
+        "place": 2
+      },
+      "verify": [
+        "2026 edition: Bayern (double) v Dortmund (Bundesliga 2nd), Saturday 22 August 2026 at Dortmund; normally hosted by the cup winner, here by the runner-up",
+        "penalties straight after 90 minutes (no extra time)"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "id": "nord",
+      "name": "Nord (Hamburg, Bremen, Lower Saxony, Schleswig-Holstein)",
+      "clubs": [
+        "1. FC Phönix Lübeck",
+        "BSV Kickers Emden",
+        "Bremer SV",
+        "Eimsbütteler TV",
+        "Eintracht Braunschweig",
+        "FC Eintracht Norderstedt",
+        "FC St. Pauli",
+        "FC St. Pauli II",
+        "FSV Schöningen",
+        "Hamburger Sport-Verein",
+        "Hamburger Sport-Verein II",
+        "Hannover 96",
+        "Hannover 96 II",
+        "Hannoverscher SC",
+        "Holstein Kiel",
+        "SC Weiche Flensburg 08",
+        "SSV Jeddeloh II",
+        "SV Atlas Delmenhorst",
+        "SV Drochtersen/Assel",
+        "SV Meppen",
+        "SV Todesfelde",
+        "SV Werder Bremen",
+        "SV Werder Bremen II",
+        "TSV Havelse 1912",
+        "VfB Lübeck",
+        "VfB Oldenburg",
+        "VfL Osnabrück",
+        "VfL Wolfsburg"
+      ],
+      "verify": [
+        "a club plays in the Regionalliga of its own regional association, so it returns to the one it is from; the clubs of the three divisions above are placed by where they play"
+      ]
+    },
+    {
+      "id": "nordost",
+      "name": "Nordost (Berlin, Brandenburg, Mecklenburg, Saxony, Saxony-Anhalt, Thuringia)",
+      "clubs": [
+        "1. FC Lokomotive Leipzig",
+        "1. FC Magdeburg",
+        "1. FC Magdeburg II",
+        "1. FC Union Berlin",
+        "BSG Chemie Leipzig",
+        "Berliner FC Dynamo",
+        "Berliner FC Preussen",
+        "Chemnitzer FC",
+        "F.C. Hansa Rostock",
+        "FC Carl Zeiss Jena",
+        "FC Energie Cottbus",
+        "FC Erzgebirge Aue",
+        "FC Rot-Weiß Erfurt",
+        "FSV Luckenwalde",
+        "FSV Zwickau",
+        "Greifswalder FC",
+        "Hallescher FC",
+        "Hertha BSC",
+        "Hertha BSC II",
+        "RB Leipzig",
+        "RSV Eintracht Stahnsdorf",
+        "SG Dynamo Dresden",
+        "SV Babelsberg 03",
+        "SV Tasmania Berlin",
+        "VSG Altglienicke"
+      ],
+      "verify": []
+    },
+    {
+      "id": "west",
+      "name": "West (North Rhine-Westphalia)",
+      "clubs": [
+        "1. FC Bocholt",
+        "1. FC Köln",
+        "1. FC Köln II",
+        "Bayer 04 Leverkusen",
+        "Bonner SC",
+        "Borussia Dortmund",
+        "Borussia Dortmund II",
+        "Borussia Mönchengladbach",
+        "Borussia Mönchengladbach II",
+        "DSC Arminia Bielefeld",
+        "FC Gütersloh",
+        "FC Schalke 04",
+        "FC Schalke 04 II",
+        "FC Viktoria Köln 1904",
+        "Fortuna Düsseldorf 1895",
+        "MSV Duisburg",
+        "Rot-Weiss Essen",
+        "Rot-Weiß Oberhausen",
+        "SC Fortuna Köln",
+        "SC Paderborn 07",
+        "SC Paderborn 07 II",
+        "SC Preußen Münster",
+        "SC Wiedenbrück",
+        "SG Wattenscheid 09",
+        "SV Bergisch Gladbach 09",
+        "SV Rödinghausen",
+        "SV Westfalia Rhynern",
+        "Sportclub Verl",
+        "Sportfreunde Lotte",
+        "Sportfreunde Siegen",
+        "TSV Alemannia Aachen",
+        "VfB 03 Hilden",
+        "VfL Bochum 1848",
+        "VfL Bochum 1848 II"
+      ],
+      "verify": []
+    },
+    {
+      "id": "suedwest",
+      "name": "Südwest (Hesse, Rhineland-Palatinate, Saarland, Baden-Württemberg)",
+      "clubs": [
+        "1. FC Heidenheim 1846",
+        "1. FC Kaiserslautern",
+        "1. FC Kaiserslautern II",
+        "1. FC Saarbrücken",
+        "1. FSV Mainz 05",
+        "1. FSV Mainz 05 II",
+        "Barockstadt",
+        "Eintracht Frankfurt",
+        "Eintracht Frankfurt II",
+        "FC 08 Homburg",
+        "FC Astoria Walldorf",
+        "FSV Frankfurt",
+        "KSV Hessen Kassel",
+        "Karlsruher SC",
+        "Kickers Offenbach",
+        "SG Sonnenhof Großaspach",
+        "SGV Freiberg",
+        "SSV Ulm 1846 Fussball",
+        "SV Darmstadt 98",
+        "SV Eintracht Trier 05",
+        "SV Elversberg",
+        "SV Sandhausen",
+        "SV Stuttgarter Kickers",
+        "SV Waldhof Mannheim 07",
+        "SV Wehen Wiesbaden",
+        "Sport-Club Freiburg",
+        "Sport-Club Freiburg II",
+        "TSG 1899 Hoffenheim",
+        "TSG Hoffenheim II",
+        "TSV Steinbach Haiger",
+        "VfB Stuttgart",
+        "VfB Stuttgart II",
+        "VfR Aalen",
+        "VfR Mannheim"
+      ],
+      "verify": []
+    },
+    {
+      "id": "bayern",
+      "name": "Bayern",
+      "clubs": [
+        "1. FC Nürnberg",
+        "1. FC Nürnberg II",
+        "1. FC Schweinfurt 1905",
+        "DJK Vilzing",
+        "FC Augsburg",
+        "FC Augsburg II",
+        "FC Bayern München",
+        "FC Bayern München II",
+        "FC Ingolstadt 04",
+        "FC Memmingen",
+        "FC Würzburger Kickers",
+        "FV Illertissen",
+        "SC Eltersdorf",
+        "SSV Jahn Regensburg",
+        "SV Wacker Burghausen",
+        "SpVgg Ansbach",
+        "SpVgg Bayreuth",
+        "SpVgg Greuther Fürth",
+        "SpVgg Greuther Fürth II",
+        "SpVgg Unterhaching",
+        "TSV 1860 München",
+        "TSV Aubstadt",
+        "TSV Buchbach",
+        "TSV Landsberg",
+        "TSV Schwaben Augsburg",
+        "VfB Eichstätt"
+      ],
+      "verify": []
+    }
+  ]
+}

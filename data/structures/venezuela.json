@@ -1,0 +1,240 @@
+{
+  "country": 153,
+  "name": "Venezuela",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-02",
+        "closes": "2027-02-15"
+      },
+      {
+        "opens": "2027-07-01",
+        "closes": "2027-07-31"
+      }
+    ],
+    "verify": [
+      "Venezuela plays a calendar-year season (2026 ran 29 Jan to December); transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "ven-1",
+      "name": "Venezuelan Premier Division",
+      "source": [
+        "Venezuelan Premier Division"
+      ],
+      "level": 1,
+      "clubs": 14,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-29",
+              "last": "2027-06-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-17",
+              "last": "2027-11-07"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-01-29",
+        "last": "2027-12-12"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ven-2",
+          "places": [
+            14,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "one club goes down, the last of the aggregate table combining both tournaments' regular stages",
+        "match days approximate",
+        "APPROXIMATED: the top eight of the year really play two groups of four whose winners meet in the Serie Final; the same eight are played here as a two-legged knockout"
+      ],
+      "champion": {
+        "name": "Final stage",
+        "places": [
+          1,
+          8
+        ],
+        "format": "legs2",
+        "final": "2027-12-12"
+      }
+    },
+    {
+      "id": "ven-2",
+      "name": "Venezuelan Second Division",
+      "source": [
+        "Venezuelan Second Division"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-02-06",
+              "last": "2027-06-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-17",
+              "last": "2027-11-28"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2027-02-06",
+        "last": "2027-11-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "wins",
+        "fair_play"
+      ],
+      "promotion": [
+        {
+          "to": "ven-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Liga FUTVE 2: the champion is promoted to Liga FUTVE",
+        "bottom of the career pyramid: the Tercera División isn't in the data",
+        "match days approximate",
+        "Liga FUTVE 2 plays the same two tournaments; its final series is not described here"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [],
+  "cups": [
+    {
+      "id": "ven-cup",
+      "name": "Copa Venezuela",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-05-12",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-06-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-08-11",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-08-25"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-22",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-10-06"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-11-10",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "ven-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "ven-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the Copa Venezuela also takes regional and Tercera División clubs, which aren't in the data, so the round of 32 has 30 clubs and byes even it out",
+        "round dates approximate; the competition normally runs from about May to November"
+      ]
+    }
+  ]
+}

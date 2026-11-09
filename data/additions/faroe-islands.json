@@ -1,0 +1,529 @@
+{
+  "country": 206,
+  "name": "Faroe Islands",
+  "researched": "2026-10-27",
+  "notes": [
+    "Betri deildin 2026 has its usual 10 clubs (10 every season since 1988): NSÍ, KÍ, HB, Víkingur, B36, EB/Streymur, Skála, AB, 07 Vestur, B68 (RSSSF 2026 page, Soccerway 2026 fixtures). No vacancy, no fill-in.",
+    "FC Suðuroy and TB Tvøroyri play the 2026 1. deild (level 2, not in the database): leaving with to_league null. Skála ÍF and AB Argir (promoted from the 2025 1. deild) are new, squads reused from the earlier research.",
+    "Birth dates, nationalities and positions come from FotMob player pages; squad membership from Wikipedia (April 2026) cross-checked with FotMob. Heights and feet mostly not available.",
+    "All other line-up clubs have 16+ players in the database, so no squad additions."
+  ],
+  "leagues": [
+    {
+      "league": "Faroese Premier League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://rsssf.org/tablesf/far2026.html",
+        "https://ru.soccerway.com/faroe-islands/premier-league"
+      ],
+      "line_up": [
+        {
+          "club": "07 Vestur",
+          "db_id": 698
+        },
+        {
+          "club": "B68",
+          "db_id": 6539
+        },
+        {
+          "club": "Bóltfelagið 1936",
+          "db_id": 696
+        },
+        {
+          "club": "EB/Streymur",
+          "db_id": 6525
+        },
+        {
+          "club": "Havnar Bóltfelag",
+          "db_id": 6540
+        },
+        {
+          "club": "Klaksvíkar Ítróttarfelag",
+          "db_id": 6544
+        },
+        {
+          "club": "Nes Sóknar Ítróttarfelag",
+          "db_id": 697
+        },
+        {
+          "club": "Víkingur Gøta",
+          "db_id": 3664
+        },
+        {
+          "club": "Skála ÍF",
+          "db_id": null,
+          "from": "1. deild (promoted 2025)"
+        },
+        {
+          "club": "Argja Bóltfelag",
+          "db_id": null,
+          "from": "1. deild (promoted 2025)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Football Club Suðuroy",
+          "db_id": 3663,
+          "to_league": null,
+          "why": "relegated to the 1. deild (level 2, not in the database)"
+        },
+        {
+          "club": "Tvøroyrar Bóltfelag",
+          "db_id": 6550,
+          "to_league": null,
+          "why": "relegated to the 1. deild (level 2, not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Skála ÍF",
+          "short_name": "Skála",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Sk%C3%A1la_%C3%8DF",
+            "https://www.fotmob.com/teams/2228/squad/skala"
+          ],
+          "players": [
+            {
+              "name": "Hans Jákup Arngrímsson",
+              "birth_date": "2004-03-29",
+              "nationality": "Faroe Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1263700"
+              ]
+            },
+            {
+              "name": "Suni Ernstsson",
+              "birth_date": "1991-03-16",
+              "nationality": "Faroe Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1165223"
+              ]
+            },
+            {
+              "name": "Joakim Jürs",
+              "birth_date": "1996-12-15",
+              "nationality": "Denmark",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1234596"
+              ]
+            },
+            {
+              "name": "Jákup Jakobsen",
+              "birth_date": "1992-11-22",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1149773"
+              ]
+            },
+            {
+              "name": "Markus Hellisdal",
+              "birth_date": "2002-10-11",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1343071"
+              ]
+            },
+            {
+              "name": "Rói Dahl Olsen",
+              "birth_date": "2001-04-28",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1155743"
+              ]
+            },
+            {
+              "name": "Djóni Jansson Petersen",
+              "birth_date": "1999-10-09",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1149806"
+              ]
+            },
+            {
+              "name": "Sebastian Slettegaard",
+              "birth_date": "2005-10-28",
+              "nationality": "Denmark",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1646264"
+              ]
+            },
+            {
+              "name": "Markus Reisi",
+              "birth_date": "2007-03-24",
+              "nationality": "Sweden",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1922069"
+              ]
+            },
+            {
+              "name": "Bjarti Thorleifsson",
+              "birth_date": "2004-01-28",
+              "nationality": "Faroe Islands",
+              "position": "RB",
+              "sources": [
+                "https://www.fotmob.com/players/1303613"
+              ]
+            },
+            {
+              "name": "Kristian Martin Jacobsen",
+              "birth_date": "1996-04-10",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1149796"
+              ]
+            },
+            {
+              "name": "Jákup Pauli Frederiksberg",
+              "birth_date": "2004-04-03",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1379958"
+              ]
+            },
+            {
+              "name": "Karl Martin Johansen",
+              "birth_date": "1999-08-17",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1149804"
+              ]
+            },
+            {
+              "name": "Martin Johansen",
+              "birth_date": "2003-12-08",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1339843"
+              ]
+            },
+            {
+              "name": "Sølvi Johannessen",
+              "birth_date": "2005-03-25",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1508422"
+              ]
+            },
+            {
+              "name": "Silas Gaard",
+              "birth_date": "2004-05-23",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.fotmob.com/players/1379943"
+              ]
+            },
+            {
+              "name": "Mórits Heini Mortensen",
+              "birth_date": "1999-03-25",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.fotmob.com/players/762741"
+              ]
+            },
+            {
+              "name": "Beinir Sigurd Højgaard",
+              "birth_date": "2006-12-07",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/2068605"
+              ]
+            },
+            {
+              "name": "Markus í Selvindi Nattestad",
+              "birth_date": "2008-10-20",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1922071"
+              ]
+            },
+            {
+              "name": "Dávid Johansen",
+              "birth_date": "1997-02-08",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1149807"
+              ]
+            },
+            {
+              "name": "Teitur Poulsen",
+              "birth_date": "2000-07-22",
+              "nationality": "Faroe Islands",
+              "position": "AMF",
+              "sources": [
+                "https://www.fotmob.com/players/1149810"
+              ]
+            },
+            {
+              "name": "Andreas Egeberg Jacobsen",
+              "birth_date": "1999-11-25",
+              "nationality": "Faroe Islands",
+              "position": "LMF",
+              "sources": [
+                "https://www.fotmob.com/players/1149799"
+              ]
+            },
+            {
+              "name": "Markus Isaksen",
+              "birth_date": "2006-08-04",
+              "nationality": "Faroe Islands",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1615829"
+              ]
+            },
+            {
+              "name": "Maxwell Effiom",
+              "birth_date": "1999-11-05",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1054009"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Argja Bóltfelag",
+          "short_name": "AB",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Argja_B%C3%B3ltfelag",
+            "https://www.fotmob.com/teams/59854/squad/ab-argir"
+          ],
+          "players": [
+            {
+              "name": "Jesper Sørensen",
+              "birth_date": "2003-04-11",
+              "nationality": "Denmark",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1391853"
+              ]
+            },
+            {
+              "name": "Rói Zachariasen",
+              "birth_date": "1998-10-12",
+              "nationality": "Faroe Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1149837"
+              ]
+            },
+            {
+              "name": "Torkil Skála",
+              "birth_date": "2007-04-16",
+              "nationality": "Faroe Islands",
+              "position": "GK",
+              "sources": [
+                "https://www.fotmob.com/players/1918666"
+              ]
+            },
+            {
+              "name": "Rói Wang",
+              "birth_date": "2007-01-22",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1918665"
+              ]
+            },
+            {
+              "name": "Dánjal Danielsen",
+              "birth_date": "2004-07-05",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1416736"
+              ]
+            },
+            {
+              "name": "Gunnar Reynslág",
+              "birth_date": "2004-11-10",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1339809"
+              ]
+            },
+            {
+              "name": "Mathias Friis",
+              "birth_date": "2003-06-30",
+              "nationality": "Denmark",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1928712"
+              ]
+            },
+            {
+              "name": "Sørin Samuelsen",
+              "birth_date": "1992-04-29",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1149819"
+              ]
+            },
+            {
+              "name": "Jimmy Abdul",
+              "birth_date": "2002-03-01",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1374064"
+              ]
+            },
+            {
+              "name": "Bárður Enni Danielsen",
+              "birth_date": "2008-05-06",
+              "nationality": "Faroe Islands",
+              "position": "CB",
+              "sources": [
+                "https://www.fotmob.com/players/1928713"
+              ]
+            },
+            {
+              "name": "Luca Ørsted",
+              "birth_date": "2004-05-27",
+              "nationality": "Denmark",
+              "position": "RMF",
+              "sources": [
+                "https://www.fotmob.com/players/1614167"
+              ]
+            },
+            {
+              "name": "Páll Eirik Djurhuus",
+              "birth_date": "2003-11-16",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.fotmob.com/players/1446883"
+              ]
+            },
+            {
+              "name": "Jón Steingrimsson",
+              "birth_date": "2005-12-12",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1918657"
+              ]
+            },
+            {
+              "name": "Heðin Olsen",
+              "birth_date": "2004-11-18",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1918661"
+              ]
+            },
+            {
+              "name": "Ørvur Isfeld",
+              "birth_date": "2008-09-14",
+              "nationality": "Faroe Islands",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1921516"
+              ]
+            },
+            {
+              "name": "Sjúrdur Henriksen",
+              "birth_date": "2007-10-31",
+              "nationality": "Faroe Islands",
+              "position": "LMF",
+              "sources": [
+                "https://www.fotmob.com/players/1918659"
+              ]
+            },
+            {
+              "name": "Obule Moses",
+              "birth_date": "2004-01-21",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://www.fotmob.com/players/1396351"
+              ]
+            },
+            {
+              "name": "Ragnar Skála",
+              "birth_date": "2000-09-05",
+              "nationality": "Faroe Islands",
+              "position": "RWF",
+              "sources": [
+                "https://www.fotmob.com/players/1149829"
+              ]
+            },
+            {
+              "name": "Bjarki Nielsen",
+              "birth_date": "1998-11-02",
+              "nationality": "Faroe Islands",
+              "position": "LWF",
+              "sources": [
+                "https://www.fotmob.com/players/1149827"
+              ]
+            },
+            {
+              "name": "Jóan Pauli Tórsson",
+              "birth_date": "2002-07-02",
+              "nationality": "Faroe Islands",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1369374"
+              ]
+            },
+            {
+              "name": "Brian Jakobsen",
+              "birth_date": "1991-11-04",
+              "nationality": "Faroe Islands",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1066255"
+              ]
+            },
+            {
+              "name": "Tóki Rasmussen",
+              "birth_date": "1999-03-31",
+              "nationality": "Faroe Islands",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1918652"
+              ]
+            },
+            {
+              "name": "Jeremiah Okornoe",
+              "birth_date": "2004-04-27",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://www.fotmob.com/players/1918647"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

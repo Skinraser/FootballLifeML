@@ -1,0 +1,343 @@
+{
+  "country": 237,
+  "name": "Sweden",
+  "season": {
+    "starts": "2027-01-01",
+    "ends": "2027-12-31",
+    "windows": [
+      {
+        "opens": "2027-01-15",
+        "closes": "2027-03-31"
+      },
+      {
+        "opens": "2027-07-15",
+        "closes": "2027-08-31"
+      }
+    ],
+    "verify": [
+      "Swedish football runs on the calendar year; the 2027 season is modelled. Transfer-window dates are approximate (Sweden's main window runs from mid-January to the end of March, the second through July and August)."
+    ]
+  },
+  "leagues": [
+    {
+      "id": "swe-1",
+      "name": "Allsvenskan",
+      "source": [
+        "Swedish Premier Division"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-03",
+        "last": "2027-11-07"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "swe-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "match days are approximate: Allsvenskan normally runs from the end of March/start of April to the first week of November",
+        "14th place plays a two-legged relegation play-off against the Superettan play-off winner; modelled as the Superettan side's play-off 'against' this place"
+      ]
+    },
+    {
+      "id": "swe-2",
+      "name": "Superettan",
+      "source": [
+        "Swedish First Division Elite"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-03",
+        "last": "2027-11-07"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swe-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "swe-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final1",
+          "against": {
+            "league": "swe-1",
+            "place": 14
+          },
+          "final": "2027-11-21"
+        }
+      ],
+      "relegation": [
+        {
+          "to": "swe-3",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "in reality Superettan 3rd and 4th first meet each other and the winner then plays Allsvenskan's 14th; only the second stage is expressible, so the play-off is modelled as 3rd place against Allsvenskan 14th",
+        "13th and 14th play relegation play-offs against Ettan clubs; modelled as the two Ettan groups' play-offs 'against' these places",
+        "play-off dates are approximate (mid/late November)"
+      ]
+    },
+    {
+      "id": "swe-3n",
+      "name": "Ettan Norra",
+      "source": [
+        "Swedish First Division North"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-10-31"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swe-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "swe-2",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final1",
+          "against": {
+            "league": "swe-2",
+            "place": 13
+          },
+          "final": "2027-11-14"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "in reality 2nd and 3rd of each Ettan group enter the qualification play-offs and the two survivors meet Superettan's 13th and 14th; modelled as each group's 2nd place against one Superettan club",
+        "which Superettan place each group meets is drawn, not fixed; North is given 13th and South 14th",
+        "Sweden's division 2 (Ettan's feeder) is not in the data, so Ettan is the bottom of the pyramid here"
+      ]
+    },
+    {
+      "id": "swe-3s",
+      "name": "Ettan Södra",
+      "source": [
+        "Swedish First Division South"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-04-10",
+        "last": "2027-10-31"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "wins",
+        "h2h_points",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "swe-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "swe-2",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final1",
+          "against": {
+            "league": "swe-2",
+            "place": 14
+          },
+          "final": "2027-11-14"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "see Ettan Norra: the qualification play-off is modelled as 2nd place against one Superettan club",
+        "Sweden's division 2 is not in the data, so Ettan is the bottom of the pyramid here"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "swe-sc",
+      "name": "Svenska Cupen",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r64",
+          "name": "Round 1",
+          "date": "2027-02-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round 2",
+          "date": "2027-03-06",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-20",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-17",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-20",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r64",
+          "league": "swe-1",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "swe-2",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "swe-3n",
+          "selection": "all"
+        },
+        {
+          "round": "r64",
+          "league": "swe-3s",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real Svenska Cupen opens in August with regional qualifying, then plays a group stage in February and March before the knockout rounds; modelled as a straight knockout inside the 2027 calendar season",
+        "all round dates are approximate",
+        "the clubs below Ettan that make up most of the real first-round field are not in the data"
+      ]
+    }
+  ],
+  "excluded": []
+}

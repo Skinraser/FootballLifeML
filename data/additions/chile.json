@@ -1,0 +1,243 @@
+{
+ "country": 147,
+ "name": "Chile",
+ "researched": "2026-10-27",
+ "notes": [
+  "Chile plays a calendar-year season; the 2026 season as it started was used.",
+  "Database mapping: 'Chilean First Division' = Liga de Primera; 'Chilean First Division B' = Liga de Ascenso (Primera B); 'Chilean Second Division' = Segunda División Profesional.",
+  "Liga de Primera: usual size 16 (2023-2026 all 16). 2026: Universidad de Concepción (Primera B champion) and Deportes Concepción (play-off) promoted, Unión Española and Deportes Iquique relegated. The database already has exactly the 16 clubs; no change.",
+  "Liga de Ascenso: usual size 16 (2024-2026). 2026: Unión Española and Deportes Iquique down from the Primera, Deportes Puerto Montt up from the Segunda, Santiago Morning relegated. The database already matches; no change.",
+  "Segunda División Profesional: usual size 14 (2024, 2025, 2026 all 14). 2026: Atlético Colina (Tercera A champion), Colchagua (play-offs) and Lota Schwager (promotion play-off vs Comunal Cabrero, taking the place of the expelled Deportes Melipilla) promoted, Santiago Morning down from the Ascenso; Puerto Montt promoted; Deportes Melipilla (expelled), San Antonio Unido and Barnechea (disaffiliated) out. All of this happened before the season, which started with 14 clubs; the database already matches; no change, no fill-ins.",
+  "No squad additions: every club of the three leagues has at least 25 players in the database."
+ ],
+ "leagues": [
+  {
+   "league": "Chilean First Division",
+   "level": 1,
+   "real_clubs": 16,
+   "sources": [
+    "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Chile_2026",
+    "https://www.t13.cl/noticia/deportes13/liga-primera-division-chile-2026-partidos-equipos-calendario-posiciones"
+   ],
+   "line_up": [
+    {
+     "club": "Audax Italiano",
+     "db_id": 11069
+    },
+    {
+     "club": "Club de Deportes Limache",
+     "db_id": 11139
+    },
+    {
+     "club": "Cobresal",
+     "db_id": 11100
+    },
+    {
+     "club": "Colo Colo",
+     "db_id": 11050
+    },
+    {
+     "club": "Coquimbo Unido",
+     "db_id": 11110
+    },
+    {
+     "club": "Deportes Concepción",
+     "db_id": 11158
+    },
+    {
+     "club": "Deportes La Serena",
+     "db_id": 11096
+    },
+    {
+     "club": "Everton de Viña del Mar",
+     "db_id": 11073
+    },
+    {
+     "club": "Huachipato",
+     "db_id": 11097
+    },
+    {
+     "club": "O'Higgins",
+     "db_id": 11094
+    },
+    {
+     "club": "Palestino",
+     "db_id": 11099
+    },
+    {
+     "club": "U. de Concepción",
+     "db_id": 11214
+    },
+    {
+     "club": "Universidad Católica",
+     "db_id": 11068
+    },
+    {
+     "club": "Universidad de Chile",
+     "db_id": 11074
+    },
+    {
+     "club": "Unión La Calera",
+     "db_id": 11098
+    },
+    {
+     "club": "Ñublense",
+     "db_id": 11109
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Chilean First Division B",
+   "level": 2,
+   "real_clubs": 16,
+   "sources": [
+    "https://es.wikipedia.org/wiki/Primera_B_de_Chile_2026",
+    "https://en.wikipedia.org/wiki/2026_Primera_B_de_Chile"
+   ],
+   "line_up": [
+    {
+     "club": "CDP Curicó Unido",
+     "db_id": 11913
+    },
+    {
+     "club": "Cobreloa",
+     "db_id": 11157
+    },
+    {
+     "club": "Deportes Antofagasta",
+     "db_id": 11215
+    },
+    {
+     "club": "Deportes Copiapó",
+     "db_id": 11906
+    },
+    {
+     "club": "Deportes Iquique",
+     "db_id": 11095
+    },
+    {
+     "club": "Deportes Magallanes",
+     "db_id": 11218
+    },
+    {
+     "club": "Deportes Recoleta",
+     "db_id": 11977
+    },
+    {
+     "club": "Deportes Santa Cruz",
+     "db_id": 11911
+    },
+    {
+     "club": "Deportes Temuco",
+     "db_id": 11159
+    },
+    {
+     "club": "Puerto Montt",
+     "db_id": 11208
+    },
+    {
+     "club": "Rangers de Talca",
+     "db_id": 11213
+    },
+    {
+     "club": "San Luis de Quillota",
+     "db_id": 11905
+    },
+    {
+     "club": "San Marcos de Arica",
+     "db_id": 11211
+    },
+    {
+     "club": "Santiago Wanderers",
+     "db_id": 11200
+    },
+    {
+     "club": "Unión Española",
+     "db_id": 11083
+    },
+    {
+     "club": "Unión San Felipe",
+     "db_id": 11210
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  },
+  {
+   "league": "Chilean Second Division",
+   "level": 3,
+   "real_clubs": 14,
+   "sources": [
+    "https://es.wikipedia.org/wiki/Segunda_Divisi%C3%B3n_Profesional_de_Chile_2026",
+    "https://en.wikipedia.org/wiki/2026_Segunda_Divisi%C3%B3n_Profesional_de_Chile",
+    "https://www.encancha.cl/futbol-chileno/2026/03/21/programacion-y-resultados-de-la-fecha-1-de-la-segunda-division-del-futbol-chileno/",
+    "https://en.wikipedia.org/wiki/2025_Segunda_Divisi%C3%B3n_Profesional_de_Chile"
+   ],
+   "line_up": [
+    {
+     "club": "Atlético Colina",
+     "db_id": 11978
+    },
+    {
+     "club": "Brujas de Salamanca",
+     "db_id": 11979
+    },
+    {
+     "club": "Club de Deportes Rengo",
+     "db_id": 11971
+    },
+    {
+     "club": "Colchagua",
+     "db_id": 11914
+    },
+    {
+     "club": "Concón National",
+     "db_id": 11915
+    },
+    {
+     "club": "Deportes Linares",
+     "db_id": 11217
+    },
+    {
+     "club": "General Velásquez",
+     "db_id": 11908
+    },
+    {
+     "club": "Lota Schwager",
+     "db_id": 11912
+    },
+    {
+     "club": "Provincial Osorno",
+     "db_id": 11209
+    },
+    {
+     "club": "Provincial Ovalle",
+     "db_id": 11980
+    },
+    {
+     "club": "Real San Joaquín",
+     "db_id": 11974
+    },
+    {
+     "club": "Santiago City",
+     "db_id": 11576
+    },
+    {
+     "club": "Santiago Morning",
+     "db_id": 11207
+    },
+    {
+     "club": "Trasandino de Los Andes",
+     "db_id": 11904
+    }
+   ],
+   "leaving": [],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

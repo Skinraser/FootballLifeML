@@ -1,0 +1,213 @@
+{
+  "country": 124,
+  "name": "Mexico",
+  "season": {
+    "starts": "2026-07-03",
+    "ends": "2027-05-30",
+    "windows": [
+      {
+        "opens": "2026-06-01",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2026-12-10",
+        "closes": "2027-01-20"
+      }
+    ],
+    "verify": [
+      "the Mexican season runs July to May in two half-tournaments, Apertura and Clausura; registration windows are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mex-1",
+      "name": "Liga MX",
+      "source": [
+        "Mexican First Division"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2026-07-03",
+              "last": "2026-11-15"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2026-12-13"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-09",
+              "last": "2027-04-25"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2027-05-30"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-03",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "mex-2",
+          "places": [
+            18,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "APPROXIMATED MOVEMENT: Liga MX's July 2026 rulebook suspends promotion and relegation for 2026/27, so in reality nobody goes up or down; the model needs movement between two levels, so the bottom club goes down and the Expansión champion comes up",
+        "the standings order is points, goal difference, goals scored (Liga MX uses overall goal difference, not head-to-head)",
+        "match days and cup round dates are approximate",
+        "each tournament is 17 rounds and then the liguilla: the top eight in two-legged quarter-finals, semi-finals and a final (Wikipedia, Liga MX)",
+        "APPROXIMATED: the play-in that fills the 7th and 8th seeds from places 7-10 is not modelled; the top eight of the table enter the liguilla directly"
+      ]
+    },
+    {
+      "id": "mex-2",
+      "name": "Liga de Expansión MX",
+      "source": [
+        "Mexican Expansion League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2026-07-10",
+              "last": "2026-11-08"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2026-12-06"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-16",
+              "last": "2027-04-18"
+            },
+            "playoff": {
+              "name": "Liguilla",
+              "places": [
+                1,
+                8
+              ],
+              "format": "legs2",
+              "final": "2027-05-23"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
+      "dates": {
+        "first": "2026-07-10",
+        "last": "2027-05-16"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_away_goals",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "mex-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "APPROXIMATED: promotion is suspended in reality (see Liga MX); clubs have instead entered the top flight by buying a franchise",
+        "match days and cup round dates are approximate",
+        "each tournament ends in a liguilla of the top eight, as in Liga MX; its reclasificacion round is not modelled"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Copa MX",
+      "reason": "discontinued in 2020; Mexico has had no national knockout cup since"
+    },
+    {
+      "source": "Campeón de Campeones",
+      "reason": "a single match between the Apertura and Clausura champions, both of them the first place of the same league in different half-tournaments; the super-cup participants can't express it"
+    },
+    {
+      "source": "Supercopa MX",
+      "reason": "discontinued with Copa MX"
+    },
+    {
+      "source": "Liga Premier / Liga TDP (third and fourth tiers)",
+      "reason": "not in the data"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "country": 231,
+  "name": "San Marino",
+  "researched": "2026-10-27",
+  "notes": [
+    "Campionato Sammarinese 2026-27: 16 clubs (the 15 Sammarinese clubs plus San Marino Academy U22), the same as the last seasons. Single national league, no promotion/relegation, no levels below.",
+    "Line-up = the database's 16 clubs, nothing changes; every club has 22+ players."
+  ],
+  "leagues": [
+    {
+      "league": "San Marino League",
+      "level": 1,
+      "real_clubs": 16,
+      "sources": [
+        "https://www.fsgc.sm/en/single-news/campionato-parte-la-caccia-al-tre-fiori-subito-virtus-la-fiorita/2306",
+        "https://www.fsgc.sm/en/single-news/fixtures-draws-launch-2026-27-season/2283",
+        "https://en.wikipedia.org/wiki/Campionato_Sammarinese_di_Calcio"
+      ],
+      "missing_clubs": [],
+      "squad_additions": [],
+      "line_up": [
+        {
+          "club": "Cailungo",
+          "db_id": 730
+        },
+        {
+          "club": "Cosmos",
+          "db_id": 731
+        },
+        {
+          "club": "Domagnano",
+          "db_id": 732
+        },
+        {
+          "club": "Faetano",
+          "db_id": 733
+        },
+        {
+          "club": "Fiorentino",
+          "db_id": 7202
+        },
+        {
+          "club": "Folgore Falciano",
+          "db_id": 735
+        },
+        {
+          "club": "Juvenes Dogana",
+          "db_id": 741
+        },
+        {
+          "club": "La Fiorita",
+          "db_id": 734
+        },
+        {
+          "club": "Libertas",
+          "db_id": 740
+        },
+        {
+          "club": "Murata",
+          "db_id": 736
+        },
+        {
+          "club": "Pennarossa",
+          "db_id": 7204
+        },
+        {
+          "club": "San Giovanni",
+          "db_id": 737
+        },
+        {
+          "club": "San Marino Academy",
+          "db_id": 5528
+        },
+        {
+          "club": "Tre Fiori",
+          "db_id": 738
+        },
+        {
+          "club": "Tre Penne",
+          "db_id": 7203
+        },
+        {
+          "club": "Virtus Acquaviva",
+          "db_id": 739
+        }
+      ],
+      "leaving": []
+    }
+  ]
+}

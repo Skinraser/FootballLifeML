@@ -1,0 +1,23 @@
+{
+ "country": 52,
+ "name": "Central African Republic",
+ "researched": "2026-10-26",
+ "notes": [
+  "No 2025/26 or 2026/27 club list or squads could be found: GSA's latest CAR season is 2024/25 and Soccerway has no CAR league. Wikipedia's league article is current to 2024/25.",
+  "Nothing added: the 2024/25 GSA squads (e.g. Tempête Mocaf, Olympique Réal) are two seasons old and were not used.",
+  "'Central African Lower Divisions' is a catch-all, not researched."
+ ],
+ "leagues": [
+  {
+   "league": "Central African Premier Division",
+   "level": 1,
+   "real_clubs": 9,
+   "sources": [
+    "https://en.wikipedia.org/wiki/Central_African_Republic_League",
+    "https://globalsportsarchive.com/en/soccer/team/olympique-real-de-bangui/13802/"
+   ],
+   "missing_clubs": [],
+   "squad_additions": []
+  }
+ ]
+}

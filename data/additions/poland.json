@@ -1,0 +1,522 @@
+{
+  "country": 227,
+  "name": "Poland",
+  "researched": "2026-10-27",
+  "notes": [
+    "Line-ups: all three levels in the database (Ekstraklasa, I liga, II liga) match the clubs that started 2026/27 club for club, checked against 90minut.pl league pages and Polish/English Wikipedia season pages. No clubs in or out, no fill-ins.",
+    "Sizes: 18 clubs at each level, the standard size for the last several seasons (Ekstraklasa 18 since 2021/22, I liga 18, II liga 18); all three started 2026/27 full.",
+    "The Polish Third Division (III liga) groups were removed from the database, so they are not covered here.",
+    "Śląsk Wrocław II (II liga, 9 players in the database): topped up from 90minut.pl's autumn 2026 squad and the match line-ups of its 13 league games. Players the database already has at Śląsk Wrocław (first team: Hubert Muszyński, Szymon Rygiel, Patryk Sokołowski, Damian Warchoł, Karol Borys, Gracjan Korytkowski, Oskar Mielcarz) were left there; Wiktor Kamiński (moved to Puszcza Niepołomice during the autumn) was left out.",
+    "Lamine Coulibaly (database: ŁKS Łódź), Krzysztof Danielewicz (database: Pogoń Siedlce) and Maksymilian Stangret (database: Sokół Kleczew) play for Śląsk Wrocław II this season and are listed so the import moves them.",
+    "Approximate values: Aleksander Wołosowski has no published birth date or position; birth year 2008 is approximate (Śląsk Wrocław junior through 2025/26) and CMF is a placeholder. Positions from 90minut.pl are coarse (obrońca→CB, pomocnik→CMF, napastnik→CF).",
+    "The web-search budget ran out during the recheck; Wołosowski's birth date could not be searched further."
+  ],
+  "leagues": [
+    {
+      "league": "PKO Bank Polski Ekstraklasa",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "http://www.90minut.pl/liga/1/liga14675.html",
+        "https://pl.wikipedia.org/wiki/Ekstraklasa_w_pi%C5%82ce_no%C5%BCnej_(2026/2027)",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ekstraklasa"
+      ],
+      "line_up": [
+        {
+          "club": "Cracovia",
+          "db_id": 584
+        },
+        {
+          "club": "GKS Katowice",
+          "db_id": 1006
+        },
+        {
+          "club": "Górnik Zabrze",
+          "db_id": 1007
+        },
+        {
+          "club": "Jagiellonia Białystok",
+          "db_id": 313
+        },
+        {
+          "club": "KGHM Zagłębie Lubin",
+          "db_id": 1014
+        },
+        {
+          "club": "Korona Kielce",
+          "db_id": 582
+        },
+        {
+          "club": "Lech Poznań",
+          "db_id": 217
+        },
+        {
+          "club": "Legia Warszawa",
+          "db_id": 184
+        },
+        {
+          "club": "Motor Lublin",
+          "db_id": 6318
+        },
+        {
+          "club": "Piast Gliwice",
+          "db_id": 6317
+        },
+        {
+          "club": "Pogoń Szczecin",
+          "db_id": 1011
+        },
+        {
+          "club": "Radomiak Radom",
+          "db_id": 6326
+        },
+        {
+          "club": "Raków Częstochowa",
+          "db_id": 314
+        },
+        {
+          "club": "Widzew Łódź",
+          "db_id": 1013
+        },
+        {
+          "club": "Wieczysta Kraków",
+          "db_id": 2481
+        },
+        {
+          "club": "Wisła Kraków",
+          "db_id": 178
+        },
+        {
+          "club": "Wisła Płock",
+          "db_id": 1010
+        },
+        {
+          "club": "Śląsk Wrocław",
+          "db_id": 720
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Polish First Division",
+      "level": 2,
+      "real_clubs": 18,
+      "sources": [
+        "http://www.90minut.pl/liga/1/liga14676.html",
+        "https://pl.wikipedia.org/wiki/I_liga_polska_w_pi%C5%82ce_no%C5%BCnej_(2026/2027)",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_I_liga"
+      ],
+      "line_up": [
+        {
+          "club": "Arka Gdynia",
+          "db_id": 583
+        },
+        {
+          "club": "Bruk-Bet Termalica",
+          "db_id": 7381
+        },
+        {
+          "club": "Chrobry Głogów",
+          "db_id": 6325
+        },
+        {
+          "club": "Lechia Gdańsk",
+          "db_id": 6323
+        },
+        {
+          "club": "Miedź Legnica",
+          "db_id": 6290
+        },
+        {
+          "club": "Odra Opole",
+          "db_id": 579
+        },
+        {
+          "club": "Podbeskidzie",
+          "db_id": 6316
+        },
+        {
+          "club": "Pogoń Grodzisk Maz.",
+          "db_id": 7386
+        },
+        {
+          "club": "Pogoń Siedlce",
+          "db_id": 7384
+        },
+        {
+          "club": "Polonia Bytom",
+          "db_id": 580
+        },
+        {
+          "club": "Polonia Warszawa",
+          "db_id": 719
+        },
+        {
+          "club": "Puszcza Niepołomice",
+          "db_id": 7383
+        },
+        {
+          "club": "Ruch Chorzów",
+          "db_id": 1012
+        },
+        {
+          "club": "Stal Mielec",
+          "db_id": 6322
+        },
+        {
+          "club": "Stal Rzeszów",
+          "db_id": 748
+        },
+        {
+          "club": "Unia Skierniewice",
+          "db_id": 6291
+        },
+        {
+          "club": "Warta Poznań",
+          "db_id": 6292
+        },
+        {
+          "club": "Łódzki Klub Sportowy",
+          "db_id": 1008
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Polish Second Division",
+      "level": 3,
+      "real_clubs": 18,
+      "sources": [
+        "http://www.90minut.pl/liga/1/liga14677.html",
+        "https://pl.wikipedia.org/wiki/II_liga_polska_w_pi%C5%82ce_no%C5%BCnej_(2026/2027)",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_II_liga"
+      ],
+      "line_up": [
+        {
+          "club": "Avia Świdnik",
+          "db_id": 6332
+        },
+        {
+          "club": "Chojniczanka Chojnice",
+          "db_id": 7382
+        },
+        {
+          "club": "GKS Tychy",
+          "db_id": 5117
+        },
+        {
+          "club": "Górnik Łęczna",
+          "db_id": 578
+        },
+        {
+          "club": "Hutnik Kraków",
+          "db_id": 3665
+        },
+        {
+          "club": "Lechia Zielona Góra",
+          "db_id": 7581
+        },
+        {
+          "club": "Legia Warszawa II",
+          "db_id": 7567
+        },
+        {
+          "club": "Olimpia Grudziądz",
+          "db_id": 5119
+        },
+        {
+          "club": "Podhale Nowy Targ",
+          "db_id": 7392
+        },
+        {
+          "club": "Rekord Bielsko-Biała",
+          "db_id": 7389
+        },
+        {
+          "club": "Resovia Rzeszów",
+          "db_id": 6327
+        },
+        {
+          "club": "Sandecja Nowy Sącz",
+          "db_id": 6319
+        },
+        {
+          "club": "Sokół Kleczew",
+          "db_id": 7388
+        },
+        {
+          "club": "Stal Stalowa Wola",
+          "db_id": 581
+        },
+        {
+          "club": "Zawisza Bydgoszcz",
+          "db_id": 7582
+        },
+        {
+          "club": "Znicz Pruszków",
+          "db_id": 6320
+        },
+        {
+          "club": "Śląsk Wrocław II",
+          "db_id": 7568
+        },
+        {
+          "club": "Świt Szczecin",
+          "db_id": 7394
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "Śląsk Wrocław II",
+          "sources": [
+            "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672",
+            "http://www.90minut.pl/liga/1/liga14677.html"
+          ],
+          "players": [
+            {
+              "name": "Mateusz Krygowski",
+              "birth_date": "2007-03-10",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=50683",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Lamine Coulibaly",
+              "birth_date": "2004-11-13",
+              "nationality": "Mali",
+              "position": "CMF",
+              "height": 184,
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=45058",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Dawid Moskaluk",
+              "birth_date": "2007-09-11",
+              "nationality": "Poland",
+              "position": "CF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=51100",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Krzysztof Danielewicz",
+              "birth_date": "1991-07-26",
+              "nationality": "Poland",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=13444",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Junior Nsangou",
+              "birth_date": "2005-09-02",
+              "nationality": "Poland",
+              "position": "CF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=47206",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Maksymilian Stangret",
+              "birth_date": "2005-04-15",
+              "nationality": "Poland",
+              "position": "CF",
+              "height": 187,
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=45706",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Łukasz Zajączkowski",
+              "birth_date": "2010-05-26",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=53025",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Dominik Klint",
+              "birth_date": "2009-05-21",
+              "nationality": "Poland",
+              "position": "GK",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=51091",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Adrian Żulewski",
+              "birth_date": "2007-04-26",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=48894",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Igor Kobelczuk",
+              "birth_date": "2007-02-09",
+              "nationality": "Poland",
+              "position": "CF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=48863",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Jan Janiszewski",
+              "birth_date": "2006-09-20",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=53673",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Dominik Szala",
+              "birth_date": "2006-04-24",
+              "nationality": "Poland",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=46844",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Aleksander Wołosowski",
+              "birth_date": "2008",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=53024",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Bartosz Sadłocha",
+              "birth_date": "2009-01-19",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=50894",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Przemysław Mazan",
+              "birth_date": "2010-04-10",
+              "nationality": "Poland",
+              "position": "CMF",
+              "height": 180,
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=52869",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Hubert Jazowski",
+              "birth_date": "2008-03-04",
+              "nationality": "Poland",
+              "position": "GK",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=51090",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Dominik Nowak",
+              "birth_date": "2009-05-14",
+              "nationality": "Poland",
+              "position": "GK",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=51186",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Mikołaj Słodkowski",
+              "birth_date": "2010-01-31",
+              "nationality": "Poland",
+              "position": "GK",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=53683",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Oliwier Czyzio",
+              "birth_date": "2009-11-10",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=50888",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Kacper Górka",
+              "birth_date": "2007-04-21",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=48787",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Jakub Kaszub",
+              "birth_date": "2008-02-08",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=48862",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Mateusz Moskaluk",
+              "birth_date": "2009-05-25",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=50892",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            },
+            {
+              "name": "Konrad Sokołowski",
+              "birth_date": "2009-08-03",
+              "nationality": "Poland",
+              "position": "CMF",
+              "sources": [
+                "http://www.90minut.pl/kariera.php?id=53022",
+                "http://www.90minut.pl/kadra.php?id_sezon=109&jesien=1&id_klub=1672"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

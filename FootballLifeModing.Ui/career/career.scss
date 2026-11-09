@@ -1,0 +1,930 @@
+// Touchline — the career's own look, taken from the design canvas "Career Mode Screens"
+// (every value below is the one the artboards use, not an approximation of a render).
+//
+// Three rules carry it: Barlow 900 italic uppercase for anything that matters, square corners
+// everywhere, and one yellow that is always a fill with near-black on it. A cream "paper" card
+// is used for the things a club actually sends you — letters, offers, the newspaper, the diary.
+//
+// The editor's dark building blocks (src/styles.scss) stay as they are — the database app still
+// uses them. This file re-declares the same token names for the career, so a screen written
+// against --panel / --line / --muted follows Touchline without being rewritten.
+
+// ------------------------------------------------------------------- tokens
+
+html {
+  // the frame: sidebar, top bar, save bar
+  --bar: #0a1230;
+  --bar-top: #0b1433;
+  --bar-2: #0f1a3f;
+  --bar-3: #070d24;
+  --bar-line: #22305e;
+  --bar-line-2: #2b3b70;
+  --bar-text: #ffffff;
+  --bar-muted: #9fb0d6;
+
+  // the page
+  --bg: #0e1733;
+  --bg-band: #111c40;
+  --bg-band-2: #101a3c;
+  --panel: #121d47;
+  --panel-head: #1a1f4e;
+  --panel-2: #16214a;
+  --panel-3: #1e2b5c;
+  --inset: #0b1433;
+  --line: #22305e;
+  --line-strong: #2b3b70;
+  --row-line: #1b275a;
+  --hover: #16214a;
+  --text: #ffffff;
+  --text-2: #dce3f5;
+  --muted: #c5d0ea;
+  --faint: #9fb0d6;
+
+  // the one accent: a fill, with its own darker lip under it
+  --accent: #ffc92e;
+  --accent-2: #ffd659;
+  --accent-lip: #d99a00;
+  --accent-ink: #1a1300;
+  --accent-soft: rgba(255, 201, 46, .14);
+  --accent-line: rgba(255, 201, 46, .5);
+  --accent-strong: var(--accent-2);
+  --on-accent: var(--accent-ink);
+  --link: #ffc92e;
+  --link-hover: #ffe08a;
+
+  // paper: a letter, an offer, the newspaper, the manager's diary
+  --paper: #f3ebd8;
+  --paper-2: #e4dac2;
+  --paper-ink: #1b1b1b;
+  --paper-muted: #5d5540;
+  --paper-line: #b9b09a;
+  --paper-red: #c8102e;
+
+  // what a thing is
+  --win: #2fb35a;
+  --draw: #6b7aa6;
+  --loss: #e5304a;
+  --warning: #ff8a2a;
+  --warning-soft: rgba(255, 138, 42, .14);
+  --danger: #e5304a;
+  --danger-soft: rgba(229, 48, 74, .14);
+  --info: #3b8bff;
+  --info-soft: rgba(59, 139, 255, .14);
+  --good: #3dd56d;
+  --good-soft: rgba(61, 213, 109, .14);
+  --purple: #8b5cff;
+  --cyan: #2bc6e8;
+
+  // the rule a card carries, and what a place in a table leads to
+  --zone-1: #3dd56d;
+  --zone-2: #3b8bff;
+  --zone-3: #8b5cff;
+  --zone-4: #ff8a2a;
+  --zone-5: #e5304a;
+  --yours-row: #1c3b55;
+
+  // Touchline has no rounded corners. The token stays so the editor's own components, which
+  // read it, do not suddenly grow radii of their own.
+  --radius: 0;
+  --card-shadow: none;
+
+  --heading: 'Barlow', system-ui, sans-serif;
+  --paper-head: 'Oswald', 'Barlow', sans-serif;
+  // paper has its own three: a serif for prose, a typewriter for anything typed or stamped,
+  // and a hand for what somebody wrote themselves
+  --serif: 'Libre Baskerville', Georgia, serif;
+  --typed: 'Courier Prime', ui-monospace, monospace;
+  --hand: 'Kalam', 'Caveat', cursive;
+
+  // the frame's fixed parts
+  --rail-w: 240px;
+  --topbar-h: 64px;
+  --hints-h: 56px;
+
+  // the spectrum down the rail and across the save bar, with the design's own stops
+  --spectrum: #e5304a, #ff8a2a 25%, #ffc92e 45%, #3dd56d 62%, #3b8bff 80%, #8b5cff;
+
+  // Material follows Touchline
+  --mat-sys-primary: var(--accent);
+  --mat-sys-on-primary: var(--accent-ink);
+  --mat-sys-surface: var(--panel);
+  --mat-sys-surface-container: var(--panel-2);
+  --mat-sys-surface-container-high: var(--panel-2);
+  --mat-sys-surface-container-highest: var(--panel-3);
+  --mat-sys-outline: var(--line-strong);
+  --mat-sys-outline-variant: var(--line);
+  --mat-sys-on-surface: var(--text);
+  --mat-sys-on-surface-variant: var(--muted);
+  --mat-sys-secondary-container: var(--panel-2);
+  --mat-sys-on-secondary-container: var(--text);
+  --mat-select-panel-background-color: var(--panel-2);
+  --mat-autocomplete-background-color: var(--panel-2);
+  --mat-option-selected-state-layer-color: var(--accent-soft);
+  --mat-form-field-outlined-outline-color: var(--line-strong);
+  --mat-tab-active-indicator-color: var(--accent);
+  --mat-snack-bar-container-color: var(--bar-2);
+  --mat-snack-bar-supporting-text-color: var(--bar-text);
+}
+
+html, body {
+  background: var(--bar);
+  color: var(--text);
+  font: 14px/1.45 'Barlow', system-ui, sans-serif;
+  font-size: 15px;
+}
+
+// `.stage` is the page between the bars. It is the same token scope as the rest, kept as a
+// class because every screen and every overlay is written against it.
+.stage,
+.cdk-overlay-container {
+  color-scheme: dark;
+  font-family: 'Barlow', system-ui, sans-serif;
+}
+
+.stage {
+  color: var(--text);
+
+  // two solid bands leaning across the page, as the artboards draw them with a -24deg skew
+  background:
+    linear-gradient(114deg, transparent 19%, var(--bg-band) 19%, var(--bg-band) 33%, transparent 33%),
+    linear-gradient(114deg, transparent 61%, var(--bg-band-2) 61%, var(--bg-band-2) 69%, transparent 69%),
+    var(--bg);
+}
+
+.stage a { color: var(--link); }
+.stage a:hover { color: var(--link-hover); }
+
+// ------------------------------------------------------------------ the type
+//
+// Barlow 900, italic, uppercase is the career's voice: every title and every number that
+// matters. The same family at 700 carries the labels, and at 400–600 the prose.
+
+.stage {
+  h1, h2, h3, .display {
+    font-family: var(--heading);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    line-height: 1;
+    margin: 0;
+  }
+}
+
+// a label: small, spaced, quiet. The thing it labels is what you read.
+@mixin label {
+  font: 700 11px 'Barlow', sans-serif;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--faint);
+}
+
+.stage .label { @include label; }
+
+// ------------------------------------------------------------- the page head
+//
+// A coloured rule down the left of the whole block, an eyebrow in that colour, the screen's
+// name very large, and one line saying what the screen is for.
+
+.stage .page-head {
+  --tone: var(--purple);
+  --tone-text: #b79cff;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 4px 0 4px 20px;
+  box-shadow: inset 5px 0 0 var(--tone);
+
+  &.info { --tone: var(--info); --tone-text: #8fb9ff; }
+  &.good { --tone: var(--good); --tone-text: #8fe9b4; }
+  &.accent { --tone: var(--accent); --tone-text: var(--accent); }
+
+  .eyebrow { @include label; display: block; color: var(--tone-text); }
+  h1 { font-size: 50px; margin-top: 4px; }
+  p { margin: 8px 0 0; color: var(--text-2); font-size: 15px; max-width: 74ch; }
+  .spacer { flex: 1; }
+  .right { display: flex; align-items: center; gap: 10px; flex: none; }
+}
+
+// --------------------------------------------------------------- the layouts
+
+.screen {
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto 1fr;
+}
+
+.screen.no-tabs { grid-template-rows: 1fr; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(380px, 1fr);
+  gap: 14px;
+  min-height: 0;
+
+  > .panel { min-height: 0; overflow: hidden; }
+  > .panel.scroll { overflow: auto; }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 0;
+  align-content: start;
+  overflow: auto;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-content: start;
+  min-height: 0;
+  overflow: auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+// a whole screen that scrolls as one, rather than a grid of panels that each scroll. Its parts
+// keep their own height: a flex column would otherwise squeeze anything with `overflow: hidden`
+// (a tile strip, a panel) down to nothing rather than letting the screen scroll.
+.scroll-all {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+
+  > * { flex: none; }
+}
+
+// ------------------------------------------------------------------- a card
+//
+// A flat navy box with a hairline. Its head is a strip of its own, a shade lighter, carrying a
+// four-pixel rule down its left edge — that rule is how a row of cards says what each one is.
+
+.stage .panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 16px 18px;
+  box-shadow: none;
+  overflow: hidden;
+
+  // a card's head takes its colour from the rule it carries, as the artboards tint theirs
+  &.rule-accent { --rule: var(--accent); --head-bg: #3a2a10; --head-line: #6a4a16; }
+  &.rule-good { --rule: var(--good); --head-bg: #0f3320; --head-line: #1f6a3f; }
+  &.rule-info { --rule: var(--info); --head-bg: #102a4e; --head-line: #1f4a80; }
+  &.rule-loss { --rule: var(--loss); --head-bg: #3a1430; --head-line: #5a2048; }
+  &.rule-purple { --rule: var(--purple); --head-bg: #241a4e; --head-line: #3f2f7a; }
+  &.rule-warning { --rule: var(--warning); --head-bg: #3a2a10; --head-line: #6a4a16; }
+}
+
+.stage .panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 22px;
+  margin: -16px -18px 12px;
+  padding: 10px 16px;
+  background: var(--head-bg, var(--panel-head));
+  border-bottom: 1px solid var(--head-line, var(--line));
+  box-shadow: inset 4px 0 0 var(--rule, var(--accent));
+
+  .spacer { flex: 1; }
+
+  // a second head further down a card is a divider, not another strip
+  & ~ .panel-head {
+    margin: 18px -18px 12px;
+    box-shadow: inset 4px 0 0 var(--line-strong);
+  }
+}
+
+// a card's own title is a small italic heading, not a label: it names the card out loud
+.stage .panel-head h2.title {
+  font: italic 900 15px/1.1 var(--heading);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text);
+
+  .sub {
+    font: 700 11px 'Barlow', sans-serif;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--faint);
+    margin-left: 8px;
+  }
+}
+
+// the player card is about a player: his name is data and gets the display size
+.stage fl-player-card .head h2.title {
+  font-size: 34px;
+  letter-spacing: .01em;
+}
+
+.stage fl-player-card .head .rating.big {
+  min-width: 60px;
+  height: 60px;
+  border-radius: 0;
+  font-size: 30px;
+}
+
+.stage h3.section,
+.stage .section {
+  @include label;
+  margin: 20px 0 9px;
+}
+
+// -------------------------------------------------------------------- paper
+//
+// The club writes to you on paper. Letters, transfer offers, the newspaper and the manager's
+// diary are cream with dark ink, so they read as something sent rather than something rendered.
+
+.stage .paper {
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 0;
+  border-radius: 0;
+  padding: 22px 26px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+
+  h1, h2, h3, h4 { color: var(--paper-ink); }
+  p, li { font-family: var(--serif); font-size: 14px; line-height: 1.6; }
+  .muted, small { color: var(--paper-muted); }
+  hr { border: 0; border-top: 1px solid var(--paper-ink); margin: 14px 0; }
+  .rule { border-top: 1px dashed var(--paper-line); margin: 12px 0; }
+  .label { color: var(--paper-muted); }
+  .from { font-family: var(--hand); font-size: 22px; text-align: right; }
+  .stamp { font-family: var(--typed); color: var(--paper-red); font-weight: 700; letter-spacing: .22em;
+    text-transform: uppercase; font-size: 13px; }
+  a { color: var(--paper-red); }
+
+  table { width: 100%; border-collapse: collapse; font-family: var(--serif); }
+  td { padding: 10px 0; border-bottom: 2px dashed var(--paper-line); font-size: 14px; }
+  td:last-child { text-align: right; font-family: var(--typed); font-weight: 700; font-size: 15px; }
+}
+
+// --------------------------------------------------------------- the figures
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.stage .tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px;
+  border-radius: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: inset 4px 0 0 var(--rule, var(--line-strong));
+  overflow: hidden;
+
+  // the artboards read the figure first and its name under it
+  b { order: 1; font: italic 900 22px var(--heading); font-variant-numeric: tabular-nums; }
+  span { order: 2; @include label; font-weight: 400; font-size: 12px; letter-spacing: .02em; margin-top: 3px; text-transform: none; }
+  small { order: 3; margin-top: 2px; font-size: 12px; color: var(--faint); }
+
+  &.bad b { color: var(--loss); }
+  &.good b { color: var(--good); }
+  &.warn b { color: var(--warning); }
+  &.accent b { color: var(--accent); }
+
+  &.rule-accent { --rule: var(--accent); }
+  &.rule-good { --rule: var(--good); }
+  &.rule-info { --rule: var(--info); }
+  &.rule-loss { --rule: var(--loss); }
+  &.rule-purple { --rule: var(--purple); }
+  &.rule-warning { --rule: var(--warning); }
+}
+
+// the compact variant: label and figure on one line, with a rule across the top, which is how
+// the artboards show a row of counts above a list
+.stage .tiles.inline .tile {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 12px;
+  background: var(--inset);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 3px 0 var(--rule, var(--info));
+
+  span { order: 0; margin: 0; font: 700 12px 'Barlow', sans-serif; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); }
+  b { order: 1; font: 800 15px 'Barlow', sans-serif; font-style: normal; color: var(--text); }
+  small { order: 2; margin: 0 0 0 auto; }
+}
+
+// the head of a screen that leads with money or counts: a taller box with a real rule across
+// its top edge, as Transfers and Fixtures draw theirs
+.stage .tiles.kpi .tile {
+  padding: 16px 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--rule, var(--accent));
+  box-shadow: none;
+
+  b { font-size: 26px; }
+  span { order: 0; margin: 0 0 2px; }
+  small { order: 2; }
+}
+
+// the joined strip the artboards use: one bar, a cell a figure, a coloured rule on each top edge
+.stage .tile-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+
+  > div {
+    position: relative;
+    padding: 10px 14px;
+    border-top: 3px solid var(--rule, var(--line-strong));
+    border-right: 1px solid var(--line);
+    min-width: 0;
+
+    &:last-child { border-right: 0; }
+    span { @include label; display: block; font-size: 10px; }
+    b { display: block; margin-top: 3px; font: 800 16px 'Barlow', sans-serif;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    small { display: block; font-size: 12px; color: var(--faint);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+}
+
+.stage .bar {
+  height: 7px;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  overflow: hidden;
+
+  i { display: block; height: 100%; background: var(--accent); }
+  &.low i { background: var(--loss); }
+  &.good i { background: var(--good); }
+}
+
+// a meter drawn as ticks, the way the artboards draw pressing, width and tempo
+.stage .ticks {
+  display: flex;
+  gap: 3px;
+
+  i {
+    flex: 1;
+    height: 7px;
+    background: var(--inset);
+
+    &.on { background: var(--warning); }
+  }
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+
+  dt { color: var(--faint); font-size: 13.5px; }
+  dd { margin: 0; font-weight: 700; text-align: right; font-size: 13.5px; }
+}
+
+// a result letter: a square, never a pill
+.res {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  font: 800 11px 'Barlow', sans-serif;
+  color: #fff;
+  background: var(--draw);
+
+  &.W { background: var(--win); }
+  &.L { background: var(--loss); }
+}
+
+.form { display: inline-flex; gap: 3px; }
+
+// --------------------------------------------------------------------- tabs
+//
+// One bordered group on the dark inset, carrying a purple underline, with the current tab
+// filled white and the navy back on it.
+
+.tab-bar {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px 0 0;
+  border: 1px solid var(--line-strong);
+  background: var(--inset);
+  box-shadow: inset 0 -2px 0 var(--purple);
+
+  .pad-btn {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin: 0 4px 0 0;
+    padding: 0 12px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: none;
+    color: var(--faint);
+    font: 800 11px 'Barlow', sans-serif;
+    letter-spacing: .14em;
+
+    &:last-child { border: 0; border-left: 1px solid var(--line-strong); margin: 0 0 0 4px; }
+  }
+
+  .tab {
+    height: 34px;
+    margin: 4px 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-2);
+    font: italic 800 14px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background .12s, color .12s;
+
+    &:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
+    &.active { color: #0e1a45; background: #f2f5fc; font-weight: 900; }
+  }
+}
+
+// ------------------------------------------------------- filters and chips
+//
+// The row above a long list: a search box, a few segmented choices, and whatever the screen
+// sorts by. Shared, because six screens have one and they should be the same row.
+
+.stage .filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  .spacer { flex: 1; }
+}
+
+.stage .search {
+  height: 36px;
+  min-width: 190px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--inset);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+
+  &::placeholder { color: var(--faint); }
+  &:focus { outline: none; border-color: var(--accent-line); }
+}
+
+.stage select.search { padding-right: 8px; }
+
+.stage .segments {
+  display: flex;
+  gap: 4px;
+
+  button {
+    height: 36px;
+    min-width: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--panel-2);
+    color: var(--text-2);
+    font: italic 900 12.5px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    cursor: pointer;
+
+    &:hover { color: var(--text); background: var(--panel-3); }
+    &.on { background: var(--accent); border-color: transparent; color: var(--accent-ink); box-shadow: inset 0 -3px 0 var(--accent-lip); }
+
+    small { margin-left: 6px; font-size: 11px; opacity: .7; font-style: normal; }
+  }
+
+  // the quieter variant: a chip row that names a list rather than filtering one
+  &.plain button.on { background: #f2f5fc; color: #0e1a45; border-color: transparent; box-shadow: none; }
+}
+
+// ------------------------------------------------------------------- tables
+
+.stage table.plain {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th {
+    font: italic 800 11px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px;
+    border-bottom: 2px solid var(--warning);
+    white-space: nowrap;
+  }
+
+  td { padding: 7px 10px; height: 34px; border-bottom: 1px solid var(--row-line); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:hover td { background: var(--hover); }
+
+  tr.yours td { background: var(--yours-row); font-weight: 800; }
+  tr.yours:hover td { background: var(--yours-row); }
+  tr.yours td:first-child { box-shadow: inset 4px 0 0 var(--good); }
+}
+
+.stage .big-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 6px 0 2px;
+  text-align: center;
+
+  .team {
+    flex: 1;
+    font: italic 900 20px var(--heading);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 11px;
+    min-width: 0;
+  }
+  .team:last-of-type { justify-content: flex-start; }
+  .score { font: italic 900 46px var(--heading); color: var(--text); min-width: 110px; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.stage .note {
+  padding: 10px 14px;
+  border-radius: 0;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.planned {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+
+  li { margin: 6px 0; }
+  b { color: var(--text); }
+}
+
+.empty-state { color: var(--faint); padding: 12px 0; }
+
+// --------------------------------------------------- the pieces with colour
+
+// a rating keeps the game's own scale, in Touchline's colours
+.stage .rating {
+  height: 22px;
+  min-width: 30px;
+  border-radius: 0;
+  font: 800 12.5px 'Barlow', sans-serif;
+  color: #0d1226;
+  background: #5e6b96;
+
+  &.r90 { background: #1fa968; }
+  &.r80 { background: var(--good); }
+  &.r70 { background: var(--accent); }
+  &.r60 { background: var(--warning); }
+  &.r50 { background: #f07a3e; }
+  &.r40 { background: var(--loss); color: #fff; }
+}
+
+// a chip is a bordered box on the dark inset, with its value in white
+.stage .chip {
+  background: var(--inset);
+  color: var(--muted);
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+
+  &.good { background: rgba(61, 213, 109, .12); color: var(--good); border-color: rgba(61, 213, 109, .45); }
+  &.warn { background: rgba(255, 138, 42, .12); color: var(--warning); border-color: rgba(255, 138, 42, .45); }
+  &.bad { background: rgba(229, 48, 74, .12); color: var(--loss); border-color: rgba(229, 48, 74, .45); }
+  &.info { background: rgba(59, 139, 255, .12); color: var(--info); border-color: rgba(59, 139, 255, .45); }
+  &.accent { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+}
+
+.stage .pad-btn {
+  background: var(--panel-2);
+  color: var(--faint);
+  border-radius: 0;
+
+  &.a { background: var(--btn-a); color: #04210f; }
+  &.b { background: var(--btn-b); color: #fff; }
+  &.x { background: var(--btn-x); color: #fff; }
+  &.y { background: var(--btn-y); color: #241b00; }
+}
+
+// Buttons. There are two: the yellow one, which is the action that moves the career on and is
+// the loudest thing on any screen, and the navy one for everything else. Both are 44px, square,
+// and set in the same italic capitals; the yellow one carries a darker lip along its bottom.
+//
+// The overlay container is dressed with the stage: a dialog's buttons are the same buttons, and
+// without this they came back as Material's rounded pills — and a danger button in a dialog, the
+// one place a destructive answer is actually asked for, came back yellow.
+.stage, .cdk-overlay-container {
+  .mat-mdc-button-base {
+    --mdc-filled-button-container-shape: 0;
+    --mdc-outlined-button-container-shape: 0;
+    --mdc-text-button-container-shape: 0;
+    --mdc-filled-button-container-height: 44px;
+    --mdc-outlined-button-container-height: 44px;
+    font: italic 900 15px 'Barlow', sans-serif;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-radius: 0;
+    padding: 0 22px;
+  }
+
+  .mat-mdc-unelevated-button,
+  .mat-mdc-raised-button {
+    --mdc-filled-button-container-color: var(--accent);
+    --mdc-filled-button-label-text-color: var(--accent-ink);
+    box-shadow: inset 0 -3px 0 var(--accent-lip);
+
+    &:hover:not(:disabled) { --mdc-filled-button-container-color: var(--accent-2); }
+  }
+
+  .mat-mdc-outlined-button {
+    --mdc-outlined-button-label-text-color: var(--text);
+    --mdc-outlined-button-outline-color: var(--line-strong);
+    background: var(--panel-2);
+
+    &:hover:not(:disabled) { background: var(--panel-3); }
+  }
+
+  .mat-mdc-button {
+    --mdc-text-button-label-text-color: var(--text-2);
+  }
+
+  // Material 21 reads the --mat-button-* tokens; the --mdc-* ones are kept because older
+  // component styles still fall back to them, and a half-dressed button is worse than either
+  .danger-button {
+    --mdc-outlined-button-label-text-color: #ff6b7f;
+    --mdc-outlined-button-outline-color: #7a2233;
+    --mdc-filled-button-container-color: var(--loss);
+    --mdc-filled-button-label-text-color: #fff;
+    --mat-button-filled-container-color: var(--loss);
+    --mat-button-filled-label-text-color: #fff;
+    --mat-button-outlined-label-text-color: #ff6b7f;
+    --mat-button-outlined-outline-color: #7a2233;
+    --mat-button-text-label-text-color: #ff6b7f;
+    --mat-button-protected-container-color: var(--loss);
+    --mat-button-protected-label-text-color: #fff;
+  }
+}
+
+// ------------------------------------------------------- the long lists
+
+.stage app-data-list {
+  // the long lists wear the same head as a plain table: italic yellow capitals over an orange
+  // rule, which is how the artboards mark a column heading
+  .head {
+    height: 36px;
+    font: italic 800 11px 'Barlow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--accent);
+    border-bottom: 2px solid var(--warning);
+  }
+
+  .row {
+    height: 36px;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--row-line);
+  }
+
+  .row.selected {
+    background: var(--yours-row) !important;
+    font-weight: 700;
+
+    &::before { background: var(--accent); border-radius: 0; top: 0; bottom: 0; width: 4px; }
+  }
+
+  // a badge is a bordered pill in Touchline, and the state it carries picks the colour
+  .badge {
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    opacity: 1;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  @each $state, $colour in (
+    'underway': var(--info), 'playing-today': var(--accent),
+    'key': var(--good), 'first-team': var(--info), 'rotation': var(--muted),
+    'backup': var(--muted), 'youth': var(--purple),
+    'available': var(--good), 'listed': var(--accent), 'contract-ends': var(--info),
+    'injured': var(--loss), 'banned': var(--loss), 'unhappy': var(--loss),
+    'ok': var(--good), 'failed': var(--loss), 'result-in': var(--info)
+  ) {
+    .badge[data-state='#{$state}'] { color: #{$colour}; border-color: color-mix(in srgb, #{$colour} 45%, transparent); background: color-mix(in srgb, #{$colour} 13%, transparent); }
+  }
+
+  .row[data-mark='1'] { --mark: var(--zone-1); }
+  .row[data-mark='2'] { --mark: var(--zone-2); }
+  .row[data-mark='3'] { --mark: var(--zone-3); }
+  .row[data-mark='4'] { --mark: var(--zone-4); }
+  .row[data-mark='5'] { --mark: var(--zone-5); }
+}
+
+// ------------------------------------------------------------------ dialogs
+//
+// The scrim stops at the hint bar: dimming the one line that explains the pad, at the moment a
+// pad user needs it, would be the wrong economy.
+
+.career-scrim.cdk-overlay-backdrop {
+  bottom: var(--hints-h);
+  background: rgba(4, 6, 18, .76);
+  backdrop-filter: blur(2px);
+}
+
+.career-dialog {
+  margin-bottom: var(--hints-h);
+
+  --mat-dialog-container-color: var(--panel);
+  --mat-dialog-container-shape: 0;
+  --mat-dialog-subhead-font: var(--heading);
+  --mat-dialog-subhead-size: 30px;
+  --mat-dialog-subhead-weight: 900;
+  --mat-dialog-subhead-line-height: 1;
+  --mat-dialog-subhead-color: var(--text);
+  --mat-dialog-supporting-text-color: var(--muted);
+  --mat-dialog-supporting-text-size: 14.5px;
+
+  // MDC caps a dialog surface at 560px, which would quietly undo the width set when it opens
+  --mat-dialog-container-max-width: none;
+
+  .mat-mdc-dialog-surface {
+    max-width: none;
+
+    // the yellow edge is the only decoration, and it earns its place: it is how you know the
+    // career stopped you, rather than that you opened something
+    border-top: 3px solid var(--accent);
+    border-radius: 0;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .6), 0 2px 8px rgba(0, 0, 0, .4);
+  }
+
+  .mat-mdc-dialog-title {
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+    padding: 22px 26px 16px;
+  }
+
+  .mat-mdc-dialog-content { padding: 0 26px; }
+  .mat-mdc-dialog-actions { padding: 16px 26px 20px; border-top: 1px solid var(--line); }
+}
+
+// -------------------------------------------------------------------- focus
+
+body.pad-mode {
+  .stage :focus,
+  .cdk-overlay-container :focus {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+}
+
+.stage, .cdk-overlay-container {
+  * { scrollbar-color: var(--line-strong) transparent; }
+}

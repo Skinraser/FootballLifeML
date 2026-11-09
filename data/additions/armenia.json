@@ -1,0 +1,685 @@
+{
+  "country": 193,
+  "name": "Armenia",
+  "researched": "2026-10-27",
+  "notes": [
+    "Armenian Premier League 2026-27 size 12: the league had 10 clubs in 2025-26 (11 in 2024-25), and the Football Federation of Armenia voted on 8 June 2026 to expand it to 12 (Wikipedia 2026-27 season page), so 12 is an officially agreed format change. The 12 clubs (soccer365 2026/2027 table, Wikipedia): the database's 10 plus Sardarapat (Armavir) and Syunik (Kapan), both new to the database. Nobody leaves. soccer365 lists BKMA as 'CSKA Yerevan'; it is the database's BKMA Yerevan [5488].",
+    "Squads: Sardarapat 26 players (Wikipedia squad of 9 Sep 2026, birth dates from soccer365's squad page or the same-named player the database already has), Syunik 30 players (Wikipedia squad of 26 Aug 2026, same method). soccer365 lists further Syunik players (Haik Galstyan, Styopa Tumanyan, Asier Izquierdo, Yura Arakelyan, Isaie Louis, Artem Harutyunyan, Yuri Maghakyan, Samvel Hakobyan, Sevak Aslanyan, Hamlet Asoyan, Ruben Yesayan, Artur Melikyan, Arman Simonyan) that Wikipedia doesn't have; they look like last season's First League squad and were left out.",
+    "Approximate birth years (no date found; year from the squad's typical age): Sardarapat - Ousmane Konaté 2001, Robert Potinyan 2004 (the database also has him with an approximate 2004), Esayi Baghramyan 2003, Christ Yann Lago 2002; Syunik - Kaique Santos 2002, Artyom Avagyan 2003, Rabbi Annor 2002, Kobbie Jones Enning 2002, João Brito (Angola) 2001, Godswill Odinakachi 2002, Diogo Sá 2000, Miguel Silva 2000. Positions of these come from Wikipedia's GK/DF/MF/FW (DF as CB, MF as CMF, FW as CF).",
+    "Birth dates taken from a same-named player the database already has (recognised and moved on import), not independently confirmed: Vayanga Doumbia, Armen Sargsyan, Hovhannes Kirakosyan, Suleiman Alabi, Florian Seri (database has him at Sol FC), Janik Davtyan, Vache Gabrielyan (at BKMA), Amanallah Souassi (at CS Hammam-Lif), Gagik Gevorgyan, Armen Tsatryan, Suren Arakelyan, Alen Karapetyan (database: CF), Samvel Sargsyan, Davit Barseghyan (at Ararat-Armenia, possibly on loan), Godwin Kalu (at AS Marsa), Arman Ghukasyan, Petros Afajanyan. Gor Matinyan: database 2004-01-23 (at Urartu), soccer365 2004-06-23; the database's date is used. Suren Harutyunyan: the database has two (2000 CB and 2009 LMF); Wikipedia lists Syunik's as a midfielder, so the 2009 one is used - unconfirmed. Artiom Litveacov is written 'Artem Litviakov' 1996-10-23 as in the database and soccer365 (Wikipedia: 26 Oct).",
+    "Levels 2 and 3 (Armenian First League, Amateur A-League) are not in the database."
+  ],
+  "leagues": [
+    {
+      "league": "Armenian Premier League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://soccer365.ru/competitions/462/",
+        "https://en.wikipedia.org/wiki/2026–27_Armenian_Premier_League",
+        "https://soccer365.ru/competitions/462/2025-2026/",
+        "https://soccer365.ru/competitions/462/2024-2025/"
+      ],
+      "line_up": [
+        {
+          "club": "Alashkert FC",
+          "db_id": 5458
+        },
+        {
+          "club": "Ararat Yerevan",
+          "db_id": 7451
+        },
+        {
+          "club": "Ararat-Armenia Yerevan",
+          "db_id": 5511
+        },
+        {
+          "club": "BKMA Yerevan",
+          "db_id": 5488
+        },
+        {
+          "club": "FC Noah Yerevan",
+          "db_id": 5504
+        },
+        {
+          "club": "FC Van",
+          "db_id": 5514
+        },
+        {
+          "club": "Gandzasar Kapan FC",
+          "db_id": 5456
+        },
+        {
+          "club": "Pyunik Yerevan",
+          "db_id": 356
+        },
+        {
+          "club": "Shirak Gyumri",
+          "db_id": 363
+        },
+        {
+          "club": "Urartu Yerevan",
+          "db_id": 5516
+        },
+        {
+          "club": "Sardarapat FC",
+          "db_id": null,
+          "from": "Armenian First League (not in the database)"
+        },
+        {
+          "club": "FC Syunik",
+          "db_id": null,
+          "from": "Armenian First League (not in the database)"
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "Sardarapat FC",
+          "short_name": "Sardarapat",
+          "sources": [
+            "https://en.wikipedia.org/wiki/FC_Sardarapat",
+            "https://soccer365.ru/clubs/32078/",
+            "https://premierleague.ffa.am/en/clubs/sardarapat-fa"
+          ],
+          "players": [
+            {
+              "name": "Sergey Mikaelyan",
+              "birth_date": "2002-07-21",
+              "nationality": "Armenia",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Hayk Hovhannisyan",
+              "birth_date": "2003-02-05",
+              "nationality": "Armenia",
+              "position": "LB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Vayanga Doumbia",
+              "birth_date": "2005-10-21",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Armen Sargsyan",
+              "birth_date": "2004-02-20",
+              "nationality": "Armenia",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Ousmane Konaté",
+              "birth_date": "2001",
+              "nationality": "Senegal",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Hovhannes Kirakosyan",
+              "birth_date": "2004-01-10",
+              "nationality": "Armenia",
+              "position": "AMF",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Levon Petrosyan",
+              "birth_date": "2004-03-24",
+              "nationality": "Armenia",
+              "position": "CF",
+              "height": 164,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Levon Vardanyan",
+              "birth_date": "2003-11-02",
+              "nationality": "Armenia",
+              "position": "CF",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Yuri Budagyan",
+              "birth_date": "2002-05-20",
+              "nationality": "Russia",
+              "position": "CMF",
+              "height": 171,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Robert Potinyan",
+              "birth_date": "2004",
+              "nationality": "Armenia",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Suleiman Alabi",
+              "birth_date": "2005-12-05",
+              "nationality": "Nigeria",
+              "position": "AMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Florian Seri",
+              "birth_date": "2006-10-08",
+              "nationality": "Côte d'Ivoire",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Esayi Baghramyan",
+              "birth_date": "2003",
+              "nationality": "Armenia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Tigran Ayunts",
+              "birth_date": "2000-03-15",
+              "nationality": "Armenia",
+              "position": "RB",
+              "height": 181,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Jean Quiñónez",
+              "birth_date": "2001-12-01",
+              "nationality": "Ecuador",
+              "position": "LB",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Serob Galstyan",
+              "birth_date": "2002-09-23",
+              "nationality": "Armenia",
+              "position": "RWF",
+              "height": 172,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Sergey Kochkanyan",
+              "birth_date": "2003-05-05",
+              "nationality": "Armenia",
+              "position": "RB",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Misak Hakobyan",
+              "birth_date": "2004-06-11",
+              "nationality": "Armenia",
+              "position": "LWF",
+              "height": 179,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Christ Yann Lago",
+              "birth_date": "2002",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Janik Davtyan",
+              "birth_date": "2008-09-04",
+              "nationality": "Armenia",
+              "position": "CMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Hamlet Minasyan",
+              "birth_date": "2003-01-15",
+              "nationality": "Armenia",
+              "position": "CF",
+              "height": 184,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Vache Gabrielyan",
+              "birth_date": "2007-03-12",
+              "nationality": "Armenia",
+              "position": "GK",
+              "height": 190,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Gor Matinyan",
+              "birth_date": "2004-01-23",
+              "nationality": "Armenia",
+              "position": "GK",
+              "height": 189,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Artur Daniyelyan",
+              "birth_date": "1998-02-09",
+              "nationality": "Armenia",
+              "position": "CB",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Artur_Daniyelyan",
+                "https://en.wikipedia.org/wiki/FC_Sardarapat"
+              ]
+            },
+            {
+              "name": "Gor Abrahamyan",
+              "birth_date": "2005-12-07",
+              "nationality": "Armenia",
+              "position": "AMF",
+              "height": 169,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            },
+            {
+              "name": "Arman Mkrtchyan",
+              "birth_date": "1999-07-09",
+              "nationality": "Armenia",
+              "position": "RB",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Sardarapat",
+                "https://soccer365.ru/clubs/32078/&tab=squads"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FC Syunik",
+          "short_name": "Syunik",
+          "sources": [
+            "https://en.wikipedia.org/wiki/FC_Syunik",
+            "https://soccer365.ru/clubs/7952/",
+            "https://premierleague.ffa.am/en/clubs/fc_syunik"
+          ],
+          "players": [
+            {
+              "name": "Mihran Hovhannisyan",
+              "birth_date": "2004-07-27",
+              "nationality": "Armenia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Arsen Galstyan",
+              "birth_date": "2002-05-01",
+              "nationality": "Armenia",
+              "position": "RB",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Gor Arakelyan",
+              "birth_date": "2003-01-10",
+              "nationality": "Armenia",
+              "position": "RB",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Amanallah Souassi",
+              "birth_date": "2002-12-16",
+              "nationality": "Tunisia",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Gagik Gevorgyan",
+              "birth_date": "2004-12-26",
+              "nationality": "Armenia",
+              "position": "DMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Erik Vardanyan",
+              "birth_date": "1999-03-08",
+              "nationality": "Armenia",
+              "position": "CMF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Kaique Santos",
+              "birth_date": "2002",
+              "nationality": "Brazil",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Armen Tsatryan",
+              "birth_date": "2007-07-25",
+              "nationality": "Armenia",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Armen Hovhannisyan",
+              "birth_date": "2000-03-07",
+              "nationality": "Armenia",
+              "position": "CF",
+              "height": 189,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Armen_Hovhannisyan_(footballer)",
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Suren Arakelyan",
+              "birth_date": "1996-07-12",
+              "nationality": "Armenia",
+              "position": "AMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Edgar Grigoryan",
+              "birth_date": "2005-05-31",
+              "nationality": "Armenia",
+              "position": "LWF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Maksim Khachatryan",
+              "birth_date": "2004-01-30",
+              "nationality": "Russia",
+              "position": "CMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maksim_Khachatryan",
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Alen Karapetyan",
+              "birth_date": "1996-03-09",
+              "nationality": "Armenia",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Erik Soghomonyan",
+              "birth_date": "2000-04-02",
+              "nationality": "Armenia",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Artyom Avagyan",
+              "birth_date": "2003",
+              "nationality": "Armenia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Samvel Sargsyan",
+              "birth_date": "2006-03-10",
+              "nationality": "Armenia",
+              "position": "CF",
+              "height": 183,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Perch Poghikyan",
+              "birth_date": "2000-02-03",
+              "nationality": "Armenia",
+              "position": "CB",
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Rabbi Annor",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Kobbie Jones Enning",
+              "birth_date": "2002",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Davit Barseghyan",
+              "birth_date": "2005-01-03",
+              "nationality": "Armenia",
+              "position": "AMF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Suren Harutyunyan",
+              "birth_date": "2009-05-25",
+              "nationality": "Armenia",
+              "position": "LMF",
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "João Brito",
+              "birth_date": "2001",
+              "nationality": "Angola",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Godwin Kalu",
+              "birth_date": "2006-03-09",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Godswill Odinakachi",
+              "birth_date": "2002",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Vahagn Hayrapetyan",
+              "birth_date": "1997-06-14",
+              "nationality": "Armenia",
+              "position": "DMF",
+              "height": 172,
+              "foot": "Right",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Artem Litviakov",
+              "birth_date": "1996-10-23",
+              "nationality": "Moldova",
+              "position": "CB",
+              "height": 190,
+              "foot": "Left",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Artiom_Litveacov",
+                "https://en.wikipedia.org/wiki/FC_Syunik",
+                "https://soccer365.ru/clubs/7952/&tab=squads"
+              ]
+            },
+            {
+              "name": "Diogo Sá",
+              "birth_date": "2000",
+              "nationality": "Portugal",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Miguel Silva",
+              "birth_date": "2000",
+              "nationality": "Portugal",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Arman Ghukasyan",
+              "birth_date": "2006-11-20",
+              "nationality": "Armenia",
+              "position": "GK",
+              "height": 188,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            },
+            {
+              "name": "Petros Afajanyan",
+              "birth_date": "1998-10-31",
+              "nationality": "Armenia",
+              "position": "DMF",
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/FC_Syunik"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

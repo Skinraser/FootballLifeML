@@ -1,0 +1,188 @@
+{
+  "country": 10,
+  "name": "Indonesia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-10"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate (PSSI sets them each season)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "idn-1",
+      "name": "Indonesian Super League",
+      "source": [
+        "Indonesian Super League"
+      ],
+      "level": 1,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-04",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "ind-2",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "three clubs really go down; cut to two because the Championship's third promotion place is a play-off between the two groups' runners-up, which cannot be written as one group's movement",
+        "the 2026-27 season started on 4 September 2026; the last match day is approximate"
+      ]
+    },
+    {
+      "id": "ind-2a",
+      "name": "Indonesian Championship Group I",
+      "source": [
+        "Indonesian Championship Group I"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [
+        {
+          "to": "idn-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Championship is one league played in two geographic groups: both groups are level 2",
+        "the real competition has 20 clubs over the two groups and plays a triple round-robin; the data has 10 here",
+        "each group's winner goes up; the third promotion place (a play-off between the two runners-up) is not expressible",
+        "relegation to Liga Nusantara is left out: it is not in the data",
+        "dates approximate: 11 September 2026 to 9 May 2027 for the competition"
+      ]
+    },
+    {
+      "id": "ind-2b",
+      "name": "Indonesian Championship Group II",
+      "source": [
+        "Indonesian Championship Group II"
+      ],
+      "level": 2,
+      "clubs": 10,
+      "rounds": 3,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-05-09"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [
+        {
+          "to": "idn-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the Championship is one league played in two geographic groups: both groups are level 2",
+        "each group's winner goes up; the third promotion place (a play-off between the two runners-up) is not expressible",
+        "relegation to Liga Nusantara is left out: it is not in the data",
+        "dates approximate"
+      ]
+    }
+  ],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Piala Indonesia",
+      "reason": "the national cup has not been played since 2018-19; the operator is only aiming to bring it back in 2027"
+    },
+    {
+      "source": "League Cup 2026-27",
+      "reason": "the new Super League / Championship cup is played as nine groups of four, not a knockout bracket"
+    },
+    {
+      "source": "Piala Presiden",
+      "reason": "a pre-season invitational tournament, not a domestic cup"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ind-2",
+      "level": 2,
+      "leagues": [
+        "ind-2a",
+        "ind-2b"
+      ],
+      "allocation": "by_league_history",
+      "feeders": {},
+      "keep_sizes": true,
+      "verify": [
+        "the Championship's two groups, which the Super League relegates into"
+      ]
+    }
+  ]
+}

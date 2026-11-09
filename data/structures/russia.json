@@ -1,0 +1,606 @@
+{
+  "country": 230,
+  "name": "Russia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-12"
+      },
+      {
+        "opens": "2027-01-25",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "transfer window dates are the usual RFU pattern, approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "rus-1",
+      "name": "Russian Premier League",
+      "source": [
+        "Russian Premier League"
+      ],
+      "level": 1,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-24",
+        "last": "2027-05-29"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rus-2",
+          "places": [
+            15,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "15th and 16th relegated directly; 13th and 14th play two-legged relegation play-offs against the First League's 3rd and 4th (Wikipedia, 2026-27 RPL)",
+        "winter break 7 Dec 2026 - 26 Feb 2027",
+        "tiebreakers: wins, then head-to-head, then goal difference (RPL regulations)"
+      ]
+    },
+    {
+      "id": "rus-2",
+      "name": "Russian First League",
+      "source": [
+        "Russian First Division"
+      ],
+      "level": 2,
+      "clubs": 18,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-07-18",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-1",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "rus-1",
+          "places": [
+            3,
+            3
+          ],
+          "format": "final2",
+          "final": "2027-06-03",
+          "against": {
+            "league": "rus-1",
+            "place": 14
+          }
+        },
+        {
+          "for": "promotion",
+          "to": "rus-1",
+          "places": [
+            4,
+            4
+          ],
+          "format": "final2",
+          "final": "2027-06-03",
+          "against": {
+            "league": "rus-1",
+            "place": 13
+          }
+        }
+      ],
+      "relegation": [
+        {
+          "to": "rus-3",
+          "places": [
+            17,
+            18
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "in reality the bottom four go down to Division A; cut to two here so it matches the two clubs Division A Gold promotes with the data's smaller Gold group",
+        "play-off final date approximate",
+        "top two promoted; 3rd and 4th play two-legged ties against the RPL's 14th and 13th"
+      ]
+    },
+    {
+      "id": "rus-3",
+      "name": "Second League Division A Gold",
+      "source": [
+        "Russian Second Division A Gold"
+      ],
+      "level": 3,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-2",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rus-4",
+          "places": [
+            9,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "real tier 3: Division A's Gold group, top two promoted to the First League, bottom placed clubs down to the Silver group",
+        "the data's Gold group has 10 clubs (real is larger), so two down matches the two the Silver group sends up",
+        "dates approximate"
+      ]
+    },
+    {
+      "id": "rus-4",
+      "name": "Second League Division A Silver",
+      "source": [
+        "Russian Second Division A Silver"
+      ],
+      "level": 4,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-3",
+          "places": [
+            1,
+            2
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "rus-5",
+          "places": [
+            7,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the Silver group of Division A: top clubs go up into the Gold group, bottom clubs down to Division B",
+        "four relegated so the four Division B group winners balance; the real number depends on the Division B licence round",
+        "dates approximate"
+      ]
+    },
+    {
+      "id": "rus-5a",
+      "name": "Second League Division B Group 1",
+      "source": [
+        "Russian Second Division B - Group 1"
+      ],
+      "level": 5,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-4",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 4 of the real pyramid; the four Division B groups are one level here, so all four are level 5 in this file (there is no level below them in the data)",
+        "group winner promoted to Division A Silver; in reality the four winners go up and the runners-up may play off, which isn't modelled",
+        "Division B runs spring-autumn in some groups; the dates here are approximate August-May",
+        "club counts are the data's (real groups are larger)"
+      ]
+    },
+    {
+      "id": "rus-5b",
+      "name": "Second League Division B Group 2",
+      "source": [
+        "Russian Second Division B - Group 2"
+      ],
+      "level": 5,
+      "clubs": 15,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-4",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 4 of the real pyramid; the four Division B groups are one level here, so all four are level 5 in this file (there is no level below them in the data)",
+        "group winner promoted to Division A Silver; in reality the four winners go up and the runners-up may play off, which isn't modelled",
+        "Division B runs spring-autumn in some groups; the dates here are approximate August-May",
+        "club counts are the data's (real groups are larger)"
+      ]
+    },
+    {
+      "id": "rus-5c",
+      "name": "Second League Division B Group 3",
+      "source": [
+        "Russian Second Division B - Group 3"
+      ],
+      "level": 5,
+      "clubs": 15,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-4",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 4 of the real pyramid; the four Division B groups are one level here, so all four are level 5 in this file (there is no level below them in the data)",
+        "group winner promoted to Division A Silver; in reality the four winners go up and the runners-up may play off, which isn't modelled",
+        "Division B runs spring-autumn in some groups; the dates here are approximate August-May",
+        "club counts are the data's (real groups are larger)"
+      ]
+    },
+    {
+      "id": "rus-5d",
+      "name": "Second League Division B Group 4",
+      "source": [
+        "Russian Second Division B - Group 4"
+      ],
+      "level": 5,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "wins",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "rus-4",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "level 4 of the real pyramid; the four Division B groups are one level here, so all four are level 5 in this file (there is no level below them in the data)",
+        "group winner promoted to Division A Silver; in reality the four winners go up and the runners-up may play off, which isn't modelled",
+        "Division B runs spring-autumn in some groups; the dates here are approximate August-May",
+        "club counts are the data's (real groups are larger)"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "rus-cup",
+      "name": "Russian Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "pr",
+          "name": "Preliminary round",
+          "date": "2026-07-15",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Round of 64",
+          "date": "2026-08-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r3",
+          "name": "Round of 32",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-03-03",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-14",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-28"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-22",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "pr",
+          "league": "rus-5a",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "rus-5b",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "rus-5c",
+          "selection": "all"
+        },
+        {
+          "round": "pr",
+          "league": "rus-5d",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rus-4",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "rus-3",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "rus-2",
+          "selection": "all"
+        },
+        {
+          "round": "r2",
+          "league": "rus-1",
+          "selection": "all"
+        }
+      ],
+      "verify": [
+        "the real Russian Cup is two parallel paths (RPL path and Regions path) with a double-elimination group of the top clubs; that isn't expressible, so a plain knockout with the same entry levels is used",
+        "round dates approximate"
+      ]
+    },
+    {
+      "id": "rus-sc",
+      "name": "Russian Super Cup",
+      "kind": "single_match",
+      "rounds": [
+        {
+          "id": "m",
+          "name": "Match",
+          "date": "2026-07-11",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [],
+      "participants": [
+        {
+          "kind": "league_place",
+          "league": "rus-1",
+          "place": 1
+        },
+        {
+          "kind": "cup_winner",
+          "cup": "rus-cup"
+        }
+      ],
+      "fallback": {
+        "kind": "league_place",
+        "league": "rus-1",
+        "place": 2
+      },
+      "verify": [
+        "played shortly before the season; date approximate"
+      ]
+    }
+  ],
+  "excluded": []
+}

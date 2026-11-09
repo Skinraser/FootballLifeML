@@ -1,0 +1,1296 @@
+{
+  "country": 58,
+  "name": "Egypt",
+  "researched": "2026-10-27",
+  "notes": [
+    "Egyptian Premier Division: 20 clubs. Sizes: 18 in 2022-23, 2023-24 and 2024-25 (2024-25 relegation cancelled), 21 in 2025-26, 20 from 2026-27 by the league's official reorganisation (4 relegated, 3 promoted). The database's 20 clubs are exactly the 2026-27 line-up (checked on Wikipedia's 2026-27 page and soccer365's 2026/2027 table). No changes, no squad gaps.",
+    "Egyptian Second Division (Second Division A): 20 clubs. Sizes: 20 in 2023-24 and 2024-25, 18 in 2025-26, back to 20 from 2026-27 (Wikipedia: 'from 2026-27 the league will have 20 teams'). 2026-27 line-up from soccer365's 2026/2027 table, matching 4score's fixtures: 13 clubs stayed, Haras El Hodoud, Ismaily, Ismailia Electricity (Kahraba Ismailia) and Pharco came down from the Premier League, and Al Nasr (Cairo), Delta United and Team FC came up from Second Division B. Aswan and Raya left (relegated to Second Division B, a level the database doesn't have).",
+    "Delta United Club is the club soccer365 calls 'Mega Sport' (Sofascore's page for Delta United Club uses the slug 'mega-sport-belqas'; same fixtures). It is named Delta United Club here.",
+    "Squads of the three new clubs are thin: no site publishes a full current squad for them. Al Nasr Cairo has 8 players and Team FC 6 (Sofascore's squad pages), and Delta United 2 (soccer365's 2026/27 scorer list; Sofascore has no players for it). Only players named in full are listed. Players known only by an initial on soccer365 are left out, for example Al Nasr's Y. Diab, A. Sabiq and I. Al-Tatsh, and Team FC's R. El Malky, A. Khalil and A. Sobhi.",
+    "Squad top-ups for Dayrout, El Mansoura, La Viena and Maleyat Kafr El Zayat come from Sofascore's squad pages plus soccer365's 2026/27 player stats. Players the database already has elsewhere use the database's name and birth date, so they are moved on import: Walid Ateya, Mahmoud Abdelmonsef, Fares Tarek (from Tanta), Mohamed Wagdi, Bashar Ashraf (from Ismaily), Abdallah Gomaa (from Baladeyet), Shawky El Danin (from Pharco), Amar Sharaf Eldin (from Proxy), Youssef Fawzi (from Ghazl El-Mahalla), Youssef Afifi (from El Gouna), Mohab Ashraf (from Baladeyet), Hassan El Hattab (from Wadi Degla), Mohamed El Shazly (from Tanta), Bogy and Marwan El Nagar (from La Viena), plus the free agents Islam Tamer and Ahmed El Sharkawy. Each match uses the same full name; the two clubs' sources haven't been cross-checked.",
+    "Left out: Alaa El Badry (Sofascore lists him at Dayrout, but soccer365 has an 'A. El Badry' scoring for Maleyat in 2026/27, where the database already has him); Samuel Amoto (Maleyat, nationality unknown).",
+    "Approximate values: every player without a database match has an approximate birth year from his club's average squad age on Sofascore (Dayrout and La Viena 2001, Maleyat 1999, El Mansoura 1997). Al Nasr, Team FC and Delta United have no average shown, so they get 1998. Positions are Sofascore's broad groups mapped to placeholders (forward CF, midfielder CMF, defender CB, goalkeeper GK), and CMF where none is shown. Nationality is Egypt for these Egyptian-named players.",
+    "2026-10-27: at the user's request, 50 generated (made-up) players were added to thin squads, marked \"generated\": true, with approximate birth years and random names from this country's players."
+  ],
+  "leagues": [
+    {
+      "league": "Egyptian Premier Division",
+      "level": 1,
+      "real_clubs": 20,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Egyptian_Premier_League",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Egyptian_Premier_League",
+        "https://soccer365.ru/competitions/562/"
+      ],
+      "line_up": [
+        {
+          "club": "Abu Qir Fertilizers Club",
+          "db_id": 7856
+        },
+        {
+          "club": "Al-Ahly Sporting Club",
+          "db_id": 7752
+        },
+        {
+          "club": "Al-Ittihad Alexandria",
+          "db_id": 8605
+        },
+        {
+          "club": "Al-Masry Sporting Club",
+          "db_id": 8756
+        },
+        {
+          "club": "Arab Contractors",
+          "db_id": 8753
+        },
+        {
+          "club": "Assiut Petroleum",
+          "db_id": 7773
+        },
+        {
+          "club": "Ceramica Cleopatra",
+          "db_id": 8123
+        },
+        {
+          "club": "ENPPI Club",
+          "db_id": 8923
+        },
+        {
+          "club": "El Gouna Football Club",
+          "db_id": 7792
+        },
+        {
+          "club": "El Qanah",
+          "db_id": 8758
+        },
+        {
+          "club": "Ghazl El-Mahalla",
+          "db_id": 8757
+        },
+        {
+          "club": "Modern Sport",
+          "db_id": 8364
+        },
+        {
+          "club": "National Bank of Egypt",
+          "db_id": 8095
+        },
+        {
+          "club": "Petrojet Football Club",
+          "db_id": 7772
+        },
+        {
+          "club": "Pyramids Football Club",
+          "db_id": 8230
+        },
+        {
+          "club": "Smouha Sporting Club",
+          "db_id": 7844
+        },
+        {
+          "club": "Tala'ea Al-Gaish",
+          "db_id": 8954
+        },
+        {
+          "club": "Wadi Degla Football Club",
+          "db_id": 8294
+        },
+        {
+          "club": "ZED Football Club",
+          "db_id": 8310
+        },
+        {
+          "club": "Zamalek Sporting Club",
+          "db_id": 7760
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Egyptian Second Division",
+      "level": 2,
+      "real_clubs": 20,
+      "sources": [
+        "https://soccer365.ru/competitions/2082/",
+        "https://4score.ru/leagues/3252/",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Egyptian_Second_Division_A",
+        "https://www.sofascore.com/football/tournament/egypt/egyptian-second-division-a/10536"
+      ],
+      "line_up": [
+        {
+          "club": "Baladeyet El-Mahalla",
+          "db_id": 8765
+        },
+        {
+          "club": "Dayrout Sporting Club",
+          "db_id": 8094
+        },
+        {
+          "club": "El Dakhleya",
+          "db_id": 7848
+        },
+        {
+          "club": "El Mansoura",
+          "db_id": 8755
+        },
+        {
+          "club": "El Sekka",
+          "db_id": 8047
+        },
+        {
+          "club": "FC Masar",
+          "db_id": 8531
+        },
+        {
+          "club": "Haras El Hodoud",
+          "db_id": 8838,
+          "from": "Egyptian Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Ismailia Electricity",
+          "db_id": 8041,
+          "from": "Egyptian Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Ismaily Sporting Club",
+          "db_id": 7761,
+          "from": "Egyptian Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "La Viena Football Club",
+          "db_id": 8324
+        },
+        {
+          "club": "Maleyat Kafr El Zayat",
+          "db_id": 7858
+        },
+        {
+          "club": "Military Production",
+          "db_id": 7843
+        },
+        {
+          "club": "Pharco Football Club",
+          "db_id": 8045,
+          "from": "Egyptian Premier Division (relegated 2025-26)"
+        },
+        {
+          "club": "Proxy Sporting Club",
+          "db_id": 8360
+        },
+        {
+          "club": "Tanta Sporting Club",
+          "db_id": 7774
+        },
+        {
+          "club": "Telecom Egypt",
+          "db_id": 7790
+        },
+        {
+          "club": "Tersana Sporting Club",
+          "db_id": 8759
+        },
+        {
+          "club": "Al Nasr Cairo",
+          "db_id": null,
+          "from": "Egyptian Second Division B (promoted)"
+        },
+        {
+          "club": "Delta United Club",
+          "db_id": null,
+          "from": "Egyptian Second Division B (promoted)"
+        },
+        {
+          "club": "Team FC",
+          "db_id": null,
+          "from": "Egyptian Second Division B (promoted)"
+        }
+      ],
+      "leaving": [
+        {
+          "club": "Aswan Sporting Club",
+          "db_id": 8760,
+          "to_league": null,
+          "why": "relegated to Second Division B after 2025-26 (not in the database)"
+        },
+        {
+          "club": "Raya Sporting Club",
+          "db_id": 8040,
+          "to_league": null,
+          "why": "relegated to Second Division B after 2025-26 (not in the database)"
+        }
+      ],
+      "missing_clubs": [
+        {
+          "name": "Al Nasr Cairo",
+          "short_name": "Al Nasr",
+          "sources": [
+            "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+            "https://soccer365.ru/clubs/9204/"
+          ],
+          "players": [
+            {
+              "name": "Ahmed Hussein",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Mostafa Bahaa",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Mustafa Abdelkader",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Youssef Afifi",
+              "birth_date": "2001-02-22",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Mohab Ashraf",
+              "birth_date": "2000-08-30",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Ahmed Kasem",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Youssef Gamal",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Hussein El Husseiny",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/al-nasr-cairo/150894",
+                "https://soccer365.ru/clubs/9204/"
+              ]
+            },
+            {
+              "name": "Sobhy Hamada",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Bostangy",
+              "birth_date": "2002",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Alvin Saber",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Sheikh",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hassan Bahnasi",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fadel Sharaf",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Amer Adawy",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yassin Hamed",
+              "birth_date": "2004",
+              "nationality": "Egypt",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Osama Badry",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Tarek Ibrahim",
+              "birth_date": "2002",
+              "nationality": "Egypt",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Hosny",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mostafa Alaa",
+              "birth_date": "1996",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Anwar",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohammed Abdelaziz",
+              "birth_date": "2003",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Delta United Club",
+          "short_name": "Delta United",
+          "sources": [
+            "https://soccer365.ru/clubs/35290/&tab=players",
+            "https://www.sofascore.com/football/team/mega-sport-belqas/1249562"
+          ],
+          "players": [
+            {
+              "name": "Ahmed Shika",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://soccer365.ru/clubs/35290/&tab=players",
+                "https://www.sofascore.com/football/team/mega-sport-belqas/1249562"
+              ]
+            },
+            {
+              "name": "Mohamed El Shazly",
+              "birth_date": "1989-07-10",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://soccer365.ru/clubs/35290/&tab=players",
+                "https://www.sofascore.com/football/team/mega-sport-belqas/1249562"
+              ]
+            },
+            {
+              "name": "Marc Salam",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Saber",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaled Fatouh",
+              "birth_date": "1994",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Bilal Sosta",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Karim Degawy",
+              "birth_date": "2000",
+              "nationality": "Egypt",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssry Alshahat",
+              "birth_date": "2002",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Sam Fathy",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Karim Aboelfadl",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "El Abdelhamed",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Houssam",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mahmoud Yassin",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Medhat Mousa",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Seif Farghaly",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Kamel",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ragab Mohamed",
+              "birth_date": "2005",
+              "nationality": "Egypt",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Hamza Abdelhamid",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yann Refai",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Khaled Gazzar",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Haggag Wensh",
+              "birth_date": "2002",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahim Gamal",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        },
+        {
+          "name": "Team FC",
+          "short_name": "Team FC",
+          "sources": [
+            "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+            "https://soccer365.ru/clubs/31023/"
+          ],
+          "players": [
+            {
+              "name": "Karim Abdoun",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Mohamed Hamdi",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Mahmoud Fahmy",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Ibraheem Abu Omair",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Galal Fares",
+              "birth_date": "1998",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Hassan El Hattab",
+              "birth_date": "1995-02-23",
+              "nationality": "Egypt",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/team-fc-cairo/503227",
+                "https://soccer365.ru/clubs/31023/"
+              ]
+            },
+            {
+              "name": "Amgad Yehia",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Youssef Refai",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Abdelsattar",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdelrahman Zoughbi",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "GK",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "El Reda",
+              "birth_date": "1993",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ahmed Sabry",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Fares Seha",
+              "birth_date": "1995",
+              "nationality": "Egypt",
+              "position": "RMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ali Gomaa",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "LMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Abdelaziz Mosaad",
+              "birth_date": "2002",
+              "nationality": "Egypt",
+              "position": "CB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Yann Rashed",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "AMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Kamal Wahid",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "RWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Moamen Esmail",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "LWF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Taher Otaka",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "RB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Ibrahim Nader",
+              "birth_date": "2006",
+              "nationality": "Egypt",
+              "position": "LB",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Mohamed Moghazi",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "DMF",
+              "generated": true,
+              "sources": []
+            },
+            {
+              "name": "Basem Scholes",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "generated": true,
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "squad_additions": [
+        {
+          "club": "Dayrout Sporting Club",
+          "sources": [
+            "https://www.sofascore.com/football/team/dayrout-sc/216501",
+            "https://soccer365.ru/clubs/23167/&tab=players"
+          ],
+          "players": [
+            {
+              "name": "Islam Tamer",
+              "birth_date": "1999-09-09",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Abdel Razek",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Said Mohamed",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Ashraf",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Mostafa Ahmed Tawfiek",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Abdel Mawgod",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed El Sharkawy",
+              "birth_date": "1997-09-24",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Seif Mohamed",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Ibrahim Dodo",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            },
+            {
+              "name": "Bogy",
+              "birth_date": "1999-07-28",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/dayrout-sc/216501",
+                "https://soccer365.ru/clubs/23167/&tab=players"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "El Mansoura",
+          "sources": [
+            "https://www.sofascore.com/football/team/el-mansoura/187860",
+            "https://soccer365.ru/clubs/20110/&tab=players"
+          ],
+          "players": [
+            {
+              "name": "Walid Ateya",
+              "birth_date": "1998-02-14",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Medhat Fakousa",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Islam Gamal",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Gabal",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Kasem Rabia",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Hazem Hany Shokry",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Ayman",
+              "birth_date": "1997",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Marwan El Nagar",
+              "birth_date": "1997-02-23",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            },
+            {
+              "name": "Mahmoud Abdelmonsef",
+              "birth_date": "1997-05-22",
+              "nationality": "Egypt",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/el-mansoura/187860",
+                "https://soccer365.ru/clubs/20110/&tab=players"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "La Viena Football Club",
+          "sources": [
+            "https://www.sofascore.com/football/team/la-viena-fc/375762",
+            "https://soccer365.ru/clubs/20108/&tab=players"
+          ],
+          "players": [
+            {
+              "name": "Mohammed Saad",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Wagdi",
+              "birth_date": "2002-03-04",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Bashar Ashraf",
+              "birth_date": "2006-08-20",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Abdel Samia Ibrahim",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Hazem Abdel Sattar",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Abdallah El Saeed",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Hossam El Saana",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Abdallah Gomaa",
+              "birth_date": "1996-01-10",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Fares Tarek",
+              "birth_date": "2000-01-14",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Hazem Khaled",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Hamada Farouk",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Gamal",
+              "birth_date": "2001",
+              "nationality": "Egypt",
+              "position": "GK",
+              "sources": [
+                "https://www.sofascore.com/football/team/la-viena-fc/375762",
+                "https://soccer365.ru/clubs/20108/&tab=players"
+              ]
+            }
+          ]
+        },
+        {
+          "club": "Maleyat Kafr El Zayat",
+          "sources": [
+            "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+            "https://soccer365.ru/clubs/32450/&tab=players"
+          ],
+          "players": [
+            {
+              "name": "Shawky El Danin",
+              "birth_date": "2006-08-16",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Osama",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Youssef Fawzi",
+              "birth_date": "2002-02-02",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Amar Sharaf Eldin",
+              "birth_date": "1995-01-07",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Omar Saoudi",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Abo Egela",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohamed Fares",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Hassan Tarek",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Zaki",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Mahmoud Bassiouny",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Mahmoud Mangawy",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Mohammed Abdel Kader",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            },
+            {
+              "name": "Ahmed Abou Ghaly",
+              "birth_date": "1999",
+              "nationality": "Egypt",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/maleyeit-kafr-el-zayiat/187861",
+                "https://soccer365.ru/clubs/32450/&tab=players"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

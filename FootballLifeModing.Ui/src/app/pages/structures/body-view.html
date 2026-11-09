@@ -1,0 +1,82 @@
+<!-- the body: rankings, competitions and their stages -->
+<section class="panel body" [class.hidden]="wide()">
+  @if (body(); as b) {
+    <div class="head">
+      <h2 class="title">{{ b.name }}</h2>
+      @if (dirty()) { <span class="chip warn">Unsaved</span> }
+      @else {
+        <span class="chip" [class.good]="problems().length === 0" [class.warn]="problems().length > 0">
+          {{ problems().length === 0 ? 'Complete' : problems().length + ' to fix' }}</span>
+      }
+      <span class="spacer"></span>
+      <button matButton (click)="revert()" [disabled]="!dirty()">Revert</button>
+      <button matButton="filled" (click)="save()" [disabled]="!dirty()"><span class="pad-btn x">X</span> Save</button>
+    </div>
+
+    <div class="scroll">
+      <button class="card" [class.selected]="isSelected(null)" (click)="selectBody()">
+        <span class="name">{{ b.name }} itself<small>name, regions, what to verify</small></span>
+      </button>
+
+      <div class="label">Rankings</div>
+      @for (r of b.rankings; track r) {
+        <button class="card" [class.selected]="isSelected(r)" (click)="selectRanking(r)">
+          <span class="name">{{ r.name }}<small>{{ r.seasons ? r.seasons + ' seasons' : 'running rating' }} · {{ r.table.length }} {{ r.of === 'club' ? 'clubs' : r.of === 'national_team' ? 'teams' : 'ranked' }}</small></span>
+        </button>
+      }
+
+      @for (c of b.competitions; track c) {
+        <div class="label">{{ c.name }} <em>{{ c.edition }}</em></div>
+        <button class="card competition" [class.selected]="isSelected(c)" (click)="selectCompetition(c)">
+          <span class="name">Who enters<small>{{ c.entry.rows.length }} rows · {{ c.entry.holders.length }} holders</small></span>
+          <span class="mark" [class.bad]="entryProblems(c) > 0">{{ entryProblems(c) > 0 ? '!' : '✓' }}</span>
+        </button>
+        @for (s of c.stages; track s) {
+          <button class="card" [class.selected]="isSelected(s)" (click)="selectStage(s)">
+            <span class="name">{{ s.name }}
+              @for (t of tags(s); track t) { <span class="tag">{{ t }}</span> }
+              <small>{{ stageLine(s) }}</small></span>
+            <span class="mark" [class.bad]="problemsOf(s.id) > 0">{{ problemsOf(s.id) > 0 ? '!' : '✓' }}</span>
+          </button>
+        }
+      }
+    </div>
+
+    <div class="actions">
+      @if (competition()) { <button matButton="tonal" (click)="addStage()">Add stage{{ stage() ? ' after' : '' }}</button> }
+      @if (stage()) {
+        <button matButton class="icon" (click)="moveStage(-1)" aria-label="Move stage up">↑</button>
+        <button matButton class="icon" (click)="moveStage(1)" aria-label="Move stage down">↓</button>
+      }
+      <button matButton="tonal" (click)="addCompetition()">Add competition</button>
+      <button matButton="tonal" (click)="addRanking()">Add ranking</button>
+      @if (selected().kind !== 'body') { <button matButton (click)="remove()">Remove {{ selected().kind }}</button> }
+    </div>
+
+    <div class="problems">
+      <span class="muted">{{ problems().length === 0 ? 'No problems: every stage gets as many clubs as it has.' : problems().length + ' problem' + (problems().length === 1 ? '' : 's') }}</span>
+      @for (p of problems(); track $index) {
+        <button class="problem" (click)="selectProblem(p)">{{ p.message }}</button>
+      }
+    </div>
+  } @else {
+    <p class="muted">Loading…</p>
+  }
+</section>
+
+<!-- the chosen part's editor -->
+<section class="panel details" [class.wide]="wide()">
+  @if (body(); as b) {
+    @let d = data()!;
+    @if (stage(); as x) {
+      <app-stage-editor [stage]="x.stage" [competition]="x.competition" [body]="b" [data]="d" [inputs]="inputs()"
+                        [version]="version()" [(tab)]="tab" (changed)="changed()" />
+    } @else if (selected().kind === 'competition' && competition(); as c) {
+      <app-competition-editor [competition]="c" [body]="b" [data]="d" [version]="version()" [(tab)]="tab" (changed)="changed()" />
+    } @else if (ranking(); as r) {
+      <app-ranking-editor [ranking]="r" [body]="b" [data]="d" [version]="version()" [(tab)]="tab" (changed)="changed()" />
+    } @else {
+      <app-body-settings [body]="b" [version]="version()" (changed)="changed()" />
+    }
+  }
+</section>

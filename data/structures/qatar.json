@@ -1,0 +1,236 @@
+{
+  "country": 30,
+  "name": "Qatar",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-30"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-05"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "qat-1",
+      "name": "Qatar Stars League",
+      "source": [
+        "Qatar Stars League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-11",
+        "last": "2027-04-24"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "qat-2",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "12 clubs, double round-robin, September to April; the bottom club goes down and the Second Division champion comes up",
+        "some sources also describe a play-off between the Second Division's leader and the Stars League's 10th; it isn't confirmed for 2026/27 and is left out",
+        "match days approximate"
+      ]
+    },
+    {
+      "id": "qat-2",
+      "name": "Qatari Second Division",
+      "source": [
+        "Qatari Second Division"
+      ],
+      "level": 2,
+      "clubs": 11,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-09-18",
+        "last": "2027-04-17"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "fair_play"
+      ],
+      "promotion": [
+        {
+          "to": "qat-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "champion promoted to the Qatar Stars League; there is no relegation from the Second Division in practice",
+        "bottom of the career pyramid: Qatar Stars League 3 isn't in the data",
+        "the data has 11 clubs; match days approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Sheikh Jassem Cup",
+      "reason": "a pre-season tournament whose field and format change from year to year and aren't published for 2026/27"
+    },
+    {
+      "source": "Qatari Stars Cup",
+      "reason": "a mid-season round-robin group tournament, not a knockout bracket, so it can't be expressed in this format"
+    },
+    {
+      "source": "Qatar FA Cup",
+      "reason": "takes the bottom eight Stars League clubs and the whole Second Division; the 'lowest' selection can't be split that way together with the Emir Cup's full field"
+    }
+  ],
+  "cups": [
+    {
+      "id": "qat-emir",
+      "name": "Emir of Qatar Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2027-02-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-10",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-04-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-05",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "qat-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "qat-2",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "open to all clubs of both divisions (23 in the data), so the first round has byes",
+        "round dates approximate; the Emir Cup is normally played late in the season and the final falls around 18 December in some years"
+      ]
+    },
+    {
+      "id": "qat-cup",
+      "name": "Qatar Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-25",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-02",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "sf",
+          "league": "qat-1",
+          "selection": "highest",
+          "count": 4
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "a post-season knockout for the Stars League's top four; dates approximate"
+      ]
+    }
+  ]
+}

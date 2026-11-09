@@ -1,0 +1,557 @@
+{
+  "country": 162,
+  "name": "Australia",
+  "season": {
+    "starts": "2026-10-01",
+    "ends": "2027-09-30",
+    "windows": [
+      {
+        "opens": "2026-09-01",
+        "closes": "2026-10-31"
+      },
+      {
+        "opens": "2027-01-05",
+        "closes": "2027-02-02"
+      }
+    ],
+    "verify": [
+      "the country has two calendars: the A-League runs October-May, the state NPL competitions February-September; the season is set to October-September so both fit, approximate",
+      "transfer windows are approximate (A-League windows are set by Football Australia each year)"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "aus-1",
+      "name": "Isuzu UTE A-League",
+      "source": [
+        "Isuzu UTE A-League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-16",
+        "last": "2027-04-25"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "aus-2",
+          "places": [
+            10,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "the A-League is a closed league: there is no promotion or relegation to or from the state NPL competitions, and Football Australia has not committed to one; the career needs the pyramid joined up, so three down / three up (one per state league in the data) is invented",
+        "the real league has 13 clubs including Auckland FC and Wellington Phoenix (New Zealand); the data has 12",
+        "the title is decided by a finals series after the regular season; not expressible, so the premier (1st) is the champion",
+        "match days approximate: the 2026-27 season runs mid-October to late April with the grand final in May"
+      ]
+    },
+    {
+      "id": "aus-2q",
+      "name": "National Premier Leagues - Queensland",
+      "source": [
+        "National Premier Leagues - Queensland"
+      ],
+      "level": 2,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-20",
+        "last": "2027-09-04"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "aus-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "aus-3",
+          "places": [
+            12,
+            12
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "promotion to the A-League is invented (see the A-League); in reality the NPL premiers qualify for the Australian Championship, which is not in the data",
+        "NPL Queensland really relegates to the Queensland Premier League (not in the data); relegation is sent to the level-3 group, which only holds New South Wales leagues",
+        "each state league also plays a finals series for the championship; not expressible",
+        "match days approximate (February-September)"
+      ],
+      "region": "qld"
+    },
+    {
+      "id": "aus-2v",
+      "name": "National Premier Leagues - Victoria",
+      "source": [
+        "National Premier Leagues - Victoria"
+      ],
+      "level": 2,
+      "clubs": 14,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-20",
+        "last": "2027-09-04"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "aus-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "aus-3",
+          "places": [
+            14,
+            14
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "promotion to the A-League is invented (see the A-League)",
+        "NPL Victoria really relegates three clubs to Victorian State League 1 (not in the data); cut to one, sent to the level-3 group",
+        "match days approximate (February-September)"
+      ],
+      "region": "vic"
+    },
+    {
+      "id": "aus-2n",
+      "name": "National Premier Leagues - NSW",
+      "source": [
+        "National Premier Leagues - NSW"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-20",
+        "last": "2027-09-04"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "aus-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "aus-3",
+          "places": [
+            16,
+            16
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "promotion to the A-League is invented (see the A-League)",
+        "one club goes down to Football NSW League One, which is in the data",
+        "match days approximate (February-September)"
+      ],
+      "region": "nsw"
+    },
+    {
+      "id": "aus-3n",
+      "name": "Football NSW League One",
+      "source": [
+        "Football NSW League One"
+      ],
+      "level": 3,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-27",
+        "last": "2027-09-04"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "aus-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "aus-2",
+          "places": [
+            2,
+            5
+          ],
+          "format": "semis1-final1",
+          "final": "2027-09-18"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "one club goes up to NPL NSW in reality; a second place through a play-off of 2nd-5th is added so that the three level-2 leagues' relegations balance",
+        "the level below (NSW League Two) is not in the data, so nobody goes down",
+        "match days approximate (February-September)",
+        "the promotion play-off had no final date, so it was never laid out and nobody came up through it; set to 2027-09-18, 2 round(s) a week apart after the last match on 2027-09-04"
+      ]
+    },
+    {
+      "id": "aus-3nn",
+      "name": "NNSW Northern League One",
+      "source": [
+        "NNSW Northern League One"
+      ],
+      "level": 3,
+      "clubs": 10,
+      "rounds": 2,
+      "dates": {
+        "first": "2027-02-27",
+        "last": "2027-09-04"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "goal_difference",
+        "goals_for",
+        "h2h_points",
+        "h2h_goal_difference",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "aus-2",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "really promotes to NPL Northern NSW, which is not in the data; promotion goes to the level-2 group instead",
+        "the level below (NNSW League Two) is not in the data, so nobody goes down",
+        "match days approximate (February-September)"
+      ]
+    }
+  ],
+  "cups": [
+    {
+      "id": "aus-cup",
+      "name": "Australia Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "Preliminary rounds",
+          "date": "2027-03-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r2",
+          "name": "Final qualifying round",
+          "date": "2027-05-16",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-07-24",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-08-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-09-04",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-09-18",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-09-26",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "aus-1",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "aus-2q",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "aus-2v",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "aus-2n",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "aus-3n",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "aus-3nn",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all A-League clubs enter at the round of 32, confirmed for 2026; the Australian Championship winner also enters there, which the data cannot express",
+        "the real cup has 777 entrants from every division down to amateur level; only the six leagues in the data play here, so the two qualifying rounds are mostly byes",
+        "every tie is decided on the day (extra time, then penalties); the final is hosted by one of the two clubs",
+        "all dates approximate: the competition runs February-October, the round-of-32 draw was on 22 June 2026",
+        "the final was pulled inside the season window (approximate date)"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "A-League finals series",
+      "reason": "a six-club post-season play-off for the championship; the structure only has promotion / relegation play-offs"
+    },
+    {
+      "source": "Australian Championship (national second tier)",
+      "reason": "not in the data; it sits between the A-League and the state NPL competitions and takes eight NPL premiers each season"
+    }
+  ],
+  "groups": [],
+  "regions": [
+    {
+      "id": "qld",
+      "name": "Queensland",
+      "clubs": [
+        "Brisbane City FC",
+        "Brisbane Olympic FC",
+        "Brisbane Roar",
+        "Brisbane Roar Youth",
+        "Eastern Suburbs FC",
+        "Gold Coast Knights SC",
+        "Gold Coast United",
+        "Magic United",
+        "Moreton City Excelsior",
+        "Peninsula Power",
+        "Queensland Lions FC",
+        "Rochedale Rovers",
+        "Wynnum Wolves FC"
+      ],
+      "verify": [
+        "a club plays in its own state federation's league and cannot be dealt into another state",
+        "the A-League clubs of Western Australia, South Australia and New Zealand are left out: they play in no state league here",
+        "level three (Football NSW League One and the NNSW Northern League) is left without regions, since both leagues are New South Wales"
+      ]
+    },
+    {
+      "id": "vic",
+      "name": "Victoria",
+      "clubs": [
+        "Altona Magic",
+        "Avondale FC",
+        "Bentleigh Greens",
+        "Caroline Springs George Cross",
+        "Dandenong City FC",
+        "Dandenong Thunder FC",
+        "Green Gully SC",
+        "Heidelberg United",
+        "Hume City FC",
+        "Melbourne City FC",
+        "Melbourne City Youth",
+        "Melbourne Victory",
+        "Oakleigh Cannons",
+        "Preston Lions",
+        "South Melbourne FC",
+        "St. Albans Dinamo FC"
+      ],
+      "verify": []
+    },
+    {
+      "id": "nsw",
+      "name": "New South Wales",
+      "clubs": [
+        "APIA Leichhardt FC",
+        "Bankstown City Lions FC",
+        "Blacktown City FC",
+        "Blacktown Spartans FC",
+        "Bulls FC Academy",
+        "Canterbury Bankstown FC",
+        "Central Coast Mariners",
+        "Central Coast Mariners Academy",
+        "Cessnock City Hornets",
+        "Dudley Redhead United",
+        "Dulwich Hill FC",
+        "Hakoah Sydney City East",
+        "Hills United Brumbies FC",
+        "Hurstville ZFC",
+        "Inter Lions FC",
+        "Lake Macquarie City FC",
+        "Macarthur Football Club",
+        "Macarthur Rams",
+        "Manly United FC",
+        "Marconi Stallions FC",
+        "Mt Druitt Rangers",
+        "NWS Spirit FC",
+        "New Lambton FC",
+        "Newcastle Croatia",
+        "Newcastle Jets FC",
+        "Newcastle Jets Youth",
+        "Northern Tigers",
+        "Prospect United",
+        "Rockdale Ilinden FC",
+        "Rydalmere Lions FC",
+        "SD Raiders FC",
+        "Singleton Strikers",
+        "South Cardiff FC",
+        "St. George City FA",
+        "St. George FC",
+        "Sutherland Sharks FC",
+        "Sydney FC Youth",
+        "Sydney Football Club",
+        "Sydney Olympic FC",
+        "Sydney United 58 FC",
+        "Toronto-Awaba FC",
+        "UNSW FC",
+        "Wallsend FC",
+        "West Wallsend FC",
+        "Western Sydney Wanderers",
+        "Western Sydney Wanderers Youth",
+        "Wollongong Wolves"
+      ],
+      "verify": [
+        "Northern New South Wales is its own federation, but both of its leagues sit in New South Wales: its clubs are of the state, so a club promoted or relegated at level two stays in New South Wales"
+      ]
+    }
+  ]
+}

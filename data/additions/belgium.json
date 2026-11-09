@@ -1,0 +1,1771 @@
+{
+  "country": 197,
+  "name": "Belgium",
+  "researched": "2026-10-27",
+  "notes": [
+    "Jupiler Pro League: 18 clubs. Was 16 in 2023/24-2025/26; the Pro League general assembly (Feb 2025) officially agreed expansion to 18 clubs without play-offs from 2026/27. Line-up as started = database (Beveren, Kortrijk, Lommel promoted from the 2025/26 Challenger Pro League; Dender relegated). No change.",
+    "Challenger Pro League: 15 clubs. Sizes were 16 (2023/24, 2024/25) and 17 (2025/26); the same Feb 2025 reform set the 2026/27 second tier at 14-16 clubs depending on U23 results, and it started with 15 (Olympic Charleroi relegated, RWDM refused a licence and relegated to Division 1 FFA, which kept Club NXT up; Virton and Hasselt promoted; Dender down). Treated as an officially agreed size, so no fill-in. Line-up = database, no change.",
+    "Division 1 VV: 16 clubs (16 every season since the 2024/25 split). Database lacks Jong Cercle and OH Leuven U23 (both added as new clubs; reserve sides two levels below their first teams). Database's 14 clubs all in the real line-up (Mandel United, Heist, Harelbeke promoted; Hasselt up, Diegem and Ninove down were already out of the database league).",
+    "Division 1 FFA (database: ACFF): 12 clubs (12 every season since 2024/25). Database's 9 clubs all in the real line-up (incl. RWDM and Olympic Charleroi relegated from the CPL, Onhaye and Flénu promoted). New: SL16 FC (Standard U23), Union SG B, Zébra Élites (Charleroi U23).",
+    "No database club leaves any league; all line-up clubs in the database have 19+ players, so no squad top-ups were needed.",
+    "Approximate values: Union SG B players Jesse Herzeel, Noah Stassin, Gabriel De Carvalho, Mateo Delph Rivera, Noa Recchia, Nathan Huygevelde, Soulaimane Berradi, Pedro Pinto (club site U23 list, no dates) have birth year 2007 as a U23-squad estimate and nationality Belgium as a placeholder (Pinto: Portugal by name, unconfirmed); positions from the club site's line groups (Delph Rivera, Recchia, Huygevelde, Berradi, Pinto listed as midfielders -> CMF). Piotr Zabrowarny (besoccer: 'F. Zabrowarny', 21, Poland), Houdaïfa Laytouss (21), Tibe D'Haeseleer (17), Rafael Devisate (21, Brazil), Mads Skøtt (21, Denmark), Yanis Di Franco (18) have birth years from besoccer ages. Lander Van Camp (Jong Cercle), Tijn Janssen (OHL U23), Naim Marzouk (Zébra Élites): birth year 2007 and position CMF are placeholders.",
+    "Union SG B: besoccer lists more names only by initial (M. Roete, D. Tshilanda, W. Jaouhari, N. Mulumba, N. Zbakh, R. Rosado, M. Marini, N. Chifor, K. Mayonga, T. Gegra, A. Adou, F. Rosado, I. Asnouss, B. Kvist) - not added for lack of full names. First-team-registered players (Kavlashvili, Sekou Keita, Chambaere) left out. Mohammed Dassy: besoccer lists him at Diegem Sport but the club site still has him in the U23 squad - check on review.",
+    "Reserve squads mix U23/U21/U18 players; players registered with their club's first team were left out where identified (e.g. Lavalée, Zeqiri, Mazure, Goemaere, Noah Sy at SL16; Rafael Teugels at Zébra Élites). SL16 roster is from besoccer's 2026-27 squad page.",
+    "Sources for line-ups: Wikipedia 2026-27 season pages (Pro League, Challenger Pro League, Division 1), Belgian Division 1 article, Sporza (reform and RWDM licence), Soccerway Division 1 ACFF fixtures (12 clubs confirmed). soccer365.ru could not be reached via search."
+  ],
+  "leagues": [
+    {
+      "league": "Jupiler Pro League",
+      "level": 1,
+      "real_clubs": 18,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Pro_League",
+        "https://sporza.be/nl/2025/02/27/pro-league-keurt-competitieformat-met-18-clubs-in-eerste-klasse-vanaf-seizoen-2026-2027-goed~1740647258064/"
+      ],
+      "line_up": [
+        {
+          "club": "Charleroi",
+          "db_id": 205
+        },
+        {
+          "club": "Club Brugge KV",
+          "db_id": 103
+        },
+        {
+          "club": "K Racing Club Genk",
+          "db_id": 152
+        },
+        {
+          "club": "K Sint-Truidense VV",
+          "db_id": 298
+        },
+        {
+          "club": "KAA Gent",
+          "db_id": 153
+        },
+        {
+          "club": "KSV Cercle Brugge",
+          "db_id": 204
+        },
+        {
+          "club": "KV Kortrijk",
+          "db_id": 3370
+        },
+        {
+          "club": "KVC Westerlo",
+          "db_id": 305
+        },
+        {
+          "club": "Lommel SK",
+          "db_id": 6697
+        },
+        {
+          "club": "Oud-Heverlee Leuven",
+          "db_id": 303
+        },
+        {
+          "club": "R Antwerp FC",
+          "db_id": 297
+        },
+        {
+          "club": "R Standard de Liège",
+          "db_id": 154
+        },
+        {
+          "club": "RAAL La Louvière",
+          "db_id": 240
+        },
+        {
+          "club": "RSC Anderlecht",
+          "db_id": 38
+        },
+        {
+          "club": "SK Beveren",
+          "db_id": 5107
+        },
+        {
+          "club": "SV Zulte Waregem",
+          "db_id": 206
+        },
+        {
+          "club": "Union SG",
+          "db_id": 304
+        },
+        {
+          "club": "Yellow Red KV Mechelen",
+          "db_id": 155
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Belgian Challenger Pro League",
+      "level": 2,
+      "real_clubs": 15,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Challenger_Pro_League",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Challenger_Pro_League",
+        "https://sporza.be/nl/2026/05/22/nieuw-hoofdstuk-in-de-soap-rwdm-krijgt-geen-proflicentie-en-zakt-club-nxt-blijft-toch-in-challenger-pro-league~1779456694399/",
+        "https://sporza.be/nl/2025/08/05/challenger-pro-league-uitgelegd-hoe-kun-je-promoveren-wie-zakt-naar-het-amateurniveau~1754377538536/"
+      ],
+      "line_up": [
+        {
+          "club": "Beerschot",
+          "db_id": 3651
+        },
+        {
+          "club": "Club NXT",
+          "db_id": 7613
+        },
+        {
+          "club": "FCV Dender EH",
+          "db_id": 241
+        },
+        {
+          "club": "Jong Genk",
+          "db_id": 7614
+        },
+        {
+          "club": "Jong KAA Gent",
+          "db_id": 7612
+        },
+        {
+          "club": "KAS Eupen",
+          "db_id": 2378
+        },
+        {
+          "club": "KSC Lokeren",
+          "db_id": 5105
+        },
+        {
+          "club": "Patro Eisden",
+          "db_id": 3580
+        },
+        {
+          "club": "R Excelsior Virton",
+          "db_id": 3645
+        },
+        {
+          "club": "RFC Liège",
+          "db_id": 3617
+        },
+        {
+          "club": "RFC Seraing",
+          "db_id": 3314
+        },
+        {
+          "club": "RSC Anderlecht Futures",
+          "db_id": 2755
+        },
+        {
+          "club": "Royal Francs Borains",
+          "db_id": 5065
+        },
+        {
+          "club": "SK Lierse",
+          "db_id": 2282
+        },
+        {
+          "club": "Sporting Hasselt",
+          "db_id": 3379
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [],
+      "squad_additions": []
+    },
+    {
+      "league": "Belgian First National Division - VV",
+      "level": 3,
+      "real_clubs": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+        "https://en.wikipedia.org/wiki/Belgian_Division_1"
+      ],
+      "line_up": [
+        {
+          "club": "Hoogstraten VV",
+          "db_id": 3357
+        },
+        {
+          "club": "K Lyra-Lierse",
+          "db_id": 3396
+        },
+        {
+          "club": "KFC Dessel Sport",
+          "db_id": 2366
+        },
+        {
+          "club": "KFC Houtvenne",
+          "db_id": 6682
+        },
+        {
+          "club": "KFC Merelbeke",
+          "db_id": 5109
+        },
+        {
+          "club": "KSK Heist",
+          "db_id": 3256
+        },
+        {
+          "club": "KVK Tienen",
+          "db_id": 3637
+        },
+        {
+          "club": "KVV Thes Sport",
+          "db_id": 6705
+        },
+        {
+          "club": "KVV Zelzate",
+          "db_id": 2336
+        },
+        {
+          "club": "R Knokke FC",
+          "db_id": 5111
+        },
+        {
+          "club": "Racing Club Harelbeke",
+          "db_id": 3254
+        },
+        {
+          "club": "Royal FC Mandel United",
+          "db_id": 2333
+        },
+        {
+          "club": "SK Roeselare",
+          "db_id": 2920
+        },
+        {
+          "club": "SV Belisia Bilzen",
+          "db_id": 6672
+        },
+        {
+          "club": "Jong Cercle",
+          "db_id": null
+        },
+        {
+          "club": "OH Leuven U23",
+          "db_id": null
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "Jong Cercle",
+          "short_name": "Jong Cercle",
+          "sources": [
+            "https://cerclebrugge.be/teams/young-cercle/",
+            "https://www.besoccer.com/team/squad/cercle-brugge-reservas",
+            "https://en.wikipedia.org/wiki/Belgian_Division_1",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1"
+          ],
+          "players": [
+            {
+              "name": "Tiemen De Bel",
+              "birth_date": "2006-10-31",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Liam Van Wynsberghe",
+              "birth_date": "2008-12-21",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Nando Vanderspurt",
+              "birth_date": "2007-10-04",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/nando-vanderspurt-3864654"
+              ]
+            },
+            {
+              "name": "Arthur Leliaert",
+              "birth_date": "2006-08-23",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Louis Colman",
+              "birth_date": "2007-05-05",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 193,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/l-colman-3787159"
+              ]
+            },
+            {
+              "name": "Emiel Vanden Borre",
+              "birth_date": "2008-01-30",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 186,
+              "sources": [
+                "https://www.besoccer.com/player/e-vanden-borre-3731215"
+              ]
+            },
+            {
+              "name": "Ilias Ben Sadik",
+              "birth_date": "2007-07-18",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Alexandre Antunes",
+              "birth_date": "2008-01-13",
+              "nationality": "Belgium",
+              "position": "RB",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-antunes-3859194"
+              ]
+            },
+            {
+              "name": "Sam Behaeghe",
+              "birth_date": "2005-03-14",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 196,
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Ibrahim Kalil Sy",
+              "birth_date": "2007-01-01",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Thor Owczarek",
+              "birth_date": "2007-11-24",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Barrie Falidu",
+              "birth_date": "2008-05-05",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Mathias De Leyn",
+              "birth_date": "2008-03-04",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Milan Vandeweghe",
+              "birth_date": "2007-07-11",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 184,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/m-vandeweghe-3731217"
+              ]
+            },
+            {
+              "name": "Stan De Baillie",
+              "birth_date": "2007-05-30",
+              "nationality": "Belgium",
+              "position": "DMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/stan-de-baillie-3321548"
+              ]
+            },
+            {
+              "name": "Shadi Guellet",
+              "birth_date": "2007-04-15",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/shadi-guellet-3321545"
+              ]
+            },
+            {
+              "name": "Emmanuel Ouedraogo",
+              "birth_date": "2007-11-24",
+              "nationality": "Burkina Faso",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Ismael Diallo",
+              "birth_date": "2009-09-01",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Matei Barbat",
+              "birth_date": "2010-02-04",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Benoît Bekaert",
+              "birth_date": "2008-04-16",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Gilles Van Steenland",
+              "birth_date": "2008-03-17",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Lukas Torres",
+              "birth_date": "2005-03-03",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/l-torres-3253553"
+              ]
+            },
+            {
+              "name": "Dré Callens",
+              "birth_date": "2005-01-30",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Elhadji Koné",
+              "birth_date": "2006-01-03",
+              "nationality": "Mali",
+              "position": "CF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Ilian Temperman",
+              "birth_date": "2007-02-02",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 181,
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Fady Ouazzani",
+              "birth_date": "2008-02-28",
+              "nationality": "Morocco",
+              "position": "CF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Alama Bayo",
+              "birth_date": "2006-02-02",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 181,
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Prince Zagadou",
+              "birth_date": "2008-07-05",
+              "nationality": "Côte d'Ivoire",
+              "position": "CF",
+              "height": 180,
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            },
+            {
+              "name": "Lander Van Camp",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://cerclebrugge.be/teams/young-cercle/"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "OH Leuven U23",
+          "short_name": "OHL U23",
+          "sources": [
+            "https://ohleuven.com/teams/u23/kern/",
+            "https://www.besoccer.com/team/squad/oh-leuven-ii",
+            "https://en.wikipedia.org/wiki/Belgian_Division_1",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1"
+          ],
+          "players": [
+            {
+              "name": "Owen Jochmans",
+              "birth_date": "2003-01-28",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/o-jochmans-891264"
+              ]
+            },
+            {
+              "name": "Luwe Van Looy",
+              "birth_date": "2008-04-16",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 193,
+              "sources": [
+                "https://www.besoccer.com/player/l-van-looy-3474098"
+              ]
+            },
+            {
+              "name": "Keano Dekeyser",
+              "birth_date": "2008-04-04",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/player/keano-dekeyser-3332361"
+              ]
+            },
+            {
+              "name": "Matheo Gérard",
+              "birth_date": "2006-05-15",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/matheo-gerard-3202226"
+              ]
+            },
+            {
+              "name": "Milan Gigot",
+              "birth_date": "2007-02-20",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 181,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/milan-gigot-3321659"
+              ]
+            },
+            {
+              "name": "Liam McAlinney",
+              "birth_date": "2005-12-14",
+              "nationality": "Republic of Ireland",
+              "position": "CB",
+              "height": 192,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/liam-mcalinney-3260148"
+              ]
+            },
+            {
+              "name": "Lucca Darcon",
+              "birth_date": "2008-02-06",
+              "nationality": "Belgium",
+              "position": "LB",
+              "height": 184,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/lucca-darcon-3321565"
+              ]
+            },
+            {
+              "name": "Daniel Kovacs",
+              "birth_date": "2008-01-29",
+              "nationality": "Hungary",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/daniel-kovacs-3688060"
+              ]
+            },
+            {
+              "name": "Olsen Djédjé",
+              "birth_date": "2009-08-25",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/olsen-djedje-3730624"
+              ]
+            },
+            {
+              "name": "Daan Braspenning",
+              "birth_date": "2008-01-16",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 191,
+              "sources": [
+                "https://www.besoccer.com/player/d-braspenning-3444206"
+              ]
+            },
+            {
+              "name": "Oscar Olivier",
+              "birth_date": "2007-06-11",
+              "nationality": "Belgium",
+              "position": "RB",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/oscar-olivier-3321714"
+              ]
+            },
+            {
+              "name": "Yann Sikorski",
+              "birth_date": "2008-03-12",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 187,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/y-sikorski-3459466"
+              ]
+            },
+            {
+              "name": "Anthony Willems",
+              "birth_date": "2009-04-02",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/a-willems-3738541"
+              ]
+            },
+            {
+              "name": "Aaron Wiggers",
+              "birth_date": "2007-12-30",
+              "nationality": "Belgium",
+              "position": "LB",
+              "height": 178,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/aaron-wiggers-3321718"
+              ]
+            },
+            {
+              "name": "Orin Reinat",
+              "birth_date": "2008-07-31",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/player/o-reinat-3238897"
+              ]
+            },
+            {
+              "name": "Steve Likebeli",
+              "birth_date": "2006-01-03",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/steve-emmanuel-likebeli-nguikinde-3363725"
+              ]
+            },
+            {
+              "name": "Femi Siwoku",
+              "birth_date": "2009-06-07",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 163,
+              "sources": [
+                "https://www.besoccer.com/player/femi-siwoku-3682807"
+              ]
+            },
+            {
+              "name": "Victor Van Den Driessche",
+              "birth_date": "2008-09-04",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 192,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/victor-vanden-3346787"
+              ]
+            },
+            {
+              "name": "Jahir Da Costa",
+              "birth_date": "2008-06-12",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/j-da-costa-3474115"
+              ]
+            },
+            {
+              "name": "Aboubacar Conte",
+              "birth_date": "2006-04-25",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-conte-3239365"
+              ]
+            },
+            {
+              "name": "Kristen Ngandimoun",
+              "birth_date": "2009-07-27",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/k-ngandimoun-3682806"
+              ]
+            },
+            {
+              "name": "Ryane Redouane",
+              "birth_date": "2009-07-13",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "sources": [
+                "https://www.besoccer.com/player/ryane-redouane-3532104"
+              ]
+            },
+            {
+              "name": "Amadou Diallo",
+              "birth_date": "2005-02-12",
+              "nationality": "Belgium",
+              "position": "RWF",
+              "height": 172,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/amadou-diallo-3218034"
+              ]
+            },
+            {
+              "name": "Mohamed Moustache",
+              "birth_date": "2009-01-25",
+              "nationality": "Morocco",
+              "position": "CF",
+              "height": 173,
+              "sources": [
+                "https://www.besoccer.com/player/m-moustache-3474359"
+              ]
+            },
+            {
+              "name": "Lukas Cakoni",
+              "birth_date": "2009-03-02",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/lukas-cakoni-3692025"
+              ]
+            },
+            {
+              "name": "Iliano Remans",
+              "birth_date": "2008-03-04",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/player/i-remans-3444208"
+              ]
+            },
+            {
+              "name": "Tijn Janssen",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://ohleuven.com/teams/u23/kern/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    },
+    {
+      "league": "Belgian First National Division - ACFF",
+      "level": 3,
+      "real_clubs": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1",
+        "https://en.wikipedia.org/wiki/Belgian_Division_1",
+        "https://co.soccerway.com/belgica/national-division-1-acff"
+      ],
+      "line_up": [
+        {
+          "club": "Cercle Sportif Onhaye",
+          "db_id": 6689
+        },
+        {
+          "club": "FC Flénu",
+          "db_id": 2340
+        },
+        {
+          "club": "Olympic Club Charleroi",
+          "db_id": 5104
+        },
+        {
+          "club": "RAEC Mons",
+          "db_id": 2312
+        },
+        {
+          "club": "RFC Meux",
+          "db_id": 3676
+        },
+        {
+          "club": "RSC Habay-La-Neuve",
+          "db_id": 2307
+        },
+        {
+          "club": "RU Tubize-Braine",
+          "db_id": 2921
+        },
+        {
+          "club": "RWDM Brussels",
+          "db_id": 3620
+        },
+        {
+          "club": "Union Rochefortoise FC",
+          "db_id": 3630
+        },
+        {
+          "club": "SL16 FC",
+          "db_id": null
+        },
+        {
+          "club": "Union SG B",
+          "db_id": null
+        },
+        {
+          "club": "Zébra Élites",
+          "db_id": null
+        }
+      ],
+      "leaving": [],
+      "missing_clubs": [
+        {
+          "name": "SL16 FC",
+          "short_name": "SL16 FC",
+          "sources": [
+            "https://www.besoccer.com/team/squad/standard-liege-sub-23",
+            "https://www.walfoot.be/belgique/standard/sl16-fc",
+            "https://en.wikipedia.org/wiki/Belgian_Division_1",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1"
+          ],
+          "players": [
+            {
+              "name": "Quentin Durka",
+              "birth_date": "2007-02-27",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 194,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/quentin-durka-3321711"
+              ]
+            },
+            {
+              "name": "Tom Poitoux",
+              "birth_date": "2005-06-04",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/t-poitoux-924441"
+              ]
+            },
+            {
+              "name": "Louis Bowron",
+              "birth_date": "2007-02-20",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 189,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/louis-bowron-3321700"
+              ]
+            },
+            {
+              "name": "Ange-Gabriel Kokora",
+              "birth_date": "2008-01-01",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 190,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-kokora-3473347"
+              ]
+            },
+            {
+              "name": "Darryl Nkulikiyimana",
+              "birth_date": "2005-05-24",
+              "nationality": "Rwanda",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/d-nkulikiyimana-3467428"
+              ]
+            },
+            {
+              "name": "Yanis Malamba",
+              "birth_date": "2009-02-06",
+              "nationality": "Belgium",
+              "position": "RB",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/y-mazenga-3473349"
+              ]
+            },
+            {
+              "name": "Sam Fraipont",
+              "birth_date": "2009-05-18",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.besoccer.com/player/sam-fraipont-3692027"
+              ]
+            },
+            {
+              "name": "Kjell Vanherf",
+              "birth_date": "2008-02-22",
+              "nationality": "Belgium",
+              "position": "RB",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/kjell-vanherf-3332346"
+              ]
+            },
+            {
+              "name": "Diego Sousa",
+              "birth_date": "2008-11-13",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/diego-sousa-3633760"
+              ]
+            },
+            {
+              "name": "Diesse Kasuku",
+              "birth_date": "2008-08-24",
+              "nationality": "Belgium",
+              "position": "LB",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/d-djuma-3238900"
+              ]
+            },
+            {
+              "name": "Quadri Sule",
+              "birth_date": "2008-03-09",
+              "nationality": "Nigeria",
+              "position": "RB",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/lekan-quadri-3321715"
+              ]
+            },
+            {
+              "name": "Javier Bares",
+              "birth_date": "2008-01-02",
+              "nationality": "Belgium",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/javier-bares-3383516"
+              ]
+            },
+            {
+              "name": "Anas Hammas",
+              "birth_date": "2004-02-17",
+              "nationality": "Morocco",
+              "position": "AMF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/anas-hammas-907062"
+              ]
+            },
+            {
+              "name": "N'famory Traoré",
+              "birth_date": "2008-04-21",
+              "nationality": "Belgium",
+              "position": "DMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/n-famory-traore-3411746"
+              ]
+            },
+            {
+              "name": "Charli Spoden",
+              "birth_date": "2008-04-08",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 172,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/c-spoden-3474316"
+              ]
+            },
+            {
+              "name": "Jordi Makiese",
+              "birth_date": "2009-05-14",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/j-makiese-3517874"
+              ]
+            },
+            {
+              "name": "James Nam",
+              "birth_date": "2006-09-02",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/james-nam-3202231"
+              ]
+            },
+            {
+              "name": "Wiene Creemers",
+              "birth_date": "2006-04-04",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/wiene-creemers-3362433"
+              ]
+            },
+            {
+              "name": "Rayan Akheddiou",
+              "birth_date": "2007-02-16",
+              "nationality": "Morocco",
+              "position": "AMF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/rayan-akheddiou-3321677"
+              ]
+            },
+            {
+              "name": "Jasper Palstermans",
+              "birth_date": "2008-04-16",
+              "nationality": "Belgium",
+              "position": "DMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/j-palstermans-3473364"
+              ]
+            },
+            {
+              "name": "Yann Gboua",
+              "birth_date": "2008-02-26",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/yann-patrick-gboua-3343283"
+              ]
+            },
+            {
+              "name": "Onésime Kalonji",
+              "birth_date": "2008-09-01",
+              "nationality": "Belgium",
+              "position": "RWF",
+              "height": 185,
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/o-kalonji-3719377"
+              ]
+            },
+            {
+              "name": "Josué Mundadi",
+              "birth_date": "2004-06-16",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/j-mundadi-3253581"
+              ]
+            },
+            {
+              "name": "Tarik Kilic",
+              "birth_date": "2008-05-07",
+              "nationality": "Belgium",
+              "position": "RWF",
+              "foot": "Left",
+              "sources": [
+                "https://www.besoccer.com/player/tarik-kilic-3360330"
+              ]
+            },
+            {
+              "name": "Rayane Sarrouj",
+              "birth_date": "2008-01-30",
+              "nationality": "Belgium",
+              "position": "LWF",
+              "sources": [
+                "https://www.besoccer.com/player/r-sarrouj-3473402"
+              ]
+            },
+            {
+              "name": "Yhanis Onehese",
+              "birth_date": "2009-06-25",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/yhanis-onehese-3565964"
+              ]
+            },
+            {
+              "name": "Abdramane Ouedraogo",
+              "birth_date": "2006-10-11",
+              "nationality": "Burkina Faso",
+              "position": "CF",
+              "height": 183,
+              "foot": "Both",
+              "sources": [
+                "https://www.besoccer.com/player/a-ouedraogo-3660833"
+              ]
+            },
+            {
+              "name": "Kelyan Kielo",
+              "birth_date": "2008-01-17",
+              "nationality": "Belgium",
+              "position": "LWF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/k-kielo-3474199"
+              ]
+            },
+            {
+              "name": "Fares Boujlifa",
+              "birth_date": "2007-01-30",
+              "nationality": "France",
+              "position": "CF",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/fares-boujlifa-3458277"
+              ]
+            },
+            {
+              "name": "Ali Fayed",
+              "birth_date": "2005-04-09",
+              "nationality": "France",
+              "position": "CF",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://www.besoccer.com/player/a-fayed-3721406"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Union SG B",
+          "short_name": "Union B",
+          "sources": [
+            "https://rusg.brussels/en/teams",
+            "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b",
+            "https://en.wikipedia.org/wiki/Belgian_Division_1",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1"
+          ],
+          "players": [
+            {
+              "name": "Adriaan Van Etten",
+              "birth_date": "2007-08-02",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 194,
+              "foot": "Right",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/a-van-etten-3629082"
+              ]
+            },
+            {
+              "name": "Hamza Tabich",
+              "birth_date": "2007-07-10",
+              "nationality": "Belgium",
+              "position": "GK",
+              "height": 175,
+              "foot": "Left",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/h-tabich-3629086"
+              ]
+            },
+            {
+              "name": "Tom Steenhaut",
+              "birth_date": "2008-05-07",
+              "nationality": "Belgium",
+              "position": "CB",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/t-steenhaut-3238893"
+              ]
+            },
+            {
+              "name": "Mohamed Asri",
+              "birth_date": "2004-06-08",
+              "nationality": "Belgium",
+              "position": "RMF",
+              "height": 183,
+              "foot": "Left",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/m-asri-3341085"
+              ]
+            },
+            {
+              "name": "Youssef Hamoutahar",
+              "birth_date": "2006-05-29",
+              "nationality": "Belgium",
+              "position": "AMF",
+              "height": 186,
+              "foot": "Left",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/y-hamoutahar-3556047"
+              ]
+            },
+            {
+              "name": "Michiel Lindner",
+              "birth_date": "2007-05-25",
+              "nationality": "Belgium",
+              "position": "RMF",
+              "height": 161,
+              "foot": "Right",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/m-lindner-3474130"
+              ]
+            },
+            {
+              "name": "Anass El Marabet",
+              "birth_date": "2005-03-21",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "height": 196,
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/a-marabet-3470659"
+              ]
+            },
+            {
+              "name": "Jordan Botaka",
+              "birth_date": "1993-06-24",
+              "nationality": "DR Congo",
+              "position": "RWF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/jordan-rolly-botaka-149320"
+              ]
+            },
+            {
+              "name": "Mohammed Dassy",
+              "birth_date": "2003-12-27",
+              "nationality": "Belgium",
+              "position": "LWF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/d-mohammed-3341200"
+              ]
+            },
+            {
+              "name": "Adriaan Tilano",
+              "birth_date": "2006-03-14",
+              "nationality": "Belgium",
+              "position": "CF",
+              "height": 184,
+              "foot": "Left",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/adrien-tilano-herron-3318942"
+              ]
+            },
+            {
+              "name": "Hayoub Moussaoui",
+              "birth_date": "2007-06-23",
+              "nationality": "Belgium",
+              "position": "RWF",
+              "height": 177,
+              "foot": "Left",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/player/a-moussaoui-3631585"
+              ]
+            },
+            {
+              "name": "Jesse Herzeel",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Noah Stassin",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Gabriel De Carvalho",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Piotr Zabrowarny",
+              "birth_date": "2005",
+              "nationality": "Poland",
+              "position": "CB",
+              "sources": [
+                "https://rusg.brussels/en/teams",
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            },
+            {
+              "name": "Mateo Delph Rivera",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Noa Recchia",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Nathan Huygevelde",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Soulaimane Berradi",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Pedro Pinto",
+              "birth_date": "2007",
+              "nationality": "Portugal",
+              "position": "CMF",
+              "sources": [
+                "https://rusg.brussels/en/teams"
+              ]
+            },
+            {
+              "name": "Houdaïfa Laytouss",
+              "birth_date": "2005",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            },
+            {
+              "name": "Tibe D'Haeseleer",
+              "birth_date": "2009",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            },
+            {
+              "name": "Rafael Devisate",
+              "birth_date": "2005",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            },
+            {
+              "name": "Mads Skøtt",
+              "birth_date": "2005",
+              "nationality": "Denmark",
+              "position": "CMF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            },
+            {
+              "name": "Yanis Di Franco",
+              "birth_date": "2008",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.besoccer.com/team/squad/royale-union-saint-gilloise-b"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Zébra Élites",
+          "short_name": "Zébra Élites",
+          "sources": [
+            "https://www.sporting-charleroi.be/equipes/zebra-elites/",
+            "https://www.sporting-charleroi.be/wp-json/wp/v2/joueur?Saisons=982",
+            "https://en.wikipedia.org/wiki/Belgian_Division_1",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Belgian_Division_1"
+          ],
+          "players": [
+            {
+              "name": "Ikenna Festus",
+              "birth_date": "2009-01-13",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/ikenna-festus/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Lucas Degeye",
+              "birth_date": "2008-07-29",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/lucas-degeye/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Arthur Mathot",
+              "birth_date": "2007-04-18",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/arthur-mathot/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Ugo Decerf",
+              "birth_date": "2008-05-19",
+              "nationality": "Belgium",
+              "position": "GK",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/ugo-decerf/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Jérémie N'Guettia",
+              "birth_date": "2008-04-06",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/jeremie-nguettia/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Paul Inael Moulot",
+              "birth_date": "2008-01-12",
+              "nationality": "France",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/paul-inael-moulot/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Marc-Allan Fauben",
+              "birth_date": "2008-06-01",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/marc-allan-fauben/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Luca Rousseaux",
+              "birth_date": "2009-05-12",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/luca-rousseaux/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Rafael Incognito",
+              "birth_date": "2008-05-05",
+              "nationality": "Belgium",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/rafael-incognito/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Ryan George",
+              "birth_date": "2004-05-16",
+              "nationality": "France",
+              "position": "CB",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/ryan-george/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Yassine Hidraoui",
+              "birth_date": "2007-01-05",
+              "nationality": "Spain",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/akachar-hidraoui/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Yani Miguel",
+              "birth_date": "2008-11-14",
+              "nationality": "Netherlands",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/yani-miguel/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Léandre Kayinamura",
+              "birth_date": "2008-12-28",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/leandre-kayinamura/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Andrea Mahaux",
+              "birth_date": "2008-05-09",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/andrea-mahaux/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Oscar Latteur",
+              "birth_date": "2009-07-03",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/oscar-latteur/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Sami Kolgjini",
+              "birth_date": "2007-10-15",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/sami-kolgjini/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Matteo Noto",
+              "birth_date": "2007-09-27",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/matteo-noto/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Sacha Miantezila",
+              "birth_date": "2007-03-08",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/sacha-miantezila/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Thomas Lutte",
+              "birth_date": "2004-07-09",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/thomas-lutte/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Théo Pungu",
+              "birth_date": "2009-06-09",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/theo-pungu/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Solal Thereau",
+              "birth_date": "2008-08-09",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/solal-thereau/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Léandro Diaz",
+              "birth_date": "2010-04-11",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/leandro-diaz/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Ahmed Mulumba",
+              "birth_date": "2007-05-09",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/ahmed-mulumba/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Yoan Apo Djongambo",
+              "birth_date": "2008-07-01",
+              "nationality": "Belgium",
+              "position": "CF",
+              "sources": [
+                "https://www.sporting-charleroi.be/joueur/yoan-apo-djongambo/",
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            },
+            {
+              "name": "Naim Marzouk",
+              "birth_date": "2007",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://www.sporting-charleroi.be/equipes/zebra-elites/"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

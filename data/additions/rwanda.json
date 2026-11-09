@@ -1,0 +1,900 @@
+{
+ "country": 81,
+ "name": "Rwanda",
+ "researched": "2026-10-27",
+ "notes": [
+  "Birth dates: Global Sports Archive (GSA) squad and player pages give only the current age, so birth dates are approximate years (2026 minus that age; about one in five may be a year late). Full dates only where a second source (Soccerway or soccer365 squad page of the same club) gives one for the same player with a consistent age. No birth date was copied from a same-named database player. Positions are GSA's GK/DF/MF/FW lines (DF→CB, MF→CMF, FW→CF).",
+  "Rwanda Premier League (BK Pro League) 2026/27 (started 5 Sep 2026): 16 Rwandan clubs, the usual size (16 in 2021/22-2024/25; 2025/26 and 2026/27 are 16 Rwandan clubs plus Sudan's Al Hilal Omdurman and Al Merreikh as guest clubs). The two Sudanese guests are not part of the Rwandan league in the database (they are foreign clubs; neither is in the database), so the line-up is the 16 Rwandan clubs. Line-up identical on soccer365 and Soccerway.",
+  "Out: AS Muhanga and Rutsiro FC (relegated in 2025/26) to the Rwanda Division One (not in the database). In: Sunrise FC and Etoile de l'Est FC. 'Kigali FC' (Soccerway) = the database's AS Kigali; 'Police Kibungo' (soccer365) = Police FC (RWA).",
+  "Gicumbi FC: the database's 11 players do not appear on GSA's 2026/27 squad (likely former players); the 29 current GSA players are added.",
+  "No age published (birth year = the squad's median year, approximate): Gicumbi FC: Patrick Bahati.",
+  "No position published (CMF placeholder): Sunrise FC: Kevin Inema; Gicumbi FC: Saleh Salim.",
+  "Possible same people, NOT merged (no source confirms the birth date, so the new entry keeps its approximate year or its own sourced date): Sunrise FC: Didier Mfashingabo (1996) ~ database Didier Mfashingabo 1995-07-13 at Bugesera FC; Sunrise FC: Patrick Ishimwe (2001) ~ database Patrick Ishimwe 2001-01-09 at Rayon Sports FC; Sunrise FC: Adolphe Hakizimana (2000) ~ database Adolphe Hakizimana 2002-02-05 at APR FC; Sunrise FC: Adolphe Hakizimana (2000) ~ database Adolphe Hakizimana 2000-12-05 at Gasogi United; Sunrise FC: Moses Nyamurangwa (2002) ~ database Moses Nyamurangwa 2003-10-22 at free; Sunrise FC: Elisa Mwizerwa (2000) ~ database Elisa Mwizerwa 2003-03-28 at free; Sunrise FC: Eric Ngendahimana (1990) ~ database Eric Ngendahimana 1989-12-01 at Bugesera FC; Sunrise FC: Patrick Ntijyinama (1998) ~ database Patrick Ntijyinama 1995-11-30 at Musanze FC; Sunrise FC: Jean-Petit Nzeyimana (1999) ~ database Jean Petit Nzeyimana 1997-03-14 at Gicumbi FC; Sunrise FC: Djuma Ntibazonkiza (2004) ~ database Djuma Ntibazonkiza 1999-11-05 at Gicumbi FC; Sunrise FC: Rachidi Mapoli (2006) ~ database Rachidi Mapoli 2006-10-13 at Amagaju FC; Sunrise FC: Jimmy Gatete (2004) ~ database Jimmy Gatete 2004-11-07 at Marine FC; Sunrise FC: Henry Kitegenyi (1994) ~ database Henry Kitegenyi 1998-12-11 at Mbarara City FC; Sunrise FC: Arteta Ndikumana (2004) ~ database Arteta Ndikumana 2004-12-24 at Gicumbi FC; Etoile de l'Est FC: Gad Muhawenyao (1999) ~ database Gad Muhawenyao 1995-11-30 at Gorilla FC; Etoile de l'Est FC: Felicien Hakizimana (2000) ~ database Felicien Hakizimana 1999-10-06 at Gicumbi FC; Etoile de l'Est FC: Claude Masiri (2004) ~ database Claude Masiri 2004-02-14 at Gicumbi FC; Etoile de l'Est FC: Marc Govin Nshimiyimana (2000) ~ database Marc Govin Nshimiyimana 1999-11-15 at Gicumbi FC; Etoile de l'Est FC: Armel Djimmoe (1994) ~ database Armel Djimmoe 1994-01-17 at Unisport FC de Bafang; Etoile de l'Est FC: Seiri Arigumaho (2001) ~ database Seiri Arigumaho 2001-04-13 at BUL FC; Etoile de l'Est FC: Osée Iyabivuze (1995) ~ database Osée Iyabivuze 1995-04-15 at AS Kigali; Gicumbi FC: Jonathan Nahimana (2000) ~ database Jonathan Nahimana 1999-12-12 at Namungo FC; Gicumbi FC: Jean Marie Tuyishimire (2005) ~ database Jean Marie Tuyishimire 2005-06-09 at Etincelles FC; Gicumbi FC: David Kasaija (2003) ~ database David Kasaija 2002-12-06 at Buhimba United Saints FC; Gicumbi FC: Eric Ndizeye (1999) ~ database Éric Ndizeye 1999-08-22 at Hutteen Sporting Club; Gicumbi FC: Edison Muganza (2000) ~ database Edison Muganza 2000-08-17 at free; Gicumbi FC: Vincent Okeke (2007) ~ database Vincent Okeke 2007-09-02 at Sunshine Stars F.C.. Check these on review and pick the database player instead where it is the same man."
+ ],
+ "leagues": [
+  {
+   "league": "Rwandan Premier Division",
+   "level": 1,
+   "real_clubs": 16,
+   "sources": [
+    "https://soccer365.ru/competitions/1067/",
+    "https://www.soccerway.com/rwanda/premier-league/"
+   ],
+   "line_up": [
+    {
+     "club": "APR FC",
+     "db_id": 8682
+    },
+    {
+     "club": "AS Kigali",
+     "db_id": 7925
+    },
+    {
+     "club": "Amagaju FC",
+     "db_id": 7926
+    },
+    {
+     "club": "Bugesera FC",
+     "db_id": 8080
+    },
+    {
+     "club": "Etincelles FC",
+     "db_id": 7953
+    },
+    {
+     "club": "Gasogi United",
+     "db_id": 8281
+    },
+    {
+     "club": "Gicumbi FC",
+     "db_id": 8068
+    },
+    {
+     "club": "Gorilla FC",
+     "db_id": 8318
+    },
+    {
+     "club": "Kiyovu Sport",
+     "db_id": 7755
+    },
+    {
+     "club": "Marine FC",
+     "db_id": 8069
+    },
+    {
+     "club": "Mukura Victory Sport",
+     "db_id": 8714
+    },
+    {
+     "club": "Musanze FC",
+     "db_id": 8070
+    },
+    {
+     "club": "Police FC (RWA)",
+     "db_id": 7989
+    },
+    {
+     "club": "Rayon Sports FC",
+     "db_id": 8675
+    },
+    {
+     "club": "Sunrise FC",
+     "db_id": null
+    },
+    {
+     "club": "Etoile de l'Est FC",
+     "db_id": null
+    }
+   ],
+   "leaving": [
+    {
+     "club": "AS Muhanga",
+     "db_id": 8117,
+     "to_league": null,
+     "why": "relegated in 2025/26 to the Division One (not in the database)"
+    },
+    {
+     "club": "Rutsiro FC",
+     "db_id": 8317,
+     "to_league": null,
+     "why": "relegated in 2025/26 to the Division One (not in the database)"
+    }
+   ],
+   "missing_clubs": [
+    {
+     "name": "Sunrise FC",
+     "short_name": "Sunrise",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/sunrise-fc/12387/squad"
+     ],
+     "players": [
+      {
+       "name": "Didier Mfashingabo",
+       "birth_date": "1996",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/didier-mfashingabo/7974064/"
+       ]
+      },
+      {
+       "name": "Patrick Ishimwe",
+       "birth_date": "2001",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-ishimwe/7974448/"
+       ]
+      },
+      {
+       "name": "Samuel Rukundo",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/samuel-rukundo/8211961/"
+       ]
+      },
+      {
+       "name": "Yves Sibomana",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yves-sibomana/8211962/"
+       ]
+      },
+      {
+       "name": "Richard Nsekanabo",
+       "birth_date": "1995",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/richard-nsekanabo/8211960/"
+       ]
+      },
+      {
+       "name": "Jean de Dieu Mugenzi",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jean-de-dieu-mugenzi/8211954/"
+       ]
+      },
+      {
+       "name": "Amza Rwema",
+       "birth_date": "1997",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/amza-rwema/8128788/"
+       ]
+      },
+      {
+       "name": "Adolphe Hakizimana",
+       "birth_date": "2000",
+       "nationality": "Burundi",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/adolphe-hakizimana/7974314/"
+       ]
+      },
+      {
+       "name": "Moses Nyamurangwa",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moses-nyamurangwa/8211931/"
+       ]
+      },
+      {
+       "name": "Christian Ndikumana",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/christian-ndikumana/7974875/"
+       ]
+      },
+      {
+       "name": "Cédrick Ndori",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/cedrick-ndori/8211923/"
+       ]
+      },
+      {
+       "name": "Elisa Mwizerwa",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/elisa-mwizerwa/8211947/"
+       ]
+      },
+      {
+       "name": "Eric Ngendahimana",
+       "birth_date": "1990",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eric-ngendahimana/107909/"
+       ]
+      },
+      {
+       "name": "Musa Ndusha",
+       "birth_date": "1994",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/musa-ndusha/146689/"
+       ]
+      },
+      {
+       "name": "Daniel Ikpo",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/daniel-ikpo/8211956/"
+       ]
+      },
+      {
+       "name": "Patrick Ntijyinama",
+       "birth_date": "1998",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-ntijyinama/7974761/"
+       ]
+      },
+      {
+       "name": "Prosper Nzabonimana",
+       "birth_date": "1990",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/prosper-nzabonimana/8211959/"
+       ]
+      },
+      {
+       "name": "Jean-Petit Nzeyimana",
+       "birth_date": "1999",
+       "nationality": "Burundi",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jean-petit-nzeyimana/7940614/"
+       ]
+      },
+      {
+       "name": "Djuma Ntibazonkiza",
+       "birth_date": "2004",
+       "nationality": "Burundi",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/djuma-ntibazonkiza/7940613/"
+       ]
+      },
+      {
+       "name": "Rachidi Mapoli",
+       "birth_date": "2006",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/rachidi-mapoli/7973993/"
+       ]
+      },
+      {
+       "name": "Jonas Tuyishimire",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jonas-tuyishimire/8211955/"
+       ]
+      },
+      {
+       "name": "Mercy Ikenna",
+       "birth_date": "1997",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mercy-ikenna/7974172/"
+       ]
+      },
+      {
+       "name": "Jimmy Gatete",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jimmy-gatete/7974575/"
+       ]
+      },
+      {
+       "name": "Henry Kitegenyi",
+       "birth_date": "1994",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/henry-kitegenyi/7981775/"
+       ]
+      },
+      {
+       "name": "Arteta Ndikumana",
+       "birth_date": "2004",
+       "nationality": "Burundi",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/arteta-ndikumana/7940452/"
+       ]
+      },
+      {
+       "name": "Frank Shema",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/frank-shema/8211952/"
+       ]
+      },
+      {
+       "name": "Fidèle Ndayishimiye",
+       "birth_date": "2008",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/fidele-ndayishimiye/8211949/"
+       ]
+      },
+      {
+       "name": "Elaste Dusengimana",
+       "birth_date": "2006",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/elaste-dusengimana/8211942/"
+       ]
+      },
+      {
+       "name": "Dan Mutabazi",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dan-mutabazi/8211935/"
+       ]
+      },
+      {
+       "name": "Kevin Inema",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kevin-inema/8211957/"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Etoile de l'Est FC",
+     "short_name": "Etoile de l'Est",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/etoile-de-lest-fc/52087/squad"
+     ],
+     "players": [
+      {
+       "name": "Gad Muhawenyao",
+       "birth_date": "1999",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/gad-muhawenyao/582045/"
+       ]
+      },
+      {
+       "name": "Serge Ntagisanayo",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/serge-ntagisanayo/7974142/"
+       ]
+      },
+      {
+       "name": "Eny Niyomugisha",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eny-niyomugisha/8128797/"
+       ]
+      },
+      {
+       "name": "Felicien Hakizimana",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/felicien-hakizimana/7974441/"
+       ]
+      },
+      {
+       "name": "Emmanuel Joël",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-joel/8214215/"
+       ]
+      },
+      {
+       "name": "Iroha Ekech",
+       "birth_date": "2007",
+       "nationality": "Nigeria",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/iroha-ekech/8214219/"
+       ]
+      },
+      {
+       "name": "Abdoul Niyigena",
+       "birth_date": "2005",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abdoul-niyigena/7958596/"
+       ]
+      },
+      {
+       "name": "Claude Masiri",
+       "birth_date": "2004",
+       "nationality": "DR Congo",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/claude-masiri/567216/"
+       ]
+      },
+      {
+       "name": "Marc Govin Nshimiyimana",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/marc-govin-nshimiyimana/7974362/"
+       ]
+      },
+      {
+       "name": "Yunussu Bizimungu",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yunussu-bizimungu/8128786/"
+       ]
+      },
+      {
+       "name": "Theophile Nyandwi",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/theophile-nyandwi/8214231/"
+       ]
+      },
+      {
+       "name": "Franck Ishimwe",
+       "birth_date": "2008",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/franck-ishimwe/8214223/"
+       ]
+      },
+      {
+       "name": "Theonest Mugisha Niyitanga",
+       "birth_date": "2008",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/theonest-mugisha-niyitanga/8214230/"
+       ]
+      },
+      {
+       "name": "Yusufu Niyonshuti",
+       "birth_date": "2006",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yusufu-niyonshuti/8214232/"
+       ]
+      },
+      {
+       "name": "Moussa Akimanizanye",
+       "birth_date": "1999",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/moussa-akimanizanye/8214228/"
+       ]
+      },
+      {
+       "name": "Mike Amori",
+       "birth_date": "2000",
+       "nationality": "Uganda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/mike-amori/8214227/"
+       ]
+      },
+      {
+       "name": "Gaston Niyomufasha",
+       "birth_date": "1998",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/gaston-niyomufasha/8214216/"
+       ]
+      },
+      {
+       "name": "Bertin Bigirumwami",
+       "birth_date": "2006",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/bertin-bigirumwami/8214211/"
+       ]
+      },
+      {
+       "name": "Agoe Abraham Quashie",
+       "birth_date": "2005",
+       "nationality": "Ghana",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/agoe-abraham-quashie/8214209/"
+       ]
+      },
+      {
+       "name": "Armel Djimmoe",
+       "birth_date": "1994",
+       "nationality": "Cameroon",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/armel-djimmoe/7973786/"
+       ]
+      },
+      {
+       "name": "Seiri Arigumaho",
+       "birth_date": "2001",
+       "nationality": "Uganda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/seiri-arigumaho/7981774/"
+       ]
+      },
+      {
+       "name": "Osée Iyabivuze",
+       "birth_date": "1995",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/osee-iyabivuze/358622/"
+       ]
+      },
+      {
+       "name": "Eric Niyibizi",
+       "birth_date": "2006",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eric-niyibizi/8214229/"
+       ]
+      },
+      {
+       "name": "Louis Roméo Nduwimana",
+       "birth_date": "1997",
+       "nationality": "Burundi",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/louis-romeo-nduwimana/8214226/"
+       ]
+      },
+      {
+       "name": "Kokoete Udo",
+       "birth_date": "1997",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kokoete-udo/7974350/"
+       ]
+      },
+      {
+       "name": "Cédric Ngabo",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/cedric-ngabo/8214214/"
+       ]
+      }
+     ]
+    }
+   ],
+   "squad_additions": [
+    {
+     "club": "Gicumbi FC",
+     "sources": [
+      "https://globalsportsarchive.com/en/soccer/team/gicumbi-fc/14432/squad"
+     ],
+     "players": [
+      {
+       "name": "Agape Iti Ndiho",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/agape-iti-ndiho/8129021/"
+       ]
+      },
+      {
+       "name": "Jonathan Nahimana",
+       "birth_date": "2000",
+       "nationality": "Burundi",
+       "position": "GK",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jonathan-nahimana/173338/"
+       ]
+      },
+      {
+       "name": "Elysée Niyonshuti",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/elysee-niyonshuti/8213708/"
+       ]
+      },
+      {
+       "name": "Ramazani Hakizimana",
+       "birth_date": "2004",
+       "nationality": "Burundi",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ramazani-hakizimana/8213726/"
+       ]
+      },
+      {
+       "name": "Joseph Karanzi",
+       "birth_date": "2001",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/joseph-karanzi/7973822/"
+       ]
+      },
+      {
+       "name": "Jean Marie Tuyishimire",
+       "birth_date": "2005",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jean-marie-tuyishimire/7974280/"
+       ]
+      },
+      {
+       "name": "Emmanuel Twagiramungu",
+       "birth_date": "1998",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-twagiramungu/8213710/"
+       ]
+      },
+      {
+       "name": "Emmanuel Masezerano",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/emmanuel-masezerano/8213709/"
+       ]
+      },
+      {
+       "name": "David Kasaija",
+       "birth_date": "2003",
+       "nationality": "Uganda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/david-kasaija/7978439/"
+       ]
+      },
+      {
+       "name": "Abdoulatif Hakizimana",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/abdoulatif-hakizimana/8213706/"
+       ]
+      },
+      {
+       "name": "Eric Ndizeye",
+       "birth_date": "1999",
+       "nationality": "Burundi",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/eric-ndizeye/341496/"
+       ]
+      },
+      {
+       "name": "Olivier Nshimiyimana",
+       "birth_date": "1998",
+       "nationality": "Rwanda",
+       "position": "CB",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/olivier-nshimiyimana/8129048/"
+       ]
+      },
+      {
+       "name": "Edison Muganza",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/edison-muganza/7974567/"
+       ]
+      },
+      {
+       "name": "Ilias Rucogoza",
+       "birth_date": "1998",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/ilias-rucogoza/7973788/"
+       ]
+      },
+      {
+       "name": "Dieudonné Ngabonziza",
+       "birth_date": "2003",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/dieudonne-ngabonziza/8213707/"
+       ]
+      },
+      {
+       "name": "Léonard Bazira",
+       "birth_date": "2003",
+       "nationality": "Burundi",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/leonard-bazira/7940450/"
+       ]
+      },
+      {
+       "name": "Patrick Bahati",
+       "birth_date": "2004",
+       "nationality": "DR Congo",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/patrick-bahati/8213725/"
+       ]
+      },
+      {
+       "name": "Sharifu Rwagasore",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/sharifu-rwagasore/8129051/"
+       ]
+      },
+      {
+       "name": "Steven Hakizimana",
+       "birth_date": "2008",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/steven-hakizimana/8213729/"
+       ]
+      },
+      {
+       "name": "Yasiri Munezero",
+       "birth_date": "2006",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/yasiri-munezero/8213732/"
+       ]
+      },
+      {
+       "name": "Clément Bahati Bitwayiki",
+       "birth_date": "2007",
+       "nationality": "DR Congo",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/clement-bahati-bitwayiki/8129026/"
+       ]
+      },
+      {
+       "name": "Jafari Iradukunda",
+       "birth_date": "2000",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jafari-iradukunda/8129035/"
+       ]
+      },
+      {
+       "name": "Steven Niwenshuti",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/steven-niwenshuti/8129052/"
+       ]
+      },
+      {
+       "name": "Pacifique Kwizera",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/pacifique-kwizera/7974840/"
+       ]
+      },
+      {
+       "name": "Olivier Ndungutse",
+       "birth_date": "2002",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/olivier-ndungutse/8213721/"
+       ]
+      },
+      {
+       "name": "Jean Merveil Tuyisenge",
+       "birth_date": "2005",
+       "nationality": "Burundi",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/jean-merveil-tuyisenge/8040165/"
+       ]
+      },
+      {
+       "name": "Vincent Okeke",
+       "birth_date": "2007",
+       "nationality": "Nigeria",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/vincent-okeke/8213720/"
+       ]
+      },
+      {
+       "name": "Kevin Iradukunda",
+       "birth_date": "2007",
+       "nationality": "Rwanda",
+       "position": "CF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/kevin-iradukunda/8213719/"
+       ]
+      },
+      {
+       "name": "Saleh Salim",
+       "birth_date": "2004",
+       "nationality": "Rwanda",
+       "position": "CMF",
+       "sources": [
+        "https://globalsportsarchive.com/en/soccer/athlete/saleh-salim/8213728/"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

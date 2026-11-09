@@ -1,0 +1,292 @@
+{
+  "country": 29,
+  "name": "Philippines",
+  "researched": "2026-10-26",
+  "notes": [
+    "Philippines Football League 2026/27 has 10 clubs: Aguilas-UMak, Azkals Development Club, Dynamic Herb Cebu, Kaya-Iloilo (database 'Kaya FC', 17 players), Maharlika Taguig, Manila Digger, Mendiola 1991, Philippine Army, Stallion Laguna, Tuloy. The database has only Kaya.",
+    "Added: Maharlika Taguig and Manila Digger (11-13 players each with birth dates from Wikipedia). Left out for lack of birth dates (Wikipedia lists names only; fewer than 10 sourced birth dates each): Aguilas-UMak (6), Azkals Development Club (3), Cebu (5), Mendiola 1991 (1), Philippine Army (no squad list), Stallion Laguna (9; the German Wikipedia list is from 2025), Tuloy (3).",
+    "There is no national second level in the database (its 'Filipino Lower Division' holds Philippine Air Force and the defunct United City)."
+  ],
+  "leagues": [
+    {
+      "league": "Philippines Football League",
+      "level": 1,
+      "real_clubs": 10,
+      "sources": [
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Philippines_Football_League"
+      ],
+      "missing_clubs": [
+        {
+          "name": "Maharlika Taguig FC",
+          "short_name": "Maharlika",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Maharlika_F.C."
+          ],
+          "players": [
+            {
+              "name": "Park Jae-hyun",
+              "birth_date": "1980-10-29",
+              "nationality": "Korea Republic",
+              "position": "CMF",
+              "height": 178,
+              "sources": [
+                "https://de.wikipedia.org/wiki/Park_Jae-hyun"
+              ]
+            },
+            {
+              "name": "Jorrel Aristorenas",
+              "birth_date": "1994-03-01",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Jorrel_Aristorenas"
+              ]
+            },
+            {
+              "name": "Ivan Ouano",
+              "birth_date": "2000-03-06",
+              "nationality": "Philippines",
+              "position": "CF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ivan_Ouano"
+              ]
+            },
+            {
+              "name": "Michael Kedman",
+              "birth_date": "1996-12-16",
+              "nationality": "Trinidad and Tobago",
+              "position": "RWF",
+              "other_positions": [
+                "RB"
+              ],
+              "height": 176,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Michael_Kedman"
+              ]
+            },
+            {
+              "name": "Dean Ebarle",
+              "birth_date": "1998-04-20",
+              "nationality": "Philippines",
+              "position": "LB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dean_Ebarle"
+              ]
+            },
+            {
+              "name": "Kenry Balobo",
+              "birth_date": "1998-09-22",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kenry_Balobo"
+              ]
+            },
+            {
+              "name": "Charlie Beaton",
+              "birth_date": "1995-04-12",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "height": 163,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Charlie_Beaton"
+              ]
+            },
+            {
+              "name": "Kintaro Miyagi",
+              "birth_date": "1998-04-14",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kintaro_Miyagi"
+              ]
+            },
+            {
+              "name": "OJ Clarino",
+              "birth_date": "1990-07-27",
+              "nationality": "Philippines",
+              "position": "RB",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/OJ_Clarino"
+              ]
+            },
+            {
+              "name": "Ji Eon-hak",
+              "birth_date": "1994-03-22",
+              "nationality": "Korea Republic",
+              "position": "RWF",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ji_Eon-hak"
+              ]
+            },
+            {
+              "name": "Roberto Corsame",
+              "birth_date": "1996-12-14",
+              "nationality": "Philippines",
+              "position": "RB",
+              "other_positions": [
+                "RWF"
+              ],
+              "height": 167,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Roberto_Corsame"
+              ]
+            },
+            {
+              "name": "Paolo Bugas",
+              "birth_date": "1994-10-22",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Paolo_Bugas"
+              ]
+            },
+            {
+              "name": "Anderson Pinto",
+              "birth_date": "1994-02-11",
+              "nationality": "Portugal",
+              "position": "AMF",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 182,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Anderson_Pinto"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Manila Digger FC",
+          "short_name": "Manila Digger",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+          ],
+          "players": [
+            {
+              "name": "Michael Asong",
+              "birth_date": "1998-10-03",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Michael_Asong"
+              ]
+            },
+            {
+              "name": "Saikou Ceesay",
+              "birth_date": "2000-04-08",
+              "nationality": "Gambia",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Saikou_Ceesay"
+              ]
+            },
+            {
+              "name": "Baboucarr Touray",
+              "birth_date": "2005-12-19",
+              "nationality": "Gambia",
+              "position": "RWF",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Baboucarr_Touray"
+              ]
+            },
+            {
+              "name": "Rico Andes",
+              "birth_date": "1998-03-14",
+              "nationality": "Philippines",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Rico_Andes"
+              ]
+            },
+            {
+              "name": "Dylan De Bruycker",
+              "birth_date": "1997-12-05",
+              "nationality": "Philippines",
+              "position": "DMF",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 180,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dylan_De_Bruycker"
+              ]
+            },
+            {
+              "name": "Modou Joof",
+              "birth_date": "2002-10-01",
+              "nationality": "Gambia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Modou_Joof"
+              ]
+            },
+            {
+              "name": "Dini Ouattara",
+              "birth_date": "1994-12-21",
+              "nationality": "Côte d'Ivoire",
+              "position": "GK",
+              "height": 185,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Dini_Ouattara"
+              ]
+            },
+            {
+              "name": "Zachary Taningco",
+              "birth_date": "2004-10-08",
+              "nationality": "Philippines",
+              "position": "RB",
+              "other_positions": [
+                "CMF"
+              ],
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Zachary_Taningco"
+              ]
+            },
+            {
+              "name": "Ken Pryde",
+              "birth_date": "2001-03-19",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Ken_Pryde"
+              ]
+            },
+            {
+              "name": "Charles Dabao",
+              "birth_date": "1996-09-30",
+              "nationality": "Philippines",
+              "position": "RB",
+              "height": 177,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Charles_Dabao"
+              ]
+            },
+            {
+              "name": "Troy Limbo",
+              "birth_date": "1998-11-17",
+              "nationality": "Philippines",
+              "position": "CF",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Troy_Limbo"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": []
+    }
+  ]
+}

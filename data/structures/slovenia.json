@@ -1,0 +1,208 @@
+{
+  "country": 235,
+  "name": "Slovenia",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-20",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-20",
+        "closes": "2027-02-20"
+      }
+    ],
+    "verify": [
+      "NZS registration periods are approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "slo-1",
+      "name": "Slovenian First League",
+      "source": [
+        "Slovenian First League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 4,
+      "dates": {
+        "first": "2026-07-17",
+        "last": "2027-05-22"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [
+        {
+          "to": "slo-2",
+          "places": [
+            10,
+            10
+          ]
+        }
+      ],
+      "bottom": false,
+      "verify": [
+        "10 clubs, 36 matches; 10th relegated directly, 9th plays a two-legged play-off against the Second League runners-up and counts as the second club down",
+        "all dates other than the season's start and end are approximate"
+      ]
+    },
+    {
+      "id": "slo-2",
+      "name": "Slovenian Second League",
+      "source": [
+        "Slovenian Second League"
+      ],
+      "level": 2,
+      "clubs": 16,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-01",
+        "last": "2027-05-30"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "h2h_goals_for",
+        "goal_difference",
+        "goals_for",
+        "playoff"
+      ],
+      "promotion": [
+        {
+          "to": "slo-1",
+          "places": [
+            1,
+            1
+          ]
+        }
+      ],
+      "playoffs": [
+        {
+          "for": "promotion",
+          "to": "slo-1",
+          "places": [
+            2,
+            2
+          ],
+          "format": "final2",
+          "against": {
+            "league": "slo-1",
+            "place": 9
+          },
+          "final": "2027-06-02"
+        }
+      ],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "champion up directly; the runners-up play the First League's 9th over two legs",
+        "the data has 16 clubs; the real Second League has run with 16, with the bottom clubs going down to the Third League",
+        "no relegation: the Third League isn't in the data",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "excluded": [
+    {
+      "source": "Slovenian Supercup",
+      "reason": "last played in 2019; no current competition to model"
+    }
+  ],
+  "cups": [
+    {
+      "id": "slo-cup",
+      "name": "Slovenian Football Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r1",
+          "name": "First round",
+          "date": "2026-08-19",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "regional"
+        },
+        {
+          "id": "r2",
+          "name": "Second round",
+          "date": "2026-09-23",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-28",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-03-10",
+          "legs": 2,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open",
+          "second_date": "2027-04-07"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-26",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r1",
+          "league": "slo-2",
+          "selection": "all"
+        },
+        {
+          "round": "r1",
+          "league": "slo-1",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "all 26 clubs are put in the first round so the bracket resolves; in reality the First League clubs enter later",
+        "the regional (MNZ) qualifiers and Third League entrants aren't in the data, so the early rounds carry byes",
+        "all dates other than the season's start and end are approximate"
+      ]
+    }
+  ]
+}
