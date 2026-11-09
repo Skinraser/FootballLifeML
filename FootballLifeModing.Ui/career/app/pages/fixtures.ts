@@ -9,6 +9,7 @@ import { Column, DataList } from '@ui/shared/data-list';
 import { day, outcome, score } from '../core/format';
 import { ExportReport, Fixture, GameLinkStatus, MatchStats, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
+import { TeamTalk } from '../shared/team-talk';
 import { PageHead } from '../shared/page-head';
 
 const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: '🟥', injury: '✚', sub: '⇄' };
@@ -20,7 +21,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
  */
 @Component({
   selector: 'fl-fixtures',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, PageHead],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, PageHead, TeamTalk],
   template: `
     <div class="screen fixtures">
       <fl-page-head eyebrow="Season" heading="Fixtures"
@@ -55,7 +56,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
               <h3>Export to FL26</h3>
               <p>Write both squads, kits and your tactics into the game slots.</p>
               @if (link()?.installed) {
-                <button matButton="filled" (click)="choose(f); export()">Export match</button>
+                <button matButton="filled" (click)="export(f)">Export match</button>
               } @else {
                 <p class="warn-text">The game link isn't set up. <a routerLink="/link">Set it up on FL26</a>, or play it yourself and enter the score.</p>
               }
@@ -74,7 +75,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
                 <input class="search score" type="number" min="0" max="30" [(ngModel)]="home" [attr.aria-label]="f.home + ' goals'" />
                 <span class="colon">:</span>
                 <input class="search score" type="number" min="0" max="30" [(ngModel)]="away" [attr.aria-label]="f.away + ' goals'" />
-                <button matButton="filled" (click)="choose(f); enter()">Save</button>
+                <button matButton="filled" (click)="enter(f)">Save</button>
                 <button matButton="outlined" [routerLink]="['/match']" [queryParams]="{ fixture: f.id }">Watch it</button>
               </div>
             </div>
@@ -101,11 +102,27 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
             <span class="team">{{ m.fixture.away }}
               <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 34px" /></span>
           </div>
+          <!-- who was in the other dugout: every club of the world has a manager with a style of
+               his own, and it is his shape and his instructions the engine plays
+               (CareerGame.Managers). It is worth knowing before the match and worth knowing after
+               it, so it is said either way -->
+          @for (d of dugouts(m); track d.club) {
+            <div class="dugout">
+              <span class="label">{{ d.club }}</span>
+              <b>{{ d.manager.style }} <i>{{ d.manager.formation }}</i></b>
+              <span class="muted">{{ d.manager.how }}</span>
+              <span class="plan">{{ d.manager.plan }}</span>
+            </div>
+          }
           @if (m.fixture.homeGoals === null) {
             @if (m.homeStrength !== null) {
               <p class="center muted">XI strength {{ m.homeStrength }} v {{ m.awayStrength }}</p>
             }
             @if (m.fixture.yours) {
+              <!-- what you say to them before they go out, which is said once (docs/dressing-room.md) -->
+              @if (m.fixture.homeGoals === null) {
+                <fl-team-talk [fixtureId]="m.fixture.id" />
+              }
               <h3 class="section">Play it in FL26</h3>
               @if (link(); as l) {
                 @if (l.installed) {
@@ -222,6 +239,14 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .fixtures .split { flex: 1; min-height: 0; }
     .spacer { flex: 1; }
 
+    .dugout { display: flex; flex-direction: column; gap: 2px; margin: 10px 0; padding: 10px 12px;
+      border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); border-radius: 6px; }
+    .dugout .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
+    .dugout b { font: italic 800 15px var(--heading); text-transform: uppercase; }
+    .dugout b i { font-style: normal; color: var(--accent); margin-left: 6px; }
+    .dugout .muted { font-size: 12.5px; color: var(--muted); }
+    .dugout .plan { font-size: 11.5px; color: var(--faint); }
+
     .match-day { border: 1px solid #5a2a36; background: #1a1438; }
     .match-day header { display: flex; align-items: center; gap: 14px; padding: 12px 18px;
       background: #3a1a22; border-bottom: 1px solid #5a2a36; }
@@ -293,6 +318,14 @@ export class FixturesPage extends CareerPage {
   protected readonly fixtures = signal<Fixture[]>([]);
   protected readonly selected = signal<number | null>(null);
   protected readonly match = signal<MatchView | null>(null);
+
+  /** The managers in a match, yours left out: your dugout is you, and the server sends null for it. */
+  protected dugouts(m: MatchView) {
+    return [
+      ...(m.homeManager ? [{ club: m.fixture.home, manager: m.homeManager }] : []),
+      ...(m.awayManager ? [{ club: m.fixture.away, manager: m.awayManager }] : []),
+    ];
+  }
   protected readonly link = signal<GameLinkStatus | null>(null);
   protected readonly exported = signal<ExportReport | null>(null);
   protected home = 0;
@@ -428,11 +461,13 @@ export class FixturesPage extends CareerPage {
     return 'mark ' + (r === null ? '' : r >= 8 ? 'great' : r >= 7 ? 'good' : r < 6 ? 'poor' : '');
   }
 
-  protected async export() {
-    const m = this.match();
-    if (!m || m.fixture.homeGoals !== null || !m.fixture.yours) return;
+  /** Exports the match open in the side panel, or the match-day card's own match. */
+  protected async export(f?: Fixture) {
+    const fixture = f ?? this.match()?.fixture;
+    if (!fixture || fixture.homeGoals !== null || !fixture.yours) return;
     await this.notify.guard(async () => {
-      this.exported.set(await this.api.exportMatch(m.fixture.id));
+      if (f && f.id !== this.selected()) await this.choose(f);
+      this.exported.set(await this.api.exportMatch(fixture.id));
       this.notify.info('Exported: play Career Home v Career Away in FL26');
       this.link.set(await this.api.gameLink());
     });
@@ -447,10 +482,21 @@ export class FixturesPage extends CareerPage {
     });
   }
 
-  protected async enter() {
-    const m = this.match();
-    if (!m || m.fixture.homeGoals !== null || !this.today()) return;
-    if (await this.notify.guard(async () => this.match.set(await this.api.enterResult(m.fixture.id, Number(this.home), Number(this.away))))) {
+  /**
+   * Saves the score typed in, for the match open in the side panel or for the match-day card's own
+   * match. The card passes its fixture rather than choosing it first: choosing resets the score
+   * boxes to 0–0 and loads the match afterwards, so the save that followed it used to send 0–0, or
+   * nothing at all while a different match was open.
+   */
+  protected async enter(f?: Fixture) {
+    const fixture = f ?? this.match()?.fixture;
+    const today = this.state.info()?.date ?? '';
+    if (!fixture || fixture.homeGoals !== null || !today || fixture.date > today) return;
+    const [home, away] = [Number(this.home), Number(this.away)];
+    if (await this.notify.guard(async () => {
+      this.selected.set(fixture.id);
+      this.match.set(await this.api.enterResult(fixture.id, home, away));
+    })) {
       this.notify.info('Result saved');
       await this.state.changed();
     }
