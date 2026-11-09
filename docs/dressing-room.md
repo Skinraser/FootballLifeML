@@ -32,7 +32,9 @@ professional", "level-headed" — which is all a manager ever gets.
 pitch; that is what lets a career that was already running carry on unchanged.
 
 - **A week of being played, or not** (`SettleMorale`, each Monday beside the wages and the
-  training). His share of the club's minutes this season against what his standing expects —
+  training). His share of the minutes *he* could have played — the club's matches at ninety
+  minutes each, which is his own ceiling and not the eleven places the club had to fill —
+  against what his standing expects —
   80% for a key player, 60% for a regular, down to 5% for a youth. Being played more than expected
   is worth less than being played less is worth against you: nobody is delighted to be picked, they
   are only upset to be dropped. Deliberately slow — a fortnight out is a grumble, half a season of

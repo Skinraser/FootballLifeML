@@ -43,11 +43,13 @@ public sealed partial class CareerGame
     internal const int MatchesBeforeItCounts = 3;
 
     /// <summary>
-    /// The minutes a club has had to hand out this season: the matches it has played, eleven men
-    /// on the pitch for ninety. It is the same denominator for everybody in the squad, which is
-    /// all a share of it has to be. Zero until a season has actually begun.
+    /// The minutes one player could have played this season: the club's matches, ninety minutes
+    /// each. It is his own ceiling, not the club's — a man who starts every match has had all of
+    /// them, which is what <see cref="Morale.Expected"/> is a share of. Counting the eleven places
+    /// instead put an ever-present on 9% of them and had the entire first team furious by
+    /// Christmas. Zero until a season has actually begun.
     /// </summary>
-    int MinutesOnOffer(long clubId, long season) => MatchesPlayed(clubId, season) * 11 * 90;
+    int MinutesOnOffer(long clubId, long season) => MatchesPlayed(clubId, season) * 90;
 
     /// <summary>Morale for a club's players, settled for anyone who has never had a row written.</summary>
     internal Dictionary<long, double> MoraleAt(long clubId) =>

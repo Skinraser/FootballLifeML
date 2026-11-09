@@ -112,6 +112,38 @@ public class DressingRoomTests
     }
 
     [Fact]
+    public void A_man_who_starts_every_match_has_played_all_of_them()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+
+        // a few months of actually playing, so there are minutes to read
+        for (var i = 0; i < 200; i++)
+        {
+            var r = game.Continue();
+            if (r.Stopped == "match" && game.NextToPlay(clubs[2]) is { } f) game.Simulate(f);
+            if (r.Stopped is "season-end" or "season") break;
+            if (string.CompareOrdinal(r.Date, "2026-12-01") >= 0) break;
+        }
+
+        var room = game.DressingRoom()!;
+        var played = room.Players.Where(p => p.Share > 0).ToList();
+        Assert.NotEmpty(played);
+
+        // The share is of the minutes HE could have played — his club's matches at ninety each —
+        // not of the eleven places the club had to fill. Read the other way an ever-present came
+        // out on 9% of them and the whole first team was furious by Christmas.
+        Assert.True(played.Max(p => p.Share) > 0.8,
+            $"the most-played man had only {played.Max(p => p.Share):P0} of the minutes he could have had");
+
+        // and so the men who play are not the unhappy ones
+        var regulars = room.Players.Where(p => p.Share >= 0.7).ToList();
+        Assert.NotEmpty(regulars);
+        Assert.All(regulars, p => Assert.False(p.Unhappy, $"{p.Name} played {p.Share:P0} and is {p.Mood}"));
+    }
+
+    [Fact]
     public void Between_jobs_there_is_no_dressing_room()
     {
         var (tmp, db, game, _) = Career();
