@@ -151,3 +151,54 @@ public static class Morale
 
     public static double Clamp(double morale) => Math.Clamp(morale, Least, Most);
 }
+
+/// <summary>
+/// What you say to them before kick-off (docs/dressing-room.md). A talk is not worth much on its
+/// own — a point or two of mood either way — but it is worth it to the right man, and the wrong
+/// word to the wrong man costs you. It reaches the pitch through morale, which is the channel the
+/// duels already read, rather than through a number of its own.
+/// </summary>
+public static class Talks
+{
+    /// <summary>Say nothing and let them get on with it. Never wrong, never worth anything.</summary>
+    public const string Calm = "calm";
+
+    /// <summary>Tell them they are good enough. The young and the faint-hearted need to hear it.</summary>
+    public const string Encourage = "encourage";
+
+    /// <summary>Tell them what you expect. It lands on a professional and grates on everyone else.</summary>
+    public const string Demand = "demand";
+
+    /// <summary>Tear into them. A determined squad answers it; a brittle one folds.</summary>
+    public const string Blast = "blast";
+
+    public static readonly string[] All = [Calm, Encourage, Demand, Blast];
+
+    public static string Title(string tone) => tone switch
+    {
+        Encourage => "Tell them they can win it",
+        Demand => "Tell them what you expect",
+        Blast => "Tear into them",
+        _ => "Say nothing much",
+    };
+
+    /// <summary>
+    /// What one player makes of it, as a move of his morale. Everything here is small; the point
+    /// is which way it goes for whom, not how far.
+    /// </summary>
+    /// <param name="who">His personality, which is the whole of why it lands or does not.</param>
+    /// <param name="underdog">Whether the side is the weaker one today, when being told it can win means something.</param>
+    public static double Reaction(string tone, Personality who, bool underdog) => tone switch
+    {
+        Encourage =>
+            // it is worth most to a man who doubts himself, and nothing to one who does not
+            (1.0 - who.DeterminationShare) * 3.5 + (underdog ? 1.5 : 0) - 0.5,
+        Demand =>
+            // a professional hears a standard; anybody else hears a complaint
+            who.ProfessionalismShare * 4.0 - 1.8,
+        Blast =>
+            // the hard one: it works, but only on a squad built to take it
+            who.DeterminationShare * 7.0 - 4.5 - (1.0 - who.Swing) * 2.0,
+        _ => 0.2,
+    };
+}

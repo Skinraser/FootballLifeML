@@ -12,7 +12,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 34;
+    public const int SchemaVersion = 35;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -499,6 +499,14 @@ public sealed class WorldDb : IDisposable
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             SetMeta("schema_version", "34", tx);
+            tx.Commit();
+        }
+        if (version < 35)
+        {
+            // 35: what you said to them before a match (docs/dressing-room.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "35", tx);
             tx.Commit();
         }
     }

@@ -165,6 +165,16 @@ static class CareerEndpoints
         g.MapPost("/loans/out", (World w, SendOutRequest r) => Run(w, c => c.SendOut(r.PlayerId, r.WageShare)));
         g.MapPost("/loans/{playerId:long}/recall", (World w, long playerId) => Run(w, c => c.Recall(playerId)));
 
+        // the dressing room (docs/dressing-room.md): what they feel, what you told them, and
+        // what you say to them before kick-off
+        g.MapGet("/dressing-room", (World w) => Run(w, c => c.DressingRoom()));
+        g.MapGet("/promises", (World w) => Run(w, c => c.Promises()));
+        g.MapPost("/players/{id:long}/request/grant", (World w, long id) => Run(w, c => new { message = c.GrantRequest(id) }));
+        g.MapPost("/players/{id:long}/request/refuse", (World w, long id, RefuseRequest r) =>
+            Run(w, c => new { message = c.RefuseRequest(id, string.IsNullOrWhiteSpace(r.Promise) ? null : r.Promise) }));
+        g.MapGet("/fixtures/{id:long}/talk", (World w, long id) => Run(w, c => c.TalkFor(id)));
+        g.MapPost("/fixtures/{id:long}/talk", (World w, long id, TalkRequest r) => Run(w, c => c.TeamTalk(id, r.Tone)));
+
         g.MapGet("/training", (World w) => Run(w, c => c.Training()));
         g.MapPost("/training", (World w, TrainingRequest r) => Run(w, c => c.SetTraining(r.Emphasis, r.Intensity)));
         g.MapPost("/training/focus", (World w, FocusRequest r) => Run(w, c => c.SetFocus(r.PlayerId, r.Focus)));
@@ -218,6 +228,12 @@ public sealed record TrainingRequest(string Emphasis, string Intensity);
 public sealed record FocusRequest(long PlayerId, string Focus);
 public sealed record SendOutRequest(long PlayerId, int WageShare);
 public sealed record RenewRequest(long Wage, int Years);
+
+/// <param name="Promise">What you tell him to keep him: playing_time, sell, or nothing at all.</param>
+public sealed record RefuseRequest(string? Promise);
+
+/// <param name="Tone">calm, encourage, demand or blast (CareerGame.Sim.Talks).</param>
+public sealed record TalkRequest(string Tone);
 
 /// <param name="Ids">The warnings the screen has shown, which are not to be shown again.</param>
 public sealed record SeenRequest(IReadOnlyList<long>? Ids);

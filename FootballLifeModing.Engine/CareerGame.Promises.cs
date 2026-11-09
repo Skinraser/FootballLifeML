@@ -181,6 +181,8 @@ public sealed partial class CareerGame
         foreach (var promise in due)
         {
             var mine = squad.FirstOrDefault(p => p.Id == promise.PlayerId);
+            // a promise about playing time cannot be judged on a season nobody has played
+            if (promise.Kind == PromiseKinds.PlayingTime && MatchesPlayed(club, c.Season) < MatchesBeforeItCounts) continue;
             var kept = promise.Kind switch
             {
                 // gone is kept: he asked to go and he went, however he went

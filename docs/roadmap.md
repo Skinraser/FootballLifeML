@@ -40,13 +40,22 @@ The system is built ([training-and-staff.md](training-and-staff.md)). What it do
 
 ## 3. The dressing room
 
-Nothing models what a player feels. This is the layer FM players remember.
+~~Nothing models what a player feels.~~ **Built 2026-11-09** ([dressing-room.md](dressing-room.md)).
+A personality is derived from the career's seed, so all hundred thousand players have one for
+nothing; morale is written only for the club you manage and starts at a settled point worth
+exactly nothing on the pitch, so a career already running carries on unchanged. It moves with
+playing time against what a man's standing expects, with results, and with what you tell him, and
+it is felt in the duels through the same handicap form goes through. A player who has had enough
+asks to leave; you let him go, refuse him, or refuse him with a promise that has a day by which it
+has to be true. Four things to say before kick-off, each landing on a different kind of man.
 
-- Morale and happiness: playing time against squad status, form, the club's results.
-- Personality and hidden traits, which decide how a player reacts and how he grows.
-- Promises when you sign him or when he asks for a move, and unrest when you break them.
-- Transfer requests, and players who down tools.
-- Team talks before the match and at half-time, feeding the match engine's form and effort.
+What it still does not do:
+
+- Team talks at half-time, with the score in front of you.
+- Promises made when you sign a player, and when you take a job.
+- Players who down tools rather than ask: a refusal that turns into a strike.
+- Cliques, and a captain whose own mood carries the room.
+- Personality feeding growth as well as mood (professionalism should make a player train better).
 
 ## 4. The board, properly
 

@@ -943,6 +943,47 @@ export interface SeasonOutcomeRow {
   detail: string | null;
 }
 
+// ---- the dressing room (FootballLifeModing.Engine/CareerGame.Dressing.cs) ----
+
+/** One player, and what he feels about being here. */
+export interface DressingRoomPlayer {
+  id: number;
+  name: string;
+  position: string;
+  age: number;
+  level: number;
+  status: string;
+  /** 0-100; 65 is settled and changes nothing on the pitch. */
+  morale: number;
+  /** His morale in the squad's own words: settled, restless, furious. */
+  mood: string;
+  /** What the staff say about him: "ambitious", "a model professional". */
+  person: string;
+  /** The share of the club's minutes he has had, against the share his standing expects. */
+  share: number;
+  expected: number;
+  unhappy: boolean;
+}
+
+export interface DressingRoomView { morale: number; mood: string; players: DressingRoomPlayer[] }
+
+/** Something you told a player, and the day it has to be true by. */
+export interface PromiseView {
+  id: number;
+  playerId: number;
+  player: string;
+  kind: 'playing_time' | 'sell';
+  detail: string;
+  made: string;
+  due: string;
+  status: 'open' | 'kept' | 'broken';
+}
+
+/** How one player took what you said before the match. */
+export interface TalkReaction { playerId: number; player: string; person: string; took: string }
+
+export interface TalkView { fixtureId: number; tone: string; title: string; reactions: TalkReaction[] }
+
 export interface SeasonOutcomeView {
   /** Whether the season has been settled; until then there is nothing to show. */
   finished: boolean;

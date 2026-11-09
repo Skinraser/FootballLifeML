@@ -195,6 +195,10 @@ static class SchemaSql
                                                        status TEXT NOT NULL, detail TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_promise_player ON career_promise (player_id, status)";
+        // what you said to them before a match, which is said once (docs/dressing-room.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_talk (fixture_id INTEGER PRIMARY KEY, tone TEXT NOT NULL, said TEXT NOT NULL)
+            """;
         yield return "CREATE TABLE IF NOT EXISTS shortlist (player_id INTEGER PRIMARY KEY, added TEXT NOT NULL)";
         yield return """
             CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,

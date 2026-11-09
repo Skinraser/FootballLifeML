@@ -14,6 +14,9 @@ import {
   ContinueResult,
   CounterResult,
   CountrySeason,
+  DressingRoomView,
+  TalkView,
+  PromiseView,
   CupDate,
   CupView,
   ExportReport,
@@ -206,6 +209,14 @@ export class CareerApi {
   seasonOutcome = (season?: number, id?: number) => this.get<SeasonOutcomeView>('/competitions/outcome', { season, id });
   myCup = (id: string, season?: number) => this.get<CupView | null>('/competitions/cup', { id, season });
   myContinental = (id: string, season?: number) => this.get<ContinentalView | null>('/competitions/continental', { id, season });
+
+  /** The dressing room: what they feel, what you told them, and what you say before kick-off. */
+  dressingRoom = () => this.get<DressingRoomView | null>('/dressing-room');
+  promises = () => this.get<PromiseView[]>('/promises');
+  grantRequest = (id: number) => this.post<{ message: string }>(`/players/${id}/request/grant`, {});
+  refuseRequest = (id: number, promise?: string) => this.post<{ message: string }>(`/players/${id}/request/refuse`, { promise });
+  talkFor = (fixtureId: number) => this.get<TalkView | null>(`/fixtures/${fixtureId}/talk`);
+  teamTalk = (fixtureId: number, tone: string) => this.post<TalkView>(`/fixtures/${fixtureId}/talk`, { tone });
 
   training = () => this.get<TrainingView | null>('/training');
   setTraining = (emphasis: string, intensity: string) => this.post<TrainingView>('/training', { emphasis, intensity });

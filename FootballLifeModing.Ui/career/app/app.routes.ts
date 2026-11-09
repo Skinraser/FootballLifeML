@@ -20,6 +20,7 @@ export const routes: Routes = [
   { path: 'world/country', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
   { path: 'transfers', loadComponent: () => import('./pages/transfers').then(m => m.TransfersPage) },
   { path: 'development', loadComponent: () => import('./pages/development').then(m => m.DevelopmentPage) },
+  { path: 'dressing-room', loadComponent: () => import('./pages/dressing-room').then(m => m.DressingRoomPage) },
   { path: 'club', loadComponent: () => import('./pages/club').then(m => m.ClubPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
   { path: 'jobs', loadComponent: () => import('./pages/jobs').then(m => m.JobsPage) },
@@ -33,7 +34,7 @@ export const routes: Routes = [
  * rail leaves them out rather than offering screens with nothing on them (the engine answers
  * them with nothing either: CareerGame.Jobs, MyClub).
  */
-export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/transfers', '/development', '/club']);
+export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/dressing-room', '/transfers', '/development', '/club']);
 
 /**
  * One entry in the left rail. A `child` entry is drawn indented under the one above it — the
@@ -52,6 +53,7 @@ export const CAREER_RAIL: RailItem[] = [
   { path: '/inbox', title: 'Inbox', icon: 'inbox' },
   { path: '/squad', title: 'Squad', icon: 'squad' },
   { path: '/tactics', title: 'Tactics', icon: 'tactics', child: true },
+  { path: '/dressing-room', title: 'Dressing room', icon: 'squad', child: true },
   { path: '/development', title: 'Development', icon: 'development', child: true },
   { path: '/transfers', title: 'Transfers', icon: 'transfers' },
   { path: '/calendar', title: 'Calendar', icon: 'calendar' },

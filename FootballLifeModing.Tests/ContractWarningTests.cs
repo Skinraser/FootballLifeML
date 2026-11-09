@@ -41,7 +41,10 @@ public class ContractWarningTests
         var name = db.Connection.ExecuteScalar<string>("SELECT name FROM player WHERE id = @player", new { player })!;
 
         var stops = RunTo(game, clubs[2], "2027-04-01");
-        var warned = stops.Where(s => s.Stopped == "news" && s.Text.Contains(name)).ToList();
+        // his contract's own warning, not any other news that happens to name him: the dressing
+        // room talks about him too now, and a man unhappy at being left out is a different
+        // message from a man whose deal is running out (docs/dressing-room.md)
+        var warned = stops.Where(s => s.Stopped == "news" && s.Text.Contains($"{name}'s contract runs out")).ToList();
 
         // four weeks out, then every week, then the eve of the day he can leave
         Assert.Equal(["2027-03-03", "2027-03-10", "2027-03-17", "2027-03-24", "2027-03-30"],
