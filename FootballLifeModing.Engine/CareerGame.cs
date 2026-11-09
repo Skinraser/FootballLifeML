@@ -556,6 +556,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             {
                 PayWeekly();
                 TrainingInjuries(d);
+                // and a week of being played, or not (docs/dressing-room.md)
+                SettleMorale(d);
                 if (window != null) { Market(d); WorldMarket(d); }
             }
             if (d.Day == 1)

@@ -338,6 +338,9 @@ public sealed partial class CareerGame
         var opponent = ClubName(home == c.ClubId ? away : home);
         var word = points == 3 ? "Win" : points == 1 ? "Draw" : "Defeat";
         var mine = result.Players.Where(p => p.Home == (home == c.ClubId)).ToList();
+        // and what the result did to the dressing room: more to the men who were on the pitch
+        // than to the ones who watched it (docs/dressing-room.md)
+        MoraleAfterMatch(c.ClubId, c.Date, points, mine.Select(p => p.PlayerId).ToHashSet());
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         Send(c.Date, "match", $"{word}: {ClubName(home)} {hg}–{ag} {ClubName(away)}",
