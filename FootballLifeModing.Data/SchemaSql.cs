@@ -183,6 +183,18 @@ static class SchemaSql
                                                 importance TEXT NOT NULL DEFAULT 'normal')
             """;
         yield return "CREATE INDEX IF NOT EXISTS message_importance ON message (importance, read)";
+        // a player who has asked to leave, and what you said to him (docs/dressing-room.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_request (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                       asked TEXT NOT NULL, status TEXT NOT NULL, answered TEXT)
+            """;
+        // and what you promised him to keep him, which has a day by which it has to be true
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_promise (id INTEGER PRIMARY KEY, player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                       kind TEXT NOT NULL, made TEXT NOT NULL, due TEXT NOT NULL,
+                                                       status TEXT NOT NULL, detail TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_promise_player ON career_promise (player_id, status)";
         yield return "CREATE TABLE IF NOT EXISTS shortlist (player_id INTEGER PRIMARY KEY, added TEXT NOT NULL)";
         yield return """
             CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,

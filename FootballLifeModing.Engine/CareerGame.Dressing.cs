@@ -82,6 +82,10 @@ public sealed partial class CareerGame
         }
         WriteMorale(next);
         TellAboutUnrest(c, d, club, next, now);
+        // and what the week did to the men who had asked to leave, or been promised something
+        // (CareerGame.Promises)
+        AskForMoves(c, d, club, next);
+        JudgePromises(c, d, club);
     }
 
     /// <summary>
