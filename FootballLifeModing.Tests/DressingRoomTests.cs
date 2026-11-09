@@ -227,6 +227,28 @@ public class DressingRoomTests
         Assert.NotNull(SeasonCalendar.Window(DateOnly.Parse(promise.Due)));
     }
 
+    [Fact]
+    public void The_room_says_who_is_waiting_on_an_answer_and_puts_him_first()
+    {
+        var (tmp, db, game, _) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        // somebody well down the list, so being put first is the flag talking and not his mood
+        var player = game.SquadList()[^1].Id;
+        db.Connection.Execute("INSERT INTO career_request (player_id, asked, status) VALUES (@a, '2026-08-01', 'open')",
+            new { a = player });
+
+        var room = game.DressingRoom()!;
+        var asking = Assert.Single(room.Players, p => p.Asked);
+        Assert.Equal(player, asking.Id);
+        // he is waiting on you, so he is the first thing the screen shows
+        Assert.Equal(player, room.Players[0].Id);
+
+        // and once he has his answer there is nothing left to answer
+        game.GrantRequest(player);
+        Assert.DoesNotContain(game.DressingRoom()!.Players, p => p.Asked);
+    }
+
     // ---- what you say before kick-off ----
 
     [Fact]

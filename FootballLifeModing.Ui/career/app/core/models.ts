@@ -80,6 +80,9 @@ export interface MatchStats {
   homeXg: number; awayXg: number;
 }
 
+/** The man in the other dugout and how he sets a side up (CareerGame.Managers). */
+export interface Dugout { style: string; how: string; formation: string; plan: string }
+
 export interface MatchView {
   fixture: Fixture;
   goals: Goal[];
@@ -88,6 +91,9 @@ export interface MatchView {
   players: PlayerLine[];
   events: MatchEvent[];
   stats: MatchStats | null;
+  /** Null for your own club: that dugout is yours. */
+  homeManager: Dugout | null;
+  awayManager: Dugout | null;
 }
 
 /** Each instruction is an index into its list of choices (INSTRUCTION_CHOICES). */
@@ -959,10 +965,13 @@ export interface DressingRoomPlayer {
   mood: string;
   /** What the staff say about him: "ambitious", "a model professional". */
   person: string;
-  /** The share of the club's minutes he has had, against the share his standing expects. */
+  /** The share of the minutes he could have played, against the share his standing expects. */
   share: number;
   expected: number;
+  /** Unhappy enough to say so, which is not the same as having said it. */
   unhappy: boolean;
+  /** He has asked for a move and is waiting on your answer. */
+  asked: boolean;
 }
 
 export interface DressingRoomView { morale: number; mood: string; players: DressingRoomPlayer[] }

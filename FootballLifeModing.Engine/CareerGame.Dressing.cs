@@ -158,9 +158,12 @@ public sealed partial class CareerGame
 
     /// <param name="Mood">His morale in the words the squad uses: settled, restless, furious.</param>
     /// <param name="Person">What the staff say about him: "ambitious", "a model professional".</param>
-    /// <param name="Share">The share of the club's minutes he has had, against what his standing expects.</param>
+    /// <param name="Share">The share of the minutes he could have played, against what his standing expects.</param>
+    /// <param name="Unhappy">Unhappy enough to say so, which is not the same as having said it.</param>
+    /// <param name="Asked">He has asked for a move and is waiting on your answer.</param>
     public sealed record DressingRoomPlayer(long Id, string Name, string Position, int Age, int Level, string Status,
-                                            int Morale, string Mood, string Person, double Share, double Expected, bool Unhappy);
+                                            int Morale, string Mood, string Person, double Share, double Expected,
+                                            bool Unhappy, bool Asked);
 
     /// <param name="Mood">The room as a whole, which is the mean of it.</param>
     public sealed record DressingRoomView(int Morale, string Mood, IReadOnlyList<DressingRoomPlayer> Players);
@@ -178,6 +181,8 @@ public sealed partial class CareerGame
         var offered = Math.Max(1, MinutesOnOffer(club, c.Season));
         var stats = SeasonStats(c.Season, squad.Select(p => p.Id).ToList());
         var moods = MoraleAt(club);
+        // the men waiting on an answer, so the screen can offer one (CareerGame.Promises)
+        var asked = OpenRequests().Select(r => r.PlayerId).ToHashSet();
         var players = squad
             .Select(p =>
             {
@@ -187,9 +192,10 @@ public sealed partial class CareerGame
                 return new DressingRoomPlayer(p.Id, p.Name, Positions.Names[p.Position], p.Age, p.Level, status,
                     (int)Math.Round(morale), Morale.Word(morale), PersonOf(p.Id).Read(),
                     Math.Round((stats.GetValueOrDefault(p.Id)?.Minutes ?? 0) / (double)offered, 3),
-                    Morale.Expected(status), morale < Morale.Unrest);
+                    Morale.Expected(status), morale < Morale.Unrest, asked.Contains(p.Id));
             })
-            .OrderBy(p => p.Morale)
+            .OrderByDescending(p => p.Asked)
+            .ThenBy(p => p.Morale)
             .ThenByDescending(p => p.Level)
             .ToList();
         var mean = players.Count == 0 ? Morale.Settled : players.Average(p => (double)p.Morale);

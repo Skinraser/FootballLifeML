@@ -41,7 +41,7 @@ type Row<T> = T & { key: number };
 
         @if (tab() === 0) {
           <app-data-list [items]="players()" [columns]="columns" [idOf]="idOf" [selectedId]="picked()"
-                         [flagged]="isUnhappy" (select)="picked.set($event.key)" />
+                         [flagged]="needsAnswering" (select)="picked.set($event.key)" />
           <p class="note">
             Morale is 0 to 100 and 65 is settled, which changes nothing on the pitch. Below 30 a
             player says so, and asks to leave. What the staff make of him is all you ever see of
@@ -56,6 +56,37 @@ type Row<T> = T & { key: number };
           </p>
         }
       </section>
+
+      <!-- the man you have picked, and what you can say to him. Only a player who has asked for a
+           move has anything to answer; the rest is for reading (CareerGame.Promises) -->
+      @if (tab() === 0 && selected(); as p) {
+        <section class="panel detail">
+          <div class="panel-head">
+            <h2 class="title">{{ p.name }}<span class="sub">{{ p.mood }} · the staff call him {{ p.person }}</span></h2>
+            <span class="spacer"></span>
+            <span class="chip">{{ pcOf(p.share) }} of {{ pcOf(p.expected) }}</span>
+          </div>
+          @if (p.asked) {
+            <p class="said">He has asked for a move, and he is waiting on your answer.</p>
+            <div class="actions">
+              <button matButton="filled" [disabled]="state.busy()" (click)="grant(p)">Let him go</button>
+              <button matButton="tonal" [disabled]="state.busy()" (click)="refuse(p, 'playing_time')">Stay, and you will play</button>
+              <button matButton="tonal" [disabled]="state.busy()" (click)="refuse(p, 'sell')">Stay, and you can go in the next window</button>
+              <button matButton [disabled]="state.busy()" (click)="refuse(p)">Simply no</button>
+            </div>
+            <p class="note">
+              A promise has a day by which it has to be true, and it is judged on that day whatever
+              you have done since. Keeping one is worth more to him than refusing him ever cost;
+              breaking one costs far more again.
+            </p>
+          } @else {
+            <p class="note">
+              {{ p.name }} has asked for nothing. A player below 30 says so of his own accord — you
+              do not have to wait for that, but you cannot answer what he has not asked.
+            </p>
+          }
+        </section>
+      }
       }
     </div>
   `,
@@ -63,6 +94,8 @@ type Row<T> = T & { key: number };
     .spacer { flex: 1; }
     .chip.warn { color: var(--loss); }
     .note { padding: 10px 12px 0; font-size: 12px; opacity: .65; }
+    .said { padding: 10px 12px 0; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; }
   `,
 })
 export class DressingRoomPage extends CareerPage {
@@ -79,7 +112,26 @@ export class DressingRoomPage extends CareerPage {
   protected readonly promiseRows = computed(() => this.promises().map((p, key) => ({ ...p, key })));
 
   protected readonly idOf = (r: { key: number }) => r.key;
-  protected readonly isUnhappy = (p: Row<DressingRoomPlayer>) => p.unhappy;
+
+  /** Drawn red: a man who has asked for a move, or one unhappy enough to be about to. */
+  protected readonly needsAnswering = (p: Row<DressingRoomPlayer>) => p.asked || p.unhappy;
+
+  /** The player whose row is picked, which is who the panel underneath is about. */
+  protected readonly selected = computed(() => this.all().find(p => p.key === this.picked()) ?? null);
+
+  protected readonly pcOf = (v: number) => `${Math.round(v * 100)}%`;
+
+  protected async grant(p: DressingRoomPlayer) {
+    if (await this.notify.guard(async () => this.notify.info((await this.api.grantRequest(p.id)).message))) {
+      await this.state.changed();
+    }
+  }
+
+  protected async refuse(p: DressingRoomPlayer, promise?: string) {
+    if (await this.notify.guard(async () => this.notify.info((await this.api.refuseRequest(p.id, promise)).message))) {
+      await this.state.changed();
+    }
+  }
 
   /** 0.42 → "42%", and the share his standing expects beside it. */
   private static pc(v: number) {
