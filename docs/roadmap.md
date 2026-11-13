@@ -1,31 +1,67 @@
 # Roadmap: what the career still needs
 
-Status: 2026-11-04. What the world does is largely built — every league, cup, play-off,
+Status: 2026-11-12. What the world does is largely built — every league, cup, play-off,
 continental competition and national team plays its own season, the match engine plays duels
 ([match-engine.md](match-engine.md)), and contracts, growth, retirement, awards, the manager
 market and national jobs all exist. What is thin is the **manager's week**: everything between
 one match and the next.
 
-This file is the to-do list. Three items are built and have their own documents:
+This file is the to-do list. These are built and have their own documents:
 
 - **Club finances** — [economy.md](economy.md). *Built.*
 - **Loans** — [loans.md](loans.md). *Built.*
 - **Training and staff** — [training-and-staff.md](training-and-staff.md). *Built.*
+- **Haggling** — [negotiation.md](negotiation.md). *Built.*
+- **Scouting** — [scouting.md](scouting.md), [opposition.md](opposition.md). *Built.*
+- **What is kept from a match** — [match-detail.md](match-detail.md). *Built.*
+- **The world's news** — [world-news.md](world-news.md). *Built.*
+- **The fans** — [fans.md](fans.md). *Built.*
+- **The media** — [press.md](press.md). *Built.*
+- **The other dugouts** — [managers.md](managers.md). *Built.*
 
 Everything below is still to do, roughly in the order it is worth doing.
 
 ## 1. Scouting, and not knowing everything
 
-Today `/transfers/search` returns every player in the world with his true level, and
-`player_growth.potential` is shown to you as a range for your own players
-(`Sim/People.cs`, "a potential as a scout would put it"). There is no scouting at all: the
-transfer market is a database query, which is the opposite of the decision it should be.
+~~The transfer market is a database query.~~ **Built 2026-11-12** ([scouting.md](scouting.md)):
+`/transfers/search` used to return every player in the world with his true level on it, sorted by
+that level, so the right signing was whoever had the biggest number you could afford.
 
-- Scouts as staff (the staff system is there to hang them on), each with a quality and a region,
-  and a scouting assignment that takes days.
-- What you see of an unscouted player is a guess: a level range that narrows as he is watched,
-  and that can be wrong.
-- Reports on your next opponent (the match engine already stores xG, shots and chance kinds).
+How well you know a player is one number now, and everything you are shown is read through it —
+his level, his abilities, what he might become. There is a floor you get for nothing (your own
+men, your division, your country, your confederation, and fame wherever he plays) and **scouts**
+raise it above that floor for the men they go and watch. A scout is staff like any other, with a
+quality and a country he knows; a trip is days of the calendar, and what it adds is a share of
+what you did not know, so it closes on the truth and never jumps to it. A 22-year-old in Brazil
+read **52–70** before anybody looked, **61–67** after one trip, **64–66** after two and **66** —
+exactly right — after three.
+
+**Nothing in the simulation reads any of it.** The world still buys, sells and picks its sides on
+true levels, so a wrong guess costs you a signing and cannot corrupt a season.
+
+~~Reports on your next opponent.~~ **Built 2026-11-12** ([opposition.md](opposition.md)): every
+match in the world is played by the real engine and leaves possession, shots, corners, fouls and
+expected goals behind it, and none of it was read back — you walked into a match knowing the
+other club's name and its position. A report now reads their season: their shape and their
+instructions, the side they will put out by the slot each man fills, the men who have actually
+done the damage, and a verdict drawn from the numbers rather than from how good they are
+(*"they have let in 2.6 a game off 1.5 of chances: they are being punished for what they give
+up"*). How much of it you get depends on your scouts, and the players in it read through the same
+knowledge the transfer search uses.
+
+Still missing:
+
+- The **chance kinds**. `Shot.Kind` knows whether a goal was a cross, a counter or a set piece,
+  but only cards, injuries and substitutions reach `match_event`, so it is computed and thrown
+  away. Storing it is what "they live off crosses" needs, and it is a change to the match
+  engine's hot path.
+- Their injuries and suspensions, so a report cannot say their best centre half is out.
+- Head-to-head history, and how they set up against a side like yours rather than in general.
+- A scouting network: assignments to a region or a position rather than a named player or
+  competition, and recommendations that arrive unasked.
+- Scouts who get better, or who are poached (shared with §2).
+- Knowledge that decays when nobody has watched a man for two years.
+- A scout's own bias, so two reports on the same player disagree.
 
 ## 2. What training and staff still lack
 
@@ -34,8 +70,11 @@ The system is built ([training-and-staff.md](training-and-staff.md)). What it do
 - Staff who get better (or worse) over time, and staff poached between clubs.
 - Coaching badges and courses for the manager himself.
 - Retraining a player into another position.
-- U18 and U21 squads playing their own matches, and a yearly intake rather than only the youth
-  brought through to fill a thin squad.
+- U18 and U21 squads playing their own matches, and a yearly intake of new boys. The engine can
+  hold an academy apart from the senior squad and bring a boy through on his first contract
+  ([youth-and-potential.md](youth-and-potential.md)), but nothing fills it: the attempt to derive
+  one from the squads FL26 ships was withdrawn, because the source has nothing to check it against.
+  An academy has to come from an intake, not from sorting the men a club already has.
 - The assistant's advice: team talks, opposition reports, who to rest.
 
 ## 3. The dressing room
@@ -124,14 +163,67 @@ Still missing on the board:
 ## 5. Transfers, the rest of them
 
 What exists is a one-shot fee + personal terms offer, and a bid you accept or reject
-(`CareerGame.Club.cs`, `CareerGame.Market.cs`). Missing:
+(`CareerGame.Club.cs`, `CareerGame.Market.cs`).
 
-- **Selling.** You cannot offer a player out at all — only `Release` him. Needs an asking price,
-  a transfer list, and clubs that come in for a listed player.
+~~Bids for your players come from your own league and nowhere else.~~ **Fixed 2026-11-09**: they
+are drawn from the whole world now. The clubs that could want one of yours are found through the
+two things the career already keeps a row a club for — how strong the side is (`career_strength`)
+and what it has to spend (`career_club`) — so looking at twelve thousand clubs is one indexed
+query rather than twelve thousand squad loads. The biggest clubs that want somebody are the ones
+that come, and the bid says which league it came from. Before this, a good player at a club in a
+small country was invisible to everybody outside it, and the thing every such career ends in —
+somebody bigger coming for your best player — could not happen at all.
+
+~~The world's clubs cannot refuse a sale.~~ **Fixed 2026-11-09**: every club weighs a bid the
+same way now (`TransferRules.Answer`), so a side's best player is no longer available to
+whoever can cover his value. The selling club's squad is already in memory when its country
+trades, so asking it costs nothing. Measured over a season of the real world file, ordinary
+players go for a median 1.15× their value and a seller's three best for 1.47×.
+
+~~Free agents are stuck in their country.~~ **Fixed 2026-11-09**: a world file carries a quarter
+of a million players without a club, so showing every one of them to every club is out of the
+question — but nearly all of them are nobody. The **best eight hundred in the world** are read
+once a market day and shown to every country beside its own local list, which is what makes a
+free agent worth having known about across a border. The day's signings are shared between the
+countries trading, so two of them cannot sign the same man.
+
+~~Selling.~~ **Built 2026-11-09** ([selling.md](selling.md)): a transfer list with an asking
+price. Naming no price takes the one a club would ask — 1.1× his value, 1.5× for one of your
+three best — and a listed player draws a bid on 45% of a window's Mondays against 15% for the
+squad at large. Ask what he is worth and a club offers exactly that; ask over a third more and
+you get the odd try-on; ask more than twice his value and nobody comes, which the screen says
+when you list him.
+
+~~Every number the world names is its last word.~~ **Fixed 2026-11-10**
+([negotiation.md](negotiation.md)): a demand is a position now, not a number — what they ask,
+the least they would take, and how hard they hold between the two, all of it coming from how
+badly that side wants the deal. A club whose man is out of contract in June came down from
+€33k to €25k over three goes and took €24.75k; a club asked for a 27-year-old it is built
+around named €810k, would not move a euro however often it was asked, and ended the talks.
+It covers buying (the selling club, then the player on wages), new contracts, borrowing, and a
+club asking for one of yours on loan. Walking away costs you: 21 days of silence, and a harder
+stance when you come back.
+
+~~A deadline day that means something, and competing bids.~~ **Fixed 2026-11-10**
+([negotiation.md](negotiation.md)): a negotiation knows how long it has — the window for a
+transfer, his own contract for a renewal — and a closing deadline makes every side **more of what
+it already was** rather than uniformly desperate. Measured across a Ukrainian Premier League
+window, clubs with a reason to sell gave more ground and talked longer as the deadline came, while
+clubs with none went from 1 in 25 immovable to **11 in 25**. And somebody else can be in for the
+same player: drawn only from clubs that could actually take him, it cuts the seller's keenness to
+55% and carries a 16% chance per push that he is simply signed from under you — which happened in
+9 of 51 contested negotiations on the real world file. That is what makes going back one more time
+a decision instead of a free move.
+
+Still missing:
+
 - Fees in instalments, sell-on percentages, appearance and goal bonuses, buy-back clauses.
 - Swap deals.
 - Pre-contracts: a player out of contract in the summer can be signed from 1 January.
-- Competing bids, and a deadline day that means something.
+- A rival you can outbid: another club in for him signs him or it does not, and paying more does
+  not see it off.
+- A bidding war for one of YOUR players. Two clubs in for him should be worth money to you, and is
+  not: bids for your players arrive one at a time and never know about each other.
 - Agents and their fees.
 - Real transfer windows per country. `SeasonCalendar.Window` hardcodes June–August and January
   for the whole world; the structure files are the right place for a country's own dates.
@@ -147,11 +239,50 @@ belong in the country structure files, where no other game can follow:
 
 ## 7. Media, fans and the club
 
-- Attendance that follows form, the opponent and the ticket price (the economy work gives the
-  stadium and the gate; the fans' side of it is still to come).
-- Fan confidence, separate from the board's.
-- Rivalries and derbies, with the result weighing more than a point.
-- Press conferences and their effect on players and the board.
+~~Attendance, fan confidence and derbies.~~ **Built 2026-11-12** ([fans.md](fans.md), backend
+only — the screen is still to come): a club's gate was a season's takings over nineteen, paid out
+whatever had happened. Your ground has people in it now, who come or stay away with the mood, the
+visitors, the price and whether it is the one match of the season. Confidence is 0–100 anchored so
+that 60 takes exactly the old money, derbies count double, and a rivalry is a club in your own
+city — or nobody at all, which is the ordinary case and is never papered over with an invented one.
+
+~~Press conferences.~~ **Built 2026-11-12** ([press.md](press.md)): three rooms hear the same
+sentence differently and no line pleases all of them, which is the whole feature. At most one a
+week, never the same question twice in a month, and one you never answer lapses.
+
+Supporters have expectations of their own now — beat the ones below you, beat the rivals, finish
+higher than the board will settle for — and a turned crowd makes a sacking likelier once the
+board already doubts you, though it can never cause one on its own. Clubs have a **city** (schema
+45), and two in one city is a real derby.
+
+~~Filling the cities in, and taking the invented derby out.~~ **Built 2026-11-13**
+([fans.md](fans.md#derbies-and-the-city)): a club's town now comes from two sources and neither is
+a guess. Its own name, read against a list of towns a person went through — because guessing was
+tried, measured, and produces *ACS*, *Hapoel*, *Boldklub* and *Kulübü* as the commonest "cities"
+in the world — and, for the thousands of clubs whose names say nothing, a lookup club by club from
+the web, which wins wherever it has an answer. That places **4,619 of 4,705 first teams across
+3,620 towns**, leaving **480 towns with more than one club in them**: Merseyside, the Old Firm,
+the Milan, Rome and Turin derbies, Munich, Madrid, Lisbon, Cairo.
+
+The two sources were checked against each other first — 841 clubs whose town the names had already
+given were looked up blind, and the sources agreed on 710, with every disagreement the source
+being finer rather than wrong.
+
+And the **invented derby is gone**. A club with nobody in its town now has no rival at all, which
+is the honest answer and true of most clubs. The seeded pairing that stood in for it was deleted
+rather than left unused: it told you a fixture was the one match of the season when it was nothing
+of the kind, and swung the crowd, the mood and the papers on it.
+
+Still missing:
+
+- The 86 clubs no source would name, and the leagues where the sources give a province rather than
+  a town. A city typed in by hand is always kept.
+- Mixed granularity in a few places: the Australian and New Zealand sources name suburbs where the
+  club names say the city, so Auckland and parts of Brisbane and Melbourne are split.
+- Anything you say being held against you later — a promise is a one-off effect.
+- Fan confidence reaching the players or the jobs market.
+- Fans turning on a player, or on a sale.
+- Season tickets, away followings, a ground that can be expanded, midweek against Saturday.
 
 ## 8. Match day
 
@@ -180,8 +311,19 @@ There are no club friendlies at all; only countries play them
 
 Every match in the world already produces player-level data. Almost none of it is read back.
 
-- A world news feed: unbeaten runs, a teenager scoring in Paraguay, a giant going down.
-- A data hub over what is already stored (xG, chance kinds, ratings) for your own side.
+~~A world news feed.~~ **Built 2026-11-12** ([world-news.md](world-news.md)): shocks, thrashings
+  and one-man afternoons from everywhere, filed in the inbox under Media. A result has to clear
+  two bars — somebody you have heard of, and something worth repeating — and your own country
+  clears the first at a much lower one. What is still missing is anything needing history rather
+  than a day: unbeaten runs, a teenager on debut, titles won and clubs relegated.
+~~A data hub over what is already stored for your own side.~~ **Started 2026-11-12**
+([match-detail.md](match-detail.md)): the engine counts shots, passes, key passes, dribbles,
+tackles, duels and saves for every player in every match — a rating is made of them — and threw
+all of it away. It is kept now for your own club, and read back on **Squad → On the ball**.
+Keeping it for everybody was never on: the world writes 222,000 player-match rows a month and
+your side writes forty. The world's own tier was cut to what actually happened at the same time:
+50.8 MB of player_match became 14.5 MB with goals, assists and cards untouched. What is still to
+do in §11 is season reviews and all-time records.
 - Season reviews and all-time records.
 
 ## From real life, worth stealing

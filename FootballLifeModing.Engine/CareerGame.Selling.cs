@@ -1,0 +1,168 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+// Putting a player up for sale (docs/selling.md).
+//
+// Until this there was no way to say you did not want somebody. You could RELEASE him — give him
+// away and pay off his contract — or you could wait for a club to happen to bid, which it did
+// about once a month for one player in your whole squad. A manager with four strikers and no
+// right back had no move to make.
+//
+// So: a transfer list. You name a price, and clubs that want a player of his kind come to you
+// rather than the other way round. Price him at what a club would have asked for him and he goes
+// quickly; price him high and you wait, or nobody comes at all. The bid itself arrives through
+// the same door as any other (transfer_offer), so accepting, rejecting and haggling are what they
+// always were.
+public sealed partial class CareerGame
+{
+    /// <summary>The chance, each Monday of a window, that somebody comes in for a listed player.</summary>
+    const double ListedBidChance = 0.45;
+
+    /// <summary>The most a club will stretch to for a player who is openly for sale.</summary>
+    const double ListedCeiling = 1.3;
+
+    /// <summary>Over this much of what he is worth and nobody comes at all.</summary>
+    const double Fanciful = 2.2;
+
+    /// <param name="Asking">What you want for him.</param>
+    /// <param name="Interest">Whether a club has a bid on the table for him right now.</param>
+    public sealed record ListedView(long PlayerId, string Name, string Position, int Age, int Level, long Value,
+                                    long Wage, long Asking, long Suggested, string Listed, bool Interest);
+
+    /// <param name="Suggested">What a club would ask for a player of his kind: the price that sells.</param>
+    public sealed record SellingView(IReadOnlyList<ListedView> Listed);
+
+    /// <summary>The players you have put up for sale.</summary>
+    public SellingView Selling()
+    {
+        var c = Current;
+        if (c == null || MyClub(c) is not { } club) return new SellingView([]);
+        var bids = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
+        var rows = _conn.Rows<(long Player, long Asking, string Listed)>(
+            "SELECT player_id, asking, listed FROM career_listed");
+        if (rows.Count == 0) return new SellingView([]);
+        var squad = SquadList(club).ToDictionary(p => p.Id);
+        return new SellingView(rows
+            .Where(r => squad.ContainsKey(r.Player))
+            .Select(r =>
+            {
+                var p = squad[r.Player];
+                return new ListedView(p.Id, p.Name, p.Position, p.Age, p.Level, p.Value, p.Wage, r.Asking,
+                    SuggestedAsking(club, p.Id, p.Level, p.Age, c.Date), r.Listed, bids.Contains(p.Id));
+            })
+            .OrderByDescending(x => x.Value)
+            .ToList());
+    }
+
+    /// <summary>
+    /// What a club would ask for a player of his kind, which is the price that actually sells:
+    /// half as much again for one of your three best, a tenth over his value for anybody else.
+    /// It is the same rule every other club in the world answers a bid with
+    /// (<see cref="TransferRules.Answer"/>), so the number is not one you have to guess at.
+    /// </summary>
+    internal long SuggestedAsking(long club, long playerId, int level, int age, DateOnly at) =>
+        TransferRules.Answer(0, Economy.Value(level, age), KeyPlayer(club, playerId, at)).Asking;
+
+    /// <summary>Puts a player up for sale at a price. Naming no price takes the one a club would ask.</summary>
+    public string ListForTransfer(long playerId, long? asking = null)
+    {
+        var c = Require();
+        var club = AtWork(c);
+        var p = Player(playerId);
+        if (!p.Yours) throw new InvalidOperationException($"{p.Name} isn't your player");
+        if (LoanOf(playerId) is { } loan)
+            throw new InvalidOperationException(loan.OwnerClubId == club
+                ? $"{p.Name} is out on loan at {ClubName(loan.ClubId)}; recall him before you sell him"
+                : $"{p.Name} is only on loan from {ClubName(loan.OwnerClubId)}; he isn't yours to sell");
+        var want = asking is > 0 ? asking.Value : SuggestedAsking(club, playerId, p.Level, p.Age, c.Date);
+        _conn.Execute("""
+            INSERT INTO career_listed (player_id, asking, listed) VALUES (@playerId, @want, @day)
+            ON CONFLICT(player_id) DO UPDATE SET asking = excluded.asking
+            """, new { playerId, want, day = Iso(c.Date) });
+        var worth = Economy.Value(p.Level, p.Age);
+        return want > worth * Fanciful
+            ? $"{p.Name} is listed at €{Money(want)}. Nobody will come near that for a player worth €{Money(worth)}."
+            : $"{p.Name} is listed at €{Money(want)}. Clubs that want a player of his kind will come to you.";
+    }
+
+    /// <summary>Takes him back off the list.</summary>
+    public string Unlist(long playerId)
+    {
+        var c = Require();
+        AtWork(c);
+        var p = Player(playerId);
+        _conn.Execute("DELETE FROM career_listed WHERE player_id = @playerId", new { playerId });
+        return $"{p.Name} is off the transfer list.";
+    }
+
+    /// <summary>A player who has left, or been sold, is nobody's to sell any more.</summary>
+    internal void Unlisted(long playerId, Microsoft.Data.Sqlite.SqliteTransaction? tx = null) =>
+        _conn.Execute("DELETE FROM career_listed WHERE player_id = @playerId", new { playerId }, tx);
+
+    // ---- who comes for them ----
+
+    /// <summary>
+    /// A Monday in a window: somebody comes in for one of the players you have listed. It happens
+    /// three times as often as a bid out of the blue, because a listed player is one the world
+    /// knows is available — that is the whole point of listing him.
+    ///
+    /// What they offer is YOUR price, where your price is one a club would pay. Ask more than a
+    /// club would stretch to and you get a lowball you can refuse, or nothing at all.
+    /// </summary>
+    void BidsForListed(DateOnly d)
+    {
+        var c = Require();
+        if (MyClub(c) is not { } mine) return;
+        var rng = Seeded.Rng(c.Seed, 26, d.DayNumber);
+        if (rng.NextDouble() >= ListedBidChance) return;
+        var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
+        var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
+        var listed = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_listed")
+            .Where(x => !pending.Contains(x.Player) && !lent.Contains(x.Player))
+            .ToDictionary(x => x.Player, x => x.Asking);
+        if (listed.Count == 0) return;
+        var squad = Squad(mine, d).Where(p => listed.ContainsKey(p.Id)).ToList();
+        if (squad.Count == 0) return;
+
+        var want = squad[rng.Next(squad.Count)];
+        var asking = listed[want.Id];
+        var value = Economy.Value(want.Level, want.Age);
+        // what the club that comes will put on the table: your price when it is a price anybody
+        // would pay, and otherwise a try-on you are free to refuse
+        long bid;
+        if (asking <= value * ListedCeiling) bid = asking;
+        else if (asking <= value * Fanciful && rng.NextDouble() < 0.34) bid = Economy.Round(value * (0.85 + rng.NextDouble() * 0.2));
+        else return;
+
+        if (Buyer(mine, want.Level, bid, rng) is not { } buyer) return;
+        _conn.Execute("""
+            INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires)
+            VALUES (@date, @player, @buyer, @bid, 'pending', @expires)
+            """, new { date = Iso(d), player = want.Id, buyer, bid, expires = Iso(OfferExpires(d)) });
+        Send(d, "offer", $"{ClubName(buyer)} bid for {want.Name}",
+            $"{ClubName(buyer)}{Whereabouts(buyer)} have come in for {want.Name}, who is on the transfer list at "
+            + $"€{Money(asking)}. They offer €{Money(bid)}"
+            + (bid < asking ? ", which is under what you are asking. " : ". ")
+            + AnswerBy(d),
+            "player", want.Id, Importance.Alert);
+    }
+
+    /// <summary>
+    /// A club anywhere in the world that wants a player of this level and can find the money.
+    /// The biggest of them is the one that comes, as it is for a bid out of the blue.
+    /// </summary>
+    long? Buyer(long mine, int level, long fee, Random rng)
+    {
+        var able = _conn.Rows<(long Club, double Strength)>("""
+            SELECT s.club_id, s.strength FROM career_strength s JOIN career_club k ON k.club_id = s.club_id
+            JOIN club c ON c.id = s.club_id
+            WHERE @level >= s.strength - 3 AND @level <= s.strength + 5 AND s.club_id <> @mine
+              AND k.transfer_budget >= @fee AND c.kind = 0 AND c.parent_club_id IS NULL AND c.competition_id IS NOT NULL
+            ORDER BY s.strength DESC LIMIT @suitors
+            """, new { level, mine, fee, suitors = Suitors });
+        return able.Count == 0 ? null : able[rng.Next(able.Count)].Club;
+    }
+}

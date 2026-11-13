@@ -57,7 +57,14 @@ public sealed class BadgeStore
     readonly object _lock = new();
     Dictionary<string, BadgeEntry>? _index;
 
-    public string Dir { get; } = AppPaths.BadgesDir;
+    /// <summary>
+    /// Where the pictures are kept: the checkout's data/badges, because they are part of the
+    /// project. A folder may be given instead, which is how a test works on its own copy rather
+    /// than writing crests for made-up clubs into the repository.
+    /// </summary>
+    public string Dir { get; }
+
+    public BadgeStore(string? dir = null) => Dir = dir ?? AppPaths.BadgesDir;
 
     public string IndexFile => Path.Combine(Dir, "index.json");
 
@@ -190,6 +197,24 @@ public sealed class BadgeStore
                 _index = Read() ?? [];
                 return _index;
             }
+        }
+    }
+
+    /// <summary>
+    /// Takes a picture away again, file and index entry both. A wrong crest is worse than no
+    /// crest: the initials never claim to be somebody else, and the next fetch is free to go and
+    /// look again for whatever this was.
+    /// </summary>
+    public bool Forget(string kind, long id)
+    {
+        var file = FileOf(kind, id);
+        var key = Key(kind, id);
+        lock (_lock)
+        {
+            var had = File.Exists(file);
+            if (had) File.Delete(file);
+            if (Index.Remove(key)) WriteIndex([key]);
+            return had;
         }
     }
 

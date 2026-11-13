@@ -1,6 +1,6 @@
 # Who pays to be here
 
-Status: 2026-11-09. Code: `FootballLifeModing.Engine/Sim/Sponsorship.cs`,
+Status: 2026-11-12 (three slots, offers at the start of a season or a career, a monthly review). Code: `FootballLifeModing.Engine/Sim/Sponsorship.cs`,
 `FootballLifeModing.Engine/CareerGame.Sponsors.cs`. Schema 30. Screen: **Board & club**.
 Part of the club's money ([economy.md](economy.md)).
 
@@ -10,10 +10,16 @@ A club's commercial income was one number: 22% of what its squad was worth, paid
 never thought about again. A club that went up two divisions earned more only because its players
 got better, and nothing about it was ever a decision.
 
-It is the sum of **four signed deals** now — the shirt, the kit, the ground and the sleeve. Each
-runs for a few seasons and then falls in, and what the next one is worth depends on how big a name
+It is the sum of **three signed deals** now — the shirt sponsor, the kit supplier and the sleeve
+sponsor: three at most at any time, all of them on the kit, so on the shirts the players wear and,
+once that is built, on the boards round the pitch. Each runs for a few seasons and then falls in, and what the next one is worth depends on how big a name
 the club has become since the last one. The money comes out at much the same place, so the economy
-it feeds is unchanged; it just arrives as four deals somebody argued over.
+it feeds is unchanged; it just arrives as three deals somebody argued over.
+
+Until 2026-11-12 there was a fourth, the stadium naming rights. Its 20% went to the other three,
+so a club's commercial money did not change. An older save is moved over once, the first time it
+is opened: its stadium deals and offers go, and the other deals are rescaled to their new share
+(`MoveToThreeSponsorSlots`).
 
 ## What a slot is worth
 
@@ -23,10 +29,9 @@ slot value = squad value × 22% × the slot's share × appeal
 
 | slot | share of the money |
 |---|---|
-| Shirt sponsor | 45% |
-| Kit supplier | 25% |
-| Stadium naming rights | 20% |
-| Sleeve sponsor | 10% |
+| Shirt sponsor | 55% |
+| Kit supplier | 30% |
+| Sleeve sponsor | 15% |
 
 **Appeal** is the part the request was about: what a sponsor pays turns on how big a *name* the
 club is, not only on what its players are worth. A club of no standing with an expensive squad is
@@ -48,7 +53,7 @@ Moldova's top flight.
 Every empty slot draws three proposals, each from a different company, each with its own number
 on it (±12%), and each in a different shape:
 
-| | guaranteed | on results | a division down | a division up | summer review | years |
+| | guaranteed | on results | a division down | a division up | monthly review | years |
 |---|---|---|---|---|---|---|
 | **The safe one** | the whole rate | — | the same rate | the same rate | **none** | 4 |
 | **The gamble** | 75% | up to **+80%** | **45–60%** | **130–150%** | **both ways**, 1.8–3.2% a place | 3 |
@@ -62,22 +67,25 @@ Europe, **30%** for the right half of the table, nothing below that. So it beats
 a club that wins things and costs a quarter of the slot for one that does not — which is the point
 of putting it on the table.
 
-## The summer review
+## The monthly review
 
 A division clause only knows which league you are in. It says nothing about a club that goes from
 fifteenth to fifth — not promoted, nothing won, but a considerably bigger name in May than it was
 in August. The **review** is the term that does.
 
-A deal with a review in it is looked at every summer against **where the club finished**, measured
-from the place it was finishing when the deal was signed:
+A deal with a review in it is looked at **on the 1st of every month** against **where the club
+stands in the table that day**, measured from the place it finished the season before the deal was
+signed — or, for a club with no season behind it in the career, from where its squad ranks, which
+is the place the board expects it to finish. Before the season has a match in it — and for every other club in the world, whose deals
+are worked out once a year on 30 June — it is read against where the club last finished:
 
 ```
 places  = the place it was measured from − where it finished
 factor  = 1 + places × (so much a place), clamped to 0.6 … 1.8
 ```
 
-So a deal measured against 15th, reviewed at 2.5% a place, pays **+25%** after a 5th-place finish
-and **−25%** after a 25th — if it is the sort of deal that can fall. A **one-way review** never
+So a deal measured against 15th, reviewed at 2.5% a place, pays **+25%** in a month that starts
+with the club 5th and **−25%** in one that starts with it 25th — if it is the sort of deal that can fall. A **one-way review** never
 takes money away, which is what a sponsor offers a club it wants to stay with; **no review at all**
 is what the safe deal's headline rate is buying you.
 
@@ -92,12 +100,20 @@ what it is actually worth is the rate through both in turn:
 worth = annual × division factor × review factor
 ```
 
-Neither is written into the deal when it fires. Both are read off where the club is and how it
-finished, every summer, so a club that falls away and comes back is paid what it was promised
-rather than what it was cut to.
+Neither is written into the deal when it fires. Both are read off where the club is and where it
+stands, so a club that falls away and comes back is paid what it was promised rather than what it
+was cut to.
 
-When the review moves your deals you are told which ones and by how much — *"You finished 5th of
-20, 10 places better than the deals are measured against… The rest pay what they always paid."*
+The reading taken on the 1st is kept (`meta.sponsor_review`), not taken live, so what Board & club
+says a deal is worth is exactly what it pays that month.
+
+**After the season** the deals are looked at once more, against where the club **finished**, and
+that is what they pay from 1 July until the new season's first monthly reading. You are told what
+each one now pays for the season ahead against what it was signed at (*"You finished 6th of 20…
+Emberline €47m a year for the shirt sponsor (+20% on what was signed)"*). Changing clubs starts the
+reading again from the new club's last finish. When the review moves your deals you are told which
+ones and by how much: *"You are 5th of 20 on the 1st of the month. The deals with a review in them
+have moved: … The rest pay what they always paid."*
 
 ## The division clause
 
@@ -129,9 +145,17 @@ is actually paying.
 
 ## Who is asked, and who just signs
 
-**Your club is asked.** When a deal runs out under you the three proposals arrive in the inbox and
-wait on the Board & club screen. The slot pays nothing until one is signed, and after **30 days**
-the board takes the one it likes best rather than leave the shirt blank — it tells you which.
+**Your club is asked, at the start.** A deal that runs out is torn up on 30 June with the season it
+was paying for. The three proposals for the empty slot arrive on **1 July, the first day of the new
+season**, because a sponsor signs up for the season coming rather than the one being written up.
+They wait on the Board & club screen until **the 1st of next month**, and the slot pays nothing
+until one is signed.
+
+**An empty slot is offered again every month.** The board never signs for you. If a slot is still
+empty on the 1st, last month's offers go — those companies have taken their money elsewhere — and
+three new ones make theirs, priced from the club as it is now. That goes on every month until you
+sign one. Offers still open when a season ends go with it, and the new season's companies make
+theirs on 1 July.
 
 **Every other club in the world signs for itself**, the moment a slot falls empty, in one statement
 over twelve thousand clubs. Its board does not simply take the most money: a big club backs itself
@@ -139,8 +163,9 @@ and takes the gamble, a small one takes the money it is sure of, and some take t
 back at the table a year bigger. Choosing by expected value alone made every club in the world sign
 the same safe deal and the other two shapes might as well not have existed.
 
-**A career inherits what the club had already agreed.** Nothing is on the table on day one — the
-deals were signed before you walked in, and they fall in on their own schedule.
+**A new career starts by choosing.** What the club had signed before you came is torn up, and three
+proposals for each of the three slots are on your desk on day one. Taking over another club
+mid-career is different: you inherit its deals, which fall in on their own schedule.
 
 ## The sponsors
 

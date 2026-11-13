@@ -286,7 +286,9 @@ public sealed partial class CareerGame
         var name = ClubName(clubId);
         Offer(v, "application", day, decides: day.AddDays(DecideDays), expires: day.AddDays(DecideDays + 1),
             note: $"You have applied to manage {name}.");
-        return $"Your application is with {name}. They will answer by {Iso(day.AddDays(DecideDays))}.";
+        // "Argentinos Jrs." already ends a sentence; a second full stop after it reads as a typo
+        return $"Your application is with {name.TrimEnd('.')}. They will answer by "
+               + $"{day.AddDays(DecideDays).ToString("d MMMM", CultureInfo.InvariantCulture)}.";
     }
 
     /// <summary>The applications a club has had long enough to think about.</summary>
@@ -373,13 +375,23 @@ public sealed partial class CareerGame
                 UPDATE career SET club_id = @club, competition_id = @competition, board_confidence = @confidence, unemployed_since = NULL
                 WHERE id = 1
                 """, new { club = o.ClubId, competition, confidence = Board.StartConfidence }, tx);
+            // a new league is a new set of clubs whose football you read numbers about
+            // (docs/match-detail.md)
+            ForgetRecorded();
+            ForgetFans();
             CloseOffer(tx, o.Id, o.ClubId);
             // the squad you have just left behind is not yours to pick
             _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+            // nor are its warnings yours to answer: an injury or an unhappy player at the club
+            // you walked out on is filed, not put in front of you at the new one
+            _conn.Execute("UPDATE message SET read = 1 WHERE read = 0 AND importance = @alert",
+                new { alert = Importance.Alert }, tx);
             tx.Commit();
         }
         // the coaching team the club has always had becomes a team of people you can change
         EnsureStaffAt(o.ClubId, day);
+        // the deals you inherit are reviewed against your new club's place, not your old one's
+        ForgetSponsorReview();
         // the club you walked out on now has a job open of its own
         if (from != null) OpenVacancyAt(c.ClubId, day, $"{from} are looking for a manager");
         AutoPick();
@@ -480,6 +492,9 @@ public sealed partial class CareerGame
             {
                 _conn.Execute("UPDATE career SET unemployed_since = @day WHERE id = 1", new { day = Iso(day) }, tx);
                 _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+                // the club's warnings went with the job (TakeTheClub)
+                _conn.Execute("UPDATE message SET read = 1 WHERE read = 0 AND importance = @alert",
+                    new { alert = Importance.Alert }, tx);
             }
             tx.Commit();
         }
@@ -501,17 +516,25 @@ public sealed partial class CareerGame
     {
         var c = Require();
         if (!Managing(c) || c.BoardConfidence >= Board.WarningBelow) return false;
+        // The crowd does not sack anybody on its own, and it does not put you in danger either —
+        // the board's own patience is still the only thing that decides whether you are in
+        // trouble. What a turned ground does is make trouble you are already in worse, which is
+        // why it is counted after that gate and not before it (docs/fans.md). Counting it before
+        // meant a weak side with a restless crowd could not survive a season at all.
+        var crowd = MyClub(c) is { } at ? Sim.Fans.Pressure(Confidence(at)) : 0;
         var played = _conn.ExecuteScalar<long>("""
             SELECT count(*) FROM fixture WHERE season = @s AND home_goals IS NOT NULL
               AND (home_club_id = @club OR away_club_id = @club)
             """, new { s = c.Season, club = c.ClubId });
         if (played < 8) return false;
         var rng = Seeded.Rng(c.Seed, 34, day.DayNumber);
-        if (rng.NextDouble() > (Board.WarningBelow - c.BoardConfidence) / 100.0) return false;
+        if (rng.NextDouble() > (Board.WarningBelow - c.BoardConfidence + crowd) / 100.0) return false;
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
-        Sack(c, day, position == null
+        var why = position == null
             ? "the results have not been good enough."
-            : $"you are {Ordinal(position.Value)} after {played} matches.");
+            : $"you are {Ordinal(position.Value)} after {played} matches.";
+        if (crowd > 0) why += " The supporters have made their feelings plain, and the board has listened.";
+        Sack(c, day, why);
         return true;
     }
 

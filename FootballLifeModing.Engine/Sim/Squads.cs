@@ -9,7 +9,9 @@ namespace FootballLifeModing.Engine.Sim;
 /// <param name="Abilities">His 25 abilities, which the match is played with; a typical set for his position and level when unknown.</param>
 public sealed record SquadPlayer(long Id, string Name, long ClubId, int Position, int Level, int Age, int Finishing, int[] PositionRatings,
                                  int InjuryResistance = 1, int Aggression = 60, int Stamina = 70, double Fitness = 100, double Form = 6.5,
-                                 bool Available = true, PlayerAbilities? Abilities = null, double Morale = Sim.Morale.Settled)
+                                 bool Available = true, PlayerAbilities? Abilities = null, double Morale = Sim.Morale.Settled,
+                                 /// <summary>Why he cannot play, when he cannot: the injury and when he is back, or the ban.</summary>
+                                 string? Out = null)
 {
     /// <summary>Tired players play below their level: from a fitness under 90.</summary>
     public double Fatigue => Math.Max(0, 90 - Fitness) * 0.15;

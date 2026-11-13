@@ -1,5 +1,6 @@
 using System.Globalization;
 using Dapper;
+using FootballLifeModing.Domain;
 using FootballLifeModing.Domain.Model;
 using FootballLifeModing.Domain.Schema;
 using Microsoft.Data.Sqlite;
@@ -12,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 35;
+    public const int SchemaVersion = 51;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -509,6 +510,258 @@ public sealed class WorldDb : IDisposable
             SetMeta("schema_version", "35", tx);
             tx.Commit();
         }
+        if (version < 36)
+        {
+            // 36: the players you have put up for sale, and what you want for them
+            // (docs/selling.md). A career already running simply has nobody listed.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "36", tx);
+            tx.Commit();
+        }
+        if (version < 37)
+        {
+            // 37: clubs asking YOU for one of your players on loan, and the players you have said
+            // can go (docs/loans.md). A career already running simply has neither.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "37", tx);
+            tx.Commit();
+        }
+        if (version < 38)
+        {
+            // 38: negotiations in progress — a fee, a wage or a share of wages that is being
+            // argued over rather than named once and held (docs/negotiation.md). A career already
+            // running simply has nothing on the table.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "38", tx);
+            tx.Commit();
+        }
+        if (version < 39)
+        {
+            // 39: a closing window and a rival buyer (docs/negotiation.md). The stance is worked
+            // out again on every answer now, so a talk kept open across a deadline meets the club
+            // as it is today rather than as it was when you first rang.
+            using var tx = _conn.BeginTransaction();
+            foreach (var (column, type) in new[]
+                     { ("keen", "INTEGER"), ("roll", "INTEGER"), ("rival_club_id", "INTEGER") })
+                if (_conn.ExecuteScalar<long>(
+                        "SELECT count(*) FROM pragma_table_info('career_bargain') WHERE name = @column",
+                        new { column }, tx) == 0)
+                    _conn.Execute($"ALTER TABLE career_bargain ADD COLUMN {column} {type}", transaction: tx);
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "39", tx);
+            tx.Commit();
+        }
+        if (version < 40)
+        {
+            // 40: scouting (docs/scouting.md). A career already running knows what it always knew
+            // — nothing is written down for a player nobody has been sent to watch.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "40", tx);
+            tx.Commit();
+        }
+        if (version < 41)
+        {
+            // 41: the rest of a player's match, for your own club (docs/match-detail.md). A career
+            // already running simply has none of it until its next match is played.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "41", tx);
+            tx.Commit();
+        }
+        if (version < 42)
+        {
+            // 42: player_match holds one row per player per match for the whole world — 800,000 of
+            // them half a season in — and was paying for a rowid it never used plus a second copy
+            // of (fixture, player) to find rows by. Rebuilding it WITHOUT ROWID takes a third off
+            // the largest table in the file and loses nothing (docs/match-detail.md).
+            var rebuilt = false;
+            using (var tx = _conn.BeginTransaction())
+            {
+            var already = _conn.ExecuteScalar<string?>(
+                "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'player_match'", transaction: tx);
+            if (already != null && !already.Contains("WITHOUT ROWID", StringComparison.OrdinalIgnoreCase))
+            {
+                _conn.Execute("DROP TABLE IF EXISTS player_match_rebuilt", transaction: tx);
+                _conn.Execute("""
+                    CREATE TABLE player_match_rebuilt (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                       player_id INTEGER NOT NULL, club_id INTEGER NOT NULL, position INTEGER NOT NULL,
+                                                       started INTEGER NOT NULL, minute_on INTEGER NOT NULL, minute_off INTEGER NOT NULL,
+                                                       goals INTEGER NOT NULL, assists INTEGER NOT NULL, yellow INTEGER NOT NULL,
+                                                       red INTEGER NOT NULL, injured INTEGER NOT NULL, rating REAL,
+                                                       PRIMARY KEY (fixture_id, player_id)) WITHOUT ROWID
+                    """, transaction: tx);
+                _conn.Execute("""
+                    INSERT INTO player_match_rebuilt SELECT fixture_id, player_id, club_id, position, started, minute_on,
+                        minute_off, goals, assists, yellow, red, injured, rating FROM player_match
+                    """, transaction: tx);
+                _conn.Execute("DROP TABLE player_match", transaction: tx);
+                _conn.Execute("ALTER TABLE player_match_rebuilt RENAME TO player_match", transaction: tx);
+                _conn.Execute("CREATE INDEX IF NOT EXISTS player_match_player ON player_match (player_id)", transaction: tx);
+                rebuilt = true;
+            }
+            SetMeta("schema_version", "42", tx);
+            tx.Commit();
+            }
+            // the rebuild leaves the old table's pages free INSIDE the file, so the save does not
+            // shrink until they are given back. Four seconds, once, and a 232 MB save becomes 213.
+            if (rebuilt) _conn.Execute("VACUUM");
+        }
+        if (version < 43)
+        {
+            // 43: the world keeps only what happened (docs/match-detail.md). Seventy per cent of
+            // player_match recorded no goal, no assist, no card and no injury — a substitute's
+            // quiet afternoon in a league nobody here will ever look at. Your own club and the
+            // whole of your own division keep every appearance, because those are the numbers you
+            // actually read; everywhere else only the ones that say something survive.
+            var trimmed = false;
+            using (var tx = _conn.BeginTransaction())
+            {
+                var career = _conn.ExecuteScalar<long?>("SELECT club_id FROM career WHERE id = 1", transaction: tx);
+                if (career != null)
+                    trimmed = _conn.Execute("""
+                        DELETE FROM player_match
+                        WHERE goals = 0 AND assists = 0 AND yellow = 0 AND red = 0 AND injured = 0
+                          AND club_id NOT IN (
+                              SELECT id FROM club WHERE id = @career
+                                 OR (competition_id IS NOT NULL
+                                     AND competition_id = (SELECT competition_id FROM club WHERE id = @career)))
+                        """, new { career }, tx) > 0;
+                SetMeta("schema_version", "43", tx);
+                tx.Commit();
+            }
+            if (trimmed) _conn.Execute("VACUUM");
+        }
+        if (version < 44)
+        {
+            // 44: the fans (docs/fans.md). A career already running starts at the settled point,
+            // which is the crowd the economy has been assuming all along, so nothing it has taken
+            // at the gate so far changes.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "44", tx);
+            tx.Commit();
+        }
+        if (version < 45)
+        {
+            // 45: where a club plays (docs/fans.md). Nothing in the source data carries a city and
+            // no amount of reading club names gets one right, so it starts empty and is filled in
+            // like any other field. A derby falls back to the invented pairing until it is.
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('club') WHERE name = 'city'",
+                    transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE club ADD COLUMN city TEXT", transaction: tx);
+            SetMeta("schema_version", "45", tx);
+            tx.Commit();
+        }
+        if (version < 46)
+        {
+            // 46: the press (docs/press.md). A career already running is simply asked nothing
+            // until the week gives a reporter something to ask about.
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "46", tx);
+            tx.Commit();
+        }
+        if (version < 47)
+        {
+            // 47: the towns that are legible in the clubs' own names (Domain.Places, docs/fans.md).
+            // Only the ones a person checked, so most clubs stay empty and keep the invented derby;
+            // a city already filled in by hand is left exactly as it is.
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'club'",
+                    transaction: tx) > 0)
+                FillCities(tx);
+            SetMeta("schema_version", "47", tx);
+            tx.Commit();
+        }
+        if (version < 48)
+        {
+            // 48: the academy is its own squad (docs/youth-and-potential.md). Until now a club's
+            // youth were in the same list as its first team, because the source data has no column
+            // that says which is which, and every club in the world looked twice the size it is.
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('player') WHERE name = 'youth'",
+                    transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE player ADD COLUMN youth INTEGER NOT NULL DEFAULT 0", transaction: tx);
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'club'",
+                    transaction: tx) > 0)
+                SplitAcademies(tx);
+            SetMeta("schema_version", "48", tx);
+            tx.Commit();
+        }
+        if (version < 49)
+        {
+            // 49: the academy was taken to 22 and should never have gone past 20. A man of
+            // twenty-two who is not in the eighteen is a squad player out of form, and 48 put
+            // sixteen thousand of them in the youth team. The split is worked out again from
+            // scratch, which is safe because it is derived and not decided by anybody yet.
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('player') WHERE name = 'youth'",
+                    transaction: tx) > 0)
+            {
+                _conn.Execute("UPDATE player SET youth = 0 WHERE youth <> 0", transaction: tx);
+                SplitAcademies(tx);
+            }
+            SetMeta("schema_version", "49", tx);
+            tx.Commit();
+        }
+        if (version < 50)
+        {
+            // 50: age and place in the queue are not enough on their own. At a club deep enough
+            // that a first-team starter of nineteen ranks twenty-second by ability — Barcelona's
+            // Cubarsí, Arsenal's Lewis-Skelly — 49 called him a youth-team player. A boy must now
+            // also be more than three levels adrift of the eighteenth man (SplitAcademies).
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('player') WHERE name = 'youth'",
+                    transaction: tx) > 0)
+            {
+                _conn.Execute("UPDATE player SET youth = 0 WHERE youth <> 0", transaction: tx);
+                SplitAcademies(tx);
+            }
+            SetMeta("schema_version", "50", tx);
+            tx.Commit();
+        }
+        if (version < 51)
+        {
+            // 51: every player is back in his club's one squad. Deriving the academy from age and
+            // ability was always an inference — FL26 ships one list per club and no column saying
+            // who is a youth-team player, so the split was reconstructed rather than read, and a
+            // reconstruction that cannot be checked against anything is not worth the men it puts
+            // in the wrong squad. The flag stays on the row and the career still knows what to do
+            // with it; nothing sets it now but a person (docs/youth-and-potential.md).
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('player') WHERE name = 'youth'",
+                    transaction: tx) > 0)
+                _conn.Execute("UPDATE player SET youth = 0 WHERE youth <> 0", transaction: tx);
+            SetMeta("schema_version", "51", tx);
+            tx.Commit();
+        }
+    }
+
+    /// <summary>
+    /// Reads a town off every club name that has one. Run on the clubs with no city, so it never
+    /// overwrites one somebody typed, and safe to run again after the list of towns grows.
+    /// </summary>
+    /// <returns>How many clubs it put somewhere.</returns>
+    public int FillCities(SqliteTransaction? tx = null)
+    {
+        var clubs = _conn.Rows<(long Id, string Name, string? Nation)>("""
+            SELECT c.id AS Id, c.name AS Name, n.name AS Nation
+            FROM club c LEFT JOIN nation n ON n.id = c.nation_id
+            WHERE c.city IS NULL
+            """, transaction: tx);
+        var found = 0;
+        foreach (var (id, name, nation) in clubs)
+        {
+            if (Places.In(nation, name) is not { } town) continue;
+            _conn.Execute("UPDATE club SET city = @town WHERE id = @id", new { id, town }, tx);
+            found++;
+        }
+        return found;
     }
 
     public string? GetMeta(string key) => _conn.ExecuteScalar<string?>("SELECT value FROM meta WHERE key = @key", new { key });
@@ -804,6 +1057,65 @@ public sealed class WorldDb : IDisposable
     }
 
     // ---- snapshots ----
+
+    /// <summary>
+    /// Separates each club's academy from its senior squad (docs/youth-and-potential.md). FL26
+    /// ships one list of names per club with no column saying which is which, so the academy has
+    /// always been written into the first team: the average club carried 34 players where a real
+    /// one carries 23, and 28% of the world's players were 20 or under.
+    /// <para>
+    /// Nothing in the data says who is a youth-team player, so it is read off three things at
+    /// once, and all three are needed:
+    /// </para>
+    /// <list type="number">
+    /// <item>He is <b>20 or under</b>. An academy is under-19s and, at a stretch, a twenty-year-old.</item>
+    /// <item>He is <b>outside his club's best eighteen</b> — not in the matchday squad.</item>
+    /// <item>He is <b>more than three levels below that eighteenth man</b>.</item>
+    /// </list>
+    /// <para>
+    /// The third is what stops the rule insulting good players. Age and rank alone put Pau
+    /// Cubarsí (79) and Myles Lewis-Skelly (78) in the youth team, because Barcelona and Arsenal
+    /// are deep enough that a first-team starter of nineteen ranks twenty-second by ability. A boy
+    /// within touching distance of the side IS in the side; a boy five levels adrift of it is not,
+    /// however famous the club. With it, Cubarsí and Lewis-Skelly stay senior and Arsenal's
+    /// seventeen-year-old Max Dowman (76, five below) is where he belongs.
+    /// </para>
+    /// <para>
+    /// A club with fewer than eighteen players has no eighteenth man, so nobody is taken from it:
+    /// a side too thin to play is never made thinner.
+    /// </para>
+    /// It runs once. After this the academy is a decision somebody makes, not a sum: a boy is
+    /// promoted and stays promoted, or he would drop back out of the side the week he played badly.
+    /// </summary>
+    public int SplitAcademies(SqliteTransaction? tx = null) =>
+        _conn.Execute("""
+            WITH ranked AS (
+                SELECT p.id, p.club_id, p.level,
+                       row_number() OVER (PARTITION BY p.club_id ORDER BY p.level DESC, p.id) AS rank
+                FROM player p WHERE p.club_id IS NOT NULL),
+            side AS (SELECT club_id, max(level) FILTER (WHERE rank = @side) AS eighteenth FROM ranked GROUP BY club_id)
+            UPDATE player SET youth = 1
+            WHERE club_id IS NOT NULL
+              AND cast(strftime('%Y', 'now') AS INTEGER) - cast(substr(birth_date, 1, 4) AS INTEGER) <= @oldest
+              AND id IN (SELECT r.id FROM ranked r JOIN side s ON s.club_id = r.club_id
+                         WHERE r.rank > @side AND s.eighteenth - r.level > @adrift)
+            """, new { oldest = AcademyOldest, side = SeniorSide, adrift = Adrift }, tx);
+
+    /// <summary>
+    /// The oldest a boy can be and still be read as one of the academy. An academy is under-19s
+    /// and, at a stretch, a twenty-year-old; a man of twenty-two outside the side is a squad
+    /// player having a bad season, not a youth-team player, and moving him was wrong.
+    /// </summary>
+    public const int AcademyOldest = 20;
+
+    /// <summary>The eighteen who would be on the teamsheet: never touched, whatever their age.</summary>
+    public const int SeniorSide = 18;
+
+    /// <summary>
+    /// How far below the eighteenth man a boy must be before he counts as one of the youth rather
+    /// than a young member of the squad. Three levels is about one place in a good side.
+    /// </summary>
+    public const int Adrift = 3;
 
     /// <summary>Copies the whole database into <paramref name="dir"/> (SQLite's online backup, consistent while open).</summary>
     public string Snapshot(string dir, string reason)

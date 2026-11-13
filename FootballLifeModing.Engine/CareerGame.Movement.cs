@@ -504,10 +504,20 @@ public sealed partial class CareerGame
             .Where(x => x.Text.Length > 0)
             .OrderBy(x => x.Country, StringComparer.OrdinalIgnoreCase).ToList();
         if (byCountry.Count == 0) return;
+        // your own country's moves are news; the rest of the world's are kept for reference and
+        // filed as read, or a summer of countries settling one by one buries the inbox
+        var home = Current is { } c && MyClub(c) is { } mine
+            ? _conn.ExecuteScalar<string?>("""
+                SELECT n.name FROM club cl JOIN competition co ON co.id = cl.competition_id
+                JOIN nation n ON n.id = co.nation_id WHERE cl.id = @mine
+                """, new { mine })
+            : null;
+        var yours = byCountry.Any(x => x.Country == home);
         if (byCountry.Count == 1)
         {
             var one = byCountry[0];
-            Send(day, "news", one.Country.Length > 0 ? $"Promotion and relegation in {one.Country}" : "Promotion and relegation", one.Text);
+            Send(day, "news", one.Country.Length > 0 ? $"Promotion and relegation in {one.Country}" : "Promotion and relegation", one.Text,
+                read: !yours);
             return;
         }
         // the countries whose season ran past the career's year all settle together; each gets its
@@ -516,7 +526,7 @@ public sealed partial class CareerGame
         var listed = byCountry.Take(most).Select(x => $"{x.Country}: {x.Text}");
         var rest = byCountry.Count - most;
         Send(day, "news", "Promotion and relegation",
-            string.Join(" ", listed) + (rest > 0 ? $" And {rest} other countries settled their divisions." : ""));
+            string.Join(" ", listed) + (rest > 0 ? $" And {rest} other countries settled their divisions." : ""), read: !yours);
     }
 
     /// <summary>One country's moves as sentences: the clubs that left each league, and where for.</summary>

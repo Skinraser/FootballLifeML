@@ -223,6 +223,49 @@ public class StagedLeagueTests
         Assert.All(group1, r => Assert.Equal(5, r.Played));
     }
 
+    /// <summary>
+    /// Between the phases, the league is still the two groups it opened in. The second phase has
+    /// been drawn but starts from nothing and has not kicked off, so a club is read on the group
+    /// it has just played: before this, the eight drawn into a second-phase group were shown
+    /// their first phase's record while the four who had left it showed nothing at all.
+    /// </summary>
+    [Fact]
+    public void Between_the_phases_every_club_is_read_on_the_group_it_has_just_played()
+    {
+        var (tmp, db, structures, top) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", top[0]);
+        var second = Id(db, "Second Division");
+
+        for (var i = 0; i < 800; i++)
+        {
+            var left = db.Connection.ExecuteScalar<long>("""
+                SELECT count(*) FROM fixture WHERE competition_id = @second
+                  AND phase IN ('Group A', 'Group B') AND home_goals IS NULL
+                """, new { second });
+            if (left == 0) break;
+            var r = game.Continue();
+            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "match") game.Simulate(game.NextToPlay(top[0])!.Value);
+        }
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>("""
+            SELECT count(*) FROM fixture WHERE competition_id = @second
+              AND phase NOT IN ('Group A', 'Group B') AND home_goals IS NOT NULL
+            """, new { second }));
+
+        var table = game.Table(second);
+        Assert.Equal(12, table.Count);
+        // all twelve played their ten, and none of them is on a table that has not begun
+        Assert.All(table, r => Assert.Equal(10, r.Played));
+        Assert.Equal(["Group A", "Group B"], table.Select(r => r.Group).Distinct().Order());
+        Assert.All(new[] { "Group A", "Group B" }, g => Assert.Equal(6, table.Count(r => r.Group == g)));
+        // and each group's rows stand together, so the table reads as the two it is
+        Assert.Equal(table.Select(r => r.Group).ToList(), table.Select(r => r.Group).Distinct()
+            .SelectMany(g => Enumerable.Repeat(g, table.Count(r => r.Group == g))).ToList());
+    }
+
     [Fact]
     public void The_clubs_borrowed_from_the_division_above_take_the_field_with_a_team()
     {

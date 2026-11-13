@@ -41,8 +41,15 @@ static class CareerEndpoints
             await w.Reopen(path);
             return await Run(w, c => c.Start(r.Manager, r.ClubId));
         });
-        saves.MapPost("/rename", (SaveStore s, SaveRequest r) =>
-            new { file = Path.GetFileName(s.Rename(r.File ?? "", r.Name ?? "")) });
+        saves.MapPost("/rename", async (World w, SaveStore s, SaveRequest r) =>
+        {
+            var path = s.PathOf(r.File ?? "");
+            // the open save is closed, moved and opened again; any other is just moved
+            var to = string.Equals(Path.GetFullPath(path), Path.GetFullPath(w.Db.Path), StringComparison.OrdinalIgnoreCase)
+                ? await w.RenameOpen(() => s.Rename(r.File ?? "", r.Name ?? ""))
+                : s.Rename(r.File ?? "", r.Name ?? "");
+            return new { file = Path.GetFileName(to) };
+        });
         saves.MapPost("/delete", (World w, SaveStore s, SaveRequest r) =>
         {
             var path = s.PathOf(r.File ?? "");
@@ -86,9 +93,15 @@ static class CareerEndpoints
         g.MapPost("/alerts/seen", (World w, SeenRequest r) => Run(w, c => { c.MarkSeen(r.Ids ?? []); return true; }));
 
         g.MapGet("/squad", (World w, long? clubId) => Run(w, c => c.SquadList(clubId)));
+        // what your squad has been doing on the ball, which is kept for your club alone
+        // (docs/match-detail.md)
+        g.MapGet("/squad/detail", (World w) => Run(w, c => c.SquadDetail()));
         g.MapGet("/players/{id:long}", (World w, long id) => Run(w, c => c.Player(id)));
         g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
+        // the same offer, but giving back what he said rather than throwing when he says no:
+        // he signs, he names a figure of his own, or he walks out (docs/negotiation.md)
+        g.MapPost("/players/{id:long}/talk", (World w, long id, RenewRequest r) => Run(w, c => c.Talk(id, r.Wage, r.Years)));
 
         g.MapGet("/tactics", (World w) => Run(w, c => c.Tactics()));
         g.MapPut("/tactics", (World w, TacticsRequest r) => Run(w, c => c.SetTactics(r.Formation, r.Players)));
@@ -158,12 +171,43 @@ static class CareerEndpoints
         g.MapPost("/offers/{id:long}/reject", (World w, long id) => Run(w, c => { c.RejectOffer(id); return true; }));
         // asking a bidding club for more than it offered: it pays, it improves, or it walks away
         g.MapPost("/offers/{id:long}/counter", (World w, long id, CounterRequest r) => Run(w, c => c.CounterOffer(id, r.Fee)));
+        // everything being argued over right now, and walking away from one of them
+        g.MapGet("/talks", (World w) => Run(w, c => c.Talking()));
+        // scouts, and what they have sent back (docs/scouting.md)
+        g.MapGet("/scouting", (World w) => Run(w, c => c.Scouts()));
+        // what your people make of whoever you play next (docs/opposition.md)
+        g.MapGet("/scouting/opposition", (World w, long? fixtureId) => Run(w, c => c.Opposition(fixtureId)));
+        g.MapPost("/scouting/{staffId:long}/player/{playerId:long}", (World w, long staffId, long playerId) =>
+            Run(w, c => new { message = c.ScoutPlayer(staffId, playerId) }));
+        g.MapPost("/scouting/{staffId:long}/competition/{competitionId:long}", (World w, long staffId, long competitionId) =>
+            Run(w, c => new { message = c.ScoutCompetition(staffId, competitionId) }));
+        g.MapPost("/scouting/{staffId:long}/recall", (World w, long staffId) =>
+            Run(w, c => new { message = c.RecallScout(staffId) }));
+        g.MapPost("/talks/{kind}/{playerId:long}/end", (World w, string kind, long playerId) =>
+            Run(w, c => new { message = c.EndTalk(kind, playerId) }));
         g.MapGet("/transfers", (World w) => Run(w, c => c.Transfers()));
+        // the players you have put up for sale, and what you want for them (docs/selling.md)
+        g.MapGet("/selling", (World w) => Run(w, c => c.Selling()));
+        g.MapPost("/selling/{playerId:long}", (World w, long playerId, ListRequest r) =>
+            Run(w, c => new { message = c.ListForTransfer(playerId, r.Asking) }));
+        g.MapPost("/selling/{playerId:long}/unlist", (World w, long playerId) =>
+            Run(w, c => new { message = c.Unlist(playerId) }));
 
         g.MapGet("/loans", (World w) => Run(w, c => c.Loans()));
         g.MapPost("/loans/borrow", (World w, BorrowRequest r) => Run(w, c => c.Borrow(r.PlayerId, r.WageShare, r.OptionFee)));
         g.MapPost("/loans/out", (World w, SendOutRequest r) => Run(w, c => c.SendOut(r.PlayerId, r.WageShare)));
         g.MapPost("/loans/{playerId:long}/recall", (World w, long playerId) => Run(w, c => c.Recall(playerId)));
+        // clubs asking you for one of your players, and the ones you have said can go (docs/loans.md)
+        g.MapGet("/loans/asking", (World w) => Run(w, c => c.LoanAsking()));
+        g.MapPost("/loans/asking/{id:long}/accept", (World w, long id) => Run(w, c => c.AcceptLoanRequest(id)));
+        g.MapPost("/loans/asking/{id:long}/decline", (World w, long id) => Run(w, c => c.DeclineLoanRequest(id)));
+        // asking them to cover more of his wages than they offered (docs/negotiation.md)
+        g.MapPost("/loans/asking/{id:long}/counter", (World w, long id, LoanCounterRequest r) =>
+            Run(w, c => c.CounterLoanRequest(id, r.WageShare)));
+        g.MapPost("/loans/{playerId:long}/offer", (World w, long playerId) =>
+            Run(w, c => new { message = c.OfferOnLoan(playerId) }));
+        g.MapPost("/loans/{playerId:long}/keep", (World w, long playerId) =>
+            Run(w, c => new { message = c.KeepHim(playerId) }));
 
         // the dressing room (docs/dressing-room.md): what they feel, what you told them, and
         // what you say to them before kick-off
@@ -179,11 +223,22 @@ static class CareerEndpoints
         g.MapPost("/training", (World w, TrainingRequest r) => Run(w, c => c.SetTraining(r.Emphasis, r.Intensity)));
         g.MapPost("/training/focus", (World w, FocusRequest r) => Run(w, c => c.SetFocus(r.PlayerId, r.Focus)));
 
+        // the academy, and bringing a boy out of it (docs/youth-and-potential.md)
+        g.MapGet("/academy", (World w) => Run(w, c => c.Academy()));
+        g.MapPost("/academy/{id:long}/promote", (World w, long id) => Run(w, c => c.Promote(id)));
+        g.MapPost("/academy/{id:long}/release", (World w, long id) => Run(w, c => c.ReleaseYouth(id)));
+
         g.MapGet("/staff", (World w) => Run(w, c => c.Staff()));
         g.MapPost("/staff/{id:long}/hire", (World w, long id) => Run(w, c => c.Hire(id)));
         g.MapPost("/staff/{id:long}/sack", (World w, long id) => Run(w, c => c.Sack(id)));
 
         g.MapGet("/club", (World w) => Run(w, c => c.Club()));
+        // the people who pay to be there (docs/fans.md)
+        g.MapGet("/fans", (World w) => Run(w, c => c.Support()));
+        // facing the media (docs/press.md)
+        g.MapGet("/press", (World w) => Run(w, c => c.Media()));
+        g.MapPost("/press/{id:long}", (World w, long id, SayRequest r) => Run(w, c => c.Say(id, r.Line)));
+        g.MapPut("/fans/ticket", (World w, TicketRequest r) => Run(w, c => new { message = c.SetTicketPrice(r.Price) }));
         g.MapGet("/club/finances", (World w, long? clubId) => Run(w, c => c.FinanceHistory(clubId)));
         // who pays to have their name on the club, and what is on the table (docs/sponsorship.md)
         g.MapGet("/club/sponsors", (World w) => Run(w, c => c.Sponsors()));
@@ -215,6 +270,8 @@ static class CareerEndpoints
 }
 
 public sealed record StartCareerRequest(string Manager, long ClubId);
+/// <param name="Asking">What you want for him; null takes the price a club would ask.</param>
+public sealed record ListRequest(long? Asking);
 public sealed record TacticsRequest(string Formation, List<long?> Players);
 public sealed record AutoPickRequest(string? Formation);
 public sealed record ResultRequest(int Home, int Away);
@@ -223,6 +280,9 @@ public sealed record OfferRequest(long PlayerId, long Fee, long? Wage, int? Year
 
 /// <summary>What you want for a player another club has bid for.</summary>
 public sealed record CounterRequest(long Fee);
+public sealed record TicketRequest(long Price);
+public sealed record SayRequest(string Line);
+public sealed record LoanCounterRequest(int WageShare);
 public sealed record BorrowRequest(long PlayerId, int WageShare, long? OptionFee);
 public sealed record TrainingRequest(string Emphasis, string Intensity);
 public sealed record FocusRequest(long PlayerId, string Focus);

@@ -1,6 +1,17 @@
 @if (schema(); as s) {
   <header>
     @if (level(); as lvl) { <span class="rating big" [class]="ratingClass(lvl)">{{ lvl }}</span> }
+    <!-- a club, league or country wears its crest here, and this is where one is put on by hand -->
+    @if (badgeKind(); as kind) {
+      <div class="badge">
+        <fl-crest [kind]="kind" [id]="recordId()" [name]="asText(values()['name'])" [version]="crestVersion()" style="--crest-size: 46px" />
+        <div class="badge-acts">
+          <button class="link" type="button" (click)="file.click()" [disabled]="busy()">{{ busy() ? 'Saving…' : 'Crest…' }}</button>
+          <button class="link warn" type="button" (click)="dropCrest()" [disabled]="busy()">Remove</button>
+        </div>
+        <input #file type="file" accept="image/png,.png" hidden (change)="putCrest($any($event.target))" />
+      </div>
+    }
     <div class="who">
       <h2>{{ values()['name'] }}</h2>
       <span class="muted">{{ subtitle() ?? s.title }}</span>

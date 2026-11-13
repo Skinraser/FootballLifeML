@@ -97,7 +97,7 @@ export class DataList<T> {
   private readonly viewport = viewChild.required(CdkVirtualScrollViewport);
   private readonly host = viewChild.required(CdkVirtualScrollViewport, { read: ElementRef });
 
-  protected readonly tracks = computed(() => (this.ticked() ? '28px ' : '') + this.columns().map(c => c.width ?? '1fr').join(' '));
+  protected readonly tracks = computed(() => (this.ticked() ? '28px ' : '') + this.columns().map(c => c.width ?? 'minmax(96px, 1fr)').join(' '));
   protected readonly allTicked = computed(() => {
     const t = this.ticked();
     return !!t && this.items().length > 0 && this.items().every(i => t.has(this.idOf()(i)));

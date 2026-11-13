@@ -78,17 +78,6 @@ public sealed record TeamPlan(
 
     /// <summary>How much of a lift a break gets against a side that has committed men forward.</summary>
     public double CounterBonus(TeamPlan opponent) => Counter && opponent.Push > 0 ? 1 + opponent.Push * 0.09 : 1;
-
-    /// <summary>A plan for an AI club: most play it straight, some by their own lights.</summary>
-    public static TeamPlan Ai(long clubId) => (clubId % 6) switch
-    {
-        0 => new TeamPlan(Mentality.Attacking, Pressing.High, DefensiveLine.High, Tempo.Normal, TeamWidth.Wide, PassingStyle.Short),
-        1 => new TeamPlan(Mentality.Defensive, Pressing.Low, DefensiveLine.Deep, Tempo.Normal, TeamWidth.Narrow, PassingStyle.Direct, Counter: true),
-        2 => new TeamPlan(Mentality.Balanced, Pressing.Standard, DefensiveLine.Normal, Tempo.Normal, TeamWidth.Wide, PassingStyle.Mixed),
-        3 => new TeamPlan(Mentality.Balanced, Pressing.Standard, DefensiveLine.Normal, Tempo.Fast, TeamWidth.Narrow, PassingStyle.Direct),
-        4 => new TeamPlan(Mentality.Balanced, Pressing.High, DefensiveLine.Normal, Tempo.Normal, TeamWidth.Normal, PassingStyle.Short, Counter: true),
-        _ => Default,
-    };
 }
 
 /// <summary>What a team is worth in each third of the pitch, once the instructions are counted in.</summary>

@@ -62,6 +62,29 @@ public class TrainingTests
     }
 
     [Fact]
+    public void Staff_are_paid_as_their_club_pays_and_far_flatter_than_players()
+    {
+        // a middling coach against the real medians: about €3k a week in the Premier League
+        // (players €80k), about €700–1,000 in League One (players €2.3k), and at a club paying its
+        // players €300 a week about what they earn
+        Assert.InRange(TrainingRules.Wage(StaffRole.Coach, 50, 82_000), 2_200, 3_600);
+        Assert.InRange(TrainingRules.Wage(StaffRole.Coach, 50, 2_300), 550, 1_000);
+        Assert.InRange(TrainingRules.Wage(StaffRole.Coach, 50, 300), 200, 400);
+        // the same man costs a richer club more, and a better man more at the same club
+        Assert.True(TrainingRules.Wage(StaffRole.Coach, 90, 20_000) > TrainingRules.Wage(StaffRole.Coach, 90, 5_000));
+        Assert.True(TrainingRules.Wage(StaffRole.Coach, 90, 20_000) > TrainingRules.Wage(StaffRole.Coach, 40, 20_000));
+        // the number two above a coach, a physio below
+        Assert.True(TrainingRules.Wage(StaffRole.Assistant, 70, 20_000) > TrainingRules.Wage(StaffRole.Coach, 70, 20_000));
+        Assert.True(TrainingRules.Wage(StaffRole.Physio, 70, 20_000) < TrainingRules.Wage(StaffRole.Coach, 70, 20_000));
+        // a whole top-class coaching team at a club paying €25k a week costs a few percent of a
+        // squad's bill, not the two-thirds of it Dynamo Kyiv were once asked for
+        var team = new[] { StaffRole.Assistant, StaffRole.Coach, StaffRole.Coach, StaffRole.Coach, StaffRole.Coach,
+                           StaffRole.Goalkeeping, StaffRole.Fitness, StaffRole.Physio, StaffRole.Youth }
+            .Sum(r => TrainingRules.Wage(r, 95, 25_000));
+        Assert.InRange(team, 10_000, 40_000);
+    }
+
+    [Fact]
     public void Your_club_has_the_staff_its_standing_says_it_has_and_a_market_to_hire_from()
     {
         var (tmp, db, clubs, game) = Career();
@@ -77,6 +100,91 @@ public class TrainingTests
                 Assert.True(role.Have <= role.Room, $"{role.Title}: {role.Have} of {role.Room}");
             // a club nobody manages is a number, not a payroll
             Assert.Empty(db.Connection.Query<long>("SELECT id FROM staff WHERE club_id = @club", new { club = clubs[0] }));
+        }
+    }
+
+    [Fact]
+    public void The_staff_screen_says_what_the_backroom_costs_and_what_it_is_buying()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            var s = game.Staff()!;
+            // the wage bill on the screen is the club's own, and the backroom is a part of it
+            var money = game.Finance(clubs[3]);
+            Assert.Equal(money.WageBill, s.WageBill);
+            Assert.Equal(money.WageBudget, s.WageBudget);
+            Assert.Equal(s.Mine.Sum(m => m.Wage), s.Wages);
+            Assert.True(s.Wages > 0 && s.Wages < s.WageBill);
+            // every job says what it costs, and the jobs together are the backroom
+            Assert.Equal(s.Wages, s.Roles.Sum(r => r.Wages));
+            foreach (var role in s.Roles)
+                Assert.Equal(s.Mine.Where(m => m.Role == role.Role).Sum(m => m.Wage), role.Wages);
+            // a club that employs its own people is coaching about as well as its standing says it
+            // should: what the screen marks on each bar is the rest of the world's number
+            Assert.All(s.Roles, r => Assert.InRange(r.Standard, 5, 95));
+            // and the men going at each job are the best of whoever is out of work at it
+            foreach (var role in s.Roles)
+                Assert.Equal(s.Market.Where(m => m.Role == role.Role).Select(m => m.Quality).DefaultIfEmpty(0).Max(), role.Best);
+        }
+    }
+
+    [Fact]
+    public void Staff_are_worth_having_and_the_screen_says_by_how_much()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            var effect = game.Staff()!.Effect;
+            // the point of paying coaches: players come on faster than they would with nobody, which
+            // is the one thing a quality out of 100 never tells a manager on its own
+            Assert.True(effect.Growth > 100, $"coached players grew at {effect.Growth}% of an uncoached club's");
+            Assert.True(effect.GrowthKeeper > 100);
+            Assert.True(effect.GrowthYoung > 100);
+            // and the rest of the week is theirs too: fitness back overnight, men kept out of the
+            // treatment room, injuries cut short, and a potential range you can believe
+            Assert.True(effect.Recovery > 0);
+            Assert.True(effect.InjuryRisk > 0);
+            Assert.True(effect.InjuryWeeks < 115, "a physio has a man back sooner than no physio would");
+            Assert.InRange(effect.PotentialSpread, 1, 4);
+        }
+    }
+
+    [Fact]
+    public void Working_the_squad_harder_shows_up_on_the_staff_screen()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            // the screen answers for the week the club is actually having, not for training in the
+            // abstract: drive them hard and the same staff bring them on faster and lose more of them
+            game.SetTraining(Emphasis.Balanced, Intensity.Light);
+            var easy = game.Staff()!.Effect;
+            game.SetTraining(Emphasis.Balanced, Intensity.Hard);
+            var hard = game.Staff()!.Effect;
+            Assert.True(hard.InjuryRisk > easy.InjuryRisk);
+            Assert.True(hard.Recovery < easy.Recovery);
+        }
+    }
+
+    [Fact]
+    public void A_better_man_in_a_job_shows_as_a_better_squad()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            var s = game.Staff()!;
+            // sack whoever is coaching the outfield players and the squad's growth falls away:
+            // what the screen promises for a wage is what sacking the man takes back
+            var before = s.Effect.Growth;
+            foreach (var coach in s.Mine.Where(m => m.Role == StaffRole.Coach).ToList()) game.Sack(coach.Id);
+            var after = game.Staff()!.Effect.Growth;
+            Assert.True(after < before, $"growth was {before}% with coaches and {after}% without");
+            Assert.Equal(0, game.Staff()!.Roles.First(r => r.Role == StaffRole.Coach).Wages);
         }
     }
 

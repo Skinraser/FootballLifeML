@@ -238,6 +238,10 @@ static class SchemaSql
                                                      started INTEGER NOT NULL, minute_on INTEGER NOT NULL, minute_off INTEGER NOT NULL,
                                                      goals INTEGER NOT NULL, assists INTEGER NOT NULL, yellow INTEGER NOT NULL, red INTEGER NOT NULL,
                                                      injured INTEGER NOT NULL, rating REAL, PRIMARY KEY (fixture_id, player_id))
+            -- the primary key IS the table. Left to itself SQLite gives this a rowid of its own and
+            -- then a second B-tree to find (fixture, player) in, which on a half-played season is
+            -- 13 MB of a 51 MB table holding nothing the row does not already say
+            WITHOUT ROWID
             """;
         yield return "CREATE INDEX IF NOT EXISTS player_match_player ON player_match (player_id)";
         yield return """
@@ -555,6 +559,139 @@ static class SchemaSql
                                                              season INTEGER NOT NULL, closes TEXT NOT NULL)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_sponsor_offer_club ON career_sponsor_offer (club_id, slot)";
+
+        // The players you have put up for sale, and what you want for them. Before this a player
+        // you no longer wanted could only be RELEASED — given away, with his contract paid off —
+        // or left to sit on the wage bill until somebody happened to bid (docs/selling.md).
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_listed (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                      -- what you are asking for him
+                                                      asking INTEGER NOT NULL,
+                                                      listed TEXT NOT NULL)
+            """;
+
+        // The players you have said can go out on loan, and the clubs that have asked for one of
+        // them. Until this, loans only ever started with you: nobody came and asked
+        // (docs/loans.md).
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_loanable (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                        listed TEXT NOT NULL)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_loan_request (id INTEGER PRIMARY KEY, date TEXT NOT NULL,
+                                                            player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                            -- who wants him, and what share of his wages they will pay
+                                                            club_id INTEGER NOT NULL REFERENCES club(id),
+                                                            wage_share INTEGER NOT NULL,
+                                                            status TEXT NOT NULL, expires TEXT NOT NULL)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_loan_request_open ON career_loan_request (status, player_id)";
+
+        // A negotiation in progress: a fee with a selling club, a wage with one of your players,
+        // a share of wages with a club you are borrowing from. Until this, every number the world
+        // named was its last word — a club wanted a price and would take not one euro less
+        // (docs/negotiation.md). What is kept here is what they ASK, the least they would take,
+        // how hard they hold out for the first against the second, and how many times you have
+        // been back to them. The floor and the resolve are never shown.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_bargain (id INTEGER PRIMARY KEY,
+                                                    -- 'transfer', 'contract', 'loan' or 'loanout'
+                                                    kind TEXT NOT NULL,
+                                                    player_id INTEGER NOT NULL REFERENCES player(id) ON DELETE CASCADE,
+                                                    -- the club on the other side; your own player has none
+                                                    club_id INTEGER REFERENCES club(id),
+                                                    -- the thing being talked about, where it has a row of its own
+                                                    ref_id INTEGER,
+                                                    opened TEXT NOT NULL, touched TEXT NOT NULL,
+                                                    -- what they ask, the least they would take, and how hard they hold (0-100)
+                                                    asking INTEGER NOT NULL, floor INTEGER NOT NULL, resolve INTEGER NOT NULL,
+                                                    -- the figure they last named out loud, which is not what they would name next
+                                                    wants INTEGER,
+                                                    -- how badly they want it (0-100) and this side's own temper (0-10000).
+                                                    -- The floor and resolve above are what those came to when the talk opened;
+                                                    -- they are worked out again each time, because a closing window moves them
+                                                    -- and going back tomorrow should not meet yesterday's club.
+                                                    keen INTEGER, roll INTEGER,
+                                                    -- somebody else in for the same player, who can simply sign him
+                                                    rival_club_id INTEGER REFERENCES club(id),
+                                                    -- how many times you have been back, and your last number
+                                                    round INTEGER NOT NULL DEFAULT 0, offered INTEGER,
+                                                    -- 'open', 'agreed' or 'broken'
+                                                    status TEXT NOT NULL, why TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_bargain_who ON career_bargain (kind, player_id, status)";
+
+        // What you know about a player, and the scouts out looking (docs/scouting.md). Until this
+        // the transfer search handed you every player alive with his true level on it, so there
+        // was nothing to find out and nothing to decide. Only players somebody has actually
+        // watched get a row: what you know of everyone else is read off how near he plays to you.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_knowledge (player_id INTEGER PRIMARY KEY REFERENCES player(id) ON DELETE CASCADE,
+                                                         -- 0-100, what scouting has ADDED over the floor you get for nothing
+                                                         known INTEGER NOT NULL,
+                                                         seen TEXT NOT NULL)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_scouting (id INTEGER PRIMARY KEY,
+                                                        staff_id INTEGER NOT NULL REFERENCES staff(id) ON DELETE CASCADE,
+                                                        -- 'player' or 'competition'
+                                                        kind TEXT NOT NULL,
+                                                        player_id INTEGER REFERENCES player(id) ON DELETE CASCADE,
+                                                        competition_id INTEGER REFERENCES competition(id),
+                                                        started TEXT NOT NULL, until TEXT NOT NULL,
+                                                        -- 'out' while he is away, then 'done'
+                                                        status TEXT NOT NULL, found INTEGER NOT NULL DEFAULT 0)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_scouting_open ON career_scouting (status, until)";
+
+        // The rest of a player's match, for YOUR club only (docs/match-detail.md).
+        //
+        // The engine counts all of this for every player in every match in the world — it is what
+        // a rating is made of — and has always thrown it away. Keeping it for everybody is not on:
+        // player_match alone is already 49 MB of a 232 MB save half a season in, and it is one row
+        // per player per match across twelve thousand clubs. So the world keeps the headline
+        // numbers it always kept, and the detail is kept where somebody will actually look at it.
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_match_detail (fixture_id INTEGER NOT NULL REFERENCES fixture(id) ON DELETE CASCADE,
+                                                            player_id INTEGER NOT NULL,
+                                                            shots INTEGER NOT NULL, passes INTEGER NOT NULL,
+                                                            passes_done INTEGER NOT NULL, key_passes INTEGER NOT NULL,
+                                                            dribbles INTEGER NOT NULL, dribbles_done INTEGER NOT NULL,
+                                                            tackles INTEGER NOT NULL, duels_lost INTEGER NOT NULL,
+                                                            saves INTEGER NOT NULL,
+                                                            PRIMARY KEY (fixture_id, player_id))
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS player_match_detail_player ON player_match_detail (player_id)";
+
+        // The people who pay to be there (docs/fans.md). A club's gate was a season's takings over
+        // nineteen, paid out whatever had happened — the same cheque for a derby in a title race
+        // as for a dead rubber with four defeats behind it. Kept for YOUR club only, like morale:
+        // the world's clubs keep the flat gate they always had.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_fans (club_id INTEGER PRIMARY KEY REFERENCES club(id),
+                                                    -- 0-100, 60 is the settled point the economy always assumed
+                                                    confidence REAL NOT NULL,
+                                                    -- what you charge a head; null until you set it yourself
+                                                    ticket_price INTEGER)
+            """;
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_attendance (fixture_id INTEGER PRIMARY KEY REFERENCES fixture(id) ON DELETE CASCADE,
+                                                          crowd INTEGER NOT NULL, capacity INTEGER NOT NULL,
+                                                          ticket INTEGER NOT NULL, gate INTEGER NOT NULL,
+                                                          derby INTEGER NOT NULL DEFAULT 0)
+            """;
+
+        // What you were asked and what you said (docs/press.md). One a week at most, and only
+        // when the week has given a reporter something to ask about.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_press (id INTEGER PRIMARY KEY, date TEXT NOT NULL,
+                                                     -- what was asked, and about whom
+                                                     ask TEXT NOT NULL, about_club_id INTEGER, about_player_id INTEGER,
+                                                     question TEXT NOT NULL,
+                                                     -- null until you answer it; it lapses if you never do
+                                                     line TEXT, answered TEXT)
+            """;
+        yield return "CREATE INDEX IF NOT EXISTS career_press_open ON career_press (answered, date)";
     }
 
     static string Column(FieldDef f)

@@ -30,71 +30,74 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
           {{ link()?.installed ? 'FL26 linked' : 'FL26 not linked' }}</span>
       </fl-page-head>
 
-      <div class="tile-strip">
-        <div style="--rule: var(--good)"><span>Won</span><b class="win">{{ tally().w }}</b></div>
-        <div><span>Drawn</span><b>{{ tally().d }}</b></div>
-        <div style="--rule: var(--loss)"><span>Lost</span><b class="loss">{{ tally().l }}</b></div>
-        <div style="--rule: var(--info)"><span>Goals for / against</span><b>{{ tally().gf }} : {{ tally().ga }}</b></div>
-        <div style="--rule: var(--accent)"><span>Left to play</span><b>{{ tally().left }}</b></div>
-        @if (link()?.lastExport; as e) {
-          <div style="--rule: var(--purple)"><span>Last export</span><b class="small-b">{{ e.at }}</b></div>
-        }
-      </div>
-
-      <!-- match day: the three steps, in order, with the one button each needs -->
-      @if (matchDay(); as f) {
-        <section class="match-day">
-          <header>
-            <span class="tag">Match day</span>
-            <b>{{ f.home }}</b><em>v</em><b>{{ f.away }}</b>
-            <span class="spacer"></span>
-            <span class="where">{{ f.competition ?? state.info()?.competition }}@if (f.round) { <span> · MD{{ f.round }}</span> } · {{ day(f.date) }}</span>
-          </header>
-          <div class="steps-row">
-            <div class="step" [class.on]="link()?.installed">
-              <span class="n" [class.done]="link()?.installed">1</span>
-              <h3>Export to FL26</h3>
-              <p>Write both squads, kits and your tactics into the game slots.</p>
-              @if (link()?.installed) {
-                <button matButton="filled" (click)="export(f)">Export match</button>
-              } @else {
-                <p class="warn-text">The game link isn't set up. <a routerLink="/link">Set it up on FL26</a>, or play it yourself and enter the score.</p>
-              }
-            </div>
-            <div class="step">
-              <span class="n">2</span>
-              <h3>Play in FL26</h3>
-              <p>Launch FL26, pick the two slot clubs in exhibition and play the match. Come back when it ends.</p>
-              <button matButton="outlined" (click)="checkResult()">Check for the result</button>
-            </div>
-            <div class="step">
-              <span class="n">3</span>
-              <h3>Enter the result</h3>
-              <p>Type the final score, or let the match engine play it out here.</p>
-              <div class="enter">
-                <input class="search score" type="number" min="0" max="30" [(ngModel)]="home" [attr.aria-label]="f.home + ' goals'" />
-                <span class="colon">:</span>
-                <input class="search score" type="number" min="0" max="30" [(ngModel)]="away" [attr.aria-label]="f.away + ' goals'" />
-                <button matButton="filled" (click)="enter(f)">Save</button>
-                <button matButton="outlined" [routerLink]="['/match']" [queryParams]="{ fixture: f.id }">Watch it</button>
-              </div>
-            </div>
+      <div class="split fixtures-split">
+      <section class="panel season-list">
+        <div class="list-head">
+          <div>
+            <span class="label info">Season {{ state.info()?.season }}</span>
+            <h2>Fixtures &amp; results</h2>
           </div>
-        </section>
-      }
-
-      <div class="split">
-      <section class="panel">
-        <div class="panel-head"><h2 class="title">All matches<span class="sub">{{ record() }}</span></h2></div>
-        <app-data-list [items]="fixtures()" [columns]="columns" [idOf]="idOf" [selectedId]="selected()"
-                       (select)="choose($event)" (open)="choose($event)"
-                       [emptyText]="state.info()?.managing === false
-                         ? 'You are between jobs — your old club plays on without you.'
-                         : 'No matches yet.'" />
+          <div class="comps" role="group" aria-label="Competition">
+            @for (c of comps(); track c.id) {
+              <button [class.on]="comp() === c.id" [attr.aria-pressed]="comp() === c.id" (click)="comp.set(c.id)">{{ c.label }}</button>
+            }
+          </div>
+        </div>
+        <div class="months">
+          @for (r of months(); track r.key) {
+            @if (r.head) {
+              <div class="month"><span class="label">{{ r.head }}</span><i></i><span class="muted">{{ r.sum }}</span></div>
+            } @else if (r.fixture; as f) {
+              <button class="fx" [class.next]="f.id === matchDay()?.id" [class.on]="f.id === selected()" (click)="choose(f)">
+                <span class="n when">{{ shortDate(f.date) }}</span>
+                <span class="comp"><i [style.background]="compColour(f)"></i>{{ f.competition ?? state.info()?.competition }}</span>
+                <span class="ha">{{ f.homeId === state.info()?.clubId ? 'HOME' : 'AWAY' }}</span>
+                <fl-crest kind="clubs" [id]="oppId(f)" [name]="oppName(f)" style="--crest-size: 22px" />
+                <span class="opp">{{ oppName(f) }}</span>
+                <span class="n sc" [class.none]="f.homeGoals === null">{{ f.homeGoals === null ? '—' : score(f) }}</span>
+                <span class="res" [class]="resultOf(f)">{{ resultLabel(f) }}</span>
+              </button>
+            }
+          }
+          @if (fixtures().length === 0) {
+            <p class="empty-state">{{ state.info()?.managing === false ? 'You are between jobs — your old club plays on without you.' : 'No matches yet.' }}</p>
+          }
+        </div>
       </section>
+      <div class="right-col">
+      <section class="panel race">
+        <div class="race-head">
+          <span class="label">Points race · {{ state.info()?.competition }}</span>
+          <span class="muted"><i class="mine"></i> you · <i class="euro"></i> {{ race().euroLabel }} · <i class="safe"></i> {{ race().safeLabel }}</span>
+        </div>
+        <svg viewBox="0 0 500 190" preserveAspectRatio="none" role="img" [attr.aria-label]="race().aria">
+          <path d="M0 47h500M0 95h500M0 142h500" class="grid" />
+          <polyline [attr.points]="race().euro" class="pace euro" />
+          <polyline [attr.points]="race().safe" class="pace safe" />
+          <polygon [attr.points]="race().area" class="area" />
+          <polyline [attr.points]="race().line" class="line" />
+        </svg>
+        <div class="race-foot"><span>MD1</span><span>MD{{ Math.max(1, Math.round(race().played / 2)) }}</span><span>MD{{ race().played }}</span></div>
+      </section>
+
+      <section class="panel record-card">
+        <div class="three">
+          <div class="tile good"><div class="n">{{ tally().w }}</div><div class="muted">Won</div></div>
+          <div class="tile"><div class="n">{{ tally().d }}</div><div class="muted">Drawn</div></div>
+          <div class="tile bad"><div class="n">{{ tally().l }}</div><div class="muted">Lost</div></div>
+        </div>
+        @for (sp of splits(); track sp.key) {
+          <div class="split-row">
+            <span class="muted">{{ sp.key }}</span>
+            <span class="meter"><i class="w" [style.width.%]="sp.w"></i><i class="d" [style.width.%]="sp.d"></i><i class="l" [style.width.%]="sp.l"></i></span>
+            <span class="n">{{ sp.text }}</span>
+          </div>
+        }
+      </section>
+
       <section class="panel scroll">
         @if (match(); as m) {
-          <span class="chip">Round {{ m.fixture.round }} · {{ day(m.fixture.date) }}</span>
+          <span class="chip">{{ m.fixture.stage ?? 'Round ' + m.fixture.round }} · {{ day(m.fixture.date) }}</span>
           <div class="big-score">
             <span class="team">
               <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 34px" />{{ m.fixture.home }}</span>
@@ -119,6 +122,9 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
               <p class="center muted">XI strength {{ m.homeStrength }} v {{ m.awayStrength }}</p>
             }
             @if (m.fixture.yours) {
+              <div class="actions center">
+                <button matButton="filled" [routerLink]="['/matchday']" [queryParams]="{ fixture: m.fixture.id }">Open match day</button>
+              </div>
               <!-- what you say to them before they go out, which is said once (docs/dressing-room.md) -->
               @if (m.fixture.homeGoals === null) {
                 <fl-team-talk [fixtureId]="m.fixture.id" />
@@ -172,6 +178,9 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
             }
           } @else {
             <p class="center muted">{{ playedBy(m.fixture.playedBy) }}</p>
+            <div class="actions center">
+              <button matButton="filled" [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">Read the match report</button>
+            </div>
             @if (m.stats; as s) {
               <h3 class="section">Statistics</h3>
               <div class="match-stats">
@@ -231,18 +240,89 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
         }
       </section>
       </div>
+      </div>
     </div>
   `,
   styles: `
     .fixtures { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
     .fixtures > *:not(.split) { flex: none; }
     .fixtures .split { flex: 1; min-height: 0; }
+    .fixtures .split.fixtures-split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
     .spacer { flex: 1; }
+    .muted { color: var(--faint); font-size: 12px; }
+    .label.info { color: #8cc4ff; }
+
+    /* --------------------------------------------- the season, month by month */
+    .season-list { display: flex; flex-direction: column; min-height: 0; padding: 18px 12px 12px; }
+    .list-head { display: flex; align-items: center; gap: 16px; padding: 0 10px 14px; }
+    .list-head > div:first-child { flex: 1; }
+    .list-head h2 { font-size: 30px; margin-top: 6px; }
+    .comps { display: flex; padding: 4px; border-radius: 12px; background: var(--fill); border: 1px solid var(--line); }
+    .comps button { height: 34px; padding: 0 16px; border: 0; border-radius: 9px; cursor: pointer; font: 600 13px var(--body-font);
+      background: none; color: #9aa4b6; }
+    .comps button.on { background: rgba(255, 255, 255, .1); color: #f5f7fa; }
+
+    .months { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .month { display: flex; align-items: center; gap: 10px; padding: 12px 16px 6px; }
+    .month i { flex: 1; height: 1px; background: rgba(255, 255, 255, .06); }
+
+    .fx { display: grid; grid-template-columns: 62px 128px 46px 22px minmax(0, 1fr) 70px 60px; gap: 12px; align-items: center;
+      min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--text); text-align: left;
+      font: inherit; cursor: pointer; }
+    .fx:hover { background: rgba(255, 255, 255, .04); }
+    .fx.on { background: rgba(255, 255, 255, .06); }
+    .fx.next { background: rgba(245, 184, 61, .07); box-shadow: inset 0 0 0 1px rgba(245, 184, 61, .3); }
+    .fx .when { font-size: 14px; color: var(--faint); }
+    .fx .comp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx .comp i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    .fx .ha { font-size: 11px; font-weight: 600; text-align: center; padding: 3px 0; border-radius: 6px;
+      background: rgba(255, 255, 255, .05); color: var(--muted); }
+    .fx .opp { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx .sc { font-size: 19px; text-align: right; }
+    .fx .sc.none { color: var(--faint); }
+    .fx .res { justify-self: end; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 7px;
+      background: transparent; color: var(--faint); }
+    .fx .res.W { background: rgba(61, 217, 193, .15); color: #6fe6d3; }
+    .fx .res.D { background: rgba(255, 255, 255, .07); color: var(--muted); }
+    .fx .res.L { background: rgba(255, 107, 122, .15); color: var(--pink); }
+    .fx .res.NEXT { background: linear-gradient(180deg, var(--accent-2), var(--accent-lip)); color: var(--accent-ink); }
+
+    /* ------------------------------------------------------ the right column */
+    .right-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+    .right-col > .panel.scroll { flex: 1; min-height: 0; }
+    .race { flex: none; display: flex; flex-direction: column; gap: 10px; }
+    .race-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .race-head .muted i { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 2px; }
+    .race-head .mine { background: var(--accent); }
+    .race-head .euro { background: #8cc4ff; }
+    .race-head .safe { background: var(--pink); }
+    .race svg { width: 100%; height: 150px; }
+    .race .grid { stroke: rgba(255, 255, 255, .05); fill: none; }
+    .race .pace { fill: none; stroke-width: 1.5; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+    .race .pace.euro { stroke: #8cc4ff; }
+    .race .pace.safe { stroke: var(--pink); }
+    .race .area { fill: rgba(245, 184, 61, .12); }
+    .race .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .race-foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); }
+
+    .record-card { flex: none; display: flex; flex-direction: column; gap: 12px; }
+    .record-card .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .record-card .tile { padding: 12px 14px; }
+    .record-card .tile .n { font-size: 34px; line-height: 1; }
+    .record-card .tile.good .n { color: #6fe6d3; }
+    .record-card .tile.bad .n { color: var(--pink); }
+    .split-row { display: grid; grid-template-columns: 60px 1fr 90px; gap: 12px; align-items: center; font-size: 12px; }
+    .split-row .meter { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; }
+    .split-row .meter .w { background: var(--good); }
+    .split-row .meter .d { background: var(--draw); }
+    .split-row .meter .l { background: var(--loss); }
+    .split-row .n { font-size: 14px; text-align: right; }
 
     .dugout { display: flex; flex-direction: column; gap: 2px; margin: 10px 0; padding: 10px 12px;
       border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); border-radius: 6px; }
     .dugout .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
-    .dugout b { font: italic 800 15px var(--heading); text-transform: uppercase; }
+    .dugout b { font: 700 15px var(--heading); text-transform: uppercase; }
     .dugout b i { font-style: normal; color: var(--accent); margin-left: 6px; }
     .dugout .muted { font-size: 12.5px; color: var(--muted); }
     .dugout .plan { font-size: 11.5px; color: var(--faint); }
@@ -251,27 +331,27 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .match-day header { display: flex; align-items: center; gap: 14px; padding: 12px 18px;
       background: #3a1a22; border-bottom: 1px solid #5a2a36; }
     .match-day .tag { padding: 4px 10px; background: var(--loss); color: #fff;
-      font: italic 900 12px 'Barlow', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-    .match-day header b { font: italic 900 24px var(--heading); text-transform: uppercase; }
+      font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; }
+    .match-day header b { font: 700 24px var(--heading); }
     .match-day header em { font-style: normal; color: var(--faint); font-size: 14px; }
-    .match-day .where { font: 700 11px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--text-2); }
+    .match-day .where { font: 600 11px var(--body-font); text-transform: uppercase; letter-spacing: .14em; color: var(--text-2); }
     .steps-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .step { padding: 16px 18px; border-right: 1px solid var(--line-strong); min-height: 196px; box-sizing: border-box;
       display: flex; flex-direction: column; gap: 10px; }
     .step:last-child { border-right: 0; }
     .step.on { background: #22195a; }
     .step .n { display: grid; place-items: center; width: 34px; height: 34px; background: var(--line);
-      color: var(--faint); font: 900 18px 'Barlow', sans-serif; font-style: normal; }
+      color: var(--faint); font: 700 18px var(--heading); font-style: normal; }
     .step .n.done { background: var(--accent); color: var(--accent-ink); }
-    .step h3 { display: inline; margin-left: 12px; font: italic 900 20px var(--heading); text-transform: uppercase; }
+    .step h3 { display: inline; margin-left: 12px; font: 700 20px var(--heading); }
     .step p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
     .step .warn-text { color: var(--warning); }
     .step .enter { display: flex; align-items: flex-end; gap: 10px; margin-top: auto; }
     /* the artboard's score boxes: big, square and ringed in the accent */
     .step .score { width: 68px; min-width: 68px; height: 64px; padding: 0; text-align: center;
       border: 2px solid var(--accent); background: var(--inset);
-      font: italic 900 36px 'Barlow', sans-serif; color: #fff; }
-    .step .colon { font: italic 900 30px var(--heading); padding-bottom: 14px; }
+      font: 700 40px var(--heading); font-variant-numeric: tabular-nums; color: #fff; }
+    .step .colon { font: 700 30px var(--heading); padding-bottom: 14px; }
     .tile-strip > div:has(b.win) { background: #0f3320; }
     .tile-strip > div:has(b.loss) { background: #3a1220; }
     .tile-strip b.win { color: var(--good); }
@@ -390,6 +470,123 @@ export class FixturesPage extends CareerPage {
     return id !== null && id < 0 ? this.fixtures().find(f => f.id === id) ?? null : null;
   });
 
+  /** Which competitions the season has, for the filter the canvas puts in the list's head. */
+  protected readonly comp = signal<string>('ALL');
+  protected readonly Math = Math;
+  protected readonly comps = computed(() => {
+    const names = [...new Set(this.fixtures().map(f => f.competition ?? ''))].filter(Boolean);
+    return [{ id: 'ALL', label: 'All' }, ...names.map(n => ({ id: n, label: n.length > 18 ? n.slice(0, 17) + '…' : n }))];
+  });
+
+  private readonly shownFixtures = computed(() => {
+    const only = this.comp();
+    return this.fixtures().filter(f => only === 'ALL' || (f.competition ?? '') === only);
+  });
+
+  /** The season as the list draws it: a head for each month, then that month's matches. */
+  protected readonly months = computed(() => {
+    const rows: { key: string; head?: string; sum?: string; fixture?: Fixture }[] = [];
+    let last = '';
+    for (const f of this.shownFixtures()) {
+      const month = f.date.slice(0, 7);
+      if (month !== last) {
+        const mine = this.shownFixtures().filter(x => x.date.slice(0, 7) === month && x.homeGoals !== null);
+        const w = mine.filter(x => this.resultOf(x) === 'W').length;
+        const d = mine.filter(x => this.resultOf(x) === 'D').length;
+        const l = mine.filter(x => this.resultOf(x) === 'L').length;
+        rows.push({
+          key: 'h' + month,
+          head: new Date(f.date + 'T12:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+          sum: mine.length ? `${w}W ${d}D ${l}L` : 'to come',
+        });
+        last = month;
+      }
+      rows.push({ key: 'f' + f.id, fixture: f });
+    }
+    return rows;
+  });
+
+  protected oppId(f: Fixture): number {
+    return f.homeId === this.state.info()?.clubId ? f.awayId : f.homeId;
+  }
+
+  protected oppName(f: Fixture): string {
+    return f.homeId === this.state.info()?.clubId ? f.away : f.home;
+  }
+
+  protected compColour(f: Fixture): string {
+    const name = f.competition ?? '';
+    if (name === this.state.info()?.competition) return '#5AA9FF';
+    return f.stage ? '#8B7CFF' : '#F5B83D';
+  }
+
+  protected resultOf(f: Fixture): 'W' | 'D' | 'L' | 'NEXT' | '' {
+    if (f.homeGoals === null) return f.id === this.matchDay()?.id ? 'NEXT' : '';
+    const mineHome = f.homeId === this.state.info()?.clubId;
+    const me = mineHome ? f.homeGoals : f.awayGoals!;
+    const them = mineHome ? f.awayGoals! : f.homeGoals;
+    return me > them ? 'W' : me === them ? 'D' : 'L';
+  }
+
+  protected resultLabel(f: Fixture): string {
+    return { W: 'WIN', D: 'DRAW', L: 'LOSS', NEXT: 'NEXT', '': '—' }[this.resultOf(f)];
+  }
+
+  protected shortDate(iso: string): string {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+
+  /**
+   * The points race: your points after each match, against the pace the places around you are
+   * setting. The two dashed lines are the points of the last European place and of the club just
+   * above the drop, spread evenly over the season — a pace, not a prediction.
+   */
+  protected readonly race = computed(() => {
+    const club = this.state.info()?.clubId;
+    const mine = this.fixtures().filter(f => f.homeGoals !== null && (f.homeId === club || f.awayId === club));
+    const table = this.table();
+    const size = table.length || 18;
+    let points = 0;
+    const run = mine.map(f => {
+      const r = this.resultOf(f);
+      points += r === 'W' ? 3 : r === 'D' ? 1 : 0;
+      return points;
+    });
+    const played = Math.max(1, run.length);
+    const top = Math.max(10, points + 6);
+    const at = (i: number, v: number) => `${Math.round((i * 500) / Math.max(1, played - 1))},${Math.round(186 - (v / top) * 186)}`;
+    const line = run.map((v, i) => at(i, v)).join(' ') || '0,186';
+    const euroRow = table[Math.min(table.length - 1, 3)];
+    const safeRow = table[Math.max(0, size - 4)];
+    const pace = (row?: { points: number; played: number }) => {
+      const per = row && row.played > 0 ? row.points / row.played : 0;
+      return `0,186 500,${Math.round(186 - ((per * played) / top) * 186)}`;
+    };
+    return {
+      line, area: `0,190 ${line} 500,190`, played,
+      euro: pace(euroRow), safe: pace(safeRow),
+      euroLabel: euroRow ? `${euroRow.club.split(' ')[0]} pace` : 'Europe pace',
+      safeLabel: safeRow ? 'safety pace' : 'safety pace',
+      aria: `Your points after each match, ending on ${points} from ${played}`,
+    };
+  });
+
+  /** How the season splits home and away, as the canvas's two bars read it. */
+  protected readonly splits = computed(() => {
+    const club = this.state.info()?.clubId;
+    const of = (home: boolean) => {
+      const list = this.fixtures().filter(f => f.homeGoals !== null && (home ? f.homeId === club : f.awayId === club));
+      const w = list.filter(f => this.resultOf(f) === 'W').length;
+      const d = list.filter(f => this.resultOf(f) === 'D').length;
+      const l = list.filter(f => this.resultOf(f) === 'L').length;
+      const n = Math.max(1, list.length);
+      return { key: home ? 'Home' : 'Away', w: (w / n) * 100, d: (d / n) * 100, l: (l / n) * 100, text: `${w}W ${d}D ${l}L` };
+    };
+    return [of(true), of(false)];
+  });
+
+  private readonly table = signal<{ club: string; points: number; played: number }[]>([]);
+
   protected readonly columns: Column<Fixture>[] = [
     { label: 'Rd', value: f => (f.kind === 'league' ? f.round : ''), width: '36px', kind: 'muted' },
     { label: 'Date', value: f => f.date, width: '110px', kind: 'muted' },
@@ -409,9 +606,13 @@ export class FixturesPage extends CareerPage {
   ];
 
   protected async load() {
-    const [list, link] = await Promise.all([this.api.fixtures(), this.api.gameLink()]);
+    const [list, link, home] = await Promise.all([
+      this.api.fixtures(), this.api.gameLink(), this.api.home().catch(() => null),
+    ]);
     this.fixtures.set(list);
     this.link.set(link);
+    // the table is what the pace lines are drawn from (the race card)
+    this.table.set((home?.table ?? []).map(r => ({ club: r.club, points: r.points, played: r.played })));
     const asked = Number(this.fixture());
     // a cup tie has no match report behind it, so the screen opens on a league match
     const league = list.filter(f => f.id > 0);

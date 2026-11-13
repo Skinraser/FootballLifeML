@@ -298,7 +298,7 @@ public sealed partial class CareerGame
         // a tournament's squads are picked when its first match comes round, not in a window
         if (Calendar().Tournaments.FirstOrDefault(t =>
                 string.CompareOrdinal(t.From, Iso(day)) <= 0 && string.CompareOrdinal(Iso(day), t.To) <= 0) is { } tournament)
-            TellTheManagerAboutCallUps(tournament.Id, day);
+            TellTheManagerAboutCallUps(tournament.Id, $"the {tournament.Name}", day);
         if (due.Count == 0) return played;
 
         // every confederation runs a "wcq", so a competition id is not unique across the bodies;

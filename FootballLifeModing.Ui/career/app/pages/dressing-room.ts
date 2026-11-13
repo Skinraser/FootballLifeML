@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { ActivatedRoute } from '@angular/router';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day } from '../core/format';
 import { DressingRoomPlayer, PromiseView } from '../core/models';
@@ -106,6 +107,7 @@ export class DressingRoomPage extends CareerPage {
   protected readonly promises = signal<PromiseView[]>([]);
   protected readonly mood = signal('');
   protected readonly picked = signal<number | null>(null);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly players = computed(() => this.all());
   protected readonly unhappy = computed(() => this.all().filter(p => p.unhappy));
@@ -162,7 +164,13 @@ export class DressingRoomPage extends CareerPage {
 
   protected async load() {
     const [room, promises] = await Promise.all([this.api.dressingRoom(), this.api.promises()]);
-    this.all.set((room?.players ?? []).map((p, key) => ({ ...p, key })));
+    const rows = (room?.players ?? []).map((p, key) => ({ ...p, key }));
+    this.all.set(rows);
+    // the man the inbox sent you about (?player=), else the first who is waiting on an answer:
+    // the buttons to answer him are in the panel under the list, and only show for a picked row
+    const asked = Number(this.route.snapshot.queryParamMap.get('player'));
+    const wanted = rows.find(p => p.id === asked) ?? (this.picked() === null ? rows.find(p => p.asked) : undefined);
+    if (wanted) this.picked.set(wanted.key);
     this.mood.set(room ? `${room.players.length} players · the room is ${room.mood}` : '');
     this.promises.set(promises);
   }

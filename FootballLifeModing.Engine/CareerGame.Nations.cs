@@ -115,8 +115,9 @@ public sealed partial class CareerGame
 
     // ---- who is picked ----
 
+    /// <param name="Unavailable">Why he cannot be taken, when he cannot: hurt, or banned.</param>
     public sealed record NationalPlayerView(long Id, string Name, string Position, string Line, string Club, int Level, int Age,
-                                            bool Available);
+                                            bool Available, string? Unavailable = null);
 
     /// <summary>
     /// A country's squad. Inside an international window it is the side picked for that window,
@@ -131,7 +132,7 @@ public sealed partial class CareerGame
         var clubs = ClubNamesOf(squad.Select(p => p.ClubId));
         return squad
             .Select(p => new NationalPlayerView(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position),
-                clubs.GetValueOrDefault(p.ClubId, "?"), p.Level, p.Age, p.Available))
+                clubs.GetValueOrDefault(p.ClubId, "?"), p.Level, p.Age, p.Available, p.Out))
             .ToList();
     }
 

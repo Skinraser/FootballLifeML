@@ -1,300 +1,456 @@
-import { Component, computed, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ratingClass } from '@ui/shared/data-list';
-import { ordinal } from '../core/format';
-import { INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, Instructions, SquadRow, Tactics } from '../core/models';
+import { ordinal, reason } from '../core/format';
+import {
+  Dugout, INSTRUCTION_CHOICES, INSTRUCTION_SHORT, InstructionKey, Instructions, PlayerCard, SquadRow, Tactics,
+} from '../core/models';
 import { BetweenJobs } from '../shared/between-jobs';
 import { CareerPage } from '../shared/career-page';
-import { PageHead } from '../shared/page-head';
+import { openCareerDialog } from '../shared/dialogs';
+import { TacticsPlanData, TacticsPlanDialog } from '../shared/tactics-plan';
 
-/** The bench, gathered the way a team sheet gathers it. */
-const GROUPS = ['Goalkeepers', 'Defenders', 'Midfielders', 'Forwards'];
+/** A man on the list down the right: the place he is in, or null for one who is not playing. */
+type Man = SquadRow & { at: number | null };
+
+/** The three ways the canvas lets you look at the same eleven. */
+const PHASES: { id: 'ko' | 'in' | 'out'; label: string }[] = [
+  { id: 'ko', label: 'Kick-off' },
+  { id: 'in', label: 'In possession' },
+  { id: 'out', label: 'Out of possession' },
+];
+
+/** Which ability names a set-piece job is picked by, and what the job is called. */
+const SET_PIECES: [string, string][] = [
+  ['Penalties', 'Finishing'],
+  ['Free kicks', 'Curl'],
+  ['Corners', 'Lofted Pass'],
+  ['Long throws', 'Kicking Power'],
+];
 
 /**
- * The formation and the XI on a pitch, the bench beside it and the instructions to its right.
- * Choose a place (A), then a player from the bench or another place to put there; the change is
- * saved at once and plays in the next match.
+ * The side, as the design canvas draws it: what you are playing and who you are playing against
+ * down the left, the pitch in the middle, and the instructions, the set-piece takers and the
+ * bench down the right. Choose a place, then a player from the bench or another place to swap.
  */
 @Component({
   selector: 'fl-tactics',
-  imports: [MatButtonModule, BetweenJobs, PageHead],
+  imports: [BetweenJobs],
   template: `
     @if (state.info()?.managing === false) {
       <fl-between-jobs what="Picking a side" />
     } @else if (t(); as t) {
-      <div class="tactics-screen">
-        <fl-page-head eyebrow="Team" heading="Squad & tactics"
-                      text="Choose a place on the pitch, then the player to put there — from the bench, or another place to swap them.">
-          <button matButton="filled" (click)="auto()">Pick the best XI</button>
-        </fl-page-head>
+      <div class="tactics">
 
-        <div class="tactics">
-          <!-- the XI -->
-          <section class="panel xi rule-loss">
-            <div class="panel-head">
-              <h2 class="title">Starting XI<span class="sub">{{ t.formation }} · strength {{ t.strength }} · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span></h2>
-              <span class="spacer"></span>
-              <span class="chip" [class.good]="complete()" [class.warn]="!complete()">{{ complete() ? 'Eleven named' : 'Places empty' }}</span>
+        <!-- ------------------------------------------------------ the left -->
+        <aside class="col">
+          <section class="panel">
+            <div class="head">
+              <span class="label">Team strength</span>
+              @if (opponent(); as o) { <span class="muted">v {{ o.name }} ({{ o.ha }})</span> }
             </div>
-
-            <div class="formations">
-              <span class="label">Formation</span>
-              @for (f of t.formations; track f) {
-                <button [class.on]="f === t.formation" (click)="formation(f)">{{ f }}</button>
-              }
-            </div>
-
-            <div class="pitch">
-              <div class="line half"></div><div class="circle"></div><div class="box top"></div><div class="box bottom"></div>
-              <span class="attack">Attack →</span>
-              @for (s of t.slots; track s.index) {
-                <button class="slot" [class.selected]="slot() === s.index" [style.left.%]="s.x" [style.bottom.%]="s.y" (click)="pickSlot(s.index)">
-                  <span class="ring" [class]="band(s.levelThere ?? 40)">
-                    <i class="who">{{ s.player ? initials(s.player.name) : '—' }}</i>
-                    <i class="ovr">{{ s.levelThere ?? '–' }}</i>
-                  </span>
-                  <b>{{ s.player ? surname(s.player.name) : 'Nobody' }}</b>
-                  <small>{{ s.position }}@if (s.player && s.player.fitness < 85) { <em> · {{ s.player.fitness }}%</em> }</small>
-                </button>
-              }
-            </div>
-            <div class="key">
-              <span><i class="b80"></i>76+</span><span><i class="b70"></i>70–75</span><span><i class="b60"></i>under 70</span>
-              <span class="spacer"></span>
-              <span class="muted">Click a place, then a player from the bench to swap them.</span>
-            </div>
-          </section>
-
-          <!-- the bench -->
-          <section class="panel bench rule-good">
-            <div class="panel-head">
-              <h2 class="title">Substitutes<span class="sub">{{ available() }} / {{ t.bench.length }} fit</span></h2>
-            </div>
-            <div class="bench-list">
-              @for (g of groups; track g) {
-                @if (inLine(g); as list) {
-                  @if (list.length) {
-                    <h3 class="section">{{ g }}</h3>
-                    <div class="cards">
-                      @for (p of list; track p.id) {
-                        <button class="sub-card" [class.out]="p.unavailable" [disabled]="slot() === null || !!p.unavailable"
-                                (click)="pickPlayer(p)" [title]="p.unavailable ?? 'Put him in the chosen place'">
-                          <span class="who">{{ initials(p.name) }}</span>
-                          <span class="body">
-                            <b>{{ p.name }}</b>
-                            <small>Lvl {{ p.level }} · age {{ p.age }}@if (p.fitness < 85) { · <em>{{ p.fitness }}%</em> }</small>
-                            <span class="pills">
-                              <i class="pos">{{ p.position }}</i>
-                              <i class="rating" [class]="band(p.level)">{{ p.level }}</i>
-                              @if (p.unavailable) { <i class="inj">{{ p.unavailable.startsWith('Banned') ? 'BAN' : 'INJ' }}</i> }
-                            </span>
-                          </span>
-                        </button>
-                      }
-                    </div>
-                  }
-                }
-              }
-              @if (t.bench.length === 0) { <p class="empty-state">Everyone is in the eleven.</p> }
-            </div>
-          </section>
-
-          <!-- the instructions -->
-          <section class="panel my-tactics rule-warning">
-            <div class="panel-head"><h2 class="title">My tactics</h2></div>
-
-            <span class="label">Mentality</span>
-            <div class="segments mentality">
-              @for (c of short.mentality; track $index) {
-                <button [class.on]="t.instructions.mentality === $index" [title]="choices.mentality[$index]"
-                        (click)="set('mentality', $index)">{{ c }}</button>
-              }
-            </div>
-
-            @for (k of meters; track k) {
-              <div class="meter">
-                <span class="name">{{ titles[k] }}</span>
-                <b>{{ choices[k][t.instructions[k]] }}</b>
-                <div class="ticks">
-                  @for (c of short[k]; track $index) { <i [class.on]="$index <= t.instructions[k]"></i> }
-                </div>
-              </div>
-              <div class="segments ghost">
-                @for (c of short[k]; track $index) {
-                  <button [class.on]="t.instructions[k] === $index" [title]="choices[k][$index]" (click)="set(k, $index)">{{ c }}</button>
-                }
+            @for (r of ratings(); track r.key) {
+              <div class="rate">
+                <span class="muted">{{ r.key }}</span>
+                <span class="bar"><i [style.width.%]="r.pct" [style.background]="r.colour"></i></span>
+                <span class="n">{{ r.value }}</span>
               </div>
             }
+            <p class="note">{{ note() }}</p>
+          </section>
 
-            <div class="pair">
-              <div class="box-note">
-                <span class="label">Build-up</span>
-                <b>{{ choices.passing[t.instructions.passing] }}</b>
-                <div class="segments ghost">
-                  @for (c of short.passing; track $index) {
-                    <button [class.on]="t.instructions.passing === $index" (click)="set('passing', $index)">{{ c }}</button>
-                  }
-                </div>
+          <section class="panel">
+            <span class="label">Set pieces</span>
+            <p class="muted small">Picked by what they are best at, not by a list you keep.</p>
+            @for (r of setPieces(); track r.key) {
+              <div class="role-line"><span class="muted">{{ r.key }}</span><b>{{ r.who }}</b></div>
+            }
+          </section>
+
+          <section class="panel scout">
+            @if (opponent(); as o) {
+              <div class="head">
+                <i class="crest" [style.background]="'var(--good)'"></i>
+                <span class="label good">Opponent scout · {{ o.name }}</span>
               </div>
-              <button class="box-note toggle" [class.on]="t.instructions.counter" (click)="toggleCounter()">
-                <span class="label">Counter-attack</span>
-                <b>{{ t.instructions.counter ? 'On' : 'Off' }}</b>
-                <small>Break fast when a team that has committed men forward loses the ball.</small>
-              </button>
-            </div>
+              @if (dugout(); as d) {
+                <p class="line">Expect {{ d.formation }} · {{ d.how.toLowerCase() }}</p>
+                <p class="plan muted">{{ d.plan }}</p>
+              } @else {
+                <p class="line">Nothing scouted yet.</p>
+              }
+              @for (th of threats(); track th.title) {
+                <div class="threat">
+                  <i [style.background]="th.colour"></i>
+                  <div><b>{{ th.title }}</b><small>{{ th.sub }}</small></div>
+                </div>
+              }
+            } @else {
+              <span class="label good">Opponent scout</span>
+              <p class="line">No match to prepare for.</p>
+            }
+          </section>
+        </aside>
 
-            <h3 class="section">Shape</h3>
-            <div class="shape">
-              @for (s of t.shape; track s.label) {
-                <div class="shape-bar"><span>{{ s.label }}</span><b>{{ s.value }}</b><i [style.width.%]="Math.min(100, s.value)"></i></div>
+        <!-- ----------------------------------------------------- the pitch -->
+        <section class="panel pitch-card">
+          <div class="pitch-head">
+            <div class="phases" role="group" aria-label="Phase">
+              @for (p of phases; track p.id) {
+                <button [class.on]="phase() === p.id" [attr.aria-pressed]="phase() === p.id" (click)="phase.set(p.id)">{{ p.label }}</button>
               }
             </div>
+            <span class="spacer"></span>
+            <span class="muted">Strength <b class="n">{{ t.strength }}</b> · {{ ordinal(t.strengthRank) }} of {{ t.clubs }}</span>
+            <button class="plan-btn" (click)="plan()">{{ t.formation }} · the plan</button>
+          </div>
 
-            <p class="note">Instructions move the match a little each: how many chances both sides get and how good they are, who
-              keeps the ball, how quickly your players tire, and how many fouls you give away. Nothing here decides a match on its own.</p>
+          <div class="pitch" aria-label="Pitch">
+            <div class="mark box-out" aria-hidden="true"></div>
+            <div class="mark halfway" aria-hidden="true"></div>
+            <div class="mark circle" aria-hidden="true"></div>
+            <div class="mark pen left" aria-hidden="true"></div>
+            <div class="mark pen right" aria-hidden="true"></div>
+            <div class="attack-tint" aria-hidden="true"></div>
+            <span class="label attack">Attack →</span>
+
+            @for (s of placed(); track s.index) {
+              <div class="spot" [style.left.%]="s.x" [style.top.%]="s.y">
+                <button class="disc" [class.on]="slot() === s.index" [class.empty]="!s.player"
+                        [style.background]="ringFor(s)" (click)="pickSlot(s.index)"
+                        [attr.aria-label]="s.player ? s.player.name + ', ' + s.position : 'Empty place, ' + s.position">
+                  <span class="inner">
+                    @if (s.player) { <span class="n">{{ s.player.level }}</span> } @else { <span class="plus">+</span> }
+                  </span>
+                </button>
+                <span class="name">{{ s.player ? surname(s.player.name) : 'Empty' }}</span>
+                <span class="role" [style.color]="roleColour(s)">{{ s.position }}@if (s.levelThere != null && s.player) { <span> · {{ s.levelThere }}</span> }</span>
+              </div>
+            }
+          </div>
+
+          <div class="legend">
+            <span>Ring = fitness</span>
+            <span><i style="background: var(--good)"></i> 76+</span>
+            <span><i style="background: var(--accent)"></i> 70–75</span>
+            <span><i style="background: var(--pink)"></i> under 70</span>
+            <span class="spacer"></span>
+            <span [class.good]="complete()">{{ complete() ? 'Eleven named' : 'Places empty' }}</span>
+            <span>{{ slot() === null ? 'Click a place, then a man on the right' : 'Now choose who goes there' }}</span>
+          </div>
+        </section>
+
+        <!-- ----------------------------------------------------- the right -->
+        <aside class="col squad-col">
+          <section class="panel squad">
+            <div class="head">
+              <span class="label">Your squad</span>
+              <span class="muted">{{ available() }} of {{ t.bench.length }} off the pitch fit</span>
+            </div>
+            <div class="squad-list">
+              @for (g of groups(); track g.key) {
+                <div class="group">{{ g.key }}</div>
+                @for (p of g.men; track p.id) {
+                  <button class="man" [class.out]="p.unavailable" [class.on]="p.at !== null && p.at === slot()"
+                          [class.playing]="p.at !== null" (click)="choose(p)" [disabled]="!!p.unavailable && p.at === null">
+                    <span class="pos" [style.color]="lineColour(p.line)">{{ p.position }}</span>
+                    <span class="nm">{{ p.name }}@if (p.unavailable) { <small> · {{ reason(p.unavailable) }}</small> }</span>
+                    <span class="fit"><i [style.width.%]="p.fitness" [style.background]="fitColour(p.fitness)"></i></span>
+                    <span class="ovr n" [class]="band(p.level)">{{ p.level }}</span>
+                  </button>
+                }
+              }
+            </div>
+            <div class="buttons">
+              <button class="btn-g" (click)="auto()">Auto-pick</button>
+              <button class="btn-p" (click)="state.continue()" [disabled]="state.busy()">Confirm XI</button>
+            </div>
           </section>
-        </div>
+        </aside>
       </div>
     }
   `,
   styles: `
-    .tactics-screen { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
-    .tactics { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px; gap: 14px; flex: 1; min-height: 0; }
+    .tactics { display: grid; grid-template-columns: 320px minmax(0, 1fr) 360px; gap: 18px; height: 100%; min-height: 0; }
+    .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; overflow-y: auto; }
+    .col > .panel { display: flex; flex-direction: column; gap: 10px; }
+    .muted { color: var(--faint); font-size: 12px; }
+    .small { font-size: 11px; }
+    .label.good { color: #6fe6d3; }
     .spacer { flex: 1; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-    /* the XI */
-    .xi { display: flex; flex-direction: column; min-height: 0; }
-    .formations { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
-    .formations .label { margin-right: 6px; }
-    .formations button { height: 28px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--panel);
-      color: var(--muted); font: 600 12.5px 'Barlow', sans-serif; cursor: pointer; }
-    .formations button:hover { color: var(--text); }
-    .formations button.on { background: #f2f5fb; border-color: transparent; color: #0d1738; font-weight: 700; }
+    .note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-    /* the artboards stripe the pitch down its length and draw the lines in a soft white */
-    .pitch { position: relative; flex: 1; min-height: 300px; overflow: hidden;
-      background: repeating-linear-gradient(90deg, #1e7a35 0 70px, #22863b 70px 140px); border: 2px solid var(--good); }
-    .pitch .line.half { position: absolute; left: 22px; right: 22px; top: 50%; border-top: 2px solid #d9eedc; }
-    .pitch .circle { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
-      border: 2px solid #d9eedc; border-radius: 50%; }
-    .pitch .box { position: absolute; left: 26%; right: 26%; height: 13%; border: 2px solid #d9eedc; }
-    .pitch .box.top { top: 22px; border-top: 0; }
-    .pitch .box.bottom { bottom: 22px; border-bottom: 0; }
-    .attack { position: absolute; right: 30px; top: 30px; font: 700 11px 'Barlow', sans-serif; text-transform: uppercase;
-      letter-spacing: .14em; color: #d9eedc; }
+    .rate { display: grid; grid-template-columns: 74px 1fr 34px; gap: 10px; align-items: center; }
+    .rate .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+    .rate .bar i { display: block; height: 100%; border-radius: 3px; }
+    .rate .n { font-size: 16px; text-align: right; }
 
-    .slot { position: absolute; transform: translate(-50%, 50%); display: flex; flex-direction: column; align-items: center;
-      width: 120px; padding: 2px; border: 0; background: none; color: #fff; cursor: pointer; font: inherit; }
-    .slot .ring { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-      background: var(--good); box-shadow: 0 4px 10px rgba(0, 0, 0, .35); }
-    .slot .ring.b70 { background: var(--accent); }
-    .slot .ring.b60 { background: var(--warning); }
-    .slot .who { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1a2650;
-      font: 800 14px 'Barlow', sans-serif; font-style: normal; color: #fff; }
-    .slot .ovr { position: absolute; right: -10px; bottom: -6px; display: grid; place-items: center; width: 26px; height: 26px;
-      border-radius: 50%; background: var(--inset); border: 2px solid #fff; font: 900 12px 'Barlow', sans-serif;
-      font-style: normal; font-variant-numeric: tabular-nums; }
-    .slot b { margin-top: 8px; font: 800 14px 'Barlow', sans-serif; max-width: 116px; overflow: hidden; text-overflow: ellipsis;
-      white-space: nowrap; text-shadow: 0 1px 3px #000; }
-    .slot small { font: 800 11px 'Barlow', sans-serif; color: #ff8c9c; text-shadow: 0 1px 2px #000; }
-    .slot small em { font-style: normal; color: var(--accent); }
-    .slot.selected .ring { box-shadow: 0 0 0 4px var(--accent), 0 4px 10px rgba(0, 0, 0, .35); }
+    .scout { flex: 1; min-height: 0; overflow-y: auto; }
+    .scout .crest { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #fff; }
+    .scout .line { margin: 0; font-size: 13px; color: var(--muted); }
+    .scout .plan { margin: 0; }
+    .threat { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .threat i { width: 8px; height: 8px; margin-top: 5px; flex: none; border-radius: 50%; }
+    .threat b { display: block; font-size: 13px; font-weight: 600; }
+    .threat small { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; }
 
-    .key { display: flex; align-items: center; gap: 14px; margin-top: 9px; font-size: 11px; color: var(--muted); }
-    .key span { display: flex; align-items: center; gap: 5px; }
-    .key i { width: 10px; height: 10px; }
-    .key .b80 { background: var(--good); } .key .b70 { background: var(--accent); } .key .b60 { background: var(--warning); }
-    .key, .key span { color: var(--muted); }
-    .key .spacer { flex: 1; }
+    /* ------------------------------------------------------------ the pitch */
+    .pitch-card { display: flex; flex-direction: column; padding: 16px; min-height: 0; }
+    .pitch-head { display: flex; align-items: center; gap: 10px; padding: 0 4px 14px; }
+    .phases { display: flex; padding: 4px; border-radius: 12px; background: var(--fill); border: 1px solid var(--line); }
+    .phases button { height: 34px; padding: 0 16px; border: 0; border-radius: 9px; cursor: pointer; font: 600 13px var(--body-font);
+      background: none; color: #9aa4b6; }
+    .phases button.on { background: rgba(255, 255, 255, .1); color: #f5f7fa; }
+    .pitch-head .n { font-size: 16px; color: var(--text); }
+    .plan-btn { height: 34px; padding: 0 16px; border-radius: 10px; cursor: pointer; font: 600 13px var(--body-font);
+      background: rgba(245, 184, 61, .12); border: 1px solid var(--accent-line); color: var(--accent); }
+    .plan-btn:hover { background: rgba(245, 184, 61, .2); }
+    .legend .good { color: #6fe6d3; }
 
-    /* the bench */
-    .bench { display: flex; flex-direction: column; min-height: 0; }
-    .bench-list { overflow: auto; min-height: 0; }
-    .bench .section:first-child { margin-top: 0; }
-    .cards { display: flex; flex-direction: column; gap: 5px; }
-    .sub-card { display: grid; grid-template-columns: 36px 1fr; gap: 9px; align-items: center; padding: 7px 8px; border: 1px solid var(--line);
-      border-radius: 7px; background: var(--panel-2); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
-    .sub-card:not(:disabled):hover { border-color: var(--accent-line); background: var(--hover); }
-    .sub-card:disabled { cursor: default; }
-    .sub-card.out { opacity: .55; }
-    .sub-card .who { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 5px; background: #24305f;
-      font: 700 12px 'Barlow', sans-serif; color: var(--muted); }
-    .sub-card b { display: block; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sub-card small { display: block; font-size: 11px; color: var(--muted); }
-    .sub-card small em { font-style: normal; color: var(--warning); }
-    .sub-card .pills { display: flex; gap: 4px; margin-top: 4px; }
-    .sub-card .pills i { font: 700 10px 'Barlow', sans-serif; font-style: normal; padding: 1px 5px; border-radius: 3px; }
-    .sub-card .pos { background: #24305f; color: var(--muted); }
-    .sub-card .inj { background: var(--danger-soft); color: var(--loss); }
+    .pitch { position: relative; flex: 1; min-height: 360px; border-radius: 14px; overflow: hidden;
+      background: repeating-linear-gradient(90deg, #0e2a21 0 72px, #10301f 72px 144px);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 0 120px rgba(0, 0, 0, .55); }
+    .pitch .mark { position: absolute; border: 1.5px solid rgba(255, 255, 255, .2); }
+    .pitch .box-out { inset: 20px; border-radius: 4px; }
+    .pitch .halfway { left: 50%; top: 20px; bottom: 20px; border: 0; border-left: 1.5px solid rgba(255, 255, 255, .2); }
+    .pitch .circle { left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; }
+    .pitch .pen { top: 26%; bottom: 26%; width: 13%; }
+    .pitch .pen.left { left: 20px; border-left: 0; }
+    .pitch .pen.right { right: 20px; border-right: 0; }
+    .pitch .attack-tint { position: absolute; right: 0; top: 0; bottom: 0; width: 34%;
+      background: linear-gradient(90deg, transparent, rgba(245, 184, 61, .06)); }
+    .pitch .attack { position: absolute; right: 32px; top: 30px; color: rgba(255, 255, 255, .45); }
 
-    /* the instructions */
-    .my-tactics { overflow: auto; }
-    .segments { display: flex; gap: 3px; margin: 4px 0 12px; }
-    .segments.mentality { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .segments.mentality button { height: 32px; padding: 0 2px; font: 800 11px 'Barlow', sans-serif; font-style: normal; }
-    .segments button { flex: 1; padding: 6px 2px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel-2);
-      color: var(--muted); font: 600 11px 'Barlow', sans-serif; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .segments button:hover { color: var(--text); }
-    .segments button.on { background: var(--accent); border-color: transparent; color: var(--accent-ink); font-weight: 700; }
-    .segments.ghost { margin: 3px 0 11px; }
-    .segments.ghost button { padding: 4px 2px; font-size: 10.5px; }
+    .spot { position: absolute; transform: translate(-50%, -50%); width: 130px; display: flex; flex-direction: column;
+      align-items: center; transition: left .25s ease, top .25s ease; }
+    .spot .disc { width: 54px; height: 54px; border-radius: 50%; padding: 3px; box-sizing: border-box; border: 0;
+      cursor: pointer; box-shadow: 0 8px 18px rgba(0, 0, 0, .45); }
+    .spot .disc .inner { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 35% 30%, #2a3550, #141c2e); color: var(--text); }
+    .spot .disc .n { font-size: 18px; }
+    .spot .disc .plus { font-size: 20px; color: var(--faint); }
+    .spot .disc.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .spot .name { margin-top: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 7px;
+      background: rgba(7, 10, 18, .78); white-space: nowrap; }
+    .spot .role { margin-top: 3px; font-size: 10px; font-weight: 600; letter-spacing: .08em; }
 
-    .meter { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; }
-    .meter .name { font-size: 12.5px; color: var(--muted); }
-    .meter b { font-size: 12.5px; }
-    .meter .ticks { grid-column: 1 / -1; margin-top: 3px; }
+    .legend { display: flex; gap: 18px; align-items: center; padding: 12px 6px 0; font-size: 12px; color: var(--faint); }
+    .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-    .box-note { padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-2); text-align: left;
-      color: var(--text); font: inherit; }
-    .box-note b { display: block; margin-top: 2px; font: italic 700 15px var(--heading); }
-    .box-note small { display: block; margin-top: 4px; font-size: 10.5px; color: var(--muted); line-height: 1.35; }
-    .toggle { cursor: pointer; }
-    .toggle.on { border-color: var(--accent-line); background: var(--accent-soft); }
-    .toggle.on b { color: var(--accent); }
+    .role-line { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+    .role-line b { font-weight: 600; }
 
-    .shape { display: flex; flex-direction: column; gap: 4px; }
-    .shape-bar { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 4px 9px;
-      border-radius: 5px; background: var(--panel-2); font-size: 11.5px; overflow: hidden; }
-    .shape-bar span, .shape-bar b { position: relative; z-index: 1; }
-    .shape-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent-soft); }
+    /* ------------------------------------------------------------ the squad */
+    .squad-col { overflow: hidden; }
+    .squad { flex: 1; min-height: 0; }
+    .squad-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .group { position: sticky; top: 0; z-index: 1; padding: 10px 8px 5px; background: var(--card-face);
+      font: 700 10px var(--body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .man { display: grid; grid-template-columns: 34px minmax(0, 1fr) 42px 34px; gap: 10px; align-items: center;
+      padding: 7px 8px; border: 0; border-left: 2px solid transparent; border-radius: 10px;
+      background: rgba(255, 255, 255, .025); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+    .man:hover:not(:disabled) { background: rgba(255, 255, 255, .06); }
+    .man:disabled { opacity: .5; cursor: default; }
+    .man.playing { background: rgba(61, 217, 193, .07); border-left-color: rgba(61, 217, 193, .55); }
+    .man.on { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .man.out .nm { color: var(--faint); }
+    .man .pos { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+    .man .nm { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .man .nm small { color: var(--pink); }
+    .man .fit { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+    .man .fit i { display: block; height: 100%; border-radius: 3px; }
+    .man .ovr { text-align: center; border-radius: 7px; font-size: 15px; }
+    .ovr.b80 { background: rgba(61, 217, 193, .16); color: #6fe6d3; }
+    .ovr.b70 { background: rgba(245, 184, 61, .14); color: var(--accent); }
+    .ovr.b60 { background: rgba(255, 140, 90, .14); color: #ffa27a; }
 
-    @media (max-width: 1400px) {
-      .tactics { grid-template-columns: minmax(0, 1fr) 270px; }
-      .my-tactics { grid-column: 1 / -1; }
+    .buttons { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .btn-g, .btn-p { height: 44px; border-radius: 12px; cursor: pointer; font: 600 14px var(--body-font); }
+    .btn-g { flex: 1; background: var(--fill); border: 1px solid var(--line-strong); color: var(--text); }
+    .btn-g:hover { background: rgba(255, 255, 255, .08); }
+    .btn-p { flex: 1.3; border: 0; font-weight: 700; color: var(--accent-ink);
+      background: linear-gradient(180deg, var(--accent-2), var(--accent-lip));
+      box-shadow: 0 8px 20px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .btn-p:disabled { opacity: .6; cursor: default; }
+
+    @media (max-width: 1500px) {
+      .tactics { grid-template-columns: 260px minmax(0, 1fr) 300px; }
     }
   `,
 })
 export class TacticsPage extends CareerPage {
+  protected readonly reason = reason;
   protected override readonly hints = 'A Choose · X Best XI';
   protected readonly t = signal<Tactics | null>(null);
   protected readonly slot = signal<number | null>(null);
+  protected readonly phase = signal<'ko' | 'in' | 'out'>('ko');
   protected readonly ordinal = ordinal;
-  protected readonly Math = Math;
-  protected readonly groups = GROUPS;
-  protected readonly choices = INSTRUCTION_CHOICES;
-  protected readonly short = INSTRUCTION_SHORT;
-  protected readonly meters: InstructionKey[] = ['pressing', 'width', 'line', 'tempo'];
-  protected readonly titles: Record<InstructionKey, string> = {
-    mentality: 'Mentality', pressing: 'Pressing', line: 'Defensive line', tempo: 'Tempo', width: 'Width', passing: 'Build-up',
-  };
+  protected readonly phases = PHASES;
+  private readonly dialog = inject(MatDialog);
 
-  /** Which of the three bands a level is in, for the ring round a disc and the bench pill. */
+  /** The other dugout, read from the next match, and their squad for what to watch out for. */
+  private readonly dug = signal<Dugout | null>(null);
+  private readonly them = signal<SquadRow[]>([]);
+  private readonly their = signal<{ name: string; ha: string } | null>(null);
+  private readonly cards = signal<PlayerCard[]>([]);
+
+  protected readonly dugout = this.dug.asReadonly();
+  protected readonly opponent = this.their.asReadonly();
+
   protected readonly band = (v: number) => (v >= 76 ? 'b80' : v >= 70 ? 'b70' : 'b60');
+
+  /**
+   * The whole squad down the right: the eleven in the order they stand on the pitch, then
+   * everybody else by their line. A man playing carries the place he is in, so the list and the
+   * pitch are two views of one side rather than a side and a bench.
+   */
+  protected readonly groups = computed<{ key: string; men: Man[] }[]>(() => {
+    const t = this.t();
+    if (!t) return [];
+    const playing: Man[] = t.slots
+      .filter(s => s.player)
+      .map(s => ({ ...s.player!, position: s.position, at: s.index }));
+    const rest: Man[] = [...t.bench].map(p => ({ ...p, at: null }));
+    const lines = ['Goalkeepers', 'Defenders', 'Midfielders', 'Forwards'];
+    const out: { key: string; men: Man[] }[] = [{ key: `On the pitch · ${playing.length} of 11`, men: playing }];
+    for (const line of lines) {
+      const men = rest.filter(p => p.line === line);
+      if (men.length) out.push({ key: line, men });
+    }
+    const other = rest.filter(p => !lines.includes(p.line));
+    if (other.length) out.push({ key: 'The rest', men: other });
+    return out;
+  });
+
+  protected fitColour(fitness: number): string {
+    return fitness >= 85 ? '#3DD9C1' : fitness >= 70 ? '#F5B83D' : '#FF8C97';
+  }
   protected readonly complete = computed(() => this.t()?.slots.every(s => s.player) ?? false);
   protected readonly available = computed(() => this.t()?.bench.filter(p => !p.unavailable).length ?? 0);
 
-  protected inLine(line: string): SquadRow[] {
-    return this.t()?.bench.filter(p => p.line === line) ?? [];
+  // ------------------------------------------------------------ the formation
+
+  /** The dots the little formation pictures are drawn from: the shape's own places. */
+  protected shapeDots(name: string): { x: number; y: number }[] {
+    const t = this.t();
+    if (name === t?.formation) return t.slots.map(s => ({ x: 4 + (s.x / 100) * 48, y: 66 - (s.y / 100) * 62 }));
+    // a shape we are not playing: read its rows from its name, which is what a name is for
+    const rows = name.split('-').map(Number).filter(n => n > 0);
+    const dots: { x: number; y: number }[] = [{ x: 28, y: 63 }];
+    rows.forEach((count, row) => {
+      const y = 54 - (row * 44) / Math.max(1, rows.length);
+      for (let i = 0; i < count; i++) dots.push({ x: 8 + ((i + 0.5) * 40) / count, y });
+    });
+    return dots;
   }
+
+  protected readonly note = computed(() => {
+    const t = this.t();
+    if (!t) return '';
+    const back = t.slots.filter(s => ['CB', 'LB', 'RB'].includes(s.position)).length;
+    const up = t.slots.filter(s => ['CF', 'SS', 'LWF', 'RWF'].includes(s.position)).length;
+    const shape = `${back} at the back, ${up} ahead of the midfield`;
+    const miss = t.slots.filter(s => !s.player).length;
+    return miss
+      ? `${shape}. ${miss} place${miss === 1 ? '' : 's'} still empty — the engine fills them with whoever is left.`
+      : `${shape}. Strength ${t.strength}, ${ordinal(t.strengthRank)} of ${t.clubs} in the league.`;
+  });
+
+  protected readonly ratings = computed(() => {
+    const t = this.t();
+    if (!t) return [];
+    const colours: Record<string, string> = { Attack: '#FF6B7A', Midfield: '#3DD9C1', Defence: '#5AA9FF' };
+    const rows = t.shape.map(s => ({ key: s.label, value: Math.round(s.value), pct: Math.min(100, s.value), colour: colours[s.label] ?? '#8B7CFF' }));
+    const fit = t.slots.filter(s => s.player).map(s => s.player!.fitness);
+    const avg = fit.length ? Math.round(fit.reduce((a, b) => a + b, 0) / fit.length) : 0;
+    return [...rows, { key: 'Fitness', value: avg, pct: avg, colour: '#F5B83D' }];
+  });
+
+  // ------------------------------------------------------------- the scouting
+
+  /** What to watch for in their side: their best player, their top scorer, and their shape. */
+  protected readonly threats = computed(() => {
+    const them = this.them();
+    if (!them.length) return [];
+    const best = [...them].sort((a, b) => b.level - a.level)[0];
+    const scorer = [...them].sort((a, b) => b.goals - a.goals)[0];
+    const quick = [...them].sort((a, b) => b.form - a.form)[0];
+    const out: { title: string; sub: string; colour: string }[] = [];
+    if (best) out.push({ title: `${best.name} is their best`, sub: `${best.position} · level ${best.level}`, colour: '#FF6B7A' });
+    if (scorer && scorer.goals > 0 && scorer.id !== best?.id) {
+      out.push({ title: `${scorer.name} has ${scorer.goals} goals`, sub: `in ${scorer.apps} games this season`, colour: '#F5B83D' });
+    }
+    if (quick && quick.form > 6.5 && quick.id !== best?.id && quick.id !== scorer?.id) {
+      out.push({ title: `${quick.name} is in form`, sub: `rating ${quick.form.toFixed(1)} over his last five`, colour: '#3DD9C1' });
+    }
+    return out.slice(0, 3);
+  });
+
+  // ---------------------------------------------------------------- the pitch
+
+  /**
+   * Where the eleven stand in the phase you are looking at. A side in possession pushes up and
+   * narrows; out of possession it drops and spreads — the same shape, seen at the two moments
+   * the instructions are really about.
+   */
+  protected readonly placed = computed(() => {
+    const t = this.t();
+    if (!t) return [];
+    const phase = this.phase();
+    const push = phase === 'in' ? 1 : phase === 'out' ? -1 : 0;
+    const line = (t.instructions.line - 1) * 4;
+    return t.slots.map(s => {
+      const keeper = s.position === 'GK';
+      const shift = keeper ? push * 2 : push * 9 + (push === 0 ? 0 : line);
+      const squeeze = keeper ? 0 : (50 - s.x) * (phase === 'in' ? 0.12 : phase === 'out' ? -0.06 : 0);
+      return {
+        index: s.index, position: s.position, player: s.player, levelThere: s.levelThere,
+        x: Math.max(4, Math.min(96, s.y + shift)),
+        y: Math.max(6, Math.min(94, 100 - s.x + squeeze)),
+      };
+    });
+  });
+
+  protected ringFor(s: { player: SquadRow | null }): string {
+    if (!s.player) return 'rgba(255,255,255,.12)';
+    const fit = s.player.fitness;
+    const colour = fit >= 85 ? '#3DD9C1' : fit >= 70 ? '#F5B83D' : '#FF8C97';
+    return `conic-gradient(${colour} 0 ${fit}%, rgba(255,255,255,.12) ${fit}% 100%)`;
+  }
+
+  protected roleColour(s: { player: SquadRow | null }): string {
+    if (!s.player) return 'var(--faint)';
+    return s.player.level >= 76 ? '#3DD9C1' : s.player.level >= 70 ? '#F5B83D' : '#FF8C97';
+  }
+
+  protected lineColour(line: string): string {
+    return { Goalkeepers: '#F5B83D', Defenders: '#8CC4FF', Midfielders: '#6FE6D3', Forwards: '#FF8C97' }[line] ?? '#8A94A8';
+  }
+
+  /** Who takes what, picked by the ability the job asks for rather than by a list you keep. */
+  protected readonly setPieces = computed(() => {
+    const cards = this.cards();
+    if (!cards.length) return [];
+    const best = (ability: string) => {
+      const ranked = cards
+        .map(c => ({ name: c.name, value: c.abilities.find(a => a.label === ability)?.value ?? 0 }))
+        .sort((a, b) => b.value - a.value);
+      return ranked[0]?.value ? ranked[0].name : '—';
+    };
+    const captain = [...cards].sort((a, b) => b.level - a.level || b.age - a.age)[0];
+    return [
+      { key: 'Captain', who: captain ? captain.name : '—' },
+      ...SET_PIECES.map(([key, ability]) => ({ key, who: best(ability) })),
+    ];
+  });
+
+  // ------------------------------------------------------------------- doing
 
   protected surname(name: string): string {
     return name.split(' ').pop() ?? name;
-  }
-
-  protected initials(name: string): string {
-    const words = name.split(' ').filter(w => w.length > 1);
-    return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)).toUpperCase();
   }
 
   protected async set(key: InstructionKey, value: number) {
@@ -311,7 +467,34 @@ export class TacticsPage extends CareerPage {
   }
 
   protected async load() {
-    this.t.set(await this.api.tactics());
+    const t = await this.api.tactics();
+    this.t.set(t);
+    void this.loadScout();
+    void this.loadCards();
+  }
+
+  /** The XI's own cards, for the set-piece takers; quietly, because the pitch is the screen. */
+  private async loadCards() {
+    const ids = (this.t()?.slots ?? []).map(s => s.player?.id).filter((id): id is number => id != null);
+    const cards = await Promise.all(ids.map(id => this.api.player(id).catch(() => null)));
+    this.cards.set(cards.filter((c): c is PlayerCard => c != null));
+  }
+
+  private async loadScout() {
+    try {
+      const h = await this.api.home();
+      const n = h.next;
+      if (!n) { this.their.set(null); this.dug.set(null); this.them.set([]); return; }
+      const mineHome = n.homeId === h.career.clubId;
+      const oppId = mineHome ? n.awayId : n.homeId;
+      this.their.set({ name: mineHome ? n.away : n.home, ha: mineHome ? 'H' : 'A' });
+      const [match, squad] = await Promise.all([
+        this.api.match(n.id).catch(() => null),
+        this.api.squad(oppId).catch(() => []),
+      ]);
+      this.dug.set((mineHome ? match?.awayManager : match?.homeManager) ?? null);
+      this.them.set(squad);
+    } catch { /* the scout is a luxury: the pitch works without it */ }
   }
 
   private ids(): (number | null)[] {
@@ -321,6 +504,7 @@ export class TacticsPage extends CareerPage {
   private async save(formation: string, players: (number | null)[]) {
     await this.notify.guard(async () => this.t.set(await this.api.setTactics(formation, players)));
     this.slot.set(null);
+    void this.loadCards();
   }
 
   protected async formation(f: string) {
@@ -330,6 +514,7 @@ export class TacticsPage extends CareerPage {
   protected async auto() {
     await this.notify.guard(async () => this.t.set(await this.api.autoPick(this.t()?.formation)));
     this.slot.set(null);
+    void this.loadCards();
   }
 
   protected override primary() {
@@ -348,11 +533,31 @@ export class TacticsPage extends CareerPage {
     await this.save(this.t()!.formation, ids);
   }
 
-  protected async pickPlayer(p: SquadRow) {
+  /**
+   * A man on the list: one already playing is the place he stands in, so choosing him and then a
+   * place swaps the two; one who is not playing goes into the place you have chosen.
+   */
+  protected async choose(p: Man) {
+    if (p.at !== null) {
+      await this.pickSlot(p.at);
+      return;
+    }
     const chosen = this.slot();
-    if (chosen === null) return;
+    if (chosen === null) {
+      this.notify.info('Choose a place on the pitch first');
+      return;
+    }
     const ids = this.ids();
     ids[chosen] = p.id;
     await this.save(this.t()!.formation, ids);
+  }
+
+  /** The shape and the instructions, in a room of their own. */
+  protected plan() {
+    const t = this.t();
+    if (!t) return;
+    const ref = openCareerDialog<TacticsPlanDialog, TacticsPlanData, Tactics>(
+      this.dialog, TacticsPlanDialog, { tactics: t });
+    ref.afterClosed().subscribe(() => void this.load());
   }
 }

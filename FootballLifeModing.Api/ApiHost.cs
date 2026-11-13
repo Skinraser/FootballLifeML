@@ -106,9 +106,11 @@ public static class ApiHost
         {
             CareerEndpoints.MapCareer(api);
             WorldCalendarEndpoints.MapWorldCalendar(api);
-            BadgeEndpoints.MapBadges(api);
             GameLinkEndpoints.MapGameLink(api);
         }
+        // both apps: the career draws the crests, and the database is where they are put right —
+        // it is the app that knows a club by name and id, which is what a missing crest needs
+        BadgeEndpoints.MapBadges(api);
         MapPad(api);
 
         // Angular's routes (/players, /squad, …) all load index.html

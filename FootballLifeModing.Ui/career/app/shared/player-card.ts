@@ -1,11 +1,12 @@
 import { Component, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { Notify } from '@ui/core/notify';
 import { ratingClass } from '@ui/shared/data-list';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
-import { money, status } from '../core/format';
+import { money, status, reason } from '../core/format';
 import { PlayerCard } from '../core/models';
 import { confirm, firstValue, openCareerDialog } from './dialogs';
 import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
@@ -20,15 +21,26 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
   template: `
     @if (card(); as p) {
       <div class="head">
-        <span class="rating big" [class]="rating(p.level)">{{ p.level }}</span>
+        <!-- your guess, never the truth: the record carries his real level because the engine
+             reads it, and a badge that drew it would hand you the one thing scouting hides -->
+        <span class="rating big" [class]="rating(p.reckon || p.level)">{{ p.reckon || p.level }}</span>
         <div>
           <h2 class="title">{{ p.name }}</h2>
           <div class="muted">{{ p.position }} · {{ p.age }} years · {{ p.nation ?? 'No nationality' }} · {{ p.height }} cm · {{ p.foot }} foot</div>
           <div class="muted">{{ p.retired ? 'Retired' : p.club ?? 'Free agent' }}</div>
         </div>
       </div>
-      @if (p.unavailable) { <p class="note out">{{ p.unavailable }}</p> }
+      @if (p.unavailable) { <p class="note out">{{ reason(p.unavailable) }}</p> }
+      <!-- what you know of him, which is the first thing to say about a man you have never
+           watched: everything under it is read through this (docs/scouting.md) -->
+      @if (p.known < 92) {
+        <p class="note guess">
+          <b>{{ p.levelRead }}</b> is a guess — he is {{ p.word }}. Send a scout from
+          <b>Scouting</b> and it narrows.
+        </p>
+      }
       <div class="tiles">
+        <div class="tile"><span>Level</span><b>{{ p.levelRead || p.reckon || p.level }}</b></div>
         <div class="tile"><span>Value</span><b>{{ money(p.value) }}</b></div>
         <div class="tile"><span>Wage / week</span><b>{{ money(p.wage) }}</b></div>
         <div class="tile"><span>Apps · rating</span><b>{{ p.apps }} · {{ p.rating?.toFixed(2) ?? '–' }}</b></div>
@@ -57,6 +69,7 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
           @if (!p.yours) {
             <button matButton="filled" [disabled]="!!p.unavailable" (click)="talk('sign')">Make an offer</button>
             <button matButton="tonal" (click)="shortlist(!p.shortlisted)">{{ p.shortlisted ? 'Unshortlist' : 'Shortlist' }}</button>
+            @if (p.known < 92) { <button matButton (click)="scout(p.id)">Scout him</button> }
             @if (p.clubId) { <button matButton (click)="talk('loan-in')">Loan him</button> }
           } @else {
             @if (p.terms) { <button matButton="filled" (click)="talk('renew')">Extend contract</button> }
@@ -102,6 +115,14 @@ import { NegotiationDialog, TalkData, TalkKind } from './negotiation-dialog';
   `,
 })
 export class PlayerCardView {
+  protected readonly reason = reason;
+  private readonly router = inject(Router);
+
+  /** Takes you to the scouting screen with him already picked, which is where you send somebody. */
+  protected scout(playerId: number) {
+    void this.router.navigate(['/scouting'], { queryParams: { player: playerId } });
+  }
+
   private readonly api = inject(CareerApi);
   private readonly notify = inject(Notify);
   private readonly dialog = inject(MatDialog);

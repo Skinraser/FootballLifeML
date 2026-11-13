@@ -14,10 +14,42 @@ namespace FootballLifeModing.Engine.Sim;
 /// </summary>
 public static class ClubFinance
 {
-    /// <summary>A season's gate, as a share of what the squad is worth, before the league's level.</summary>
-    public const double GateOfValue = 0.06;
-    /// <summary>Sponsors, merchandise and whoever owns the club, as a share of what the squad is worth.</summary>
-    public const double CommercialOfValue = 0.22;
+    /// <summary>
+    /// What a squad of this worth draws over a season at the turnstile and from its sponsors,
+    /// before a penny of broadcasting.
+    ///
+    /// It is deliberately NOT a share of what the squad is worth. Measured against the real thing,
+    /// a club's commercial size grows a good deal more slowly than its players do: a Premier
+    /// League squad is worth three hundred times a National League one and takes about a hundred
+    /// times as much at the gate and from its sponsors. A flat share got the top roughly right and
+    /// then had the bottom of the pyramid earning a few thousand euros a season against a wage
+    /// bill of a million — which is why those clubs bled however the season went (docs/economy.md).
+    ///
+    /// Fitted against the published turnover of a club in eleven real divisions, from the Premier
+    /// League to the English fifth tier and the Moldovan first.
+    ///
+    /// Above a squad of <see cref="GlobalFrom"/> the curve steepens again. That is where a club
+    /// stops selling to its own town and starts selling to the world: Real Madrid, Bayern and
+    /// Liverpool take three to five times what Everton or Mainz do at the gate and from their
+    /// sponsors, against squads worth three or four times as much, while television pays the
+    /// whole league much the same. Without it a giant's turnover came out at a third of the real
+    /// one and its wage bill at its whole income, while a mid-table Premier League side kept two
+    /// thirds of what it earned (docs/economy.md, the 2026-11-10 income refit).
+    /// </summary>
+    public static double Trading(long squadValue) =>
+        TradingScale * Math.Pow(Math.Max(1.0, squadValue), TradingExponent)
+        * Math.Pow(Math.Max(1.0, squadValue / GlobalFrom), GlobalExponent);
+
+    public const double TradingScale = 18.5, TradingExponent = 0.77;
+
+    /// <summary>The squad's worth above which a club trades on a name known outside its country.</summary>
+    public const double GlobalFrom = 2.5e8;
+
+    /// <summary>How much faster than the curve below it a global name's takings rise.</summary>
+    public const double GlobalExponent = 0.6;
+
+    /// <summary>How much of that a club takes at the turnstile, and how much from its sponsors.</summary>
+    public const double GateOfTrading = 6.0 / 28.0, CommercialOfTrading = 22.0 / 28.0;
     /// <summary>What it costs to turn up: the travelling, the matchday staff, as a share of the wage bill.</summary>
     public const double RunningOfWages = 0.35;
 
@@ -63,15 +95,17 @@ public static class ClubFinance
     /// which is how the money really falls (docs/economy.md).
     /// </summary>
     public const double ContinentalShare = 0.025;
-    /// <summary>What a league pays out in prize money, as a share of its clubs' television money.</summary>
-    public const double PrizeOfTv = 0.35;
+    /// <summary>
+    /// What a league pays out in prize money, as a share of its clubs' television money. A real
+    /// league's merit money comes out of its broadcasting pool rather than on top of it, so this
+    /// is the spread between top and bottom, not a second deal: at 35% it handed a mid-table
+    /// Premier League club ninety million a season beyond its television money.
+    /// </summary>
+    public const double PrizeOfTv = 0.20;
 
-    // Broadcasting against the country's pull. Both numbers were fitted to squad values that
-    // were wrong down the pyramid; with the values recalibrated the pulls spread much further
-    // apart, and an exponent of 1.45 turned a five-fold difference in squad value into a
-    // ten-fold difference in television money. The Eredivisie came out on a twelfth of the
-    // Bundesliga's deal (docs/economy.md).
-    const double TvScale = 0.0895, TvExponent = 1.163;
+    // Broadcasting against the country's pull, refitted beside the new squad values and the new
+    // trading curve above, against the published turnover of a club in eleven real divisions.
+    const double TvScale = 0.125, TvExponent = 1.15;
 
     /// <summary>A season's income, by where it comes from.</summary>
     public sealed record Income(long Gate, long Tv, long Commercial)
@@ -93,11 +127,11 @@ public static class ClubFinance
             // the gate is not divided by the level: what a club takes at the turnstile is already
             // carried by what its squad is worth, and dividing by the level as well counted the
             // drop down a pyramid twice over
-            Economy.Round(squadValue * GateOfValue),
+            Economy.Round(Trading(squadValue) * GateOfTrading),
             // broadcasting falls away fast down a pyramid, because it really does: a country's
             // second division earns a fraction of its first, and its fourth next to nothing
             Economy.Round(TvScale * Math.Pow(pull, TvExponent) * 1e6 / Math.Pow(tier, 3)),
-            Economy.Round(squadValue * CommercialOfValue));
+            Economy.Round(Trading(squadValue) * CommercialOfTrading));
     }
 
     /// <summary>What the ground holds, from what the squad is worth.</summary>
@@ -130,10 +164,16 @@ public static class ClubFinance
     public static long WageBudget(long wageBill, long income) =>
         Math.Max(Economy.Round(wageBill * WageFloor), Economy.Round(income * WageShare / 52.0));
 
-    /// <summary>What a club may spend in fees next season.</summary>
-    public static long TransferBudget(long squadValue, long income, long balance) =>
-        Math.Max(Economy.Round(squadValue * TransferFloor),
+    /// <summary>
+    /// What a club may spend in fees next season. A club in debt pays the debt first: what it
+    /// owes comes off the budget, so one deep in the red has nothing to spend until it sells.
+    /// </summary>
+    public static long TransferBudget(long squadValue, long income, long balance)
+    {
+        var budget = Math.Max(Economy.Round(squadValue * TransferFloor),
             Economy.Round(income * TransferShare + Math.Min(Math.Max(0, balance) * BalanceShare, income * 0.5)));
+        return Math.Max(0, budget - Math.Max(0, -balance));
+    }
 
     /// <summary>
     /// A club's prize money for where it finished: merit money out of the league's own television

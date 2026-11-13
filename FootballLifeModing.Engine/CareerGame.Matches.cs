@@ -33,16 +33,42 @@ public sealed partial class CareerGame
         return squads.Where(s => s.Value.Count > 0).ToDictionary();
     }
 
+    /// <summary>
+    /// A club's senior squad: the men who play for it. Its academy is a squad of its own and is
+    /// asked for by name (<see cref="Academy"/>), because almost nothing in the career wants the
+    /// two together — a boy in the youth team is not picked, not sold, not paid a first-team wage
+    /// and not counted when the club asks itself whether it is short of players.
+    /// </summary>
     internal List<SquadPlayer> Squad(long clubId, DateOnly at) => Players("p.club_id = @clubId", new { clubId }, at);
 
-    List<SquadPlayer> Players(string where, object args, DateOnly at)
+    /// <summary>Every club of a league with its academy, for the things that happen to boys too.</summary>
+    internal Dictionary<long, List<SquadPlayer>> Academies(long competitionId, DateOnly at)
+    {
+        var squads = new Dictionary<long, List<SquadPlayer>>();
+        foreach (var p in Players("c.competition_id = @competitionId", new { competitionId }, at, youth: true))
+            (squads.TryGetValue(p.ClubId, out var list) ? list : squads[p.ClubId] = []).Add(p);
+        return squads;
+    }
+
+    /// <summary>The boys at a club who have not been brought through yet (docs/youth-and-potential.md).</summary>
+    internal List<SquadPlayer> Academy(long clubId, DateOnly at) =>
+        Players("p.club_id = @clubId", new { clubId }, at, youth: true);
+
+    /// <param name="youth">
+    /// Which of the club's two squads to read. Every caller but the academy wants the senior one,
+    /// so that is the default: the academy has to be asked for, and a query that forgets it reads
+    /// the first team rather than quietly reading both.
+    /// </param>
+    List<SquadPlayer> Players(string where, object args, DateOnly at, bool youth = false)
     {
         var today = Iso(at);
         using var r = _conn.ExecuteReader($"""
             SELECT p.id, p.name, p.club_id, p.registered_position, p.level, p.birth_date, p.finishing,
                    p.injury_resistance, p.aggression, p.stamina, coalesce(s.fitness, 100), coalesce(s.form, 6.5),
-                   s.injured_until, coalesce(s.banned, 0), coalesce(s.morale, {Sim.Morale.Settled}), {PositionColumns}, {AbilityColumns}
-            FROM player p JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id WHERE {where}
+                   s.injured_until, coalesce(s.banned, 0), coalesce(s.morale, {Sim.Morale.Settled}), {PositionColumns}, {AbilityColumns},
+                   s.injury
+            FROM player p JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id
+            WHERE p.youth = {(youth ? 1 : 0)} AND ({where})
             """, args);
         var list = new List<SquadPlayer>();
         while (r.Read())
@@ -50,21 +76,30 @@ public sealed partial class CareerGame
             var ratings = new int[Schemas.Positions.Length];
             for (var i = 0; i < ratings.Length; i++) ratings[i] = r.GetInt32(15 + i);
             var injured = !r.IsDBNull(12) && string.CompareOrdinal(r.GetString(12), today) > 0;
+            var banned = r.GetInt64(13);
             var abilities = new int[Schemas.Abilities.Length];
             var first = 15 + ratings.Length;
             for (var i = 0; i < abilities.Length; i++) abilities[i] = r.IsDBNull(first + i) ? 0 : r.GetInt32(first + i);
             list.Add(new SquadPlayer(r.GetInt64(0), r.GetString(1), r.GetInt64(2), r.GetInt32(3), r.GetInt32(4),
                 PlayerItem.AgeAt(r.GetString(5), at), r.GetInt32(6), ratings, r.GetInt32(7), r.GetInt32(8), r.GetInt32(9),
-                r.GetDouble(10), r.GetDouble(11), !injured && r.GetInt64(13) == 0,
+                r.GetDouble(10), r.GetDouble(11), !injured && banned == 0,
                 // a player with no abilities recorded plays as a typical one of his position and level
-                abilities.All(a => a >= 40) ? PlayerAbilities.From(abilities) : null, r.GetDouble(14)));
+                abilities.All(a => a >= 40) ? PlayerAbilities.From(abilities) : null, r.GetDouble(14),
+                // and why he cannot play, when he cannot, in the same words the squad screen uses
+                injured ? $"{(r.IsDBNull(first + abilities.Length) ? "Injured" : r.GetString(first + abilities.Length))}, out until {r.GetString(12)}"
+                : banned > 0 ? $"Banned for {(banned == 1 ? "1 match" : $"{banned} matches")}"
+                : null));
         }
         return list;
     }
 
-    /// <summary>An AI club's XI: its best fit players in a formation that depends on the club (so the league isn't all 4-3-3).</summary>
-    static Lineup BestXi(long clubId, IReadOnlyList<SquadPlayer> squad) =>
-        Selection.BestEleven(Formations.All[(int)(clubId % 3)], squad.Where(p => p.Available).ToList());
+    /// <summary>
+    /// An AI club's XI: its best fit players in the shape its manager plays (CareerGame.Managers).
+    /// It used to be the club's id modulo three, which gave every league the same three formations
+    /// in the same order and no reason behind any of them.
+    /// </summary>
+    Lineup BestXi(long clubId, IReadOnlyList<SquadPlayer> squad) =>
+        Selection.BestEleven(Formations.ByName(StyleOf(clubId).Formation), squad.Where(p => p.Available).ToList());
 
     /// <summary>
     /// The club's XI for a match: yours as you picked it (with anybody injured or banned replaced
@@ -87,7 +122,7 @@ public sealed partial class CareerGame
         var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
         // a keeper on the bench, then the best of the rest
         var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
-        return new Side(xi, bench, clubId == MyClub(Require()) ? MyPlan() : TeamPlan.Ai(clubId));
+        return new Side(xi, bench, clubId == MyClub(Require()) ? MyPlan() : StyleOf(clubId).Plan);
     }
 
     List<long?> SavedLineup()
@@ -98,9 +133,21 @@ public sealed partial class CareerGame
         return rows.Count == 0 ? [] : list;
     }
 
-    /// <summary>1 = the strongest XI in the league.</summary>
-    static Dictionary<long, int> StrengthRanks(Dictionary<long, List<SquadPlayer>> squads) =>
-        squads.Select(s => (Club: s.Key, Strength: BestXi(s.Key, s.Value).Strength))
+    /// <summary>
+    /// What a squad is worth as a side, whoever manages it: its best XI in whichever shape suits
+    /// it best. The board judges the squad rather than the man in the other dugout, and the men
+    /// in the other dugouts are only decided once a career has its seed, so ranking on their
+    /// shapes made the club chooser promise one target and the board set another.
+    /// </summary>
+    static double SquadStrength(IReadOnlyList<SquadPlayer> squad)
+    {
+        var available = squad.Where(p => p.Available).ToList();
+        return Formations.All.Max(f => Selection.BestEleven(f, available).Strength);
+    }
+
+    /// <summary>1 = the strongest squad in the league (<see cref="SquadStrength"/>).</summary>
+    Dictionary<long, int> StrengthRanks(Dictionary<long, List<SquadPlayer>> squads) =>
+        squads.Select(s => (Club: s.Key, Strength: SquadStrength(s.Value)))
             .OrderByDescending(x => x.Strength).Select((x, i) => (x.Club, Rank: i + 1)).ToDictionary(x => x.Club, x => x.Rank);
 
     Random RngFor(long fixtureId) => Seeded.Rng(Require().Seed, 1, fixtureId);
@@ -169,8 +216,10 @@ public sealed partial class CareerGame
         _conn.Execute("""
             INSERT INTO player_match (fixture_id, player_id, club_id, position, started, minute_on, minute_off, goals, assists, yellow, red, injured, rating)
             VALUES (@fixtureId, @PlayerId, @club, @Position, @Started, @MinuteOn, @MinuteOff, @Goals, @Assists, @Yellow, @Red, @injured, @Rating)
-            """, matches.SelectMany(m => m.Result.Players.Select(p => new { fixtureId = m.FixtureId, p.PlayerId, club = p.Home ? m.Home : m.Away, p.Position,
-                p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red, injured = p.InjuryDays > 0, p.Rating })), tx);
+            """, matches.SelectMany(m => m.Result.Players
+                .Where(p => Worth((p.Home ? m.Home : m.Away), p))
+                .Select(p => new { fixtureId = m.FixtureId, p.PlayerId, club = p.Home ? m.Home : m.Away, p.Position,
+                    p.Started, p.MinuteOn, p.MinuteOff, p.Goals, p.Assists, p.Yellow, p.Red, injured = p.InjuryDays > 0, p.Rating })), tx);
         _conn.Execute("INSERT INTO match_event (fixture_id, minute, kind, club_id, player_id, other_id) VALUES (@fixtureId, @Minute, @Kind, @club, @PlayerId, @OtherId)",
             matches.SelectMany(m => m.Result.Events.Select(e => new { fixtureId = m.FixtureId, e.Minute, e.Kind, club = e.Home ? m.Home : m.Away, e.PlayerId, e.OtherId })), tx);
 
@@ -217,6 +266,8 @@ public sealed partial class CareerGame
         _conn.Execute("UPDATE player_state SET banned = banned + 1, yellows = yellows - @limit WHERE player_id = @id AND yellows >= @limit",
             changes.Where(x => x.yellow > 0), tx);
         PayMatchday(matches, tx);
+        // and the rest of what the engine counted, for your own club alone (docs/match-detail.md)
+        KeepMatchDetail(matches.Select(m => (m.FixtureId, m.Home, m.Away, m.Result)), tx);
         _conn.Execute("""
             INSERT INTO match_stats (fixture_id, home_possession, home_shots, away_shots, home_on_target, away_on_target,
                                      home_corners, away_corners, home_fouls, away_fouls, home_xg, away_xg)
@@ -341,12 +392,16 @@ public sealed partial class CareerGame
         // and what the result did to the dressing room: more to the men who were on the pitch
         // than to the ones who watched it (docs/dressing-room.md)
         MoraleAfterMatch(c.ClubId, c.Date, points, mine.Select(p => p.PlayerId).ToHashSet());
+        // and what it did to the people who paid to watch it (docs/fans.md)
+        FansAfterMatch(c.ClubId, home == c.ClubId ? away : home, points, atHome: home == c.ClubId);
         var best = mine.OrderByDescending(p => p.Rating).FirstOrDefault();
         var names = squads.GetValueOrDefault(c.ClubId)?.ToDictionary(p => p.Id, p => p.Name) ?? [];
         Send(c.Date, "match", $"{word}: {ClubName(home)} {hg}–{ag} {ClubName(away)}",
             $"{(points == 3 ? "A good day" : points == 1 ? "A point" : "A day to forget")} against {opponent}." +
             (best != null ? $" Your best player: {names.GetValueOrDefault(best.PlayerId, "?")} ({best.Rating:0.0})." : "") +
-            $" Board confidence is now {confidence} ({Board.Mood(confidence)}).");
+            $" Board confidence is now {confidence} ({Board.Mood(confidence)}).",
+            // you have just watched it: the result is kept for reference, not counted as news
+            read: true);
         if (confidence < Board.WarningBelow && c.BoardConfidence >= Board.WarningBelow)
             Send(c.Date, "board", "The board is losing patience", "Results have to improve, or the board will look for a new manager.",
                  importance: Importance.Alert);
@@ -515,10 +570,16 @@ public sealed partial class CareerGame
     sealed record LineRow(long PlayerId, string Name, long ClubId, long Position, long Started, long MinuteOn, long MinuteOff, long Goals,
                           long Assists, long Yellow, long Red, long Injured, double? Rating);
 
-    public MatchView Match(long fixtureId)
+    /// <summary>One fixture as the screens name it: a cup tie or a European night by its cup and round.</summary>
+    FixtureView NamedFixture(long fixtureId)
     {
-        var c = Require();
-        var f = _conn.Rows<FixtureRow>("""
+        var f = FixtureRowOf(fixtureId);
+        var yours = MyClub(Require());
+        return f.Cup == null ? f.View(yours) : CupMatch(f.View(yours), f.Cup, f.CupRound, f.Leg);
+    }
+
+    FixtureRow FixtureRowOf(long fixtureId) =>
+        _conn.Rows<FixtureRow>("""
             SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away,
                    f.home_goals AS HomeGoals, f.away_goals AS AwayGoals, f.played_by AS PlayedBy,
                    f.competition_id AS CompetitionId, comp.name AS Competition, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
@@ -527,6 +588,11 @@ public sealed partial class CareerGame
                            LEFT JOIN competition comp ON comp.id = f.competition_id
             WHERE f.id = @fixtureId
             """, new { fixtureId }).FirstOrDefault() ?? throw new KeyNotFoundException($"no fixture {fixtureId}");
+
+    public MatchView Match(long fixtureId)
+    {
+        var c = Require();
+        var f = FixtureRowOf(fixtureId);
         var named = f.Cup == null ? f.View(MyClub(c)) : CupMatch(f.View(MyClub(c)), f.Cup, f.CupRound, f.Leg);
         var goals = _conn.Rows<(long Minute, long Club, string? Scorer, string? Assist)>("""
             SELECT g.minute, g.club_id, s.name, a.name FROM fixture_goal g
@@ -556,7 +622,7 @@ public sealed partial class CareerGame
                    away_fouls AS AwayFouls, home_xg AS HomeXg, away_xg AS AwayXg
             FROM match_stats WHERE fixture_id = @fixtureId
             """, new { fixtureId }).FirstOrDefault()?.View();
-        return new MatchView(named, goals, hs, aws, lines, events, stats);
+        return new MatchView(named, goals, hs, aws, lines, events, stats, ManagerOf(f.HomeId), ManagerOf(f.AwayId));
     }
 
     /// <summary>The league table: points, goal difference, goals scored, then name.</summary>
@@ -587,7 +653,7 @@ public sealed partial class CareerGame
             SELECT f.home_club_id, h.name, f.away_club_id, a.name, f.home_goals, f.away_goals, f.phase
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
             WHERE f.season = @s AND f.competition_id = @competition
-              {(regularOnly ? "AND f.phase IS NULL" : "")} {(phase != null ? "AND f.phase = @phase" : "")}
+              {(phase != null ? "AND f.phase = @phase" : "")}
             ORDER BY f.date, f.id
             """, new { s = year, competition, phase });
         // Once the league has split, a club in a group counts what it carried in plus its group's
@@ -595,6 +661,49 @@ public sealed partial class CareerGame
         // the league below — keeps the record the regular phase left it with. The two are counted
         // a club at a time, because a regular match is one club's history and the other's table.
         var split = carry.Count > 0;
+        // the phase each club opened its season in, and the order the league's phases come in.
+        // A league that opens in groups has a name on its first matches too, so a phase cannot be
+        // read as "the second one" merely by having a name: Moldova's Liga 1 opens in Group A and
+        // Group B and goes on into a Relegation Group.
+        var opens = new Dictionary<long, string?>();
+        var order = new Dictionary<string, int>();
+        var started = new HashSet<string>();
+        foreach (var f in fixtures)
+        {
+            opens.TryAdd(f.Home, f.Phase);
+            opens.TryAdd(f.Away, f.Phase);
+            if (f.Phase is { } named)
+            {
+                if (!order.ContainsKey(named)) order[named] = order.Count + 1;
+                if (f.Hg != null) started.Add(named);
+            }
+        }
+        // the first phase alone: the table the split is made from, whether it was one table or
+        // the groups a league like Liga 1 opens in
+        if (regularOnly)
+        {
+            var opening = opens.Values.Where(p => p != null).Select(p => p!).ToHashSet();
+            fixtures = fixtures.Where(f => f.Phase == null || opening.Contains(f.Phase)).ToList();
+        }
+
+        // The table a club stands on now. A group it carried a record into is its table from the
+        // moment it was drawn; a group that starts from nothing is not a table until it kicks
+        // off, so until then the club is still read on the phase it last played. A club no group
+        // reaches — one playing its second phase in a group of the league below — keeps the
+        // record the phase it last played left it with.
+        var zero = new PhaseRecord(0, 0, 0, 0, 0, 0, 0);
+        var stands = new Dictionary<long, (string? Phase, int Ordinal, PhaseRecord Carried)>();
+        (string? Phase, int Ordinal, PhaseRecord Carried) Stands(long club)
+        {
+            if (stands.TryGetValue(club, out var had)) return had;
+            var has = carry.TryGetValue(club, out var k);
+            var on = phase != null ? (has ? k : (phase, 1, zero))
+                : has && (k.Carried.Played > 0 || started.Contains(k.Phase)) ? k
+                : (opens.GetValueOrDefault(club), opens.GetValueOrDefault(club) is { } o ? order.GetValueOrDefault(o) : 0, zero);
+            stands[club] = on;
+            return on;
+        }
+
         foreach (var f in fixtures)
         {
             rows.TryAdd(f.Home, (f.HomeName, 0, 0, 0, 0, 0, 0, []));
@@ -605,8 +714,8 @@ public sealed partial class CareerGame
             continue;
 
             // asked for one group, every match fetched is that group's; over the whole league, a
-            // club counts its group's matches if it is in a group and its first phase's if not
-            bool Counts(long club) => !split || phase != null || carry.ContainsKey(club) == (f.Phase != null);
+            // club counts the matches of the phase it stands on and no others
+            bool Counts(long club) => !split || phase != null || f.Phase == Stands(club).Phase;
         }
         // a club whose group is in another league's competition still belongs to its own table
         foreach (var club in carry.Keys.Where(k => !rows.ContainsKey(k)))
@@ -614,7 +723,7 @@ public sealed partial class CareerGame
 
         var counted = rows.Select(r =>
         {
-            var carried = carry.TryGetValue(r.Key, out var k) ? k : (Phase: (string?)null, Ordinal: 0, Carried: new PhaseRecord(0, 0, 0, 0, 0, 0, 0));
+            var carried = Stands(r.Key);
             var v = r.Value;
             return (Id: r.Key, v.Club, carried.Phase, carried.Ordinal, v.Form,
                 P: v.P + carried.Carried.Played, W: v.W + carried.Carried.Won, D: v.D + carried.Carried.Drawn,
@@ -625,8 +734,15 @@ public sealed partial class CareerGame
             .OrderBy(x => x.Ordinal == 0 ? int.MaxValue : x.Ordinal)
             .ThenByDescending(x => x.Pts).ThenByDescending(x => x.GF - x.GA).ThenByDescending(x => x.GF)
             .ThenBy(x => x.Club, StringComparer.OrdinalIgnoreCase)
+            // the group a row belongs to is the table it is read from. A league played in stages
+            // reads each group's, whether it opened in them or split into them later. A league
+            // played in tournaments has one table over all of them — nothing carries between an
+            // Apertura and a Clausura — so over the whole season its rows belong to no group:
+            // heading that table "Clausura" would name it after half of itself. Asked for one
+            // tournament, the table is that tournament's own and says so.
             .Select((x, i) => new StandingRow(i + 1, x.Id, x.Club, x.P, x.W, x.D, x.L, x.GF, x.GA, x.Pts,
-                new string(x.Form.TakeLast(5).ToArray()), x.Id == MyClub(c), x.Phase))
+                new string(x.Form.TakeLast(5).ToArray()), x.Id == MyClub(c),
+                phase == null && InTournaments(competition) ? null : x.Phase))
             .ToList();
 
         void Add(long club, int scored, int conceded)
@@ -638,6 +754,15 @@ public sealed partial class CareerGame
                 r.GF + scored, r.GA + conceded, r.Form);
         }
     }
+
+    /// <summary>
+    /// Whether a league plays its season as two tournaments over the same clubs (an Apertura and a
+    /// Clausura, Ecuador's two etapas). Their fixtures carry the tournament's name, as a group's
+    /// do, but they are halves of one table rather than tables of their own.
+    /// </summary>
+    bool InTournaments(long competitionId) =>
+        WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.League.Phases
+            is { Kind: PhaseKinds.Tournaments, Tournaments.Count: > 0 };
 
     public List<ScorerRow> Scorers(int limit = 50) =>
         Leaders(limit: 5000).Where(l => l.Goals > 0 || l.Assists > 0).OrderByDescending(l => l.Goals).ThenByDescending(l => l.Assists).Take(limit)

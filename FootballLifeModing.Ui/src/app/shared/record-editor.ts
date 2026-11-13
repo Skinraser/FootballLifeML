@@ -9,6 +9,7 @@ import { Api } from '../core/api';
 import { EntitySchema, FieldDef, RefOption, Value } from '../core/models';
 import { Notify } from '../core/notify';
 import { Schemas } from '../core/schemas';
+import { Crest } from './crest';
 
 type GroupKind = 'fields' | 'stats' | 'skills' | 'positions';
 interface Group { name: string; kind: GroupKind; fields: FieldDef[]; pitch: FieldDef[]; }
@@ -30,7 +31,7 @@ const PITCH: Record<string, [number, number]> = {
  */
 @Component({
   selector: 'app-record-editor',
-  imports: [MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, MatAutocompleteModule, MatButtonModule],
+  imports: [MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, MatAutocompleteModule, MatButtonModule, Crest],
   templateUrl: './record-editor.html',
   styleUrl: './record-editor.scss',
 })
@@ -77,6 +78,62 @@ export class RecordEditor {
     const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
     return v['registered_position'] === 0 ? Math.max(40, Math.round(mean(gk)) - 8) : Math.round(mean(out));
   });
+
+  // ---------------------------------------------------------------------- the crest, by hand
+
+  /** Which folder of data/badges this record's picture lives in, if it has one at all. */
+  protected readonly badgeKind = computed<'nations' | 'competitions' | 'clubs' | null>(() => {
+    switch (this.schema()?.name) {
+      case 'club': return 'clubs';
+      case 'nation': return 'nations';
+      case 'competition': return 'competitions';
+      default: return null;
+    }
+  });
+
+  /** Bumped after a crest changes, so the browser asks for the picture again instead of its copy. */
+  protected readonly crestVersion = signal(0);
+  protected readonly busy = signal(false);
+
+  /**
+   * Puts a picture on by hand. The fetcher finds most crests, but a few thousand clubs have no
+   * logo anywhere in the world — a Nigerian third-tier side, a reserve team — and those are
+   * exactly the ones somebody has a PNG of and nowhere to put it.
+   */
+  protected async putCrest(input: HTMLInputElement) {
+    const file = input.files?.[0];
+    const kind = this.badgeKind();
+    const id = this.recordId();
+    input.value = '';
+    if (!file || !kind || id === null) return;
+    this.busy.set(true);
+    try {
+      await this.api.uploadBadge(kind, id, file);
+      this.crestVersion.update(v => v + 1);
+      this.notify.info(`Crest saved for ${this.asText(this.values()['name'])}`);
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Takes one off again: a wrong crest is worse than none, because the initials never claim to be somebody else. */
+  protected async dropCrest() {
+    const kind = this.badgeKind();
+    const id = this.recordId();
+    if (!kind || id === null) return;
+    this.busy.set(true);
+    try {
+      const { removed } = await this.api.removeBadge(kind, id);
+      this.crestVersion.update(v => v + 1);
+      this.notify.info(removed ? 'Crest removed' : 'There was no crest to remove');
+    } catch (e) {
+      this.notify.error(e);
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   protected readonly subtitle = computed(() => {
     const s = this.schema();

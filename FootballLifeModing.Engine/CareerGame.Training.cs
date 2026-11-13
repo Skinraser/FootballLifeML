@@ -37,7 +37,10 @@ public sealed partial class CareerGame
             staff.With(StaffRole.Coach), staff.With(StaffRole.Goalkeeping), staff.With(StaffRole.Fitness),
             staff.With(StaffRole.Physio), staff.With(StaffRole.Youth), staff.Assistant,
             Math.Round(TrainingRules.Recovery(staff, intensity), 1),
-            Math.Round(TrainingRules.InjuryChance(staff, intensity) * 100, 2));
+            // the chance is each player's, and the screen says what it comes to for the whole
+            // squad: 0.85% a man was shown as the risk while a squad of sixty-five lost someone
+            // nearly every other week
+            Math.Round((1 - Math.Pow(1 - TrainingRules.InjuryChance(staff, intensity), squad.Count)) * 100));
     }
 
     /// <summary>Sets what the squad trains at and how hard.</summary>

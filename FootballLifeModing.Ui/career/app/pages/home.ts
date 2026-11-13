@@ -1,226 +1,465 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { Router, RouterLink } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
-import { day, money, ordinal, outcome, score } from '../core/format';
-import { HomeView } from '../core/models';
+import { day, money, ordinal, outcome } from '../core/format';
+import { DressingRoomView, Fixture, HomeView, MatchView, Message, OfferView, PlaceMark, SquadRow, StandingRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 
+/** What playing at home is worth, in the same points the two XIs' strengths are counted in. */
+const HomeAdvantage = 1.2;
+
+/** One thing waiting on you before the career moves on, as the canvas's desk list draws it. */
+interface Todo {
+  tag: string;
+  tone: string;
+  when: string;
+  title: string;
+  sub: string;
+  action: string;
+  to: string;
+  done: boolean;
+}
+
+/** A row of the head-to-head tape: the same number for both clubs, with a bar each way. */
+interface Tape {
+  key: string;
+  left: string;
+  right: string;
+  leftWidth: string;
+  rightWidth: string;
+}
+
 /**
- * Home: where the career stands this morning. A greeting that says who and where you are, a
- * strip of the six things that are about to matter, then the next match and the table.
+ * Home, as the design canvas draws it: the match in front of you across the top left, what is
+ * waiting on your desk beside it, and underneath the table, the season so far, the club's pulse
+ * and the run-in.
  */
 @Component({
   selector: 'fl-home',
-  imports: [MatButtonModule, RouterLink, Crest],
+  imports: [RouterLink, Crest],
   template: `
     @if (home(); as h) {
       <div class="home">
-        <!-- the greeting -->
-        <section class="hero">
-          <div class="who">
-            <h1>{{ greeting() }}, {{ manager() }}</h1>
-            <p class="where">
-              <fl-crest kind="clubs" [id]="h.career.clubId" [name]="h.career.club ?? ''" style="--crest-size: 20px" />
-              <b>{{ h.career.club }}</b> · {{ h.career.competition }} · Season {{ h.career.season }}
-              @if (h.next; as n) {
-                <span class="next-up">
-                  Next: <b>{{ n.homeId === h.career.clubId ? n.away : n.home }}</b>
-                  ({{ n.homeId === h.career.clubId ? 'home' : 'away' }}) · {{ day(n.date) }}
-                </span>
-              }
-            </p>
-            <div class="pills">
-              <span class="pill"><i>Position</i><b>{{ ordinal(h.career.position) }}</b></span>
-              @if (mine(); as row) {
-                <span class="pill"><i>Points</i><b>{{ row.points }}</b><small>/ {{ row.played }} games</small></span>
-                <span class="pill"><i>Goal diff.</i><b>{{ row.goalDifference > 0 ? '+' : '' }}{{ row.goalDifference }}</b></span>
-              }
-              <span class="pill form-pill"><i>Form</i>
-                <span class="form">
-                  @for (f of h.recent; track f.id) { <span class="res" [class]="outcome(f, h.career.clubId)">{{ outcome(f, h.career.clubId) }}</span> }
-                  @empty { <b class="none">—</b> }
-                </span>
-              </span>
-            </div>
-          </div>
-          <!-- the pitch markings behind the greeting, drawn rather than fetched -->
-          <svg class="pitch-art" viewBox="0 0 320 150" aria-hidden="true">
-            <rect x="1" y="1" width="318" height="148" rx="2" /><path d="M160 1v148" />
-            <circle cx="160" cy="75" r="30" /><rect x="1" y="35" width="52" height="80" /><rect x="267" y="35" width="52" height="80" />
+
+        <!-- ---------------------------------------------------- the next match -->
+        <section class="panel preview" aria-label="Match preview">
+          <div class="glow" aria-hidden="true"></div>
+          <svg class="pitch" viewBox="0 0 1100 300" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="30" y="20" width="1040" height="260" /><path d="M550 20v260" />
+            <circle cx="550" cy="150" r="70" /><rect x="30" y="80" width="120" height="140" /><rect x="950" y="80" width="120" height="140" />
           </svg>
-        </section>
 
-        <!-- the six things about to matter -->
-        <div class="tile-strip">
-          <div style="--rule: var(--loss)"><span>Today</span><b>{{ shortDay(h.career.date) }}</b><small>{{ h.career.season }}</small></div>
-          <div style="--rule: var(--info)"><span>Next match</span>
-            <b>{{ h.next ? whenNext(h) : 'None' }}</b>
-            <small>{{ h.next ? (h.next.homeId === h.career.clubId ? 'Home · ' + h.next.away : 'Away · ' + h.next.home) : 'Nothing left this season' }}</small>
-          </div>
-          <div style="--rule: var(--accent)"><span>Transfer window</span><b>{{ h.career.window ?? 'Closed' }}</b><small>Deals go through the app</small></div>
-          @if (h.finances; as purse) {
-            <div style="--rule: var(--good)"><span>Transfer budget</span><b>{{ money(purse.transferBudget) }}</b><small>{{ money(purse.wageBill) }} / wk in wages</small></div>
-          }
-          @if (h.board; as board) {
-            <div style="--rule: var(--purple)"><span>Board</span><b>{{ board.mood }}</b><small>Confidence {{ board.confidence }}%</small></div>
-          }
-          <div style="--rule: var(--warning)"><span>Notifications</span><b>{{ h.career.unread }}</b><small>unread</small></div>
-        </div>
-
-        <div class="two">
-          <!-- the next match -->
-          <section class="panel next-match">
-            <div class="panel-head"><h2 class="title">Next match</h2><span class="spacer"></span>
-              @if (h.next; as n) { <span class="chip">{{ n.competition ?? h.career.competition }}@if (n.round) { <span> · Round {{ n.round }}</span> }</span> }
+          @if (h.next; as n) {
+            <div class="pre-head">
+              <span class="comp"><i></i>{{ n.competition ?? h.career.competition }}@if (n.round) { <span> · Round {{ n.round }}</span> }</span>
+              <span class="muted">{{ atHome() ? 'Home' : 'Away' }} · {{ day(n.date) }}</span>
+              <span class="spacer"></span>
+              <span class="label">Kick-off in</span>
+              <span class="n hot">{{ untilNext() }}</span>
             </div>
-            @if (h.next; as n) {
-              <div class="versus">
-                <div class="side">
-                  <fl-crest kind="clubs" [id]="n.homeId" [name]="n.home" style="--crest-size: 62px" />
-                  <b>{{ n.home }}</b>
-                  <small>{{ n.homeId === h.career.clubId ? 'You' : 'Opponent' }}</small>
-                </div>
-                <div class="mid">
-                  <span class="vs">V</span>
-                  <b>{{ day(n.date) }}</b>
-                  <small>{{ n.homeId === h.career.clubId ? 'Home' : 'Away' }}</small>
-                </div>
-                <div class="side">
-                  <fl-crest kind="clubs" [id]="n.awayId" [name]="n.away" style="--crest-size: 62px" />
-                  <b>{{ n.away }}</b>
-                  <small>{{ n.awayId === h.career.clubId ? 'You' : 'Opponent' }}</small>
+
+            <div class="sides">
+              <div class="side">
+                <fl-crest kind="clubs" [id]="n.homeId" [name]="n.home" style="--crest-size: 96px" />
+                <div>
+                  <div class="club">{{ n.home }}</div>
+                  <div class="under">
+                    <span class="n">{{ ordinal(rowOf(n.homeId)?.position) }}</span>
+                    <span>{{ rowOf(n.homeId)?.points ?? 0 }} pts · home</span>
+                  </div>
                 </div>
               </div>
-              @if (n.date <= (h.career.date ?? '')) {
-                <p class="note">Match day: play it in FL26 and enter the score, or simulate it.</p>
-                <div class="actions">
-                  <button matButton="filled" routerLink="/fixtures">Go to the match</button>
-                  <button matButton="outlined" routerLink="/tactics">Set line-up</button>
-                  <button matButton="outlined" [disabled]="state.busy()" (click)="simulateMatch(n.id)">Simulate</button>
-                </div>
-              } @else {
-                <div class="actions">
-                  <button matButton="filled" (click)="state.continue()">Continue to match day</button>
-                  <button matButton="outlined" routerLink="/tactics">Set line-up</button>
-                </div>
-              }
-            } @else if (!h.career.managing) {
-              <p class="empty-state">You are between jobs. Nothing is yours to play until a club takes you on.</p>
-              <div class="actions"><button matButton="filled" routerLink="/jobs">Look for a job</button></div>
-            } @else if (h.career.seasonOver) {
-              <p class="empty-state">The season is over. You finished {{ ordinal(h.career.position) }}.</p>
-              <div class="actions"><button matButton="filled" (click)="state.continue()">Continue</button></div>
-            } @else {
-              <p class="empty-state">No more matches this season. Continue to the end of the season.</p>
-            }
 
-            @if (h.last; as l) {
-              <h3 class="section">Last result</h3>
-              <a class="last" routerLink="/match" [queryParams]="{ id: l.fixture.id }">
-                <span class="club"><fl-crest kind="clubs" [id]="l.fixture.homeId" [name]="l.fixture.home" style="--crest-size: 24px" />{{ l.fixture.home }}</span>
-                <b class="sc" [class]="outcome(l.fixture, h.career.clubId)">{{ score(l.fixture) }}</b>
-                <span class="club right">{{ l.fixture.away }}<fl-crest kind="clubs" [id]="l.fixture.awayId" [name]="l.fixture.away" style="--crest-size: 24px" /></span>
-              </a>
-              @for (g of l.goals; track $index) {
-                <div class="goal" [class.right]="g.clubId === l.fixture.awayId">{{ g.minute }}' {{ g.scorer ?? 'Own goal' }}@if (g.assist) { <span class="muted"> ({{ g.assist }})</span> }</div>
-              }
+              <div class="middle">
+                <div class="label">{{ shortDay(n.date) }}</div>
+                <div class="n kick">{{ kickTime() }}</div>
+                @if (odds(); as o) {
+                  <div class="odds">
+                    <div class="meter">
+                      <span [style.width.%]="o.home"></span><span class="draw" [style.width.%]="o.draw"></span><span class="away" [style.width.%]="o.away"></span>
+                    </div>
+                    <div class="legend">
+                      <span><b class="n">{{ o.home }}%</b> win</span>
+                      <span><b class="n draw">{{ o.draw }}%</b> draw</span>
+                      <span><b class="n away">{{ o.away }}%</b> win</span>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <div class="side away">
+                <div>
+                  <div class="club">{{ n.away }}</div>
+                  <div class="under">
+                    <span>{{ rowOf(n.awayId)?.points ?? 0 }} pts · away</span>
+                    <span class="n">{{ ordinal(rowOf(n.awayId)?.position) }}</span>
+                  </div>
+                </div>
+                <fl-crest kind="clubs" [id]="n.awayId" [name]="n.away" style="--crest-size: 96px" />
+              </div>
+            </div>
+
+            <div class="pre-foot">
+              <div class="tape">
+                <div class="tape-head">
+                  <span class="label">Head to head</span>
+                  <span class="forms">
+                    <span class="form">@for (f of formOf(n.homeId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</span>
+                    <span class="gap"></span>
+                    <span class="form">@for (f of formOf(n.awayId); track $index) { <span class="res" [class]="f">{{ f }}</span> }</span>
+                  </span>
+                </div>
+                @for (r of tape(); track r.key) {
+                  <div class="tape-row">
+                    <span class="n left">{{ r.left }}</span>
+                    <span class="bar l"><i [style.width]="r.leftWidth"></i></span>
+                    <span class="key">{{ r.key }}</span>
+                    <span class="bar r"><i [style.width]="r.rightWidth"></i></span>
+                    <span class="n right">{{ r.right }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="battle">
+                <span class="label">Key battle</span>
+                @for (p of battle(); track p.id) {
+                  <div class="man">
+                    <span class="rating" [class]="ratingClass(p.level)">{{ p.level }}</span>
+                    <div>
+                      <b>{{ p.name }}</b>
+                      <small>{{ p.position }} · {{ p.goals }} goals in {{ p.apps }}</small>
+                    </div>
+                    <span class="bar"><i [style.width.%]="p.share"></i></span>
+                  </div>
+                }
+                <div class="buttons">
+                  <a class="btn-g" routerLink="/tactics">Set line-up</a>
+                  <button class="btn-p" (click)="state.continue()" [disabled]="state.busy()">
+                    Go to match day
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          } @else {
+            <div class="pre-head"><span class="comp"><i></i>{{ h.career.competition }}</span></div>
+            <p class="empty-state">Nothing left to play this season.</p>
+          }
+        </section>
+
+        <!-- ------------------------------------------------ before you advance -->
+        <section class="panel desk" aria-label="Before you advance">
+          <div class="desk-head">
+            <div class="ring" role="img" [attr.aria-label]="doneCount() + ' of ' + todos().length + ' done'"
+                 [style.background]="ring()">
+              <span class="n">{{ doneCount() }}/{{ todos().length }}</span>
+            </div>
+            <div>
+              <span class="label hot">Before you advance</span>
+              <h2>Your desk today</h2>
+            </div>
+            <span class="chip" [class.bad]="waiting() > 0" [class.good]="waiting() === 0">
+              {{ waiting() === 0 ? 'All clear' : waiting() + ' waiting' }}</span>
+          </div>
+          <div class="todos">
+            @for (t of todos(); track t.title) {
+              <div class="todo" [class.done]="t.done">
+                <span class="icon" [style.background]="t.tone + '22'" [style.color]="t.tone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path [attr.d]="icon(t.tag)" />
+                  </svg>
+                </span>
+                <div class="what">
+                  <span class="line">
+                    <small class="tag" [style.background]="t.tone + '22'" [style.color]="t.tone">{{ t.tag }}</small>
+                    <small class="when">{{ t.when }}</small>
+                  </span>
+                  <b>{{ t.title }}</b>
+                  <small class="sub">{{ t.sub }}</small>
+                </div>
+                <a class="go" [routerLink]="t.to">{{ t.action }}</a>
+              </div>
             }
+          </div>
+        </section>
+
+        <!-- --------------------------------------------------------- the table -->
+        <div class="row2">
+          <section class="panel table-card" aria-label="League table">
+            <div class="card-head">
+              <i class="dot"></i>
+              <span class="label strong">{{ h.career.competition }}</span>
+              <span class="muted">after {{ mine()?.played ?? 0 }} matches</span>
+              <span class="spacer"></span>
+              <a routerLink="/competition">Full table ›</a>
+            </div>
+            <div class="t-head">
+              <span>#</span><span>Club</span><span class="num">P</span><span class="num">GD</span><span class="num">Pts</span><span class="num">Form</span>
+            </div>
+            <div class="t-body">
+              @for (r of nearMe(); track r.clubId) {
+                <div class="t-row" [class.yours]="r.yours" [style.--zone]="zoneOf(r.clubId)">
+                  <span class="n pos">{{ r.position }}</span>
+                  <span class="club">
+                    <fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" style="--crest-size: 16px" />
+                    <span class="name">{{ r.club }}</span>
+                  </span>
+                  <span class="n num played">{{ r.played }}</span>
+                  <span class="n num">{{ r.goalDifference > 0 ? '+' : '' }}{{ r.goalDifference }}</span>
+                  <span class="n num pts">{{ r.points }}</span>
+                  <span class="num form">@for (f of (r.form || '').slice(-5).split(''); track $index) { <i [class]="f"></i> }</span>
+                </div>
+              }
+            </div>
+            <div class="zones">
+              @for (z of zoneKeys(); track z.label) { <span><i [style.background]="z.colour"></i>{{ z.label }}</span> }
+            </div>
           </section>
 
-          <!-- the table -->
-          <section class="panel table-panel">
-            <div class="panel-head">
-              <fl-crest kind="competitions" [id]="h.career.competitionId" [name]="h.career.competition ?? ''" style="--crest-size: 20px" />
-              <h2 class="title">{{ h.career.competition }}</h2><span class="spacer"></span>
-              <a class="more" routerLink="/competition">Full table ›</a>
+          <!-- ------------------------------------------------- the season so far -->
+          <section class="panel season" aria-label="Season so far">
+            <div class="card-head">
+              <span class="label">Season · {{ played().length }} matches</span>
+              <span class="spacer"></span>
+              <span class="muted"><b class="good">{{ record().w }}W</b> · {{ record().d }}D · <b class="bad">{{ record().l }}L</b> · {{ record().gf }}:{{ record().ga }}</span>
             </div>
-            <table class="plain">
-              <thead><tr><th>#</th><th>Club</th><th class="num">P</th><th class="num">GD</th><th class="num">Pts</th></tr></thead>
-              <tbody>
-                @for (r of h.table; track r.clubId) {
-                  <tr [class.yours]="r.yours">
-                    <td class="pos">{{ r.position }}</td>
-                    <td class="club-cell"><fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" style="--crest-size: 20px" />{{ r.club }}</td>
-                    <td class="num">{{ r.played }}</td>
-                    <td class="num">{{ r.goalDifference > 0 ? '+' : '' }}{{ r.goalDifference }}</td>
-                    <td class="num pts">{{ r.points }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-            <h3 class="section">Latest messages</h3>
-            @for (m of h.messages.slice(0, 4); track m.id) {
-              <button class="message" [class.unread]="!m.read" (click)="openInbox()">
-                <i></i><b>{{ m.subject }}</b><small>{{ shortDay(m.date) }}</small>
-              </button>
-            } @empty { <p class="empty-state">Nothing new.</p> }
+            <div class="chart" role="img" [attr.aria-label]="'Goal difference in each of the ' + played().length + ' matches this season'">
+              @for (m of played(); track m.id) {
+                <div class="match">
+                  <div class="up"><span [style.height.%]="m.up"></span></div>
+                  <div class="down"><span [style.height.%]="m.down"></span></div>
+                  <div class="foot"><div class="n">{{ m.score }}</div><div class="opp">{{ m.opp }}</div></div>
+                </div>
+              }
+              @empty { <p class="empty-state">Nothing played yet.</p> }
+            </div>
+          </section>
+
+          <!-- --------------------------------------------------------- the pulse -->
+          <section class="panel pulse" aria-label="Club pulse">
+            <span class="label">Club pulse</span>
+            <div class="gauges">
+              @for (g of gauges(); track g.key) {
+                <div class="gauge">
+                  <div class="dial" role="img" [attr.aria-label]="g.key + ' ' + g.value"
+                       [style.background]="'conic-gradient(' + g.colour + ' 0 ' + g.pct + '%, rgba(255,255,255,.07) ' + g.pct + '% 100%)'">
+                    <span class="n">{{ g.value }}</span>
+                  </div>
+                  <span class="muted">{{ g.key }}</span>
+                </div>
+              }
+            </div>
+            <div class="money">
+              <span class="muted">Transfer budget</span>
+              <b class="n accent">{{ money(h.finances?.transferBudget) }}</b>
+            </div>
+            <div class="money wages">
+              <span class="muted">Wages used</span>
+              <span class="right">
+                <span class="bar"><i [style.width.%]="wagesUsed()"></i></span>
+                <b class="n">{{ wagesUsed() }}%</b>
+              </span>
+            </div>
+          </section>
+
+          <!-- -------------------------------------------------------- the run-in -->
+          <section class="panel runin" aria-label="Run-in">
+            <div class="card-head">
+              <span class="label">Run-in</span>
+              <span class="spacer"></span>
+              <span class="muted">opponent strength</span>
+            </div>
+            @for (f of runIn(); track f.id) {
+              <a class="fix" routerLink="/fixtures">
+                <span class="n when">{{ shortDate(f.date) }}</span>
+                <fl-crest kind="clubs" [id]="f.oppId" [name]="f.opp" style="--crest-size: 18px" />
+                <span class="opp">{{ f.opp }} <span class="muted">{{ f.ha }}</span></span>
+                <span class="bar"><i [style.width.%]="f.strength" [style.background]="f.colour"></i></span>
+              </a>
+            }
+            @if (runIn().length === 0) { <p class="empty-state">No matches left.</p> }
           </section>
         </div>
       </div>
     }
   `,
   styles: `
-    .home { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+    /* the canvas gives the match preview a fixed 492px and the rest what is left; the app has to
+       live with windows shorter than 1080, so the preview keeps its height and the page scrolls */
+    .home { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+      grid-template-rows: 492px minmax(300px, 1fr); gap: 18px; min-height: 100%; }
+    .spacer { flex: 1; }
+    .muted { color: var(--faint); font-size: 12px; }
+    .label.hot { color: var(--accent); }
+    .label.strong { color: var(--text); }
 
-    /* the greeting */
-    .hero { position: relative; overflow: hidden; padding: 20px 22px 18px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(100deg, var(--panel-2), var(--panel) 62%); }
-    .hero .who { position: relative; z-index: 1; }
-    .hero h1 { font: italic 700 44px/1 var(--heading); text-transform: uppercase; letter-spacing: .005em; }
-    .where { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; color: var(--muted); font-size: 13.5px; }
-    .where b { color: var(--text); }
-    .next-up { padding-left: 10px; margin-left: 3px; border-left: 1px solid var(--line-strong); }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .pill { display: flex; align-items: baseline; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px;
-      background: rgba(0, 0, 0, .2); }
-    .pill i { font: 600 9.5px 'Barlow', sans-serif; font-style: normal; text-transform: uppercase; letter-spacing: .11em; color: var(--faint); }
-    .pill b { font: italic 700 18px var(--heading); }
-    .pill small { color: var(--muted); font-size: 11.5px; }
-    .pill .none { color: var(--faint); }
-    .form-pill { align-items: center; }
-    .pitch-art { position: absolute; right: 18px; top: 50%; translate: 0 -50%; width: 330px; height: 155px; opacity: .5;
-      fill: none; stroke: var(--info); stroke-width: 1.4; stroke-opacity: .35; }
+    /* ------------------------------------------------------------- the preview */
+    .preview { display: flex; flex-direction: column; padding: 0; min-height: 0; }
+    .preview .glow { position: absolute; inset: 0;
+      background: radial-gradient(520px 300px at 18% 34%, rgba(150, 96, 64, .3), transparent 70%),
+                  radial-gradient(520px 300px at 82% 34%, rgba(30, 138, 85, .26), transparent 70%); }
+    .preview .pitch { position: absolute; left: 0; top: 0; width: 100%; height: 300px; fill: none;
+      stroke: rgba(255, 255, 255, .05); stroke-width: 1.5; }
+    .preview > :not(.glow):not(.pitch) { position: relative; }
 
-    /* the two panels */
-    .two { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .pre-head { display: flex; align-items: center; gap: 12px; padding: 18px 24px 0; }
+    .pre-head .comp { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, .06); border: 1px solid var(--line); font-size: 12px; font-weight: 600; }
+    .pre-head .comp i { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    .pre-head .n.hot { font-size: 20px; color: var(--accent); }
 
-    .versus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 18px 6px 20px;
-      border-radius: 8px; background: linear-gradient(100deg, rgba(74, 140, 255, .12), transparent 45%, rgba(240, 80, 110, .1)); }
-    .versus .side { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; min-width: 0; }
-    .versus .side b { font: italic 700 19px/1.05 var(--heading); text-transform: uppercase; letter-spacing: .02em; }
-    .versus .side small, .versus .mid small { font: 600 9.5px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .11em; color: var(--faint); }
-    .versus .mid { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 14px; }
-    .versus .vs { font: italic 700 40px/1 var(--heading); color: var(--accent); }
-    .versus .mid b { font-size: 13px; white-space: nowrap; }
+    .sides { display: grid; grid-template-columns: 1fr 260px 1fr; align-items: center; padding: 10px 30px 0; }
+    .side { display: flex; align-items: center; gap: 20px; min-width: 0; }
+    .side.away { justify-content: flex-end; text-align: right; }
+    .side .club { font: 700 40px/1 var(--heading); }
+    .side .under { display: flex; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .side.away .under { justify-content: flex-end; }
+    .side .under .n { font-size: 16px; color: var(--text); }
 
-    .last { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
-      background: var(--panel-2); color: inherit; text-decoration: none; }
-    .last:hover { background: var(--hover); }
-    .last .club { display: flex; align-items: center; gap: 8px; font-size: 13.5px; min-width: 0; }
-    .last .club.right { justify-content: flex-end; }
-    .last .sc { font: italic 700 24px var(--heading); }
-    .last .sc.W { color: var(--win); } .last .sc.L { color: var(--loss); }
-    .goal { font-size: 12.5px; color: var(--muted); padding: 2px 12px; }
-    .goal.right { text-align: right; }
+    .middle { text-align: center; }
+    .middle .kick { font-size: 52px; line-height: 1; margin-top: 6px; letter-spacing: .02em; }
+    .odds { margin-top: 14px; }
+    .odds .meter { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
+    .odds .meter span { background: var(--accent); }
+    .odds .meter .draw { background: var(--draw); }
+    .odds .meter .away { background: var(--win); }
+    .odds .legend { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--faint); }
+    .odds .legend b { font-size: 14px; color: var(--accent); }
+    .odds .legend b.draw { color: var(--muted); }
+    .odds .legend b.away { color: #7fdca9; }
 
-    .table-panel .pos { color: var(--muted); font-variant-numeric: tabular-nums; width: 26px; }
-    .table-panel .pts { font-weight: 700; }
-    .club-cell { display: flex; align-items: center; gap: 8px; }
-    .more { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
-    .more:hover { text-decoration: underline; }
+    .pre-foot { flex: 1; min-height: 0; margin: 16px 18px 18px; display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+    .tape { background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 9px; }
+    .tape-head { display: flex; justify-content: space-between; align-items: center; }
+    .tape-head .forms { display: flex; align-items: center; }
+    .tape-head .form { display: inline-flex; gap: 3px; }
+    .tape-head .gap { width: 14px; }
+    .tape-head .res { width: 22px; height: 22px; font-size: 12px; }
+    .tape-row { display: grid; grid-template-columns: 56px 1fr 128px 1fr 56px; align-items: center; gap: 10px; }
+    .tape-row .n { font-size: 17px; }
+    .tape-row .right { text-align: right; }
+    .tape-row .key { text-align: center; font-size: 12px; color: var(--faint); }
+    .tape-row .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); display: flex; overflow: hidden; }
+    .tape-row .bar.l { justify-content: flex-end; }
+    .tape-row .bar i { display: block; height: 100%; border-radius: 3px; }
+    .tape-row .bar.l i { background: linear-gradient(90deg, rgba(196, 140, 98, .4), #d9a57c); }
+    .tape-row .bar.r i { background: linear-gradient(90deg, #2bb673, rgba(43, 182, 115, .4)); }
 
-    .message { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line);
-      background: none; color: var(--muted); text-align: left; cursor: pointer; font: inherit; font-size: 13px; }
-    .message i { width: 6px; height: 6px; border-radius: 50%; background: transparent; flex: none; }
-    .message.unread { color: var(--text); }
-    .message.unread i { background: var(--loss); }
-    .message b { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .message small { white-space: nowrap; color: var(--faint); font-size: 11.5px; }
+    .battle { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .man { display: grid; grid-template-columns: 46px minmax(0, 1fr) 90px; gap: 12px; align-items: center;
+      padding: 10px 12px; border-radius: var(--radius); background: var(--inset); border: 1px solid var(--line); }
+    .man .rating { width: 46px; height: 46px; border-radius: 12px; font-size: 22px; display: grid; place-items: center; }
+    .man b { display: block; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .man small { display: block; font-size: 12px; color: var(--faint); margin-top: 3px; }
+    .man .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+    .man .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 
-    @media (max-width: 1250px) {
-      .two { grid-template-columns: minmax(0, 1fr); }
-      .pitch-art { display: none; }
+    .buttons { display: flex; gap: 8px; margin-top: auto; }
+    .btn-g, .btn-p { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px;
+      border-radius: 12px; font: 600 14px var(--body-font); cursor: pointer; text-decoration: none; }
+    .btn-g { flex: 1; background: var(--fill); border: 1px solid var(--line-strong); color: var(--text); }
+    .btn-g:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+    .btn-p { flex: 1.4; border: 0; font-weight: 700; color: var(--accent-ink);
+      background: linear-gradient(180deg, var(--accent-2), var(--accent-lip));
+      box-shadow: 0 8px 20px rgba(245, 184, 61, .25), inset 0 1px 0 rgba(255, 255, 255, .45); }
+    .btn-p svg { width: 16px; height: 16px; }
+    .btn-p:disabled { opacity: .6; cursor: default; }
+
+    /* ---------------------------------------------------------------- the desk */
+    .desk { display: flex; flex-direction: column; padding: 0; min-height: 0; }
+    .desk-head { display: flex; align-items: center; gap: 16px; padding: 20px 22px 14px; }
+    .desk-head .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .desk-head .ring .n { width: 44px; height: 44px; border-radius: 50%; background: #111827; display: grid;
+      place-items: center; font-size: 16px; }
+    .desk-head > div { flex: 1; }
+    .desk-head h2 { font-size: 26px; margin-top: 6px; }
+    .todos { flex: 1; min-height: 0; overflow-y: auto; padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .todo { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+      padding: 12px 14px; border-radius: var(--radius); background: var(--inset); border: 1px solid var(--line); }
+    .todo.done { opacity: .55; }
+    .todo.done b { text-decoration: line-through; }
+    .todo .icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; }
+    .todo .icon svg { width: 20px; height: 20px; }
+    .todo .line { display: flex; align-items: center; gap: 8px; }
+    .todo .tag { font-size: 10px; font-weight: 700; letter-spacing: .12em; padding: 2px 7px; border-radius: 5px; }
+    .todo .when { font-size: 12px; color: var(--faint); }
+    .todo b { display: block; font-weight: 600; font-size: 14px; margin-top: 5px; }
+    .todo .sub { display: block; font-size: 12px; color: var(--faint); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .todo .go { height: 36px; min-width: 104px; padding: 0 14px; display: grid; place-items: center; border-radius: 10px;
+      border: 1px solid var(--line-strong); background: var(--fill); color: var(--text); font-size: 13px; font-weight: 600;
+      text-decoration: none; }
+    .todo .go:hover { background: rgba(255, 255, 255, .08); color: var(--accent); }
+
+    /* --------------------------------------------------------- the second row */
+    .row2 { grid-column: 1 / -1; display: grid; grid-template-columns: 1.5fr 1.2fr .95fr .95fr; gap: 18px; min-height: 0; }
+    .row2 > .panel { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+    .card-head { display: flex; align-items: center; gap: 10px; }
+    .card-head a { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .card-head .dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+
+    .t-head, .t-row { display: grid; grid-template-columns: 24px 1fr 28px 40px 40px 74px; gap: 8px; align-items: center; }
+    .t-head { padding: 0 10px; font: 600 10px var(--body-font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+    .t-head .num, .t-row .num { text-align: right; }
+    .t-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+    .t-row { min-height: 25px; padding: 0 10px; border-radius: 8px; box-shadow: inset 3px 0 0 var(--zone, transparent); }
+    .t-row.yours { background: rgba(245, 184, 61, .1); }
+    .t-row .pos { font-size: 14px; color: var(--faint); }
+    .t-row.yours .pos, .t-row.yours .name { color: var(--accent); }
+    .t-row .club { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .t-row .name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-row.yours .name { font-weight: 700; }
+    .t-row .played { color: var(--faint); }
+    .t-row .pts { font-size: 15px; }
+    .t-row .form { display: flex; gap: 3px; justify-content: flex-end; }
+    .t-row .form i { width: 10px; height: 10px; border-radius: 3px; background: var(--draw); }
+    .t-row .form i.W { background: var(--win); }
+    .t-row .form i.L { background: var(--loss); }
+    .zones { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 2px; font-size: 11px; color: var(--faint); }
+    .zones i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+
+    .season .chart { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+    .season .match { display: grid; grid-template-rows: 1fr 1fr auto; height: 100%; min-width: 0; }
+    .season .up { display: flex; align-items: flex-end; }
+    .season .up span { width: 100%; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--good), rgba(61, 217, 193, .35)); }
+    .season .down { display: flex; align-items: flex-start; border-top: 1px solid rgba(255, 255, 255, .14); }
+    .season .down span { width: 100%; border-radius: 0 0 4px 4px; background: linear-gradient(0deg, var(--loss), rgba(255, 92, 108, .35)); }
+    .season .foot { text-align: center; margin-top: 6px; }
+    .season .foot .n { font-size: 12px; color: var(--text-2); }
+    .season .foot .opp { font-size: 10px; color: var(--faint); letter-spacing: .04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .season .muted b.good { color: var(--good); }
+    .season .muted b.bad { color: var(--pink); }
+
+    .pulse { gap: 14px; }
+    .gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .gauge { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .gauge .dial { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; }
+    .gauge .dial .n { width: 58px; height: 58px; border-radius: 50%; background: #10172a; display: grid; place-items: center; font-size: 19px; }
+    .gauge .muted { text-align: center; }
+    .money { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .money:first-of-type { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+    .money .n { font-size: 17px; }
+    .money .n.accent { color: var(--accent); }
+    .money .right { display: flex; align-items: center; gap: 8px; }
+    .money .bar { width: 90px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+    .money .bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+    .runin .fix { display: grid; grid-template-columns: 52px 18px minmax(0, 1fr) 56px; gap: 10px; align-items: center;
+      height: 34px; text-decoration: none; color: var(--text); }
+    .runin .fix:hover .opp { color: var(--accent); }
+    .runin .when { font-size: 13px; color: var(--faint); }
+    .runin .opp { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .runin .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+    .runin .bar i { display: block; height: 100%; border-radius: 3px; }
+
+    @media (max-width: 1450px) {
+      .row2 { grid-template-columns: 1.4fr 1fr; grid-auto-rows: minmax(190px, auto); }
+    }
+    @media (max-width: 1150px) {
+      .home { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+      .row2 { grid-template-columns: minmax(0, 1fr); }
     }
   `,
 })
@@ -231,50 +470,361 @@ export class HomePage extends CareerPage {
   protected readonly day = day;
   protected readonly money = money;
   protected readonly ordinal = ordinal;
-  protected readonly score = score;
-  protected readonly outcome = outcome;
 
-  /** The manager's surname, which is what you would be called at the club. */
-  protected readonly manager = computed(() => {
-    const name = this.home()?.career.manager ?? '';
-    return (name.split(' ').pop() || name || 'Boss').toUpperCase();
-  });
+  private readonly offers = signal<OfferView[]>([]);
+  private readonly squad = signal<SquadRow[]>([]);
+  private readonly theirSquad = signal<SquadRow[]>([]);
+  private readonly room = signal<DressingRoomView | null>(null);
+  private readonly fixtures = signal<Fixture[]>([]);
+  private readonly places = signal<PlaceMark[]>([]);
+  private readonly preview = signal<MatchView | null>(null);
 
-  /** Morning, afternoon or evening — by the clock in the room, not the one in the save. */
-  protected readonly greeting = computed(() => {
-    const h = new Date().getHours();
-    return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
-  });
-
-  /** Your own row in the table, for the points and goal difference beside the greeting. */
+  /** Your own row in the table, which most of this screen is measured against. */
   protected readonly mine = computed(() => this.home()?.table.find(r => r.yours) ?? null);
+  protected readonly atHome = computed(() => this.home()?.next?.homeId === this.home()?.career.clubId);
+
+  protected rowOf(clubId: number): StandingRow | undefined {
+    return this.home()?.table.find(r => r.clubId === clubId);
+  }
+
+  // ------------------------------------------------------------- the next match
+
+  /** Days until the next match, said the way the bar says it. */
+  protected readonly untilNext = computed(() => {
+    const h = this.home();
+    if (!h?.next || !h.career.date) return '—';
+    const days = Math.round((Date.parse(h.next.date + 'T12:00:00') - Date.parse(h.career.date + 'T12:00:00')) / 86_400_000);
+    return days <= 0 ? 'Today' : days === 1 ? '1 day' : `${days} days`;
+  });
+
+  /**
+   * The career keeps a date, not a clock. Rather than invent a kick-off time, the middle of the
+   * card carries the day itself, which is the thing you are counting down to.
+   */
+  protected readonly kickTime = computed(() => {
+    const d = this.home()?.next?.date;
+    return d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—';
+  });
+
+  /**
+   * What the match looks like from the two XIs, which is the only honest basis the career has for
+   * a forecast: the strengths the match screen itself shows, turned into three percentages.
+   * They are read as the card is laid out — the home side's chance on the left, the away side's
+   * on the right — so each end of the bar is a club's own chance of winning, whichever of them
+   * is yours, and the draw sits between them.
+   */
+  protected readonly odds = computed(() => {
+    const m = this.preview();
+    if (m?.homeStrength == null || m.awayStrength == null) return null;
+    const edge = m.homeStrength - m.awayStrength + HomeAdvantage;
+    const draw = Math.max(14, 30 - Math.abs(edge) * 2.2);
+    const home = Math.round(Math.max(3, Math.min(97 - draw, 50 + edge * 4.4 - draw / 2)));
+    const d = Math.round(draw);
+    return { home, draw: d, away: Math.max(0, 100 - home - d) };
+  });
+
+  /** The last five results of a club, as its form string reads them. */
+  protected formOf(clubId: number): string[] {
+    return (this.rowOf(clubId)?.form ?? '').slice(-5).split('');
+  }
+
+  /** The five numbers the two clubs are compared on, each scaled against the better of the two. */
+  protected readonly tape = computed<Tape[]>(() => {
+    const h = this.home();
+    const n = h?.next;
+    if (!h || !n) return [];
+    const a = this.rowOf(n.homeId);
+    const b = this.rowOf(n.awayId);
+    if (!a || !b) return [];
+    const formPoints = (f: string) => f.slice(-5).split('').reduce((p, c) => p + (c === 'W' ? 3 : c === 'D' ? 1 : 0), 0);
+    const rows: [string, number, number][] = [
+      ['Points', a.points, b.points],
+      ['Goals for', a.goalsFor, b.goalsFor],
+      ['Goals against', -a.goalsAgainst, -b.goalsAgainst],
+      ['Goal difference', a.goalDifference, b.goalDifference],
+      ['Form (last 5)', formPoints(a.form ?? ''), formPoints(b.form ?? '')],
+    ];
+    return rows.map(([key, l, r]) => {
+      const span = Math.max(Math.abs(l), Math.abs(r), 1);
+      return {
+        key,
+        left: String(Math.abs(l)),
+        right: String(Math.abs(r)),
+        leftWidth: `${Math.round((Math.abs(l) / span) * 100)}%`,
+        rightWidth: `${Math.round((Math.abs(r) / span) * 100)}%`,
+      };
+    });
+  });
+
+  /** The man each side leads the line with: the top scorer of each squad. */
+  protected readonly battle = computed(() => {
+    const top = (list: SquadRow[]) => [...list].sort((x, y) => y.goals - x.goals || y.level - x.level)[0] ?? null;
+    const mine = top(this.squad());
+    const theirs = top(this.theirSquad());
+    const most = Math.max(mine?.goals ?? 0, theirs?.goals ?? 0, 1);
+    return [mine, theirs].filter((p): p is SquadRow => p != null)
+      .map(p => ({ ...p, share: Math.round((p.goals / most) * 100) }));
+  });
+
+  protected ratingClass(level: number): string {
+    return 'rating r' + Math.min(90, Math.max(40, Math.floor(level / 10) * 10));
+  }
+
+  // ------------------------------------------------------- before you advance
+
+  /** What is waiting on you, in the order it would stop the career. */
+  protected readonly todos = computed<Todo[]>(() => {
+    const h = this.home();
+    if (!h) return [];
+    const list: Todo[] = [];
+    const needAnswer = (h.messages ?? []).filter(m => m.importance !== 'normal' && !m.read).length;
+    list.push({
+      tag: 'INBOX', tone: '#8B7CFF', when: 'today',
+      title: needAnswer ? `${needAnswer} message${needAnswer === 1 ? '' : 's'} need an answer` : 'Nothing waiting in the inbox',
+      sub: needAnswer ? 'The career stops for these before it moves on' : 'Everything that mattered has been read',
+      action: 'Open inbox', to: '/inbox', done: needAnswer === 0,
+    });
+
+    const bids = this.offers().length;
+    list.push({
+      tag: 'TRANSFER', tone: '#5AA9FF', when: h.career.window ?? 'window closed',
+      title: bids ? `${bids} bid${bids === 1 ? '' : 's'} for your players` : 'No bids on the table',
+      sub: bids ? 'Take it, ask for more, or turn it down' : 'Other clubs bid during the windows',
+      action: 'Answer', to: '/transfers', done: bids === 0,
+    });
+
+    const ending = this.endingContracts();
+    list.push({
+      tag: 'CONTRACT', tone: '#3DD9C1', when: 'this season',
+      title: ending ? `${ending} contract${ending === 1 ? '' : 's'} end this summer` : 'No contracts running out',
+      sub: ending ? 'They leave on a free unless they sign again' : 'Nobody is in their last season',
+      action: 'Squad', to: '/squad', done: ending === 0,
+    });
+
+    // Being unhappy and having said so are two different things: a man asks for a move once, and
+    // until then the room is only sullen. The card said somebody was waiting on an answer whether
+    // anybody was or not, which sent you to a screen with nothing to answer.
+    const room = this.room()?.players ?? [];
+    const asked = room.filter(p => p.asked).length;
+    const unhappy = room.filter(p => p.unhappy || p.asked).length;
+    list.push({
+      tag: 'SQUAD', tone: '#FF8C97', when: 'now',
+      title: unhappy ? `${unhappy} player${unhappy === 1 ? ' is' : 's are'} unhappy` : 'The dressing room is settled',
+      sub: asked
+        ? `${asked === 1 ? 'One of them has' : `${asked} of them have`} asked to leave, and ${asked === 1 ? 'he is' : 'they are'} waiting on you`
+        : unhappy
+          ? 'None of them has asked for anything yet — a word now may be enough'
+          : 'Nobody has asked to see you',
+      action: 'Dressing room', to: '/dressing-room', done: unhappy === 0,
+    });
+
+    const out = this.squad().filter(p => p.unavailable).length;
+    list.push({
+      tag: 'MEDICAL', tone: '#FFA27A', when: 'match day',
+      title: out ? `${out} player${out === 1 ? '' : 's'} unavailable` : 'Everybody is available',
+      sub: out ? 'Injured or suspended for the next match' : 'No injuries, no suspensions',
+      action: 'Team', to: '/tactics', done: out === 0,
+    });
+    return list;
+  });
+
+  protected readonly doneCount = computed(() => this.todos().filter(t => t.done).length);
+  protected readonly waiting = computed(() => this.todos().length - this.doneCount());
+  protected readonly ring = computed(() => {
+    const pct = this.todos().length ? Math.round((this.doneCount() / this.todos().length) * 100) : 0;
+    return `conic-gradient(var(--good) 0 ${pct}%, rgba(255,255,255,.08) ${pct}% 100%)`;
+  });
+
+  /** One glyph a line, the way the canvas draws the desk's icons. */
+  protected icon(tag: string): string {
+    return {
+      INBOX: 'M4 6h16v12H4zM4 7l8 6 8-6',
+      TRANSFER: 'M3 8h14M14 5l3 3-3 3M21 16H7M10 13l-3 3 3 3',
+      CONTRACT: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+      SQUAD: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3 2.7-5 6-5s6 2 6 5M17 8a2.6 2.6 0 0 1 0 5',
+      MEDICAL: 'M12 5v14M5 12h14',
+    }[tag] ?? 'M12 5v14M5 12h14';
+  }
+
+  private endingContracts(): number {
+    const season = this.home()?.career.season ?? '';
+    const endsBy = Number(season.slice(0, 4)) + 1;
+    return this.squad().filter(p => p.contractEnds && Number(p.contractEnds.slice(-4)) <= endsBy).length;
+  }
+
+  // ------------------------------------------------------------ the second row
+
+  /** The table around you: the top three, and the four clubs either side of your own row. */
+  protected readonly nearMe = computed(() => {
+    const table = this.home()?.table ?? [];
+    const me = table.findIndex(r => r.yours);
+    if (me < 0) return table.slice(0, 10);
+    const from = Math.max(0, Math.min(me - 4, table.length - 10));
+    const near = table.slice(from, from + 10);
+    const top = table.slice(0, 3).filter(r => !near.includes(r));
+    return [...top, ...near];
+  });
+
+  /**
+   * The marks that belong to the table on show. A place is read off the table that settles it, so
+   * while the league is still one table — before a season splits into its groups — it carries the
+   * marks of the league's own table only, and Europe waits for the championship group that decides
+   * it. Once the split has happened the rows carry their group, and the group's marks are these.
+   */
+  private readonly shown = computed(() => {
+    const groups = new Set((this.home()?.table ?? []).map(r => (r.group ?? '').trim()));
+    return this.places().filter(m => groups.has((m.group ?? '').trim()));
+  });
+
+  /**
+   * What each club's place leads to, by the table it stands on. A group's table is numbered from
+   * its own first row, so the first club of a relegation group is its 1st even where the league's
+   * whole table has it 7th, and that is the number its marks are written against.
+   */
+  private readonly zoneByClub = computed(() => {
+    const colours = new Map<number, string>();
+    const seen = new Map<string, number>();
+    for (const row of this.home()?.table ?? []) {
+      const group = (row.group ?? '').trim();
+      const nth = (seen.get(group) ?? 0) + 1;
+      seen.set(group, nth);
+      const at = row.group ? nth : row.position;
+      const mark = this.shown().find(m => m.position === at && (m.group ?? '').trim() === group);
+      if (mark) colours.set(row.clubId, this.markColour(mark));
+    }
+    return colours;
+  });
+
+  /** What a place leads to, as the table's own marks colour it. */
+  protected zoneOf(clubId: number): string {
+    return this.zoneByClub().get(clubId) ?? 'transparent';
+  }
+
+  protected readonly zoneKeys = computed(() => {
+    const seen = new Map<string, string>();
+    for (const m of this.shown()) if (!seen.has(m.short || m.label)) seen.set(m.short || m.label, this.markColour(m));
+    return [...seen].slice(0, 4).map(([label, colour]) => ({ label, colour }));
+  });
+
+  private markColour(mark: PlaceMark): string {
+    const kind = (mark.kind ?? '').toLowerCase();
+    if (kind.includes('releg')) return '#FF6B7A';
+    if (kind.includes('promo')) return '#3DD9C1';
+    if (kind.includes('play')) return '#F5B83D';
+    const comp = (mark.competition ?? '').toLowerCase();
+    if (comp.includes('champions')) return '#5AA9FF';
+    return '#8B7CFF';
+  }
+
+  /** Every match of yours that has been played, newest last, as the chart reads them. */
+  protected readonly played = computed(() => {
+    const club = this.home()?.career.clubId;
+    if (!club) return [];
+    const list = this.fixtures().filter(f => f.homeGoals !== null && (f.homeId === club || f.awayId === club));
+    const diffs = list.map(f => (f.homeId === club ? f.homeGoals! - f.awayGoals! : f.awayGoals! - f.homeGoals!));
+    const span = Math.max(3, ...diffs.map(Math.abs));
+    return list.slice(-14).map((f, i) => {
+      const d = diffs[diffs.length - Math.min(list.length, 14) + i];
+      const mineHome = f.homeId === club;
+      return {
+        id: f.id,
+        up: d > 0 ? (d / span) * 100 : 0,
+        down: d < 0 ? (-d / span) * 100 : 0,
+        score: `${mineHome ? f.homeGoals : f.awayGoals}-${mineHome ? f.awayGoals : f.homeGoals}`,
+        opp: (mineHome ? f.away : f.home).slice(0, 3).toUpperCase(),
+      };
+    });
+  });
+
+  protected readonly record = computed(() => {
+    const club = this.home()?.career.clubId;
+    const r = { w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+    if (!club) return r;
+    for (const f of this.fixtures()) {
+      if (f.homeGoals === null || (f.homeId !== club && f.awayId !== club)) continue;
+      const mineHome = f.homeId === club;
+      const me = mineHome ? f.homeGoals! : f.awayGoals!;
+      const them = mineHome ? f.awayGoals! : f.homeGoals!;
+      r.gf += me; r.ga += them;
+      if (me > them) r.w++; else if (me === them) r.d++; else r.l++;
+    }
+    return r;
+  });
+
+  protected readonly gauges = computed(() => {
+    const h = this.home();
+    const squad = this.squad();
+    const fitness = squad.length ? Math.round(squad.reduce((n, p) => n + p.fitness, 0) / squad.length) : 0;
+    return [
+      { key: 'Board', value: h?.board?.confidence ?? 0, pct: h?.board?.confidence ?? 0, colour: '#F5B83D' },
+      { key: 'Dressing room', value: this.room()?.morale ?? 0, pct: this.room()?.morale ?? 0, colour: '#8B7CFF' },
+      { key: 'Fitness', value: fitness, pct: fitness, colour: '#3DD9C1' },
+    ];
+  });
+
+  protected readonly wagesUsed = computed(() => {
+    const f = this.home()?.finances;
+    return f && f.wageBudget > 0 ? Math.min(140, Math.round((f.wageBill / f.wageBudget) * 100)) : 0;
+  });
+
+  /** The next five matches, with how high the opponent stands as the measure of them. */
+  protected readonly runIn = computed(() => {
+    const h = this.home();
+    const club = h?.career.clubId;
+    if (!club) return [];
+    const size = h?.table.length || 20;
+    return this.fixtures()
+      .filter(f => f.homeGoals === null && (f.homeId === club || f.awayId === club))
+      .slice(0, 5)
+      .map(f => {
+        const mineHome = f.homeId === club;
+        const oppId = mineHome ? f.awayId : f.homeId;
+        const place = this.rowOf(oppId)?.position;
+        const strength = place ? Math.round(((size - place + 1) / size) * 100) : 55;
+        return {
+          id: f.id, oppId, opp: mineHome ? f.away : f.home, ha: mineHome ? '(H)' : '(A)',
+          date: f.date, strength,
+          colour: strength > 70 ? 'var(--loss)' : strength > 45 ? 'var(--accent)' : 'var(--good)',
+        };
+      });
+  });
+
+  // ------------------------------------------------------------------ loading
 
   protected async load() {
-    this.home.set(await this.api.home());
+    const [home, offers, squad, room, fixtures, places] = await Promise.all([
+      this.api.home(),
+      this.api.offers().catch(() => []),
+      this.api.squad().catch(() => []),
+      this.api.dressingRoom().catch(() => null),
+      this.api.fixtures({ all: true }).catch(() => []),
+      this.api.tablePlaces().catch(() => []),
+    ]);
+    this.home.set(home);
+    this.offers.set(offers);
+    this.squad.set(squad);
+    this.room.set(room);
+    this.fixtures.set(fixtures);
+    this.places.set(places);
+
+    // the match itself: the two XIs' strengths, and the other club's squad for the key battle
+    const next = home.next;
+    if (!next) { this.preview.set(null); this.theirSquad.set([]); return; }
+    const oppId = next.homeId === home.career.clubId ? next.awayId : next.homeId;
+    const [match, theirs] = await Promise.all([
+      this.api.match(next.id).catch(() => null),
+      this.api.squad(oppId).catch(() => []),
+    ]);
+    this.preview.set(match);
+    this.theirSquad.set(theirs);
   }
 
-  /** "Tomorrow", "In 5 days", or the date itself when it is further off than a fortnight. */
-  protected whenNext(h: HomeView): string {
-    const today = h.career.date;
-    const next = h.next?.date;
-    if (!today || !next) return '—';
-    const days = Math.round((Date.parse(next + 'T12:00:00') - Date.parse(today + 'T12:00:00')) / 86_400_000);
-    if (days <= 0) return 'Today';
-    if (days === 1) return 'Tomorrow';
-    return days <= 14 ? `In ${days} days` : this.shortDay(next);
-  }
-
-  /** Fri 20 Nov — the date without the year, which the strip has no room for. */
   protected shortDay(iso: string | null | undefined): string {
     if (!iso) return '—';
     return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   }
 
-  protected async simulateMatch(fixtureId: number) {
-    if (await this.notify.guard(() => this.api.simulate(fixtureId))) await this.state.changed();
-  }
-
-  protected openInbox() {
-    this.router.navigateByUrl('/inbox');
+  protected shortDate(iso: string): string {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   }
 }

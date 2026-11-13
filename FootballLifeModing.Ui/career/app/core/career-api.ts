@@ -2,13 +2,22 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import {
+  AcademyScreen,
   Award,
+  WorldOverviewView,
   BadgeProgress,
   BadgeReport,
   BadgeWhere,
   CareerInfo,
   ClubChoice,
   ClubView,
+  LoanAskingView,
+  OppositionReport,
+  FansView,
+  PressView,
+  ScoutingView,
+  SquadDetailRow,
+  SellingView,
   SponsorsView,
   ContinentalView,
   ContinueResult,
@@ -123,9 +132,23 @@ export class CareerApi {
   alertsSeen = (ids: number[]) => this.post<boolean>('/alerts/seen', { ids });
 
   squad = (clubId?: number) => this.get<SquadRow[]>('/squad', { clubId });
+  /** What your squad has been doing on the ball; your own club only (docs/match-detail.md). */
+  squadDetail = () => this.get<SquadDetailRow[]>('/squad/detail');
   player = (id: number) => this.get<PlayerCard>(`/players/${id}`);
   release = (id: number) => this.post<boolean>(`/players/${id}/release`);
   renew = (id: number, wage: number, years: number) => this.post<PlayerCard>(`/players/${id}/renew`, { wage, years });
+  /** The same offer, but giving back what he said rather than failing when he says no. */
+  talkContract = (id: number, wage: number, years: number) => this.post<OfferResult>(`/players/${id}/talk`, { wage, years });
+
+  /** Your scouts, and the word they have sent back (docs/scouting.md). */
+  scouting = () => this.get<ScoutingView>('/scouting');
+  /** What your people make of whoever you play next (docs/opposition.md). */
+  opposition = (fixtureId?: number) => this.get<OppositionReport | null>('/scouting/opposition', { fixtureId });
+  scoutPlayer = (staffId: number, playerId: number) =>
+    this.post<{ message: string }>(`/scouting/${staffId}/player/${playerId}`, {});
+  scoutCompetition = (staffId: number, competitionId: number) =>
+    this.post<{ message: string }>(`/scouting/${staffId}/competition/${competitionId}`, {});
+  recallScout = (staffId: number) => this.post<{ message: string }>(`/scouting/${staffId}/recall`, {});
 
   tactics = () => this.get<Tactics | null>('/tactics');
   setTactics = (formation: string, players: (number | null)[]) => this.put<Tactics>('/tactics', { formation, players });
@@ -169,6 +192,11 @@ export class CareerApi {
   /** Asks a bidding club for more than it offered: it pays, it improves its bid, or it walks away. */
   counterOffer = (id: number, fee: number) => this.post<CounterResult>(`/offers/${id}/counter`, { fee });
   transfers = () => this.get<TransferRecord[]>('/transfers');
+  /** The players you have put up for sale, and what you want for them. */
+  selling = () => this.get<SellingView>('/selling');
+  listForTransfer = (playerId: number, asking?: number) =>
+    this.post<{ message: string }>(`/selling/${playerId}`, { asking: asking ?? null });
+  unlist = (playerId: number) => this.post<{ message: string }>(`/selling/${playerId}/unlist`, {});
 
   // the crests and flags saved in data/badges, by our own ids
   haveBadges = (kind: 'nations' | 'competitions' | 'clubs') =>
@@ -197,6 +225,8 @@ export class CareerApi {
   worldCup = (id: string, season?: number) => this.get<CupView | null>('/world/cup', { id, season });
   /** The confederations' rankings of their associations, counting the seasons the career has played. */
   worldRankings = () => this.get<NationRankingView[]>('/world/rankings');
+  /** The world screen's lists: a line a league, and the world's clubs by strength. */
+  worldOverview = (top?: number) => this.get<WorldOverviewView>('/world/overview', { top });
 
   /** One country's divisions top to bottom, and what became of each of them. */
   worldCountry = (scope: string, season?: number) => this.get<CountrySeason>('/world/country', { scope, season });
@@ -222,6 +252,9 @@ export class CareerApi {
   setTraining = (emphasis: string, intensity: string) => this.post<TrainingView>('/training', { emphasis, intensity });
   setFocus = (playerId: number, focus: string) => this.post<TrainingView>('/training/focus', { playerId, focus });
 
+  academy = () => this.get<AcademyScreen | null>('/academy');
+  promoteYouth = (id: number) => this.post<AcademyScreen>(`/academy/${id}/promote`, {});
+  releaseYouth = (id: number) => this.post<AcademyScreen>(`/academy/${id}/release`, {});
   staff = () => this.get<StaffScreen | null>('/staff');
   hireStaff = (id: number) => this.post<StaffScreen>(`/staff/${id}/hire`, {});
   sackStaff = (id: number) => this.post<StaffScreen>(`/staff/${id}/sack`, {});
@@ -231,8 +264,23 @@ export class CareerApi {
     this.post<LoanResult>('/loans/borrow', { playerId, wageShare, optionFee: optionFee ?? null });
   sendOnLoan = (playerId: number, wageShare: number) => this.post<LoanResult>('/loans/out', { playerId, wageShare });
   recallLoan = (playerId: number) => this.post<LoanResult>(`/loans/${playerId}/recall`, {});
+  /** Clubs asking you for one of your players on loan, and the ones you have said can go. */
+  loanAsking = () => this.get<LoanAskingView>('/loans/asking');
+  acceptLoanRequest = (id: number) => this.post<LoanResult>(`/loans/asking/${id}/accept`, {});
+  declineLoanRequest = (id: number) => this.post<LoanResult>(`/loans/asking/${id}/decline`, {});
+  /** Asks a club that wants one of yours to cover more of his wages than it offered. */
+  counterLoanRequest = (id: number, wageShare: number) =>
+    this.post<LoanResult>(`/loans/asking/${id}/counter`, { wageShare });
+  offerOnLoan = (playerId: number) => this.post<{ message: string }>(`/loans/${playerId}/offer`, {});
+  keepHim = (playerId: number) => this.post<{ message: string }>(`/loans/${playerId}/keep`, {});
 
   club = () => this.get<ClubView | null>('/club');
+  /** What the supporters make of you, and who has come (docs/fans.md). */
+  fans = () => this.get<FansView | null>('/fans');
+  setTicketPrice = (price: number) => this.put<{ message: string }>('/fans/ticket', { price });
+  /** What you have been asked in public, and what you can say to it (docs/press.md). */
+  press = () => this.get<PressView | null>('/press');
+  say = (id: number, line: string) => this.post<PressView>(`/press/${id}`, { line });
   clubFinances = (clubId?: number) => this.get<SeasonFinance[]>('/club/finances', { clubId });
   /** Who pays to have their name on the club, and the proposals waiting for an answer. */
   sponsors = () => this.get<SponsorsView>('/club/sponsors');

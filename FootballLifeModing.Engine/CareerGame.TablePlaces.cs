@@ -115,12 +115,16 @@ public sealed partial class CareerGame
         foreach (var m in league.League.Relegation.Where(m => m.Group == null))
             AddDecided(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", NameOf(m.To));
         // the rows that read one group's table belong to that group's table, whichever stage the
-        // season is in: Liga 1's Relegation Group sends its 8th down
-        foreach (var m in league.League.Promotion.Where(m => m.Group != null))
+        // season is in: Liga 1's Relegation Group sends its 8th down. A row that names another
+        // league (In) is read off that league's group, not this one's: Liga 1 goes up as the
+        // first of the Super Liga's relegation group, which is the Super Liga's table to mark —
+        // and the two are different tables even where they are named almost alike
+        bool Here(string? inLeague) => inLeague == null || inLeague == league.League.Id;
+        foreach (var m in league.League.Promotion.Where(m => m.Group != null && Here(m.In)))
             Add(m.Places, PlaceKinds.Promotion, "Promoted", $"Promotion to {NameOf(m.To)}", m.Group, NameOf(m.To));
-        foreach (var p in league.League.Playoffs.Where(p => p.Group != null))
+        foreach (var p in league.League.Playoffs.Where(p => p.Group != null && Here(p.In)))
             Add(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), p.Group, NameOf(p.To));
-        foreach (var m in league.League.Relegation.Where(m => m.Group != null))
+        foreach (var m in league.League.Relegation.Where(m => m.Group != null && Here(m.In)))
             Add(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", m.Group, NameOf(m.To));
         // the further runs of places a bracket draws on: the Torneo Federal A's championship
         // knockout takes the best four of each of its two second-stage groups, and the second

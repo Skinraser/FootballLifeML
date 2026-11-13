@@ -26,9 +26,9 @@ worth €100m from one worth €100k.
 
 | Stream | Worked out as | Paid |
 |---|---|---|
-| **Gate** | 6% of squad value a season, divided by the league's level | per home match, as it is played |
+| **Gate** | 6/28ths of what the squad *trades* on — not a share of what it is worth, see below | per home match, as it is played |
 | **Broadcast** | from the country's pull and the league's level | monthly, a twelfth at a time |
-| **Commercial** (sponsors, merchandise, the owner) | the sum of the club's four signed sponsorship deals, which come to about 22% of squad value and more for a big name ([sponsorship.md](sponsorship.md)) | monthly, a twelfth at a time; bonuses as a lump when the tables are written up |
+| **Commercial** (sponsors, merchandise, the owner) | the sum of the club's four signed sponsorship deals, which come to 22/28ths of what the squad trades on, and more for a big name ([sponsorship.md](sponsorship.md)) | monthly, a twelfth at a time; bonuses as a lump when the tables are written up |
 | **Prize money** | the league's pool, shared by final position | when the league settles |
 | **European nights** | a share of what the competition's own entrants earn, per match, to both clubs | as the match is played |
 | **Transfer fees** | what the club is paid | on the day |
@@ -36,6 +36,15 @@ worth €100m from one worth €100k.
 Broadcast money falls away fast down a pyramid (it is divided by the cube of the level), because
 that is what really happens: England's second division earns a fraction of its first, and its
 fourth almost nothing.
+
+**What a squad trades on** is `ClubFinance.Trading`: `18.5 × squad value ^ 0.77`, and above a
+squad of €250m it is multiplied again by `(squad value ÷ €250m) ^ 0.6` (see "The 2026-11-10
+income refit" below). It is deliberately
+not a share of what the squad is worth, because a club's commercial size grows much more slowly
+than its players' value does — a Premier League squad is worth three hundred times a National
+League one and takes about a hundred times as much at the gate and from its sponsors. A flat share
+got the top roughly right and then left a sixth-tier club earning a few thousand euros a season
+against a wage bill of a million.
 
 **The stadium and the ticket** are derived, not modelled the other way round: the capacity comes
 from the squad's worth, and the price per head is whatever makes the season's gate come out at the
@@ -61,7 +70,18 @@ On 30 June every club's budgets are set from what it is expected to earn:
 ```
 wage budget (a week)  = max(this bill × 1.15, expected income × 55% ÷ 52)
 transfer budget       = max(squad value × 5%, expected income × 15% + min(balance × 40%, income × 50%))
+                        − any debt (never below zero)
 ```
+
+A club in the red pays its debt before it buys: what it owes comes off the transfer budget. The
+squad-value floor used to apply whatever the balance, so a Dynamo Kyiv €22m overdrawn was still
+handed €6.7m to spend. Selling a player still adds half his fee to the budget, so a club in debt
+can sell to buy.
+
+A club the career has only just reached opens with about **half a season's wages** in the bank.
+That used to be a share of what its squad was worth, which stopped meaning anything once squad
+values down the pyramid became realistic: a reserve is measured against what a club pays out every
+week, not against what its players would fetch.
 
 The floor under the wage budget matters: a club whose budget fell under its own bill could never
 sign anyone again, not even a replacement, and the world's transfer market would quietly stop
@@ -158,8 +178,11 @@ Three things had been fitted against the old values and had to move with them:
   take had to come down from 42% to **20%**, or the top divisions would have spent more than they
   earned.
 - **Staff.** A coach's wage was an absolute curve that no longer matched: a club in the middle of
-  the world's pyramid could not fit one inside its whole wage budget. Steepened so a coaching team
-  stays a fraction of a squad all the way down ([training-and-staff.md](training-and-staff.md)).
+  the world's pyramid could not fit one inside its whole wage budget, and at the top of a smaller
+  league the club's quality-95 staff cost Real Madrid prices — Dynamo Kyiv paid €382k a week to
+  nine people against €552k to its players, and lost €37m in a season. A man is now paid by his
+  club's first-team wages, on a curve fitted to real coaches' pay, so a coaching team is a few
+  percent of a big club's bill ([training-and-staff.md](training-and-staff.md#what-staff-are-paid)).
 
 ### Where it stands, measured over a season of the real world file
 
@@ -186,6 +209,28 @@ the real ones do.
   level, and against squad values that are now realistic that is too generous. A league's
   television money wants to come from the league rather than from its country's top division
   divided down.
+- ~~**Young players are all priced the same.**~~ Settled. What a player can still become is now a
+  number of its own, decided by the academy that raised him and discounted by how likely he is to
+  reach it, and `Economy.Value` takes it as a third argument — see
+  [youth-and-potential.md](youth-and-potential.md). The raw age multipliers came down to suit
+  (1.15 and 1.10 for the young bands, where they were 1.40 and 1.20), because the youth premium
+  the real data asks for was never about a birthday.
+- **An old player is cheap twice over, and the AI lives on it.** The same level-80 player costs
+  €23.5m and €144,000 a week at twenty-five, and €10.6m and €70,000 a week at thirty-one. The fee
+  discount is right — he has fewer seasons in him and nothing to sell on. The wage is not: in real
+  football a thirty-one-year-old of that ability is paid as much or more, because a wage is for
+  what he does on Saturday and he does exactly as much of it. The wage falls only because it is
+  read off the depreciated value. An AI that asks "how good is he, can I afford him" therefore
+  buys nothing else: 115 of 141 transfers in a four-season run of England were men of twenty-eight
+  or over.
+
+  Running wages off ability at a peak age (`Value(level, 26)`) fixes it and was tried: with the
+  wage curve taken down 17% to hold the calibrated bills, England's total came back within 0.1% of
+  where it was. It was pulled back out because of what it exposes rather than what it breaks — a
+  club's income is derived from what its squad would SELL for, so a side that ages loses income
+  while keeping its wages, and a squad of thirty-somethings ends up unable to pay men it could
+  afford a year earlier. Income wants to come from the club's standing before wages can come from
+  ability. The two are one piece of work.
 - **The very bottom spends more than it earns.** The value curve flattens below level 62, so a
   Moldovan second-division squad comes out worth about €2m where it is really worth a few hundred
   thousand, and the wage bill that follows is more than the club takes. Those clubs bleed slowly
@@ -210,8 +255,9 @@ prize money and European nights come on top, and that is what next season is the
 with squad value, that no club in the world is left with a wage budget under its own bill at the
 start, that what a club carries beyond its wages grows with what it earns, that a European night
 pays what the competition pays, and that a season of the world does not leave every club bankrupt
-or every club rich. The value curve itself is pinned at three points — about €76k at level 65,
-€30m at 81 and €190m at 89 — so a recalibration cannot drift unnoticed.
+or every club rich. The value curve itself is pinned at four points — about €14k at level 65,
+€300k at 72, €35m at 81 and €200m at 89 — and so is the fact that the wage is a falling share of
+the value, so a recalibration cannot drift unnoticed.
 
 ## What is not modelled yet
 
@@ -221,3 +267,200 @@ the operating cost above stands in for it, which is honest about the money but n
 transfer it came from. They are in [roadmap.md](roadmap.md).
 
 A country's qualifiers and tournaments pay nobody: a national side keeps no books.
+
+
+## What a player is worth and what he is paid: the 2026-11-10 refit
+
+The S-curve above had the right shape and stood in the wrong place, and the symptom was plain in
+the game: **every player from level 40 to 65 was worth exactly €71,000 and four of the five squad
+statuses paid him exactly €500 a week.** A Moldovan reserve and a Championship regular were on the
+same money.
+
+Two causes, and the first was the deeper one.
+
+**The curve was fitted against guessed levels.** The table above reads "a Championship starter at
+77, a German third-division one at 74, a Moldovan second-division one at 62". The database does
+not look like that. Measured over its 428,777 players:
+
+| | the guess | what the database actually has |
+|---|---|---|
+| Sky Bet Championship | 77 | mean 67.1, median 66 |
+| 3. Liga | 74 | mean 68.0, median 69 |
+| Moldovan Liga 1 | 62 | mean 58.8, median 60 |
+| every player in the world | — | median 62, 95th percentile 73, 99th 77 |
+
+The levels in this database are packed far more tightly than real football's spread of money. With
+the pivot at 78 the whole steep part of the curve stood **above the 99th percentile of the world**,
+so everybody in it sat on the flat bottom tail — which is exactly the lower asymptote of
+`10 ^ (6.6 − 1.75)`, €70,795. The number every player was worth was the curve's floor.
+
+**And `Contracts.Wage` carried a €500 floor** that `Economy.Wage` had already lowered to €200 for
+the reason the comment there gives. The change landed in one place and not the other, and
+`Contracts.Wage` is the one that writes contracts. With four of the five status factors under 1.0
+and a value stuck at €71,000, every one of them clamped to €500.
+
+### What it is fitted against now
+
+Real figures, not guesses:
+
+- **Market value**: the average market value of a player in 46 real divisions, from the Premier
+  League to the English sixth tier (Transfermarkt, 2026/27), together with what the most valuable
+  player in each one fetches — paired against the levels *this database* gives those same
+  divisions. The curve is asked to reproduce the average value of each league's actual squad, not
+  the value at the league's average level.
+- **Wages**: the average first-team wage in each English division from the Premier League to the
+  sixth tier, *and* a club's whole season wage bill in nine real divisions — both ends at once,
+  because matching only the first would leave the bills wrong and matching only the second would
+  leave every individual wage wrong.
+- **Income**: the published turnover of a club in eleven real divisions.
+
+### The curves
+
+```
+value = 10 ^ (6.23 + spread · tanh((level − 75) / width)) × age factor
+        spread 2.28 and width 9.10 above level 75; 3.15 and 12.57 below it
+wage  = 10 ^ (0.3046 + 0.41·v + 0.03373·v²),  v = log10(value), capped at 8 and straight above
+        never under €120, then multiplied by where he stands in the squad
+```
+
+Two sides to the value curve because the fall below the pivot is steeper than the climb above it:
+below the level at which anybody pays a fee a player is worth almost nothing, while at the top
+there is a ceiling. Both halves meet at the same slope — 0.25 decades of money per level — so the
+curve has no corner in it. It runs from €1,200 at the very bottom to €320m at the very top.
+
+The wage is **not** a fixed share of the value any more, and that is the point. In real football
+the share falls steeply as the value rises:
+
+| level | value | a regular's wage | value ÷ wage |
+|---|---|---|---|
+| 55 | €2,100 | €120 (the floor) | 18 |
+| 62 | €5,900 | €235 | 25 |
+| 66 | €18,700 | €516 | 36 |
+| 70 | €102,000 | €1,765 | 58 |
+| 74 | €885,000 | €9,492 | 93 |
+| 78 | €8.4m | €63,632 | 132 |
+| 82 | €48m | €307,476 | 157 |
+| 88 | €179m | €1,059,412 | 169 |
+
+A non-league player worth €10,000 still earns a living wage; the best-paid man in the world earns
+about a hundred and seventieth of what he would fetch. One divisor could not do both.
+
+**The squad-status factors moved too**: Key 1.30, Regular 1.10, Rotation 0.80, Backup **0.35**,
+Youth **0.25**. A squad in this database is half as big again as a real one — a League Two club
+carries about forty names where the real club carries twenty-three — and the men beyond the first
+eighteen are reserves and academy boys. Paying them four fifths of a first-teamer was what forced
+the fit to choose between a realistic individual wage and a realistic wage bill.
+
+### Where it lands against the real thing
+
+Market value, a player's average, model against real:
+
+| league | levels here | real ø | model ø |
+|---|---|---|---|
+| Premier League | mean 69.7 | €25.8m | €8.5m |
+| Spanish First Division | 71.2 | €11.8m | €8.5m |
+| Sky Bet Championship | 67.1 | €3.6m | €1.4m |
+| Sky Bet League One | 65.5 | €516k | €379k |
+| 3. Liga | 68.0 | €278k | €302k |
+| Sky Bet League Two | 64.8 | €151k | €122k |
+| Moldovan Super Liga | 65.1 | €109k | €92k |
+| Enterprise National League | 62.9 | €9.9k | €37k |
+
+Typical error across the 46 divisions is a factor of about 1.8, and the two ends are where it
+bites: the Premier League is a third of what it should be and the English non-league divisions a
+few times too much. That is not the curve's fault — those divisions sit within six levels of each
+other in this database and two thousand times apart in money. **Level alone cannot carry a
+country's wealth**, and nothing fitted to level alone will. See "What is still wrong" below.
+
+Wages and income, a club's average:
+
+| league | squad | income (real) | wage bill (real) | wages as a share |
+|---|---|---|---|---|
+| Premier League | €506m | €254m (€300m) | €161m (€190m) | 63% |
+| Spanish First Division | €365m | €183m (€150m) | €120m (€95m) | 66% |
+| Bundesliga | €227m | €114m (€160m) | €80m (€110m) | 70% |
+| Sky Bet Championship | €81m | €43m (€35m) | €32m (€40m) | 75% |
+| Eredivisie | €65m | €34m (€40m) | €26m (€22m) | 75% |
+| Sky Bet League One | €19.7m | €13.6m (€12m) | €9.9m (€7.8m) | 73% |
+| 3. Liga | €11.9m | €7.6m (€8m) | €6.6m (€4.5m) | 87% |
+| Sky Bet League Two | €5.3m | €5.3m (€7m) | €3.5m (€3.9m) | 66% |
+| Moldovan Super Liga | €1.5m | €1.3m (€1.5m) | €1.3m | 101% |
+| Enterprise National League | €1.5m | €2.3m (€1.8m) | €1.3m | 56% |
+
+Income is within a factor of 1.5 of real turnover across five orders of magnitude, and a wage bill
+of two thirds of turnover is what real football spends. The second divisions are the hungriest,
+which is also true — Championship clubs really do spend more than they earn.
+
+### What is still wrong
+
+**Level cannot tell a rich league from a poor one.** The German third division and the English
+Championship are a level apart in this database and thirteen times apart in money; the Bundesliga
+has a *higher* mean level than the Premier League and half its value. Anything that works out a
+player's worth from his level alone must split the difference, which is why the Premier League
+comes out a third low and the English non-league a few times high. What a player is worth really
+depends on who can pay for him, and the honest fix is a league-money factor on top of the ability
+curve — the country's pull, which the broadcasting already uses. That is the next piece of work,
+not something the curve above can be tuned into.
+
+**The very bottom still spends more than it earns.** A Moldovan Liga 1 club comes out on a wage
+bill of €250k against €180k of income. It is far better than it was — the bill used to be €600k —
+but a second division in a small country is still underwater.
+
+## The 2026-11-10 income refit: a giant earns like a giant
+
+Measured over a season of the real world file, the money inside a league was far too flat. The
+pyramid's income curve (`squad value ^ 0.77`) was fitted across eleven divisions, and across a
+pyramid it is right. But television pays a whole league much the same, so within one league
+nearly everything that separates a club comes from the gate and the sponsors, and that grew
+more slowly than the wages. Against the 2026 Deloitte Football Money League (2024/25):
+
+| club | squad here | income before | after | real |
+|---|---|---|---|---|
+| Real Madrid | €1.57bn | €458m | €894m | €1,161m |
+| Arsenal | €1.18bn | €461m | €732m | €822m |
+| Liverpool | €1.09bn | €411m | €653m | €836m |
+| Manchester City | €1.07bn | €462m | €663m | €829m |
+| Paris Saint-Germain | €1.02bn | €261m | €459m | €837m |
+| Bayern München | €899m | €274m | €440m | €861m |
+| Juventus | €759m | €264m | €402m | €402m |
+| Everton | €289m | €309m | €292m | ~€220m |
+
+Before the refit, Real Madrid, Bayern and PSG paid their whole income in wages and went into the
+red, while Everton spent under a third of what they took and banked €167m in a season.
+Two changes:
+
+- **Above a squad of €250m the gate and the sponsors climb faster**, by `(value ÷ €250m) ^ 0.6`.
+  That is where a club stops selling to its own town and starts selling to the world. Below it
+  nothing has changed, so the fit down the pyramid stands.
+- **Prize money is 20% of a league's television money, not 35%.** A real league pays its merit
+  money out of the broadcasting pool rather than on top of it; at 35% a mid-table Premier League
+  club was paid €60–100m a season beyond its television deal.
+
+The same season of the same world file, with the same seed, before and after:
+
+| | wages as a share of income, before | after |
+|---|---|---|
+| Real Madrid | 101% | 52% |
+| Bayern München | 103% | 64% |
+| Paris Saint-Germain | 118% | 67% |
+| Liverpool | 80% | 50% |
+| Premier League | 50% | 44% |
+| Spanish First Division | 54% | 47% |
+| Bundesliga | 55% | 53% |
+| Championship | 65% | 70% |
+| Bundesliga 2 | 81% | 86% |
+| the world | 65% | 64% |
+
+The price is a little less prize money down the divisions, so the second tiers are slightly
+hungrier, which the Championship really is. The PSG and Bayern figures are still below the real
+ones because their leagues' television money is small and their squads here are worth less than
+their names. A club's name outside its squad is the sponsors' `Appeal`, not this curve.
+
+**Still open:** Dynamo Kyiv (a €73m squad, under the curve's corner) still pays about its whole
+income in wages. That is the player wage curve against a small league's money, not this curve,
+and it is the same "level cannot tell a rich league from a poor one" problem as above.
+
+Sources: [Deloitte Football Money League 2026, via GOAL](https://www.goal.com/en/news/deloitte-football-money-league-2026/bltedf9c4b411ec7212);
+[Deloitte Annual Review of Football Finance](https://www.deloitte.com/uk/en/services/consulting-financial/research/annual-review-of-football-finance-premier-league-clubs.html)
+(Premier League revenue £6.8bn, wages 65% of it).
+

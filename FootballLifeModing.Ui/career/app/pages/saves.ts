@@ -18,161 +18,200 @@ import { SaveInfo } from '../core/models';
   selector: 'fl-saves',
   imports: [Crest, FormsModule, MatButtonModule, RouterLink],
   template: `
-    <div class="saves stage">
-      <div class="inner">
-        <header class="head">
-          <div>
-            <span class="eyebrow">Career mode</span>
-            <h1>Your careers</h1>
-            <p>Each save is its own copy of the world — transfers, tables and history never mix.</p>
-          </div>
-          <span class="spacer"></span>
-          <button class="big" routerLink="/new">+ New career</button>
-        </header>
+    <div class="saves-screen">
+      <header class="top">
+        <span class="logo">FL</span>
+        <div><div class="h">Career companion</div><div class="muted">for Football Life 2026</div></div>
+        <span class="spacer"></span>
+        <button class="ghost" routerLink="/link">FL26 link</button>
+      </header>
 
-        @if (!loading() && !saves().length) {
-          <p class="note">No saved careers yet. Start one and it is kept as a save of its own.</p>
-        }
-
-        <!-- the one you played last -->
-        @if (latest(); as s) {
-          <section class="hero">
-            <div class="badge-side">
-              <span class="last">Last played · {{ when(s.played) }}</span>
-              <fl-crest kind="clubs" [id]="null" [name]="s.club ?? s.name" style="--crest-size: 92px" />
-              <b>{{ s.club ?? s.name }}</b>
-              <small>{{ s.manager ?? 'No career in it' }}</small>
-            </div>
-            <div class="facts-side">
-              <div class="facts">
-                <div style="--rule: var(--purple)"><span>Manager</span><b>{{ s.manager ?? '—' }}</b></div>
-                <div style="--rule: var(--info)"><span>In-game date</span><b>{{ s.date ? day(s.date) : '—' }}</b></div>
-                <div style="--rule: var(--loss)"><span>Save</span><b>{{ s.name }}</b></div>
-                <div style="--rule: var(--good)"><span>Season</span><b>{{ s.season ?? '—' }}</b></div>
+      <main class="body">
+        <div class="col">
+          <!-- the one you played last -->
+          @if (latest(); as s) {
+            <section class="panel hero">
+              <fl-crest kind="clubs" [id]="null" [name]="s.club ?? s.name" style="--crest-size: 112px" />
+              <div class="who">
+                <div class="k gold">{{ s.open ? 'Carry on' : 'Continue career' }}</div>
+                <h1 class="h big">{{ s.club ?? s.name }}</h1>
+                <div class="muted line">{{ heroLine(s) }}</div>
               </div>
-              <p class="line">Next up: <b>{{ s.club ?? 'nothing' }}</b> · {{ s.megabytes }} MB on disk{{ s.open ? ' · open now' : '' }}</p>
-              <div class="actions">
+              <div class="acts">
                 @if (s.open) {
-                  <button class="big" routerLink="/">Continue ›</button>
+                  <button class="primary" routerLink="/">Continue</button>
                 } @else {
-                  <button class="big" (click)="open(s)" [disabled]="busy()">Load ›</button>
+                  <button class="primary" (click)="open(s)" [disabled]="busy()">Load</button>
                 }
-                <button class="ghost" (click)="startRename(s)" [disabled]="busy()">Rename</button>
-                <button class="ghost danger" (click)="remove(s)" [disabled]="busy() || s.open">Delete</button>
+                <span class="muted small">Saved {{ when(s.played) }} · {{ s.megabytes }} MB</span>
               </div>
-              @if (renaming() === s.file) {
-                <div class="rename">
-                  <input class="search" [ngModel]="newName()" (ngModelChange)="newName.set($event)"
-                         (keyup.enter)="rename(s)" (keyup.escape)="renaming.set(null)" aria-label="New name" />
-                  <button class="ghost" (click)="rename(s)">Save</button>
-                  <button class="ghost" (click)="renaming.set(null)">Cancel</button>
-                </div>
+            </section>
+          } @else if (!loading()) {
+            <section class="panel hero empty">
+              <div class="who"><h1 class="h big">No careers yet</h1>
+                <div class="muted line">Start one and it is kept as a save of its own — its own copy of the world.</div></div>
+              <div class="acts"><button class="primary" routerLink="/new">Start a career</button></div>
+            </section>
+          }
+
+          <!-- all of them -->
+          <section class="all">
+            <div class="head-row"><span class="k">All saves</span>
+              <span class="muted">{{ saves().length }} {{ saves().length === 1 ? 'save' : 'saves' }}</span>
+              <span class="spacer"></span>
+              <button class="ghost gold" routerLink="/new">+ New career</button>
+            </div>
+            <div class="grid">
+              @for (s of saves(); track s.file) {
+                <button class="sv" [class.on]="chosen()?.file === s.file" [attr.aria-pressed]="chosen()?.file === s.file"
+                        (click)="picked.set(s.file)">
+                  <div class="sv-top">
+                    <span class="k tiny">{{ s.name }}</span>
+                    <span class="tag" [class.open]="s.open">{{ s.open ? 'OPEN' : s.manager ? 'CAREER' : 'WORLD' }}</span>
+                  </div>
+                  <fl-crest kind="clubs" [id]="null" [name]="s.club ?? s.name" style="--crest-size: 60px" />
+                  <div class="sv-who">
+                    <div class="h">{{ s.club ?? s.name }}</div>
+                    <div class="muted">{{ s.manager ?? 'no career in it' }}</div>
+                  </div>
+                  <div class="two">
+                    <div class="box"><span class="k tiny">Season</span><b class="n">{{ s.season ? seasonLabel(s.season) : '—' }}</b></div>
+                    <div class="box"><span class="k tiny">In game</span><b class="n small">{{ s.date ? shortDay(s.date) : '—' }}</b></div>
+                  </div>
+                  <div class="muted when">Saved {{ when(s.played) }}</div>
+                </button>
+              } @empty {
+                @if (!loading()) { <p class="empty-state">No saved careers yet.</p> }
               }
             </div>
           </section>
-        }
+        </div>
 
-        <!-- the rest -->
-        @if (rest().length) {
-          <div class="others">
-            @for (s of rest(); track s.file) {
-              <section class="card" [class.open]="s.open">
-                <header>
-                  <fl-crest kind="clubs" [id]="null" [name]="s.club ?? s.name" style="--crest-size: 34px" />
-                  <div><b>{{ s.club ?? s.name }}</b><small>{{ s.manager ?? 'no career in it' }}</small></div>
-                </header>
-                <dl>
-                  <dt>In-game date</dt><dd>{{ s.date ? day(s.date) : '—' }}</dd>
-                  <dt>Save</dt><dd>{{ s.name }}</dd>
-                  <dt>Last played</dt><dd>{{ when(s.played) }}</dd>
-                  <dt>On disk</dt><dd>{{ s.megabytes }} MB</dd>
-                </dl>
-                @if (renaming() === s.file) {
-                  <div class="rename">
-                    <input class="search" [ngModel]="newName()" (ngModelChange)="newName.set($event)"
-                           (keyup.enter)="rename(s)" (keyup.escape)="renaming.set(null)" aria-label="New name" />
-                    <button class="ghost" (click)="rename(s)">Save</button>
-                  </div>
-                }
-                <footer>
-                  @if (s.open) { <span class="chip good">open</span> } @else {
-                    <button class="ghost" (click)="open(s)" [disabled]="busy()">Load</button>
-                  }
-                  <button class="ghost" (click)="startRename(s)" [disabled]="busy()">Rename</button>
-                  <span class="spacer"></span>
-                  <button class="ghost danger" (click)="remove(s)" [disabled]="busy() || s.open">Delete</button>
-                </footer>
-              </section>
+        <!-- what is in the save you picked -->
+        <section class="panel detail">
+          @if (chosen(); as s) {
+            <div class="k">Save details · {{ s.name }}</div>
+            <div class="who-row">
+              <fl-crest kind="clubs" [id]="null" [name]="s.club ?? s.name" style="--crest-size: 60px" />
+              <div><div class="h big2">{{ s.club ?? s.name }}</div>
+                <div class="muted">Manager: {{ s.manager ?? 'nobody — the world as it came' }}</div></div>
+            </div>
+            <div class="three">
+              <div class="box"><span class="k tiny">Season</span><b class="n">{{ s.season ? seasonLabel(s.season) : '—' }}</b></div>
+              <div class="box"><span class="k tiny">In-game date</span><b class="n small">{{ s.date ? shortDay(s.date) : '—' }}</b></div>
+              <div class="box"><span class="k tiny">On disk</span><b class="n">{{ s.megabytes }}<i>MB</i></b></div>
+            </div>
+            <div class="box line-box">
+              <span class="dot" [class.on]="s.open"></span>
+              <span>{{ s.open ? 'This save is open: the career screens are reading it.' : 'Not open. Loading it closes whichever save is open now.' }}</span>
+            </div>
+
+            @if (renaming() === s.file) {
+              <div class="rename">
+                <input class="search" [ngModel]="newName()" (ngModelChange)="newName.set($event)"
+                       (keyup.enter)="rename(s)" (keyup.escape)="renaming.set(null)" aria-label="New name" />
+                <button class="ghost" (click)="rename(s)">Save</button>
+                <button class="ghost" (click)="renaming.set(null)">Cancel</button>
+              </div>
             }
-          </div>
-        }
 
-        @if (confirming(); as f) {
-          <p class="note warn">Delete “{{ f }}”? This cannot be undone.
-            <button class="big danger-btn" (click)="reallyRemove(f)">Delete it</button>
-            <button class="ghost" (click)="confirming.set(null)">Keep it</button>
-          </p>
-        }
-      </div>
+            @if (confirming() === s.file) {
+              <div class="box warn">Delete “{{ s.name }}”? The career in it goes with it, and it cannot be undone.
+                <div class="warn-acts">
+                  <button class="ghost danger" (click)="reallyRemove(s.file)">Delete it</button>
+                  <button class="ghost" (click)="confirming.set(null)">Keep it</button>
+                </div>
+              </div>
+            }
+
+            <div class="acts-col">
+              @if (s.open) {
+                <button class="primary" routerLink="/">Continue this career</button>
+              } @else {
+                <button class="primary" (click)="open(s)" [disabled]="busy()">Load save</button>
+              }
+              <div class="row-acts">
+                <button class="ghost" (click)="startRename(s)" [disabled]="busy()">Rename</button>
+                <button class="ghost danger" (click)="remove(s)" [disabled]="busy() || s.open">Delete</button>
+              </div>
+            </div>
+          } @else {
+            <p class="empty-state">Pick a save to see what is in it.</p>
+          }
+        </section>
+      </main>
     </div>
   `,
   styles: `
-    .saves { height: 100%; overflow: auto; padding: 26px 30px 36px; }
-    .inner { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .saves-screen { display: flex; flex-direction: column; height: 100%; min-height: 0;
+      background: radial-gradient(1200px 700px at 25% 20%, rgba(196, 140, 98, .12), transparent 65%),
+                  radial-gradient(900px 600px at 100% 100%, rgba(139, 124, 255, .07), transparent 70%); }
+    .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .k.tiny { font-size: 9px; } .k.gold { color: var(--accent); }
+    .h { font: 700 24px/1 var(--heading); margin: 0; }
+    .h.big { font-size: 52px; } .h.big2 { font-size: 28px; }
+    .muted { color: var(--muted); font-size: 12px; }
     .spacer { flex: 1; }
+    .box { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .box b { display: block; font: 700 20px var(--heading); margin-top: 3px; }
+    .box b.small { font-size: 14px; }
+    .box b i { font-style: normal; font-size: 11px; color: var(--faint); margin-left: 3px; }
 
-    .head { display: flex; align-items: flex-start; gap: 18px; padding-left: 16px; border-left: 4px solid var(--accent); }
-    .head .eyebrow { font: 600 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
-    .head h1 { margin: 2px 0 0; font: italic 700 54px/.95 var(--heading); text-transform: uppercase; }
-    .head p { margin: 9px 0 0; color: var(--muted); font-size: 14px; }
-
-    .big { height: 42px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
-      font: italic 700 16px var(--heading); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
-    .big:hover:not(:disabled) { background: var(--accent-2); }
-    .big:disabled { opacity: .5; cursor: default; }
-    .big.danger-btn { background: var(--loss); color: #fff; }
-    .ghost { height: 36px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent;
-      color: var(--text); font: 600 12px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; }
-    .ghost:hover:not(:disabled) { border-color: var(--accent-line); color: var(--accent); }
+    .top { flex: none; display: flex; align-items: center; gap: 16px; padding: 18px 32px; }
+    .logo { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      background: linear-gradient(160deg, #FFCD63, #EFA42A); color: #1A1205; font: 700 17px var(--heading); }
+    .ghost { font: 600 12px var(--body-font); padding: 9px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04); color: var(--text); cursor: pointer; }
+    .ghost.gold { color: var(--accent); border-color: var(--accent-line); }
+    .ghost.danger { color: var(--danger); border-color: var(--danger-soft); }
     .ghost:disabled { opacity: .4; cursor: default; }
-    .ghost.danger { color: var(--loss); }
-    .ghost.danger:hover:not(:disabled) { border-color: var(--loss); }
+    .primary { font: 700 15px var(--body-font); padding: 14px 26px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(180deg, #FFCD63, #EFA42A); color: #1A1205; }
+    .primary:disabled { opacity: .5; cursor: default; }
 
-    .hero { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); border: 1px solid var(--line);
-      border-radius: var(--radius); overflow: hidden; }
-    .badge-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px;
-      background: linear-gradient(140deg, #4a3016, #2a1a10); position: relative; }
-    .badge-side .last { position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 4px; background: var(--accent);
-      color: var(--accent-ink); font: 700 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .1em; }
-    .badge-side b { font: italic 700 32px/1 var(--heading); text-transform: uppercase; text-align: center; color: #f3e9d8; }
-    .badge-side small { color: #c9b89a; font-size: 12.5px; }
+    .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 22px;
+      padding: 4px 32px 28px; }
+    .col { display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+    .hero { flex: none; flex-direction: row; align-items: center; gap: 30px; padding: 28px 32px;
+      background: linear-gradient(100deg, rgba(91, 58, 41, .6), var(--card-face) 55%); border-color: rgba(196, 140, 98, .3); }
+    .hero .who { flex: 1; min-width: 0; }
+    .hero .h.big { margin-top: 10px; }
+    .hero .line { margin-top: 10px; font-size: 14px; color: #D8C6B2; }
+    .hero .acts { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .small { font-size: 12px; }
 
-    .facts-side { padding: 18px 20px; background: var(--panel); display: flex; flex-direction: column; gap: 12px; }
-    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
-    .facts > div { position: relative; padding: 9px 13px; border: 1px solid var(--line); border-radius: 7px; background: rgba(0, 0, 0, .18); overflow: hidden; }
-    .facts > div::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rule, var(--accent)); }
-    .facts span { display: block; font: 600 9px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); }
-    .facts b { display: block; margin-top: 2px; font: italic 700 19px var(--heading); text-transform: uppercase;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .line { margin: 0; padding: 9px 13px; border-radius: 6px; background: var(--panel-2); font-size: 12.5px; color: var(--muted); }
-    .line b { color: var(--text); }
-    .actions { display: flex; gap: 9px; align-items: center; }
-    .rename { display: flex; gap: 7px; align-items: center; }
+    .all { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .head-row { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; }
+    .grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 16px; align-content: start;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .sv { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; cursor: pointer;
+      text-align: left; font: inherit; color: var(--text); background: var(--card-face); border: 1px solid var(--line);
+      box-shadow: var(--card-shadow); }
+    .sv.on { border-color: var(--accent-line); box-shadow: 0 0 0 3px rgba(245, 184, 61, .14), var(--card-shadow); }
+    .sv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .sv-top .k { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tag { font: 700 9px var(--body-font); letter-spacing: .1em; padding: 3px 8px; border-radius: 6px;
+      background: rgba(255, 255, 255, .07); color: var(--muted); }
+    .tag.open { background: var(--accent-soft); color: var(--accent); }
+    .sv-who .h { font-size: 22px; }
+    .sv-who .muted { margin-top: 5px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .when { font-size: 11px; }
 
-    .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .card { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 12px; border: 1px solid var(--line);
-      border-radius: var(--radius); background: var(--panel); position: relative; overflow: hidden; }
-    .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--info); }
-    .card.open::before { background: var(--accent); }
-    .card header { display: flex; align-items: center; gap: 11px; }
-    .card header b { display: block; font: italic 700 19px var(--heading); text-transform: uppercase; }
-    .card header small { display: block; font-size: 11.5px; color: var(--muted); }
-    .card dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 0; font-size: 12.5px; }
-    .card dt { color: var(--muted); }
-    .card dd { margin: 0; text-align: right; font-weight: 600; }
-    .card footer { display: flex; gap: 7px; align-items: center; margin-top: auto; padding-top: 4px; }
+    .detail { min-height: 0; gap: 14px; overflow-y: auto; }
+    .who-row { display: flex; align-items: center; gap: 16px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .line-box { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+    .line-box .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); flex: none; }
+    .line-box .dot.on { background: #3DD9C1; box-shadow: 0 0 8px #3DD9C1; }
+    .box.warn { border-color: var(--danger-soft); color: var(--text); font-size: 13px; }
+    .warn-acts { display: flex; gap: 10px; margin-top: 10px; }
+    .rename { display: flex; gap: 8px; }
+    .rename .search { flex: 1; }
+    .acts-col { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+    .row-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .note.warn { display: flex; gap: 10px; align-items: center; border-color: var(--loss); color: var(--text); }
+    @media (max-width: 1400px) { .body { grid-template-columns: minmax(0, 1fr) 380px; } }
   `,
 })
 export class SavesPage implements OnInit {
@@ -191,7 +230,30 @@ export class SavesPage implements OnInit {
 
   /** The API lists them most recently played first, so the first is the one to carry on with. */
   protected readonly latest = computed(() => this.saves()[0] ?? null);
-  protected readonly rest = computed(() => this.saves().slice(1));
+
+  /** Which save the details card is reading: the one clicked, else the one played last. */
+  protected readonly picked = signal<string | null>(null);
+  protected readonly chosen = computed(() =>
+    this.saves().find(s => s.file === this.picked()) ?? this.latest());
+
+  /** 2026 is the 2026/27 season, as the rest of the career writes it. */
+  protected seasonLabel(year: number) {
+    return `${year}/${String((year + 1) % 100).padStart(2, '0')}`;
+  }
+
+  protected shortDay(iso: string) {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  /** The line under the club on the big card: where the career has got to. */
+  protected heroLine(s: SaveInfo): string {
+    const said: string[] = [];
+    if (s.manager) said.push(s.manager);
+    if (s.season) said.push(`season ${this.seasonLabel(s.season)}`);
+    if (s.date) said.push(this.shortDay(s.date));
+    said.push(s.open ? 'open now' : 'not open');
+    return said.join(' · ');
+  }
 
   /** "3 days ago", "today 14:52": when you last touched it, said the way you would say it. */
   protected when(iso: string): string {

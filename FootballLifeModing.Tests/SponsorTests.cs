@@ -7,11 +7,18 @@ namespace FootballLifeModing.Tests;
 
 /// <summary>
 /// Who pays to have their name on a club (docs/sponsorship.md). A club's commercial income used
-/// to be one number worked out from what its squad was worth; it is the sum of four signed deals
+/// to be one number worked out from what its squad was worth; it is the sum of three signed deals
 /// now, and what the next one is worth depends on how big a name the club has become.
 /// </summary>
 public class SponsorTests
 {
+    /// <summary>Takes the richest proposal for every slot on the table, as a manager in a hurry would.</summary>
+    static void SignEverything(CareerGame game)
+    {
+        foreach (var slot in game.Sponsors().Offers.GroupBy(o => o.Slot))
+            game.AcceptSponsor(slot.MaxBy(o => o.Annual)!.Id);
+    }
+
     [Fact]
     public void Every_club_in_the_world_has_somebody_paying_to_be_on_it()
     {
@@ -24,17 +31,41 @@ public class SponsorTests
 
             var deals = db.Connection.Rows<(long Club, string Slot, long Annual)>(
                 "SELECT club_id, slot, annual FROM career_sponsor");
-            Assert.Equal(clubs.Count * Sponsorship.Slots.Length, deals.Count);
+            // every club but yours has its three; yours is choosing (see below)
+            Assert.Equal((clubs.Count - 1) * Sponsorship.Slots.Length, deals.Count);
+            Assert.Equal(3, Sponsorship.Slots.Length);
             Assert.All(deals, d => Assert.True(d.Annual > 0, $"club {d.Club} has a {d.Slot} deal worth nothing"));
 
             // and the club's commercial income IS what those deals pay, not a number beside them
-            foreach (var club in clubs)
+            foreach (var club in clubs.Where(c => c != clubs[3]))
             {
                 var signed = deals.Where(d => d.Club == club).Sum(d => d.Annual);
                 var income = db.Connection.ExecuteScalar<long>(
                     "SELECT commercial_income FROM career_club WHERE club_id = @club", new { club });
                 Assert.Equal(signed, income);
             }
+        }
+    }
+
+    [Fact]
+    public void A_new_manager_chooses_the_club_s_sponsors_on_the_first_day()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            // nothing inherited: three proposals for each of the three slots, and a message saying so
+            var sponsors = game.Sponsors();
+            Assert.Empty(sponsors.Deals);
+            Assert.Equal(Sponsorship.Slots.Length * Sponsorship.Shapes.Length, sponsors.Offers.Count);
+            Assert.Contains(game.Inbox(), m => m.Subject.StartsWith("Sponsors want the", StringComparison.Ordinal));
+
+            SignEverything(game);
+            Assert.Equal(Sponsorship.Slots.Length, game.Sponsors().Deals.Count);
+            Assert.True(db.Connection.ExecuteScalar<long>(
+                "SELECT commercial_income FROM career_club WHERE club_id = @club", new { club = clubs[3] }) > 0);
         }
     }
 
@@ -76,7 +107,7 @@ public class SponsorTests
     }
 
     [Fact]
-    public void A_deal_that_runs_out_under_you_is_put_to_you_rather_than_signed_for_you()
+    public void A_deal_that_runs_out_is_put_to_you_when_the_new_season_starts()
     {
         var (tmp, db, clubs) = CareerTests.League();
         using (tmp)
@@ -84,19 +115,23 @@ public class SponsorTests
         {
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
-            // you inherit what the club had already agreed: nothing is on the table on day one
-            Assert.Empty(game.Sponsors().Offers);
-            Assert.NotEmpty(game.Sponsors().Deals);
+            SignEverything(game);
 
-            // the shirt falls in this summer
-            db.Connection.Execute("UPDATE career_sponsor SET until = 2025 WHERE club_id = @club AND slot = 'shirt'",
+            // the shirt falls in with the season: on 30 June it is torn up and nothing is offered
+            // for it yet — the season being written up is not the one a sponsor is buying
+            db.Connection.Execute("UPDATE career_sponsor SET until = 2026 WHERE club_id = @club AND slot = 'shirt'",
                 new { club = clubs[3] });
-            game.PlanFinances(new DateOnly(2027, 7, 1), 2026);
+            game.PlanFinances(new DateOnly(2027, 6, 30), 2026);
+            Assert.DoesNotContain(game.Sponsors().Deals, d => d.Slot == "shirt");
+            Assert.Empty(game.Sponsors().Offers);
 
+            // the first day of the new one, three companies want it
+            game.OpenSponsorTalks(new DateOnly(2027, 7, 1), 2027);
             var sponsors = game.Sponsors();
             var offers = sponsors.Offers.Where(o => o.Slot == "shirt").ToList();
             Assert.Equal(Sponsorship.Shapes.Length, offers.Count);
-            Assert.DoesNotContain(sponsors.Deals, d => d.Slot == "shirt");
+            // and only for slots that are empty: a deal still running is not up for grabs
+            Assert.All(sponsors.Offers, o => Assert.DoesNotContain(sponsors.Deals, d => d.Slot == o.Slot));
             // three different shapes, each with its own company behind it
             Assert.Equal(offers.Count, offers.Select(o => o.Kind).Distinct().Count());
             Assert.All(offers, o => Assert.True(o.Annual > 0 && o.Pitch.Length > 20));
@@ -108,14 +143,14 @@ public class SponsorTests
             game.AcceptSponsor(take.Id);
             var after = game.Sponsors();
             Assert.Contains(after.Deals, d => d.Slot == "shirt" && d.Sponsor == take.Sponsor);
-            Assert.Empty(after.Offers.Where(o => o.Slot == "shirt"));
+            Assert.DoesNotContain(after.Offers, o => o.Slot == "shirt");
             Assert.True(db.Connection.ExecuteScalar<long>(
                 "SELECT commercial_income FROM career_club WHERE club_id = @club", new { club = clubs[3] }) > before);
         }
     }
 
     [Fact]
-    public void An_offer_nobody_answers_is_signed_by_the_board_rather_than_left_blank()
+    public void An_empty_slot_draws_new_offers_every_month_until_one_is_signed()
     {
         var (tmp, db, clubs) = CareerTests.League();
         using (tmp)
@@ -123,17 +158,63 @@ public class SponsorTests
         {
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
-            db.Connection.Execute("UPDATE career_sponsor SET until = 2025 WHERE club_id = @club AND slot = 'kit'",
-                new { club = clubs[3] });
-            game.PlanFinances(new DateOnly(2027, 7, 1), 2026);
-            Assert.NotEmpty(game.Sponsors().Offers);
+            var first = game.Sponsors().Offers;
+            Assert.NotEmpty(first);
+            // on the table until the 1st of next month
+            Assert.All(first, o => Assert.Equal("2026-08-01", o.Closes));
 
-            // a month goes by with the proposals unanswered
-            game.CloseSponsorOffers(new DateOnly(2027, 9, 1));
+            // nobody answers: the board signs nothing, the offers are replaced by new companies'
+            game.RenewSponsorOffers(new DateOnly(2026, 8, 1));
+            var second = game.Sponsors();
+            Assert.Empty(second.Deals);
+            Assert.Equal(first.Count, second.Offers.Count);
+            // new companies with new numbers, not the same offers dated a month on
+            Assert.NotEqual(first.Select(o => (o.Sponsor, o.Annual)).ToHashSet(),
+                            second.Offers.Select(o => (o.Sponsor, o.Annual)).ToHashSet());
+            Assert.All(second.Offers, o => Assert.Equal("2026-09-01", o.Closes));
+            Assert.Contains(game.Inbox(), m => m.Subject.StartsWith("New offers for", StringComparison.Ordinal));
 
-            Assert.Empty(game.Sponsors().Offers);
-            Assert.Contains(game.Sponsors().Deals, d => d.Slot == "kit");
-            Assert.Contains(game.Inbox(), m => m.Subject.Contains("board has signed", StringComparison.OrdinalIgnoreCase));
+            // a slot that has been signed is left alone the month after
+            game.AcceptSponsor(second.Offers.First(o => o.Slot == "shirt").Id);
+            game.RenewSponsorOffers(new DateOnly(2026, 9, 1));
+            var third = game.Sponsors();
+            Assert.Single(third.Deals);
+            Assert.DoesNotContain(third.Offers, o => o.Slot == "shirt");
+            Assert.Equal(2 * Sponsorship.Shapes.Length, third.Offers.Count);
+        }
+    }
+
+    [Fact]
+    public void The_deals_with_a_review_are_looked_at_again_when_the_season_is_over()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            SignEverything(game);
+            db.Connection.Execute("""
+                UPDATE career_sponsor SET review_pc = 25, review_both = 1, review_place = 8, review_clubs = 8
+                WHERE club_id = @club
+                """, new { club = clubs[3] });
+            var competition = db.Connection.ExecuteScalar<long>(
+                "SELECT competition_id FROM club WHERE id = @club", new { club = clubs[3] });
+            foreach (var (club, place) in clubs.Select((c, i) => (c, i + 1)))
+                db.Connection.Execute("""
+                    INSERT OR REPLACE INTO career_league_final (season, competition_id, club_id, position)
+                    VALUES (2026, @competition, @club, @place)
+                    """, new { competition, club, place = club == clubs[3] ? 2 : place == 2 ? 4 : place });
+
+            game.ReviewSponsorsAfterSeason(new DateOnly(2027, 7, 1));
+
+            var told = Assert.Single(game.Inbox(), m => m.Subject == "Your sponsors have reviewed the deals after the season");
+            Assert.Contains("You finished 2nd of", told.Body, StringComparison.Ordinal);
+            // six places above the mark at 2.5% a place: 15% on every deal, and that is what is paid
+            var sponsors = game.Sponsors();
+            Assert.All(sponsors.Deals, d => Assert.Equal(Economy.Round(d.Annual * 1.15), d.Payable));
+            Assert.Equal(sponsors.Total, db.Connection.ExecuteScalar<long>(
+                "SELECT commercial_income FROM career_club WHERE club_id = @club", new { club = clubs[3] }));
         }
     }
 
@@ -222,6 +303,7 @@ public class SponsorTests
         {
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            SignEverything(game);
             var competition = db.Connection.ExecuteScalar<long>(
                 "SELECT competition_id FROM club WHERE id = @club", new { club = clubs[3] });
             // deals measured against a mid-table finish, reviewed both ways
@@ -245,7 +327,7 @@ public class SponsorTests
             Assert.All(sponsors.Deals, d =>
             {
                 Assert.True(d.Payable > d.Annual, $"{d.Sponsor}'s {d.SlotName} did not move");
-                Assert.Contains("Reviewed every summer", d.Review, StringComparison.Ordinal);
+                Assert.Contains("Reviewed on the 1st of every month", d.Review, StringComparison.Ordinal);
             });
 
             // nothing changed division: this is the table alone
@@ -263,6 +345,7 @@ public class SponsorTests
         {
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            SignEverything(game);
             // a deal with a relegation clause in it, signed in the top division
             db.Connection.Execute("""
                 UPDATE career_sponsor SET kind = 'bonus', down_pc = 50, up_pc = 140, signed_tier = 1
@@ -335,6 +418,41 @@ public class SponsorTests
             game.PaySponsorBonuses(2026, new DateOnly(2027, 5, 21));
             Assert.Equal(had, db.Connection.ExecuteScalar<long>(
                 "SELECT in_commercial FROM career_club WHERE club_id = @club", new { club = safe }));
+        }
+    }
+
+    [Fact]
+    public void The_deals_with_a_review_move_on_the_first_of_every_month_with_the_table()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using (tmp)
+        using (db)
+        {
+            var game = new CareerGame(db);
+            game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            SignEverything(game);
+            // every deal reviewed both ways, measured against bottom of an eight-club league
+            db.Connection.Execute("""
+                UPDATE career_sponsor SET review_pc = 25, review_both = 1, review_place = 8, review_clubs = 8
+                WHERE club_id = @club
+                """, new { club = clubs[3] });
+            var signed = game.Sponsors();
+            Assert.Equal(signed.Signed, signed.Total);
+
+            // a couple of months of football, with the 1st of each in them
+            for (var i = 0; i < 50 && string.CompareOrdinal(game.Info().Date!, "2026-11-02") < 0; i++)
+                game.SimulateTo("2026-11-02");
+
+            // the reading kept on the 1st is where the club stood then, and the deals pay from it
+            var kept = db.GetMeta("sponsor_review")!.Split(':');
+            Assert.Equal(clubs[3].ToString(), kept[0]);
+            var place = int.Parse(kept[2]);
+            var after = game.Sponsors();
+            Assert.All(after.Deals, d => Assert.Equal(
+                Economy.Round(Math.Max(1, d.Annual * Sponsorship.Reviewed(8 - place, 25, both: true))), d.Payable));
+            // and what the club is paid this month is what the screen says
+            Assert.Equal(after.Total, db.Connection.ExecuteScalar<long>(
+                "SELECT commercial_income FROM career_club WHERE club_id = @club", new { club = clubs[3] }));
         }
     }
 }

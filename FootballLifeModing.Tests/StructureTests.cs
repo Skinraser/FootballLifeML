@@ -51,7 +51,7 @@ public class StructureTests
         // the second phase starts from nothing, both groups of the first feeding its own
         Assert.Equal(PhaseCarry.None, stages[1].Carry);
         var groups = stages[1].Groups;
-        Assert.Equal(["Relegation Group"], groups.Select(g => g.Name));
+        Assert.Equal(["Liga 1 Relegation Group"], groups.Select(g => g.Name));
         // everyone but the best two of each group: eight clubs, seven matches each
         Assert.Equal([(null, "Group A", new[] { 3, 6 }), (null, "Group B", [3, 6])],
             groups[0].From.Select(f => (f.League, f.Group, f.Places.ToArray())));
@@ -60,14 +60,14 @@ public class StructureTests
         // the best two of each group go up into the Super Liga's own second stage, where they
         // play its bottom two for the two places the two divisions share
         var superLiga = moldova.Leagues.Single(l => l.Id == "mol-1");
-        var shared = SeasonStages.Of(superLiga)[1].Groups.Single(g => g.Name == "Relegation group");
+        var shared = SeasonStages.Of(superLiga)[1].Groups.Single(g => g.Name == "Super Liga Relegation Group");
         Assert.Equal([(null, null, new[] { 7, 8 }), ("mol-2", "Group A", [1, 2]), ("mol-2", "Group B", [1, 2])],
             shared.From.Select(f => (f.League, f.Group, f.Places.ToArray())));
 
         // that group's winner takes one of the two places; the other is played for in a bracket
         // of eight, whose losers all end up in Liga 1 and whose winner is in the Super Liga
         var up = liga1.Promotion.Single();
-        Assert.Equal(("mol-1", "Relegation group", "mol-1"), (up.To, up.Group, up.In));
+        Assert.Equal(("mol-1", "Super Liga Relegation Group", "mol-1"), (up.To, up.Group, up.In));
         Assert.Equal([1, 1], up.Places);
         Assert.Empty(superLiga.Relegation);
         var bracket = PlayoffStages.Of(superLiga.Playoffs.Single());

@@ -24,7 +24,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <UiSources Include="$(UiDir)career\**\*;$(UiDir)src\**\*;$(UiDir)angular.json;$(UiDir)package.json;$(UiDir)tsconfig*.json" />
+    <UiSources Include="$(UiDir)career\**\*;$(UiDir)src\**\*;$(UiDir)public\**\*;$(UiDir)angular.json;$(UiDir)package.json;$(UiDir)tsconfig*.json" />
   </ItemGroup>
 
   <Target Name="InstallCareerUi" BeforeTargets="BuildCareerUi" Condition="'$(SkipUiBuild)' != 'true' And !Exists('$(UiDir)node_modules')">

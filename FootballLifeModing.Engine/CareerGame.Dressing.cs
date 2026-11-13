@@ -135,11 +135,22 @@ public sealed partial class CareerGame
     /// player who was already furious last week is not news again, and a squad of twenty would
     /// otherwise fill the inbox every Monday.
     /// </summary>
+    /// <summary>How long after saying a player is unhappy the career keeps quiet about him.</summary>
+    const int UnrestQuietDays = 28;
+
     void TellAboutUnrest(Row c, DateOnly d, long club, IReadOnlyDictionary<long, double> next, IReadOnlyDictionary<long, double> before)
     {
+        // and a man hovering on the line crosses it most weeks — up after one game, down after
+        // the next — so once said, it is not said again for a month. Jaidon Anthony was
+        // "unhappy" five Mondays running and stopped the career every time.
+        var told = _conn.Rows<long>("""
+            SELECT link_id FROM message
+            WHERE kind = 'dressing-room' AND link_kind = 'player' AND subject LIKE '% is unhappy' AND date > @since
+            """, new { since = Iso(d.AddDays(-UnrestQuietDays)) }).ToHashSet();
         var crossed = next
             .Where(m => m.Value < Morale.Unrest && before.GetValueOrDefault(m.Key, Morale.Settled) >= Morale.Unrest)
             .Select(m => m.Key)
+            .Where(id => !told.Contains(id))
             .ToList();
         if (crossed.Count == 0) return;
         var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM player WHERE id IN @ids", new { ids = crossed })

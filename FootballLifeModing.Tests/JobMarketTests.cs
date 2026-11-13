@@ -216,7 +216,7 @@ public class JobMarketTests
             VALUES (@club, @competition, '2026-07-01', '2026-07-29', 'between managers', 45)
             """, new { club = clubs[5], competition });
         var said = game.Apply(clubs[5]);
-        Assert.Contains("2026-07-08", said);
+        Assert.Contains("8 July", said);
         var talking = Assert.Single(game.Jobs().Talking);
         Assert.Equal("application", talking.Kind);
         Assert.Throws<InvalidOperationException>(() => game.Apply(clubs[5]));

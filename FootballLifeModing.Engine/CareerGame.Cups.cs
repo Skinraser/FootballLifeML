@@ -111,10 +111,11 @@ public sealed partial class CareerGame
         if (cups.Count == 0) return 0;
         var c = Require();
         var season = c.SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var played = 0;
         foreach (var (country, cup) in cups.Select(w => (w.Country, w.Cup)))
         {
+            // a cup keeps its own country's year, as that country's league does
+            var shift = ShiftFor(country, season);
             for (var k = 0; k < cup.Rounds.Count; k++)
             {
                 var round = cup.Rounds[k];
@@ -407,11 +408,11 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c == null) return [];
-        var shift = FileSeason() == 0 ? 0 : c.SeasonYear - FileSeason();
         var days = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var (country, cup) in WorldCups().Select(w => (w.Country, w.Cup)))
             foreach (var round in cup.Rounds)
             {
+                var shift = ShiftFor(country, c.SeasonYear);
                 if (RoundDay(country, round.Date, shift) is { } day) days[$"{cup.Id}/{round.Id}"] = Iso(day);
                 if (RoundDay(country, round.SecondDate, shift) is { } second) days[$"{cup.Id}/{round.Id}/2"] = Iso(second);
             }
@@ -423,12 +424,14 @@ public sealed partial class CareerGame
     public CupView? Cup(string cupId, int? of = null)
     {
         EnsureWorldSeason();
-        var w = WorldCups().FirstOrDefault(w => w.Cup.Id == cupId);
+        // a super cup is a cup of one match, kept the same way: reading it by id finds it too,
+        // so the screens draw it like any other knockout rather than showing nothing
+        var w = AllCups().FirstOrDefault(w => w.Cup.Id == cupId);
         if (w == null) return null;
         var c = Current;
         if (c == null) return null;
         var season = of ?? c.SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
+        var shift = ShiftFor(w.Country, season);
         var ties = _conn.Rows<CupTieRow>("""
             SELECT t.id AS Id, t.round AS Round, t.round_no AS RoundNo, t.slot AS Slot, t.date AS Date, t.second_date AS SecondDate,
                    t.home_club_id AS HomeId, h.name AS Home, t.away_club_id AS AwayId, a.name AS Away,
@@ -505,7 +508,6 @@ public sealed partial class CareerGame
         var cups = WorldCups();
         if (cups.Count == 0) return [];
         var season = c.SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var entered = _conn.Rows<(string Cup, string Round)>(
             "SELECT cup, round FROM career_cup_entry WHERE season = @season AND club_id = @clubId", new { season, clubId });
         var dates = new List<CupDateView>();
@@ -514,6 +516,7 @@ public sealed partial class CareerGame
             var cup = cups.FirstOrDefault(w => w.Cup.Id == cupId)?.Cup;
             if (cup == null) continue;
             if (KnockedOut(season, cupId, clubId)) continue;
+            var shift = ShiftFor(cups.First(w => w.Cup.Id == cupId).Country, season);
             var from = Math.Max(0, cup.Rounds.ToList().FindIndex(r => r.Id == firstRound));
             foreach (var round in cup.Rounds.Skip(from))
             {

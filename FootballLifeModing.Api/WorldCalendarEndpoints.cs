@@ -114,6 +114,31 @@ static class WorldCalendarEndpoints
         g.MapGet("/cup", (World w, string id, int? season) => w.Run(db => Game(w, db).Cup(id, season)));
 
         // one competition's whole season, round by round (the id carries a slash for a body's, so it's a query)
+        // what the world screen's lists are made of: a line a league, with the clubs it has, who
+        // leads it today and how much of it your scouting knows, and the world's clubs in order
+        g.MapGet("/overview", (World w, int? top) => w.Run(db =>
+        {
+            var game = Game(w, db);
+            var on = CareerDate(db);
+            var badges = Badges(w, db);
+            var facts = game.Overview(top ?? 8);
+            var byCompetition = facts.Leagues.ToDictionary(l => l.CompetitionId);
+            var mine = new CareerGame(db).Info().CompetitionId;
+            var rows = Competitions(w, on).Where(c => c.Kind == WorldCalendar.League)
+                .Select(c => Row(c, on, badges))
+                .Where(r => r.CompetitionId is { } id && byCompetition.ContainsKey(id))
+                .Select(r =>
+                {
+                    var f = byCompetition[r.CompetitionId!.Value];
+                    return new WorldLeagueRow(r.Id, r.Name, r.Scope, r.ScopeId, r.NationId, r.CompetitionId.Value,
+                        r.Level ?? 1, f.Clubs, f.LeaderId, f.Leader, f.Scouted, r.CompetitionId == mine,
+                        r.BadgeKind, r.BadgeId, r.State, r.Stage);
+                })
+                .OrderBy(r => r.Country, StringComparer.OrdinalIgnoreCase).ThenBy(r => r.Tier)
+                .ToList();
+            return new WorldOverviewView(rows, facts.Ranking, facts.You);
+        }));
+
         g.MapGet("/competition", (World w, string id, string? date) =>
             w.Run(db =>
             {
@@ -268,3 +293,11 @@ public sealed record WorldTableView(WorldLeagueView? League, List<StandingRow> T
                                     List<CareerGame.PlaceMark>? Places = null);
 
 public sealed record WorldFixturesView(WorldLeagueView? League, List<FixtureView> Fixtures);
+
+/// <param name="Scouted">0–100: what your staff know of the players in that league, on average.</param>
+public sealed record WorldLeagueRow(string Id, string Name, string Country, string CountryId, int? NationId,
+                                    long CompetitionId, int Tier, int Clubs, long LeaderId, string Leader,
+                                    int Scouted, bool Yours, string BadgeKind, long BadgeId, string State, string? Stage);
+
+public sealed record WorldOverviewView(IReadOnlyList<WorldLeagueRow> Leagues,
+                                       IReadOnlyList<CareerGame.ClubRank> Ranking, CareerGame.ClubRank? You);

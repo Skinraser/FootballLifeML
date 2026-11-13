@@ -379,11 +379,18 @@ public class CareerTests
     {
         Assert.Equal(Seeded.Rng(42, 1, 7).Next(), Seeded.Rng(42, 1, 7).Next());
         // the value curve is a fixed function of level and age, so the same player is worth the
-        // same money in every run: about €76k at 65, €30m at 81, €190m at the top (docs/economy.md)
+        // same money in every run: about €14k at 65, €300k at 72, €35m at 81 and €200m at the
+        // top, which is where the real divisions at those levels sit (docs/economy.md)
         Assert.Equal(Economy.Value(65, 25), Economy.Value(65, 25));
-        Assert.InRange(Economy.Value(65, 25), 50_000, 120_000);
-        Assert.InRange(Economy.Value(81, 25), 20_000_000, 45_000_000);
+        Assert.InRange(Economy.Value(65, 25), 8_000, 25_000);
+        Assert.InRange(Economy.Value(72, 25), 150_000, 600_000);
+        Assert.InRange(Economy.Value(81, 25), 20_000_000, 50_000_000);
         Assert.InRange(Economy.Value(89, 27), 150_000_000, 250_000_000);
+        // and a wage is a falling share of a value, not a fixed one: the man at the bottom is paid
+        // a living wage against almost nothing, the man at the top a fraction of what he'd fetch
+        Assert.True(Economy.Value(62, 27) / Economy.Wage(Economy.Value(62, 27))
+                  < Economy.Value(82, 27) / Economy.Wage(Economy.Value(82, 27)));
+        Assert.Equal(Economy.WageFloor, Economy.Wage(Economy.Value(40, 27)));
         Assert.True(Contracts.Demand(1_000_000, SquadStatus.Key, 0, staying: false) > Contracts.Demand(1_000_000, SquadStatus.Backup, 0, staying: false));
     }
 

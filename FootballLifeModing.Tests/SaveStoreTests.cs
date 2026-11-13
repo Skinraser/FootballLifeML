@@ -116,6 +116,26 @@ public class SaveStoreTests
     }
 
     [Fact]
+    public async Task The_save_being_played_can_be_renamed_without_losing_what_is_in_it()
+    {
+        var (tmp, world, clubs) = World();
+        using var _t = tmp;
+        var saves = StoreIn(tmp, world);
+        var path = saves.Create("Playing");
+        using var open = new FootballLifeModing.Api.World(path, Path.Combine(tmp.Path, "structures"), Path.Combine(tmp.Path, "snapshots"));
+        // a career written into the open save and not yet folded back out of its log
+        await open.Run(db => new CareerGame(db).Start("Manager", clubs[0]));
+
+        var to = await open.RenameOpen(() => saves.Rename("Playing.fl26db", "Renamed"));
+
+        Assert.Equal(to, open.Db.Path);
+        Assert.False(File.Exists(path + "-wal"), "the log must not be left behind under the old name");
+        Assert.Equal("Manager", await open.Run(db => new CareerGame(db).Info().Manager));
+        open.Db.Dispose();
+        Assert.Equal("Manager", saves.All().Single().Manager);
+    }
+
+    [Fact]
     public void A_name_that_cannot_be_a_file_is_refused_or_cleaned_up()
     {
         var (tmp, world, _) = World();

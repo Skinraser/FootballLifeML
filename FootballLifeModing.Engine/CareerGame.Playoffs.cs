@@ -107,7 +107,7 @@ public sealed partial class CareerGame
             var found = false;
             foreach (var year in new[] { c.SeasonYear, c.SeasonYear - 1 })
             {
-                shift = FileSeason() == 0 ? 0 : year - FileSeason();
+                shift = ShiftFor(po.League.Country, year);
                 weeks = Weeks(po, year, shift);
                 if (Span(po, shift, weeks) is not { } span || day < span.From || day > span.To) continue;
                 (season, found) = (year, true);
@@ -158,7 +158,7 @@ public sealed partial class CareerGame
     /// </summary>
     bool PlayoffOver(LeaguePlayoff po, int season, DateOnly day)
     {
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
+        var shift = ShiftFor(po.League.Country, season);
         return Span(po, shift, Weeks(po, season, shift)) is not { } span || day >= span.To;
     }
 

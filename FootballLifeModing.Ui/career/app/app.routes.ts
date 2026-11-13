@@ -11,15 +11,21 @@ export const routes: Routes = [
   { path: 'calendar', loadComponent: () => import('./pages/calendar').then(m => m.CalendarPage) },
   { path: 'fixtures', loadComponent: () => import('./pages/fixtures').then(m => m.FixturesPage) },
   { path: 'match', loadComponent: () => import('./pages/match').then(m => m.MatchPage) },
-  { path: 'competition', loadComponent: () => import('./pages/competition').then(m => m.CompetitionPage) },
+  { path: 'matchday', loadComponent: () => import('./pages/match-day').then(m => m.MatchDayPage) },
+  { path: 'match/report', loadComponent: () => import('./pages/match-report').then(m => m.MatchReportPage) },
+  // the Season tab's Competition is the country screen, opened on the league you are in: one
+  // screen reads every competition of the world, yours among them
+  { path: 'competition', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
   // another competition of your country, drawn by the World screen's component but kept inside the
   // Competition section, so opening the division below yours does not move the rail to the World
-  { path: 'competition/other', loadComponent: () => import('./pages/world-competition').then(m => m.WorldCompetitionPage) },
   { path: 'world', loadComponent: () => import('./pages/world').then(m => m.WorldPage) },
-  { path: 'world/competition', loadComponent: () => import('./pages/world-competition').then(m => m.WorldCompetitionPage) },
+  { path: 'world/body', loadComponent: () => import('./pages/world-body').then(m => m.WorldBodyPage) },
   { path: 'world/country', loadComponent: () => import('./pages/world-country').then(m => m.WorldCountryPage) },
   { path: 'transfers', loadComponent: () => import('./pages/transfers').then(m => m.TransfersPage) },
+  { path: 'scouting', loadComponent: () => import('./pages/scouting').then(m => m.ScoutingPage) },
   { path: 'development', loadComponent: () => import('./pages/development').then(m => m.DevelopmentPage) },
+  { path: 'staff', loadComponent: () => import('./pages/staff').then(m => m.StaffPage) },
+  { path: 'academy', loadComponent: () => import('./pages/academy').then(m => m.AcademyPage) },
   { path: 'dressing-room', loadComponent: () => import('./pages/dressing-room').then(m => m.DressingRoomPage) },
   { path: 'club', loadComponent: () => import('./pages/club').then(m => m.ClubPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
@@ -34,40 +40,85 @@ export const routes: Routes = [
  * rail leaves them out rather than offering screens with nothing on them (the engine answers
  * them with nothing either: CareerGame.Jobs, MyClub).
  */
-export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/dressing-room', '/transfers', '/development', '/club']);
+export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/dressing-room', '/transfers', '/development', '/staff', '/academy', '/club']);
 
 /**
- * One entry in the left rail. A `child` entry is drawn indented under the one above it — the
- * rail shows every screen at once rather than hiding half of them behind the section you are
- * in, which is what the sidebar in the mockup does.
+ * One screen in the top bar's second row: the pages of whichever section you are in.
  */
 export interface RailItem extends Section {
   /** The key of its glyph in app.ts' ICONS. */
   icon: string;
-  /** Indented under the entry above, in a smaller type. */
+  /** Kept for the screens that are reached from another page rather than named in the bar. */
   child?: boolean;
 }
 
-export const CAREER_RAIL: RailItem[] = [
-  { path: '/', title: 'Home', icon: 'home' },
-  { path: '/inbox', title: 'Inbox', icon: 'inbox' },
-  { path: '/squad', title: 'Squad', icon: 'squad' },
-  { path: '/tactics', title: 'Tactics', icon: 'tactics', child: true },
-  { path: '/dressing-room', title: 'Dressing room', icon: 'squad', child: true },
-  { path: '/development', title: 'Development', icon: 'development', child: true },
-  { path: '/transfers', title: 'Transfers', icon: 'transfers' },
-  { path: '/calendar', title: 'Calendar', icon: 'calendar' },
-  { path: '/fixtures', title: 'Fixtures', icon: 'fixtures', child: true },
-  { path: '/competition', title: 'Competition', icon: 'competition' },
-  { path: '/world', title: 'World', icon: 'world' },
-  { path: '/country', title: 'Country', icon: 'country', child: true },
-  { path: '/club', title: 'Board & Club', icon: 'club' },
-  { path: '/manager', title: 'Manager', icon: 'manager' },
-  { path: '/jobs', title: 'Jobs', icon: 'jobs' },
+/**
+ * The six sections across the top bar, each with the pages that belong to it and the colour its
+ * dot carries, as the design canvas draws them. The bar replaced a rail of sixteen screens: six
+ * things to choose from, and the ones that matter to the screen you are on under it.
+ */
+export interface NavSection {
+  id: string;
+  title: string;
+  /** The dot beside the section's name, and the tone its pages carry. */
+  colour: string;
+  pages: RailItem[];
+}
+
+export const CAREER_NAV: NavSection[] = [
+  {
+    id: 'home', title: 'Home', colour: '#F5B83D',
+    pages: [
+      { path: '/', title: 'Overview', icon: 'home' },
+      { path: '/inbox', title: 'Inbox', icon: 'inbox' },
+    ],
+  },
+  {
+    id: 'team', title: 'Team', colour: '#3DD9C1',
+    pages: [
+      { path: '/squad', title: 'Squad', icon: 'squad' },
+      { path: '/tactics', title: 'Tactics', icon: 'tactics' },
+      { path: '/dressing-room', title: 'Dressing room', icon: 'squad' },
+      { path: '/development', title: 'Development', icon: 'development' },
+      { path: '/staff', title: 'Staff', icon: 'development' },
+      { path: '/academy', title: 'Academy', icon: 'squad' },
+    ],
+  },
+  {
+    id: 'transfers', title: 'Transfers', colour: '#8B7CFF',
+    pages: [
+      { path: '/transfers', title: 'Transfers', icon: 'transfers' },
+      { path: '/scouting', title: 'Scouting', icon: 'transfers' },
+    ],
+  },
+  {
+    id: 'season', title: 'Season', colour: '#5AA9FF',
+    pages: [
+      { path: '/fixtures', title: 'Fixtures', icon: 'fixtures' },
+      { path: '/calendar', title: 'Calendar', icon: 'calendar' },
+      { path: '/competition', title: 'Competition', icon: 'competition' },
+    ],
+  },
+  {
+    id: 'world', title: 'World', colour: '#7FD18B',
+    pages: [
+      { path: '/world', title: 'All leagues', icon: 'world' },
+      { path: '/country', title: 'National team', icon: 'country' },
+    ],
+  },
+  {
+    id: 'career', title: 'Career', colour: '#FF8C97',
+    pages: [
+      { path: '/club', title: 'Board & club', icon: 'club' },
+      { path: '/manager', title: 'Manager', icon: 'manager' },
+      { path: '/jobs', title: 'Jobs', icon: 'jobs' },
+      { path: '/link', title: 'FL26 link', icon: 'club' },
+      { path: '/saves', title: 'Saves', icon: 'club' },
+    ],
+  },
 ];
 
-/**
- * The same screens as the pad walks them with LB / RB, in the rail's own order, so stepping
- * through them goes down the sidebar rather than somewhere else.
- */
+/** Every screen the bar names, in the order it names them. */
+export const CAREER_RAIL: RailItem[] = CAREER_NAV.flatMap(s => s.pages);
+
 export const CAREER_SECTIONS: Section[] = CAREER_RAIL.map(r => ({ path: r.path, title: r.title }));

@@ -21,7 +21,7 @@ import { PageHead } from '../shared/page-head';
                       [text]="j.vacancies.length + ' job' + (j.vacancies.length === 1 ? '' : 's') + ' open around the world, and what the papers are saying.'">
           <span class="chip">Your reputation · {{ j.reputation }}</span>
           <span class="chip">Clubs up to {{ j.ceiling }} will look at you</span>
-          <label class="only"><input type="checkbox" [checked]="onlyMine()" (change)="onlyMine.set($any($event.target).checked)" />
+          <label class="only"><input type="checkbox" [checked]="onlyMine()" (change)="setOnlyMine($any($event.target).checked)" />
             Only jobs I can get</label>
         </fl-page-head>
 
@@ -36,25 +36,40 @@ import { PageHead } from '../shared/page-head';
             {{ j.managing ? 'Manager of ' + j.club : 'Between jobs since ' + day(j.unemployedSince) }}</span>
         </div>
 
-        <div class="three">
-          <!-- the list -->
-          <section class="panel list">
+        <div class="jobs-split">
+          <!-- every job open, as the canvas lays them out in cards -->
+          <section class="cards" aria-label="Open jobs">
+            @if (tab() === 0) {
+              @for (v of vacancyCards(j); track v.clubId) {
+                <button class="job-card panel" [class.on]="v.clubId === picked()" (click)="picked.set(v.clubId)">
+                  <div class="top">
+                    <fl-crest kind="clubs" [id]="v.clubId" [name]="v.club" style="--crest-size: 44px" />
+                    <span class="who"><b>{{ v.club }}</b><small>{{ v.competition }}{{ v.nation ? ' · ' + v.nation : '' }}</small></span>
+                    <span class="tag" [style.background]="v.tagBg" [style.color]="v.tagFg">{{ v.tag }}</span>
+                  </div>
+                  <div class="figures">
+                    <div><span class="label">Job size</span><b class="n">{{ v.size }}</b></div>
+                    <div><span class="label">Reach</span><b class="n info">{{ v.reach }}</b></div>
+                    <div><span class="label">Closes</span><b class="n">{{ v.closes }}</b></div>
+                  </div>
+                  <p class="why">{{ v.reason }}</p>
+                  <div class="chance">
+                    <div class="line"><span class="muted">Your chance</span><b [style.color]="v.colour">{{ v.chance }}%</b></div>
+                    <div class="bar"><i [style.width.%]="v.chance" [style.background]="v.colour"></i></div>
+                  </div>
+                </button>
+              } @empty {
+                <p class="empty-state">No jobs are open just now. One falls open when a club's season goes badly wrong.</p>
+              }
+            }
+          </section>
+
+          <section class="panel list" [class.hidden]="tab() === 0">
             <div class="panel-head">
               <h2 class="title">{{ tabs[tab()] }}<span class="sub">{{ counts(j)[tab()] }}</span></h2>
             </div>
             <div class="scroller">
               @switch (tab()) {
-                @case (0) {
-                  @for (v of vacancies(j); track v.clubId) {
-                    <button class="job" [class.on]="v.clubId === picked()" (click)="picked.set(v.clubId)">
-                      <fl-crest kind="clubs" [id]="v.clubId" [name]="v.club" style="--crest-size: 30px" />
-                      <span class="body"><b>{{ v.club }}</b><small>{{ v.competition }}{{ v.nation ? ' · ' + v.nation : '' }}</small></span>
-                      <span class="fit" [class]="fitClass(v, j)">{{ fit(v, j) }}</span>
-                    </button>
-                  } @empty {
-                    <p class="empty-state">No jobs are open just now. One falls open when a club's season goes badly wrong.</p>
-                  }
-                }
                 @case (1) {
                   @for (o of j.talking; track o.id) {
                     <button class="job" [class.on]="o.id === pickedOffer()" (click)="pickedOffer.set(o.id)">
@@ -93,7 +108,25 @@ import { PageHead } from '../shared/page-head';
                     <div>
                       <span class="eyebrow">{{ v.competition }}{{ v.nation ? ' · ' + v.nation : '' }}</span>
                       <h2>{{ v.club }}</h2>
-                      <p>{{ v.reason }}.</p>
+                    </div>
+                    <span class="chance-ring" role="img" [attr.aria-label]="'Your chance ' + chanceOf(v, j) + ' per cent'"
+                          [style.background]="'conic-gradient(' + chanceColour(chanceOf(v, j)) + ' 0 ' + chanceOf(v, j) + '%, rgba(255,255,255,.07) ' + chanceOf(v, j) + '%)'">
+                      <span class="in"><b class="n" [style.color]="chanceColour(chanceOf(v, j))">{{ chanceOf(v, j) }}%</b></span>
+                    </span>
+                  </div>
+                  <p class="why-tile">{{ v.reason }}.</p>
+                  <div class="compare">
+                    <span class="label">How it measures against you</span>
+                    @for (c of compare(v, j); track c.key) {
+                      <div class="cmp">
+                        <span class="muted">{{ c.key }}</span>
+                        <span class="track"><i [style.width.%]="c.yours"></i><em [style.left.%]="c.theirs" [style.background]="c.colour"></em></span>
+                        <span class="n" [style.color]="c.colour">{{ c.delta }}</span>
+                      </div>
+                    }
+                    <div class="cmp-key">
+                      <span><i class="you"></i>{{ j.managing ? j.club : 'you' }}</span>
+                      <span><i class="them"></i>{{ v.club }}</span>
                     </div>
                   </div>
                   <div class="tiles">
@@ -176,6 +209,51 @@ import { PageHead } from '../shared/page-head';
     }
   `,
   styles: `
+    /* ----------------------------------------- the job market, as the canvas lays it out */
+    .jobs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 520px);
+      grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; min-height: 0; }
+    .jobs-split > .detail { grid-column: 2; grid-row: 1; min-height: 0; }
+    .jobs-split > .brief { grid-column: 2; grid-row: 2; min-height: 0; overflow: auto; }
+    .jobs-split > .cards { grid-row: 1 / span 2; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: min-content;
+      gap: 14px; overflow-y: auto; min-height: 0; align-content: start; }
+    .job-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; text-align: left; cursor: pointer;
+      color: var(--text); font: inherit; }
+    .job-card.on { border-color: rgba(245, 184, 61, .55); box-shadow: 0 0 0 3px rgba(245, 184, 61, .14), var(--card-shadow); }
+    .job-card .top { display: flex; align-items: center; gap: 12px; }
+    .job-card .who { flex: 1; min-width: 0; }
+    .job-card .who b { display: block; font: 700 20px var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .job-card .who small { display: block; font-size: 12px; color: var(--faint); margin-top: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .job-card .tag { font-size: 10px; font-weight: 700; letter-spacing: .1em; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .job-card .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .job-card .figures b { display: block; margin-top: 3px; font-size: 18px; }
+    .job-card .figures .info { color: #8cc4ff; }
+    .job-card .why { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .job-card .chance { margin-top: auto; }
+    .job-card .chance .line { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+    .job-card .chance .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); margin-top: 6px; overflow: hidden; }
+    .job-card .chance .bar i { display: block; height: 100%; border-radius: 3px; }
+    .list.hidden { display: none; }
+
+    .chance-ring { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .chance-ring .in { width: 56px; height: 56px; border-radius: 50%; background: #111827; display: grid; place-items: center; }
+    .chance-ring b { font-size: 19px; }
+    .why-tile { margin: 0; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .compare { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .cmp { display: grid; grid-template-columns: 130px 1fr 54px; gap: 12px; align-items: center; padding: 5px 0; font-size: 12px; }
+    .cmp .track { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); }
+    .cmp .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: rgba(196, 140, 98, .55); }
+    .cmp .track em { position: absolute; top: -4px; width: 4px; height: 16px; border-radius: 2px; transform: translateX(-2px); }
+    .cmp .n { text-align: right; font-size: 14px; }
+    .cmp-key { display: flex; gap: 16px; font-size: 11px; color: var(--faint); margin-top: 6px; }
+    .cmp-key i { display: inline-block; margin-right: 6px; }
+    .cmp-key .you { width: 12px; height: 6px; border-radius: 3px; background: rgba(196, 140, 98, .55); }
+    .cmp-key .them { width: 4px; height: 12px; border-radius: 2px; background: #6fe6d3; vertical-align: -2px; }
+
+    @media (max-width: 1400px) { .jobs-split { grid-template-columns: minmax(0, 1fr); } }
     .jobs { grid-template-rows: auto auto 1fr; }
     .three { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr) minmax(280px, 1fr); gap: 14px; min-height: 0; }
     .spacer { flex: 1; }
@@ -189,7 +267,7 @@ import { PageHead } from '../shared/page-head';
     .job.on { background: var(--panel-3); box-shadow: inset 3px 0 0 var(--accent); }
     .job b { display: block; font-size: 13px; font-weight: 600; }
     .job small { display: block; font-size: 11.5px; color: var(--muted); }
-    .job .fit { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 4px; font: 700 10.5px 'Barlow', sans-serif;
+    .job .fit { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 4px; font: 600 10.5px var(--body-font);
       text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
     .job .fit.strong { color: var(--good); border-color: rgba(53, 208, 127, .45); }
     .job .fit.possible { color: var(--info); border-color: rgba(74, 140, 255, .45); }
@@ -197,24 +275,24 @@ import { PageHead } from '../shared/page-head';
 
     .club-banner { display: flex; align-items: center; gap: 16px; padding: 16px 18px; margin-bottom: 14px; border-radius: 8px;
       background: linear-gradient(100deg, #1d3f2c, #16233f 72%); }
-    .club-banner .eyebrow { font: 600 9.5px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-    .club-banner h2 { margin: 2px 0 4px; font: italic 700 34px/1 var(--heading); text-transform: uppercase; }
+    .club-banner .eyebrow { font: 600 9.5px var(--body-font); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .club-banner h2 { margin: 2px 0 4px; font: 700 34px/1 var(--heading); }
     .club-banner p { margin: 0; color: var(--muted); font-size: 13px; }
     .tiles .tile b.small { font-size: 16px; }
 
     /* the press column */
     .brief { overflow: auto; min-height: 0; }
-    .brief .masthead { font: italic 700 40px/1 var(--heading); text-transform: uppercase; }
+    .brief .masthead { font: 700 40px/1 var(--heading); }
     .brief .strap { font-family: var(--serif); font-style: italic; font-size: 13px; color: var(--paper-muted); }
     .brief hr { border-top: 2px solid var(--paper-ink); }
     .brief .rumours { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 5px 9px; background: var(--paper-red);
-      color: var(--paper); font: italic 700 15px var(--heading); text-transform: uppercase; letter-spacing: .05em; }
+      color: var(--paper); font: 700 15px var(--heading); text-transform: uppercase; letter-spacing: .05em; }
     .brief .rumours i { margin-left: auto; font-style: normal; font-size: 12px; }
     .brief .story { padding: 9px 0; border-bottom: 1px solid var(--paper-line); }
-    .brief .source { display: flex; justify-content: space-between; gap: 8px; font: 700 9px 'Barlow', sans-serif;
+    .brief .source { display: flex; justify-content: space-between; gap: 8px; font: 600 9px var(--body-font);
       text-transform: uppercase; letter-spacing: .1em; color: var(--paper-red); }
     .brief .source em { font-style: normal; color: var(--paper-muted); }
-    .brief h4 { margin: 4px 0 0; font: 700 15px/1.2 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+    .brief h4 { margin: 4px 0 0; font: 700 15px var(--heading); text-transform: uppercase; letter-spacing: -.01em; }
     .brief .quiet { color: var(--paper-muted); font-style: italic; }
 
     @media (max-width: 1400px) { .three { grid-template-columns: minmax(240px, 1fr) minmax(0, 1.4fr); } .brief { display: none; } }
@@ -242,6 +320,62 @@ export class JobsPage extends CareerPage {
   }
 
   /** How likely they are to have you: your reputation against what the job wants. */
+  /**
+   * What the chance of getting a job comes to, in the one honest measure the career keeps: how
+   * far your reach (reputation plus what your form has earned) runs past what the job wants.
+   */
+  protected chanceOf(v: Vacancy, j: JobsView): number {
+    if (v.talking) return 80;
+    const edge = j.ceiling - v.reputation;
+    return Math.max(2, Math.min(96, Math.round(50 + edge * 3.2)));
+  }
+
+  protected chanceColour(chance: number): string {
+    return chance >= 60 ? '#3DD9C1' : chance >= 40 ? '#F5B83D' : '#FF8C97';
+  }
+
+  /** Every open job as a card, in the order the canvas reads them: the likeliest first. */
+  protected vacancyCards(j: JobsView) {
+    return this.vacancies(j).map(v => {
+      const chance = this.chanceOf(v, j);
+      return {
+        ...v,
+        chance, colour: this.chanceColour(chance),
+        size: v.reputation,
+        reach: j.ceiling,
+        closes: this.dayMonth(v.closes),
+        tag: v.talking ? 'TALKING' : v.within ? 'OPEN TO YOU' : 'LONG SHOT',
+        tagBg: v.talking ? 'rgba(139,124,255,.15)' : v.within ? 'rgba(61,217,193,.15)' : 'rgba(255,255,255,.06)',
+        tagFg: v.talking ? '#B3A8FF' : v.within ? '#6FE6D3' : '#9AA4B6',
+      };
+    });
+  }
+
+  /** The three things a job is weighed by, against where you stand now. */
+  protected compare(v: Vacancy, j: JobsView) {
+    const rows: [string, number, number][] = [
+      ['Job size', j.reputation, v.reputation],
+      ['What they want', j.reputation, v.reputation],
+      ['Your reach', j.ceiling, v.reputation],
+    ];
+    return rows.map(([key, yours, theirs]) => {
+      const span = Math.max(yours, theirs, 1) * 1.15;
+      const delta = yours - theirs;
+      return {
+        key,
+        yours: Math.round((yours / span) * 100),
+        theirs: Math.round((theirs / span) * 100),
+        delta: (delta >= 0 ? '+' : '−') + Math.abs(Math.round(delta)),
+        colour: delta >= 0 ? '#6FE6D3' : '#FF8C97',
+      };
+    });
+  }
+
+  protected dayMonth(iso: string | null | undefined): string {
+    if (!iso) return '—';
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  }
+
   protected fit(v: Vacancy, j: JobsView): string {
     if (v.talking) return 'Talking';
     if (!v.within) return 'Long shot';
@@ -261,11 +395,24 @@ export class JobsPage extends CareerPage {
     return `${club} WANT A BIG NAME — A MANAGER OF ${v.reputation} AND UP`;
   }
 
+  /**
+   * Narrows the list to the jobs within reach, and moves the reading off a job the list no longer
+   * shows: the page on the right is always one of the jobs on the left.
+   */
+  protected setOnlyMine(only: boolean) {
+    this.onlyMine.set(only);
+    const j = this.jobs();
+    if (!j) return;
+    const shown = this.vacancies(j);
+    if (!shown.some(v => v.clubId === this.picked())) this.picked.set(shown[0]?.clubId ?? null);
+  }
+
   protected override async load() {
     const j = await this.api.jobs();
     this.jobs.set(j);
     this.confirm.set(false);
-    if (!j.vacancies.some(v => v.clubId === this.picked())) this.picked.set(j.vacancies[0]?.clubId ?? null);
+    const shown = this.vacancies(j);
+    if (!shown.some(v => v.clubId === this.picked())) this.picked.set(shown[0]?.clubId ?? null);
     if (!j.talking.some(o => o.id === this.pickedOffer())) this.pickedOffer.set(j.talking[0]?.id ?? null);
   }
 

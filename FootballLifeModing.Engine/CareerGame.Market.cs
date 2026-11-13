@@ -9,14 +9,6 @@ namespace FootballLifeModing.Engine;
 // The transfer market: moving a player, the other clubs' signings, and their bids for your players.
 public sealed partial class CareerGame
 {
-    static readonly (string Line, int[] Positions, int Wanted)[] Lines =
-    [
-        ("Goalkeepers", [Positions.GK], 2),
-        ("Defenders", [Positions.CB, Positions.LB, Positions.RB], 7),
-        ("Midfielders", [Positions.DMF, Positions.CMF, Positions.LMF, Positions.RMF, Positions.AMF], 7),
-        ("Forwards", [Positions.LWF, Positions.RWF, Positions.SS, Positions.CF], 4),
-    ];
-
     /// <summary>The chance, each Monday of a window, that one of the other clubs goes after a player.</summary>
     public const double BuyChance = 0.2;
     /// <summary>A club with this many first-team players buys nobody.</summary>
@@ -49,7 +41,19 @@ public sealed partial class CareerGame
                           .Select(p => Economy.Wage(Economy.Value((int)p.Level, PlayerItem.AgeAt(p.BirthDate, d))))
                           .FirstOrDefault();
         db.Update(Schemas.Player, playerId, new Dictionary<string, object?> { ["club_id"] = to }, "career", tx);
+        // sold is sold: he comes off the transfer list with the move (docs/selling.md), and
+        // everything anybody was still arguing about him is over (docs/negotiation.md)
+        Unlisted(playerId, tx);
+        CloseTalks(playerId, tx);
         SignContract(playerId, to, wage, years, status, ContractSeason(d), d, releaseClause, tx);
+        // a player from a league the career does not keep the books of has no potential yet: he
+        // gets the one he would have been given there (EnsurePeople), so his card shows a range
+        if (to == c.ClubId
+            && _conn.ExecuteScalar<long>("SELECT count(*) FROM player_growth WHERE player_id = @playerId", new { playerId }, tx) == 0
+            && _conn.Rows<(long Level, string BirthDate)>("SELECT level, birth_date FROM player WHERE id = @playerId", new { playerId }, tx)
+                   .FirstOrDefault() is { BirthDate: not null } me)
+            _conn.Execute("INSERT INTO player_growth (player_id, potential, season_start_level) VALUES (@playerId, @potential, @level)",
+                new { playerId, potential = PotentialOf(playerId, (int)me.Level, PlayerItem.AgeAt(me.BirthDate, d), from), level = me.Level }, tx);
         _conn.Execute("INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee) VALUES (@date, @playerId, @from, @to, @fee)",
             new { date = Iso(d), playerId, from, to, fee }, tx);
         MoveMoney(from, to, fee, wage, oldWage, tx);
@@ -81,17 +85,36 @@ public sealed partial class CareerGame
             var strength = BestXi(club, squad).Strength;
             var firstTeam = squad.Where(p => p.Level >= strength - FirstTeamBelow).ToList();
             if (firstTeam.Count >= FullSquad) continue;
-            var line = Lines.FirstOrDefault(l => firstTeam.Count(p => l.Positions.Contains(p.Position)) < l.Wanted);
-            if (line.Line == null) line = Lines[rng.Next(Lines.Length)];
-            if (TryBuy(club, squad, line.Positions, d, rng) is { } deal) deals.Add(deal);
+            // what his shape is short of, worst first: a manager who plays five at the back is in
+            // the market for defenders, one who plays wingers is in the market for wingers
+            var needs = Needs(club, firstTeam).OrderByDescending(n => n.Value).Select(n => n.Key).ToArray();
+            var wanted = needs.Length > 0
+                ? needs.Take(2).ToArray()
+                : [StyleOf(club).Wants.Keys.ElementAt(rng.Next(StyleOf(club).Wants.Count))];
+            if (TryBuy(club, squad, wanted, d, rng) is { } deal) deals.Add(deal);
         }
         if (deals.Count > 0) Send(d, "news", "Transfer news", string.Join(" ", deals));
         BidForYours(d, squads);
+        // and somebody comes in for one of the players you have put up for sale, which happens
+        // a good deal more often than a bid out of the blue (docs/selling.md)
+        BidsForListed(d);
+        // and somebody asks for one of your young players on loan, which until now nobody ever
+        // did: every loan began with you (docs/loans.md)
+        LoanRequests(d);
     }
 
+    /// <summary>How many of the interested clubs are in the hat; the best of them, by the size of club.</summary>
+    const int Suitors = 12;
+
     /// <summary>
-    /// Now and then a club bids for one of your players: someone around its own level. Picked
-    /// from the whole world, your players would hardly ever come up.
+    /// Now and then a club bids for one of your players. It is drawn from the WHOLE WORLD, not
+    /// only your own league: a good player at a club in a small country was previously invisible
+    /// to everybody outside it, and the one thing every career of that kind ends in — somebody
+    /// bigger coming for your best player — could not happen at all.
+    ///
+    /// The world is read through the two things it already keeps a row a club for: how strong
+    /// its side is (career_strength) and what it has to spend (career_club). No squad is loaded,
+    /// so looking at twelve thousand clubs costs one indexed query rather than twelve thousand.
     /// </summary>
     void BidForYours(DateOnly d, Dictionary<long, List<SquadPlayer>> squads)
     {
@@ -100,22 +123,66 @@ public sealed partial class CareerGame
         if (MyClub(c) is not { } mine || rng.NextDouble() >= BidChance || !squads.TryGetValue(mine, out var yours)) return;
         var pending = _conn.Rows<long>("SELECT player_id FROM transfer_offer WHERE status = 'pending'").ToHashSet();
         var lent = _conn.Rows<long>("SELECT player_id FROM loan").ToHashSet();
-        var bids = squads.Where(s => s.Key != mine)
-            .Select(s => (Club: s.Key, Strength: BestXi(s.Key, s.Value).Strength))
-            .SelectMany(b => yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id) && p.Age <= 31 && p.Level >= b.Strength - 3 && p.Level <= b.Strength + 5)
-                .Select(p => (b.Club, Player: p)))
+        var wanted = yours.Where(p => !pending.Contains(p.Id) && !lent.Contains(p.Id) && p.Age <= 31).ToList();
+        if (wanted.Count == 0) return;
+
+        // a club will look at a player from three levels below its own eleven to five above it,
+        // so the clubs that could want ANY of yours sit in one band of strength
+        var lo = wanted.Min(p => p.Level) - 5;
+        var hi = wanted.Max(p => p.Level) + 3;
+        var able = _conn.Rows<(long Club, double Strength, long Budget)>("""
+            SELECT s.club_id, s.strength, k.transfer_budget
+            FROM career_strength s JOIN career_club k ON k.club_id = s.club_id
+            JOIN club c ON c.id = s.club_id
+            WHERE s.strength BETWEEN @lo AND @hi AND s.club_id <> @mine
+              AND c.kind = 0 AND c.parent_club_id IS NULL AND c.competition_id IS NOT NULL
+            """, new { lo, hi, mine });
+        if (able.Count == 0) return;
+
+        var bids = able
+            .SelectMany(b => wanted
+                .Where(p => p.Level >= b.Strength - 3 && p.Level <= b.Strength + 5)
+                .Where(p => b.Budget >= Economy.Value(p.Level, p.Age) * 0.9)
+                .Select(p => (b.Club, b.Strength, Player: p)))
             .ToList();
         if (bids.Count == 0) return;
-        var (buyer, player) = bids[rng.Next(bids.Count)];
+        // the biggest clubs that want somebody are the ones that come, which is why a player
+        // worth the Premier League's attention does not get a bid from a village side instead
+        var shortlist = bids.OrderByDescending(x => x.Strength).Take(Suitors).ToList();
+        var (buyer, _, player) = shortlist[rng.Next(shortlist.Count)];
         var value = Economy.Value(player.Level, player.Age);
         var bid = Economy.Round(value * (0.9 + rng.NextDouble() * 0.35));
         if (bid > Budgets(buyer).Transfer) return;
         _conn.Execute("""
             INSERT INTO transfer_offer (date, player_id, buyer_club_id, fee, status, expires) VALUES (@date, @player, @buyer, @bid, 'pending', @expires)
-            """, new { date = Iso(d), player = player.Id, buyer, bid, expires = Iso(d.AddDays(OfferDays)) });
+            """, new { date = Iso(d), player = player.Id, buyer, bid, expires = Iso(OfferExpires(d)) });
         Send(d, "offer", $"{ClubName(buyer)} bid for {player.Name}",
-            $"{ClubName(buyer)} offer €{Money(bid)} for {player.Name} (valued at €{Money(value)}). Answer on Transfers → Offers within {OfferDays} days.",
+            $"{ClubName(buyer)}{Whereabouts(buyer)} offer €{Money(bid)} for {player.Name} (valued at €{Money(value)}). "
+            + AnswerBy(d),
             "player", player.Id, Importance.Alert);
+    }
+
+    /// <summary>
+    /// Where a club plays, for a bid that may have come from anywhere: its league, and its
+    /// country too when that is not your own. Empty for a club of your own division, which needs
+    /// no introduction.
+    /// </summary>
+    string Whereabouts(long club)
+    {
+        var c = Current;
+        var row = _conn.Rows<(long? Competition, string? League, string? Nation)>("""
+            SELECT cl.competition_id, co.name, n.name FROM club cl
+            LEFT JOIN competition co ON co.id = cl.competition_id
+            LEFT JOIN nation n ON n.id = cl.nation_id
+            WHERE cl.id = @club
+            """, new { club }).FirstOrDefault();
+        if (row.League == null) return "";
+        if (c != null && row.Competition == c.CompetitionId) return "";
+        var mine = c == null ? null : _conn.ExecuteScalar<string?>(
+            "SELECT n.name FROM club cl JOIN nation n ON n.id = cl.nation_id WHERE cl.id = @club", new { club = c.ClubId });
+        return row.Nation != null && row.Nation != mine
+            ? $" of the {row.League} in {row.Nation}"
+            : $" of the {row.League}";
     }
 
     /// <summary>One club's go at a player of a line, around its own level and within its budget. Returns the news, if it signed one.</summary>
@@ -125,20 +192,16 @@ public sealed partial class CareerGame
         var strength = BestXi(buyer, squad).Strength;
         var money = Budgets(buyer);
         var bill = WageBill(buyer, squad);
-        var candidates = _conn.Rows<(long Id, string Name, long? Club, long Level, string BirthDate)>("""
-            SELECT p.id, p.name, p.club_id, p.level, p.birth_date FROM player p LEFT JOIN player_growth g ON g.player_id = p.id
-            WHERE p.registered_position IN @positions AND p.level BETWEEN @lo AND @hi AND coalesce(g.retired, 0) = 0
-              AND (p.club_id IS NULL OR p.club_id <> @buyer)
-              AND p.id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
-              AND p.id NOT IN (SELECT player_id FROM loan)
-            ORDER BY (p.id * 7919 + @salt) % 100003 LIMIT 40
-            """, new { positions, lo = (int)strength - 3, hi = (int)strength + 5, buyer, salt = rng.Next(100_000) })
-            .Select(p => (p.Id, p.Name, p.Club, Level: (int)p.Level, Age: PlayerItem.AgeAt(p.BirthDate, d)))
+        var style = StyleOf(buyer);
+        var candidates = OnTheMarket(positions, (int)strength - 3, (int)strength + 5, buyer, rng.Next(100_000), d)
             .Where(p => p.Age <= (p.Club == null ? 33 : 31))
-            .OrderByDescending(p => p.Level).Take(6).ToList();
+            // his level is most of it, but what the manager makes of him decides between players
+            // of a level: pace for the counter-attacker, a head for the man who plays it long
+            .OrderByDescending(p => p.Level + style.Fit(p.Level, p.Age, p.Abilities)).Take(6).ToList();
         if (candidates.Count == 0) return null;
 
-        var p = candidates[rng.Next(candidates.Count)];
+        // the best fit most often, but not always: two of this manager's draws, the earlier taken
+        var p = candidates[Math.Min(rng.Next(candidates.Count), rng.Next(candidates.Count))];
         var value = Economy.Value(p.Level, p.Age);
         var status = StatusIn(squad, p.Id, p.Level, p.Age);
         var wage = Contracts.Demand(value, status, ContractOf(p.Id)?.Wage ?? 0, staying: false);
@@ -164,6 +227,39 @@ public sealed partial class CareerGame
         var from = ClubName(p.Club.Value);
         Move(p.Id, p.Club, buyer, fee, wage, years, status, clause, d);
         return $"{ClubName(buyer)} sign {p.Name} from {from} for €{Money(fee)}.";
+    }
+
+    /// <summary>A player another club could sign, with what he is good at, so a manager can weigh him.</summary>
+    readonly record struct Candidate(long Id, string Name, long? Club, int Level, int Age, PlayerAbilities? Abilities);
+
+    /// <summary>
+    /// Who is there to be had: of these positions, around this level, not already being bid for or
+    /// out on loan. The abilities come with them because that is what tells two players of the same
+    /// level apart, and which of them a manager wants depends on the manager (CareerGame.Managers).
+    /// </summary>
+    List<Candidate> OnTheMarket(int[] positions, int lo, int hi, long buyer, int salt, DateOnly d)
+    {
+        using var r = _conn.ExecuteReader($"""
+            SELECT p.id, p.name, p.club_id, p.level, p.birth_date, {AbilityColumns}
+            FROM player p LEFT JOIN player_growth g ON g.player_id = p.id
+            WHERE p.registered_position IN @positions AND p.level BETWEEN @lo AND @hi AND coalesce(g.retired, 0) = 0
+              AND p.youth = 0
+              AND (p.club_id IS NULL OR p.club_id <> @buyer)
+              AND p.id NOT IN (SELECT player_id FROM transfer_offer WHERE status = 'pending')
+              AND p.id NOT IN (SELECT player_id FROM loan)
+            ORDER BY (p.id * 7919 + @salt) % 100003 LIMIT 40
+            """, new { positions, lo, hi, buyer, salt });
+        var list = new List<Candidate>();
+        var values = new int[Schemas.Abilities.Length];
+        while (r.Read())
+        {
+            for (var i = 0; i < values.Length; i++) values[i] = r.IsDBNull(5 + i) ? 0 : r.GetInt32(5 + i);
+            list.Add(new Candidate(r.GetInt64(0), r.GetString(1), r.IsDBNull(2) ? null : r.GetInt64(2), r.GetInt32(3),
+                PlayerItem.AgeAt(r.GetString(4), d),
+                // a player with nothing recorded is judged on his level and his age (as in Players)
+                values.All(a => a >= 40) ? PlayerAbilities.From(values) : null));
+        }
+        return list;
     }
 
     // ---- bids for your players ----
@@ -268,6 +364,20 @@ public sealed partial class CareerGame
         if (_conn.Execute("UPDATE transfer_offer SET status = 'rejected' WHERE id = @offerId AND status = 'pending'", new { offerId }) == 0)
             throw new InvalidOperationException("that bid is no longer open");
     }
+
+    /// <summary>The last day a bid made on this date can be answered: a week, or the window's
+    /// last day when it shuts sooner, since every bid lapses with the window.</summary>
+    static DateOnly OfferExpires(DateOnly d)
+    {
+        var week = d.AddDays(OfferDays);
+        return SeasonCalendar.WindowEnds(d) is { } shuts && shuts < week ? shuts : week;
+    }
+
+    /// <summary>"by 1 Sep"-style wording for the message that brings a bid.</summary>
+    static string AnswerBy(DateOnly d) => OfferExpires(d) is var e && e == d
+        ? "Answer on Transfers → Offers today, before the window shuts."
+        : $"Answer on Transfers → Offers by {e.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture)}"
+          + (e < d.AddDays(OfferDays) ? ", when the window shuts." : ".");
 
     /// <summary>Bids not answered in time, or still open when the window shuts, lapse.</summary>
     void ExpireOffers(DateOnly d) =>

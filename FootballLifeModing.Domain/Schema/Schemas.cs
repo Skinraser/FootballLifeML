@@ -80,6 +80,12 @@ public static class Schemas
         new("competition_id", "League", "Club", FieldKind.Ref, Nullable: true, RefEntity: "competition"),
         // a reserve side's team directly above it; see Domain.Model.ReserveTeams
         new("parent_club_id", "Team above (for a reserve side)", "Club", FieldKind.Ref, Nullable: true, RefEntity: "club"),
+        // Where it plays, which is what makes a derby a derby (docs/fans.md). Nothing in the
+        // source data carries it. Where a club says its town in its own name it is read off at
+        // import (Domain.Places); the words two clubs of one country share are "ACS", "Hapoel",
+        // "Boldklub" and "Kulübü" far more often than they are a town, so only towns a person has
+        // been through are trusted and the rest of the clubs are left for somebody to fill in.
+        new("city", "City", "Club", FieldKind.Text, Nullable: true, SourceHeader: "city"),
         new("home_kit", "Home kit", "Kits", FieldKind.Text, Nullable: true, SourceHeader: "home_kit"),
         new("away_kit", "Away kit", "Kits", FieldKind.Text, Nullable: true, SourceHeader: "away_kit"),
     ]);
@@ -103,6 +109,11 @@ public static class Schemas
             new("ratings_estimated", "Ratings are estimated", "Player", FieldKind.Bool),
             // a made-up player, filling a club whose real squad couldn't be found
             new("generated", "Made-up player", "Player", FieldKind.Bool),
+            // in the club's academy rather than its senior squad (docs/youth-and-potential.md).
+            // The source data has one list per club with the academy written into it, so this is
+            // derived once and then decided by whoever manages the club: a boy is promoted, not
+            // re-derived, or he would drop back out of the side the week he had a bad month.
+            new("youth", "In the academy", "Player", FieldKind.Bool),
 
             new("height", "Height (cm)", "Body", FieldKind.Int, 140, 220, SourceHeader: "Height (cm)"),
             new("weight", "Weight (kg)", "Body", FieldKind.Int, 40, 130, SourceHeader: "Weight (kg)"),

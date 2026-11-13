@@ -198,6 +198,39 @@
       ],
       "port": 5193,
       "autoPort": false
+    },
+    {
+      "name": "fl26-career-tactics",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/4c52207b-d543-41d9-97b3-01a0b72f5797/scratchpad/try/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5195",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5195,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-calyear",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/4c52207b-d543-41d9-97b3-01a0b72f5797/scratchpad/calyear/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5197",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5197
     }
   ]
 }

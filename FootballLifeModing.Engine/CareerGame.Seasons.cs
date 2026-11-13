@@ -28,7 +28,7 @@ public sealed partial class CareerGame
     /// </summary>
     internal (DateOnly Starts, DateOnly Ends)? SeasonWindow(WorldLeague league, int season)
     {
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
+        var shift = ShiftFor(league.Country, season);
         var starts = ParseDate(league.Country.Season.Starts);
         var ends = ParseDate(league.Country.Season.Ends);
         if (starts == null || ends == null) return null;

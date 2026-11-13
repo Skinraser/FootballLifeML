@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Dapper;
@@ -90,11 +91,72 @@ static class BadgeEndpoints
             : Results.Conflict(new { error = "a run is already going" }));
         g.MapDelete("/all", (BadgeJob job) => { job.Stop(); return job.State(); });
 
+        // a picture put there by hand, for the clubs no source in the world has a crest for. The
+        // fetcher gives up on a few thousand of them — a Nigerian third-tier side has no logo
+        // anywhere — and until now the only way to fill one in was to copy a file into the
+        // repository yourself and know which number to call it.
+        g.MapPost("/{kind}/{id:long}", async (World w, BadgeStore store, string kind, long id, HttpRequest request) =>
+        {
+            if (!BadgeStore.Kinds.Contains(kind)) return Results.NotFound();
+            if (!request.HasFormContentType || await request.ReadFormAsync() is not { Files.Count: > 0 } form)
+                return Results.BadRequest(new { error = "send the picture as a file" });
+            var upload = form.Files[0];
+            if (upload.Length > MostBytes)
+                return Results.BadRequest(new { error = $"a crest should be under {MostBytes / 1024}KB; this one is {upload.Length / 1024}KB" });
+            using var read = upload.OpenReadStream();
+            var image = new byte[upload.Length];
+            await read.ReadExactlyAsync(image);
+            // the store is PNGs by name and the browser is told so when it reads one back, so a
+            // JPEG saved under a .png would be a lie that works until something else opens it
+            if (!IsPng(image)) return Results.BadRequest(new { error = "a crest has to be a PNG; SVG and JPEG are not kept" });
+            // under the name the database has for it now, so a later Prune can still tell whether
+            // the id has come to mean another club since (BadgeStore.Prune)
+            var name = await NameOf(w, store, kind, id) ?? upload.FileName;
+            store.Save(new BadgeEntry(kind, id, name, null, upload.FileName, ByHand, null,
+                DateTime.UtcNow.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)), image);
+            return Results.Ok(new { kind, id, name, bytes = image.Length });
+        }).DisableAntiforgery();
+
+        // and taking one away again: a wrong crest is worse than none, because the initials at
+        // least never claim to be somebody else
+        g.MapDelete("/{kind}/{id:long}", (BadgeStore store, string kind, long id) =>
+        {
+            if (!BadgeStore.Kinds.Contains(kind)) return Results.NotFound();
+            // asking to remove a crest that was never there is not a mistake worth an error: the
+            // club looked the same before and after, which is all the person asking wanted
+            return Results.Ok(new { kind, id, removed = store.Forget(kind, id) });
+        });
+
         g.MapGet("/where", (BadgeStore store) => new
         {
             store.Dir, index = store.IndexFile, aliases = store.AliasesFile, unmatched = store.UnmatchedFile,
             have = store.Counts(), count = store.Index.Count,
         });
+    }
+
+    /// <summary>The most a crest may weigh. A club badge is a few kilobytes; a megabyte is a photograph.</summary>
+    const int MostBytes = 1024 * 1024;
+
+    /// <summary>What the index calls a picture somebody put there themselves rather than downloaded.</summary>
+    internal const string ByHand = "by hand";
+
+    /// <summary>The eight bytes every PNG begins with.</summary>
+    static readonly byte[] PngHeader = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A];
+
+    internal static bool IsPng(ReadOnlySpan<byte> image) => image.Length > PngHeader.Length && image[..PngHeader.Length].SequenceEqual(PngHeader);
+
+    /// <summary>
+    /// What this id is called, so the picture is filed under the name the database has now. A cup
+    /// has no row of its own — it belongs to a structure file — so it is looked for among the
+    /// cups of the world, and anything already in the index keeps the name it had.
+    /// </summary>
+    static async Task<string?> NameOf(World w, BadgeStore store, string kind, long id)
+    {
+        if (kind == CupBadge.Kind)
+            return Cups(w).SelectMany(c => c.Targets).FirstOrDefault(t => t.Id == id)?.Name
+                   ?? store.Index.GetValueOrDefault(BadgeStore.Key(kind, id))?.Name;
+        var table = kind switch { "nations" => "nation", "competitions" => "competition", _ => "club" };
+        return await w.Run(db => db.Connection.ExecuteScalar<string?>($"SELECT name FROM {table} WHERE id = @id", new { id }));
     }
 
     /// <summary>

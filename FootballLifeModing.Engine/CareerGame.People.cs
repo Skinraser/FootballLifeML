@@ -87,7 +87,7 @@ public sealed partial class CareerGame
                     _conn.Execute("UPDATE player_growth SET season_start_level = @level WHERE player_id = @id", new { level = p.Level, id = p.Id }, tx);
                 else
                     _conn.Execute("INSERT INTO player_growth (player_id, potential, season_start_level) VALUES (@id, @potential, @level)",
-                        new { id = p.Id, potential = Growth.Potential(p.Level, p.Age, Seeded.Rng(c.Seed, 5, p.Id)), level = p.Level }, tx);
+                        new { id = p.Id, potential = PotentialOf(p.Id, p.Level, p.Age, club), level = p.Level }, tx);
             }
         }
         tx.Commit();
@@ -129,6 +129,23 @@ public sealed partial class CareerGame
     /// </summary>
     public PlayerCard Renew(long playerId, long wage, int years)
     {
+        var r = Talk(playerId, wage, years);
+        if (r.Answer != "accepted") throw new InvalidOperationException(r.Message);
+        return Player(playerId);
+    }
+
+    /// <summary>
+    /// Offers one of your players a new deal, and gives back what he says: he signs, he names a
+    /// number of his own, or he walks away from the talks for a while (docs/negotiation.md).
+    /// <para>
+    /// What he asks for is no longer a wall. Behind it is the least he would actually take, and
+    /// how far the two are apart is how much he wants to stay — a man who loves the place and is
+    /// playing every week comes down; an ambitious one with a year left and bigger clubs watching
+    /// names his figure and holds it however often you go back.
+    /// </para>
+    /// </summary>
+    public OfferResult Talk(long playerId, long wage, int years)
+    {
         var c = Require();
         AtWork(c);
         var p = Player(playerId);
@@ -141,17 +158,27 @@ public sealed partial class CareerGame
         // run out or he has no contract at all
         var after = Math.Max(SeasonEnding(p.Contract?.Ends) ?? c.SeasonYear - 1, c.SeasonYear - 1);
         var ends = Iso(SeasonCalendar.End(after + years));
-        if (wage < terms.Wage) throw new InvalidOperationException($"{p.Name} wants €{Money(terms.Wage)} a week to sign");
         var money = Finance(c.ClubId);
         if (money.WageBill - (p.Contract?.Wage ?? 0) + wage > money.WageBudget)
             throw new InvalidOperationException("that wage would take you over your wage budget");
+
+        if (WageTalk(playerId, p, wage, staying: true, out var answer, out var wants, out var talk) is { } said)
+        {
+            if (answer == Haggle.Countered)
+                Send(c.Date, "contract", $"{p.Name} wants more to stay", said, "player", playerId);
+            return new OfferResult(answer == Haggle.BrokenOff ? "broken" : "terms", wants, said,
+                terms with { Wage = wants }, talk);
+        }
+
         using (var tx = _conn.BeginTransaction())
         {
             SignContract(playerId, c.ClubId, wage, years, terms.Status, c.SeasonYear, c.Date, p.Contract?.ReleaseClause, tx, after);
+            CloseTalks(playerId, tx);
             tx.Commit();
         }
-        Send(c.Date, "contract", $"{p.Name} signs a new contract", $"{p.Name} has signed until {ends} for €{Money(wage)} a week.", "player", playerId);
-        return Player(playerId);
+        var done = $"{p.Name} has signed until {ends} for €{Money(wage)} a week.";
+        Send(c.Date, "contract", $"{p.Name} signs a new contract", done, "player", playerId);
+        return new OfferResult("accepted", wage, done, terms, talk);
     }
 
     // ---- the year's turning points ----
@@ -214,6 +241,9 @@ public sealed partial class CareerGame
         var body = going.Count == 1
             ? $"{going[0].Name} is out of contract on {going[0].Ends} and leaves on a free unless he signs again. Offer him a new deal from his card."
             : $"These players are out of contract within the month and leave on a free unless they sign again: {who}. Offer new deals from their cards.";
+        // the newest warning is the one to read: the earlier ones stay in the inbox but no longer
+        // count as unread, so a month of weekly reminders does not pile up
+        _conn.Execute("UPDATE message SET read = 1 WHERE kind = 'contract' AND read = 0");
         Send(day, "contract", subject, body, going.Count == 1 ? "player" : null, going.Count == 1 ? going[0].Id : null, Importance.Alert);
         return going.Count == 1
             ? $"{going[0].Name}'s contract runs out {when} — offer him a new deal or he leaves on a free"
@@ -230,7 +260,9 @@ public sealed partial class CareerGame
         // to the clubs that own them before anything counts a squad
         ReturnLoans(d);
         // whoever retired or ran out of contract leaves a gap; a club too thin to field a side
-        // brings youth through to fill it
+        // brings youth through to fill it — the boys it already has before any that are invented,
+        // which is how the world renews itself now that an academy is a squad of its own
+        PromoteToFillSquads(d);
         FillThinSquads(d);
         // and, with the squads as they will start the season, every club of the world is given
         // next season's money out of what it earned over the one just gone (docs/economy.md)
@@ -239,11 +271,35 @@ public sealed partial class CareerGame
         FillStaffMarket(d);
     }
 
+    /// <summary>
+    /// How good an academy a club has, on the 0-100 the rest of the career uses for standing. A
+    /// club the career keeps no strength for — most of the world, most of the time — is treated
+    /// as an ordinary one rather than a bad one, so a player is never punished for the career
+    /// simply not having looked at where he came from.
+    /// </summary>
+    internal int AcademyOf(long? club) =>
+        club is { } id && ClubStandings().TryGetValue(id, out var standing) ? standing : OrdinaryAcademy;
+
+    const int OrdinaryAcademy = 40;
+
+    /// <summary>
+    /// The one place a player's ceiling is decided, so that his card, his price and the growth
+    /// that actually happens to him all read the same number. It is a pure function of the
+    /// career's seed, his id and the club that raised him, so it can be worked out for any of the
+    /// 428,000 players in a world file without a row having been written for him.
+    /// </summary>
+    internal int PotentialOf(long id, int level, int age, long? raisedAt) =>
+        Growth.Potential(level, age, AcademyOf(raisedAt), Seeded.Rng(Require().Seed, 5, id));
+
     /// <summary>Half a season of growth or decline for every player at the league's clubs.</summary>
-    void GrowthStep(DateOnly d)
+    internal void GrowthStep(DateOnly d)
     {
         var c = Require();
         var squads = Squads(c.CompetitionId, d);
+        // the academy comes on too, or a boy would be the same player at twenty-three as at
+        // sixteen and promoting anybody would be pointless (docs/youth-and-potential.md)
+        var academies = Academies(c.CompetitionId, d);
+        var inAcademy = academies.SelectMany(a => a.Value).Select(p => p.Id).ToHashSet();
         var growth = _conn.Rows<(long Id, long Potential, double Fraction)>("SELECT player_id, potential, fraction FROM player_growth")
             .ToDictionary(g => g.Id, g => (g.Potential, g.Fraction));
         var statuses = _conn.Rows<(long Id, string Status)>("SELECT player_id, status FROM contract").ToDictionary(x => x.Id, x => x.Status);
@@ -257,7 +313,7 @@ public sealed partial class CareerGame
         WarmStaff();
         using (var tx = _conn.BeginTransaction())
         {
-            foreach (var (club, squad) in squads)
+            foreach (var (club, squad) in squads.Concat(academies))
             foreach (var p in squad)
             {
                 var staff = StaffAt(club);
@@ -267,11 +323,27 @@ public sealed partial class CareerGame
                 var rng = Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber);
                 if (!growth.TryGetValue(p.Id, out var g))
                 {
-                    g = (Growth.Potential(p.Level, p.Age, Seeded.Rng(c.Seed, 5, p.Id)), 0);
+                    g = (PotentialOf(p.Id, p.Level, p.Age, club), 0);
                     _conn.Execute("INSERT INTO player_growth (player_id, potential, season_start_level) VALUES (@id, @potential, @level)",
                         new { id = p.Id, potential = g.Potential, level = p.Level }, tx);
                 }
-                var step = Growth.Step(p.Level, (int)g.Potential, p.Age, playing(p, statuses.GetValueOrDefault(p.Id, SquadStatus.Rotation)), rng);
+                // a boy in the academy plays — for the youth team, which this career does not play
+                // out. He is credited with exactly the share a young player needs to lose none of
+                // his ceiling (Growth.Enough): youth football keeps him, first-team football makes
+                // him, which is the whole reason promoting a man is worth doing.
+                var minutes = inAcademy.Contains(p.Id)
+                    ? Growth.Enough
+                    : playing(p, statuses.GetValueOrDefault(p.Id, SquadStatus.Rotation));
+                // a young man who is not playing is not standing still, he is losing the years he
+                // had to climb in; what he could have reached comes down to meet him (Growth.Wasted)
+                var lost = Growth.Wasted(p.Level, (int)g.Potential, p.Age, minutes);
+                if (lost >= 0.5)
+                {
+                    g.Potential = Math.Max(p.Level, g.Potential - (long)Math.Round(lost));
+                    _conn.Execute("UPDATE player_growth SET potential = @potential WHERE player_id = @id",
+                        new { potential = g.Potential, id = p.Id }, tx);
+                }
+                var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, rng);
                 // coaching brings a player on faster and lets him go more slowly; it never turns
                 // one into the other
                 var total = g.Fraction + (step > 0 ? step * factor : step / factor);
@@ -408,6 +480,14 @@ public sealed partial class CareerGame
         _conn.Execute("DELETE FROM contract WHERE player_id = @playerId", new { playerId }, tx);
         _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
         _conn.Execute("UPDATE transfer_offer SET status = 'gone' WHERE player_id = @playerId AND status = 'pending'", new { playerId }, tx);
+        // a player who has left is nobody's to sell or lend any more (docs/selling.md, docs/loans.md)
+        Unlisted(playerId, tx);
+        NotLoanable(playerId, tx);
+        CloseTalks(playerId, tx);
+        // and what he did on the ball is nobody's to look at now (docs/match-detail.md)
+        DropMatchDetail(playerId, tx);
+        _conn.Execute("UPDATE career_loan_request SET status = 'gone' WHERE player_id = @playerId AND status = 'open'",
+            new { playerId }, tx);
         _conn.Execute("INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee) VALUES (@date, @playerId, @clubId, NULL, 0)",
             new { date = Iso(d), playerId, clubId }, tx);
     }

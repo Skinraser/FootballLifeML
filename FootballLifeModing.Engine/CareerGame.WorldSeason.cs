@@ -97,7 +97,17 @@ public sealed partial class CareerGame
         id == null ? null : WorldLeagues().FirstOrDefault(l => l.CountryCode == of.CountryCode && l.League.Id == id);
 
     /// <summary>The structure season the files were written for, so a later career shifts their dates by whole years.</summary>
-    int FileSeason() => WorldLeagues().Select(l => WorldCalendar.BaseSeason(l.Country)).FirstOrDefault(y => y != null) ?? 0;
+    /// <summary>
+    /// The whole years between the season a country's file describes and the season being played.
+    /// It is read per country, because the files do not all describe the same year: England's
+    /// season starts in July 2026 and Norway's in January 2027, and both describe the football of
+    /// the same moment. A career beginning on 1 July 2026 is already four months into Norway's
+    /// 2026, so Norway's first season is that one — laid out from March 2026, with the matches
+    /// behind the career's first day played on the way in — and not the 2027 one, which used to
+    /// leave Norway, Sweden and Brazil idle until the following spring with an empty table.
+    /// </summary>
+    int ShiftFor(CountryStructure country, int season) =>
+        WorldCalendar.BaseSeason(country) is { } file ? season - file : 0;
 
     // ---- the season's fixtures ----
 
@@ -110,7 +120,6 @@ public sealed partial class CareerGame
         var leagues = WorldLeagues();
         if (leagues.Count == 0) return;
         var c = Require();
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var clubs = _conn.Rows<(long Club, long Competition)>("""
             SELECT id, competition_id FROM club WHERE competition_id IS NOT NULL AND EXISTS (SELECT 1 FROM player p WHERE p.club_id = club.id)
             """)
@@ -134,7 +143,7 @@ public sealed partial class CareerGame
             if (members.Count < 2) continue;
             var rng = Seeded.Rng(c.Seed, 31, league.CompetitionId * 100 + season);
             OpenCompetitionSeason(league, season, tx);
-            foreach (var (phase, f) in LeagueSeason(league, members, shift, rng, season))
+            foreach (var (phase, f) in LeagueSeason(league, members, ShiftFor(league.Country, season), rng, season))
                 rows.Add(new
                 {
                     season, competitionId = league.CompetitionId, f.Round, date = Iso(f.Date), home = f.Home, away = f.Away, phase,
@@ -156,8 +165,7 @@ public sealed partial class CareerGame
         var c = Require();
         var league = WorldLeagues().FirstOrDefault(l => l.CompetitionId == c.CompetitionId);
         if (league == null || clubs.Count < 2) return null;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
-        var season_ = LeagueSeason(league, clubs, shift, rng, season);
+        var season_ = LeagueSeason(league, clubs, ShiftFor(league.Country, season), rng, season);
         return season_.Count == 0 ? null : season_;
     }
 
@@ -444,9 +452,8 @@ public sealed partial class CareerGame
             SELECT id FROM club WHERE competition_id = @id AND EXISTS (SELECT 1 FROM player p WHERE p.club_id = club.id)
             """, new { id = league.CompetitionId });
         if (members.Count < 2) return 0;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var rng = Seeded.Rng(c.Seed, 31, league.CompetitionId * 100 + season);
-        var fixtures = LeagueSeason(league, members, shift, rng, season);
+        var fixtures = LeagueSeason(league, members, ShiftFor(league.Country, season), rng, season);
         if (fixtures.Count == 0) return 0;
         using var tx = _conn.BeginTransaction();
         OpenCompetitionSeason(league, season, tx);
@@ -543,13 +550,13 @@ public sealed partial class CareerGame
     }
 
     /// <summary>A side picked by the computer: its best fit XI, a keeper and the best of the rest on the bench.</summary>
-    static Side AiSide(long club, IReadOnlyList<SquadPlayer> squad)
+    Side AiSide(long club, IReadOnlyList<SquadPlayer> squad)
     {
         var xi = BestXi(club, squad);
         var inXi = xi.Filled.Select(x => x.Player.Id).ToHashSet();
         var rest = squad.Where(p => p.Available && !inXi.Contains(p.Id)).OrderByDescending(p => p.Level - p.Fatigue).ToList();
         var bench = rest.Where(p => p.Position == Positions.GK).Take(1).Concat(rest.Where(p => p.Position != Positions.GK).Take(BenchSize - 1)).ToList();
-        return new Side(xi, bench, TeamPlan.Ai(club));
+        return new Side(xi, bench, StyleOf(club).Plan);
     }
 
     /// <summary>

@@ -199,6 +199,27 @@ public class TablePlacesTests
         Assert.Equal("Promotion play-off for a place in Top Flight, against Top Flight's Relegation Group 7th", up.Label);
     }
 
+    /// <summary>
+    /// Moldova's real shape: Liga 1 goes up as the first of the Super Liga's relegation group, a
+    /// group the two divisions play together. The rule is written in Liga 1's file, but the table
+    /// it is read off is the Super Liga's, so that is where the mark belongs — and nowhere on
+    /// Liga 1's own table, which has a relegation group of its own named almost the same.
+    /// </summary>
+    [Fact]
+    public void A_place_in_another_leagues_group_is_marked_on_that_leagues_table_only()
+    {
+        var (tmp, db, structures, clubs) = World(Season,
+            Split(PhaseCarry.Halved, ("Championship group", 1, 4, 2), ("Relegation group", 5, 8, 2)),
+            promotion: [new Movement { To = "test-1", Places = [1, 1], Group = "Relegation group", In = "test-1" }]);
+        using var _t = tmp;
+        using var _d = db;
+        var game = Started(db, structures, clubs[0]);
+
+        var up = Assert.Single(game.TablePlaces("test-1"), p => p.Kind == CareerGame.PlaceKinds.Promotion);
+        Assert.Equal((1, "Relegation group"), (up.Position, up.Group));
+        Assert.DoesNotContain(game.TablePlaces("test-2"), p => p.Kind == CareerGame.PlaceKinds.Promotion);
+    }
+
     [Fact]
     public void The_opening_phases_table_says_which_group_each_place_carries_into_all_season()
     {

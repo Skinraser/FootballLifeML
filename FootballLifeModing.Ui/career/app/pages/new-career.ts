@@ -20,186 +20,203 @@ import { Crest } from '@ui/shared/crest';
   selector: 'fl-new-career',
   imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, Crest],
   template: `
-    <div class="new stage">
-      <!-- the four steps, with the one you are on lit -->
-      <nav class="steps">
-        <a class="back" (click)="router.navigateByUrl('/saves')">‹ Saves</a>
-        <span class="brand"><i class="mark"></i>Touchline</span>
+    <div class="nc-screen">
+      <header class="top">
+        <span class="logo">FL</span>
+        <span class="h">New career</span>
         <span class="spacer"></span>
-        <span class="step" [class.done]="!!nation()"><i>1</i><span><b>Country</b><small>{{ nation()?.name ?? 'choose one' }}</small></span></span>
-        <span class="step" [class.done]="!!league()"><i>2</i><span><b>League</b><small>{{ league()?.name ?? 'choose one' }}</small></span></span>
-        <span class="step" [class.on]="!!club()"><i>3</i><span><b>Club</b><small>{{ club()?.name ?? 'choose one' }}</small></span></span>
-        <span class="step"><i>4</i><span><b>Manager</b><small>name & save</small></span></span>
-      </nav>
+        <ol class="steps">
+          <li class="step" [class.done]="!!nation()" [class.on]="!nation()">
+            <span class="n i">{{ nation() ? '✓' : 1 }}</span><span class="t">Country<small>{{ nation()?.name ?? 'choose one' }}</small></span>
+          </li>
+          <li class="step" [class.done]="!!league()" [class.on]="!!nation() && !league()">
+            <span class="n i">{{ league() ? '✓' : 2 }}</span><span class="t">League<small>{{ league()?.name ?? 'choose one' }}</small></span>
+          </li>
+          <li class="step" [class.done]="!!club()" [class.on]="!!league() && !club()">
+            <span class="n i">{{ club() ? '✓' : 3 }}</span><span class="t">Club<small>{{ club()?.name ?? 'choose one' }}</small></span>
+          </li>
+          <li class="step" [class.on]="!!club()">
+            <span class="n i">4</span><span class="t">Manager<small>name and save</small></span>
+          </li>
+        </ol>
+        <span class="spacer"></span>
+        <button class="link" (click)="router.navigateByUrl('/saves')">Cancel</button>
+      </header>
 
-      <div class="body">
-        <header class="head">
-          <span class="eyebrow">New career</span>
-          <h1>Choose your club</h1>
-          <p>Pick a country, then a league, then the club you want to manage. Your save gets its own copy of the world.</p>
-        </header>
-
-        <div class="columns">
-          <section class="col">
-            <h2 class="col-head">1 · Country</h2>
-            <input class="search" type="search" placeholder="Search countries…" data-search
-                   [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search countries" />
-            <div class="list">
-              @for (n of shownNations(); track n.id) {
-                <button class="row" [class.selected]="nation()?.id === n.id" (click)="pickNation(n)">
-                  <fl-crest kind="nations" [id]="n.id" [name]="n.name" [version]="badgeVersion()" />
-                  <span class="name">{{ n.name }}</span>
-                  <span class="count">{{ n.leagues }} league{{ n.leagues === 1 ? '' : 's' }}</span>
-                </button>
-              } @empty { <p class="note">No playable leagues: import a world in the database editor first.</p> }
-            </div>
-          </section>
-
-          <section class="col">
-            <h2 class="col-head">2 · League</h2>
-            <div class="list">
+      <main class="body">
+        <!-- where you want to work -->
+        <section class="panel rail">
+          <span class="k">Choose a country</span>
+          <input class="search" type="search" placeholder="Search countries…" data-search
+                 [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search countries" />
+          <div class="list">
+            @for (n of shownNations(); track n.id) {
+              <button class="lg" [class.on]="nation()?.id === n.id" [attr.aria-pressed]="nation()?.id === n.id" (click)="pickNation(n)">
+                <fl-crest kind="nations" [id]="n.id" [name]="n.name" [version]="badgeVersion()" style="--crest-size: 20px" />
+                <span class="nm">{{ n.name }}</span>
+                <span class="count">{{ n.leagues }}</span>
+              </button>
+            } @empty { <p class="empty-state">No playable leagues: import a world in the database editor first.</p> }
+          </div>
+          @if (leagues().length) {
+            <span class="k gap">And a league</span>
+            <div class="list short">
               @for (l of leagues(); track l.id) {
-                <button class="row" [class.selected]="league()?.id === l.id" (click)="pickLeague(l)">
-                  <fl-crest kind="competitions" [id]="l.id" [name]="l.name" [version]="badgeVersion()" />
-                  <span class="name">{{ l.name }}<small>{{ l.clubs }} clubs</small></span>
+                <button class="lg" [class.on]="league()?.id === l.id" [attr.aria-pressed]="league()?.id === l.id" (click)="pickLeague(l)">
+                  <fl-crest kind="competitions" [id]="l.id" [name]="l.name" [version]="badgeVersion()" style="--crest-size: 20px" />
+                  <span class="nm">{{ l.name }}</span>
+                  <span class="count">{{ l.clubs }}</span>
                 </button>
-              } @empty { <p class="note">Choose a country first.</p> }
+              }
             </div>
-          </section>
+          }
+          <div class="box note">Countries, leagues and clubs are read from the world in your database — whatever you imported into it.</div>
+        </section>
 
-          <section class="col wide">
-            <h2 class="col-head">3 · Club</h2>
-            <div class="club-grid">
-              @for (c of clubs(); track c.id) {
-                <button class="club-card" [class.selected]="club()?.id === c.id" (click)="pick(c)">
-                  <span class="ovr">{{ c.strength }}<i>OVR</i></span>
-                  <fl-crest kind="clubs" [id]="c.id" [name]="c.name" [version]="badgeVersion()" style="--crest-size: 44px" />
-                  <b>{{ c.name }}</b>
-                  <span class="stars">@for (x of [1,2,3,4,5]; track x) { <i [class.on]="stars(c) >= x">★</i> }</span>
-                </button>
-              } @empty { <p class="note">Choose a league first.</p> }
-            </div>
-          </section>
-
-          <aside class="chosen-col">
-            @if (club(); as c) {
-              <div class="banner">
+        <!-- who you want to manage -->
+        <section class="panel pick">
+          <div class="head-row">
+            <h1 class="h big">Pick your club</h1>
+            <span class="muted">{{ league()?.name ?? 'choose a league first' }}@if (clubs().length) { <span> · strongest first</span> }</span>
+          </div>
+          <div class="club-grid">
+            @for (c of clubs(); track c.id) {
+              <button class="cl" [class.on]="club()?.id === c.id" [attr.aria-pressed]="club()?.id === c.id" (click)="pick(c)">
                 <fl-crest kind="clubs" [id]="c.id" [name]="c.name" [version]="badgeVersion()" style="--crest-size: 46px" />
-                <div><span class="eyebrow">{{ league()?.name }}</span><b>{{ c.name }}</b></div>
-              </div>
-              <dl class="facts">
-                <dt>Squad rating</dt><dd>{{ c.strength }}</dd>
-                <dt>Players</dt><dd>{{ c.players }}</dd>
-                <dt>Squad value</dt><dd>{{ money(c.squadValue) }}</dd>
-                <dt>Board expects</dt><dd>{{ c.expectation }}</dd>
-                <dt>Country</dt><dd>{{ nation()?.name }}</dd>
-              </dl>
-            } @else {
-              <div class="banner empty"><b>No club yet</b></div>
-              <p class="note">Choose a country, then a league, then your club. The season starts on 1 July.</p>
+                <span class="nm">{{ c.name }}</span>
+                <span class="stars" [attr.aria-label]="'Squad ' + c.strength + ' of 99'">
+                  @for (x of [1, 2, 3, 4, 5]; track x) { <i [class.on]="stars(c) >= x" [class]="stars(c) >= x ? 'on b' + stars(c) : ''"></i> }
+                </span>
+              </button>
+            } @empty {
+              <p class="empty-state">{{ league() ? 'This league has no club that can be played.' : 'Choose a country and a league.' }}</p>
             }
+          </div>
+        </section>
 
-            <label class="field"><span>Manager name</span>
-              <input class="search" [(ngModel)]="manager" aria-label="Manager name" /></label>
-            <label class="field"><span>Save name</span>
-              <input class="search" [ngModel]="saveName()" (ngModelChange)="saveName.set($event)"
-                     [placeholder]="club()?.name ?? 'My career'" aria-label="Save name" /></label>
+        <!-- and what you are taking on -->
+        <section class="panel chosen">
+          @if (club(); as c) {
+            <div class="who">
+              <fl-crest kind="clubs" [id]="c.id" [name]="c.name" [version]="badgeVersion()" style="--crest-size: 80px" />
+              <div><div class="h big2">{{ c.name }}</div>
+                <div class="muted">{{ league()?.name }} · {{ nation()?.name }}</div></div>
+            </div>
+            <div class="three">
+              <div class="box"><span class="k tiny">Squad rating</span><b class="n teal">{{ c.strength }}</b></div>
+              <div class="box"><span class="k tiny">Squad value</span><b class="n blue">{{ money(c.squadValue) }}</b></div>
+              <div class="box"><span class="k tiny">Players</span><b class="n">{{ c.players }}</b></div>
+            </div>
+            <div>
+              <span class="k">The board expects</span>
+              <div class="box expect">{{ c.expectation }}</div>
+            </div>
+          } @else {
+            <div class="who empty"><div class="h big2">No club yet</div></div>
+            <p class="muted">Choose a country, then a league, then the club you want. The season starts on 1 July.</p>
+          }
 
-            <p class="note small">The career runs on a copy of the world in your database, kept as a save of its own, so you can
-              have as many careers as you like.</p>
+          <label class="field"><span class="k tiny">Manager name</span>
+            <input class="search" [(ngModel)]="manager" aria-label="Manager name" /></label>
+          <label class="field"><span class="k tiny">Save name</span>
+            <input class="search" [ngModel]="saveName()" (ngModelChange)="saveName.set($event)"
+                   [placeholder]="club()?.name ?? 'My career'" aria-label="Save name" /></label>
 
-            @if (fetching(); as what) { <p class="note fetching">Downloading crests for {{ what }}…</p> }
-            @if (notFound().length) {
-              <p class="note small">No crest found for: {{ notFound().join(', ') }}. They keep their initials; the rest came from
-                football-logos.cc and are saved in data/badges.</p>
-            }
+          @if (fetching(); as what) { <p class="muted small">Downloading crests for {{ what }}…</p> }
+          @if (notFound().length) {
+            <p class="muted small">No crest found for: {{ notFound().join(', ') }}. They keep their initials.</p>
+          }
 
-            <span class="grow"></span>
-            <button class="start" (click)="start()" [disabled]="!club() || !manager.trim() || starting()">
-              {{ starting() ? 'Starting…' : 'Start career' }}</button>
-          </aside>
-        </div>
-      </div>
+          <div class="acts">
+            <button class="ghost" (click)="router.navigateByUrl('/saves')">Back</button>
+            <button class="primary" (click)="start()" [disabled]="!club() || !manager.trim() || starting()">
+              {{ starting() ? 'Starting…' : club() ? 'Start with ' + club()!.name : 'Start career' }}
+            </button>
+          </div>
+          <p class="muted small">The career runs on a copy of the world, kept as a save of its own — as many careers as you like,
+            none of them touching each other.</p>
+        </section>
+      </main>
     </div>
   `,
   styles: `
-    .new { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+    .nc-screen { display: flex; flex-direction: column; height: 100%; min-height: 0;
+      background: radial-gradient(1100px 700px at 50% -10%, rgba(245, 184, 61, .1), transparent 65%),
+                  radial-gradient(800px 600px at 0% 100%, rgba(61, 217, 193, .06), transparent 70%); }
+    .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .k.tiny { font-size: 9px; } .k.gap { margin-top: 14px; display: block; }
+    .h { font: 700 24px/1 var(--heading); margin: 0; }
+    .h.big { font-size: 30px; } .h.big2 { font-size: 28px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .small { font-size: 11.5px; }
+    .spacer { flex: 1; }
+    .teal { color: #6FE6D3; } .blue { color: #8CC4FF; }
+    .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .box b { display: block; font: 700 24px var(--heading); margin-top: 3px; }
 
-    .steps { display: flex; align-items: center; gap: 9px; padding: 0 18px; height: 66px; background: var(--bar);
-      border-bottom: 2px solid transparent;
-      border-image: linear-gradient(90deg, #f0506e, #ff9f43, #ffc82d, #35d07f, #4a8cff, #8b5cf6) 1; }
-    .steps .back { color: var(--accent); font-size: 12.5px; cursor: pointer; }
-    .steps .brand { display: flex; align-items: center; gap: 11px; font: 700 15px 'Barlow', sans-serif; letter-spacing: .3em;
-      text-transform: uppercase; color: var(--bar-text); }
-    .steps .brand .mark { width: 22px; height: 14px; background: #d9e2f5; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); }
-    .steps .spacer { flex: 1; }
-    .step { display: flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--bar-line); border-radius: 6px; }
-    .step i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; background: var(--panel-3);
-      color: var(--muted); font: 700 11px 'Barlow', sans-serif; font-style: normal; }
-    .step.done i { background: var(--good); color: #06230f; }
-    .step.on { background: var(--paper); border-color: transparent; }
-    .step.on i { background: var(--loss); color: #fff; }
-    .step.on b, .step.on small { color: var(--paper-ink); }
-    .step b { display: block; font: 600 11px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--bar-text); }
-    .step small { display: block; font-size: 11px; color: var(--bar-muted); max-width: 150px; overflow: hidden;
-      text-overflow: ellipsis; white-space: nowrap; }
+    .top { flex: none; display: flex; align-items: center; gap: 18px; padding: 16px 32px;
+      border-bottom: 1px solid var(--line); }
+    .logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: linear-gradient(160deg, #FFCD63, #EFA42A); color: #1A1205; font: 700 16px var(--heading); }
+    .steps { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .step { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 12px; }
+    .step.on { background: var(--accent-soft); }
+    .step .i { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 15px;
+      background: rgba(255, 255, 255, .06); color: var(--muted); }
+    .step.on .i { background: var(--accent); color: #1A1205; }
+    .step.done .i { background: rgba(61, 217, 193, .18); color: #6FE6D3; }
+    .step .t { font: 600 13px var(--body-font); color: var(--muted); }
+    .step.on .t, .step.done .t { color: var(--text); }
+    .step small { display: block; font-size: 11px; color: var(--faint); font-weight: 400; max-width: 150px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
 
-    .body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px; }
-    .head { padding-left: 16px; border-left: 4px solid var(--accent); flex: none; }
-    .head .eyebrow { font: 600 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
-    .head h1 { margin: 2px 0 0; font: italic 700 48px/.95 var(--heading); text-transform: uppercase; }
-    .head p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+    .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr) 460px; gap: 22px;
+      padding: 22px 32px 26px; }
+    .rail { min-height: 0; gap: 8px; }
+    .rail .search { width: 100%; box-sizing: border-box; }
+    .list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .list.short { flex: 0 1 180px; }
+    .lg { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid transparent; background: transparent; color: var(--muted); font: 600 13px var(--body-font);
+      text-align: left; cursor: pointer; }
+    .lg:hover { background: var(--hover); }
+    .lg.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+    .lg .nm { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lg .count { font-size: 11px; color: var(--faint); }
+    .rail .note { margin-top: auto; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-    .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px 230px minmax(0, 1fr) 330px; gap: 14px; }
-    .col, .chosen-col { display: flex; flex-direction: column; gap: 9px; min-height: 0; padding: 12px;
-      border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
-    .col-head { font: 600 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--faint);
-      font-style: normal; }
-    .list { overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: 2px; }
-    .row { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: center; padding: 7px 10px; border: 0;
-      border-radius: 6px; background: transparent; color: var(--text); text-align: left; font: inherit; cursor: pointer; }
-    .row:hover { background: var(--hover); }
-    .row.selected { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-    .row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
-    .row .name small { display: block; font-size: 11px; color: var(--muted); }
-    .row .count { color: var(--faint); font-size: 11px; white-space: nowrap; }
+    .pick { min-height: 0; }
+    .head-row { display: flex; align-items: baseline; gap: 14px; padding-bottom: 16px; }
+    .club-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 12px; align-content: start;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .cl { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 14px;
+      text-align: center; cursor: pointer; font: inherit; color: var(--text);
+      background: rgba(255, 255, 255, .025); border: 1px solid var(--line); }
+    .cl:hover { background: var(--hover); }
+    .cl.on { background: var(--accent-soft); border-color: var(--accent); }
+    .cl .nm { font: 600 13px/1.2 var(--body-font); }
+    .stars { display: flex; gap: 3px; }
+    .stars i { width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: rgba(255, 255, 255, .1); }
+    .stars i.on { background: #3DD9C1; }
+    .stars i.on.b3 { background: #F5B83D; }
+    .stars i.on.b2, .stars i.on.b1 { background: #FF8C97; }
 
-    .club-grid { overflow: auto; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 10px; align-content: start; }
-    .club-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 13px;
-      border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--text); text-align: left;
-      font: inherit; cursor: pointer; overflow: hidden; }
-    .club-card:hover { border-color: var(--line-strong); }
-    .club-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .club-card .ovr { position: absolute; top: 0; right: 0; display: grid; place-items: center; padding: 6px 10px 7px;
-      border-radius: 0 0 0 10px; background: var(--accent); color: var(--accent-ink); font: 700 17px 'Barlow', sans-serif; }
-    .club-card .ovr i { display: block; font: 700 8px 'Barlow', sans-serif; font-style: normal; letter-spacing: .1em; }
-    .club-card b { font: italic 700 15px/1.1 var(--heading); text-transform: uppercase; }
-    .club-card .stars i { font-style: normal; font-size: 12px; color: var(--line-strong); }
-    .club-card .stars i.on { color: var(--accent); }
+    .chosen { min-height: 0; gap: 14px; overflow-y: auto; }
+    .who { display: flex; align-items: center; gap: 18px; }
+    .who.empty { color: var(--faint); }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .box.expect { font: 600 14px var(--body-font); margin-top: 8px; }
+    .field { display: block; }
+    .field .search { width: 100%; box-sizing: border-box; margin-top: 6px; }
+    .acts { display: flex; gap: 10px; margin-top: auto; }
+    .ghost { font: 600 14px var(--body-font); padding: 13px 20px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04); color: var(--text); cursor: pointer; }
+    .primary { flex: 1; font: 700 15px var(--body-font); padding: 14px 26px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(180deg, #FFCD63, #EFA42A); color: #1A1205; }
+    .primary:disabled { opacity: .45; cursor: default; }
 
-    .chosen-col { padding: 0; overflow: auto; }
-    .banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(100deg, #4a3016, #2a1a10); }
-    .banner .eyebrow { font: 600 9px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: #c9b89a; }
-    .banner b { display: block; font: italic 700 23px/1 var(--heading); text-transform: uppercase; color: #f3e9d8; }
-    .banner.empty { justify-content: center; }
-    .facts { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 0; padding: 0 16px; font-size: 13px; }
-    .facts dt { color: var(--muted); }
-    .facts dd { margin: 0; text-align: right; font-weight: 600; }
-    .field { display: block; padding: 0 16px; }
-    .field span { display: block; margin-bottom: 4px; font: 600 9.5px 'Barlow', sans-serif; text-transform: uppercase;
-      letter-spacing: .12em; color: var(--faint); }
-    .field .search { width: 100%; }
-    .chosen-col .note { margin: 0 16px; }
-    .note.small { font-size: 11.5px; }
-    .fetching { color: var(--muted); font-style: italic; }
-    .grow { flex: 1; min-height: 8px; }
-    .start { margin: 0 16px 16px; height: 46px; border: 0; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
-      font: italic 700 18px var(--heading); text-transform: uppercase; letter-spacing: .06em; cursor: pointer; }
-    .start:hover:not(:disabled) { background: var(--accent-2); }
-    .start:disabled { opacity: .45; cursor: default; }
-
-    @media (max-width: 1500px) { .columns { grid-template-columns: 210px 200px minmax(0, 1fr) 300px; } }
+    @media (max-width: 1500px) { .body { grid-template-columns: 260px minmax(0, 1fr) 380px; } }
   `,
 })
 export class NewCareerPage implements OnInit {

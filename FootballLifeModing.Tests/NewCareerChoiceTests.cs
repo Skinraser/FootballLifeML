@@ -100,15 +100,52 @@ public class NewCareerChoiceTests
     }
 
     [Fact]
-    public async Task With_no_world_to_read_the_open_database_answers_as_it_always_did()
+    public async Task With_no_world_to_read_it_says_so_rather_than_reading_the_open_save()
     {
         var (tmp, worldPath) = World();
         using var _t = tmp;
         using var world = Open(tmp, worldPath);
         var missing = System.IO.Path.Combine(tmp.Path, "nothing-here.fl26db");
 
-        var leagues = await world.RunOn(missing, db => new CareerGame(db).Leagues());
-        Assert.Equal(["Top Flight"], leagues.Select(l => l.Name));
+        // the open database is a save, seasons on from the world: answering from it is how a new
+        // career's club lists once showed promotions and relegations that had not happened yet
+        await Assert.ThrowsAsync<InvalidOperationException>(() => world.RunOn(missing, db => new CareerGame(db).Leagues()));
+    }
+
+    [Fact]
+    public async Task A_world_older_than_the_code_is_read_through_an_upgraded_copy_and_left_as_it_was()
+    {
+        var (tmp, worldPath) = World();
+        using var _t = tmp;
+        var saves = new SaveStore(System.IO.Path.Combine(tmp.Path, "saves"), worldPath);
+        var save = saves.Create("A career");
+        using (var db = WorldDb.Open(save)) new CareerGame(db).Start("Manager", ClubIn(save));
+        // the world as the database app last left it: a schema the code has since moved past
+        using (var old = WorldDb.Open(worldPath))
+            old.Connection.Execute("UPDATE meta SET value = '25' WHERE key = 'schema_version'");
+
+        using var world = Open(tmp, save);
+        var leagues = await world.RunOn(worldPath, db => new CareerGame(db).Leagues());
+        var clubs = await world.RunOn(worldPath, db => new CareerGame(db).Clubs(leagues[0].Id));
+
+        Assert.NotEmpty(clubs);
+        // read, not written: the database app owns the world and upgrades it itself
+        using var template = WorldDb.OpenToRead(worldPath);
+        Assert.Equal("25", template.GetMeta("schema_version"));
+    }
+
+    [Fact]
+    public void The_chooser_promises_word_for_word_what_the_board_then_asks()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        using var _t = tmp;
+        using var _d = db;
+        var competition = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @id", new { id = clubs[3] });
+        var game = new CareerGame(db);
+        var promised = game.Clubs(competition).Single(c => c.Id == clubs[3]).Expectation;
+        game.Start("Manager", clubs[3], season: 2026, seed: 7);
+        var asked = game.Objectives().Single(o => o.Kind == CareerGame.ObjectiveKinds.League).Text;
+        Assert.Equal(promised, asked);
     }
 
     static long ClubIn(string save)

@@ -303,7 +303,7 @@ public sealed partial class CareerGame
     List<DateOnly> StageDates(WorldLeague league, List<SeasonStage> stages, int index, DateOnly? on = null)
     {
         var season = Require().SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
+        var shift = ShiftFor(league.Country, season);
         var stage = stages[index];
         if (ParseDate(stage.Dates.First) is { } first)
         {

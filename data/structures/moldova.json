@@ -69,7 +69,7 @@
                 "among": true
               },
               {
-                "name": "Relegation group",
+                "name": "Super Liga Relegation Group",
                 "rounds": 2,
                 "from": [
                   {
@@ -141,7 +141,7 @@
               "from": [
                 {
                   "league": "mol-2",
-                  "group": "Relegation Group",
+                  "group": "Liga 1 Relegation Group",
                   "places": [
                     2,
                     5
@@ -163,7 +163,7 @@
                   "of": "winners"
                 },
                 {
-                  "group": "Relegation group",
+                  "group": "Super Liga Relegation Group",
                   "places": [
                     2,
                     6
@@ -171,7 +171,7 @@
                 },
                 {
                   "league": "mol-2",
-                  "group": "Relegation Group",
+                  "group": "Liga 1 Relegation Group",
                   "places": [
                     1,
                     1
@@ -270,7 +270,7 @@
             "carry": "none",
             "groups": [
               {
-                "name": "Relegation Group",
+                "name": "Liga 1 Relegation Group",
                 "rounds": 1,
                 "from": [
                   {
@@ -322,7 +322,7 @@
             1,
             1
           ],
-          "group": "Relegation group",
+          "group": "Super Liga Relegation Group",
           "in": "mol-1"
         }
       ],
@@ -334,7 +334,7 @@
             8,
             8
           ],
-          "group": "Relegation Group"
+          "group": "Liga 1 Relegation Group"
         }
       ],
       "bottom": false,
@@ -349,7 +349,7 @@
         "APPROXIMATED: the FMF draws the groups each season taking the previous season’s results and the clubs’ licence into account (grupe valorice); here the twelve are dealt strongest-first one apiece, so the groups are of even strength, and the licence is not modelled",
         "match dates approximate",
         "FC Floresti was excluded on 12 August 2026 and Sheriff-2 plays Liga 2, so the real 2026/27 field is eleven; the twelfth place here is EFA Visoca, the best club of 2025/26 Liga 2 not already in Liga 1 (2nd of the North group), in Group B where Floresti was",
-        "relegation (user's rule): the Relegation Group's 8th goes down to Liga 2; its 7th plays Liga 2's runner-up for the place (Liga 2's play-off)",
+        "relegation (user's rule): the Liga 1 Relegation Group's 8th goes down to Liga 2; its 7th plays Liga 2's runner-up for the place (Liga 2's play-off)",
         "the data used to hold Liga 1 as two competitions, one per group of the first phase; they are now one competition of twelve clubs, and the groups are dealt from it each season, which is what the FMF does"
       ]
     },
@@ -404,7 +404,7 @@
           "against": {
             "league": "mol-2",
             "place": 7,
-            "group": "Relegation Group"
+            "group": "Liga 1 Relegation Group"
           }
         }
       ],
@@ -412,7 +412,7 @@
       "bottom": true,
       "verify": [
         "Liga 2 2026/27 is one league of fifteen meeting twice, 18 July 2026 to 15 May 2027 (Wikipedia 2026-27 Moldovan Liga 2, FMF, Sofascore); EFA Visoca plays in Liga 1 here, filling its twelfth place, so the database has fourteen",
-        "promotion (user's rule): the champion goes up; the runner-up plays Liga 1's Relegation Group 7th for a place, one match, after Liga 1's season ends (the play-off's format and date are approximate)",
+        "promotion (user's rule): the champion goes up; the runner-up plays Liga 1's relegation group 7th for a place, one match, after Liga 1's season ends (the play-off's format and date are approximate)",
         "reserve sides (Sheriff-2) can't join a league their first team plays in; whether Liga 1 takes them is not stated",
         "match dates approximate"
       ]

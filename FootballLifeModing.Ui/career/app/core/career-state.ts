@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Notify } from '@ui/core/notify';
 import { AlertsDialog } from '../shared/alerts-dialog';
 import { CareerApi } from './career-api';
-import { CareerInfo } from './models';
+import { CareerInfo, ContinueResult } from './models';
 
 /**
  * The career as the shell shows it (club, date, unread messages), and moving time on. Pages
@@ -84,7 +84,7 @@ export class CareerState {
         played += r.simulated;
       }
       this.notify.info(r.stopped === 'day' ? `${r.date}: ${played} matches played` : r.text);
-      if (r.stopped === 'match') this.router.navigateByUrl('/fixtures');
+      if (r.stopped === 'match') this.openMatchDay(r);
       // the season's end is a report worth reading rather than a line in a toast: the league's
       // own screen has the final table, who went up and down and what the season was worth
       else if (r.stopped === 'season-end') this.router.navigateByUrl('/competition');
@@ -96,6 +96,16 @@ export class CareerState {
       this.busy.set(false);
       await this.changed();
     }
+  }
+
+  /**
+   * The career stopped because a match of yours is due: that match has a screen of its own, and
+   * it is the one to open. Without the fixture the server named there is nothing to open, so the
+   * fixture list stands in — it is where the match day is reached from by hand.
+   */
+  private openMatchDay(r: ContinueResult) {
+    if (r.fixture) this.router.navigate(['/matchday'], { queryParams: { fixture: r.fixture } });
+    else this.router.navigateByUrl('/fixtures');
   }
 
   /**
@@ -121,7 +131,7 @@ export class CareerState {
         // it stopped short of the day asked for, and said why: that is worth reading
         if (r.stopped !== 'day') {
           this.notify.info(r.text);
-          if (r.stopped === 'match') this.router.navigateByUrl('/fixtures');
+          if (r.stopped === 'match') this.openMatchDay(r);
           return;
         }
       }

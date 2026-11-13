@@ -50,7 +50,7 @@ public sealed partial class CareerGame
     {
         var thin = _conn.Rows<(long Club, long? Nation, long Competition, long Have)>($"""
             SELECT c.id, c.nation_id, c.competition_id, count(p.id)
-            FROM club c LEFT JOIN player p ON p.club_id = c.id
+            FROM club c LEFT JOIN player p ON p.club_id = c.id AND p.youth = 0
             WHERE c.competition_id IS NOT NULL {(inCompetition == null ? "" : "AND c.competition_id = @inCompetition")}
             GROUP BY c.id HAVING count(p.id) < @min
             """, new { min = MinSquad, inCompetition });

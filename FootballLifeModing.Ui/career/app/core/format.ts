@@ -17,6 +17,32 @@ export function day(iso: string | null | undefined): string {
   return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+/**
+ * Why a player cannot play, said the way the rest of the screen says things: the engine writes
+ * the day he is back as an ISO date, and a reader wants "out until 12 Feb".
+ */
+export function reason(text: string | null | undefined): string {
+  if (!text) return '';
+  return text.replace(/\d{4}-\d{2}-\d{2}/g, iso =>
+    new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+}
+
+/** The short badge of it: INJURED or BANNED, for a chip with no room for more. */
+export function reasonTag(text: string | null | undefined): string {
+  if (!text) return '';
+  return /^banned/i.test(text) ? 'BANNED' : 'INJURED';
+}
+
+/** The same in a few characters, for a row that has none to spare: "to 14 Feb", "2 matches". */
+export function reasonShort(text: string | null | undefined): string {
+  if (!text) return '';
+  const ban = /banned for (.+)/i.exec(text);
+  if (ban) return ban[1];
+  const until = /out until (\d{4}-\d{2}-\d{2})/.exec(text);
+  if (until) return `to ${new Date(until[1] + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`;
+  return reason(text);
+}
+
 export function ordinal(n: number | null | undefined): string {
   if (n === null || n === undefined) return '–';
   const s = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';

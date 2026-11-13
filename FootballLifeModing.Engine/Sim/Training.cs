@@ -4,13 +4,13 @@ namespace FootballLifeModing.Engine.Sim;
 public static class StaffRole
 {
     public const string Assistant = "assistant", Coach = "coach", Goalkeeping = "goalkeeping",
-                        Fitness = "fitness", Physio = "physio", Youth = "youth";
+                        Fitness = "fitness", Physio = "physio", Youth = "youth", Scout = "scout";
 
     /// <summary>Every role, in the order a staff list reads.</summary>
-    public static readonly string[] All = [Assistant, Coach, Goalkeeping, Fitness, Physio, Youth];
+    public static readonly string[] All = [Assistant, Coach, Goalkeeping, Fitness, Physio, Youth, Scout];
 
-    /// <summary>How many of each a club will employ. Coaches work in a team; the rest are one man's job.</summary>
-    public static int Room(string role) => role == Coach ? 4 : 1;
+    /// <summary>How many of each a club will employ. Coaches and scouts work in a team; the rest are one man's job.</summary>
+    public static int Room(string role) => role switch { Coach => 4, Scout => 3, _ => 1 };
 
     public static string Title(string role) => role switch
     {
@@ -19,6 +19,7 @@ public static class StaffRole
         Goalkeeping => "Goalkeeping coach",
         Fitness => "Fitness coach",
         Physio => "Physio",
+        Scout => "Scout",
         _ => "Head of youth",
     };
 
@@ -29,6 +30,7 @@ public static class StaffRole
         Goalkeeping => "Brings on the keepers",
         Fitness => "Fitness back each day, and how safe hard training is",
         Physio => "How long an injury keeps a player out",
+        Scout => "Goes and watches the players you have only heard of, and tells you what he saw",
         _ => "The youth you bring through, and growth for anyone 21 or under",
     };
 }
@@ -75,7 +77,7 @@ public static class Intensity
 }
 
 /// <summary>What a club's staff are worth at each of the six jobs, 0–100.</summary>
-public sealed record Coaching(int Assistant, int Coach, int Goalkeeping, int Fitness, int Physio, int Youth)
+public sealed record Coaching(int Assistant, int Coach, int Goalkeeping, int Fitness, int Physio, int Youth, int Scout = 0)
 {
     /// <summary>A club with nobody at all: its players still train, but nobody is making them better.</summary>
     public static readonly Coaching None = new(0, 0, 0, 0, 0, 0);
@@ -87,6 +89,7 @@ public sealed record Coaching(int Assistant, int Coach, int Goalkeeping, int Fit
         StaffRole.Goalkeeping => Goalkeeping,
         StaffRole.Fitness => Fitness,
         StaffRole.Physio => Physio,
+        StaffRole.Scout => Scout,
         _ => Youth,
     };
 
@@ -161,16 +164,44 @@ public static class TrainingRules
     {
         var level = Math.Clamp(standing, 0, 100);
         int At(int offset) => Math.Clamp(level + offset, 5, 95);
-        return new Coaching(At(-4), At(0), At(-6), At(-2), At(-3), At(-8));
+        return new Coaching(At(-4), At(0), At(-6), At(-2), At(-3), At(-8), At(-6));
     }
 
     /// <summary>
-    /// What a man of this quality asks a week. A coaching team costs a fraction of a squad, and
-    /// the fraction has to hold all the way down: on the old curve a coach at a club in the
-    /// middle of the world's pyramid wanted more than the club's whole wage budget had room for,
-    /// so small clubs could never hire anybody (docs/training-and-staff.md, docs/economy.md).
+    /// What a man asks a week to do this job at a club whose first team earns
+    /// <paramref name="firstTeamWage"/> a week on average. Staff are paid by the club, not by a
+    /// world scale: the same quality of physio costs Real Madrid far more than Dynamo Kyiv, because
+    /// he is a physio at Real Madrid. Their pay rises far more slowly than the players' do — a
+    /// Premier League first-team coach earns about €3k a week against players' €80k, a League One
+    /// coach about €800 against €2.3k, and at a club paying €300 a week the coach earns what the
+    /// players do — which is what <see cref="StaffScale"/> and <see cref="StaffExponent"/> are
+    /// fitted to (docs/training-and-staff.md). A man of middling quality (50) is paid that;
+    /// the best half as much again, the worst half of it.
     /// </summary>
-    public static long Wage(int quality) => Economy.Round(Math.Max(120, Math.Pow(10, 1.2 + quality * 0.037)));
+    public static long Wage(string role, int quality, long firstTeamWage)
+    {
+        var pay = Math.Max(firstTeamWage, Economy.WageFloor);
+        var coach = StaffScale * Math.Pow(pay, StaffExponent);
+        var skill = 0.5 + Math.Clamp(quality, 0, 100) / 100.0;
+        return Math.Max(Economy.WageFloor, Economy.Round(coach * RoleWeight(role) * skill));
+    }
+
+    public const double StaffScale = 30;
+    public const double StaffExponent = 0.4;
+
+    /// <summary>
+    /// What each job pays against a first-team coach: the assistant is the manager's number two,
+    /// a physio is paid least (about 0.4 of a coach in the Premier League, 0.9 in League One).
+    /// </summary>
+    public static double RoleWeight(string role) => role switch
+    {
+        StaffRole.Assistant => 1.6,
+        StaffRole.Scout => 0.7,
+        StaffRole.Goalkeeping => 0.9,
+        StaffRole.Fitness => 0.85,
+        StaffRole.Physio => 0.6,
+        _ => 1.0,
+    };
 
     /// <summary>How many coaches a club of this standing keeps: a small club has one, a big one four.</summary>
     public static int CoachCount(int standing) => Math.Clamp(1 + standing / 30, 1, 4);
@@ -185,6 +216,8 @@ public static class TrainingRules
         StaffRole.Goalkeeping => standing >= 20,
         StaffRole.Fitness => standing >= 10,
         StaffRole.Youth => standing >= 35,
+        // a club too small to run a scouting network relies on who it has seen for itself
+        StaffRole.Scout => standing >= 25,
         _ => true,
     };
 }

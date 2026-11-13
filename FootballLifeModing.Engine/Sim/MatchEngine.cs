@@ -1264,7 +1264,12 @@ public static class MatchEngine
         r += Normal(rng) * 0.35;
         if (minutes < 30) r = 6 + (r - 6) * minutes / 30.0;
         return new SimPlayer(l.PlayerId, l.Home, l.Position, l.Started, l.MinuteOn, off, l.Goals, l.Assists, l.Yellow, l.Red,
-            l.InjuryDays, Math.Round(Math.Clamp(r, 3, 10), 1));
+            l.InjuryDays, Math.Round(Math.Clamp(r, 3, 10), 1),
+            // what the rating was made of, carried out of the engine instead of thrown away with
+            // the rest of the match. Whether any of it is KEPT is the career's business, not the
+            // engine's (docs/match-detail.md)
+            new SimDetail(l.Shots, l.Passes, l.PassesDone, l.KeyPasses, l.Dribbles, l.DribblesDone,
+                l.Tackles, l.DuelsLost, l.Saves));
     }
 
     /// <summary>A standard normal draw (Box–Muller).</summary>

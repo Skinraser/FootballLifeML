@@ -1,12 +1,10 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, OnDestroy, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { DecimalPipe } from '@angular/common';
 import { BadgeProgress, BadgeWhere, GameLinkStatus } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { PageHead } from '../shared/page-head';
 
 /**
  * The link to FL26: setting it up once (the two slot clubs, the Sider module), and what it's
@@ -14,203 +12,231 @@ import { PageHead } from '../shared/page-head';
  */
 @Component({
   selector: 'fl-link',
-  imports: [DecimalPipe, FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, PageHead],
+  imports: [DecimalPipe, FormsModule, MatFormFieldModule, MatInputModule],
   template: `
     <div class="link-screen">
-      <fl-page-head eyebrow="Career" heading="FL26 link" tone="good"
-                    text="The link to the game: the two slot clubs, the Sider module and the last export." />
-
-      <!-- whether the game is there, and the one thing you would want to press -->
-      <section class="state" [class.on]="status()?.installed">
-        <span class="dot"></span>
-        <div>
-          <b>{{ status()?.installed ? 'Linked · game found' : 'Not linked' }}</b>
-          <code>{{ status()?.config?.gameDir ?? 'Point the app at your FL26 folder below' }}</code>
+      <!-- the two ends of the link, and whether they are talking -->
+      <section class="panel wire">
+        <div class="end">
+          <span class="badge app">APP</span>
+          <div><b>Career companion</b><small>{{ state.info()?.club ?? 'no career open' }}</small></div>
         </div>
-        <span class="spacer"></span>
-        @if (status()?.installed) {
-          <button matButton="outlined" (click)="importNow()">Re-scan for results</button>
-        }
+        <div class="thread" [class.on]="status()?.installed">
+          <span class="state">{{ status()?.installed ? 'LINKED' : 'NOT LINKED' }}</span>
+        </div>
+        <div class="end">
+          <span class="badge game">FL26</span>
+          <div><b>Football Life 2026</b><small>{{ status()?.config?.gameDir ?? 'point the app at the folder below' }}</small></div>
+        </div>
+        <div class="thread dashed"></div>
+        <div class="end">
+          <span class="badge slots">SLOT</span>
+          <div><b>Career Home &amp; Away</b>
+            <small>@if (status()?.config; as c) { teams {{ c.homeTeam }} and {{ c.awayTeam }} · {{ c.slotSize }} players } @else { not written yet }</small></div>
+        </div>
+        <button class="primary" (click)="importNow()" [disabled]="!status()?.installed">Check for results</button>
       </section>
 
-      @if (status()?.config; as c) {
-        <div class="slots">
-          <section class="slot home">
-            <span class="which">Slot A · your club</span>
-            <b>Career Home</b>
-            <dl><dt>Game slot</dt><dd>Team {{ c.homeTeam }}</dd>
-              <dt>Players written</dt><dd>up to {{ c.slotSize }}</dd>
-              <dt>Controlled by</dt><dd>You</dd></dl>
-          </section>
-          <section class="slot away">
-            <span class="which">Slot B · opponent</span>
-            <b>Career Away</b>
-            <dl><dt>Game slot</dt><dd>Team {{ c.awayTeam }}</dd>
-              <dt>Players written</dt><dd>up to {{ c.slotSize }}</dd>
-              <dt>Controlled by</dt><dd>FL26 AI</dd></dl>
-          </section>
-        </div>
-      }
-
-      <div class="grid-2">
-      <section class="panel">
-        <div class="panel-head"><h2 class="title">Set up the link</h2><span class="spacer"></span>
-          <span class="chip" [class.good]="status()?.installed" [class.warn]="!status()?.installed">{{ status()?.installed ? 'Set up' : 'Not set up' }}</span></div>
-        <p class="muted">Your matches are played in FL26 by two slot clubs, Career Home and Career Away, which the app adds to the game through
-          its own livecpk root (the game's files aren't changed). Before each match it writes your fixture's two squads into them, and a
-          Sider module sends the result back.</p>
-        <mat-form-field><mat-label>FL26 folder (with SiderAddons)</mat-label><input matInput [(ngModel)]="gameDir" /></mat-form-field>
-        <mat-form-field><mat-label>The game's unpacked tables (Team.bin, Player.bin, PlayerAssignment.bin)</mat-label>
-          <input matInput [(ngModel)]="tablesDir" /></mat-form-field>
-        <div class="actions">
-          <button matButton="filled" (click)="install()" [disabled]="busy()">{{ status()?.installed ? 'Set up again' : 'Set up the link' }}</button>
-          @if (status()?.installed) { <button matButton class="danger-button" (click)="forget()">Forget it</button> }
-        </div>
-        @if (log().length) {
-          <div class="log">@for (l of log(); track $index) { <div>{{ l }}</div> }</div>
-        }
-        @for (w of warnings(); track $index) { <p class="note warn-note">{{ w }}</p> }
-      </section>
-
-      <div class="stack">
-        @if (status()?.config; as c) {
-          <section class="panel">
-            <div class="panel-head"><h2 class="title">Where things are</h2></div>
-            <dl class="kv paths">
-              <dt>Sider</dt><dd>{{ c.siderDir }}</dd>
-              <dt>Slot tables</dt><dd>{{ c.tablesDir }}</dd>
-              <dt>Next match file</dt><dd>{{ c.exchangeDir }}</dd>
-              <dt>Results</dt><dd>{{ c.resultsDir }}</dd>
-              <dt>Slot clubs</dt><dd>{{ c.homeTeam }} and {{ c.awayTeam }}, {{ c.slotSize }} players each</dd>
-              <dt>Set up</dt><dd>{{ c.installedAt }}</dd>
-            </dl>
-          </section>
-        }
-        <section class="panel rule-info">
-          <div class="panel-head"><h2 class="title">Last export</h2><span class="spacer"></span>
-            <button matButton="outlined" (click)="importNow()" [disabled]="!status()?.installed">Import now</button></div>
-          @if (status()?.lastExport; as e) {
-            <div class="last-export">
-              <b>Fixture {{ e.fixtureId }}</b>
-              <span class="muted">{{ e.players }} players written · {{ e.at }}</span>
-            </div>
-          } @else {
-            <p class="muted">Nothing exported yet. Export a match from Fixtures on the day it is played.</p>
-          }
-          @if (status()?.waiting?.length) {
-            <p class="note">Waiting in the results folder: {{ status()?.waiting?.join(', ') }}</p>
-          }
-
-          <h3 class="section">Export history</h3>
-          @for (r of status()?.recent ?? []; track $index) {
-            <div class="history">
-              <span class="file">{{ r.file }}</span>
-              <span class="msg">{{ r.message }}</span>
-              <span class="badge" [class.ok]="r.imported" [class.failed]="!r.imported">{{ r.imported ? 'Result in' : 'Failed' }}</span>
-            </div>
-          } @empty { <p class="muted">No results yet. The app checks the folder every few seconds.</p> }
-        </section>
-        <section class="panel">
-          <div class="panel-head"><h2 class="title">Crests and logos</h2><span class="spacer"></span>
-            @if (run(); as r) {
-              <span class="chip" [class.good]="!r.running" [class.warn]="r.running">{{ r.running ? 'Downloading' : 'Idle' }}</span>
-            }</div>
-          @if (run(); as r) {
-            <div class="tiles">
-              <div class="tile"><span>Club crests</span><b>{{ r.have.clubs | number }}</b>@if (r.clubs) { <small>of {{ r.clubs | number }}</small> }</div>
-              <div class="tile"><span>League logos</span><b>{{ r.have.competitions | number }}</b>@if (r.leagues) { <small>of {{ r.leagues | number }}</small> }</div>
-              <div class="tile"><span>Cup badges</span><b>{{ r.have.cups | number }}</b></div>
-              <div class="tile"><span>Flags</span><b>{{ r.have.nations | number }}</b></div>
-            </div>
-            @if (r.running || r.leaguesDone) {
-              <div class="bar"><i [style.width.%]="r.leagues ? (r.leaguesDone / r.leagues) * 100 : 0"></i></div>
-              <p class="muted small">{{ r.leaguesDone | number }} of {{ r.leagues | number }} leagues · {{ r.found | number }} found ·
-                {{ r.missing | number }} without a crest@if (r.doing) { · {{ r.doing }} }</p>
-            }
-            @if (r.error) { <p class="note warn-note">{{ r.error }}</p> }
-            <div class="actions">
-              @if (r.running) {
-                <button matButton="filled" (click)="stopBadges()">Stop</button>
-              } @else {
-                <button matButton="filled" (click)="startBadges(true)">Fill in what's missing</button>
-                <button matButton (click)="startBadges(false)">Look everywhere again</button>
+      <div class="cols">
+        <div class="col">
+          <!-- what the app has matched up, as pictures: the one mapping that really exists -->
+          <section class="panel maps">
+            <span class="k">Pictures matched</span>
+            <div class="rings">
+              @for (m of coverage(); track m.k) {
+                <div class="box ring-box">
+                  <span class="ring" role="img" [attr.aria-label]="m.k + ' ' + m.pct + ' per cent'"
+                        [style.background]="'conic-gradient(' + m.c + ' 0 ' + m.pct + '%, rgba(255,255,255,.07) ' + m.pct + '%)'">
+                    <span class="hole n">{{ m.pct }}%</span>
+                  </span>
+                  <span class="what"><b>{{ m.k }}</b><small>{{ m.s }}</small></span>
+                </div>
               }
             </div>
-            @if (r.log.length) {
-              <div class="log">@for (l of r.log.slice(0, 12); track $index) { <div>{{ l }}</div> }</div>
+            @if (run(); as r) {
+              @if (r.running || r.leaguesDone) {
+                <div class="bar"><i [style.width.%]="r.leagues ? (r.leaguesDone / r.leagues) * 100 : 0"></i></div>
+                <p class="muted small">{{ r.leaguesDone | number }} of {{ r.leagues | number }} leagues · {{ r.found | number }} found ·
+                  {{ r.missing | number }} without a crest@if (r.doing) { · {{ r.doing }} }</p>
+              }
+              @if (r.error) { <p class="note warn-note">{{ r.error }}</p> }
+              <div class="acts">
+                @if (r.running) {
+                  <button class="ghost" (click)="stopBadges()">Stop the run</button>
+                } @else {
+                  <button class="ghost gold" (click)="startBadges(true)">Fill in what's missing</button>
+                  <button class="ghost" (click)="startBadges(false)">Look everywhere again</button>
+                }
+              </div>
             }
-          }
-          <p class="note">Club crests, league logos and cup badges come from football-logos.cc, and whatever it hasn't got is looked up as the lead
-            picture of the club's Wikipedia article, in the country's own language. They are saved in the project by our own id, ready to
-            be put into FL26 later. A run can be stopped and started again; it only fetches what is missing.</p>
-          @if (where(); as w) {
-            <dl class="kv paths">
-              <dt>Pictures</dt><dd>{{ w.dir }}</dd>
-              <dt>Names to fix</dt><dd>{{ w.aliases }}</dd>
-              <dt>Nothing found for</dt><dd>{{ w.unmatched }}</dd>
-            </dl>
-            <p class="note">FL26 renames the clubs it has no licence for, so no source knows them. Put the real name in
-              <b>aliases.json</b> and run it again; <b>unmatched.json</b> lists the ones still without a picture.</p>
-          }
-        </section>
+          </section>
 
-        <section class="panel">
-          <div class="panel-head"><h2 class="title">Still to come</h2></div>
-          <ul class="planned">
-            <li><b>Reading the match from the game:</b> the Sider module's capture_result() (the score, and the players' stats, S5)</li>
-            <li><b>Abilities in the slot players:</b> an IPlayerRecordWriter that knows Player.bin's ability, position and skill fields</li>
-            <li><b>Kits and faces</b> for the two slot clubs, and putting the crests we have into the game</li>
-          </ul>
-        </section>
-      </div>
+          <!-- what needs a look: results waiting, and the ones that did not go in -->
+          <section class="panel review">
+            <div class="head-row"><span class="k">Needs a look</span>
+              <span class="muted">{{ (status()?.waiting?.length ?? 0) + failed().length }} to sort out</span></div>
+            <div class="list">
+              @for (w of status()?.waiting ?? []; track w) {
+                <div class="box row">
+                  <span class="what"><b>{{ w }}</b><small>waiting in the results folder</small></span>
+                  <span class="arrow">→</span>
+                  <span class="what"><b class="mono teal">read it in</b><small>the app checks every few seconds</small></span>
+                  <button class="ghost" (click)="importNow()">Import now</button>
+                </div>
+              }
+              @for (r of failed(); track r.file) {
+                <div class="box row bad">
+                  <span class="what"><b>{{ r.file }}</b><small>{{ r.message }}</small></span>
+                  <span class="arrow">→</span>
+                  <span class="what"><b class="mono">not imported</b><small>{{ r.fixtureId ? 'fixture ' + r.fixtureId : 'no fixture matched' }}</small></span>
+                  <button class="ghost" (click)="importNow()">Try again</button>
+                </div>
+              }
+              @if ((status()?.waiting?.length ?? 0) + failed().length === 0) {
+                <p class="empty-state">Nothing waiting. Results come back by themselves once a match is played in FL26.</p>
+              }
+            </div>
+
+            <span class="k gap">Paths</span>
+            @if (status()?.config; as c) {
+              <div class="paths">
+                @for (p of paths(c); track p.k) {
+                  <div class="path"><span class="label">{{ p.k }}</span>
+                    <span class="mono v" [title]="p.v">{{ p.v }}</span>
+                    <span class="tick">✓</span></div>
+                }
+              </div>
+            } @else {
+              <p class="empty-state">Nothing is set up yet — the form beside this writes these.</p>
+            }
+          </section>
+        </div>
+
+        <div class="col">
+          <!-- how the link is set up -->
+          <section class="panel setup">
+            <div class="head-row"><span class="k">Set up the link</span>
+              <span class="chip" [class.on]="status()?.installed">{{ status()?.installed ? 'Set up' : 'Not set up' }}</span></div>
+            <p class="muted">Your matches are played in FL26 by two slot clubs, Career Home and Career Away, which the app adds through
+              its own livecpk root — the game's own files are not changed. Before a match it writes the two squads into them, and a Sider
+              module sends the result back.</p>
+            <mat-form-field subscriptSizing="dynamic"><mat-label>FL26 folder (with SiderAddons)</mat-label>
+              <input matInput [(ngModel)]="gameDir" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic"><mat-label>Unpacked tables (Team.bin, Player.bin, PlayerAssignment.bin)</mat-label>
+              <input matInput [(ngModel)]="tablesDir" /></mat-form-field>
+            <div class="acts">
+              <button class="primary" (click)="install()" [disabled]="busy()">{{ status()?.installed ? 'Set it up again' : 'Set up the link' }}</button>
+              @if (status()?.installed) { <button class="ghost danger" (click)="forget()">Forget it</button> }
+            </div>
+            @for (w of warnings(); track $index) { <p class="note warn-note">{{ w }}</p> }
+          </section>
+
+          <!-- what it has been doing -->
+          <section class="panel log-card">
+            <div class="head-row"><span class="k">Link log</span>
+              @if (status()?.lastExport; as e) { <span class="muted">last export {{ e.at }}</span> }</div>
+            <div class="log-list">
+              @for (l of lines(); track l.key) {
+                <div class="log-row">
+                  <span class="mono t">{{ l.at }}</span>
+                  <span class="tag" [class]="'tag ' + l.kind">{{ l.tag }}</span>
+                  <span class="msg">{{ l.msg }}</span>
+                </div>
+              } @empty { <p class="empty-state">Nothing yet. Export a match from Fixtures on the day it is played.</p> }
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   `,
   styles: `
-    .last-export { display: flex; align-items: baseline; gap: 12px; padding: 9px 12px; border-radius: 6px; background: var(--panel-2); }
-    .last-export b { font: italic 700 17px var(--heading); text-transform: uppercase; }
-    .history { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 7px 0;
-      border-bottom: 1px solid var(--line); font-size: 12.5px; }
-    .history .file { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--text); }
-    .history .msg { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .history .badge { padding: 2px 8px; border-radius: 4px; border: 1px solid var(--line-strong); font: 700 10px 'Barlow', sans-serif;
-      text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-    .history .badge.ok { color: var(--info); border-color: rgba(74, 140, 255, .45); background: var(--info-soft); }
-    .history .badge.failed { color: var(--loss); border-color: rgba(240, 80, 110, .45); background: var(--danger-soft); }
+    .link-screen { display: flex; flex-direction: column; gap: 18px; height: 100%; min-height: 0; }
+    .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .k.gap { margin-top: 16px; display: block; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .small { font-size: 11.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .teal { color: #6FE6D3; }
+    .head-row { display: flex; align-items: center; gap: 10px; }
+    .head-row .muted { margin-left: auto; }
+    .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .ghost { font: 600 12px var(--body-font); padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .04); color: var(--text); cursor: pointer; }
+    .ghost.gold { color: var(--accent); border-color: var(--accent-line); }
+    .ghost.danger { color: var(--danger); border-color: var(--danger-soft); }
+    .primary { font: 700 13px var(--body-font); padding: 12px 18px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(180deg, #FFCD63, #EFA42A); color: #1A1205; }
+    .primary:disabled { opacity: .45; cursor: default; }
+    .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
 
-    .link-screen { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; overflow: auto; }
-    .link-screen > * { flex: none; }
-    .spacer { flex: 1; }
+    .wire { flex: none; display: grid; grid-template-columns: auto 1fr auto 1fr auto auto; align-items: center; gap: 22px;
+      padding: 20px 24px; }
+    .end { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .end b { font: 600 15px var(--body-font); }
+    .end small { display: block; font-size: 11.5px; color: var(--faint); margin-top: 3px; max-width: 240px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+      font: 700 15px var(--heading); flex: none; }
+    .badge.app { background: linear-gradient(160deg, #F5B83D, #B97A12); color: #1A1205; }
+    .badge.game { background: linear-gradient(160deg, #3DD9C1, #148B7A); color: #04211C; }
+    .badge.slots { background: rgba(139, 124, 255, .18); border: 1px solid rgba(139, 124, 255, .4); color: #B3A8FF; }
+    .thread { position: relative; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .12); }
+    .thread.on { background: linear-gradient(90deg, #F5B83D, #3DD9C1); }
+    .thread.dashed { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .18) 0 8px, transparent 8px 14px); }
+    .thread .state { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); white-space: nowrap;
+      font: 700 11px var(--body-font); padding: 4px 10px; border-radius: 8px; background: var(--panel);
+      border: 1px solid var(--line-strong); color: var(--muted); }
+    .thread.on .state { border-color: rgba(61, 217, 193, .4); color: #6FE6D3; }
 
-    .state { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--line);
-      border-left: 4px solid var(--faint); border-radius: var(--radius); background: var(--panel); }
-    .state.on { border-left-color: var(--good); background: linear-gradient(100deg, rgba(53, 208, 127, .1), var(--panel) 45%); }
-    .state .dot { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .07); flex: none; }
-    .state.on .dot { background: var(--good-soft); box-shadow: inset 0 0 0 2px var(--good); }
-    .state b { display: block; font: italic 700 21px var(--heading); text-transform: uppercase; letter-spacing: .03em; }
-    .state code { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+    .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 18px; }
+    .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+    .maps { flex: none; }
+    .rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
+    .ring-box { display: flex; align-items: center; gap: 14px; }
+    .ring { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+    .ring .hole { width: 42px; height: 42px; border-radius: 50%; background: #111827; display: grid; place-items: center;
+      font: 700 13px var(--heading); }
+    .ring-box .what b { display: block; font: 600 14px var(--body-font); }
+    .ring-box .what small { display: block; font-size: 12px; color: var(--faint); margin-top: 3px; }
+    .bar { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .06); margin-top: 12px; }
+    .bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #3DD9C1, #8B7CFF); }
 
-    .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .slot { position: relative; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--panel); overflow: hidden; }
-    .slot::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; }
-    .slot.home::before { background: var(--info); }
-    .slot.away::before { background: var(--good); }
-    .slot .which { font: 600 9.5px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--faint); }
-    .slot b { display: block; margin: 2px 0 10px; font: italic 700 25px var(--heading); text-transform: uppercase; }
-    .slot dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 0; font-size: 13px; }
-    .slot dt { color: var(--muted); }
-    .slot dd { margin: 0; text-align: right; font-weight: 600; }
+    .review { flex: 1; min-height: 0; overflow-y: auto; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+    .row.bad { border-color: var(--danger-soft); }
+    .row .what b { display: block; font: 600 13px var(--body-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .what small { display: block; font-size: 11px; color: var(--faint); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row .arrow { text-align: center; color: var(--accent); }
+    .paths { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .path { display: grid; grid-template-columns: 130px minmax(0, 1fr) 22px; gap: 12px; align-items: center; font-size: 13px; }
+    .path .label { color: var(--muted); }
+    .path .v { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(0, 0, 0, .25);
+      color: #C9D0DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .path .tick { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+      font: 700 11px var(--body-font); background: rgba(61, 217, 193, .18); color: #6FE6D3; }
 
-    .spacer { flex: 1; }
-    .log { margin-top: 12px; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); }
-    .warn-note { color: var(--warning); margin-top: 8px; }
-    .paths dd { font: 12px ui-monospace, Menlo, monospace; word-break: break-all; text-align: left; }
-    .outcome { padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
-    .outcome.bad b { color: var(--danger); }
-    .small { font-size: 12px; }
-    .bar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin: 10px 0 6px; }
-    .bar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+    .setup { flex: none; gap: 10px; }
+    .chip { font: 600 11px var(--body-font); padding: 4px 10px; border-radius: 6px; margin-left: auto;
+      background: rgba(255, 255, 255, .07); color: var(--muted); }
+    .chip.on { background: rgba(61, 217, 193, .15); color: #6FE6D3; }
+    .warn-note { color: var(--warning); font-size: 12px; margin: 4px 0 0; }
+
+    .log-card { flex: 1; min-height: 0; }
+    .log-list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 12px; display: flex; flex-direction: column; gap: 2px; }
+    .log-row { display: grid; grid-template-columns: 64px 74px minmax(0, 1fr); gap: 10px; align-items: center;
+      padding: 6px 4px; font-size: 12px; border-bottom: 1px solid var(--row-line); }
+    .log-row .t { color: var(--faint); font-size: 11px; }
+    .tag { font: 700 9px var(--body-font); letter-spacing: .1em; padding: 3px 6px; border-radius: 5px; text-align: center;
+      background: rgba(255, 255, 255, .07); color: var(--muted); }
+    .tag.ok { background: rgba(61, 217, 193, .15); color: #6FE6D3; }
+    .tag.warn { background: rgba(245, 184, 61, .15); color: #F5B83D; }
+    .tag.export { background: rgba(90, 169, 255, .15); color: #8CC4FF; }
+    .tag.import { background: rgba(139, 124, 255, .15); color: #B3A8FF; }
+    .log-row .msg { color: #C9D0DC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    @media (max-width: 1500px) { .cols { grid-template-columns: minmax(0, 1fr) 420px; } }
   `,
 })
 export class LinkPage extends CareerPage implements OnDestroy {
@@ -224,6 +250,69 @@ export class LinkPage extends CareerPage implements OnDestroy {
   protected readonly busy = signal(false);
   protected gameDir = '';
   protected tablesDir = '';
+
+
+  /** What the app has pictures for, as the rings read it. */
+  protected readonly coverage = computed(() => {
+    const r = this.run();
+    if (!r) return [];
+    const pct = (have: number, of: number) => (of > 0 ? Math.min(100, Math.round((have / of) * 100)) : have > 0 ? 100 : 0);
+    return [
+      { k: 'Club crests', s: `${r.have.clubs.toLocaleString()}${r.clubs ? ' of ' + r.clubs.toLocaleString() : ''}`, c: '#3DD9C1', pct: pct(r.have.clubs, r.clubs) },
+      { k: 'League logos', s: `${r.have.competitions.toLocaleString()}${r.leagues ? ' of ' + r.leagues.toLocaleString() : ''}`, c: '#8CC4FF', pct: pct(r.have.competitions, r.leagues) },
+      { k: 'Cup badges', s: `${r.have.cups.toLocaleString()} saved`, c: '#F5B83D', pct: r.have.cups > 0 ? 100 : 0 },
+      { k: 'Flags', s: `${r.have.nations.toLocaleString()} saved`, c: '#B3A8FF', pct: r.have.nations > 0 ? 100 : 0 },
+    ];
+  });
+
+  /** The results that came back but did not go in: the only thing here that needs a decision. */
+  protected readonly failed = computed(() => (this.status()?.recent ?? []).filter(r => !r.imported));
+
+  /** Where the link keeps its things, as the list under it reads them. */
+  protected paths(c: NonNullable<GameLinkStatus['config']>) {
+    return [
+      { k: 'Game folder', v: c.gameDir },
+      { k: 'Sider', v: c.siderDir },
+      { k: 'Slot tables', v: c.tablesDir },
+      { k: 'Next match file', v: c.exchangeDir },
+      { k: 'Results', v: c.resultsDir },
+    ];
+  }
+
+  /** Everything the link has done lately, newest first: exports, results, and the crest run. */
+  protected readonly lines = computed(() => {
+    const out: { key: string; at: string; tag: string; kind: string; msg: string }[] = [];
+    const s = this.status();
+    const last = s?.lastExport;
+    if (last) {
+      out.push({
+        key: 'export', at: this.clock(last.at), tag: 'EXPORT', kind: 'export',
+        msg: `Fixture ${last.fixtureId} · ${last.players} players written`,
+      });
+    }
+    for (const w of s?.waiting ?? []) {
+      out.push({ key: 'wait-' + w, at: '', tag: 'WAIT', kind: 'warn', msg: `${w} is waiting in the results folder` });
+    }
+    for (const r of s?.recent ?? []) {
+      out.push({
+        key: 'recent-' + r.file, at: '', tag: r.imported ? 'IMPORT' : 'FAILED', kind: r.imported ? 'import' : 'warn',
+        msg: `${r.file} · ${r.message}`,
+      });
+    }
+    for (const [i, l] of (this.run()?.log ?? []).slice(0, 12).entries()) {
+      out.push({ key: 'badge-' + i, at: '', tag: 'CRESTS', kind: 'ok', msg: l });
+    }
+    for (const [i, l] of this.log().entries()) {
+      out.push({ key: 'setup-' + i, at: '', tag: 'SET-UP', kind: 'ok', msg: l });
+    }
+    return out;
+  });
+
+  /** "2026-11-14T13:20:11" → "13:20": the time a log line is read by. */
+  private clock(at: string) {
+    const when = Date.parse(at);
+    return Number.isNaN(when) ? at : new Date(when).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
 
   protected async load() {
     const s = await this.api.gameLink();

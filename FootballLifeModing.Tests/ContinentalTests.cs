@@ -20,7 +20,7 @@ public class ContinentalTests
     /// Give each association's league a season that splits, so what a European place is marked on
     /// can be seen: the places are won in the championship group, not in the phase before it.
     /// </param>
-    static (TempDir Tmp, WorldDb Db, string Structures, List<long> FirstClubs) Continent(int season, bool split = false)
+    internal static (TempDir Tmp, WorldDb Db, string Structures, List<long> FirstClubs) Continent(int season, bool split = false)
     {
         var tmp = new TempDir();
         var db = WorldDb.Open(Path.Combine(tmp.Path, "world.fl26db"));

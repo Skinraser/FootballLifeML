@@ -2,10 +2,29 @@ namespace FootballLifeModing.Engine.Sim;
 
 public sealed record SimGoal(int Minute, bool Home, long? Scorer, long? Assist);
 
+/// <summary>
+/// The rest of a player's match: what he did with the ball and without it. The engine has always
+/// counted these — they are what his rating is made of — and has always thrown them away
+/// (docs/match-detail.md). They are kept only for the club you manage.
+/// <para>
+/// They count what happens in the <b>moves the engine plays out</b>, not every touch of the ball:
+/// a full back's 85 passes over twenty matches is the build-up it simulated, not his real pass
+/// count. The ratios are the honest part — accuracy, duels, dribbles got away with.
+/// </para>
+/// </summary>
+/// <param name="PassesDone">Of <paramref name="Passes"/>, how many found a team-mate.</param>
+/// <param name="KeyPasses">Passes that made a chance for somebody else.</param>
+/// <param name="DribblesDone">Of <paramref name="Dribbles"/>, how many he got away from.</param>
+/// <param name="DuelsLost">Times he was beaten, on the ball or off it.</param>
+public sealed record SimDetail(int Shots, int Passes, int PassesDone, int KeyPasses, int Dribbles, int DribblesDone,
+                               int Tackles, int DuelsLost, int Saves);
+
 /// <summary>One player's match: when he was on, what he did, and his rating (3–10).</summary>
 /// <param name="InjuryDays">How long he's out, if he was injured; 0 if not.</param>
+/// <param name="Detail">Everything else he did. Always worked out; stored only for your own club.</param>
 public sealed record SimPlayer(long PlayerId, bool Home, int Position, bool Started, int MinuteOn, int MinuteOff,
-                               int Goals, int Assists, int Yellow, int Red, int InjuryDays, double Rating)
+                               int Goals, int Assists, int Yellow, int Red, int InjuryDays, double Rating,
+                               SimDetail? Detail = null)
 {
     public int Minutes => Math.Max(0, MinuteOff - MinuteOn);
 }

@@ -167,10 +167,19 @@ public sealed partial class CareerGame
         long? clubId = row["club_id"] as long?;
         var age = PlayerItem.AgeAt((string)row["birth_date"]!, c.Date);
         var level = Convert.ToInt32(_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id }));
-        var value = Economy.Value(level, age);
+        var value = Economy.Value(level, age, PotentialOf(id, level, age, clubId));
         var stats = SeasonStats(c.Season, [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
         var st = _conn.Rows<StateRow>($"SELECT {StateColumns} FROM player_state s WHERE s.player_id = @id", new { id }).FirstOrDefault();
-        var abilities = Schemas.Abilities.Select(a => new LabelValue(a, Convert.ToInt32(row[Schemas.ColumnOf(a)]))).ToList();
+        // how well you know him decides what you are shown of him, and of nothing else: Level and
+        // Value on this record stay TRUE, because the engine reads them to work out what a club
+        // would ask and what he would be paid. The screen reads LevelRead and ValueRead
+        // (docs/scouting.md).
+        // the full lookup, so the card and the search agree: passing no competition here made a man
+        // in your own league read as a man in your own country, and the two are not the same floor
+        var known = KnowledgeOf(id);
+        var abilities = Schemas.Abilities
+            .Select((a, i) => new LabelValue(a, Scouting.Reckon(Convert.ToInt32(row[Schemas.ColumnOf(a)]), c.Seed, id, known, i + 1)))
+            .ToList();
         var positions = Schemas.Positions.Select(p => new LabelValue(p, Convert.ToInt32(row[Schemas.PositionColumn(p)]))).ToList();
         var skills = Schemas.Skills.Where(s => Convert.ToInt64(row[Schemas.SkillColumn(s)]) != 0).ToList();
         var shortlisted = _conn.ExecuteScalar<long>("SELECT count(*) FROM shortlist WHERE player_id = @id", new { id }) > 0;
@@ -197,9 +206,25 @@ public sealed partial class CareerGame
             clubId, db.NameOf("club", clubId), db.NameOf("nation", row["nation_id"] as long?), value, k?.Wage ?? Economy.Wage(value),
             Convert.ToInt32(row["height"]), Schemas.Feet[Convert.ToInt32(row["stronger_foot"])], abilities, positions, skills,
             stats.Goals, stats.Assists, yours, shortlisted, asking, contract, terms,
-            yours && growth.Potential > 0 ? Growth.Range((int)growth.Potential, level, TrainingRules.PotentialSpread(StaffAt(mine!.Value))) : null,
+            // what he might become: your own men always, and a man your scouts have watched enough
+            // of. Anybody else is a name, and you are told nothing.
+            //
+            // Only the players a career has actually grown carry a player_growth row — about 900
+            // of the 428,000 in a world file — so a scouted foreigner had no potential to show at
+            // any amount of watching. It is a pure function of the seed and his id (as People.cs
+            // writes it), so it can simply be worked out for a man nobody has grown yet, and the
+            // number is the one he will be given the day he does get a row.
+            yours || known >= Scouting.EnoughForPotential
+                ? Growth.Range(
+                    growth.Potential > 0
+                        ? (int)growth.Potential
+                        : PotentialOf(id, level, age, clubId),
+                    level,
+                    TrainingRules.PotentialSpread(mine is { } myClub ? StaffAt(myClub) : Coaching.None) + (yours ? 0 : Scouting.Spread(known)))
+                : null,
             growth.Potential > 0 ? level - (int)growth.Start : 0, growth.Retired != 0, stats.Apps, stats.Minutes, stats.Rating,
-            (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate));
+            (int)Math.Round(st?.Fitness ?? 100), st?.Form ?? 6.5, st?.Unavailable(c.GameDate),
+            ReadLevel(level, id, known), Reckon(level, id, known), known, Scouting.Word(known));
     }
 
     /// <summary>One of the club's three best players.</summary>
@@ -212,23 +237,39 @@ public sealed partial class CareerGame
     {
         var c = Require();
         var shortlist = _conn.Rows<long>("SELECT player_id FROM shortlist").ToHashSet();
-        return _conn.Rows<(long Id, string Name, long Position, string BirthDate, long Level, long? ClubId, string? Club, string? Nation)>("""
-            SELECT p.id, p.name, p.registered_position, p.birth_date, p.level, p.club_id, cl.name, n.name
+        return _conn.Rows<(long Id, string Name, long Position, string BirthDate, long Level, long? ClubId, string? Club,
+                           string? Nation, long? Competition, long? NationId, long? Continent)>("""
+            SELECT p.id, p.name, p.registered_position, p.birth_date, p.level, p.club_id, cl.name, n.name,
+                   cl.competition_id, p.nation_id, n.confederation
             FROM player p LEFT JOIN club cl ON cl.id = p.club_id LEFT JOIN nation n ON n.id = p.nation_id
             LEFT JOIN player_growth g ON g.player_id = p.id
-            WHERE (p.club_id IS NULL OR p.club_id <> @club) AND coalesce(g.retired, 0) = 0
+            WHERE (p.club_id IS NULL OR p.club_id <> @club) AND coalesce(g.retired, 0) = 0 AND p.youth = 0
               AND (@text IS NULL OR p.name LIKE '%' || @text || '%')
               AND (@position IS NULL OR p.registered_position = @position)
-              AND (@minLevel IS NULL OR p.level >= @minLevel)
+              AND (@floor IS NULL OR p.level >= @floor)
             ORDER BY p.level DESC LIMIT 5000
-            """, new { club = MyClub(c), text = string.IsNullOrWhiteSpace(text) ? null : text.Trim(), position, minLevel })
+            """, new
+            {
+                club = MyClub(c), text = string.IsNullOrWhiteSpace(text) ? null : text.Trim(), position,
+                // a level filter cannot be applied in SQL any more: you would be filtering on the
+                // truth, which is the one thing you do not have (docs/scouting.md). The query only
+                // keeps the fetch bounded; what you asked for is applied to your GUESS below
+                floor = minLevel is { } m ? (int?)(m - LevelGuesswork) : null,
+            })
             .Select(p =>
             {
                 var age = PlayerItem.AgeAt(p.BirthDate, c.Date);
-                return new TransferTarget(p.Id, p.Name, Schemas.Positions[(int)p.Position], age, (int)p.Level, p.ClubId, p.Club, p.Nation,
-                    Economy.Value((int)p.Level, age), shortlist.Contains(p.Id));
+                var known = KnowledgeOf(p.Id, p.ClubId, p.Competition, p.NationId, p.Continent, (int)p.Level);
+                var think = Reckon((int)p.Level, p.Id, known);
+                return new TransferTarget(p.Id, p.Name, Schemas.Positions[(int)p.Position], age, think, p.ClubId, p.Club, p.Nation,
+                    Economy.Value(think, age), shortlist.Contains(p.Id),
+                    ReadLevel((int)p.Level, p.Id, known), known, Scouting.Word(known));
             })
-            .Where(t => (maxAge == null || t.Age <= maxAge) && (maxValue == null || t.Value <= maxValue))
+            .Where(t => (maxAge == null || t.Age <= maxAge) && (maxValue == null || t.Value <= maxValue)
+                     && (minLevel == null || t.Level >= minLevel))
+            // and the list is ordered by what you think of them, so the best player you can see is
+            // the best player you have SEEN rather than the best player there is
+            .OrderByDescending(t => t.Level)
             .Take(limit).ToList();
     }
 
@@ -272,25 +313,68 @@ public sealed partial class CareerGame
         if (money.WageBill + w > money.WageBudget)
             throw new InvalidOperationException($"a wage of €{Money(w)} a week would take you over your wage budget");
 
-        var (answer, asking) = p.ClubId is { } seller
-            ? p.Contract?.ReleaseClause is { } clause && fee >= clause
-                ? (OfferAnswer.Accepted, clause)
-                : TransferRules.Answer(fee, p.Value, KeyPlayer(seller, playerId, c.Date))
-            : (OfferAnswer.Accepted, 0L);
-        if (answer != OfferAnswer.Accepted)
+        // his club first, then him. A release clause is not a negotiation: it is a number his club
+        // agreed to in writing, and meeting it ends the argument before it starts
+        long asking = 0;
+        NegotiationView? talk = null;
+        if (p.ClubId is { } seller && !(p.Contract?.ReleaseClause is { } clause && fee >= clause))
         {
-            var text = answer == OfferAnswer.Countered
-                ? $"{p.Club} want €{Money(asking)} for {p.Name}."
-                : $"{p.Club} rejected €{Money(fee)} for {p.Name} out of hand.";
-            Send(c.Date, "transfer", $"Offer for {p.Name}: {(answer == OfferAnswer.Countered ? "counter-offer" : "rejected")}", text, "player", playerId);
-            return new OfferResult(answer.ToString().ToLowerInvariant(), asking, text, terms);
+            if (Frozen(TalkKinds.Transfer, playerId, c.Date) is { } cold)
+            {
+                var days = TalkCoolOff - (c.Date.DayNumber - DateOnly.Parse(cold.Touched).DayNumber);
+                var off = $"{p.Club} broke off talks over {p.Name} and will not listen again for {days} day{(days == 1 ? "" : "s")}.";
+                return new OfferResult("broken", cold.Asking, off, terms);
+            }
+            var (keen, why) = SellKeenness(seller, playerId, p.Level, p.Age, c.Date);
+            var want = TransferRules.Answer(0, p.Value, KeyPlayer(seller, playerId, c.Date)).Asking;
+            var t = BeginTalk(TalkKinds.Transfer, playerId, seller, null, want, keen, SellGiveaway, playerId, why,
+                c.Date, rival: RivalFor(playerId, p.Level, want, seller, c.Date));
+            var (answer, wants) = Push(t, fee, c.Date);
+            asking = wants;
+            talk = ViewOf(TalkOn(TalkKinds.Transfer, playerId) ?? t, c.Date);
+            // while you argue, the club in against you can simply sign him — which is what makes
+            // going back one more time a decision rather than a free move (docs/negotiation.md)
+            if (answer != Haggle.Agreed && Snatched(TalkOn(TalkKinds.Transfer, playerId) ?? t, c.Date) is { } gone)
+            {
+                CloseTalks(playerId);
+                return new OfferResult("gone", wants, gone, terms, talk);
+            }
+            if (answer != Haggle.Agreed)
+            {
+                var text = answer switch
+                {
+                    Haggle.Rejected =>
+                        $"{p.Club} rejected €{Money(fee)} for {p.Name} out of hand. They want €{Money(wants)}, "
+                        + $"and asking like that again will end the conversation — {t.Why}.",
+                    Haggle.Countered =>
+                        $"{p.Club} want €{Money(wants)} for {p.Name}"
+                        + (wants < t.Asking ? $", down from the €{Money(t.Asking)} they opened at. " : ". ")
+                        + $"{Capital(t.Why)}"
+                        + (talk.Clock is { } clock ? $", {clock}" : "")
+                        + (talk.Rival is { } rival ? $". {rival} are in for him too" : "")
+                        + ".",
+                    _ => $"{p.Club} have broken off talks over {p.Name}. They will not discuss him again for {TalkCoolOff} days.",
+                };
+                var headline = answer switch
+                {
+                    Haggle.Rejected => "rejected", Haggle.Countered => "counter-offer", _ => "talks off",
+                };
+                Send(c.Date, "transfer", $"{p.Club} on {p.Name}: {headline}", text, "player", playerId);
+                return new OfferResult(answer == Haggle.BrokenOff ? "broken" : answer.ToString().ToLowerInvariant(), wants, text, terms, talk);
+            }
         }
-        if (w < terms.Wage)
+        // and now the man himself, who has a view of his own about the money
+        if (WageTalk(playerId, p, w, staying: false, out var wageAnswer, out var wageWants, out var wageTalk) is { } said)
         {
-            var text = $"{(p.ClubId == null ? "" : $"{p.Club} accept €{Money(fee)}, but ")}{p.Name} wants €{Money(terms.Wage)} a week to sign.";
-            return new OfferResult("terms", asking, text, terms);
+            var lead = p.ClubId == null ? "" : $"{p.Club} accept €{Money(fee)}, but ";
+            // a wage he has not agreed to is a question of terms, whether he named a number of his
+            // own or would not look at yours; only walking out of the room is something else
+            return new OfferResult(wageAnswer == Haggle.BrokenOff ? "broken" : "terms", asking, lead + said,
+                terms with { Wage = wageWants }, wageTalk ?? talk);
         }
 
+        CloseTalk(TalkKinds.Transfer, playerId);
+        CloseTalk(TalkKinds.Contract, playerId);
         Move(playerId, p.ClubId, c.ClubId, fee, w, y, terms.Status, null, c.Date);
         var done = p.ClubId == null
             ? $"{p.Name} has joined you on a free transfer, on €{Money(w)} a week."

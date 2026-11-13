@@ -8,17 +8,16 @@ namespace FootballLifeModing.Engine;
 // Who pays to have their name on a club (docs/sponsorship.md).
 //
 // A club's commercial income was one number — a share of what its squad was worth, paid in
-// twelfths and never thought about again. It is the sum of four signed deals now: the shirt, the
-// kit, the ground and the sleeve. Each runs for a few seasons and then falls in, and what the
+// twelfths and never thought about again. It is the sum of three signed deals now: the shirt,
+// the kit and the sleeve. Each runs for a few seasons and then falls in, and what the
 // next one is worth depends on how big a name the club has become since the last one.
 //
 // Every club in the world has them; only yours is ever ASKED. The world's boards take the best
 // of what is in front of them the moment a slot falls empty, which is one statement over twelve
-// thousand clubs. Yours puts three proposals of different shapes on your desk and waits.
+// thousand clubs. Yours puts three proposals of different shapes on your desk on the first day of
+// the season — or of your career — and waits.
 public sealed partial class CareerGame
 {
-    /// <summary>Days a sponsor's proposal stays on the table before the board signs for you.</summary>
-    const int SponsorDays = 30;
 
     internal sealed record SponsorRow(long Id, long ClubId, string Slot, string Sponsor, string Trade, string Kind,
                                       long Annual, long BonusPc, long DownPc, long UpPc, long SignedTier,
@@ -48,10 +47,12 @@ public sealed partial class CareerGame
     /// Settles every club's sponsorship for the season beginning, and answers what each one's
     /// deals are worth it a year — which is what its commercial income then is.
     ///
-    /// A deal that has run out is torn up. A slot with nothing in it is filled: for the world,
-    /// by its board taking the best of three proposals that moment; for your club, by putting
-    /// the three in front of you, unless the career has not begun yet, in which case you inherit
-    /// what the club had already signed before you walked in.
+    /// A deal that has run out is torn up. A slot with nothing in it is filled by the club's board
+    /// taking the best of three proposals that moment — every club but yours. Yours is left empty
+    /// here, on 30 June, and put to you on the first day of the new season instead
+    /// (<see cref="OpenSponsorTalks"/>): a sponsor signs up for the season coming, not the one
+    /// that has just been written up. A career that has not begun yet inherits what the club had
+    /// signed, and <see cref="Start"/> then tears your club's up and asks you.
     /// </summary>
     internal Dictionary<long, long> SignSponsorships(int season, DateOnly at, Dictionary<long, long> worth,
                                                      Dictionary<long, int> standings, Dictionary<long, int> tiers)
@@ -62,8 +63,6 @@ public sealed partial class CareerGame
         var seed = Current?.Seed ?? 0;
 
         var have = _conn.Rows<(long Club, string Slot)>("SELECT club_id, slot FROM career_sponsor")
-            .ToHashSet();
-        var asked = _conn.Rows<(long Club, string Slot)>("SELECT club_id, slot FROM career_sponsor_offer")
             .ToHashSet();
         var inEurope = _conn.Rows<long>("SELECT DISTINCT club_id FROM career_cont_entry WHERE edition IN @years",
             new { years = new[] { season, season + 1 } }).ToHashSet();
@@ -81,9 +80,10 @@ public sealed partial class CareerGame
                 """, finishes.Select(f => new { Club = f.Key, f.Value.Place, f.Value.Clubs }));
 
         var signings = new List<SignedDeal>();
-        var offers = new List<OfferedDeal>();
         foreach (var (club, value) in worth)
         {
+            // yours is asked when the season starts, not decided here
+            if (club == mine) continue;
             var appeal = Sponsorship.Appeal(standings.GetValueOrDefault(club, 40), inEurope.Contains(club));
             foreach (var (slot, _, share) in Sponsorship.Slots)
             {
@@ -92,17 +92,6 @@ public sealed partial class CareerGame
                 var worthHere = Sponsorship.SlotValue(value, share, appeal);
                 var standing = standings.GetValueOrDefault(club, 40);
                 var three = Proposals(rng, slot, worthHere, standing).ToList();
-                // your club is asked; everybody else's board simply signs the best of them. A
-                // career that has not started yet inherits what the club had already agreed.
-                if (club == mine && Current != null)
-                {
-                    if (asked.Contains((club, slot))) continue;
-                    var (was, field) = finishes.GetValueOrDefault(club, (0, 0));
-                    offers.AddRange(three.Select(o => new OfferedDeal(club, slot, o.Sponsor, o.Trade, o.Kind,
-                        o.Annual, o.BonusPc, o.Years, o.DownPc, o.UpPc, o.ReviewPc, o.ReviewBoth ? 1 : 0,
-                        was, field, season, Iso(at.AddDays(SponsorDays)))));
-                    continue;
-                }
                 var wants = Sponsorship.Preferred(rng, standing);
                 var best = three.FirstOrDefault(o => o.Kind == wants) ?? three.MaxBy(Expected)!;
                 var (finished, size) = finishes.GetValueOrDefault(club, (0, 0));
@@ -120,21 +109,97 @@ public sealed partial class CareerGame
                 VALUES (@Club, @Slot, @Sponsor, @Trade, @Kind, @Annual, @BonusPc, @DownPc, @UpPc, @SignedTier,
                         @ReviewPc, @ReviewBoth, @ReviewPlace, @ReviewClubs, @Signed, @Until)
                 """, signings);
-        if (offers.Count > 0)
-        {
-            _conn.Execute("INSERT INTO career_sponsor_offer (club_id, slot, sponsor, trade, kind, annual, bonus_pc, years, " +
-                          "down_pc, up_pc, review_pc, review_both, review_place, review_clubs, season, closes) " +
-                          "VALUES (@Club, @Slot, @Sponsor, @Trade, @Kind, @Annual, @BonusPc, @Years, @DownPc, @UpPc, " +
-                          "@ReviewPc, @ReviewBoth, @ReviewPlace, @ReviewClubs, @Season, @Closes)", offers);
-            foreach (var slot in offers.Select(o => o.Slot).Distinct())
-                if (Sponsorship.Slots.FirstOrDefault(s => s.Slot == slot) is { Name: { } name })
-                    Send(at, "finance", $"Three offers for the {name.ToLowerInvariant()}",
-                         $"The club's {name.ToLowerInvariant()} deal has run out and three companies want it. They are "
-                         + "shaped differently — one safe, one betting on you, one that gets you back to the table in a "
-                         + $"year — and the board will take the best of them for you if you leave it {SponsorDays} days.",
-                         importance: Importance.Stop);
-        }
         return Totals(tiers, finishes);
+    }
+
+    /// <summary>
+    /// The first day of a season, or of a career: every slot of your club's that has no deal in it
+    /// draws three proposals of different shapes, and they wait for you until the 1st of next
+    /// month. A slot still empty then is still for sale, so those offers go and three new
+    /// companies make theirs (<see cref="RenewSponsorOffers"/>) — every month, until one is signed.
+    /// </summary>
+    /// <param name="renewed">The month's new offers for a slot nobody signed, rather than the first ones.</param>
+    internal void OpenSponsorTalks(DateOnly day, int season, bool newManager = false, bool renewed = false)
+    {
+        var c = Current;
+        if (c == null || !Managing(c)) return;
+        var club = c.ClubId;
+        var taken = _conn.Rows<string>("""
+            SELECT slot FROM career_sponsor WHERE club_id = @club
+            UNION SELECT slot FROM career_sponsor_offer WHERE club_id = @club
+            """, new { club }).ToHashSet();
+        var empty = Sponsorship.Slots.Where(s => !taken.Contains(s.Slot)).ToList();
+        if (empty.Count == 0) return;
+
+        var squad = Squad(club, day);
+        var value = squad.Sum(p => Economy.Value(p.Level, p.Age));
+        var standing = squad.Count == 0 ? 40 : Standing(squad.Select(p => (double)p.Level).OrderByDescending(l => l).Take(11).Average());
+        var inEurope = _conn.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE club_id = @club AND edition IN @years",
+            new { club, years = new[] { season, season + 1 } }) > 0;
+        var appeal = Sponsorship.Appeal(standing, inEurope);
+        var (was, field) = LastFinishOf(club);
+        // a club with no season behind it in the career is measured from where its squad ranks —
+        // the place the board expects it to finish — so the review has something to move from in
+        // the very first month rather than waiting a season to find out where "where you were" is
+        if (was <= 0)
+        {
+            var squads = Squads(c.CompetitionId, day);
+            if (squads.Count > 1)
+                (was, field) = (StrengthRanks(squads).GetValueOrDefault(club, squads.Count), squads.Count);
+        }
+        // on the table until the 1st of next month, when what nobody signed is replaced
+        var until = new DateOnly(day.Year, day.Month, 1).AddMonths(1);
+        var offers = new List<OfferedDeal>();
+        foreach (var (slot, _, share) in empty)
+        {
+            // a new month brings new companies, so the day is part of who they are
+            var rng = Seeded.Rng(c.Seed, 61, club * 10 + HashOf(slot) % 10 + season + day.DayNumber * 100L);
+            offers.AddRange(Proposals(rng, slot, Sponsorship.SlotValue(value, share, appeal), standing)
+                .Select(o => new OfferedDeal(club, slot, o.Sponsor, o.Trade, o.Kind, o.Annual, o.BonusPc, o.Years,
+                    o.DownPc, o.UpPc, o.ReviewPc, o.ReviewBoth ? 1 : 0, was, field, season, Iso(until))));
+        }
+        _conn.Execute("INSERT INTO career_sponsor_offer (club_id, slot, sponsor, trade, kind, annual, bonus_pc, years, " +
+                      "down_pc, up_pc, review_pc, review_both, review_place, review_clubs, season, closes) " +
+                      "VALUES (@Club, @Slot, @Sponsor, @Trade, @Kind, @Annual, @BonusPc, @Years, @DownPc, @UpPc, " +
+                      "@ReviewPc, @ReviewBoth, @ReviewPlace, @ReviewClubs, @Season, @Closes)", offers);
+        var names = empty.Select(s => s.Name.ToLowerInvariant()).ToList();
+        var list = names.Count == 1 ? names[0] : $"{string.Join(", ", names.Take(names.Count - 1))} and {names[^1]}";
+        var one = names.Count == 1;
+        Send(day, "sponsor",
+             renewed ? $"New offers for the {list}"
+                 : one ? $"Three offers for the {names[0]}" : $"Sponsors want the {list}",
+             (renewed
+                 ? $"Nobody signed for the {list} last month, so those offers have gone. The {(one ? "slot is" : "slots are")} "
+                   + $"still empty and new companies want {(one ? "it" : "them")}: three offers for each. "
+                 : newManager
+                     ? $"A new manager, and the club's sponsorship is yours to sign: three companies want each of the {list}. "
+                     : one
+                         ? $"The club's {names[0]} deal ran out with the season, and three companies want it for this one. "
+                         : $"The {list} deals ran out with the season, and three companies want each of them. ")
+             + "They are shaped differently — one safe, one betting on you, one that gets you back to the table in a "
+             + $"year. An empty slot pays nothing; if none is signed by {until.ToString("d MMMM", CultureInfo.InvariantCulture)}, "
+             + "these go and new companies make offers. Answer them on Board & club.",
+             importance: Importance.Stop);
+    }
+
+    /// <summary>The last season one club finished, and how big that table was.</summary>
+    internal (int Place, int Clubs) LastFinishOf(long club)
+    {
+        var season = _conn.ExecuteScalar<long?>(
+            "SELECT max(season) FROM career_league_final WHERE club_id = @club", new { club });
+        if (season is not { } last) return (0, 0);
+        // where a club has a place in two tables at once — a league playing a phase the division
+        // below owns — its own league is the bigger of them, and that is the one a sponsor means
+        var rows = _conn.Rows<(long Position, long Competition, long Clubs)>("""
+            SELECT f.position, f.competition_id,
+                   (SELECT count(*) FROM career_league_final o
+                    WHERE o.season = f.season AND o.competition_id = f.competition_id)
+            FROM career_league_final f WHERE f.season = @last AND f.club_id = @club
+            """, new { last, club });
+        if (rows.Count == 0) return (0, 0);
+        var best = rows.MaxBy(r => r.Clubs);
+        return ((int)best.Position, (int)best.Clubs);
     }
 
     /// <summary>
@@ -275,10 +340,10 @@ public sealed partial class CareerGame
         // a deal signed before the club had a season behind it is measured from the first one it
         // plays, and starts moving the summer after that
         if (from <= 0)
-            return $"Reviewed every summer at {rate}% a place, measured from wherever you finish this season";
+            return $"Reviewed on the 1st of every month at {rate}% a place, measured from wherever you finish this season";
         var what = both
-            ? $"Reviewed every summer: {rate}% a place better or worse than {Ordinal(from)}"
-            : $"Reviewed every summer: {rate}% a place better than {Ordinal(from)}, and never less";
+            ? $"Reviewed on the 1st of every month: {rate}% a place better or worse than {Ordinal(from)}"
+            : $"Reviewed on the 1st of every month: {rate}% a place better than {Ordinal(from)}, and never less";
         if (places == 0 || (places < 0 && !both)) return what;
         var moved = Math.Round((Sponsorship.Reviewed(places, perPlace, both) - 1) * 100);
         return $"{what} — {(moved >= 0 ? "+" : "")}{moved:0}% as things stand";
@@ -361,7 +426,11 @@ public sealed partial class CareerGame
     internal List<(SponsorRow Row, long Worth, int Places)> DealsOf(long club)
     {
         var tier = TierOf(club);
-        var finish = LastFinishes((Current?.SeasonYear ?? 0) - 1).GetValueOrDefault(club);
+        // the last season this club actually finished, whichever it was. Counting back from the
+        // career's own season gets it wrong in the days between the summer's plan and the new
+        // season starting, when the money has already been worked out against a finish the
+        // career has not moved past yet.
+        var finish = ReviewedAgainst(club);
         return _conn.Rows<SponsorRow>($"SELECT {SponsorColumns} FROM career_sponsor WHERE club_id = @club", new { club })
             .Select(d =>
             {
@@ -372,28 +441,101 @@ public sealed partial class CareerGame
             .ToList();
     }
 
+    // ---- the monthly review ----
+
+    /// <summary>Where your club stood on the 1st of the month, as "club:season:place:clubs".</summary>
+    const string ReviewKey = "sponsor_review";
+
     /// <summary>
-    /// A proposal nobody answered. The board waits a month and then takes the best of the three
-    /// rather than leave the shirt blank, and says so.
+    /// What a deal with a review is measured against: for your club, where it stood on the 1st of
+    /// this month; before the season has a match in it, or for any other club, where it finished
+    /// last season. The reading is kept rather than taken live, so what the screen says a deal is
+    /// worth is what it is being paid this month.
     /// </summary>
-    internal void CloseSponsorOffers(DateOnly day)
+    (int Place, int Clubs) ReviewedAgainst(long club)
+    {
+        if (Current is { } c && db.GetMeta(ReviewKey) is { } kept
+            && kept.Split(':') is [var at, var season, var place, var clubs]
+            && long.Parse(at, CultureInfo.InvariantCulture) == club && int.Parse(season, CultureInfo.InvariantCulture) == c.SeasonYear)
+            return (int.Parse(place, CultureInfo.InvariantCulture), int.Parse(clubs, CultureInfo.InvariantCulture));
+        return LastFinishOf(club);
+    }
+
+    /// <summary>
+    /// The 1st of the month: the deals of yours with a review in them are looked at against where
+    /// the club stands now, measured from the place they were signed against, and pay accordingly
+    /// for the month. A club that goes from fifteenth to fifth is a bigger name by the spring, and
+    /// a sponsor who wrote a review into the deal pays for it without waiting for the summer —
+    /// and takes it back, where the deal says it can, the month the club falls away.
+    /// </summary>
+    internal void ReviewSponsorsMonthly(DateOnly day)
     {
         var c = Current;
-        if (c == null || MyClub(c) is not { } club) return;
-        var late = _conn.Rows<SponsorOfferRow>(
-            $"SELECT {SponsorOfferColumns} FROM career_sponsor_offer WHERE club_id = @club AND closes < @day",
-            new { club, day = Iso(day) });
-        if (late.Count == 0) return;
-        foreach (var slot in late.Select(o => o.Slot).Distinct())
+        if (c == null || !Managing(c) || SeasonOver(c)) return;
+        var club = c.ClubId;
+        var table = Table();
+        if (table.FirstOrDefault(r => r.Yours && r.Played > 0) is not { } me) return;
+        var before = DealsOf(club).ToDictionary(x => x.Row.Id, x => x.Worth);
+        db.SetMeta(ReviewKey, string.Join(':', club, c.SeasonYear, me.Position, table.Count));
+        var after = DealsOf(club);
+        RefreshCommercial(club);
+        var moved = after.Where(x => x.Row.ReviewPc > 0 && before.GetValueOrDefault(x.Row.Id, x.Worth) != x.Worth).ToList();
+        if (moved.Count == 0) return;
+        var up = moved.Sum(x => x.Worth - before[x.Row.Id]) > 0;
+        var lines = moved.Select(x =>
+            $"{x.Row.Sponsor} {(x.Worth > before[x.Row.Id] ? "up" : "down")} to €{Money(x.Worth)} a year for the "
+            + $"{SlotName(x.Row.Slot).ToLowerInvariant()}");
+        Send(day, "sponsor", up ? "Your sponsors have reviewed the deals upward" : "Your sponsors have reviewed the deals down",
+             $"You are {Ordinal(me.Position)} of {table.Count} on the 1st of the month. The deals with a review in them "
+             + $"have moved: {string.Join("; ", lines)}."
+             + (moved.Count < after.Count ? " The rest pay what they always paid." : ""));
+    }
+
+    /// <summary>A new club: the review starts again from where it last finished.</summary>
+    internal void ForgetSponsorReview() => db.SetMeta(ReviewKey, null);
+
+    /// <summary>
+    /// The 1st of the month: a slot of yours still empty is still for sale. Last month's offers
+    /// for it go — the companies have taken their money elsewhere — and new ones arrive, from the
+    /// club as it stands now. The board never signs for you: an empty slot is yours to fill.
+    /// </summary>
+    internal void RenewSponsorOffers(DateOnly day)
+    {
+        var c = Current;
+        if (c == null || !Managing(c)) return;
+        var stale = _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club AND closes <= @day",
+            new { club = c.ClubId, day = Iso(day) });
+        if (stale == 0) return;
+        OpenSponsorTalks(day, c.SeasonYear, renewed: true);
+    }
+
+    /// <summary>
+    /// The season is over and the new one begins: the deals with a review in them are looked at
+    /// against where the club finished, which is what they pay from now until the first monthly
+    /// reading of the new season — and you are told what each one pays for the season ahead.
+    /// </summary>
+    internal void ReviewSponsorsAfterSeason(DateOnly day)
+    {
+        var c = Current;
+        if (c == null || !Managing(c)) return;
+        var club = c.ClubId;
+        var before = DealsOf(club).ToDictionary(x => x.Row.Id, x => x.Worth);
+        ForgetSponsorReview();
+        RefreshCommercial(club);
+        var (place, clubs) = LastFinishOf(club);
+        var reviewed = DealsOf(club).Where(x => x.Row.ReviewPc > 0 && x.Row.ReviewPlace > 0).ToList();
+        if (place <= 0 || reviewed.Count == 0) return;
+        var lines = reviewed.Select(x =>
         {
-            var best = late.Where(o => o.Slot == slot)
-                .MaxBy(o => o.Annual * (1 + o.BonusPc / 100.0 * 0.3))!;
-            Sign(best, c.SeasonYear);
-            Send(day, "finance", $"The board has signed the {SlotName(slot).ToLowerInvariant()}",
-                 $"Nobody answered the {SlotName(slot).ToLowerInvariant()} proposals, so the board took the one it "
-                 + $"liked best: {best.Sponsor}, €{Money(best.Annual)} a year for "
-                 + $"{(best.Years == 1 ? "a season" : $"{best.Years} seasons")}.", importance: Importance.Stop);
-        }
+            var moved = (int)Math.Round((x.Worth / (double)Math.Max(1, x.Row.Annual) - 1) * 100);
+            return $"{x.Row.Sponsor} €{Money(x.Worth)} a year for the {SlotName(x.Row.Slot).ToLowerInvariant()} "
+                 + (moved == 0 ? "(what was signed)" : $"({(moved > 0 ? "+" : "")}{moved}% on what was signed)");
+        });
+        var changed = reviewed.Any(x => before.GetValueOrDefault(x.Row.Id, x.Worth) != x.Worth);
+        Send(day, "sponsor", "Your sponsors have reviewed the deals after the season",
+             $"You finished {Ordinal(place)} of {clubs}. The deals with a review in them are looked at against that "
+             + $"for the season ahead{(changed ? "" : ", which is where they already stood")}: {string.Join("; ", lines)}. "
+             + "Once the new season has a match in it, they move with the table again on the 1st of every month.");
     }
 
     internal sealed record BonusPaid(long Club, long Bonus);
@@ -411,7 +553,7 @@ public sealed partial class CareerGame
         var lines = changed.Select(x =>
             $"{x.Row.Sponsor} now pay €{Money(x.Worth)} for the {SlotName(x.Row.Slot).ToLowerInvariant()}, "
             + $"against €{Money(x.Row.Annual)} before");
-        Send(day, "finance", up ? "Your sponsors have moved up with you" : "Your sponsors have cut their rates",
+        Send(day, "sponsor", up ? "Your sponsors have moved up with you" : "Your sponsors have cut their rates",
              (up
                  ? "Going up is worth money off the pitch as well as on it: the deals with a division clause in them "
                  : "The deals with a division clause in them have fallen to their lower rate: ")
@@ -419,28 +561,36 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// The summer review: what a league finish, rather than a change of division, has done to the
-    /// deals that allow it. A club that goes from fifteenth to fifth has not been promoted and
-    /// has not won anything, but it is a bigger name in May than it was in August, and a deal
-    /// with a review in it pays accordingly (docs/sponsorship.md).
+    /// A save from before there were three slots: the stadium naming deals and offers go, and the
+    /// rest are rescaled to their new share, so every club's commercial money is what it was.
+    /// Run once a save, the first time it is opened.
     /// </summary>
-    internal void TellAboutReviews(Row c, DateOnly day, int place, int clubs)
+    internal void MoveToThreeSponsorSlots()
     {
-        if (MyClub(c) is not { } club) return;
-        var reviewed = DealsOf(club).Where(x => x.Row.ReviewPc > 0 && x.Places != 0).ToList();
-        if (reviewed.Count == 0) return;
-        var moved = reviewed.Where(x => Sponsorship.Reviewed(x.Places, (int)x.Row.ReviewPc, x.Row.ReviewBoth != 0) != 1.0)
-            .ToList();
-        if (moved.Count == 0) return;
-        var better = moved[0].Places > 0;
-        var lines = moved.Select(x =>
-            $"{x.Row.Sponsor} to €{Money(x.Worth)} for the {SlotName(x.Row.Slot).ToLowerInvariant()}");
-        Send(day, "finance",
-             better ? "Your sponsors have reviewed the deals upward" : "Your sponsors have reviewed the deals down",
-             $"You finished {Ordinal(place)} of {clubs}, {Math.Abs(moved[0].Places)} "
-             + $"{(Math.Abs(moved[0].Places) == 1 ? "place" : "places")} {(better ? "better" : "worse")} than the deals "
-             + $"are measured against. The ones with a review in them have moved: {string.Join("; ", lines)}. "
-             + "The rest pay what they always paid.", importance: Importance.Stop);
+        const string key = "sponsor_slots", version = "3";
+        if (db.GetMeta(key) == version) return;
+        // a save made since has nothing of the four slots in it to move
+        if (_conn.ExecuteScalar<long>("""
+                SELECT (SELECT count(*) FROM career_sponsor WHERE slot = 'stadium')
+                     + (SELECT count(*) FROM career_sponsor_offer WHERE slot = 'stadium')
+                """) == 0)
+        {
+            db.SetMeta(key, version);
+            return;
+        }
+        using var tx = _conn.BeginTransaction();
+        _conn.Execute("DELETE FROM career_sponsor WHERE slot = 'stadium'", transaction: tx);
+        _conn.Execute("DELETE FROM career_sponsor_offer WHERE slot = 'stadium'", transaction: tx);
+        foreach (var (slot, factor) in Sponsorship.FromFourSlots)
+        {
+            _conn.Execute("UPDATE career_sponsor SET annual = CAST(round(annual * @factor) AS INTEGER) WHERE slot = @slot",
+                new { slot, factor }, tx);
+            _conn.Execute("UPDATE career_sponsor_offer SET annual = CAST(round(annual * @factor) AS INTEGER) WHERE slot = @slot",
+                new { slot, factor }, tx);
+        }
+        db.SetMeta(key, version, tx);
+        tx.Commit();
+        if (Current is { } c && Managing(c)) RefreshCommercial(c.ClubId);
     }
 
     // ---- what a season on the pitch is worth to them ----

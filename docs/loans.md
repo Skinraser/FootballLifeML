@@ -1,6 +1,7 @@
 # Loans
 
-Status: 2026-11-04. Code: `FootballLifeModing.Engine/CareerGame.Loans.cs`. Schema 24.
+Status: 2026-11-09. Code: `FootballLifeModing.Engine/CareerGame.Loans.cs`,
+`FootballLifeModing.Engine/CareerGame.LoanRequests.cs`. Schema 37.
 
 A loan moves `player.club_id` to the club he will play for, exactly as a transfer does. So squads,
 line-ups, fixtures, growth, the match engine, the tables and the stats need to know nothing about
@@ -18,13 +19,39 @@ His contract stays with the club that owns him, because he is still their player
 | **Borrow a player** | His club answers first, then he does. A club will not lend a man who is in its side, one it has no cover for, or one who is over 23 — a loan is for a young man's football. It also wants a share of his wages covered, the more the better he is. Then he answers: he goes out on loan **to play**, so he turns down a club where he would not get a game. |
 | **Send one of yours out** | A club of the world that is short of players, has nobody better in his position and can pay its share of his wages takes him. If nobody will, you are told so rather than left guessing. |
 | **Recall him** | While a window is open, one of your players comes back early. |
+| **Let a club have him** | A club short in his position comes and asks, says what share of his wages it will pay, and waits a week for your answer. |
+| **Say he can go out** | Marks a player as available, which is what turns one request a season into a steady trickle. |
 
-All three need an open transfer window, and your squad may never fall below 18 by lending
-someone out — a club that cannot field a side loses twenty-nil, and those results decide
-promotion and relegation.
+Agreeing a loan — in either direction, and recalling one — needs an open transfer window; saying a
+player can go out does not, since it only says what you would do when one opens. Your squad may
+never fall below 18 by lending someone out, whoever asked: a club that cannot field a side loses
+twenty-nil, and those results decide promotion and relegation.
 
 Loans are shown on **Transfers → Loans**, in two lists: out and in. A player in or out on loan
 also carries a line on the squad screen saying so.
+
+## Clubs asking you
+
+Every loan used to start with you. You could go and borrow somebody, or go and find a club to take
+one of yours, but **nobody ever came and asked** — so a promising eighteen-year-old sat in the
+reserves until you remembered he was there and went looking for a club yourself.
+
+Now, on a Monday of a window, a club may come in for one of your young players:
+
+- **Only for a man who is not in your side** — under 23, and at least four levels below your first
+  eleven. A club asking for your best player would be asking for a transfer, not a loan.
+- **It offers the most of his wages it can carry**, trying 100%, 80%, 60%, 40% and 25% in turn and
+  stopping at the first a club of the right shape can afford. That is the best answer you could
+  have got by going and asking yourself.
+- **It arrives as something to answer**, with an alert, and waits **seven days**. Ignore it and the
+  club takes somebody else and tells you so.
+
+**Saying a player can go out** (`career_loanable`) is what makes it happen often rather than once
+a season: a request comes on 50% of a window's Mondays for a player you have offered, against 18%
+for the squad at large. He comes off that list when he goes out, is sold, or you say you are
+keeping him.
+
+Both are on **Transfers → Loans**, above the two lists of loans themselves.
 
 ## Wages
 
@@ -51,8 +78,24 @@ season: the player goes back to the club that owns him. A loan with an **obligat
 becomes a transfer at its option fee instead. Obligations are in the model and the AI does not
 agree to them yet; see [roadmap.md](roadmap.md).
 
+## Arguing about it
+
+A loan is a conversation now, not a threshold ([negotiation.md](negotiation.md)).
+
+**Borrowing**: the share a club wants covered is what it opens with, not a floor. Offer less and
+it says what it wants, and that number comes down as you push — a long way for a club that wants
+its nineteen-year-old getting a game, hardly at all for one that counts on him. Whether he would
+get a game with you is still **his** answer and is settled before any money is discussed.
+
+**A club asking for one of yours**: it has named a share before you said a word, so the first
+push has to move it. How far it can go is not a mood but arithmetic — what its **wage budget**
+actually has room for. Hull City, with €1.4m spare, went 40% → 48% → 53% → 59% and then looked
+elsewhere; VV Noordwijk, with €120 spare, said it would not improve on 40% and meant it.
+
+Either side walking away costs 21 days of silence.
+
 ## What is not modelled yet
 
-Loan offers you negotiate rather than one-shot answers, a club asking *you* for one of your
-players, loans that end in January, minimum-minutes clauses, loan fees, and the borrower being
-barred from playing him against his owner. They are in [roadmap.md](roadmap.md).
+Loans that end in January, minimum-minutes clauses, loan fees, an option or obligation to buy
+argued over rather than named, and the borrower being barred from playing him against his owner.
+They are in [roadmap.md](roadmap.md).

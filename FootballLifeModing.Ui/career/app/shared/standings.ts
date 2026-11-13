@@ -90,7 +90,7 @@ interface Line { row: StandingRow; zones: Zone[]; main: Zone | null; edge: boole
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
     thead th {
       position: sticky; top: 0; z-index: 1; background: var(--panel, #141922);
-      font: 600 11px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .07em; color: var(--faint);
+      font: 600 11px var(--body-font); text-transform: uppercase; letter-spacing: .07em; color: var(--faint);
       padding: 6px 8px 8px; text-align: center; border-bottom: 1px solid var(--line);
     }
     thead th.club, thead th.ahead { text-align: left; }
@@ -115,15 +115,15 @@ interface Line { row: StandingRow; zones: Zone[]; main: Zone | null; edge: boole
     td.soft { color: var(--muted); }
     td.plus { color: var(--win); } td.minus { color: var(--loss); }
     td.pts, th.pts { font: 700 16px var(--heading); width: 48px; }
-    th.pts { font: 600 11px 'Barlow', sans-serif; }
+    th.pts { font: 600 11px var(--body-font); }
     td.recent, th.recent { width: 128px; min-width: 128px; }
     .dots { display: flex; align-items: center; gap: 3px; }
-    .dots i { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font: 700 10px 'Barlow', sans-serif;
+    .dots i { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font: 600 10px var(--body-font);
       font-style: normal; color: #0b0e13; }
     .dots i.W { background: var(--win); } .dots i.D { background: var(--draw); } .dots i.L { background: var(--loss); }
     td.ahead { text-align: left; white-space: nowrap; }
     .chip { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; padding: 3px 9px 3px 7px; border-radius: 999px;
-      font: 600 12px 'Barlow', sans-serif; color: var(--zone); background: color-mix(in srgb, var(--zone) 15%, transparent);
+      font: 600 12px var(--body-font); color: var(--zone); background: color-mix(in srgb, var(--zone) 15%, transparent);
       border: 1px solid color-mix(in srgb, var(--zone) 40%, transparent); }
     .chip b { font-size: 11px; }
     tr.group-head td { height: 30px; text-align: left; font: 700 12px var(--heading); text-transform: uppercase; letter-spacing: .08em;
@@ -148,11 +148,22 @@ export class Standings {
   readonly emptyText = input('This league has played nothing yet.');
   readonly open = output<number>();
 
+  /**
+   * The marks that belong to the rows on show. A place is read off the table that settles it, so
+   * a season that splits marks Europe on its championship group and not on the regular phase that
+   * only decided who went into which group. While the league is still one table, the rows carry
+   * no group and only the league's own marks — which group each place carries into — are shown.
+   */
+  private readonly shown = computed(() => {
+    const groups = new Set(this.rows().map(r => key(r.group)));
+    return this.marks().filter(m => groups.has(key(m.group)));
+  });
+
   /** Every zone of the table, coloured: moves by kind, continental competitions in the order met. */
   private readonly zones = computed(() => {
     const byKey = new Map<string, Zone>();
     let continental = 0;
-    const ordered = [...this.marks()].sort((a, b) => this.rank(a) - this.rank(b) || a.position - b.position);
+    const ordered = [...this.shown()].sort((a, b) => this.rank(a) - this.rank(b) || a.position - b.position);
     for (const m of ordered) {
       const key = m.label;
       if (byKey.has(key)) continue;
@@ -175,22 +186,31 @@ export class Standings {
     return at < 0 ? -1 : at;
   }
 
-  protected readonly hasZones = computed(() => this.marks().length > 0);
+  protected readonly hasZones = computed(() => this.shown().length > 0);
   protected readonly span = computed(() => 10 + (this.showForm() ? 1 : 0) + (this.hasZones() ? 1 : 0));
 
   protected readonly lines = computed<Line[]>(() => {
-    const at = new Map<number, Zone[]>();
-    for (const m of this.marks()) {
+    // a place belongs to one table: its group's, or the league's own. 4th of a relegation group
+    // is not 4th of the league, so the two are kept apart by the group as well as the position
+    const at = new Map<string, Zone[]>();
+    for (const m of this.shown()) {
       const z = this.zones().get(m.label);
       if (!z) continue;
-      const list = at.get(m.position) ?? [];
+      const where = `${key(m.group)}#${m.position}`;
+      const list = at.get(where) ?? [];
       if (!list.includes(z)) list.push(z);
-      at.set(m.position, list);
+      at.set(where, list);
     }
     let last: string | null = null;
     let lastGroup: string | null | undefined = undefined;
+    const seen = new Map<string, number>();
     return this.rows().map((row, i) => {
-      const zones = (at.get(row.position) ?? []).sort((a, b) => this.rankZone(a) - this.rankZone(b));
+      // a group's table is numbered from its own first row, so the first club of a relegation
+      // group is its 1st even where the league's own table has it 7th, and that is the number
+      // its marks are written against
+      const nth = (seen.get(key(row.group)) ?? 0) + 1;
+      seen.set(key(row.group), nth);
+      const zones = (at.get(`${key(row.group)}#${row.group ? nth : row.position}`) ?? []).sort((a, b) => this.rankZone(a) - this.rankZone(b));
       const main = zones[0] ?? null;
       const groupHead = this.grouped() && row.group !== lastGroup && row.group ? row.group : null;
       lastGroup = row.group;
@@ -209,7 +229,7 @@ export class Standings {
   /** The key under the table: each zone with its places run together ("1–4", "7, 9"). */
   protected readonly key = computed(() => {
     const places = new Map<string, number[]>();
-    for (const m of this.marks()) places.set(m.label, [...(places.get(m.label) ?? []), m.position]);
+    for (const m of this.shown()) places.set(m.label, [...(places.get(m.label) ?? []), m.position]);
     return [...this.zones().values()].map(z => ({ ...z, places: runs([...new Set(places.get(z.key) ?? [])].sort((a, b) => a - b)) }));
   });
 
@@ -228,6 +248,15 @@ export class Standings {
 }
 
 /** 1, 2, 3, 4, 7 → "1–4, 7". */
+/**
+ * A table's own name for itself: a group's, or the empty name a league before its split has. Two
+ * groups named alike but for their case are still two tables — Moldova's Super Liga has a
+ * "Relegation group" and its Liga 1 a "Relegation Group" — so only the spaces around a name go.
+ */
+function key(group: string | null | undefined) {
+  return (group ?? '').trim();
+}
+
 function runs(places: number[]) {
   const out: string[] = [];
   let from = places[0], to = places[0];

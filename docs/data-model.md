@@ -254,6 +254,11 @@ game's own clubs. It uses **two reserved slot clubs** that the app owns:
 - `source_link`, `edit_log` and `import_issue` exist. `ImportedValue` (the three-way re-import
   check) doesn't exist yet, so a database refuses a second NewLife import.
 - League structures are still JSON files in `data/structures/`, not tables.
+- **What a match leaves behind is tiered** ([match-detail.md](match-detail.md)): every league
+  keeps the headline numbers per player per match (`player_match` — goals, assists, cards,
+  minutes, rating), and only the club you manage keeps the rest (`player_match_detail` — shots,
+  passes, key passes, dribbles, tackles, duels, saves). The world writes about 222,000 of the
+  first a month and 40 of the second.
 - Everything from the career itself is in `career_*` tables on the same file, about fifty of them:
   the career row, fixtures, cup ties (`career_cup_tie`), continental matches (`career_cont_match`),
   jobs, loans, staff, national squads and the rest. The entity shapes above are the plan's names;

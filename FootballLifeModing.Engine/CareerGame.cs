@@ -94,8 +94,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
 
     public List<ClubChoice> Clubs(long competitionId)
     {
-        var today = DateOnly.FromDateTime(DateTime.Today);
-        var squads = Squads(competitionId, today);
+        // read as the career would read them on its first day, so what the board is said to
+        // expect here is what it does expect once you start (Start, SetLeagueObjective)
+        var today = DateTime.Today;
+        var squads = Squads(competitionId, SeasonCalendar.Start(today.Month >= 7 ? today.Year : today.Year - 1));
         var ranks = StrengthRanks(squads);
         var n = squads.Count;
         return _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club WHERE competition_id = @competitionId", new { competitionId })
@@ -103,8 +105,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             {
                 var squad = squads.GetValueOrDefault(c.Id) ?? [];
                 var rank = ranks.GetValueOrDefault(c.Id, n);
-                return new ClubChoice(c.Id, c.Name, squad.Count, (int)Math.Round(BestXi(c.Id, squad).Strength),
-                    squad.Sum(p => Economy.Value(p.Level, p.Age)), Board.Expectation(rank, n).Text);
+                return new ClubChoice(c.Id, c.Name, squad.Count, (int)Math.Round(SquadStrength(squad)),
+                    squad.Sum(p => Economy.Value(p.Level, p.Age)), LeagueTarget(competitionId, rank, n).Text);
             })
             .OrderByDescending(c => c.Strength).ToList();
     }
@@ -114,11 +116,16 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     {
         if (Current != null) throw new InvalidOperationException("a career is already running; end it first");
         if (string.IsNullOrWhiteSpace(managerName)) throw new ArgumentException("give your manager a name");
+        // the other clubs' managers are drawn from this career's seed, so the last career's are
+        // nobody now (CareerGame.Managers)
+        ForgetManagers();
         // a league the data keeps as several competitions becomes one before anything reads it,
         // the club you chose moving with its clubs
         MergeSourceLeagues();
         // more than half the world's clubs come with too few players to field a side, so they
-        // bring their own youth through before a ball is kicked (CareerGame.Youth)
+        // bring their own youth through before a ball is kicked: the boys in their own academy
+        // first (CareerGame.Academy), and only then anybody made up (CareerGame.Youth)
+        PromoteToFillSquads(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
         FillThinSquads(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
         // and every club of the world gets the money it earns and the bills it pays (docs/economy.md)
         PlanFinances(SeasonCalendar.Start(season ?? (DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1)));
@@ -146,6 +153,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         BeginFirstJob(Require(), start);
         BeginSeason(year, squads, first: true);
+        // the club's sponsors are the new manager's to choose: what it had signed before you came
+        // is torn up and three companies put a proposal for each slot on your desk
+        _conn.Execute("DELETE FROM career_sponsor WHERE club_id = @clubId", new { clubId });
+        OpenSponsorTalks(start, year, newManager: true);
+        RefreshCommercial(clubId);
         // the coaching team your club has always had, and the men out of work you can hire
         EnsureStaffAt(clubId, start);
         FillStaffMarket(start);
@@ -156,6 +168,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     /// <summary>Ends the career: its fixtures, messages, contracts and history go; the world (with its transfers and growth) stays.</summary>
     public void End()
     {
+        ForgetManagers();
         using var tx = _conn.BeginTransaction();
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
@@ -212,7 +225,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 VALUES (@club, @balance, @transfer, @wage, @bill, @running) ON CONFLICT(club_id) DO NOTHING
                 """, new
                 {
-                    club, balance = Economy.Round(value * OpeningBalance), transfer = Economy.Round(value * 0.15),
+                    club, balance = Economy.Round(bills[club] * (double)OpeningWeeksOfWages), transfer = Economy.Round(value * 0.15),
                     wage = Economy.Round(bills[club] * 1.15), bill = bills[club], running = Sim.ClubFinance.Running(bills[club]),
                 }, tx);
         }
@@ -282,6 +295,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             if (Managing(c)) EnsureStaffAt(c.ClubId, c.Date);
             FillStaffMarket(c.Date);
         }
+        // and staff taken on at the old world-wide rates are paid as their club pays
+        RepriceStaff();
+        // and sponsorship from before there were three slots is moved onto the three
+        MoveToThreeSponsorSlots();
         // a save an older build moved into its club's new division early belongs to the league it
         // is still playing; put it back before anything is shown
         RepairCareerLeague();
@@ -321,6 +338,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             new { s = c.Season }) > 0
         || (!Managing(c) && c.Date >= SeasonCalendar.End(c.SeasonYear));
 
+    /// <summary>"Summer window" → "summer window", in the middle of a sentence; a month keeps its capital.</summary>
+    static string InSentence(string label) =>
+        label.StartsWith("January", StringComparison.Ordinal) ? label : label.ToLowerInvariant();
+
     public HomeView Home()
     {
         var c = Require();
@@ -328,7 +349,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // without you, its games are no more yours than any other club's, and its books are not
         // yours to read (CareerGame.Jobs, MyClub)
         var mine = MyClub(c);
-        var fixtures = mine is { } at ? Fixtures(at) : [];
+        // a club's matches are its league's and the cup ties and European nights it plays itself:
+        // a European qualifier in July comes before the league begins, and is the next match
+        var fixtures = mine is { } at
+            ? Fixtures(at).Concat(YourCupFixtures(at)).OrderBy(f => f.Date, StringComparer.Ordinal).ThenBy(f => f.Id).ToList()
+            : [];
         var next = fixtures.FirstOrDefault(f => f.HomeGoals == null);
         var lastPlayed = fixtures.LastOrDefault(f => f.HomeGoals != null);
         var table = Table();
@@ -386,7 +411,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             ORDER BY f.date, f.id
             """, new { s = c.Season, date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
         if (waiting.Id != 0)
-            return new ContinueResult(waiting.Date, "match", 0, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it");
+            return new ContinueResult(waiting.Date, "match", 0, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it",
+                                      Fixture: waiting.Id);
         // your country's match, which the world has left for you
         if (NextInternational(c) is { } international && string.CompareOrdinal(international.Date, c.GameDate) <= 0)
             return new ContinueResult(international.Date, "international", 0,
@@ -424,7 +450,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 ORDER BY f.date, f.id
                 """, new { s = c.Season, sides = MySides(c) }).FirstOrDefault();
             if (late.Id != 0)
-                return new ContinueResult(late.Date, "match", 0, $"{late.Home} v {late.Away}: play it in FL26 and enter the score, or simulate it");
+                return new ContinueResult(late.Date, "match", 0, $"{late.Home} v {late.Away}: play it in FL26 and enter the score, or simulate it",
+                                          Fixture: late.Id);
             var text = FinishSeason();
             return new ContinueResult(Iso(end), "season-end", 0, text);
         }
@@ -446,12 +473,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         StagesDue(c.SeasonYear);
         // a cup round is drawn on the day it is played, so a tie of yours can appear on a day
         // the career has just gone through: anything of yours up to here is still to be played
-        var yours = _conn.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE date <= @next AND home_goals IS NULL
+        var mineToday = _conn.ExecuteScalar<long?>("""
+            SELECT id FROM fixture WHERE date <= @next AND home_goals IS NULL
               AND (home_club_id IN @sides OR away_club_id IN @sides)
-            """, new { next, sides = MySides(c) }) > 0;
-        return new ContinueResult(next, yours ? "match" : "day", played,
-            yours ? "Match day: play your match in FL26, or simulate it" : $"{played} matches played");
+            ORDER BY date, id LIMIT 1
+            """, new { next, sides = MySides(c) });
+        return new ContinueResult(next, mineToday != null ? "match" : "day", played,
+            mineToday != null ? "Match day: play your match in FL26, or simulate it" : $"{played} matches played",
+            Fixture: mineToday);
     }
 
     /// <summary>
@@ -546,22 +575,35 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             var window = SeasonCalendar.Window(d);
             var before = SeasonCalendar.Window(d.AddDays(-1));
             if (window != before)
-                Send(d, "news", window != null ? $"The {window.ToLowerInvariant()} is open" : $"The {before!.ToLowerInvariant()} has closed",
+                Send(d, "news", window != null ? $"The {InSentence(window)} is open" : $"The {InSentence(before!)} has closed",
                     window != null ? "Clubs can sign players again." : "No more signings until the next window.",
                     importance: Importance.Stop);
             played += PlayWorldMatches(d, c.SeasonYear);
+            // and what the rest of the world did with its Saturday (docs/world-news.md)
+            WorldNewsFor(d);
             ExpireOffers(d);
             Recover(d);
+            // a scouting trip is days of the calendar, not a button: the men who are due back
+            // report today (docs/scouting.md)
+            ScoutsReport(d);
             if (d.DayOfWeek == DayOfWeek.Monday)
             {
                 PayWeekly();
                 TrainingInjuries(d);
                 // and a week of being played, or not (docs/dressing-room.md)
                 SettleMorale(d);
+                // and where the table leaves the supporters, read weekly like everything else
+                if (MyClub(c) is { } supported) FansAfterWeek(supported);
+                // and a reporter finds something to ask about, if the week has given him one
+                // (docs/press.md)
+                PressFor(d);
                 if (window != null) { Market(d); WorldMarket(d); }
             }
             if (d.Day == 1)
             {
+                // the deals with a review in them are looked at against where the club stands,
+                // before the month's money is paid out of them (docs/sponsorship.md)
+                ReviewSponsorsMonthly(d);
                 PayMonthly();
                 if (MyClub(c) is { } at) MonthlyReport(d, at);
                 PlayerOfTheMonth(d);
@@ -577,9 +619,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             JobsDay(d, c.SeasonYear);
             // and a contract of yours about to run out, which is a warning rather than news
             WarnAboutContracts(d);
-            // a sponsor's proposal nobody answered: the board waits a month and then signs for
-            // you rather than leave the shirt blank (docs/sponsorship.md)
-            CloseSponsorOffers(d);
+            // a sponsor's slot still empty on the 1st: last month's offers go and new companies
+            // make theirs (docs/sponsorship.md)
+            RenewSponsorOffers(d);
+            // a club that asked for one of your players on loan and got no answer
+            ExpireLoanRequests(d);
             // an objective becomes askable on the day its competition does: the day you are drawn
             // into Europe, or the day your league splits into groups and the old place stops
             // meaning anything (docs/objectives.md). It leaves at once when nothing is missing.
@@ -760,17 +804,17 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             throw new InvalidOperationException("your club is no longer in the career's league");
         BeginSeason(season, squads, first: false);
         // what the season just gone did to the sponsorship deals, now that the new one is laid
-        // out and the money has been worked out against it (docs/sponsorship.md). A change of
-        // division and a league finish are different questions and are told apart.
+        // out and the money has been worked out against it (docs/sponsorship.md): a change of
+        // division moves the deals with a clause in them; a league finish is the monthly
+        // review's business, and that starts again from where you finished
         var now = Require();
         if (move != null) TellAboutDivisionClauses(now, now.Date, move.Up);
-        if (_conn.Rows<(long Position, long Competition)>("""
-                SELECT position, competition_id FROM career_league_final WHERE season = @s AND club_id = @club
-                """, new { s = c.SeasonYear, club = c.ClubId }).FirstOrDefault() is { Position: > 0 } finish)
-            TellAboutReviews(now, now.Date, (int)finish.Position,
-                (int)_conn.ExecuteScalar<long>("""
-                    SELECT count(*) FROM career_league_final WHERE season = @s AND competition_id = @competition
-                    """, new { s = c.SeasonYear, competition = finish.Competition }));
+        // the deals with a review are looked at against where the club finished, for the season ahead
+        ReviewSponsorsAfterSeason(now.Date);
+        // and the slots that fell empty with the season are put to you now, for this one: any
+        // offers still open from the old season go, and the new season's companies make theirs
+        _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club", new { club = now.ClubId });
+        OpenSponsorTalks(now.Date, season);
         return Info();
     }
 
@@ -803,12 +847,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         "id AS Id, date AS Date, kind AS Kind, subject AS Subject, body AS Body, read AS Read, " +
         "link_kind AS LinkKind, link_id AS LinkId, importance AS Importance";
 
+    /// <param name="read">Filed as already read: news worth keeping in the inbox but not worth
+    /// counting as something you have still to look at.</param>
     internal void Send(DateOnly date, string kind, string subject, string body, string? linkKind = null, long? linkId = null,
-                       string importance = Importance.Normal) =>
+                       string importance = Importance.Normal, bool read = false) =>
         _conn.Execute("""
-            INSERT INTO message (date, kind, subject, body, link_kind, link_id, importance)
-            VALUES (@date, @kind, @subject, @body, @linkKind, @linkId, @importance)
-            """, new { date = Iso(date), kind, subject, body, linkKind, linkId, importance });
+            INSERT INTO message (date, kind, subject, body, link_kind, link_id, importance, read)
+            VALUES (@date, @kind, @subject, @body, @linkKind, @linkId, @importance, @read)
+            """, new { date = Iso(date), kind, subject, body, linkKind, linkId, importance, read = read ? 1 : 0 });
 
     public List<MessageView> Inbox() => Messages($"SELECT {MessageColumns} FROM message ORDER BY date DESC, id DESC LIMIT 500");
 
@@ -831,10 +877,19 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     /// The warnings the screen still has to show: every <see cref="Importance.Alert"/> message
     /// that has not been seen. The career answers this after anything that moves time on, so a
     /// warning raised while the world was playing is put in front of you wherever you were.
+    /// A bid or an offer that has since been answered or has lapsed is no longer a warning, so
+    /// it is left to the inbox.
     /// </summary>
-    public List<MessageView> Alerts() => Messages(
-        $"SELECT {MessageColumns} FROM message WHERE importance = @alert AND read = 0 ORDER BY date, id",
-        new { alert = Importance.Alert });
+    public List<MessageView> Alerts() => Messages($"""
+        SELECT {MessageColumns} FROM message m
+        WHERE importance = @alert AND read = 0
+          AND NOT (kind = 'offer' AND link_kind = 'player'
+                   AND NOT EXISTS (SELECT 1 FROM transfer_offer o WHERE o.player_id = m.link_id AND o.status = 'pending')
+                   AND NOT EXISTS (SELECT 1 FROM career_loan_request r WHERE r.player_id = m.link_id AND r.status = 'open'))
+          AND NOT (kind = 'job' AND link_kind = 'job'
+                   AND NOT EXISTS (SELECT 1 FROM career_job_offer j WHERE j.id = m.link_id AND j.status = 'open'))
+        ORDER BY date, id
+        """, new { alert = Importance.Alert });
 
     /// <summary>Marks warnings as seen, once the screen has shown them.</summary>
     public void MarkSeen(IReadOnlyList<long> ids)

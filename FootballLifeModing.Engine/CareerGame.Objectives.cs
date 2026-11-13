@@ -166,16 +166,27 @@ public sealed partial class CareerGame
         if (squads.Count < 2) return;
         var clubs = squads.Count;
         var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, clubs);
+        var (name, target, text, why) = LeagueTarget(c.CompetitionId, rank, clubs);
+        Objective(c, on, season, ObjectiveKinds.League, c.CompetitionId.ToString(CultureInfo.InvariantCulture),
+                  name, target, text, why);
+    }
+
+    /// <summary>
+    /// The place the board will ask for in a league, and how it words it, for a squad of this
+    /// rank. The club chooser asks the same question, so what it promises before a career starts
+    /// is word for word what the board then sets.
+    /// </summary>
+    internal (string League, int Target, string Text, string Why) LeagueTarget(long competitionId, int rank, int clubs)
+    {
         var (target, _) = Board.Expectation(rank, clubs);
-        var structure = WorldLeagues().FirstOrDefault(l => l.CompetitionId == c.CompetitionId)?.League;
-        var name = _conn.ExecuteScalar<string>("SELECT name FROM competition WHERE id = @id", new { id = c.CompetitionId })
+        var structure = WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.League;
+        var name = _conn.ExecuteScalar<string>("SELECT name FROM competition WHERE id = @id", new { id = competitionId })
                    ?? "your league";
         // the last safe place, where the file says how many go down; otherwise the band's own
         var drop = structure?.Relegation.SelectMany(m => m.Places).DefaultIfEmpty(0).Min() ?? 0;
         if (drop > 1 && target >= drop) target = drop - 1;
         var (text, why) = LeagueWords(target, rank, clubs, name, drop);
-        Objective(c, on, season, ObjectiveKinds.League, c.CompetitionId.ToString(CultureInfo.InvariantCulture),
-                  name, target, text, why);
+        return (name, target, text, why);
     }
 
     static (string Text, string Detail) LeagueWords(int target, int rank, int clubs, string league, int drop)
@@ -226,8 +237,8 @@ public sealed partial class CareerGame
             new { id = league.Id, on = Iso(on) });
         Objective(c, on, (int)league.Season, ObjectiveKinds.League, league.Competition, league.Name, target, text,
                   $"{squad} {reason}", reason);
-        Send(on, "board", $"The board has asked again: {text.ToLowerInvariant()}",
-             $"{reason} Your old objective — {league.Text.ToLowerInvariant()} — was a place in a table that is no longer "
+        Send(on, "board", $"The board has asked again: {LowerFirst(text)}",
+             $"{reason} Your old objective — {LowerFirst(league.Text)} — was a place in a table that is no longer "
              + $"played, so the board has put a new one to you: {text}. {squad}", importance: Importance.Stop);
     }
 
@@ -242,11 +253,21 @@ public sealed partial class CareerGame
     /// rather than on the balance, so a club that began the year in the red is not asked to
     /// climb out of it in one go (docs/objectives.md).
     /// </summary>
+    /// <summary>
+    /// How far out of pocket still counts as breaking even. A gate that moves with the crowd makes
+    /// an exact zero a knife edge: a club can do everything right and finish a few hundred euros
+    /// down because it rained in March (docs/fans.md).
+    /// </summary>
+    const double BooksTolerance = 0.015;
+
     void SetFinanceObjective(Row c, DateOnly on, int season, List<ObjectiveRow> have)
     {
         if (have.Any(o => o.Kind == ObjectiveKinds.Finance)) return;
         var f = Finance(c.ClubId);
-        var income = f.Income.Total;
+        // the reckoning the board sets its number against was built on a flat gate. It is a crowd
+        // now, so the board reckons on the one it is actually going to get (docs/fans.md)
+        var gate = ExpectedGate(c.ClubId, f.Income.Gate);
+        var income = f.Income.Total - f.Income.Gate + gate;
         if (income <= 0) return;
         // three months of wages is the mark: a club that could not pay them out of the bank is a
         // club whose board is thinking about money rather than about football
@@ -262,9 +283,10 @@ public sealed partial class CareerGame
                    $"Lose no more than €{Money(Economy.Round(income * 0.10))} over the season",
                    $"There is €{Money(f.Balance)} in the bank and the board is not afraid to spend it. "
                    + "It is not willing to see all of it go in one season, though, and has said how much it will wear.")
-                : (0L, "Break even",
+                : (-Economy.Round(income * BooksTolerance), "Break even",
                    $"The board wants the season's income — about €{Money(income)} — to cover the season's spending. "
-                   + "Finish it out of pocket and they will want to know why.");
+                   + $"A season is never to the euro, so anything inside €{Money(Economy.Round(income * BooksTolerance))} "
+                   + "counts as level; finish further out of pocket and they will want to know why.");
         Objective(c, on, season, ObjectiveKinds.Finance, "books", "The books", target, text, detail);
     }
 
@@ -296,13 +318,18 @@ public sealed partial class CareerGame
                 new { season, cup = id });
             if (clubs.Count < 2) continue;
             var rank = RankByStrength(clubs).GetValueOrDefault(c.ClubId, clubs.Count);
+            // the round you come in at: a club with a bye into a later round has those behind it
+            var entry = _conn.ExecuteScalar<string?>(
+                "SELECT round FROM career_cup_entry WHERE season = @season AND cup = @cup AND club_id = @club",
+                new { season, cup = id, club = c.ClubId });
+            var firstPlayed = Math.Max(0, cup.Rounds.FindIndex(r => r.Id == entry));
             // a super cup is one match, so there is no round to aim for: the only thing that can
             // be asked is the trophy, and the only thing worth saying is who you are playing
             var (index, text, detail) = cup.Rounds.Count == 1
                 ? (1, $"Win the {cup.Name}",
                    $"One match, against {ClubName(clubs.First(x => x != c.ClubId))}, for a trophy the board would "
                    + $"like in the cabinet. {(rank == 1 ? "You are the stronger side." : "You are the underdog.")}")
-                : RoundWanted(cup.Rounds.Select(r => r.Name).ToList(), field, rank, clubs.Count, cup.Name);
+                : RoundWanted(cup.Rounds.Select(r => r.Name).ToList(), field, rank, clubs.Count, cup.Name, firstPlayed);
             Objective(c, on, season, ObjectiveKinds.Cup, id, cup.Name, index, text, detail);
         }
     }
@@ -376,8 +403,10 @@ public sealed partial class CareerGame
     /// expected in the final, the second and third in the semis, and so on down. A round whose
     /// size the file does not give is passed over as a target rather than guessed at.
     /// </summary>
+    /// <param name="firstPlayed">The round the club comes in at. The target is always past it: a
+    /// board asking you to reach the round you have already been put in asks for nothing.</param>
     static (int Index, string Text, string Detail) RoundWanted(List<string> rounds, List<int> fields, int rank, int entrants,
-                                                               string competition)
+                                                               string competition, int firstPlayed = 0)
     {
         var want = 0;
         for (var i = 0; i < rounds.Count; i++)
@@ -386,6 +415,11 @@ public sealed partial class CareerGame
         // nothing sized, or a field that never holds you: survive the first round you play
         if (want == 0 && (fields.All(f => f <= 0) || rank * 2 > fields.DefaultIfEmpty(0).Max()))
             want = Math.Min(1, rounds.Count - 1);
+        // past the round you come in at; a European draw lists each round once a path (the
+        // champions' and the league's), so the next round is the next one with another name
+        var next = Enumerable.Range(firstPlayed + 1, Math.Max(0, rounds.Count - firstPlayed - 1))
+            .FirstOrDefault(i => rounds[i] != rounds[firstPlayed], rounds.Count - 1);
+        want = Math.Max(want, next);
         var name = rounds[want];
         var standing = $"You are the {Ordinal(rank)} strongest of the {entrants} in the {competition}.";
         // winning is ONE PAST the last round, not the last round itself: a club that loses the
@@ -461,9 +495,14 @@ public sealed partial class CareerGame
         if (last.Count == 0) return (null, "");
         var index = Math.Clamp((int)last[0].Round, 0, def.Rounds.Count - 1);
         if (index == def.Rounds.Count - 1 && last[0].Winner == club) return (def.Rounds.Count, $"won the {def.Name}");
+        // a one-match cup (a super cup) has no round to go out in: you lost it
+        if (def.Rounds.Count == 1) return (index, $"lost the {def.Name}");
         // the round you went out in is the round you reached; going through the last one is the win
-        return (index, $"went out in the {def.Rounds[index].Name.ToLowerInvariant()}");
+        return (index, $"went out in the {InSentence(def.Rounds[index].Name)}");
     }
+
+    /// <summary>"Win the Ukrainian Super Cup" → "win the Ukrainian Super Cup": only the opening capital goes.</summary>
+    static string LowerFirst(string s) => s.Length == 0 ? s : char.ToLowerInvariant(s[0]) + s[1..];
 
     /// <summary>The same for a European campaign, over the stages its file names.</summary>
     internal (long? Reached, string What) ContinentalReached(int season, string key, long club)
@@ -484,7 +523,7 @@ public sealed partial class CareerGame
         if (stages.Count == 0) return (null, "");
         var index = stages.Select(s => competition.Stages.FindIndex(x => x.Id == s)).DefaultIfEmpty(-1).Max();
         if (index < 0) return (null, "");
-        return (index, $"went out in the {competition.Stages[index].Name.ToLowerInvariant()}");
+        return (index, $"went out in the {InSentence(competition.Stages[index].Name)}");
     }
 
     /// <summary>What the board makes of a season's objectives beyond the league: a line, and a nudge.</summary>
@@ -501,7 +540,7 @@ public sealed partial class CareerGame
         // the cups move the board, but nothing like the league does: a season is still its table
         var moved = Math.Clamp(confidence + (met * 2) - ((judged.Count - met) * 2), 0, 100);
         var parts = judged.Select(o =>
-            $"{o.Name}: {o.Text.ToLowerInvariant()} — {(o.Outcome == ObjectiveOutcomes.Met ? "met" : "missed")}, you {o.ResultText}");
+            $"{o.Name}: {LowerFirst(o.Text)} — {(o.Outcome == ObjectiveOutcomes.Met ? "met" : "missed")}, you {o.ResultText}");
         return ($" Beyond the league — {string.Join("; ", parts)}.", moved);
     }
 }

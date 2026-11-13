@@ -320,6 +320,13 @@ export interface PlayerCard {
   fitness: number;
   form: number;
   unavailable: string | null;
+  /** How his level reads: "68" for a man you know, "61–75" for one you do not (docs/scouting.md). */
+  levelRead: string;
+  /** Your best single guess, for anywhere with room for one number. Never show `level`: that is the truth. */
+  reckon: number;
+  /** 0–100, how well you know him. `level` and `value` above are what he really is. */
+  known: number;
+  word: string;
 }
 
 export interface SlotView { index: number; position: string; x: number; y: number; player: SquadRow | null; levelThere: number | null }
@@ -348,11 +355,266 @@ export interface TransferTarget {
   nation: string | null;
   value: number;
   shortlisted: boolean;
+  /** How his level reads: "68" for a man you know, "61–75" for one you do not (docs/scouting.md). */
+  levelRead: string;
+  /** 0–100, how well you know him. */
+  known: number;
+  /** And that in the words a scout would use. */
+  word: string;
 }
 
 export interface TransferRecord { id: number; date: string; playerId: number; player: string; from: string | null; to: string | null; fee: number }
 
-export interface OfferResult { answer: 'accepted' | 'countered' | 'rejected' | 'terms'; asking: number; message: string; terms: Terms | null }
+/** A player you have put up for sale (docs/selling.md). */
+export interface Listed {
+  playerId: number;
+  name: string;
+  position: string;
+  age: number;
+  level: number;
+  value: number;
+  wage: number;
+  /** What you are asking for him. */
+  asking: number;
+  /** What a club would ask for a player of his kind: the price that sells. */
+  suggested: number;
+  listed: string;
+  /** Whether somebody has a bid on the table for him right now. */
+  interest: boolean;
+}
+
+/**
+ * What one of your players has been doing on the ball (docs/match-detail.md). Kept for your own
+ * club alone, because the engine counts it for the whole world and storing that would be the
+ * largest thing in the save by the second season.
+ */
+export interface SquadDetailRow {
+  playerId: number;
+  name: string;
+  position: string;
+  matches: number;
+  minutes: number;
+  shots: number;
+  shotsPer90: number;
+  passes: number;
+  passesPer90: number;
+  /** The share of his passes that found a team-mate. */
+  passAccuracy: number;
+  keyPasses: number;
+  dribbles: number;
+  dribbleSuccess: number;
+  tackles: number;
+  /** Tackles won against times he was beaten. */
+  duelsWon: number;
+  saves: number;
+}
+
+// ---- the people who pay to be there (docs/fans.md) ----
+
+/** One home match: who came, what they paid, what it took. */
+export interface Gate {
+  fixtureId: number;
+  date: string;
+  opponent: string;
+  crowd: number;
+  /** How full the ground was, 0–100. */
+  fill: number;
+  ticket: number;
+  gate: number;
+  derby: boolean;
+}
+
+export interface FansView {
+  /** 0–100. 60 is settled: the crowd the economy was always built on. */
+  confidence: number;
+  mood: string;
+  /** What you charge a head, against what a ticket is reckoned to be worth here. */
+  ticket: number;
+  going: number;
+  capacity: number;
+  /** Where you play, where the club's own name says so. Most clubs' names do not (docs/fans.md). */
+  city: string | null;
+  /** The club your supporters care about beating: the biggest other one in your city, or none. */
+  rival: string | null;
+  rivalId: number | null;
+  average: number;
+  last: number;
+  taken: number;
+  gates: Gate[];
+  /** What the supporters want, which is not what the board wants. */
+  wants: Want[];
+}
+
+/** One thing the supporters are asking for. `done` is null while it is still open. */
+export interface Want { text: string; detail: string; done: boolean | null }
+
+// ---- facing the media (docs/press.md) ----
+
+export interface PressLine {
+  line: string;
+  title: string;
+  /** What it would do, as a direction rather than a number: ++, +, ·, −, − −. */
+  fans: string;
+  squad: string;
+  board: string;
+}
+
+export interface PressView {
+  id: number;
+  date: string;
+  ask: string;
+  question: string;
+  about: string | null;
+  lines: PressLine[];
+  /** What you said, or null while it is still waiting. */
+  line: string | null;
+  printed: string | null;
+}
+
+export interface SellingView { listed: Listed[] }
+
+// ---- scouting (docs/scouting.md) ----
+
+/** One of your scouts, and what he is doing with his week. */
+export interface Scout {
+  id: number;
+  name: string;
+  quality: number;
+  age: number;
+  wage: number;
+  /** The country he knows, which is where he works fastest and sees most. */
+  region: string | null;
+  /** What he is away watching, or null if he is at home. */
+  doing: string | null;
+  until: string | null;
+  daysLeft: number;
+}
+
+/** Word back on a player somebody has actually watched. */
+export interface ScoutReport {
+  playerId: number;
+  player: string;
+  position: string;
+  age: number;
+  club: string | null;
+  /** "68" for a man you know, "61–75" for one you do not. */
+  level: string;
+  known: number;
+  word: string;
+  seen: string;
+  /** What your staff think he could become, read through how well you know him. */
+  potential: string;
+  /** What a player of his level and age is worth, as the market reckons it. */
+  value: number;
+}
+
+/** A man in an opposition report; his level reads through what you know of him. */
+export interface DangerMan {
+  playerId: number;
+  name: string;
+  position: string;
+  age: number;
+  /** "68" for a man you know, "61–75" for one you do not. */
+  level: string;
+  goals: number;
+  assists: number;
+  apps: number;
+  rating: number | null;
+}
+
+/** What their season has actually been worth, per match. Measured, not modelled. */
+export interface OppositionNumbers {
+  scored: number; conceded: number;
+  xgFor: number; xgAgainst: number;
+  shots: number; shotsAgainst: number;
+  possession: number; corners: number; fouls: number;
+  matches: number;
+}
+
+/** What your people make of whoever you play next (docs/opposition.md). */
+export interface OppositionReport {
+  fixtureId: number;
+  date: string;
+  clubId: number;
+  club: string;
+  home: boolean;
+  competition: string;
+  manager: string;
+  how: string;
+  /** thin, fair or full — how much your scouting department could tell you. */
+  depth: string;
+  says: string;
+  position: number | null;
+  form: string;
+  played: number; won: number; drawn: number; lost: number;
+  goalsFor: number; goalsAgainst: number;
+  /** Null until your people know that much. */
+  shape: string | null;
+  instructions: string | null;
+  numbers: OppositionNumbers | null;
+  danger: DangerMan[];
+  likelyXi: DangerMan[];
+  verdict: string[];
+  goalsFrom: string[];
+  /**
+   * Whether every appearance of theirs is written down. Outside your own division only the
+   * matches somebody did something in are kept (docs/match-detail.md), so apps and ratings would
+   * be a count of their good days rather than of their season.
+   */
+  fullRecord: boolean;
+}
+
+export interface ScoutingView {
+  scouts: Scout[];
+  reports: ScoutReport[];
+  /** How many are out on the road right now. */
+  watching: number;
+  /** How many players anybody has ever been sent to look at. */
+  known: number;
+}
+
+/**
+ * A negotiation as it stands (docs/negotiation.md). What they want is not what they asked at the
+ * start: it comes down as you push, and `left` is how many more times they will listen before
+ * they walk away. What they would actually settle for is never sent.
+ */
+export interface Negotiation {
+  kind: string;
+  playerId: number;
+  player: string;
+  /** The club on the other side, or null when it is your own player's wages. */
+  with: string | null;
+  /** What they are asking today. */
+  wants: number;
+  /** What they asked when it started. */
+  opening: number;
+  round: number;
+  /** How many more goes they will give you. */
+  left: number;
+  /** Your last number. */
+  offered: number | null;
+  /** How keen they are, in words. */
+  mood: string;
+  /** Why they are keen, or why they are not. */
+  why: string | null;
+  /** They will not move at all, however often you ask. */
+  firm: boolean;
+  /** Somebody else in for the same player, who can simply sign him while you argue. */
+  rival: string | null;
+  /** What the closing window — or his running-down contract — is doing to this, in words. */
+  clock: string | null;
+  /** Their number has come down since they first named one. */
+  moved: boolean;
+  opened: string;
+}
+
+export interface OfferResult {
+  answer: 'accepted' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone';
+  asking: number;
+  message: string;
+  terms: Terms | null;
+  talk: Negotiation | null;
+}
 
 export interface Finances {
   balance: number; transferBudget: number; wageBudget: number; wageBill: number; squadValue: number;
@@ -372,11 +634,38 @@ export interface LoanView {
 
 export interface LoansView { out: LoanView[]; in: LoanView[] }
 
+/** A club asking you for one of your players on loan (docs/loans.md). */
+export interface LoanRequest {
+  id: number;
+  playerId: number;
+  player: string;
+  position: string;
+  age: number;
+  level: number;
+  wage: number;
+  clubId: number;
+  club: string;
+  /** The league they play in, where it is not your own. */
+  where: string;
+  /** What they will pay of his wages, as a percentage. */
+  wageShare: number;
+  date: string;
+  expires: string;
+  /** Whether you had said he could go out. */
+  offered: boolean;
+}
+
+export interface LoanAskingView { requests: LoanRequest[]; offered: SquadRow[] }
+
 export interface StaffRoleView {
   role: string; title: string; what: string;
   /** What your staff are worth at the job on their own, and with the assistant's help. */
   quality: number; effective: number;
   have: number; room: number;
+  /** What the men doing this job cost a week. */
+  wages: number;
+  /** What a club of your standing would normally have here, and the best man out of work. */
+  standard: number; best: number;
 }
 
 export interface StaffMember {
@@ -384,7 +673,43 @@ export interface StaffMember {
   contractEnds: string | null; yours: boolean;
 }
 
-export interface StaffScreen { roles: StaffRoleView[]; mine: StaffMember[]; market: StaffMember[] }
+/**
+ * What employing these people does to the squad, against a club that employs nobody
+ * (docs/training-and-staff.md). Growth is a percentage; injuryRisk is tenths of a percent a week
+ * per player; injuryWeeks is how long an injury lasts once the physio has seen it, as a
+ * percentage of what the injury itself was worth.
+ */
+export interface StaffEffectView {
+  growth: number; growthKeeper: number; growthYoung: number;
+  recovery: number; injuryRisk: number; injuryWeeks: number; potentialSpread: number;
+}
+
+export interface StaffScreen {
+  roles: StaffRoleView[]; mine: StaffMember[]; market: StaffMember[];
+  /** The backroom's weekly cost, and the club's whole bill against what the board allows. */
+  wages: number; wageBill: number; wageBudget: number;
+  effect: StaffEffectView;
+}
+
+/**
+ * A boy in the academy (docs/youth-and-potential.md): what he is now, what your staff think he
+ * could become, and what his first professional contract would cost a week.
+ */
+export interface AcademyPlayer {
+  id: number; name: string; position: string; line: string; age: number; level: number;
+  potential: string; wage: number;
+  /** He is already better than the worst of the eighteen who would play. */
+  ready: boolean;
+}
+
+export interface AcademyScreen {
+  players: AcademyPlayer[];
+  /** How many are in the senior squad, which is what promoting adds to. */
+  senior: number;
+  wageBill: number; wageBudget: number;
+  /** How long a first professional contract runs. */
+  years: number;
+}
 
 export interface TrainingPlayer {
   id: number; name: string; position: string; age: number; level: number; potential: string | null; focus: string;
@@ -399,7 +724,8 @@ export interface TrainingView {
   recovery: number; injuryRisk: number;
 }
 
-export interface LoanResult { done: boolean; text: string }
+/** @param talk The negotiation as it stands, when one is on the table (docs/negotiation.md). */
+export interface LoanResult { done: boolean; text: string; talk: Negotiation | null }
 
 export interface IncomeView { gate: number; tv: number; commercial: number; total: number }
 
@@ -570,6 +896,8 @@ export interface NationalPlayer {
   level: number;
   age: number;
   available: boolean;
+  /** Why he cannot be taken, when he cannot: hurt, or banned. */
+  unavailable: string | null;
 }
 
 export interface International {
@@ -633,6 +961,8 @@ export interface ContinueResult {
   alerts: Message[] | null;
   /** A step of Continue taken a day at a time stopped only because the day was done: ask for the next. */
   more?: boolean;
+  /** The match it stopped for, when it stopped for one: the match day to open. */
+  fixture?: number | null;
 }
 
 export interface NationChoice { id: number; name: string; code: string | null; leagues: number; clubs: number }
@@ -1035,3 +1365,30 @@ export interface LeaguePhase {
   played: number;
   matches: number;
 }
+
+/** One league of the world, as the world screen's list reads it. */
+export interface WorldLeagueRow {
+  id: string;
+  name: string;
+  country: string;
+  countryId: string;
+  nationId: number | null;
+  competitionId: number;
+  tier: number;
+  clubs: number;
+  leaderId: number;
+  leader: string;
+  /** 0–100: what your staff know of the players there, on average. */
+  scouted: number;
+  yours: boolean;
+  badgeKind: 'competitions' | 'cups';
+  badgeId: number;
+  state: CompetitionState;
+  stage: string | null;
+}
+
+export interface ClubRank {
+  rank: number; clubId: number; club: string; nationId: number; country: string; strength: number; yours: boolean;
+}
+
+export interface WorldOverviewView { leagues: WorldLeagueRow[]; ranking: ClubRank[]; you: ClubRank | null }

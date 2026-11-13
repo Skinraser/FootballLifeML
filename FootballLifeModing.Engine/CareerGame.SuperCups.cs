@@ -45,10 +45,10 @@ public sealed partial class CareerGame
         if (cups.Count == 0) return 0;
         var c = Require();
         var season = c.SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var played = 0;
         foreach (var (country, cup) in cups.Select(w => (w.Country, w.Cup)))
         {
+            var shift = ShiftFor(country, season);
             var round = cup.Rounds[0];
             // a super cup is one match on a named day, so it is not moved to a midweek the way a
             // cup round is: the file's day is the day, and it falls before the league has started

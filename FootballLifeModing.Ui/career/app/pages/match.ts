@@ -24,6 +24,8 @@ const SPEEDS: { label: string; ms: number }[] = [
  */
 /** "Nowicki scores for St. Pauli!" → "Nowicki": the name at the front of a goal's line. */
 function scorerName(text: string): string {
+  // the line opens "GOAL! Name scores…", and the name is what is wanted
+  text = text.replace(/^GOAL!\s*/, '');
   return /^([\p{L}'’.\- ]+?)\s+(?:scores|heads|slots|taps|curls|fires|converts|makes|nets|doubles|pulls|equalises|finishes)/u.exec(text)?.[1]?.trim()
     ?? text.split(/[\s,]/)[0];
 }
@@ -47,7 +49,7 @@ function scorerName(text: string): string {
               <i></i>{{ m.finished ? 'Full time' : 'Live · ' + m.minute + "'" }}</span>
             <div class="score">{{ m.homeGoals }}<span>-</span>{{ m.awayGoals }}</div>
             @if (wentToPens(m)) { <div class="pens">{{ m.pensHome }}–{{ m.pensAway }} on penalties</div> }
-            <div class="where">{{ m.fixture.competition ?? state.info()?.competition }}@if (m.fixture.round) { <span> · MD{{ m.fixture.round }}</span> } · {{ m.fixture.home }}</div>
+            <div class="where">{{ m.fixture.competition ?? state.info()?.competition }}@if (m.fixture.stage) { <span> · {{ m.fixture.stage }}</span> } @else if (m.fixture.round) { <span> · MD{{ m.fixture.round }}</span> } · {{ m.fixture.home }}</div>
             <div class="possession" [title]="'Possession ' + m.stats.homePossession + '%'">
               <i [style.width.%]="m.stats.homePossession"></i>
             </div>
@@ -212,21 +214,21 @@ function scorerName(text: string): string {
       background: linear-gradient(100deg, #3d2016 0%, #1b2450 46%, #123528 100%); }
     .board .side { display: flex; align-items: center; gap: 14px; flex: 1; justify-content: flex-end; }
     .board .side.away { justify-content: flex-start; }
-    .board .who b { display: block; font: italic 700 28px/1 var(--heading); text-transform: uppercase; letter-spacing: .02em; }
+    .board .who b { display: block; font: 700 28px/1 var(--heading); letter-spacing: .02em; }
     .board .who small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
     .board .side.away .who { text-align: left; }
     .board .side:not(.away) .who { text-align: right; }
     .middle { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 210px; }
     .live { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 4px; background: var(--panel-3);
-      color: var(--muted); font: 700 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .12em; }
+      color: var(--muted); font: 600 10px var(--body-font); text-transform: uppercase; letter-spacing: .12em; }
     .live i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
     .live.running { background: var(--loss); color: #fff; }
     .live.done { background: var(--panel-3); color: var(--muted); }
     .score { padding: 2px 22px; border-radius: 6px; background: rgba(5, 8, 22, .72);
-      font: italic 700 52px/1.05 var(--heading); letter-spacing: .02em; }
+      font: 700 52px/1.05 var(--heading); letter-spacing: .02em; }
     .score span { margin: 0 8px; color: var(--muted); }
     .pens { margin-top: 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
-    .where { font: 600 10px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .where { font: 600 10px var(--body-font); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
     .possession { width: 170px; height: 5px; border-radius: 3px; background: var(--danger); overflow: hidden; margin-top: 4px; }
     .possession i { display: block; height: 100%; background: var(--accent); }
     .feed-panel, .stats-panel, .team-panel, .subs-panel { min-height: 0; overflow: auto; display: flex; flex-direction: column; }
@@ -235,7 +237,7 @@ function scorerName(text: string): string {
     .feed { overflow: auto; min-height: 0; }
     .line { display: grid; grid-template-columns: 32px 12px 1fr; gap: 9px; align-items: start; padding: 8px 2px;
       border-bottom: 1px solid var(--line); }
-    .line .min { font: 700 13px 'Barlow', sans-serif; color: var(--text); font-variant-numeric: tabular-nums; }
+    .line .min { font: 600 13px var(--body-font); color: var(--text); font-variant-numeric: tabular-nums; }
     .line .mark { width: 11px; height: 11px; margin-top: 3px; border-radius: 2px; background: var(--info); }
     .line .mark.goal { background: var(--good); border-radius: 50%; }
     .line .mark.goal.away { background: var(--loss); }
@@ -249,7 +251,7 @@ function scorerName(text: string): string {
     /* the stats */
     .stats { display: flex; flex-direction: column; gap: 10px; }
     .stat { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: baseline; }
-    .stat b { font: 700 13px 'Barlow', sans-serif; font-variant-numeric: tabular-nums; }
+    .stat b { font: 600 13px var(--body-font); font-variant-numeric: tabular-nums; }
     .stat b.right { text-align: right; }
     .stat .label { text-align: center; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
     .stat .pair { grid-column: 1 / -1; display: flex; gap: 3px; height: 5px; }
@@ -261,15 +263,15 @@ function scorerName(text: string): string {
     .team { display: flex; flex-direction: column; }
     .man { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 2px;
       border-bottom: 1px solid var(--line); }
-    .man .pos { font: 600 10.5px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
+    .man .pos { font: 600 10.5px var(--body-font); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
     .man .name { font-size: 12.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .man .tags { display: flex; gap: 3px; }
-    .man .tags i { font: 700 9px 'Barlow', sans-serif; font-style: normal; padding: 1px 4px; border-radius: 3px; }
+    .man .tags i { font: 600 9px var(--body-font); font-style: normal; padding: 1px 4px; border-radius: 3px; }
     .man .tags .g { background: var(--good); color: #06230f; }
     .man .tags .a { background: var(--info); color: #061225; }
     .man .tags .yc { background: var(--accent); color: var(--accent-ink); }
     .man .tags .rc, .man .tags .inj { background: var(--loss); color: #fff; }
-    .man .fit { min-width: 40px; text-align: center; padding: 1px 6px; border-radius: 4px; font: 700 11.5px 'Barlow', sans-serif;
+    .man .fit { min-width: 40px; text-align: center; padding: 1px 6px; border-radius: 4px; font: 600 11.5px var(--body-font);
       background: var(--panel-3); color: var(--muted); }
     .man .fit.ok { background: var(--good-soft); color: var(--good); }
     .man .fit.low { background: var(--warning-soft); color: var(--warning); }
@@ -469,8 +471,8 @@ export class MatchPage extends CareerPage implements OnDestroy {
     const tick = async () => {
       if (!this.playing()) return;
       const m = await this.step(1);
-      // half-time and the end are where the match waits for you
-      if (!m || m.finished || m.stopped === 'half-time') {
+      // a break — either half-time — and the end are where the match waits for you
+      if (!m || m.finished || m.stopped) {
         this.stop();
         return;
       }
@@ -479,7 +481,7 @@ export class MatchPage extends CareerPage implements OnDestroy {
     void tick();
   }
 
-  /** Plays on; a half-time stop is passed over when you are already in the break. */
+  /** Plays on; a break is passed over when the clock is already standing in it. */
   private async step(minutes: number): Promise<LiveView | null> {
     const id = this.id();
     if (id === null) return null;
@@ -494,7 +496,7 @@ export class MatchPage extends CareerPage implements OnDestroy {
     }
     this.live.set(m);
     // standing still at the break means the second half has to be asked for again
-    if (before && m.minute === before.minute && m.stopped === 'half-time') return { ...m, stopped: null };
+    if (before && m.minute === before.minute && m.stopped) return { ...m, stopped: null };
     return m;
   }
 

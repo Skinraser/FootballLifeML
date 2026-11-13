@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dapper;
 using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Schema;
@@ -104,12 +105,14 @@ public sealed partial class CareerGame
     /// Says who of your club a country has taken for a window, once per window. Called when the
     /// squads are picked, which is the first day of the window — before anything is played.
     /// </summary>
-    internal void TellTheManagerAboutCallUps(string window, DateOnly day)
+    /// <param name="label">The window as the subject says it: "the June 2027 internationals", "the Gold Cup".</param>
+    internal void TellTheManagerAboutCallUps(string window, string label, DateOnly day)
     {
         if (Current is not { } c) return;
+        // once per window: the subject names it, so a second day of the same window finds it
         if (_conn.ExecuteScalar<long>(
-                "SELECT count(*) FROM message WHERE kind = 'call-up' AND subject LIKE @like",
-                new { like = $"%({window})" }) > 0) return;
+                "SELECT count(*) FROM message WHERE kind = 'call-up' AND (subject LIKE @like OR subject LIKE @old)",
+                new { like = $"% for {label}", old = $"%({window})" }) > 0) return;
         var called = _conn.Rows<(string Player, string Country)>("""
             SELECT p.name, t.name FROM career_national_squad s
             JOIN player p ON p.id = s.player_id JOIN club t ON t.id = s.club_id
@@ -117,9 +120,15 @@ public sealed partial class CareerGame
             """, new { window, club = MyClub(c) });
         if (called.Count == 0) return;
         var lines = called.Select(x => $"{x.Player} — {x.Country}");
-        Send(day, "call-up", $"{called.Count} of your players called up ({window})",
+        Send(day, "call-up", $"{(called.Count == 1 ? "1 of your players" : $"{called.Count} of your players")} called up for {label}",
             $"Away with their countries for this window:\n{string.Join("\n", lines)}", null, null, Importance.Stop);
     }
+
+    /// <summary>"2027-06" as a subject says it: the June 2027 internationals.</summary>
+    static string WindowLabel(string window) =>
+        DateOnly.TryParseExact(window + "-01", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var month)
+            ? $"the {month.ToString("MMMM yyyy", CultureInfo.InvariantCulture)} internationals"
+            : $"the {window} internationals";
 
     // ---- reading them ----
 

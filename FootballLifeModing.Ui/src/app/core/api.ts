@@ -46,6 +46,16 @@ export class Api {
   applyNations = (file: string | null) => this.post<{ changed: number }>('/nations/apply', { file });
   openDatabase = (path: string, create: boolean) => this.post<void>('/database/open', { path, create });
 
+  // crests and flags (data/badges). The fetcher finds most of them; these two are for the clubs
+  // no source in the world has a picture of, which is a few thousand of them.
+  uploadBadge = (kind: string, id: number, file: File) => {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.call(() => this.http.post<{ kind: string; id: number; name: string; bytes: number }>(`/api/badges/${kind}/${id}`, form));
+  };
+  removeBadge = (kind: string, id: number) =>
+    this.call(() => this.http.delete<{ kind: string; id: number; removed: boolean }>(`/api/badges/${kind}/${id}`));
+
   // lists and records
   schemas = () => this.get<EntitySchema[]>('/schemas');
   nations = (text?: string) => this.get<NationItem[]>('/nations', { text });

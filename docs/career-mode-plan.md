@@ -194,7 +194,15 @@ player is matched to FL26's own clubs or players.
   "SV Wörgl"), and the name without its prefix, with an initial matching the right club ("R.
   Madrid" is Real Madrid, not Atlético). The clubs FL26 renames outright ("Real Hispalis" is Real
   Betis) are named by hand in `aliases.json`, and `unmatched.json` keeps the list still to do.
-  Nothing has to be found: a club without a picture is drawn from its initials. Starting a career
+  Nothing has to be found: a club without a picture is drawn from its initials. About 1,350 of
+  the world's clubs end up that way — a third-tier side nobody has photographed, a reserve team —
+  so a crest can also be **put on by hand**: open the club, the league or the country in the
+  database app and the record's header carries its crest with "Crest…" and "Remove" beside it.
+  The picture must be a PNG under a megabyte (the folder is PNGs by name, and a JPEG saved under
+  a `.png` is a lie that works until something else opens it), and it is filed under the name the
+  database has for that id, so a later re-import can still tell whether the id has come to mean
+  another club and drop the crest if it has. "Remove" takes file and index entry both: a wrong
+  crest is worse than none, because the initials never claim to be somebody else. Starting a career
   now picks the **country, then one of its leagues, then a club**, and the FL26 screen has a
   background run over every league in the database (`BadgeJob`), which can be stopped and started
   again.
@@ -304,6 +312,16 @@ player is matched to FL26's own clubs or players.
   there is something to read or to do — the end of a season, which opens the league's own screen
   with the final table and who went up and down, and the day a transfer window opens — and running
   on to a day you choose now crosses a season's end rather than refusing at it.
+
+- *Status 2026-11-09:* **the other dugouts** ([managers.md](managers.md)). Every club in the world
+  is managed by somebody with a style of his own — possession, gegenpress, counter-attack, a low
+  block, direct, wing play, a youth project, or no strong opinion — drawn from the career's seed, so
+  nothing is stored and the same man is in that dugout all career. It decides the shape his side
+  plays, the instructions the match engine plays it with, which places his squad is short of, and
+  which of two players of the same level he signs: the youth project's nineteen-year-old against the
+  low block's thirty-three-year-old, the counter-attacker's pace against the possession manager's
+  passing. It replaced the club's id modulo three for a formation and modulo six for a plan, which
+  gave every league the same three shapes in the same order for no reason at all.
 
 ## Saved careers (built 2026-10-29)
 

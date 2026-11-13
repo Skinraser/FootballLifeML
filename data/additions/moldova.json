@@ -11,7 +11,8 @@
     "2026-10-27: Sheriff-2 regulars on 5+ of 11 Liga 2 match sheets with no published birth date get an approximate year (2007, the squad's typical year) and, for outfield players, a placeholder position CMF (the sheets only mark goalkeepers); the user prefers real players with approximate data over leaving them out.",
     "2026-11-03: Liga 2 2026/27 is one league of 15 clubs (FMF, Sofascore), played as a double round robin of 30 rounds from 18 Jul 2026. It isn't in the database yet: it is created as 'Moldovan Liga 2' with the first club accepted. Sheriff-2 (in the database's Liga 1, where it filled the 12th place) and Olimp Comrat (in no league) move into it, which leaves Liga 1 with its real 11 clubs (Group A 6, Group B 5). FC Floreşti stays out of every league: it was excluded in August 2026.",
     "2026-11-03: Liga 2 squads come from the FMF match reports (COMET) of all 105 matches played to 31 Oct 2026: every player on at least 2 of a club's sheets, and a player on two clubs' sheets is listed under the one with more. Exact birth dates, positions, heights and feet come from Sofascore (for 14 players of Sheriff-2, Speranța Drochia and Olimp) or from the database's own player of the same name (39 players, listed so the review screen offers to move them; a few may be namesakes - check before moving). For the other ~300 players no birth date is published: they get an approximate year, the median of their club's known years kept between 1995 and 2003 (2007 for Sheriff-2). The sheets only mark goalkeepers, so outfield positions are approximate, from the shirt number most worn (2 RB, 3 LB, 4/5 CB, 6 DMF, 8 CMF, 10 AMF, 7/11 wingers, 9 CF) and, where that says nothing, CMF; every club is given at least six defenders and a striker from its regulars. Kits only for Speranța (red/teal) and Olimp (white/navy); Sofascore has none for the others. Club names: CSFCJT Atletico is FC Atletico Bălți, CF Maiak is CF Maiak Chirsova.",
-    "2026-11-04: Liga 1 is kept at twelve (user's choice). Its real 2026/27 field is eleven (FMF Group A six; Group B six with FC Floreşti, excluded on 12 Aug 2026), and Sheriff-2, which used to fill the twelfth place, plays Liga 2. The place goes to EFA Visoca, the best club of 2025/26 Liga 2 not already in Liga 1 (2nd of the North group, 40 points; the winners Vulturii and Naţional are in Liga 1, the South's 2nd Real Succes withdrew). It plays Group B, where Floreşti was. Liga 2 is then fourteen in the database."
+    "2026-11-04: Liga 1 is kept at twelve (user's choice). Its real 2026/27 field is eleven (FMF Group A six; Group B six with FC Floreşti, excluded on 12 Aug 2026), and Sheriff-2, which used to fill the twelfth place, plays Liga 2. The place goes to EFA Visoca, the best club of 2025/26 Liga 2 not already in Liga 1 (2nd of the North group, 40 points; the winners Vulturii and Naţional are in Liga 1, the South's 2nd Real Succes withdrew). It plays Group B, where Floreşti was. Liga 2 is then fourteen in the database.",
+    "FC Floreşti is in the database with eight players and no goalkeeper. Twelve made-up men fill it to twenty: they are marked generated, their birth years are approximate, and their ratings are estimated at the league's average."
   ],
   "leagues": [
     {
@@ -2789,6 +2790,152 @@
           ]
         }
       ]
+    },
+    {
+      "league": "Moldovan Liga 1",
+      "level": 2,
+      "real_clubs": 12,
+      "sources": [],
+      "missing_clubs": [],
+      "squad_additions": [
+        {
+          "club": "FC Floreşti",
+          "sources": [],
+          "players": [
+            {
+              "name": "Valeriu Postică",
+              "birth_date": "2001",
+              "nationality": "Moldova",
+              "position": "GK",
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Ion Cebotari",
+              "birth_date": "1997",
+              "nationality": "Moldova",
+              "position": "GK",
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Maxim Rusnac",
+              "birth_date": "2006",
+              "nationality": "Moldova",
+              "position": "GK",
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Victor Ciobanu",
+              "birth_date": "1999",
+              "nationality": "Moldova",
+              "position": "CB",
+              "other_positions": [
+                "RB"
+              ],
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Denis Botnari",
+              "birth_date": "2003",
+              "nationality": "Moldova",
+              "position": "CB",
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Radu Gîrlea",
+              "birth_date": "1996",
+              "nationality": "Moldova",
+              "position": "CB",
+              "other_positions": [
+                "DMF"
+              ],
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Mihai Lungu",
+              "birth_date": "2002",
+              "nationality": "Moldova",
+              "position": "LB",
+              "other_positions": [
+                "LMF"
+              ],
+              "generated": true,
+              "foot": "Left",
+              "sources": []
+            },
+            {
+              "name": "Veaceslav Damaschin",
+              "birth_date": "1998",
+              "nationality": "Moldova",
+              "position": "LB",
+              "other_positions": [
+                "CB"
+              ],
+              "generated": true,
+              "foot": "Left",
+              "sources": []
+            },
+            {
+              "name": "Sergiu Bejenari",
+              "birth_date": "2000",
+              "nationality": "Moldova",
+              "position": "DMF",
+              "other_positions": [
+                "CMF"
+              ],
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Nicolae Baltag",
+              "birth_date": "2004",
+              "nationality": "Moldova",
+              "position": "CMF",
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Vitalie Croitoru",
+              "birth_date": "1995",
+              "nationality": "Moldova",
+              "position": "CMF",
+              "other_positions": [
+                "DMF"
+              ],
+              "generated": true,
+              "foot": "Right",
+              "sources": []
+            },
+            {
+              "name": "Artiom Guţu",
+              "birth_date": "2002",
+              "nationality": "Moldova",
+              "position": "AMF",
+              "other_positions": [
+                "RMF"
+              ],
+              "generated": true,
+              "foot": "Left",
+              "sources": []
+            }
+          ]
+        }
+      ],
+      "new": false,
+      "moved_clubs": []
     },
     {
       "league": "Moldovan Liga 2",

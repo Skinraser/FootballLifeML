@@ -109,10 +109,7 @@ public sealed partial class CareerGame
     {
         var known = Known(squads);
         var yoursIsHome = f.Home == c.ClubId;
-        var fixture = _conn.Rows<FixtureHead>("""
-            SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away
-            FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id WHERE f.id = @fixtureId
-            """, new { fixtureId }).First();
+        var fixture = NamedFixture(fixtureId);
         var pitch = state.Lines.Where(l => l.Home == yoursIsHome).OrderByDescending(l => l.OnPitch).ThenBy(l => l.Position)
             .Select(l => LivePlayer(l, known)).ToList();
         var benchIds = yoursIsHome ? state.HomeBench : state.AwayBench;
@@ -123,17 +120,24 @@ public sealed partial class CareerGame
         var finished = state.Minute >= state.Minutes && (!state.Shootout || state.HomePens != state.AwayPens);
         var st = MatchEngine.Stats(state);
         return new LiveView(
-            new FixtureView(fixture.Id, (int)fixture.Round, fixture.Date, fixture.HomeId, fixture.Home, fixture.AwayId, fixture.Away,
-                state.HomeGoals, state.AwayGoals, "live", true,
-                PensHome: state.Shootout ? state.HomePens : null, PensAway: state.Shootout ? state.AwayPens : null),
+            fixture with
+            {
+                HomeGoals = state.HomeGoals, AwayGoals = state.AwayGoals, PlayedBy = "live", Yours = true,
+                PensHome = state.Shootout ? state.HomePens : null, PensAway = state.Shootout ? state.AwayPens : null,
+            },
             state.Minute, state.HomeGoals, state.AwayGoals, true, yoursIsHome,
             state.Feed.OrderByDescending(x => x.Minute).Select(x => new FeedView(x.Minute, x.Kind, x.Home, x.Text)).ToList(),
             new MatchStatsView(st.HomePossession, st.HomeShots, st.AwayShots, st.HomeOnTarget, st.AwayOnTarget, st.HomeCorners,
                 st.AwayCorners, st.HomeFouls, st.AwayFouls, st.HomeXg, st.AwayXg),
             pitch, bench, used, MatchEngine.MaxSubs - used, Instructions(), finished,
+            // the break it is standing in, and only while it stands there. Advance never runs past
+            // a break (Stop), so the clock lands exactly on one; reading these as "at or past"
+            // made every minute of the second half report half-time, and the watching screen,
+            // which pauses at a break, stopped again after each of them.
             finished ? state.Minutes > MatchEngine.FullTime || state.Shootout ? "the end" : "full-time"
-            : state.Minute >= MatchEngine.FullTime ? "full-time"
-            : state.Minute >= MatchEngine.HalfTime ? "half-time" : null,
+            : state.Minute == MatchEngine.FullTime ? "full-time"
+            : state.Minute == MatchEngine.FullTime + 15 ? "half-time in extra time"
+            : state.Minute == MatchEngine.HalfTime ? "half-time" : null,
             state.Shootout ? state.HomePens : null, state.Shootout ? state.AwayPens : null);
     }
 
@@ -144,5 +148,4 @@ public sealed partial class CareerGame
             l.OnPitch ? 0 : l.MinuteOff, l.Goals, l.Assists, l.Yellow, l.Red, l.InjuryDays > 0, (int)Math.Round(l.Fitness), l.Shots);
     }
 
-    sealed record FixtureHead(long Id, long Round, string Date, long HomeId, string Home, long AwayId, string Away);
 }

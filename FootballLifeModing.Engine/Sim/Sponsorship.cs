@@ -15,14 +15,22 @@ namespace FootballLifeModing.Engine.Sim;
 /// </summary>
 public static class Sponsorship
 {
-    /// <summary>The places a sponsor's name can go, and what share of the money each is worth.</summary>
+    /// <summary>
+    /// The places a sponsor's name can go, and what share of the money each is worth. Three at
+    /// most, all of them on the kit — and so on the shirts the players wear and, later, on the
+    /// boards round the pitch. Stadium naming rights were a fourth until 2026-11-12; their share
+    /// went to the other three, so a club's commercial money is what it was.
+    /// </summary>
     public static readonly (string Slot, string Name, double Share)[] Slots =
     [
-        ("shirt", "Shirt sponsor", 0.45),
-        ("kit", "Kit supplier", 0.25),
-        ("stadium", "Stadium naming rights", 0.20),
-        ("sleeve", "Sleeve sponsor", 0.10),
+        ("shirt", "Shirt sponsor", 0.55),
+        ("kit", "Kit supplier", 0.30),
+        ("sleeve", "Sleeve sponsor", 0.15),
     ];
+
+    /// <summary>How the money of a deal signed under the old four slots moves to the three.</summary>
+    public static readonly (string Slot, double Factor)[] FromFourSlots =
+        [("shirt", 0.55 / 0.45), ("kit", 0.30 / 0.25), ("sleeve", 0.15 / 0.10)];
 
     public static class Kinds
     {
@@ -151,11 +159,11 @@ public static class Sponsorship
 
     /// <summary>
     /// What a slot is worth to a club a season, before the shape of the deal is applied. The
-    /// anchor is the same share of squad value the commercial income always was, so the world's
-    /// money lands where the economy was calibrated for (docs/economy.md).
+    /// anchor is the same share of what the squad trades on that the commercial income is, so the
+    /// world's money lands where the economy was calibrated for (docs/economy.md).
     /// </summary>
     public static long SlotValue(long squadValue, double share, double appeal) =>
-        Economy.Round(squadValue * ClubFinance.CommercialOfValue * share * appeal);
+        Economy.Round(ClubFinance.Trading(squadValue) * ClubFinance.CommercialOfTrading * share * appeal);
 
     /// <summary>What a shape of deal pays a season, from what the slot is worth.</summary>
     public static long Annual(long slotValue, Shape shape, double jitter) =>

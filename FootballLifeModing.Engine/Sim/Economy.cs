@@ -14,45 +14,122 @@ public static class Economy
     // where the leagues with money bid for each other's players, and flat again at the very top,
     // where there is nobody left to pay more.
     //
-    // It used to be a straight line in the log: ten times the money every twelve levels, all the
-    // way up. That made a third-division squad worth a hundred million and Mohamed Salah worth
-    // fifteen, and since a club's commercial income is a share of what its squad is worth and a
-    // player's wage is a share of what HE is worth, the whole lower pyramid was inflated on both
-    // sides at once (docs/economy.md).
+    // The shape has been right for a while; where it SAT was wrong. It was fitted against guessed
+    // levels — a Championship starter at 77, a Moldovan second-division one at 62 — and the
+    // database does not look like that. Its levels are far more tightly packed: the 99th
+    // percentile of every player in the world is 77 and the median is 62, so the whole steep part
+    // of the curve stood above almost everybody, and every player from 40 to 65 came out worth the
+    // same €71k and paid the same wage (docs/economy.md).
+    //
+    // It is now fitted against the real thing: the average market value of the squads in fifty-odd
+    // real divisions, from the Premier League to the English sixth tier, paired with the levels
+    // THIS database gives those same divisions, plus what the most valuable player in each one
+    // really fetches. Two sides, because the fall below the pivot is much steeper than the climb
+    // above it: a man below the level at which anybody pays a fee is worth almost nothing, while
+    // at the top there is a ceiling. The two halves meet at the same slope, so the curve has no
+    // corner in it.
 
-    /// <summary>The level the money moves fastest at, and how many levels it takes to turn.</summary>
-    const double ValuePivot = 78, ValueWidth = 5.5;
+    /// <summary>The level the money moves fastest at.</summary>
+    const double ValuePivot = 75.0;
 
-    /// <summary>The log of what a player at the pivot is worth, and how far the curve reaches either way.</summary>
-    const double ValueCentre = 6.6, ValueSpread = 1.75;
+    /// <summary>The log of what a player at the pivot is worth.</summary>
+    const double ValueCentre = 6.23;
+
+    /// <summary>How far the curve reaches above the pivot, and how many levels it takes to get there.</summary>
+    const double ValueSpreadUp = 2.28, ValueWidthUp = 9.10;
+
+    /// <summary>The same below it, where the money falls away faster than it climbs.</summary>
+    const double ValueSpreadDown = 3.15, ValueWidthDown = 12.57;
 
     /// <summary>
-    /// What a player of this level and age is worth. About €70k at level 62 (a second division
-    /// in a small country), €350k at 74 (a third division in a big one), €30m at 81 (a first
-    /// eleven in one of the five big leagues) and €190m at 89 (the best player in the world).
+    /// What a player of this level and age is worth. About €6k at level 62 (a second division in a
+    /// small country), €300k at 72 (a good second division in a big one), €8m at 78, €35m at 81 (a
+    /// first eleven in one of the five big leagues) and €200m at 89 (the best player in the world).
     /// </summary>
-    public static long Value(int level, int age)
+    /// <param name="potential">
+    /// The highest he could ever reach, if it is known; 0 or less than his level for a player
+    /// nobody has formed a view about, who is then priced on what he is today.
+    /// </param>
+    public static long Value(int level, int age, int potential = 0)
     {
-        var value = Math.Pow(10, ValueCentre + ValueSpread * Math.Tanh((level - ValuePivot) / ValueWidth));
-        value *= age switch { <= 20 => 1.4, <= 23 => 1.2, <= 27 => 1.0, <= 30 => 0.7, <= 32 => 0.45, _ => 0.25 };
+        var (spread, width) = level < ValuePivot
+            ? (ValueSpreadDown, ValueWidthDown)
+            : (ValueSpreadUp, ValueWidthUp);
+        var priced = level + Upside(level, age, potential);
+        var value = Math.Pow(10, ValueCentre + spread * Math.Tanh((priced - ValuePivot) / width));
+        value *= age switch { <= 20 => 1.15, <= 23 => 1.10, <= 27 => 1.0, <= 30 => 0.7, <= 32 => 0.45, _ => 0.25 };
         return Round(value);
     }
 
     /// <summary>
-    /// What a player is paid a week. The floor is what the lowest full-time professional earns
-    /// anywhere in the world: at €500 it was more than a whole Moldovan second-division squad
-    /// could be paid out of what the club takes (docs/economy.md).
+    /// How much of a young player's unrealised ceiling the market actually pays for.
+    ///
+    /// A seventeen-year-old who can reach 85 is not priced as an 85, because he might not get
+    /// there — he might not play, he might get hurt, he might simply stop improving — and he is
+    /// not priced as what he is today either, because everyone can see where he is going. Clubs
+    /// pay for the bet, discounted: the further off the ceiling is and the less career he has
+    /// left to reach it in, the more of it is discounted away.
+    ///
+    /// This is also why the raw age multipliers above are modest now. The real data says a boy
+    /// of twenty is worth five times a man of twenty-five at the same ability, but that premium
+    /// is not about his birthday: it is the ceiling, showing up through age because age was the
+    /// only place it could show up. With potential in hand it goes where it belongs, and a
+    /// twenty-year-old with nothing above him is priced like the squad player he is.
     /// </summary>
-    public static long Wage(long value) => Round(Math.Max(200, value / WagePerValue));
+    public static double Upside(int level, int age, int potential)
+    {
+        var room = potential - level;
+        if (room <= 0) return 0;
+        // how much of the ceiling he still has the career to reach
+        var time = age switch { <= 17 => 0.92, <= 19 => 0.85, <= 21 => 0.74, <= 23 => 0.55, <= 26 => 0.30, _ => 0.0 };
+        // and how sure anyone is of a long climb: a man two points short is nearly certain to
+        // make it, one twenty points short is a story somebody is telling themselves
+        var certainty = 1.0 / (1.0 + room / UpsideDoubt);
+        return room * time * certainty;
+    }
+
+    /// <summary>The points of headroom at which half the climb is discounted away.</summary>
+    const double UpsideDoubt = 11.0;
+
 
     /// <summary>
-    /// What a player's value divides by to give his week's wage. Arsenal's squad is worth about
-    /// a billion and its wage bill is about six million a week; Mbappé is worth about a hundred
-    /// and eighty million and earns about a million. Both land near 180. At 260, which is what
-    /// this was, a club's whole payroll came to barely a third of its turnover at every level of
-    /// the world, where real football spends half to two thirds (docs/economy.md).
+    /// What a player is paid a week, before where he stands in his squad (<see cref="SquadStatus"/>).
+    ///
+    /// It is not a fixed share of what he is worth, because real football is not: a non-league
+    /// player worth €10,000 still earns a living wage, about a fiftieth of his value every week,
+    /// while the best-paid man in the world earns about a hundred and eightieth of his. A man near
+    /// the bottom is paid what it takes to have him at all; a man at the top is paid out of what
+    /// his club earns, and no club earns in proportion to what its squad would fetch. So the share
+    /// falls as the value rises, which is one curve in the log rather than one divisor.
+    ///
+    /// Fitted against both ends of the real thing at once: the average first-team wage in each
+    /// English division from the Premier League down to the sixth tier, and the whole season's
+    /// wage bill of a club in nine real divisions (docs/economy.md).
     /// </summary>
-    const double WagePerValue = 180;
+    public static long Wage(long value)
+    {
+        var worth = Math.Log10(Math.Max(1.0, value));
+        var inside = Math.Min(worth, WageTop);
+        var wage = WageA + WageB * inside + WageC * inside * inside;
+        // above the level the fit covers the curve would keep steepening for ever, so it runs on
+        // straight at the slope it has reached, which is where the handful of players worth more
+        // than a hundred million sit
+        if (worth > WageTop) wage += (WageB + 2 * WageC * WageTop) * (worth - WageTop);
+        return Math.Max(WageFloor, Round(Math.Pow(10, wage)));
+    }
+
+    /// <summary>The curve of a week's wage against the log of a player's value.</summary>
+    const double WageA = 0.3046, WageB = 0.4100, WageC = 0.03373;
+
+    /// <summary>The value above which the wage curve runs on straight rather than keeping its bend.</summary>
+    const double WageTop = 8.0;
+
+    /// <summary>
+    /// What the lowest full-time professional in the world earns a week. Nobody is paid less than
+    /// this, and at the bottom of the pyramid almost everybody is paid exactly it — which is what
+    /// really happens where a squad is part-time.
+    /// </summary>
+    public const long WageFloor = 120;
 
     /// <summary>Two significant figures, so money reads like money.</summary>
     public static long Round(double v)

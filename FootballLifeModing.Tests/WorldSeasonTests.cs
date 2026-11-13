@@ -172,11 +172,28 @@ public class WorldSeasonTests
         Assert.Equal(table.Select(r => r.Points).OrderByDescending(p => p), table.Select(r => r.Points));
         Assert.All(table, r => Assert.False(r.Yours));
 
-        // the world's matches are played like yours, by the players: everybody has a line, every goal a scorer
-        var worldLines = db.Connection.ExecuteScalar<long>("""
-            SELECT count(*) FROM player_match m JOIN fixture f ON f.id = m.fixture_id WHERE f.played_by = 'world'
+        // The world's matches are played like yours, by the players — but outside your own
+        // division only the lines that record something are KEPT (docs/match-detail.md). So what
+        // has to be true is not that everybody has a line, it is that nothing that happened was
+        // lost: every line says something, and every goal still has its scorer.
+        var worldLines = db.Connection.Rows<(long Goals, long Assists, long Yellow, long Red, long Injured)>("""
+            SELECT m.goals, m.assists, m.yellow, m.red, m.injured
+            FROM player_match m JOIN fixture f ON f.id = m.fixture_id
+            JOIN club cl ON cl.id = m.club_id
+            WHERE f.played_by = 'world' AND cl.competition_id <> (SELECT competition_id FROM career WHERE id = 1)
             """);
-        Assert.True(worldLines >= played * 22, $"{worldLines} player lines for {played} world matches");
+        Assert.All(worldLines, l =>
+            Assert.True(l.Goals > 0 || l.Assists > 0 || l.Yellow > 0 || l.Red > 0 || l.Injured > 0,
+                "a line was kept for a player who did nothing"));
+        Assert.Equal(
+            db.Connection.ExecuteScalar<long>("""
+                SELECT count(*) FROM fixture_goal g JOIN fixture f ON f.id = g.fixture_id
+                WHERE f.played_by = 'world' AND g.player_id IS NOT NULL
+                """),
+            db.Connection.ExecuteScalar<long>("""
+                SELECT coalesce(sum(m.goals), 0) FROM player_match m JOIN fixture f ON f.id = m.fixture_id
+                WHERE f.played_by = 'world'
+                """));
         Assert.Equal(table.Sum(r => r.GoalsFor), db.Connection.ExecuteScalar<long>("""
             SELECT count(*) FROM fixture_goal g JOIN fixture f ON f.id = g.fixture_id JOIN competition c ON c.id = f.competition_id
             WHERE c.name = 'Second Flight'

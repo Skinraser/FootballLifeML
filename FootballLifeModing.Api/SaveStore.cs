@@ -106,6 +106,11 @@ public sealed class SaveStore(string savesDir, string worldPath)
         if (!string.Equals(from, to, StringComparison.OrdinalIgnoreCase) && File.Exists(to))
             throw new ArgumentException($"there is already a save called \"{slug}\"");
         File.Move(from, to, false);
+        // and whatever SQLite keeps beside it. A save is only whole with its write-ahead log:
+        // moving the file alone once left a season's worth of it under the old name, and the
+        // renamed save opened with no career in it
+        foreach (var side in new[] { "-wal", "-shm" })
+            if (File.Exists(from + side)) File.Move(from + side, to + side, true);
         return to;
     }
 

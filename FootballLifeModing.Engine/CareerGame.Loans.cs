@@ -62,7 +62,12 @@ public sealed partial class CareerGame
         if (p.ClubId is not { } owner) throw new InvalidOperationException($"{p.Name} has no club to be loaned from; sign him instead");
         if (LoanOf(playerId) != null) throw new InvalidOperationException($"{p.Name} is already out on loan");
         var mine = Squad(at, c.Date);
-        if (mine.Count >= BorrowFull) throw new InvalidOperationException("your squad is full; let someone go before you borrow anyone");
+        // full is a question about the FIRST TEAM, as it is for a signing (CareerGame.Market): a
+        // club whose source data lists its youth and reserves as well — Brentford come with
+        // sixty-five names — was told it was full on the first day and could never borrow anyone
+        var xi = BestXi(at, mine).Strength;
+        if (mine.Count(q => q.Level >= xi - FirstTeamBelow) >= BorrowFull)
+            throw new InvalidOperationException("your squad is full; let someone go before you borrow anyone");
 
         var wage = ContractOf(playerId)?.Wage ?? Economy.Wage(p.Value);
         var money = Finance(at);
@@ -71,14 +76,39 @@ public sealed partial class CareerGame
             throw new InvalidOperationException($"paying €{Money(share)} a week of his wages would take you over your wage budget");
 
         if (Lends(owner, playerId, p.Level, p.Age, c.Date) is { } no) return Refused(playerId, p.Name, p.Club!, no);
-        if (wageShare < WageShareWanted(p.Age, p.Level))
-            return Refused(playerId, p.Name, p.Club!,
-                $"{p.Club} want you to pay at least {WageShareWanted(p.Age, p.Level)}% of {p.Name}'s wages.");
-        // he goes out to play: a club where he would sit on the bench is no use to him
+        // he goes out to play: a club where he would sit on the bench is no use to him, and that
+        // is his answer, not his club's, so it is settled before any money is discussed
         var position = PositionOf(playerId);
         if (mine.Count(q => q.Position == position && q.Level > p.Level) >= 2)
             return Refused(playerId, p.Name, p.Club!, $"{p.Name} wants to play, and he would not get a game with you.");
 
+        // and now the share of his wages, which is a conversation rather than a threshold
+        // (docs/negotiation.md): what they ask for is not always the least they would take
+        if (Frozen(TalkKinds.Loan, playerId, c.Date) is { } cold)
+        {
+            var days = TalkCoolOff - (c.Date.DayNumber - DateOnly.Parse(cold.Touched).DayNumber);
+            return new LoanResult(false,
+                $"{p.Club} broke off talks over {p.Name} and will not discuss him again for {days} day{(days == 1 ? "" : "s")}.");
+        }
+        var (keen, why) = LendKeenness(owner, playerId, p.Level, p.Age, c.Date);
+        var talk = BeginTalk(TalkKinds.Loan, playerId, owner, null, WageShareWanted(p.Age, p.Level), keen,
+            LoanGiveaway, playerId * 3 + 2, why, c.Date);
+        var (answer, want) = Push(talk, wageShare, c.Date);
+        if (answer != Haggle.Agreed)
+        {
+            var said = answer switch
+            {
+                Haggle.Rejected => $"{p.Club} will not let {p.Name} go for {wageShare}% of his wages. They want {want}%, "
+                                 + $"and another offer like that will end it \u2014 {talk.Why}.",
+                Haggle.Countered => $"{p.Club} want you to pay {want}% of {p.Name}'s wages"
+                                  + (want < talk.Asking ? $", down from the {talk.Asking}% they opened at. " : ". ")
+                                  + $"{Capital(talk.Why)}.",
+                _ => $"{p.Club} have broken off talks over {p.Name}. They will not discuss him again for {TalkCoolOff} days.",
+            };
+            return Refused(playerId, p.Name, p.Club!, said, ViewOf(TalkOn(TalkKinds.Loan, playerId) ?? talk));
+        }
+
+        CloseTalk(TalkKinds.Loan, playerId);
         Lend(playerId, owner, at, wage, wageShare, optionFee, obligation: false, c.Date);
         var text = $"{p.Name} has joined on loan from {p.Club} until {Iso(LoanEnd(c.Date))}, with you paying {wageShare}% of his wages.";
         Send(c.Date, "transfer", $"{p.Name} joins on loan", text, "player", playerId);
@@ -335,9 +365,9 @@ public sealed partial class CareerGame
     string PlayerName(long playerId) =>
         _conn.ExecuteScalar<string>("SELECT name FROM player WHERE id = @playerId", new { playerId });
 
-    LoanResult Refused(long playerId, string name, string club, string why)
+    LoanResult Refused(long playerId, string name, string club, string why, NegotiationView? talk = null)
     {
         Send(Require().Date, "transfer", $"Loan refused: {name}", why, "player", playerId);
-        return new LoanResult(false, why);
+        return new LoanResult(false, why, talk);
     }
 }

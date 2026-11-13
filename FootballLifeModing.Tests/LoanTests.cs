@@ -54,11 +54,34 @@ public class LoanTests
             var best = game.SquadList(clubs[7]).OrderByDescending(p => p.Level).First();
             // room on your own wage budget, so what is being tried here is the lending club's
             // answer rather than your ability to pay his wages
-            db.Connection.Execute("UPDATE career_club SET wage_budget = wage_bill * 4 WHERE club_id = @club",
+            db.Connection.Execute("UPDATE career_club SET wage_budget = wage_bill + 10000000 WHERE club_id = @club",
                 new { club = clubs[3] });
             var r = game.Borrow(best.Id, wageShare: 90);
             Assert.False(r.Done);
             Assert.Null(db.Connection.ExecuteScalar<long?>("SELECT club_id FROM loan WHERE player_id = @id", new { id = best.Id }));
+        }
+    }
+
+    [Fact]
+    public void A_club_with_its_youth_on_the_books_can_still_borrow()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            // the source data lists some clubs whole, youth and reserves too: Brentford come with
+            // sixty-five names. Forty boys well below the side are not a full squad
+            db.Connection.Execute("""
+                UPDATE player SET club_id = @mine, level = 40
+                WHERE id IN (SELECT id FROM player WHERE club_id IN (@a, @b) LIMIT 40)
+                """, new { mine = clubs[3], a = clubs[0], b = clubs[1] });
+            db.Connection.Execute("UPDATE career_club SET wage_budget = wage_bill + 10000000 WHERE club_id = @club",
+                new { club = clubs[3] });
+            Assert.True(game.SquadList().Count >= 40);
+            var fringe = game.SquadList(clubs[7]).OrderBy(p => p.Level).First();
+            // whatever his club answers, the question is put: nobody says the squad is full
+            var r = game.Borrow(fringe.Id, wageShare: 90);
+            Assert.DoesNotContain("full", r.Text);
         }
     }
 

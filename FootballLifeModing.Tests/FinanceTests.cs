@@ -45,6 +45,23 @@ public class FinanceTests
     }
 
     [Fact]
+    public void A_global_name_out_earns_a_mid_table_side_by_far_more_than_its_squad_does()
+    {
+        // Liverpool and Everton in this database: squads of about €1.1bn and €290m, the same
+        // television money. The real clubs take €836m and about €220m (Deloitte, 2024/25), and
+        // at the gate and from their sponsors the gap is wider still — about eight to one
+        var giant = ClubFinance.Of(1_092_000_000, 1, 547_000_000);
+        var middling = ClubFinance.Of(289_000_000, 1, 547_000_000);
+        Assert.Equal(giant.Tv, middling.Tv);
+        var trading = (giant.Gate + giant.Commercial) / (double)(middling.Gate + middling.Commercial);
+        Assert.InRange(trading, 5.0, 10.0);
+        Assert.InRange(giant.Total / (double)middling.Total, 2.0, 4.0);
+        // and below a squad of €250m nothing has changed: the pyramid's own fit stands
+        Assert.Equal(ClubFinance.TradingScale * Math.Pow(50_000_000, ClubFinance.TradingExponent),
+                     ClubFinance.Trading(50_000_000), 3);
+    }
+
+    [Fact]
     public void A_wage_budget_never_falls_under_the_bill_a_club_already_pays()
     {
         // a club whose budget fell under its own wages could never sign anyone again
@@ -52,6 +69,18 @@ public class FinanceTests
         Assert.True(poor >= 50_000);
         var rich = ClubFinance.WageBudget(wageBill: 1_000_000, income: 200_000_000);
         Assert.True(rich > 1_000_000 * ClubFinance.WageFloor);
+    }
+
+    [Fact]
+    public void A_club_in_debt_pays_it_off_before_it_buys()
+    {
+        // Dynamo Kyiv, €22m overdrawn, were once handed €6.7m to spend by the squad-value floor
+        var clear = ClubFinance.TransferBudget(squadValue: 130_000_000, income: 44_000_000, balance: 0);
+        var owing = ClubFinance.TransferBudget(squadValue: 130_000_000, income: 44_000_000, balance: -3_000_000);
+        Assert.Equal(Math.Max(0, clear - 3_000_000), owing);
+        Assert.Equal(0, ClubFinance.TransferBudget(squadValue: 130_000_000, income: 44_000_000, balance: -22_000_000));
+        // money in the bank still adds to it
+        Assert.True(ClubFinance.TransferBudget(130_000_000, 44_000_000, 20_000_000) > clear);
     }
 
     [Fact]
@@ -115,7 +144,8 @@ public class FinanceTests
             {
                 Assert.True(r.Bill > 0, "a club with a squad pays wages");
                 Assert.True(r.Wage >= r.Bill, "no club starts unable to pay the wages it already owes");
-                Assert.True(r.Commercial > 0 && r.Gate > 0, "a club earns at the gate and from its sponsors");
+                // yours is choosing its sponsors on day one (docs/sponsorship.md); everybody else has them
+                Assert.True((r.Club == clubs[3] || r.Commercial > 0) && r.Gate > 0, "a club earns at the gate and from its sponsors");
                 Assert.True(r.Stadium >= 500);
             });
             // the stronger club of the league is the richer one
@@ -133,6 +163,9 @@ public class FinanceTests
         {
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 7);
+            // an empty slot pays nothing, and nobody signs it for you (docs/sponsorship.md)
+            foreach (var slot in game.Sponsors().Offers.GroupBy(o => o.Slot))
+                game.AcceptSponsor(slot.MaxBy(o => o.Annual)!.Id);
             RunTo(game, "2027-06-29");
             var f = game.Finance(clubs[3]);
             Assert.True(f.Season.Wages > 0, "wages are paid every Monday");

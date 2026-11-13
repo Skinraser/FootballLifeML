@@ -85,10 +85,10 @@ public sealed partial class CareerGame
         if (titles.Count == 0) return 0;
         var c = Require();
         var season = c.SeasonYear;
-        var shift = FileSeason() == 0 ? 0 : season - FileSeason();
         var played = 0;
         foreach (var title in titles)
         {
+            var shift = ShiftFor(title.League.Country, season);
             var own = shift + MovedYears(title, shift, season);
             // only around its own dates: see CareerGame.Playoffs, Span — asking every play-off
             // about every day of the season costs a scan of the fixtures each time

@@ -1,3 +1,4 @@
+using FootballLifeModing.Domain;
 using System.Globalization;
 using FootballLifeModing.Domain.Model;
 using FootballLifeModing.Domain.Schema;
@@ -44,6 +45,7 @@ public static class NewLifeImporter
         using var issues = new RowWriter(db, tx, "import_issue", "source", "kind", "entity", "entity_id", "message");
 
         var nationIds = new Dictionary<int, long>();
+        var nationNames = new Dictionary<long, string>();
         long issueCount = 0;
         void Issue(string kind, string entity, long? id, string message)
         {
@@ -57,8 +59,10 @@ public static class NewLifeImporter
             id = nationIds.Count + 1;
             var known = names.GetValueOrDefault(gameId);
             if (known == null) Issue("nation_unnamed", "nation", id, $"country {gameId} has no name yet");
-            nations.Write(id, [known?.Name ?? $"Country {gameId}", known?.Code, (long)(known?.Confederation ?? 0), (long)gameId]);
+            var nationName = known?.Name ?? $"Country {gameId}";
+            nations.Write(id, [nationName, known?.Code, (long)(known?.Confederation ?? 0), (long)gameId]);
             nationIds[gameId] = id;
+            nationNames[id] = nationName;
             return id;
         }
 
@@ -90,7 +94,13 @@ public static class NewLifeImporter
                 }
                 else Issue("club_no_league", "club", id, $"{r["name"]} has no league in the source");
 
-                clubs.Write(id, [r["name"], null, nation, competition, null, Blank(r["home_kit"]), Blank(r["away_kit"])]);
+                // name, short name, nation, league, team above, city, kits — in the order
+                // Schemas.Club declares them. The source carries no city, so the one town the
+                // club's own name is legible about is read off it (Domain.Places, docs/fans.md);
+                // most clubs have none, and that is the ordinary case rather than a failure.
+                clubs.Write(id, [r["name"], null, nation, competition, null,
+                    Places.In(nationNames.GetValueOrDefault(nation), r["name"]),
+                    Blank(r["home_kit"]), Blank(r["away_kit"])]);
                 links.Write("club", id, Source, r["newlife_id"]);
                 clubIds[r["newlife_id"]] = id;
                 if (clubNames.TryGetValue((nation, r["name"]), out var twin))

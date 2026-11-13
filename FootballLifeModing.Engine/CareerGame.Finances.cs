@@ -16,8 +16,14 @@ namespace FootballLifeModing.Engine;
 // wages or a month's television money is then one statement over the whole world.
 public sealed partial class CareerGame
 {
-    /// <summary>What a club starts with in the bank, as a share of what its squad is worth.</summary>
-    const double OpeningBalance = 0.3;
+    /// <summary>
+    /// What a club starts with in the bank: about half a season's wages. It used to be a share of
+    /// what the squad was worth, which stopped meaning anything once squad values down the pyramid
+    /// became realistic — a club's reserve is measured against what it has to pay out every week,
+    /// not against what its players would fetch, and on the old rule every club in the world began
+    /// unable to cover three months of its own wages (docs/economy.md).
+    /// </summary>
+    const int OpeningWeeksOfWages = 26;
 
     /// <summary>
     /// Works out every club's money for the season beginning: what it is reckoned to earn, what
@@ -30,7 +36,7 @@ public sealed partial class CareerGame
         var rows = _conn.Rows<(long Club, long Competition, long Player, long Level, string BirthDate)>("""
             SELECT p.club_id, c.competition_id, p.id, p.level, p.birth_date FROM player p JOIN club c ON c.id = p.club_id
             LEFT JOIN player_growth g ON g.player_id = p.id
-            WHERE c.competition_id IS NOT NULL AND coalesce(g.retired, 0) = 0
+            WHERE c.competition_id IS NOT NULL AND coalesce(g.retired, 0) = 0 AND p.youth = 0
             """);
         if (rows.Count == 0) return;
         // a contract is what a player is really paid; a club of the wider world mostly has none,
@@ -113,7 +119,7 @@ public sealed partial class CareerGame
                 ? had
                 : income.Total + Economy.Round(income.Tv * ClubFinance.PrizeOfTv);
             var bill = wages[club];
-            var balance = balances.TryGetValue(club, out var money) ? money : Economy.Round(w.Value * OpeningBalance);
+            var balance = balances.TryGetValue(club, out var money) ? money : Economy.Round(bill * (double)OpeningWeeksOfWages);
             return new
             {
                 club, balance,
@@ -211,8 +217,19 @@ public sealed partial class CareerGame
     /// <summary>The gate at the home clubs of a day's matches, and what a continental night pays.</summary>
     void PayMatchday(IReadOnlyList<Played> matches, SqliteTransaction tx)
     {
+        // Your own ground has people in it (docs/fans.md): who comes depends on how it is going,
+        // who is visiting and what you are charging, so the gate is counted rather than paid as a
+        // flat nineteenth of a season. Every other club in the world is paid exactly as before —
+        // there is nobody to model a crowd for.
+        var mine = Current is { } c ? MyClub(c) : null;
+        foreach (var m in matches.Where(m => m.Home == mine))
+        {
+            var gate = GateFor(m.FixtureId, m.Home, m.Away, Require().Date, tx);
+            _conn.Execute("UPDATE career_club SET balance = balance + @gate, in_gate = in_gate + @gate WHERE club_id = @home",
+                new { gate, home = m.Home }, tx);
+        }
         _conn.Execute("UPDATE career_club SET balance = balance + gate_match, in_gate = in_gate + gate_match WHERE club_id = @home",
-            matches.Select(m => new { home = m.Home }), tx);
+            matches.Where(m => m.Home != mine).Select(m => new { home = m.Home }), tx);
         // your own European nights are mirrored into the fixture list, so they are paid here;
         // the world's are played out of career_cont_match and paid there (PlayContinentalMatches)
         var ids = matches.Select(m => m.FixtureId).ToList();

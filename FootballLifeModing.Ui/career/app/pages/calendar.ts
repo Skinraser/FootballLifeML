@@ -5,7 +5,6 @@ import { Crest } from '@ui/shared/crest';
 import { day, outcome, score } from '../core/format';
 import { CupDate, Fixture, Message } from '../core/models';
 import { CareerPage } from '../shared/career-page';
-import { PageHead } from '../shared/page-head';
 
 interface KeyDate { label: string; kind: 'window' | 'season' | 'growth' | 'contract' | 'cup' }
 
@@ -27,6 +26,7 @@ interface Cell {
 }
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 
 function iso(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -53,267 +53,227 @@ function keyDates(d: Date): KeyDate[] {
 
 /**
  * The season as a calendar: a month at a time (LT / RT), your matches with their results, the
- * league's other matchdays, the transfer windows, the dates the career acts on its own, and what
- * reached your inbox. A day opens on the right; a match opens on Fixtures.
+ * transfer windows, the dates the career acts on its own, and what reached your inbox. A day opens
+ * on the right; a match opens on Fixtures.
  */
 @Component({
   selector: 'fl-calendar',
-  imports: [MatButtonModule, Crest, PageHead],
+  imports: [MatButtonModule, Crest],
   template: `
     <div class="calendar-screen">
-      <fl-page-head eyebrow="Season" heading="Calendar" tone="info"
-                    [text]="(state.info()?.club ?? '') + ' · season ' + (state.info()?.season ?? '')" />
-
-      <div class="tile-strip">
-        <div style="--rule: var(--loss)"><span>Matches left</span><b>{{ left() }}</b></div>
-        <div style="--rule: var(--info)"><span>Home / away</span><b>{{ homeLeft() }} / {{ awayLeft() }}</b><small>still to play</small></div>
-        <div style="--rule: var(--accent)"><span>In the next 7 days</span><b>{{ soon() }}</b></div>
-        <div style="--rule: var(--good)"><span>Played</span><b>{{ played() }}</b></div>
-        <div style="--rule: var(--purple)"><span>Transfer window</span><b>{{ state.info()?.window ?? 'Closed' }}</b></div>
-      </div>
-
-      @if (nextMatch(); as n) {
-        <div class="next-band">
-          <div class="side">
-            <fl-crest kind="clubs" [id]="n.homeId" [name]="n.home" style="--crest-size: 36px" />
-            <div><b>{{ n.home }}</b><small>{{ n.homeId === state.info()?.clubId ? 'your club' : 'opponent' }}</small></div>
-          </div>
-          <div class="mid">
-            <span class="comp">{{ n.competition ?? state.info()?.competition }}@if (n.round) { <span> · matchday {{ n.round }}</span> }</span>
-            <b class="vs">V</b>
-            <span class="when">{{ day(n.date) }}</span>
-            <span class="chip" [class.accent]="untilNext() <= 1">{{ untilNext() <= 0 ? 'today' : untilNext() === 1 ? 'tomorrow' : 'in ' + untilNext() + ' days' }}</span>
-          </div>
-          <div class="side right">
-            <div><b>{{ n.away }}</b><small>{{ n.awayId === state.info()?.clubId ? 'your club' : 'opponent' }}</small></div>
-            <fl-crest kind="clubs" [id]="n.awayId" [name]="n.away" style="--crest-size: 36px" />
-          </div>
-        </div>
-      }
-
-      <div class="calendar">
       <section class="panel month">
         <div class="month-head">
-          <button class="nav" (click)="step(-1)" [disabled]="!canStep(-1)" aria-label="Previous month"><span class="pad-btn wide">LT</span> ‹</button>
-          <div class="title-block">
-            <h2 class="title">{{ monthName() }}</h2>
-            <span class="muted">{{ summary() }}</span>
-          </div>
-          <button class="nav" (click)="step(1)" [disabled]="!canStep(1)" aria-label="Next month">› <span class="pad-btn wide">RT</span></button>
-        </div>
-        <div class="legend">
-          <span><i class="sw win"></i>Win</span><span><i class="sw draw"></i>Draw</span><span><i class="sw loss"></i>Defeat</span>
-          <span><i class="sw next"></i>To play</span><span><i class="sw window"></i>Transfer window</span>
+          <button class="ib" (click)="step(-1)" [disabled]="!canStep(-1)" aria-label="Previous month">‹</button>
+          <h1 class="month-name">{{ monthName() }}</h1>
+          <button class="ib" (click)="step(1)" [disabled]="!canStep(1)" aria-label="Next month">›</button>
           <button class="today-btn" (click)="goToday()">Today</button>
+          <span class="spacer"></span>
+          <span class="muted summary">{{ summary() }}</span>
+          @for (l of legend; track l.k) {
+            <span class="leg"><i [style.background]="l.c"></i>{{ l.k }}</span>
+          }
         </div>
         <div class="weekdays">@for (w of weekdays; track w) { <span>{{ w }}</span> }</div>
         <div class="grid">
           @for (c of cells(); track c.iso) {
-            <button class="cell" [class.out]="!c.inMonth" [class.today]="c.today" [class.past]="c.past" [class.pending]="c.pending" [class.target]="c.target" [class.window]="c.window"
-                    [class.selected]="c.iso === selected()" [class.has-match]="c.matches.length > 0" (click)="selected.set(c.iso)" [attr.aria-label]="c.iso">
-              <span class="num">{{ c.day }}</span>
-              @if (c.messages) { <span class="dot" [title]="c.messages + ' messages'">{{ c.messages }}</span> }
+            <button class="day" [class.out]="!c.inMonth" [class.today]="c.today" [class.past]="c.past" [class.pending]="c.pending"
+                    [class.target]="c.target" [class.window]="c.window" [class.selected]="c.iso === selected()"
+                    (click)="selected.set(c.iso)" [attr.aria-pressed]="c.iso === selected()" [attr.aria-label]="c.iso">
+              <span class="day-top">
+                <span class="num">{{ c.day }}</span>
+                @if (c.today) { <span class="today-chip">TODAY</span> }
+                @else if (c.messages) { <span class="dot">{{ c.messages }}</span> }
+              </span>
               @for (m of c.matches; track m.id) {
-                <span class="match" [class]="'match ' + (outcome(m) || 'next')" [title]="title(m)">
-                  @if (m.kind !== 'league') {
-                    <fl-crest class="badge" [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? ''" />
-                  }
+                <span class="ev" [class]="'ev ' + (outcome(m) || 'next')" [title]="title(m)">
                   <fl-crest class="badge" kind="clubs" [id]="opponentId(m)" [name]="opponent(m)" />
-                  <span class="ha">{{ m.homeId === clubId() ? 'H' : 'A' }}</span>
-                  <span class="opp">{{ opponent(m) }}</span>
-                  <span class="sc">{{ m.homeGoals === null ? '' : yourScore(m) }}</span>
+                  <span class="t">{{ opponent(m) }}</span>
+                  <span class="s">{{ m.homeGoals === null ? (m.homeId === clubId() ? 'H' : 'A') : yourScore(m) }}</span>
                 </span>
               }
-              @if (!c.matches.length && c.league) {
-                <span class="league">{{ c.league }} league matches</span>
-              }
-              @for (k of c.keys; track k.label) { <span class="key" [class]="'key ' + k.kind">{{ k.label }}</span> }
+              @for (k of c.keys; track k.label) { <span class="ev key" [class]="'ev key ' + k.kind">{{ k.label }}</span> }
+              @if (!c.matches.length && !c.keys.length && c.league) { <span class="league">{{ c.league }} matches</span> }
             </button>
           }
         </div>
       </section>
 
-      <section class="panel side">
-        @if (detail(); as d) {
-          <div class="side-date">
-            <span class="dow">{{ d.weekday }}</span>
-            <b>{{ d.label }}</b>
-            @if (d.cell.today) { <span class="chip good">Today</span> }
-            @if (d.cell.window) { <span class="chip warn">Transfer window</span> }
-          </div>
+      <div class="side-col">
+        <section class="panel sel">
+          @if (detail(); as d) {
+            <div class="k gold">{{ d.weekday }}, {{ d.label }}</div>
 
-          @if (canRunTo(d.cell.iso)) {
-            <div class="run-to">
-              <button matButton="filled" [disabled]="state.busy()" (click)="state.simulateTo(d.cell.iso)">
-                {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate to this day' }}
-              </button>
-              <span class="muted small">Your matches on the way are played for you. It stops early for anything that needs you.</span>
-            </div>
-          }
-
-          @for (m of d.cell.matches; track m.id) {
-            <div class="feature" [class]="'feature ' + (outcome(m) || 'next')">
-              <span class="label">
-                <fl-crest [kind]="m.badgeKind ?? 'competitions'" [id]="m.badgeId" [name]="m.competition ?? ''"
-                          style="--crest-size: 18px; margin-right: 6px; vertical-align: -4px" />
-                {{ m.homeGoals === null ? (d.cell.past || d.cell.today ? 'Match day' : 'Coming up') : resultWord(outcome(m)) }} · {{ where(m) }}
-              </span>
-              <div class="teams">
-                <span><fl-crest kind="clubs" [id]="m.homeId" [name]="m.home" style="--crest-size: 26px; margin-right: 8px" />{{ m.home }}</span>
-                <b>{{ score(m) }}</b>
-                <span>{{ m.away }}<fl-crest kind="clubs" [id]="m.awayId" [name]="m.away" style="--crest-size: 26px; margin-left: 8px" /></span>
+            @if (canRunTo(d.cell.iso)) {
+              <div class="run-to">
+                <button matButton="filled" [disabled]="state.busy()" (click)="state.simulateTo(d.cell.iso)">
+                  {{ state.simulatingTo() ? 'Simulating… ' + progress() : state.busy() ? 'Working…' : 'Simulate to this day' }}
+                </button>
+                <span class="muted small">Your matches on the way are played for you. It stops early for anything that needs you.</span>
               </div>
-              @if (m.playedBy) { <span class="muted small">{{ m.playedBy === 'sim' ? 'Simulated' : 'Played in FL26' }}</span> }
-              @if (m.id > 0) {
-                <div class="actions"><button matButton="filled" (click)="openMatch(m)">{{ m.homeGoals === null ? 'Go to the match' : 'Match report' }}</button></div>
-              } @else {
-                <span class="muted small">The rest of the world plays its cups on its own; this one is reported, not managed.</span>
-              }
-            </div>
-          }
+            }
 
-          @for (k of d.cell.keys; track k.label) { <div class="key-line" [class]="'key-line ' + k.kind">{{ k.label }}</div> }
+            @for (m of d.cell.matches; track m.id) {
+              <div class="box event" [style.--rule]="compColour(m)">
+                <span class="rule"></span>
+                <div class="body">
+                  <div class="kind">{{ m.competition ?? 'League' }} · {{ m.homeId === clubId() ? 'home' : 'away' }}</div>
+                  <div class="title">{{ m.home }} {{ m.homeGoals === null ? 'v' : score(m) }} {{ m.away }}</div>
+                  <div class="sub">{{ where(m) }}@if (m.playedBy) { <span> · {{ m.playedBy === 'sim' ? 'simulated' : 'played in FL26' }}</span> }</div>
+                  @if (m.id > 0) {
+                    <button matButton (click)="openMatch(m)">{{ m.homeGoals === null ? 'Go to the match' : 'Match report' }}</button>
+                  }
+                </div>
+              </div>
+            }
 
-          @if (d.others.length) {
-            <h3 class="section">Around the league</h3>
-            <table class="plain">
-              @for (f of d.others; track f.id) {
-                <tr><td class="end">{{ f.home }}</td><td class="mid">{{ score(f) }}</td><td>{{ f.away }}</td></tr>
-              }
-            </table>
-          }
+            @for (k of d.cell.keys; track k.label) {
+              <div class="box event" [style.--rule]="keyColour(k.kind)">
+                <span class="rule"></span>
+                <div class="body"><div class="kind">Career · the season turns</div><div class="title">{{ k.label }}</div></div>
+              </div>
+            }
 
-          @if (d.messages.length) {
-            <h3 class="section">Inbox</h3>
             @for (msg of d.messages; track msg.id) {
-              <div class="msg"><span class="kind">{{ msg.kind }}</span><b>{{ msg.subject }}</b><p>{{ msg.body }}</p></div>
+              <div class="box event" [style.--rule]="'var(--purple)'">
+                <span class="rule"></span>
+                <div class="body"><div class="kind">Inbox · {{ msg.kind }}</div><div class="title">{{ msg.subject }}</div><div class="sub">{{ msg.body }}</div></div>
+              </div>
+            }
+
+            @if (d.others.length) {
+              <div class="box others">
+                <div class="kind">Around the league</div>
+                <table class="plain">
+                  @for (f of d.others; track f.id) {
+                    <tr><td class="end">{{ f.home }}</td><td class="mid">{{ score(f) }}</td><td>{{ f.away }}</td></tr>
+                  }
+                </table>
+              </div>
+            }
+
+            @if (!d.cell.matches.length && !d.cell.keys.length && !d.messages.length && !d.others.length) {
+              <div class="box quiet">Nothing scheduled. The squad follows the week's training plan.</div>
             }
           }
+        </section>
 
-          @if (!d.cell.matches.length && !d.others.length && !d.messages.length && !d.cell.keys.length) {
-            <p class="empty-state">A quiet day.</p>
-          }
-        }
-
-        @if (next(); as n) {
-          <div class="countdown">
-            <span class="muted">Next match</span>
-            <b>{{ n.homeId === clubId() ? n.away : n.home }} ({{ n.homeId === clubId() ? 'H' : 'A' }})</b>
-            <span>{{ day(n.date) }} · {{ daysTo(n.date) }}</span>
+        <section class="panel windows">
+          <div class="head-row"><span class="k">Transfer windows</span><span class="note">{{ windowNote() }}</span></div>
+          <div class="bar">
+            @for (b of bands(); track b.left) {
+              <span class="band" [class.open]="b.open" [style.left.%]="b.left" [style.width.%]="b.width">{{ b.name }}</span>
+            }
+            <span class="now" [style.left.%]="nowPct()"></span>
           </div>
-        }
-      </section>
+          <div class="months">@for (m of seasonMonths(); track m.k) { <span [class.on]="m.on">{{ m.k }}</span> }</div>
+        </section>
+
+        <section class="panel coming">
+          <span class="k">Coming up</span>
+          <div class="list">
+            @for (u of upcoming(); track u.id) {
+              <div class="up">
+                <span class="when"><b>{{ u.d }}</b><small>{{ u.m }}</small></span>
+                <fl-crest kind="clubs" [id]="u.crestId" [name]="u.t" style="--crest-size: 20px" />
+                <span class="what"><b>{{ u.t }}</b><small>{{ u.s }}</small></span>
+                <span class="tag" [style.--tag]="u.c">{{ u.tag }}</span>
+              </div>
+            } @empty {
+              <p class="empty-state">Nothing left on the fixture list.</p>
+            }
+          </div>
+        </section>
       </div>
     </div>
   `,
   styles: `
-    /* the screen fills the window and grows past it when the month cannot be squeezed in:
-       then the page is what scrolls, rather than a small window inside the month */
-    .calendar-screen { display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
-    .calendar-screen > *:not(.calendar) { flex: none; }
-    .calendar { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; flex: 1;
-      /* six rows of 64px, the weekdays, the head and the legend: what a month needs to be read */
-      min-height: 520px; }
-
-    .next-band { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; padding: 7px 22px;
-      border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(100deg, #16305a 0%, #1b2450 45%, #4a1c2c 100%); }
-    .next-band .side { display: flex; align-items: center; gap: 13px; min-width: 0; }
-    .next-band .side.right { justify-content: flex-end; }
-    .next-band .side.right > div { text-align: right; }
-    .next-band .side b { display: block; font: italic 700 20px/1 var(--heading); text-transform: uppercase; }
-    .next-band .side small { display: block; margin-top: 2px; font: 600 9px 'Barlow', sans-serif; text-transform: uppercase;
-      letter-spacing: .12em; color: var(--muted); }
-    .next-band .mid { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 240px; text-align: center; }
-    .next-band .comp { font: 600 9px 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); white-space: nowrap; }
-    .next-band .vs { font: italic 700 24px/1 var(--heading); color: var(--accent); }
-    .next-band .when { font-size: 11.5px; white-space: nowrap; }
-    .month { min-height: 0; }
-    .month-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .title-block { flex: 1; text-align: center; }
-    .title-block .title { font-size: 26px; }
-    .title-block .muted { font-size: 13px; }
-    .nav { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
-      background: var(--panel-2); color: var(--text); font: 700 18px var(--heading); cursor: pointer; }
-    .nav:disabled { opacity: .35; cursor: default; }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-    .legend span { display: inline-flex; align-items: center; gap: 5px; }
-    .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    .sw.win { background: var(--win); } .sw.draw { background: var(--draw); } .sw.loss { background: var(--loss); }
-    .sw.next { background: var(--accent); } .sw.window { background: rgba(251, 191, 36, .25); border: 1px solid var(--accent-line); }
-    .today-btn { margin-left: auto; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; font: 600 12px 'Barlow', sans-serif; }
-    .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 6px; }
-    .weekdays span { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); text-align: center; }
-    /* a day with a match needs about 64px: below that its marker is clipped and the month is
-       unreadable, so the rows stop shrinking there and the month scrolls instead */
-    .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr);
-      grid-auto-rows: minmax(64px, 1fr); gap: 6px; }
-    .cell { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-height: 0; overflow: hidden;
-      padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-raised); color: var(--text); text-align: left;
-      font: inherit; cursor: pointer; transition: border-color .12s, background .12s; }
-    .cell:hover { border-color: var(--line-strong); background: var(--hover); }
-    .cell.out { opacity: .35; }
-    /* a day gone by fades, and fades as it happens: during a run each day greys out as it is done */
-    .cell { transition: border-color .12s, background .6s, opacity .9s ease; }
-    .cell.past:not(.selected) { opacity: .5; }
-    .cell.past:not(.selected):hover { opacity: .85; }
-    .cell.out.past { opacity: .2; }
-    .cell.pending { border-style: dashed; border-color: var(--accent-line);
-      background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(255, 255, 255, .025) 8px 16px), var(--bg-raised); }
-    .cell.target { border: 2px solid var(--accent); }
-    .cell.past:not(.has-match) .num { color: var(--faint); }
-    .cell.window { box-shadow: inset 0 3px 0 rgba(251, 191, 36, .45); }
-    .cell.today { border-color: var(--accent); }
-    .cell.today .num { background: var(--accent); color: #1a1204; }
-    .cell.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .num { align-self: flex-start; min-width: 22px; height: 22px; padding: 0 5px; display: grid; place-items: center; border-radius: 6px;
-      font: 700 14px var(--heading); }
-    .dot { position: absolute; top: 7px; right: 7px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; font-size: 10px; font-weight: 700;
-      display: grid; place-items: center; background: var(--panel-2); color: var(--muted); }
-    .match { display: flex; gap: 4px; align-items: center; padding: 3px 5px; border-radius: 7px;
-      font-size: 12px; font-weight: 600; color: #0b0e13; }
-    .match .opp { flex: 1; min-width: 0; }
-    .match .badge { --crest-size: 15px; }
-    .match.W { background: var(--win); } .match.D { background: var(--draw); } .match.L { background: var(--loss); }
-    .match.next { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
-    .match .ha { font: 700 11px var(--heading); opacity: .75; }
-    .match .opp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .match .sc { font: 700 13px var(--heading); }
+    .calendar-screen { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 18px; height: 100%; min-height: 560px; }
+    .month { min-height: 0; display: flex; flex-direction: column; gap: 0; }
+    .month-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; flex-wrap: wrap; }
+    .month-name { font: 700 32px/1 var(--heading); margin: 0; }
+    .ib { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+      font-size: 16px; cursor: pointer; }
+    .ib:disabled { opacity: .35; cursor: default; }
+    .today-btn { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text);
+      cursor: pointer; font: 600 12px var(--body-font); }
+    .spacer { flex: 1; }
+    .summary { font-size: 12px; }
+    .leg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .leg i { width: 8px; height: 8px; border-radius: 2px; }
+    .weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
+    .weekdays span { font: 600 10px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); padding-left: 10px; }
+    .grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(76px, 1fr); gap: 8px; }
+    .day { text-align: left; font: inherit; color: var(--text); cursor: pointer; border-radius: 12px; padding: 8px 10px; min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; gap: 5px; background: rgba(255, 255, 255, .025); border: 1px solid var(--line);
+      transition: border-color .12s, background .12s, opacity .6s ease; }
+    .day:hover { background: var(--hover); border-color: var(--line-strong); }
+    .day.out { opacity: .4; }
+    .day.past:not(.selected) { opacity: .55; }
+    .day.window { box-shadow: inset 0 3px 0 rgba(139, 124, 255, .4); }
+    .day.today { border-color: var(--accent-line); }
+    .day.today .num, .day.selected .num { color: var(--accent); }
+    .day.selected { background: var(--accent-soft); border-color: var(--accent); }
+    .day.pending { border-style: dashed; border-color: var(--accent-line); }
+    .day.target { border: 2px solid var(--accent); }
+    .day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .num { font: 700 16px var(--heading); font-variant-numeric: tabular-nums; color: var(--muted); }
+    .today-chip { font: 700 9px var(--body-font); letter-spacing: .1em; padding: 2px 6px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); }
+    .dot { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center;
+      font: 700 10px var(--body-font); background: var(--panel-2); color: var(--muted); }
+    .ev { display: flex; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border-radius: 7px; box-sizing: border-box;
+      font: 600 11px var(--body-font); background: rgba(90, 169, 255, .14); color: #8CC4FF; }
+    .ev .badge { --crest-size: 12px; flex: none; }
+    .ev .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev .s { margin-left: auto; font: 700 12px var(--heading); font-variant-numeric: tabular-nums; }
+    .ev.W { background: rgba(61, 217, 193, .13); color: #6FE6D3; }
+    .ev.D { background: rgba(255, 255, 255, .07); color: var(--text); }
+    .ev.L { background: rgba(255, 107, 122, .13); color: #FF8C97; }
+    .ev.key { background: rgba(139, 124, 255, .14); color: #B3A8FF; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev.key.window { background: var(--accent-soft); color: var(--accent); }
+    .ev.key.contract { background: var(--danger-soft); color: var(--danger); }
+    .ev.key.cup { background: rgba(245, 184, 61, .14); color: #F5B83D; }
     .league { font-size: 11px; color: var(--faint); }
-    .key { font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .key.window { color: var(--accent); background: var(--accent-soft); }
-    .key.season { color: var(--info); background: rgba(96, 165, 250, .14); }
-    .key.growth { color: var(--win); background: rgba(52, 211, 153, .12); }
-    .key.contract { color: var(--danger); background: var(--danger-soft); }
-    .key.cup { color: var(--info); background: rgba(96, 165, 250, .14); }
 
-    .side { overflow: auto; gap: 12px; }
-    .side-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-    .side-date .dow { width: 100%; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
-    .side-date b { font: 700 24px var(--heading); text-transform: uppercase; margin-right: 6px; }
-    .feature { padding: 14px; border-radius: 12px; background: var(--panel-2); border-left: 4px solid var(--accent); }
-    .feature.W { border-left-color: var(--win); } .feature.D { border-left-color: var(--draw); } .feature.L { border-left-color: var(--loss); }
-    .feature .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-    .teams { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin: 10px 0 4px; font: 700 16px var(--heading); text-transform: uppercase; }
-    .teams span:last-child { text-align: right; }
-    .teams b { font-size: 28px; color: var(--accent); }
-    .small { font-size: 12px; }
+    .side-col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
+    .sel { gap: 12px; overflow-y: auto; flex: 1 1 auto; min-height: 120px; }
+    .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .k.gold { color: var(--accent); }
+    .box { padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+    .box.event { display: grid; grid-template-columns: 4px 1fr; gap: 12px; padding: 14px; }
+    .box.event .rule { border-radius: 2px; background: var(--rule, var(--accent)); }
+    .box .kind { font-size: 11px; color: var(--muted); }
+    .box .title { font: 600 16px var(--body-font); margin-top: 4px; }
+    .box .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .box.event button { margin-top: 8px; }
+    .box.quiet { font-size: 13px; color: var(--muted); }
+    .others table { width: 100%; margin-top: 6px; }
+    .end { text-align: right; } .mid { text-align: center; font-weight: 700; width: 52px; }
     .run-to { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px;
       background: var(--accent-soft); border: 1px solid var(--accent-line); }
-    .key-line { padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; }
-    .key-line.window { color: var(--accent); background: var(--accent-soft); }
-    .key-line.season { color: var(--info); background: rgba(96, 165, 250, .12); }
-    .key-line.growth { color: var(--win); background: rgba(52, 211, 153, .1); }
-    .key-line.contract { color: var(--danger); background: var(--danger-soft); }
-    .key-line.cup { color: var(--info); background: rgba(96, 165, 250, .12); }
-    .section { font: 700 14px var(--heading); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 6px 0 0; }
-    .end { text-align: right; } .mid { text-align: center; font-weight: 700; width: 52px; }
-    .msg { padding: 8px 0; border-top: 1px solid var(--line); }
-    .msg .kind { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-right: 6px; }
-    .msg p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .countdown { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-soft), transparent); border: 1px solid var(--accent-line); }
-    .countdown b { font: 700 18px var(--heading); text-transform: uppercase; }
+    .small { font-size: 12px; }
+
+    .windows { gap: 10px; flex: none; }
+    .head-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .note { font-size: 12px; color: #B3A8FF; }
+    .bar { position: relative; height: 34px; border-radius: 9px; background: rgba(255, 255, 255, .04); overflow: hidden; }
+    .band { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+      font: 600 11px var(--body-font); color: var(--muted); background: rgba(255, 255, 255, .08); }
+    .band.open { background: linear-gradient(180deg, #A79BFF, #7B6BF0); color: #120E2E; font-weight: 700; }
+    .now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-size: 10px; color: var(--faint); }
+    .months .on { color: var(--accent); font-weight: 700; }
+
+    .coming { gap: 6px; flex: 0 1 220px; min-height: 120px; }
+    .coming .list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .up { display: grid; grid-template-columns: 46px 22px minmax(0, 1fr) auto; gap: 12px; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .025); }
+    .up .when { text-align: center; }
+    .up .when b { display: block; font: 700 20px/1 var(--heading); font-variant-numeric: tabular-nums; }
+    .up .when small { font-size: 10px; color: var(--muted); }
+    .up .what { min-width: 0; }
+    .up .what b { display: block; font: 600 13px var(--body-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .up .what small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .up .tag { font: 600 11px var(--body-font); padding: 3px 8px; border-radius: 6px; color: var(--tag); background: color-mix(in srgb, var(--tag) 16%, transparent); }
   `,
 })
 export class CalendarPage extends CareerPage {
@@ -322,6 +282,10 @@ export class CalendarPage extends CareerPage {
   protected readonly weekdays = WEEKDAYS;
   protected readonly day = day;
   protected readonly score = score;
+  protected readonly legend = [
+    { k: 'League', c: '#5AA9FF' }, { k: 'Cup / Europe', c: '#F5B83D' },
+    { k: 'The season turns', c: '#8B7CFF' }, { k: 'Won / lost', c: '#3DD9C1' },
+  ];
 
   protected readonly mine = signal<Fixture[]>([]);
   protected readonly all = signal<Fixture[]>([]);
@@ -334,24 +298,7 @@ export class CalendarPage extends CareerPage {
   protected readonly clubId = computed(() => this.state.info()?.clubId ?? null);
   private readonly today = computed(() => this.state.info()?.date ?? '');
 
-  /** What the strip above the month counts: the rest of your season, and the match next up. */
   private readonly toPlay = computed(() => this.mine().filter(f => f.homeGoals === null));
-  protected readonly left = computed(() => this.toPlay().length);
-  protected readonly played = computed(() => this.mine().length - this.toPlay().length);
-  protected readonly homeLeft = computed(() => this.toPlay().filter(f => f.homeId === this.clubId()).length);
-  protected readonly awayLeft = computed(() => this.toPlay().length - this.homeLeft());
-  protected readonly nextMatch = computed(() => [...this.toPlay()].sort((a, b) => a.date.localeCompare(b.date))[0] ?? null);
-  protected readonly soon = computed(() => {
-    const from = this.today();
-    if (!from) return 0;
-    const to = new Date(Date.parse(from + 'T12:00:00') + 7 * 86_400_000).toISOString().slice(0, 10);
-    return this.toPlay().filter(f => f.date >= from && f.date <= to).length;
-  });
-  protected readonly untilNext = computed(() => {
-    const from = this.today(), to = this.nextMatch()?.date;
-    if (!from || !to) return 0;
-    return Math.round((Date.parse(to + 'T12:00:00') - Date.parse(from + 'T12:00:00')) / 86_400_000);
-  });
 
   /** The season's months: July to June. */
   private readonly season = computed(() => {
@@ -361,6 +308,67 @@ export class CalendarPage extends CareerPage {
   });
 
   protected readonly monthName = computed(() => this.month().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+
+  /** Where a day falls along the season's bar, 0 at 1 July and 100 at 30 June. */
+  private pct(ms: number) {
+    const { first } = this.season();
+    const start = first.getTime(), end = new Date(first.getFullYear() + 1, 5, 30).getTime();
+    return Math.max(0, Math.min(100, ((ms - start) / (end - start)) * 100));
+  }
+
+  /** The windows the engine keeps, drawn across the season: summer to 1 September, January, summer again. */
+  protected readonly bands = computed(() => {
+    const y = this.season().first.getFullYear();
+    const t = this.today() ? Date.parse(this.today() + 'T12:00:00') : 0;
+    return [
+      { name: 'Summer', from: new Date(y, 6, 1), to: new Date(y, 8, 1) },
+      { name: 'Winter', from: new Date(y + 1, 0, 1), to: new Date(y + 1, 1, 1) },
+      { name: 'Summer', from: new Date(y + 1, 5, 1), to: new Date(y + 1, 5, 30) },
+    ].map(b => ({
+      name: b.name, left: this.pct(b.from.getTime()), width: this.pct(b.to.getTime()) - this.pct(b.from.getTime()),
+      open: t >= b.from.getTime() && t <= b.to.getTime(),
+    }));
+  });
+
+  protected readonly nowPct = computed(() => this.today() ? this.pct(Date.parse(this.today() + 'T12:00:00')) : 0);
+
+  /** Open, and for how much longer; or shut, and how long until the next one opens. */
+  protected readonly windowNote = computed(() => {
+    const t = this.today();
+    if (!t) return '';
+    const now = Date.parse(t + 'T12:00:00');
+    const open = this.bands().find(b => b.open);
+    const days = (ms: number) => Math.max(0, Math.round((ms - now) / 86_400_000));
+    const y = this.season().first.getFullYear();
+    if (open) {
+      const ends = open.name === 'Winter' ? new Date(y + 1, 1, 1) : now < new Date(y, 8, 1).getTime() ? new Date(y, 8, 1) : new Date(y + 1, 8, 1);
+      return `closes in ${days(ends.getTime())} days`;
+    }
+    const next = [new Date(y + 1, 0, 1), new Date(y + 1, 5, 1)].find(d => d.getTime() > now);
+    return next ? `opens in ${days(next.getTime())} days` : 'closed';
+  });
+
+  protected readonly seasonMonths = computed(() => {
+    const shown = this.month().toLocaleDateString('en-GB', { month: 'short' });
+    return MONTHS.map(k => ({ k, on: k === shown }));
+  });
+
+  /** What is still to come: the next matches, and the next date the career turns on its own. */
+  protected readonly upcoming = computed(() => {
+    const t = this.today();
+    const next = [...this.toPlay()].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 8);
+    return next.map(f => {
+      const d = new Date(f.date + 'T12:00:00');
+      const cup = f.kind !== 'league';
+      return {
+        id: f.id, d: d.getDate(), m: d.toLocaleDateString('en-GB', { month: 'short' }).toUpperCase(),
+        crestId: this.opponentId(f),
+        t: `${this.opponent(f)} (${f.homeId === this.clubId() ? 'H' : 'A'})`,
+        s: this.where(f), tag: t ? this.daysTo(f.date) : '',
+        c: cup ? '#F5B83D' : '#5AA9FF',
+      };
+    });
+  });
 
   protected readonly cells = computed<Cell[]>(() => {
     const first = this.month();
@@ -378,7 +386,6 @@ export class CalendarPage extends CareerPage {
       pencilled.set(c.date, [...(pencilled.get(c.date) ?? []), { label: `${c.competition} · ${c.round}`, kind: 'cup' }]);
     const today = this.today();
     const heading = this.state.simulatingTo();
-    // whole weeks, as many as the month needs
     const weeks = Math.ceil(((first.getDay() + 6) % 7 + new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate()) / 7);
     return Array.from({ length: weeks * 7 }, (_, i) => {
       const d = new Date(start);
@@ -411,18 +418,15 @@ export class CalendarPage extends CareerPage {
     return {
       cell,
       weekday: d.toLocaleDateString('en-GB', { weekday: 'long' }),
-      label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+      label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }),
       others: this.all().filter(f => f.date === cell.iso && !f.yours),
       messages: this.messages().filter(m => m.date === cell.iso),
     };
   });
 
-  protected readonly next = computed(() => this.mine().find(f => f.homeGoals === null) ?? null);
-
   /**
    * Whether the career can be run on to a day: any day still to come. A season ending is no
-   * longer a wall — the run begins the next one and carries on — so the only day it cannot be
-   * run to is one it has already reached.
+   * longer a wall — the run begins the next one and carries on.
    */
   protected canRunTo(iso: string) {
     const info = this.state.info();
@@ -481,9 +485,7 @@ export class CalendarPage extends CareerPage {
   protected step(n: number) {
     if (!this.canStep(n)) return;
     const m = this.month();
-    const target = new Date(m.getFullYear(), m.getMonth() + n, 1);
-    this.month.set(target);
-    // keep a day of the new month chosen: its first match, or the 1st
+    this.month.set(new Date(m.getFullYear(), m.getMonth() + n, 1));
     const first = this.cells().find(c => c.inMonth && c.matches.length) ?? this.cells().find(c => c.inMonth);
     if (first) this.selected.set(first.iso);
   }
@@ -507,6 +509,15 @@ export class CalendarPage extends CareerPage {
     return outcome(f, this.clubId());
   }
 
+  /** The colour the competition is drawn in: the league blue, a cup or a European night in gold. */
+  protected compColour(f: Fixture) {
+    return f.kind === 'league' ? '#5AA9FF' : '#F5B83D';
+  }
+
+  protected keyColour(kind: string) {
+    return kind === 'window' ? 'var(--accent)' : kind === 'contract' ? 'var(--danger)' : kind === 'cup' ? '#F5B83D' : 'var(--purple)';
+  }
+
   /** Which round of which competition, for the day's panel. */
   protected where(f: Fixture) {
     if (f.kind === 'league') return `${f.competition ?? 'League'} · round ${f.round}`;
@@ -522,18 +533,16 @@ export class CalendarPage extends CareerPage {
     return `${home ? f.homeGoals : f.awayGoals}–${home ? f.awayGoals : f.homeGoals}`;
   }
 
-  protected resultWord(r: string) {
-    return r === 'W' ? 'Win' : r === 'D' ? 'Draw' : r === 'L' ? 'Defeat' : 'Result';
-  }
-
   protected daysTo(date: string) {
     const t = this.today();
     if (!t) return '';
     const n = Math.round((new Date(date + 'T12:00:00').getTime() - new Date(t + 'T12:00:00').getTime()) / 86_400_000);
-    return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
+    return n === 0 ? 'today' : n === 1 ? '1 day' : `${n} days`;
   }
 
+  /** A match already played opens its report; one still to come opens on Fixtures. */
   protected openMatch(f: Fixture) {
-    this.router.navigate(['/fixtures'], { queryParams: { fixture: f.id } });
+    const where = f.homeGoals === null ? '/matchday' : '/match/report';
+    this.router.navigate([where], { queryParams: { fixture: f.id } });
   }
 }

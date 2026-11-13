@@ -34,8 +34,19 @@ public sealed record EventView(int Minute, string Kind, long ClubId, string Play
 public sealed record MatchStatsView(double HomePossession, int HomeShots, int AwayShots, int HomeOnTarget, int AwayOnTarget,
                                     int HomeCorners, int AwayCorners, int HomeFouls, int AwayFouls, double HomeXg, double AwayXg);
 
+/// <summary>
+/// The man in the other dugout: how he has his side play (CareerGame.Managers). Your own club has
+/// no style of its own — the side is set up the way you set it up — so yours comes back null.
+/// </summary>
+/// <param name="Style">"Counter-attack".</param>
+/// <param name="How">The sentence that says what that means.</param>
+/// <param name="Formation">The shape he sets up in.</param>
+/// <param name="Plan">His instructions, said the way the tactics screen says them.</param>
+public sealed record DugoutView(string Style, string How, string Formation, string Plan);
+
 public sealed record MatchView(FixtureView Fixture, IReadOnlyList<GoalView> Goals, double? HomeStrength, double? AwayStrength,
-                               IReadOnlyList<PlayerLineView> Players, IReadOnlyList<EventView> Events, MatchStatsView? Stats = null);
+                               IReadOnlyList<PlayerLineView> Players, IReadOnlyList<EventView> Events, MatchStatsView? Stats = null,
+                               DugoutView? HomeManager = null, DugoutView? AwayManager = null);
 
 /// <summary>The manager's instructions, each one an index into its list of choices.</summary>
 public sealed record InstructionsView(int Mentality, int Pressing, int Line, int Tempo, int Width, int Passing, bool Counter)
@@ -46,6 +57,11 @@ public sealed record InstructionsView(int Mentality, int Pressing, int Line, int
     public static readonly IReadOnlyList<string> Tempos = ["Slow", "Normal", "Fast"];
     public static readonly IReadOnlyList<string> Widths = ["Narrow", "Normal", "Wide"];
     public static readonly IReadOnlyList<string> Passings = ["Short passing", "Mixed passing", "Direct passing"];
+
+    /// <summary>The instructions in one line, the way a screen says them: "Defensive · Low press · …".</summary>
+    public string Describe() => string.Join(" · ",
+        new[] { Mentalities[Mentality], Pressings[Pressing], Lines[Line], $"{Tempos[Tempo]} tempo", Widths[Width], Passings[Passing] }
+            .Concat(Counter ? ["Counter-attacks"] : Array.Empty<string>()));
 }
 
 /// <summary>A player on the pitch or on the bench while the match is going on.</summary>
@@ -125,7 +141,17 @@ public sealed record PlayerCard(long Id, string Name, string Position, int Age, 
                                 IReadOnlyList<LabelValue> Positions, IReadOnlyList<string> Skills, int Goals, int Assists,
                                 bool Yours, bool Shortlisted, long? Asking, ContractView? Contract, TermsView? Terms,
                                 string? Potential, int LevelChange, bool Retired, int Apps = 0, int Minutes = 0, double? Rating = null,
-                                int Fitness = 100, double Form = 6.5, string? Unavailable = null);
+                                int Fitness = 100, double Form = 6.5, string? Unavailable = null,
+                                /// <summary>How his level reads: a number for a man you know, a range for one you do not.</summary>
+                                string LevelRead = "",
+                                /// <summary>
+                                /// Your best single guess at his level, which is what a screen draws when it
+                                /// has room for one number. <see cref="Level"/> beside it is the TRUTH, which
+                                /// the engine needs and nothing on screen should ever show.
+                                /// </summary>
+                                int Reckon = 0, 
+                                /// <summary>0–100, how well you know him (docs/scouting.md).</summary>
+                                int Known = 100, string Word = "known");
 
 public sealed record SlotView(int Index, string Position, int X, int Y, SquadRow? Player, int? LevelThere);
 
@@ -135,13 +161,20 @@ public sealed record TacticsView(string Formation, IReadOnlyList<string> Formati
                                  IReadOnlyList<SquadRow> Bench, int StrengthRank, int Clubs, InstructionsView Instructions,
                                  IReadOnlyList<LabelValue> Shape);
 
+/// <param name="Level">What you RECKON he is, not what he is: your guess narrows as he is watched.</param>
+/// <param name="LevelRead">How that reads — "68" for a man you know, "61–75" for one you do not.</param>
+/// <param name="Known">0–100, how well you know him (docs/scouting.md).</param>
+/// <param name="Value">What he would be worth if your guess were right.</param>
 public sealed record TransferTarget(long Id, string Name, string Position, int Age, int Level, long? ClubId, string? Club, string? Nation,
-                                    long Value, bool Shortlisted);
+                                    long Value, bool Shortlisted, string LevelRead = "", int Known = 100, string Word = "known");
 
 public sealed record TransferRecordView(long Id, string Date, long PlayerId, string Player, string? From, string? To, long Fee);
 
 /// <param name="Answer">accepted, countered, rejected, or terms (the club agreed, the player wants more).</param>
-public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null);
+/// <param name="Answer">accepted, countered, terms, refused or broken.</param>
+/// <param name="Asking">What the other side wants now, which moves as you argue (docs/negotiation.md).</param>
+/// <param name="Talk">The negotiation as it stands, when there is one on the table.</param>
+public sealed record OfferResult(string Answer, long Asking, string Message, TermsView? Terms = null, NegotiationView? Talk = null);
 
 /// <param name="Stadium">What the ground holds.</param>
 /// <param name="GateMatch">What a home match brings in.</param>
@@ -159,24 +192,64 @@ public sealed record LoansView(IReadOnlyList<LoanView> Out, IReadOnlyList<LoanVi
 
 /// <param name="Quality">What his staff are worth at the job on their own.</param>
 /// <param name="Effective">What they are worth with the assistant's help.</param>
-public sealed record StaffRoleView(string Role, string Title, string What, int Quality, int Effective, int Have, int Room);
+/// <param name="Wages">What the men doing this job cost the club a week.</param>
+/// <param name="Standard">What a club of this standing would normally have at the job: the number
+/// the rest of the world is given, so you can see whether your backroom is better than your
+/// position says it should be, or worse.</param>
+/// <param name="Best">The best man out of work at this job, 0 when nobody is.</param>
+public sealed record StaffRoleView(string Role, string Title, string What, int Quality, int Effective, int Have, int Room,
+                                   long Wages, int Standard, int Best);
 
 public sealed record StaffMember(long Id, string Role, string Name, string Title, int Quality, long Wage, int Age,
                                  string? ContractEnds, bool Yours);
 
+/// <summary>
+/// What employing these people actually does to the squad, in the numbers the player would
+/// otherwise have to take on trust (docs/training-and-staff.md). Everything is shown against a
+/// club with nobody at all, which is the only honest baseline: the point of a staff screen is to
+/// answer "what am I getting for this wage bill?".
+/// </summary>
+/// <param name="Growth">How fast outfield players come on, as a percentage of a club with nobody.</param>
+/// <param name="GrowthKeeper">The same for the keepers.</param>
+/// <param name="GrowthYoung">The same for a player of 21 or under, where the head of youth counts too.</param>
+/// <param name="Recovery">Fitness a player gets back in a day.</param>
+/// <param name="InjuryRisk">The chance in a week that somebody is hurt in training, per player, in tenths of a percent.</param>
+/// <param name="InjuryWeeks">How long an injury keeps him out once the physio has seen him, as a percentage of what the injury itself was worth.</param>
+/// <param name="PotentialSpread">How wide the potential range you are shown is, either side of the truth.</param>
+public sealed record StaffEffectView(int Growth, int GrowthKeeper, int GrowthYoung, double Recovery,
+                                     double InjuryRisk, int InjuryWeeks, int PotentialSpread);
+
+/// <param name="Wages">What the backroom costs a week.</param>
+/// <param name="WageBill">The club's whole weekly wage bill, players and staff.</param>
+/// <param name="WageBudget">What the board allows it to be.</param>
+/// <param name="Effect">What this staff do to the squad, against a club with nobody.</param>
 public sealed record StaffScreen(IReadOnlyList<StaffRoleView> Roles, IReadOnlyList<StaffMember> Mine,
-                                 IReadOnlyList<StaffMember> Market);
+                                 IReadOnlyList<StaffMember> Market, long Wages, long WageBill, long WageBudget,
+                                 StaffEffectView Effect);
+
+/// <summary>
+/// A boy in the academy (docs/youth-and-potential.md): what he is now, what your staff think he
+/// could become, and what his first professional contract would cost a week.
+/// </summary>
+/// <param name="Ready">He is already better than the worst of the eighteen who would play.</param>
+public sealed record AcademyPlayer(long Id, string Name, string Position, string Line, int Age, int Level,
+                                   string Potential, long Wage, bool Ready);
+
+/// <param name="Senior">How many are in the senior squad, which is what promoting adds to.</param>
+/// <param name="Years">How long a first professional contract runs.</param>
+public sealed record AcademyScreen(IReadOnlyList<AcademyPlayer> Players, int Senior, long WageBill, long WageBudget, int Years);
 
 public sealed record TrainingPlayer(long Id, string Name, string Position, int Age, int Level, string? Potential, string Focus);
 
 /// <param name="Recovery">Fitness your players get back in a day.</param>
-/// <param name="InjuryRisk">The chance, in a week, that one of them is hurt in training, as a percentage.</param>
+/// <param name="InjuryRisk">The chance, in a week, that somebody in the squad is hurt in training, as a percentage.</param>
 public sealed record TrainingView(string Emphasis, string Intensity, IReadOnlyList<string> Emphases,
                                   IReadOnlyList<string> Intensities, IReadOnlyList<string> Focuses,
                                   IReadOnlyList<TrainingPlayer> Squad, int Coaching, int Goalkeeping, int Fitness,
                                   int Physio, int Youth, int Assistant, double Recovery, double InjuryRisk);
 
-public sealed record LoanResult(bool Done, string Text);
+/// <param name="Talk">The negotiation as it stands, when one is on the table (docs/negotiation.md).</param>
+public sealed record LoanResult(bool Done, string Text, NegotiationView? Talk = null);
 
 public sealed record IncomeView(long Gate, long Tv, long Commercial, long Total);
 
@@ -212,8 +285,17 @@ public sealed record JobOfferView(long Id, long ClubId, string Club, string? Com
                                   string By, int Reputation, string? Note, string Job = "club");
 
 /// <param name="Why">How the spell ended: resigned, sacked, left for another club; empty while it goes on.</param>
-public sealed record SpellView(string Club, string Started, string? Ended, string Why, (int Played, int Won, int Drawn, int Lost) Record,
+public sealed record SpellView(string Club, string Started, string? Ended, string Why, SpellRecord Record,
                                string Kind = "club");
+
+/// <summary>
+/// A spell's matches. A record and not a tuple: the API's JSON leaves a tuple's fields out, and
+/// the manager screen showed every spell as played nothing.
+/// </summary>
+public sealed record SpellRecord(int Played, int Won, int Drawn, int Lost)
+{
+    public static implicit operator SpellRecord((int Played, int Won, int Drawn, int Lost) t) => new(t.Played, t.Won, t.Drawn, t.Lost);
+}
 
 /// <param name="UnemployedSince">The day you left your last job, while you are between jobs.</param>
 /// <param name="Country">The country you manage as well, if you manage one.</param>
@@ -258,8 +340,13 @@ public sealed record HomeView(CareerInfo Career, FixtureView? Next, MatchView? L
 /// </param>
 /// <param name="More">It stopped only because it was asked for one day at a time (ContinueStep), and the
 /// same Continue goes on from here: the screen shows the day and asks for the next.</param>
+/// <param name="Fixture">
+/// The match it stopped for, when it stopped for one: the screen opens that match day rather than
+/// the fixture list, which is where you would have had to go and find it yourself.
+/// </param>
 public sealed record ContinueResult(string Date, string Stopped, int Simulated, string Text,
-                                    IReadOnlyList<MessageView>? Alerts = null, bool More = false);
+                                    IReadOnlyList<MessageView>? Alerts = null, bool More = false,
+                                    long? Fixture = null);
 
 public sealed record NationChoice(long Id, string Name, string? Code, int Leagues, long Clubs);
 

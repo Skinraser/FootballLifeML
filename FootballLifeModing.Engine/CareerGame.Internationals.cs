@@ -191,7 +191,7 @@ public sealed partial class CareerGame
         EnsureNationalTeamsOnce();
         SeedRatings();
         if (FriendlyDays(window).Contains(day)) ArrangeFriendliesOn(window, day);
-        TellTheManagerAboutCallUps(window.Id, day);
+        TellTheManagerAboutCallUps(window.Id, WindowLabel(window.Id), day);
 
         var c = Require();
         // a match of the country you manage is yours to play, the way your club's are: the world
