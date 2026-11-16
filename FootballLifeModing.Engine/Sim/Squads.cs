@@ -13,26 +13,42 @@ public sealed record SquadPlayer(long Id, string Name, long ClubId, int Position
                                  /// <summary>Why he cannot play, when he cannot: the injury and when he is back, or the ban.</summary>
                                  string? Out = null)
 {
-    /// <summary>Tired players play below their level: from a fitness under 90.</summary>
-    public double Fatigue => Math.Max(0, 90 - Fitness) * 0.15;
-
-    /// <summary>Good form lifts him a little, bad form drags him down, by up to 2.</summary>
-    public double FormBonus => Math.Clamp((Form - 6.5) * 1.5, -2, 2);
+    /// <summary>
+    /// Tired players play below their level: from a fitness under 90, a level for every 25 points
+    /// of it. It is small on purpose — a level is worth a lot in a duel (MatchEngine.Skill), and a
+    /// side that plays twice a week should feel it without being beaten by it.
+    /// </summary>
+    public double Fatigue => Math.Max(0, 90 - Fitness) * 0.04;
 
     /// <summary>
-    /// A happy player plays a little above himself and a furious one below, by up to 2 — the same
-    /// weight as form, because what a man feels about being here is worth about what his last
-    /// five games are worth. It is nothing at all at <see cref="Sim.Morale.Settled"/>, which is
+    /// Good form lifts him a little, bad form drags him down, by up to half a level. It was two
+    /// while a level was worth a quarter of what it is in a duel now (MatchEngine.Skill); half a
+    /// level keeps it the nudge it was meant to be.
+    /// </summary>
+    public double FormBonus => Math.Clamp((Form - 6.5) * 0.4, -0.5, 0.5);
+
+    /// <summary>
+    /// A happy player plays a little above himself and a furious one below, by up to half a level —
+    /// the same weight as form, because what a man feels about being here is worth about what his
+    /// last five games are worth. It is nothing at all at <see cref="Sim.Morale.Settled"/>, which is
     /// where every player of the world sits until somebody starts looking at him.
     /// </summary>
-    public double MoraleBonus => Math.Clamp((Morale - Sim.Morale.Settled) / 17.5, -2, 2);
+    public double MoraleBonus => Math.Clamp((Morale - Sim.Morale.Settled) / 70, -0.5, 0.5);
 
-    /// <summary>How much worse than his level he plays in a slot: none in his own position, a lot in goal.</summary>
+    /// <summary>
+    /// How much worse than his level he plays in a slot: none in his own position or one he plays as
+    /// well, a level in one he can play, four in one he cannot, and a great deal in goal. It used to
+    /// be 1, 5 and 14, set while a level was worth a quarter of what it is in a duel now
+    /// (MatchEngine.Skill): City's wingers in wide midfield and their central midfielders in the
+    /// holding role cost them more than two levels across the side. His abilities are what he plays
+    /// with, so a centre-back up front already shoots like a centre-back; this is only the
+    /// unfamiliarity on top.
+    /// </summary>
     public int Penalty(int slot)
     {
         if (slot == Position) return 0;
         if (slot == Positions.GK || Position == Positions.GK) return 30;
-        return PositionRatings[slot] switch { 2 => 1, 1 => 5, _ => 14 };
+        return PositionRatings[slot] switch { 2 => 0, 1 => 1, _ => 4 };
     }
 
     /// <summary>How well he plays in a slot today: his level, out of position, tired, in form or not.</summary>

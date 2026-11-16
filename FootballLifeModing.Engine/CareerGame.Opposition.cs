@@ -91,7 +91,7 @@ public sealed partial class CareerGame
             style.Name, style.How, depth.ToString().ToLowerInvariant(), Sim.Opposition.Says(depth),
             standing?.Position, standing?.Form ?? "", standing?.Played ?? 0, standing?.Won ?? 0,
             standing?.Drawn ?? 0, standing?.Lost ?? 0, standing?.GoalsFor ?? 0, standing?.GoalsAgainst ?? 0,
-            depth == Depth.Thin ? null : style.Formation,
+            depth == Depth.Thin ? null : ShapeOf(them),
             depth == Depth.Full ? Sim.Opposition.Read(style.Plan) : null,
             numbers, danger, xi, verdict,
             depth == Depth.Full ? GoalsFrom(them, c.SeasonYear) : [],

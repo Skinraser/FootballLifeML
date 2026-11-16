@@ -242,7 +242,13 @@ public sealed partial class CareerGame
         var rng = Seeded.Rng(Require().Seed, 41, HashOf(cup.Id) * 100 + index);
         var ordered = pool.OrderByDescending(p => strengths.GetValueOrDefault(p, DefaultStrength)).ToList();
         var resting = ordered.Take(byes).ToList();
-        var playing = ordered.Skip(byes).OrderBy(_ => rng.Next()).ToList();
+        // once the cup is a full bracket — nobody resting, and everyone left a winner of the round
+        // before — the board the last round drew is kept: the winner of its first tie meets the
+        // winner of its second. Drawn afresh, a club on the left of the quarters turns up on the
+        // right of the semis, and the board stops meaning anything. The thin early rounds, where
+        // clubs enter late and others sit out, are drawn as they were.
+        var playing = (byes == 0 ? BracketOrder(season, cup.Id, pool) : null)
+                      ?? ordered.Skip(byes).OrderBy(_ => rng.Next()).ToList();
 
         var squads = SquadsOf(playing, day);
         var slot = 0;
@@ -309,6 +315,24 @@ public sealed partial class CareerGame
             INSERT INTO fixture (season, competition_id, round, date, home_club_id, away_club_id, cup, cup_round, cup_tie_id, leg)
             VALUES (@season, NULL, @round, @date, @home, @away, @cup, @cupRound, @tie, @leg)
             """, new { season, round = index + 1, date = Iso(day), home, away, cup = cup.Id, cupRound = round.Id, tie, leg });
+
+    /// <summary>
+    /// The clubs in the order the board left them: the winners of the last round that was played,
+    /// by slot. Null unless this round is exactly those winners, which is what makes it a bracket.
+    /// </summary>
+    List<long>? BracketOrder(int season, string cup, List<long> pool)
+    {
+        var last = _conn.ExecuteScalar<long?>("""
+            SELECT max(round_no) FROM career_cup_tie WHERE season = @season AND cup = @cup
+            """, new { season, cup });
+        if (last is not { } round) return null;
+        var winners = _conn.Rows<long?>("""
+            SELECT winner_club_id FROM career_cup_tie
+            WHERE season = @season AND cup = @cup AND round_no = @round ORDER BY slot
+            """, new { season, cup, round })
+            .Where(w => w != null).Select(w => w!.Value).ToList();
+        return winners.Count == pool.Count && pool.All(winners.Contains) ? winners : null;
+    }
 
     long Record(int season, string cup, CupRound round, int index, int slot, DateOnly day, long home, long? away,
                 int? homeGoals, int? awayGoals, long? winner, string? decided, DateOnly? secondDate = null,
@@ -452,7 +476,9 @@ public sealed partial class CareerGame
         }).ToList();
         var won = ties.Where(t => t.RoundNo == w.Cup.Rounds.Count - 1 && t.WinnerId != null)
             .Select(t => t.WinnerId == t.HomeId ? t.Home : t.Away).FirstOrDefault();
-        return new CupView(cupId, w.Cup.Name, w.Country.Name, rounds, won);
+        // a cup's seasons are its country's, named the way that country names them
+        var seasons = Seasons().Select(y => new SeasonName(y, WorldCalendar.SeasonLabel(w.Country, y))).ToList();
+        return new CupView(cupId, w.Cup.Name, w.Country.Name, rounds, won, season, seasons);
     }
 
     /// <summary>
@@ -576,4 +602,7 @@ public sealed record CupTieView(int Slot, string Date, string? SecondDate, long 
 public sealed record CupRoundView(string Id, string Name, string Date, string? SecondDate, int Legs, int Entering, int Matches,
                                   IReadOnlyList<CupTieView> Ties);
 
-public sealed record CupView(string Id, string Name, string Country, IReadOnlyList<CupRoundView> Rounds, string? Winner);
+/// <param name="Year">The season being read.</param>
+/// <param name="Seasons">Every season the career has, newest first, for looking back.</param>
+public sealed record CupView(string Id, string Name, string Country, IReadOnlyList<CupRoundView> Rounds, string? Winner,
+                             int Year = 0, IReadOnlyList<CareerGame.SeasonName>? Seasons = null);

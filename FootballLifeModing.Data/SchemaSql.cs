@@ -199,6 +199,15 @@ static class SchemaSql
         yield return """
             CREATE TABLE IF NOT EXISTS career_talk (fixture_id INTEGER PRIMARY KEY, tone TEXT NOT NULL, said TEXT NOT NULL)
             """;
+        // the manager each other club has, chosen to suit its squad (docs/managers.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_style (club_id INTEGER PRIMARY KEY REFERENCES club(id) ON DELETE CASCADE, style TEXT NOT NULL)
+            """;
+        // the shape another club's manager changed to when his own was not working (docs/managers.md)
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_shape (club_id INTEGER PRIMARY KEY REFERENCES club(id) ON DELETE CASCADE,
+                                                     formation TEXT NOT NULL, since TEXT NOT NULL)
+            """;
         yield return "CREATE TABLE IF NOT EXISTS shortlist (player_id INTEGER PRIMARY KEY, added TEXT NOT NULL)";
         yield return """
             CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,

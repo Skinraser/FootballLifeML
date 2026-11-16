@@ -23,6 +23,9 @@ public sealed partial class CareerGame
     /// <summary>No club takes the field with fewer than this, so there is a side and a bench of sorts.</summary>
     public const int MinSquad = 16;
 
+    /// <summary>The keepers no club is ever left with fewer than: one to play and one in case.</summary>
+    public const int MinKeepers = 2;
+
     /// <summary>What a squad of <see cref="MinSquad"/> holds, in the order the places are filled.</summary>
     static readonly (int Position, int Wanted)[] YouthShape =
     [
@@ -52,8 +55,8 @@ public sealed partial class CareerGame
             SELECT c.id, c.nation_id, c.competition_id, count(p.id)
             FROM club c LEFT JOIN player p ON p.club_id = c.id AND p.youth = 0
             WHERE c.competition_id IS NOT NULL {(inCompetition == null ? "" : "AND c.competition_id = @inCompetition")}
-            GROUP BY c.id HAVING count(p.id) < @min
-            """, new { min = MinSquad, inCompetition });
+            GROUP BY c.id HAVING count(p.id) < @min OR coalesce(sum(p.registered_position = 0), 0) < @keepers
+            """, new { min = MinSquad, inCompetition, keepers = MinKeepers });
         if (thin.Count == 0) return 0;
 
         var have = Held(thin.Select(t => t.Club).ToList());
@@ -79,10 +82,15 @@ public sealed partial class CareerGame
             around += lifts.GetValueOrDefault(club.Club);
             var rng = Seeded.Rng(seed, 21, club.Club);
             var count = squad.Count;
-            foreach (var position in Wanted(squad, (int)(MinSquad - club.Have)))
+            // and a club left without the keepers to play a season brings one through whatever its
+            // numbers: a centre-back in goal concedes seven a match (CareerGame.WorldMarket)
+            var keepers = squad.Count(p => p.Position == Positions.GK);
+            foreach (var position in Wanted(squad, Math.Max((int)(MinSquad - club.Have), MinKeepers - keepers)))
             {
-                if (count >= MinSquad) break;
+                // a full squad still takes the keepers it lacks, and nothing else
+                if (count >= MinSquad && (position != Positions.GK || keepers >= MinKeepers)) break;
                 if (BringThrough(club.Club, club.Nation, position, around, on, names, templates, rng, tx) == null) continue;
+                if (position == Positions.GK) keepers++;
                 count++;
                 made++;
             }

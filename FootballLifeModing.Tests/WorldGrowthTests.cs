@@ -1,0 +1,131 @@
+using Dapper;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Engine;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>
+/// The world outside your league grows old too, and its clubs buy from each other across borders
+/// (CareerGame.WorldGrowth, CareerGame.WorldMarket).
+/// </summary>
+public class WorldGrowthTests
+{
+    const int Season = 2026;
+
+    static void PlayTo(CareerGame game, long mine, string until)
+    {
+        for (var i = 0; i < 4000; i++)
+        {
+            var step = game.Continue();
+            if (step.Stopped is "season-end" or "season" || string.CompareOrdinal(step.Date, until) >= 0) return;
+            if (step.Stopped == "match" && game.NextToPlay(mine) is { } f) game.Simulate(f);
+        }
+    }
+
+    [Fact]
+    public void Players_abroad_grow_and_age_and_the_oldest_retire()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 3);
+        var league = db.Connection.ExecuteScalar<long>("SELECT competition_id FROM club WHERE id = @club", new { club = clubs[0] });
+        var before = db.Connection.Query<(long Id, long Level, string Birth)>("""
+            SELECT p.id, p.level, p.birth_date FROM player p JOIN club c ON c.id = p.club_id WHERE c.competition_id <> @league
+            """, new { league }).ToList();
+        int Age((long Id, long Level, string Birth) p) => Season - int.Parse(p.Birth[..4]);
+
+        PlayTo(game, clubs[0], $"{Season + 1}-01-05");
+        var after = db.Connection.Query<(long Id, long Level)>("SELECT id, level FROM player").ToDictionary(p => p.Id, p => p.Level);
+        var young = before.Where(p => Age(p) <= 20).Average(p => after[p.Id] - p.Level);
+        var old = before.Where(p => Age(p) >= 33).Average(p => after[p.Id] - p.Level);
+        Assert.True(young > 0, $"the young abroad changed by {young:0.00}");
+        Assert.True(old < 0, $"the old abroad changed by {old:0.00}");
+
+        // and by the summer some of the oldest of them have stopped
+        PlayTo(game, clubs[0], $"{Season + 1}-07-05");
+        var retired = db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player_growth WHERE retired = 1 AND player_id IN @ids",
+            new { ids = before.Where(p => Age(p) >= 34).Select(p => p.Id).ToList() });
+        Assert.True(retired > 0, "nobody abroad retired");
+    }
+
+    [Fact]
+    public void A_club_with_a_long_list_of_reserves_still_buys_and_nobody_is_sold_on_at_once()
+    {
+        // first the window as it is, to find a club abroad that buys in it
+        long buyer;
+        {
+            var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
+            using var _t = tmp;
+            using var _d = db;
+            var game = new CareerGame(db, structures);
+            game.Start("Manager", clubs[0], seed: 11);
+            db.Connection.Execute("UPDATE career_club SET transfer_budget = 500000000, wage_budget = 50000000");
+            PlayTo(game, clubs[0], $"{Season}-09-01");
+            buyer = db.Connection.ExecuteScalar<long>("""
+                SELECT t.to_club_id FROM transfer t JOIN club c ON c.id = t.to_club_id
+                WHERE c.competition_id <> (SELECT competition_id FROM club WHERE id = @mine)
+                GROUP BY t.to_club_id ORDER BY count(*) DESC, t.to_club_id LIMIT 1
+                """, new { mine = clubs[0] });
+            Assert.NotEqual(0, buyer);
+        }
+        // then the same window with that club listed the way the source data lists the big ones:
+        // its first team and forty youth and reserve players well below it
+        {
+            var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
+            using var _t = tmp;
+            using var _d = db;
+            var nation = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @buyer", new { buyer });
+            using (var tx = db.Connection.BeginTransaction())
+            {
+                for (var i = 0; i < 40; i++)
+                {
+                    var values = new Dictionary<string, object?>
+                    {
+                        ["name"] = $"Reserve {i}", ["birth_date"] = "2008-03-01", ["nation_id"] = nation, ["club_id"] = buyer,
+                        ["registered_position"] = (long)(i % 12 + 1), ["height"] = 180L, ["weight"] = 75L,
+                    };
+                    foreach (var a in Schemas.Abilities) values[Schemas.ColumnOf(a)] = 45L;
+                    db.Insert(Schemas.Player, values, tx);
+                }
+                tx.Commit();
+            }
+            var game = new CareerGame(db, structures);
+            game.Start("Manager", clubs[0], seed: 11);
+            db.Connection.Execute("UPDATE career_club SET transfer_budget = 500000000, wage_budget = 50000000");
+            Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @buyer", new { buyer }) > 50);
+            PlayTo(game, clubs[0], $"{Season}-09-01");
+
+            // a head count called a list like that full from the first day; its first team is not
+            Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM transfer WHERE to_club_id = @buyer", new { buyer }) > 0,
+                "the club with the long list signed nobody");
+            // and nobody bought in the window was sold on again in it
+            var twice = db.Connection.Query<string>("""
+                SELECT group_concat(t.date || ' ' || t.from_club_id || '>' || t.to_club_id || ' ' || t.fee, '; ')
+                FROM transfer t WHERE t.player_id IN (SELECT player_id FROM transfer WHERE from_club_id IS NOT NULL AND to_club_id IS NOT NULL
+                    GROUP BY player_id HAVING count(*) > 1) AND from_club_id IS NOT NULL AND to_club_id IS NOT NULL GROUP BY t.player_id
+                """).ToList();
+            Assert.True(twice.Count == 0, $"sold on again: {string.Join(" | ", twice)}");
+        }
+    }
+
+    [Fact]
+    public void A_club_left_without_keepers_brings_one_through_whatever_its_numbers()
+    {
+        var (tmp, db, structures, clubs) = ContinentalTests.Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 5);
+        var club = clubs[^1];
+        // a squad well past the head count that triggers a top-up, and not one keeper in it
+        db.Connection.Execute("UPDATE player SET club_id = NULL WHERE club_id = @club AND registered_position = 0", new { club });
+        Assert.True(db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @club", new { club }) >= CareerGame.MinSquad);
+
+        game.FillThinSquads(new DateOnly(Season + 1, 6, 30));
+
+        Assert.Equal(CareerGame.MinKeepers, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM player WHERE club_id = @club AND registered_position = 0", new { club }));
+    }
+}

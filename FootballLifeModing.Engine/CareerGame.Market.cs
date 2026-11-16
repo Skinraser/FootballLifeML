@@ -81,17 +81,25 @@ public sealed partial class CareerGame
         {
             if (club == MyClub(c)) continue;
             var rng = Seeded.Rng(c.Seed, 8, club * 100_000 + d.DayNumber);
-            if (rng.NextDouble() >= BuyChance) continue;
+            // a line of his shape without the starters it needs puts him in the market whatever the
+            // day, and it is that line he goes for (Sim/LineCover.cs)
+            var lines = LineCover.Short(squad.Select(p => (p.Position, p.Level)).ToList(),
+                Formations.ByName(ShapeOf(club)));
+            if (squad.Count(p => p.Position == Positions.GK) < MinKeepers) lines.Insert(0, LineCover.Keeper);
+            if (lines.Count == 0 && rng.NextDouble() >= BuyChance) continue;
             var strength = BestXi(club, squad).Strength;
             var firstTeam = squad.Where(p => p.Level >= strength - FirstTeamBelow).ToList();
-            if (firstTeam.Count >= FullSquad) continue;
+            if (lines.Count == 0 && firstTeam.Count >= FullSquad) continue;
             // what his shape is short of, worst first: a manager who plays five at the back is in
             // the market for defenders, one who plays wingers is in the market for wingers
             var needs = Needs(club, firstTeam).OrderByDescending(n => n.Value).Select(n => n.Key).ToArray();
-            var wanted = needs.Length > 0
+            var usual = needs.Length > 0
                 ? needs.Take(2).ToArray()
                 : [StyleOf(club).Wants.Keys.ElementAt(rng.Next(StyleOf(club).Wants.Count))];
-            if (TryBuy(club, squad, wanted, d, rng) is { } deal) deals.Add(deal);
+            // the line it is short of first; nobody to be had there, and it shops as it otherwise would
+            var deal = lines.Count > 0 ? TryBuy(club, squad, LineCover.PositionsOf(lines[0], Formations.ByName(ShapeOf(club))), d, rng) : null;
+            if (deal == null && (lines.Count == 0 || firstTeam.Count < FullSquad)) deal = TryBuy(club, squad, usual, d, rng);
+            if (deal != null) deals.Add(deal);
         }
         if (deals.Count > 0) Send(d, "news", "Transfer news", string.Join(" ", deals));
         BidForYours(d, squads);
@@ -185,6 +193,18 @@ public sealed partial class CareerGame
             : $" of the {row.League}";
     }
 
+    /// <summary>Whether a club can let this man go and keep every line of its shape covered.</summary>
+    bool Spare(long player, long club)
+    {
+        var squad = _conn.Rows<(long Id, long Position, long Level)>(
+            "SELECT id, registered_position, level FROM player WHERE club_id = @club AND youth = 0", new { club });
+        var me = squad.FirstOrDefault(x => x.Id == player);
+        if (me.Id == 0) return true;
+        if (me.Position == Positions.GK && squad.Count(x => x.Position == Positions.GK) <= MinKeepers) return false;
+        return LineCover.CanSpare(squad.Select(x => ((int)x.Position, (int)x.Level)).ToList(), Formations.ByName(ShapeOf(club)),
+            (int)me.Position, (int)me.Level);
+    }
+
     /// <summary>One club's go at a player of a line, around its own level and within its budget. Returns the news, if it signed one.</summary>
     string? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng)
     {
@@ -195,6 +215,13 @@ public sealed partial class CareerGame
         var style = StyleOf(buyer);
         var candidates = OnTheMarket(positions, (int)strength - 3, (int)strength + 5, buyer, rng.Next(100_000), d)
             .Where(p => p.Age <= (p.Club == null ? 33 : 31))
+            // and a keeper only from a club that can spare him (CareerGame.Youth, MinKeepers)
+            // and only a man his club can spare: not one whose line it would leave short of starters,
+            // nor a keeper it has only two of (Sim/LineCover.cs)
+            .Where(p => p.Club is not { } from || Spare(p.Id, from))
+            // nor a man who has only just moved: he is left to settle, as out in the world (SettleDays)
+            .Where(p => p.Club == null || _conn.ExecuteScalar<long>(
+                "SELECT count(*) FROM transfer WHERE player_id = @id AND date > @since", new { id = p.Id, since = Iso(d.AddDays(-SettleDays)) }) == 0)
             // his level is most of it, but what the manager makes of him decides between players
             // of a level: pace for the counter-attacker, a head for the man who plays it long
             .OrderByDescending(p => p.Level + style.Fit(p.Level, p.Age, p.Abilities)).Take(6).ToList();

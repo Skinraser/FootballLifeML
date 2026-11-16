@@ -142,6 +142,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             VALUES (1, @name, @clubId, @competitionId, @year, @date, @s, @confidence, 40, @formation, @date)
             """, new { name = managerName.Trim(), clubId, competitionId, year, date = Iso(start), s, confidence = Board.StartConfidence, formation = Formations.Default }, tx);
         tx.Commit();
+        // every other club gets the manager its squad suits, and plays his shape until it stops
+        // working (docs/managers.md)
+        _conn.Execute("DELETE FROM career_shape");
+        AssignStyles(start);
 
         // every country with players enough gets a side of its own, before a day is played
         EnsureNationalTeams();
@@ -175,7 +179,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
-                                       "career_international", "career" })
+                                       "career_international", "career_shape", "career_style", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
         // the countries themselves are rows of the club table the career made; they go with it
         _conn.Execute("DELETE FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }, tx);
@@ -299,6 +303,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         RepriceStaff();
         // and sponsorship from before there were three slots is moved onto the three
         MoveToThreeSponsorSlots();
+        // and a save from before managers were chosen to suit their squads gets them now
+        // (docs/managers.md)
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_style") == 0) AssignStyles(c.Date);
         // a save an older build moved into its club's new division early belongs to the league it
         // is still playing; put it back before anything is shown
         RepairCareerLeague();
@@ -592,6 +599,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 TrainingInjuries(d);
                 // and a week of being played, or not (docs/dressing-room.md)
                 SettleMorale(d);
+                // and the managers whose shape is not working try another (docs/managers.md)
+                ReviewShapes(d, c.Season);
                 // and where the table leaves the supporters, read weekly like everything else
                 if (MyClub(c) is { } supported) FansAfterWeek(supported);
                 // and a reporter finds something to ask about, if the week has given him one

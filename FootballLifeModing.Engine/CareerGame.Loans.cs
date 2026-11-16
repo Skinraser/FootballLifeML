@@ -333,6 +333,13 @@ public sealed partial class CareerGame
             at[surplus.Id] = taker.Club;
             club.Squad.Remove(surplus);
             taker.Squad.Add(surplus);
+            // a loan moves a man between two squads exactly as a transfer does, so what is
+            // remembered about both of them is wrong from here on. It used to be left standing,
+            // and a club that lent or borrowed today kept the line cover it had this morning for
+            // every country that traded after it — it could refuse to sell a man it could spare,
+            // or sell one it could not (CareerGame.WorldMarket, Forget).
+            Forget(club);
+            Forget(taker);
         }
     }
 

@@ -399,7 +399,7 @@ public sealed partial class CareerGame
             {
                 "groups" => GroupMatches(pool, stage, dates, rng),
                 "league_phase" or "column_league" => LeaguePhaseMatches(pool, stage, dates, rng),
-                _ => KnockoutMatches(pool, stage, dates, rng, strengths),
+                _ => KnockoutMatches(pool, stage, dates, rng, strengths, BracketOrder(body, competition, stage, edition, pool)),
             };
             _conn.Execute("""
                 INSERT INTO career_cont_match (edition, competition, stage, grp, matchday, tie, leg, date, home_club_id, away_club_id)
@@ -438,13 +438,58 @@ public sealed partial class CareerGame
 
     public sealed record ContMatch(int Group, int Matchday, int Tie, int Leg, DateOnly Date, long Home, long Away);
 
-    /// <summary>Knockout ties: the stronger half is drawn against the weaker, one or two legs.</summary>
-    static List<ContMatch> KnockoutMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, Dictionary<long, double> strengths)
+    /// <summary>
+    /// The order a knockout round takes its clubs in, when it follows another knockout of the same
+    /// competition: the winner of the first tie meets the winner of the second, the third the
+    /// fourth, and so on. A round drawn afresh cannot be drawn as a board at all — a club on the
+    /// left of the sixteen turns up on the right of the quarters — and from the round of 16 the
+    /// real competitions do not redraw either. Null where the stage is fed by anything else (a
+    /// group stage, or clubs entering here), which is the round that sets the board.
+    /// </summary>
+    List<long>? BracketOrder(BodyStructure body, CompetitionDef competition, StageDef stage, int edition, List<long> pool)
     {
-        var ordered = pool.OrderByDescending(p => strengths.GetValueOrDefault(p, DefaultStrength)).ToList();
-        var half = ordered.Count / 2;
-        var seeded = ordered.Take(half).OrderBy(_ => rng.Next()).ToList();
-        var rest = ordered.Skip(half).OrderBy(_ => rng.Next()).ToList();
+        var stages = StagesOf(body);
+        var from = competition.Stages.FirstOrDefault(s =>
+            s.Id != stage.Id && s.Kind is "knockout" &&
+            s.Out.Any(f => !f.Next && f.Who == "winners" && Target(body, stages, f.To) is { } t
+                           && t.Competition.Id == competition.Id && t.Stage.Id == stage.Id));
+        if (from == null) return null;
+        var winners = _conn.Rows<long?>("""
+            SELECT winner_club_id FROM career_cont_match
+            WHERE edition = @edition AND competition = @competition AND stage = @stage AND leg = 1
+            ORDER BY tie
+            """, new { edition, competition = competition.Id, stage = from.Id })
+            .Where(w => w != null).Select(w => w!.Value).ToList();
+        // only when this round is exactly those winners: a stage others also enter is drawn afresh
+        return winners.Count == pool.Count && pool.All(winners.Contains) ? winners : null;
+    }
+
+    /// <summary>Knockout ties: the stronger half is drawn against the weaker, one or two legs.</summary>
+    static List<ContMatch> KnockoutMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng,
+                                           Dictionary<long, double> strengths, List<long>? bracket = null)
+    {
+        List<long> seeded, rest;
+        if (bracket is { Count: > 1 })
+        {
+            // the board the round before left: each pair is already settled, and only which of the
+            // two counts as seeded — the one at home in the second leg — is read off strength
+            seeded = [];
+            rest = [];
+            for (var i = 0; i + 1 < bracket.Count; i += 2)
+            {
+                var (a, b) = (bracket[i], bracket[i + 1]);
+                var first = strengths.GetValueOrDefault(a, DefaultStrength) >= strengths.GetValueOrDefault(b, DefaultStrength);
+                seeded.Add(first ? a : b);
+                rest.Add(first ? b : a);
+            }
+        }
+        else
+        {
+            var ordered = pool.OrderByDescending(p => strengths.GetValueOrDefault(p, DefaultStrength)).ToList();
+            var half = ordered.Count / 2;
+            seeded = ordered.Take(half).OrderBy(_ => rng.Next()).ToList();
+            rest = ordered.Skip(half).OrderBy(_ => rng.Next()).ToList();
+        }
         var list = new List<ContMatch>();
         for (var i = 0; i < seeded.Count && i < rest.Count; i++)
         {
@@ -913,9 +958,15 @@ public sealed partial class CareerGame
 
         var winner = _conn.ExecuteScalar<long?>("SELECT club_id FROM career_cont_won WHERE edition = @edition AND competition = @competition",
             new { edition, competition = found.Competition.Id });
+        // every edition this save holds, newest first, so the screen can look back at the ones
+        // already won rather than only at the one being played
+        var editions = _conn.Rows<long>("""
+            SELECT DISTINCT edition FROM career_cont_entry WHERE competition = @competition ORDER BY edition DESC
+            """, new { competition = found.Competition.Id })
+            .Select(e => new ContEdition((int)e, EditionLabel(found.Competition, (int)e))).ToList();
         return new ContinentalView($"{found.Body.Id}/{found.Competition.Id}", found.Competition.Name, found.Body.Name,
             EditionLabel(found.Competition, edition), stages, winner == null ? null : names.GetValueOrDefault(winner.Value),
-            national ? [] : CountriesIn(stages));
+            national ? [] : CountriesIn(stages), edition, editions);
     }
 
     /// <summary>The countries whose clubs play in this edition, and which clubs they are, for the screen to filter by.</summary>
@@ -962,8 +1013,13 @@ public sealed record ContStageView(string Id, string Name, string Kind, string? 
                                    IReadOnlyList<ContMatchView> Matches, IReadOnlyList<ContStandingRow> Table);
 
 /// <param name="Countries">The countries whose clubs take part, with those clubs; empty for a competition of national teams.</param>
+/// <param name="Year">The edition being read, as the career counts them.</param>
+/// <param name="Editions">Every edition this save holds, newest first, for looking back.</param>
 public sealed record ContinentalView(string Id, string Name, string Body, string Edition, IReadOnlyList<ContStageView> Stages, string? Winner,
-                                     IReadOnlyList<ContCountry> Countries);
+                                     IReadOnlyList<ContCountry> Countries, int Year = 0, IReadOnlyList<ContEdition>? Editions = null);
+
+/// <summary>One edition of a competition: the year the career counts it by, and what it is called.</summary>
+public sealed record ContEdition(int Year, string Label);
 
 /// <summary>A country in a continental competition: our nation id (for the flag), its name, and its clubs taking part.</summary>
 public sealed record ContCountry(long NationId, string Name, IReadOnlyList<long> Clubs);

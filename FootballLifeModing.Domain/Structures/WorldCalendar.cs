@@ -263,6 +263,18 @@ public static class WorldCalendar
     /// <summary>The season a file's dates describe: the year its season starts in.</summary>
     public static int? BaseSeason(CountryStructure country) => Parse(country.Season.Starts)?.Year;
 
+    /// <summary>
+    /// Whether a country plays its season inside one calendar year — Norway, Sweden, Brazil — which
+    /// is how its seasons are named: "2026", not "2026/27". A season that runs over the turn of the
+    /// year carries both.
+    /// </summary>
+    public static bool CalendarYear(CountryStructure country) =>
+        Parse(country.Season.Starts) is { } from && Parse(country.Season.Ends) is { } to && from.Year == to.Year;
+
+    /// <summary>What a country calls the season that starts in this year: "2026" or "2026/27".</summary>
+    public static string SeasonLabel(CountryStructure country, int season) =>
+        CalendarYear(country) ? season.ToString(CultureInfo.InvariantCulture) : $"{season}/{(season + 1) % 100:00}";
+
     /// <summary>A date moved on by whole years; 29 February becomes 28 February in a common year.</summary>
     public static DateOnly AddYears(DateOnly d, int years)
     {

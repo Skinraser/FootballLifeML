@@ -60,13 +60,15 @@ public sealed partial class CareerGame
     /// A player unhappy enough to say so asks for a move — but only once, and only if he is not
     /// already asking. A loyal man asks later than a mercenary one, which is what loyalty is for.
     /// </summary>
-    void AskForMoves(Row c, DateOnly d, long club, IReadOnlyDictionary<long, double> moods)
+    /// <param name="playing">The men getting the minutes their standing expects now: still sore, but
+    /// mending, and nobody asks to leave a side he has just got back into.</param>
+    void AskForMoves(Row c, DateOnly d, long club, IReadOnlyDictionary<long, double> moods, IReadOnlySet<long> playing)
     {
         var asking = _conn.Rows<long>("SELECT player_id FROM career_request").ToHashSet();
         var squad = Squad(club, d);
         foreach (var p in squad)
         {
-            if (asking.Contains(p.Id)) continue;
+            if (asking.Contains(p.Id) || playing.Contains(p.Id)) continue;
             var morale = moods.GetValueOrDefault(p.Id, Morale.Settled);
             var who = PersonOf(p.Id);
             // the more loyal he is the further he has to fall before he says it out loud
@@ -176,8 +178,7 @@ public sealed partial class CareerGame
             """, new { open = PromiseStatus.Open, day = Iso(d) }).ToList();
         if (due.Count == 0) return;
         var squad = Squad(club, d);
-        var offered = Math.Max(1, MinutesOnOffer(club, c.Season));
-        var stats = SeasonStats(c.Season, squad.Select(p => p.Id).ToList());
+        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
         foreach (var promise in due)
         {
             var mine = squad.FirstOrDefault(p => p.Id == promise.PlayerId);
@@ -189,8 +190,7 @@ public sealed partial class CareerGame
                 PromiseKinds.Sell => mine == null,
                 // still here and playing as much as his standing asks
                 _ => mine != null
-                     && (stats.GetValueOrDefault(mine.Id)?.Minutes ?? 0) / (double)offered
-                     >= Morale.Expected(StatusOf(club, mine.Id, d)) * 0.8,
+                     && shares.GetValueOrDefault(mine.Id) >= Morale.Expected(StatusOf(club, mine.Id, d)) * 0.8,
             };
             _conn.Execute("UPDATE career_promise SET status = @status WHERE id = @id",
                 new { status = kept ? PromiseStatus.Kept : PromiseStatus.Broken, id = promise.Id });

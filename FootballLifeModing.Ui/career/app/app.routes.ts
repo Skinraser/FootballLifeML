@@ -7,6 +7,7 @@ export const routes: Routes = [
   { path: 'saves', loadComponent: () => import('./pages/saves').then(m => m.SavesPage) },
   { path: 'inbox', loadComponent: () => import('./pages/inbox').then(m => m.InboxPage) },
   { path: 'squad', loadComponent: () => import('./pages/squad').then(m => m.SquadPage) },
+  { path: 'squad/stats', loadComponent: () => import('./pages/squad-stats').then(m => m.SquadStatsPage) },
   { path: 'tactics', loadComponent: () => import('./pages/tactics').then(m => m.TacticsPage) },
   { path: 'calendar', loadComponent: () => import('./pages/calendar').then(m => m.CalendarPage) },
   { path: 'fixtures', loadComponent: () => import('./pages/fixtures').then(m => m.FixturesPage) },
@@ -77,6 +78,7 @@ export const CAREER_NAV: NavSection[] = [
     id: 'team', title: 'Team', colour: '#3DD9C1',
     pages: [
       { path: '/squad', title: 'Squad', icon: 'squad' },
+      { path: '/squad/stats', title: 'Statistics', icon: 'squad' },
       { path: '/tactics', title: 'Tactics', icon: 'tactics' },
       { path: '/dressing-room', title: 'Dressing room', icon: 'squad' },
       { path: '/development', title: 'Development', icon: 'development' },

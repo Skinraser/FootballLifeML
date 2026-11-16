@@ -235,11 +235,12 @@ const KINDS: Record<string, string> = {
             }
           </div>
           <app-data-list [items]="rankRows()" [columns]="rankColumns()" [idOf]="rankId"
-                         [selectedId]="pickedRank() ?? yourRank()" (select)="pickedRank.set($event.key)"
+                         [selectedId]="pickedRank() ?? yourRank()" (select)="toggleRank($event.key)"
                          emptyText="None of the structure files ranks its associations." />
           <p class="note">
             The last column is the season being played; the ones before it are the seasons the ranking still counts.
-            The columns after it are the places the rank is worth — pick a country to see where each of them enters.
+            The columns after it are the places the rank is worth — click a country to see where each of them
+            enters, and click it again to close it.
           </p>
         }
       </section>
@@ -295,8 +296,9 @@ const KINDS: Record<string, string> = {
       </aside>
       </div>
 
-      <!-- what a rank buys, which is the only reason the coefficient matters: a panel of its own,
-           as the competition detail below is, so it is never clipped by the table's -->
+      <!-- what a rank buys: opened by clicking a country in the table and closed by clicking it
+           again, a panel of its own, as the competition detail below is, so it is never clipped
+           by the table's -->
       @if (tab() === RANKINGS && shownPlaces(); as p) {
         <section class="panel detail">
           <div class="panel-head">
@@ -901,15 +903,22 @@ export class WorldPage extends CareerPage {
     ];
   });
 
-  /** The country whose places are spelled out below the table: the one picked, else your own. */
+  /**
+   * The country whose places are spelled out below the table. Nothing is open until a country
+   * is clicked, in every confederation alike, and clicking the open one again closes it.
+   */
   protected readonly pickedRank = signal<number | null>(null);
 
   protected readonly shownPlaces = computed<{ nation: string; places: CupPlaces[] } | null>(() => {
-    const at = this.pickedRank() ?? this.yourRank();
+    const at = this.pickedRank();
     if (at === null) return null;
     const row = this.rankRows().find(r => r.key === at);
     return row ? { nation: row.nation, places: row.places ?? [] } : null;
   });
+
+  protected toggleRank(key: number) {
+    this.pickedRank.update(open => (open === key ? null : key));
+  }
 
   protected readonly rankId = (r: Row<NationRankRow>) => r.key;
   protected readonly yourRank = computed(() => this.rankRows().find(r => r.yours)?.key ?? null);

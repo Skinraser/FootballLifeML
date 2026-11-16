@@ -22,8 +22,10 @@ ball (or the one it's meant for) and the opponent who meets him there.
 | Shot from distance | final third | long shooting | (keeper) | blocked, wide, saved |
 | Counter-attack | after winning the ball | pace + the passer | marking, worse if their side has men forward | a tactical foul (often a booking) |
 
-- **The odds of a duel.** Each action has its own base odds. Each ability point of difference
-  moves them by 2%, and both sides' plans shift them further. On top come home advantage, being
+- **The odds of a duel.** Each action has its own base odds. The ability gap between the two
+  players moves them by `Skill · DuelCap · tanh(gap / DuelCap)` on the log-odds scale — 0.08 a point
+  for a small gap, levelling off past about four points, so a far better player still loses the
+  ball now and then (see *Strength and the result* below). Both sides' plans shift them further. On top come home advantage, being
   a man down, and the last half hour, when legs and concentration go.
 - **What the players bring.** They play with their real 25 abilities, minus being out of position,
   tiredness (from match fitness and from the minutes played) and bad form.
@@ -52,12 +54,20 @@ ball (or the one it's meant for) and the opponent who meets him there.
 - **Instructions:**
   - **Mentality:** sending men forward makes the final third easier for you and harder for them at
     the back, and sitting deep the opposite.
-  - **Pressing:** pressing high wins the ball higher, fouls more and tires players.
-  - **Defensive line:** a high line lets through balls and long balls in; a deep one closes them.
+  - **Pressing:** pressing high wins the ball higher, fouls more and tires players; sitting off
+    gives the other side time on the ball and wins it back deep.
+  - **Defensive line:** a high line lets through balls and long balls in, and wins the ball back
+    higher up the pitch; a deep one closes them and wins it back on its own edge of the box
+    (`WinHeight`).
   - **Passing:** short passing keeps the ball and arrives better placed; direct football skips the
     midfield.
-  - **Tempo and width:** fast tempo means fewer, quicker passes; a wide side crosses more.
-  - **Counter:** breaks more often.
+  - **Tempo and width:** fast tempo means fewer, quicker passes; a wide side crosses more, and
+    better, for stretching the defence; a narrow one gives the flanks away to the other side's crosses.
+  - **Counter:** breaks a little more often.
+  - **Every instruction is a trade.** Against the whole field of styles with equal players, each
+    option is worth within about ±2 points a season, and the eight styles within about ±3
+    (`No_way_of_playing_is_worth_a_season_on_its_own`). Before this they ran from 44 points for the
+    gegenpress to 63 for the counter-attack, which was enough to put Fulham above Manchester City.
   - **Game state:** a computer-run side sits on a lead late on and chases a deficit.
   - **Computer managers** each have a style of their own (an attacking pressing side, a deep
     counter-attacking one, a fast direct one, and so on). Each instruction moves a match by a few
@@ -142,6 +152,30 @@ alone until the engine settles on one convention, and only the domestic cups sho
   matches with such a keeper average 4.6. Goals run about 9% above xG for the same reason.
 - **The AI styles** together score 2.8 a match between equal synthetic sides, against 2.7 for two
   default sides.
-- **A gap of 12 levels** (about two divisions) wins 2.6–0.6 away from home, and by four or more
-  goals about one time in five.
+- **Strength and the result.** In this database a division is about three levels below the one
+  above it (Premier League 81, Championship 77, League One 75, League Two 72), and a league's
+  strongest and weakest sides are about five apart. A stronger XI, with equal instructions:
+
+  | Gap | Stronger side at home: W/D/L | Away: W/D/L | Wins by 5+ (home / away) |
+  |---|---|---|---|
+  | 0 | 43 / 24 / 33 | 33 / 24 / 43 | – |
+  | 2 | 57 / 23 / 20 | 43 / 25 / 32 | 1% |
+  | 3 | 63 / 21 / 16 | 54 / 23 / 23 | 2% / 1% |
+  | 5 | 74 / 16 / 10 | 64 / 21 / 15 | 5% / 3% |
+  | 8 | 85 / 10 / 5 | 77 / 14 / 8 | 12% / 7% |
+  | 10 | 90 / 7 / 3 | 82 / 13 / 5 | 16% / 11% |
+  | 12 | 93 / 6 / 1 | 89 / 8 / 4 | 23% / 15% |
+
+  Three levels is a top-four squad against a mid-table one: about two wins in three at home, the
+  rate such sides really have. Twelve is a Premier League side at a National League one. It used to
+  be 0.017 a point, which made three levels worth less than playing at home and a league's best
+  squad a 63-point side.
+- **Everything else counted in levels was scaled with it.** Out of position a man loses nothing in
+  a position he plays as well, a level in one he can play and four in one he cannot (it was 1, 5
+  and 14); form and morale are worth up to half a level each (it was two). Left as they were, a
+  winger in wide midfield cost five levels — City's XI played two and a half below its best eleven
+  — and his own abilities, which the duel already reads, were being counted against him twice.
+- **Tiredness** is counted in levels on the same scale: a level for every 25 points of fitness under
+  90 (`SquadPlayer.Fatigue`), and as much again for legs going during a match. It was four times
+  that while a level was worth a quarter as much, and it sank every club with European football.
 - **Speed:** about 1.5 ms per match for the engine alone.

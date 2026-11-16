@@ -72,6 +72,14 @@ import { CareerPage } from '../shared/career-page';
               <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
             }
           </div>
+          @if (editions().length > 1) {
+            <select class="filter" [value]="year() ?? ''" (change)="pickYear($any($event.target).value)"
+                    aria-label="Which edition">
+              @for (e of editions(); track e.year) {
+                <option [value]="e.year" [selected]="e.year === year()">{{ e.label }}</option>
+              }
+            </select>
+          }
           @if (countries().length > 1) {
             <select class="filter" [value]="country() ?? ''" (change)="pickCountry($any($event.target).value)"
                     aria-label="Clubs from one country">
@@ -311,6 +319,9 @@ export class WorldBodyPage extends CareerPage {
   protected readonly country = signal<number | null>(null);
   protected readonly winner = signal<string | null>(null);
   protected readonly edition = signal('');
+  /** Every edition this save holds, newest first, and the one being read. */
+  protected readonly editions = signal<{ year: number; label: string }[]>([]);
+  protected readonly year = signal<number | null>(null);
   protected readonly ranking = signal<NationRankingView | null>(null);
   private readonly rounds = signal<CupRound[]>([]);
 
@@ -492,7 +503,12 @@ export class WorldBodyPage extends CareerPage {
   }
 
   /** Reads whichever competition was picked: its stages, its countries and who won it. */
-  protected async pick(id: string) {
+  protected async pick(id: string, of?: number) {
+    // picking another competition starts at its own latest edition; of is set when you ask for one
+    if (id !== this.picked()) {
+      this.editions.set([]);
+      this.year.set(null);
+    }
     this.picked.set(id);
     this.stages.set([]);
     this.rounds.set([]);
@@ -501,19 +517,30 @@ export class WorldBodyPage extends CareerPage {
     const comp = this.comps().find(c => c.id === id);
     await this.notify.guard(async () => {
       if (comp && (comp.kind === 'cup' || comp.kind === 'super_cup')) {
-        const cup = await this.api.worldCup(id);
+        const cup = await this.api.worldCup(id, of);
         this.rounds.set(cup?.rounds ?? []);
         this.winner.set(cup?.winner ?? null);
         this.countries.set([]);
+        this.editions.set(cup?.seasons ?? []);
+        this.year.set(cup?.year ?? null);
         return;
       }
-      const cont = await this.api.worldContinental(id);
+      const cont = await this.api.worldContinental(id, of);
       this.stages.set(cont?.stages ?? []);
       this.countries.set(cont?.countries ?? []);
       if (!this.countries().some(c => c.nationId === this.country())) this.country.set(null);
       this.edition.set(cont?.edition ?? '');
       this.winner.set(cont?.winner ?? null);
+      this.editions.set(cont?.editions ?? []);
+      this.year.set(cont?.year ?? null);
     });
+  }
+
+  /** An edition of its own: the same competition, read as it was played that year. */
+  protected async pickYear(value: string) {
+    const year = Number(value);
+    if (!Number.isFinite(year) || this.picked() === null) return;
+    await this.pick(this.picked()!, year);
   }
 
   protected override primary() {

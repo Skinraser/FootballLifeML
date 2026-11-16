@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { RouterLink } from '@angular/router';
 import { reason, reasonShort, reasonTag, money, status } from '../core/format';
 import { DressingRoomView, PlayerCard, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
@@ -39,7 +40,7 @@ const RADAR: [string, string[]][] = [
  */
 @Component({
   selector: 'fl-squad',
-  imports: [],
+  imports: [RouterLink],
   template: `
     <div class="squad">
       <!-- --------------------------------------------------- the shape of it -->
@@ -49,6 +50,7 @@ const RADAR: [string, string[]][] = [
           <h1>Squad</h1>
           <p>Avg level <b class="n">{{ averages().level }}</b> · age <b class="n">{{ averages().age }}</b>
              · value <b class="n">{{ money(averages().value) }}</b></p>
+          <a class="to-stats" routerLink="/squad/stats">Statistics by position ›</a>
         </div>
 
         @for (m of minis(); track m.title) {
@@ -234,6 +236,9 @@ const RADAR: [string, string[]][] = [
     .strip h1 { font-size: 46px; margin-top: 8px; }
     .strip .title p { margin: 8px 0 0; font-size: 13px; color: var(--faint); }
     .strip .title b { color: var(--text); font-size: 15px; }
+    .strip .title .to-stats { margin-top: 8px; align-self: flex-start; font: 600 12px var(--body-font); color: var(--accent);
+      text-decoration: none; }
+    .strip .title .to-stats:hover { text-decoration: underline; }
 
     .mini { flex: 1; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .mini-head { display: flex; justify-content: space-between; align-items: baseline; }

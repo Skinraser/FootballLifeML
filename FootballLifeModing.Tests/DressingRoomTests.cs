@@ -57,8 +57,9 @@ public class DressingRoomTests
         Assert.Equal(Morale.Settled, player.Morale);
         Assert.Equal(0, player.MoraleBonus, 6);
         // and a mood either way is worth about what five games of form are worth
-        Assert.True(player with { Morale = 100 } is { MoraleBonus: > 1.5 });
-        Assert.True(player with { Morale = 0 } is { MoraleBonus: < -1.5 });
+        Assert.True(player with { Morale = 100 } is { MoraleBonus: > 0.4 });
+        Assert.True(player with { Morale = 0 } is { MoraleBonus: < -0.4 });
+        Assert.Equal((player with { Morale = 100 }).MoraleBonus, (player with { Form = 9 }).FormBonus, 6);
         GC.KeepAlive(squad);
     }
 

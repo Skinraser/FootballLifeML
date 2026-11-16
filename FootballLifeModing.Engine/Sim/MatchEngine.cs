@@ -128,8 +128,20 @@ public static class MatchEngine
     public const string Kickoff = "kickoff", Open = "open", Counter = "counter", GoalKick = "goal-kick", Throw = "throw",
         FreeKick = "free-kick", Corner = "corner", Penalty = "penalty";
 
-    /// <summary>How much an ability point is worth in a duel, on the log-odds scale: 10 points ≈ 1.6 times the odds.</summary>
-    const double Skill = 0.017;
+    /// <summary>
+    /// How much an ability point is worth in a duel, on the log-odds scale, for a small gap. It is
+    /// set against how often the stronger side of a league wins (docs/match-engine.md): three
+    /// levels better at home is about two matches in three.
+    /// </summary>
+    internal static double Skill = 0.08;
+
+    /// <summary>
+    /// Where a duel's ability gap stops counting in full: the gap is read as
+    /// <c>DuelCap · tanh(gap / DuelCap)</c>, so a few points' edge is worth nearly all of itself and
+    /// twenty points is worth hardly more than five. A far better player still loses the ball now
+    /// and then, and it keeps a mismatch to 3–0 or 4–0 rather than 9–0.
+    /// </summary>
+    internal static double DuelCap = 4;
     const double HomeEdge = 0.07;
     /// <summary>Fouls per duel the defender takes on, before aggression and pressing.</summary>
     const double FoulPerDuel = 0.18;
@@ -261,13 +273,26 @@ public static class MatchEngine
             var winner = !lostBy;
             // a ball lost in a side's own third is won high up the pitch, but often still a way from goal
             var their = zone switch { >= 2 => 0, 1 => 1, _ => rng.NextDouble() < 0.45 ? 2 : 1 };
+            // where a side wins the ball is how it is set up to win it: a high line and a hard press
+            // squeeze the pitch and take it back further up, a deep block takes it back on its own
+            // edge of the box. It is what a high line is for, and what sitting deep costs
+            var height = WinHeight(Plan(winner));
+            if (height != 0 && rng.NextDouble() < Math.Abs(height)) their = Math.Clamp(their + Math.Sign(height), 0, 2);
             var counter = countable && their <= 1 && rng.NextDouble() < CounterChance(winner, lostBy);
             Restart(winner, their, counter ? Counter : Open);
         }
 
+        /// <summary>
+        /// How often a side wins the ball a third higher (or lower) than it was lost: the share of
+        /// turnovers moved, signed by which way.
+        /// </summary>
+        static double WinHeight(TeamPlan plan) =>
+            plan.Line switch { DefensiveLine.High => 0.18, DefensiveLine.Deep => -0.3, _ => 0 }
+            + plan.Pressing switch { Pressing.High => 0.15, Pressing.Low => -0.22, _ => 0 };
+
         /// <summary>A side breaks quickly more often when it's set up to, and when the other has men forward.</summary>
         double CounterChance(bool side, bool other) =>
-            0.09 * (Plan(side).Counter ? 1.3 : 1) * (1 + Math.Max(0, Plan(other).Push) * 0.25) * (Plan(other).Line == DefensiveLine.High ? 1.3 : 1);
+            0.09 * (Plan(side).Counter ? 1.15 : 1) * (1 + Math.Max(0, Plan(other).Push) * 0.25) * (Plan(other).Line == DefensiveLine.High ? 1.3 : 1);
 
         // ---- a possession ----
 
@@ -332,7 +357,7 @@ public static class MatchEngine
             var push = plan.Push;
             var tempo = plan.Tempo switch { Tempo.Fast => 0.6, Tempo.Slow => 1.5, _ => 1.0 };
             var shortStyle = plan.Passing switch { PassingStyle.Short => 1.25, PassingStyle.Direct => 0.65, _ => 1.0 };
-            var direct = plan.Passing switch { PassingStyle.Direct => 1.4, PassingStyle.Short => 0.4, _ => 1.0 };
+            var direct = plan.Passing switch { PassingStyle.Direct => 1.25, PassingStyle.Short => 0.4, _ => 1.0 };
             var wide = plan.Width switch { TeamWidth.Wide => 1.5, TeamWidth.Narrow => 0.6, _ => 1.0 };
             var forward = 1 + push * 0.15;
             var dribbler = Math.Clamp(1 + (p.Carrying - 70) * 0.03, 0.4, 2.2);
@@ -356,7 +381,8 @@ public static class MatchEngine
         /// </summary>
         double Duel(bool home, double attack, double defend, double baseOdds, double plan = 0)
         {
-            var logit = baseOdds + Skill * (attack - defend) + plan + (s.Neutral ? 0 : home ? HomeEdge : -HomeEdge * 0.4)
+            var gap = attack - defend;
+            var logit = baseOdds + Skill * DuelCap * Math.Tanh(gap / DuelCap) + plan + (s.Neutral ? 0 : home ? HomeEdge : -HomeEdge * 0.4)
                         + 0.22 * (Men(home) - Men(!home))
                         // legs and concentration go in the last half hour, which favours whoever has the ball
                         + 0.16 * Math.Max(0, s.Clock / 60.0 - 60) / 30;
@@ -370,7 +396,7 @@ public static class MatchEngine
         /// easier, more men kept back by the other side make it harder; and a side that passes
         /// its way up the pitch arrives a little better placed.
         /// </summary>
-        double Final(bool home) => 0.06 * (Plan(home).Push + Plan(!home).Push) + (Plan(home).Passing == PassingStyle.Short ? 0.08 : 0);
+        double Final(bool home) => 0.06 * (Plan(home).Push + Plan(!home).Push) + (Plan(home).Passing == PassingStyle.Short ? 0.04 : 0);
 
         /// <summary>A pass to keep the ball (or to move it a third forward), against whoever presses or marks.</summary>
         int Pass(bool home, int zone, LiveLine carrier, bool forward, Random rng)
@@ -380,8 +406,8 @@ public static class MatchEngine
             var theirs = Plan(!home);
             var receiver = Receiver(home, forward ? zone + 1 : zone, carrier, rng) ?? carrier;
             var opponent = Defender(!home, forward ? zone + 1 : zone, receiver, rng);
-            var press = theirs.Pressing switch { Pressing.High => zone <= 1 ? 0.35 : 0.1, Pressing.Low => -0.12, _ => 0 };
-            var style = (plan.Passing == PassingStyle.Short ? 0.15 : 0) + (plan.Tempo == Tempo.Fast ? -0.12 : plan.Tempo == Tempo.Slow ? 0.1 : 0);
+            var press = theirs.Pressing switch { Pressing.High => zone <= 1 ? 0.35 : 0.1, Pressing.Low => -0.2, _ => 0 };
+            var style = (plan.Passing == PassingStyle.Short ? 0.07 : 0) + (plan.Tempo == Tempo.Fast ? -0.12 : plan.Tempo == Tempo.Slow ? 0.1 : 0);
             var chance = forward
                 ? Duel(home, p.Passing * 0.55 + Now(receiver).Movement * 0.45, opponent == null ? 50 : Now(opponent).Marking, zone >= 2 ? -1.45 : 0.45 - zone * 0.45,
                        style - press * 0.6 + (theirs.Line == DefensiveLine.Deep && zone == 1 ? -0.15 : 0) + (zone >= 1 ? Final(home) : 0))
@@ -434,7 +460,7 @@ public static class MatchEngine
             var t = Now(target);
             var aerial = Math.Max(t.Aerial, t.Pace - 4);
             var line = Plan(!home).Line switch { DefensiveLine.High => 0.2, DefensiveLine.Deep => -0.2, _ => 0 };
-            var chance = Duel(home, p.LongPassing * 0.4 + aerial * 0.6, opponent == null ? 50 : Now(opponent).AerialDefending, -0.6, line);
+            var chance = Duel(home, p.LongPassing * 0.4 + aerial * 0.6, opponent == null ? 50 : Now(opponent).AerialDefending, -0.8, line);
             carrier.Passes++;
             Run(home, 6 * (0.7 + rng.NextDouble() * 0.6));
             if (rng.NextDouble() < chance)
@@ -534,7 +560,11 @@ public static class MatchEngine
         {
             var opponent = Defender(!home, 2, carrier, rng);
             // first the cross has to get past the man in front of him
-            var cross = Duel(home, Now(carrier).Crossing, opponent == null ? 50 : Now(opponent).Marking, 0.6, Final(home));
+            // a narrow side gives the flanks away, a wide one covers them; and a side that plays wide
+            // has stretched the defence it is crossing against
+            var flank = Plan(!home).Width switch { TeamWidth.Narrow => 0.5, TeamWidth.Wide => -0.25, _ => 0 }
+                        + (Plan(home).Width == TeamWidth.Wide ? 0.3 : 0);
+            var cross = Duel(home, Now(carrier).Crossing, opponent == null ? 50 : Now(opponent).Marking, 0.6, Final(home) + flank);
             carrier.Passes++;
             Run(home, 4);
             if (rng.NextDouble() >= cross)
@@ -556,7 +586,7 @@ public static class MatchEngine
             var marker = Defender(!home, 3, target, rng, aerial: true);
             var keeper = Keeper(!home);
             var defend = (marker == null ? 50 : Now(marker).AerialDefending) * 0.75 + (keeper == null ? 50 : Now(keeper).Claiming) * 0.25;
-            var won = target != null && rng.NextDouble() < Duel(home, Now(target).Aerial * 0.7 + delivery * 0.3, defend, setPiece ? -1.65 : -1.8);
+            var won = target != null && rng.NextDouble() < Duel(home, Now(target).Aerial * 0.7 + delivery * 0.3, defend, setPiece ? -1.65 : -1.5);
             if (won)
             {
                 if (taker != null) taker.KeyPasses++;
@@ -890,7 +920,8 @@ public static class MatchEngine
         {
             if (_now.TryGetValue(l, out var known)) return known;
             var p = players.GetValueOrDefault(l.PlayerId);
-            var tired = Math.Max(0, l.FitnessOn - l.Fitness) * 0.14;
+            // legs going during the match, on the same scale as Fatigue
+            var tired = Math.Max(0, l.FitnessOn - l.Fitness) * 0.035;
             var now = p == null
                 ? new Playing(PlayerAbilities.Typical(l.Position, Lineup.Empty), tired)
                 : new Playing(p.Abilities ?? PlayerAbilities.Typical(p.Position, p.Level),

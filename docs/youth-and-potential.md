@@ -118,6 +118,22 @@ is the one he will be given the day he does get a `player_growth` row.
 for — most of the world, most of the time — is treated as an ordinary one rather than a bad one, so
 a player is never punished for the career simply not having looked at where he came from.
 
+## The whole world grows old, not only your league
+
+Growth (`GrowthStep`, 1 January and 30 June) and retirement (`Retirements`, 30 June) used to run on
+the clubs of your own league and nowhere else. The other two hundred thousand players at clubs never
+changed: four seasons into a career Neuer was still 83 at forty-four, Yamal was the player he was at
+nineteen, and every big club fielded the identical eleven it started with.
+
+`CareerGame.WorldGrowth` now does the same for every club outside your league and every boy in its
+academy, on the same days and by the same rules — the same potential (decided once and kept in
+`player_growth`, so a man's ceiling does not drift as his level moves), the same curve of minutes
+played (`WorldPlayingTime`: his share of his club's minutes since the last step, from every match
+the world keeps), the same coaching factor and the same chance of retiring. What it does not do is
+write a report or an edit-log line for each change: that is your own league's, where you read it.
+Abilities and level are written in bulk (`ChangeAbilitiesInBulk`), by the rule an edit would follow.
+The world's squads are topped up every summer as before (`PromoteToFillSquads`, `FillThinSquads`).
+
 ## Whether anybody buys him
 
 A ceiling nobody shops for is a number in a database. Four seasons of England, played out with

@@ -4,11 +4,25 @@ Every club in the world is managed by somebody, and he has a way of going about 
 shape his side plays, the instructions it plays with, which places he goes shopping for and which of
 two players of the same level he comes back with.
 
-Nothing of him is written down. A **style** is derived: a pure function of the career's seed and the
-club's id, so four hundred clubs cost four hundred numbers, no table, no migration, and the same man
-is in that dugout every time that career looks at it. It is the bargain the dressing room struck for
-personalities and the staff struck for coaching (docs/dressing-room.md,
-docs/training-and-staff.md): a man is made real where somebody will look at him.
+A club gets the manager **its squad suits** (`AssignStyles`, `CareerGame.Managers`), chosen when a
+career starts and kept in `career_style` (schema 53); a save from before that is given them the next
+time it is opened. Each style is scored against the squad in level points (`StyleFits`):
+
+- the strength of the best XI in the style's shape — a squad of wingers fits a front three;
+- what that XI has of the abilities the style looks for, 0.15 a point — quick players for the
+  counter-attack, passers for possession;
+- how the XI's age sits with the age the style leans towards, at 40% of what it counts when he buys.
+
+A club's scores are held against **the average of its own league's clubs**, and it gets the style it
+suits better than its rivals do, with up to 0.6 of a level of chance between two that are close.
+Held against the whole world instead, every top-flight squad passes better than most and nearly all
+of them got the possession man; held against nothing, most squads are built for a 4-3-3 and half
+the world got the same two styles. With the league as the yardstick all eight turn up in every big
+league: City's wingers get wing play, Barcelona and Bayern possession, Inter a back five.
+
+Before this a style was a draw from the career's seed and the club's id, so a squad built for one way
+of playing was as likely to be handed any other — and one of them, at the time, was worth twenty
+points a season more than another (docs/match-engine.md).
 
 What it replaced was arithmetic on the club's id. The XI came out of `Formations.All[clubId % 3]`
 and the instructions out of `TeamPlan.Ai(clubId % 6)`, so every league was the same three formations
@@ -55,13 +69,51 @@ what a transfer market mostly consists of.
 
 ## What he does with it
 
-- **The XI** (`BestXi`, `CareerGame.Matches`) — his best fit eleven in his own shape.
+- **The XI** (`BestXi`, `CareerGame.Matches`) — his best fit eleven in the shape he plays now
+  (`ShapeOf`).
+- **Changing the shape** (`ReviewShapes`, `CareerGame.Shapes`, every Monday) — he starts in his
+  style's formation. After six league matches in a shape it is judged against what his squad should
+  take: about 2.2 points a game for the strongest squad of the league down to 0.9 for the weakest
+  (`ExpectedPointsPerGame`). Short of that by more than 0.7 a game, he tries the formation his players
+  fit best of the ones he is not playing, keeps his instructions, and gives the new shape six
+  matches of its own. It is kept in `career_shape` (schema 52), so it carries across saves and into
+  the next season.
+- **Looking again after signings** (`RefitAfterSignings`, the same Monday review) — a club that has
+  signed somebody in the past week sets its squad, every man fresh, against every shape. If another
+  fits better by 0.35 of a level across the XI — one man who would otherwise play somewhere he
+  cannot, or a few somewhere he only can — he changes to it. A side that bought two wingers plays a front three.
+- **The XI from match to match** (`BestXi`) — picked again before every match on each man's level
+  on the day: his position in the shape, his fitness, his recent form and his morale. A new signing
+  is in the squad for the next one. Over a season the big clubs change two or three starters a
+  match and use fifteen to seventeen.
 - **The instructions** (`SideOf`, `AiSide`) — the `TeamPlan` of his style, so a side set up to
   counter really does sit deep and break, and the match engine reads it the same way it reads yours.
 - **What the squad is short of** (`Needs`, `CareerGame.Managers`) — his shape, two deep in every
   place he plays and one spare keeper, against what the club actually holds. A squad that fits a
   4-4-2 is two wingers short for a man who wants a front three and a centre-back short for one who
   wants a back five.
+- **When he can sign at all** (`TradeIn`, `CareerGame.WorldMarket`) — a club whose first team
+  (players within twelve levels of its best eleven) is already 24 strong signs only a man who would
+  walk into that eleven. It used to be a head count of everyone on the books, and the source data
+  lists whole clubs with their youth and reserves: City carry 55 names, Liverpool 64, so every big
+  club in the world was always "full", and in four seasons the top five leagues made one signing.
+  Its wage room is read off what it really pays (`career_club.wage_bill`), not off a first-team wage
+  for every one of those names.
+- **Where he looks** — at home for most players, as before; and at players of level 75 or better
+  anywhere in the world (`KnownAbroad`), who are known everywhere. A club asks what it wants for its
+  best three as before, and lets a man from its best eleven go only to a club at least as strong as
+  itself: stars move up, squad players move on. A man who has just moved stays put for six months
+  (`SettleDays`); before that one player went round five clubs in a summer.
+- **Every line covered** (`Sim/LineCover.cs`, both markets and `Expiries`) — a line is the keeper,
+  the centre-backs, the full-backs, the holding and the central midfield, the wide men, the
+  attacking midfield and the forwards. A man is a starter for his line when he is within six levels
+  of his side's eleven, and the shape the club plays says how many starters each line needs: a
+  4-3-3 two centre-backs, a 5-3-2 three. A club short in any line goes for that line first, on any
+  day it can trade, and only for a man good enough to start; if nobody is to be had it shops as it
+  otherwise would. A club never sells a man whose line it would leave short, nor lets one go at the
+  end of his contract — and never keeps fewer than two keepers. It came from City, who sold their
+  keeper, let the next two go on frees, played two academy keepers rated 40, let in a hundred and one
+  and went down; and Werder Bremen, who did the same and took no points at all.
 - **Who he signs** (`TryBuy` in `CareerGame.Market`, `Sign` in `CareerGame.WorldMarket`) —
   candidates in those positions, ranked by level plus `Fit`, and the pick is the better of two draws
   so the best fit usually wins but not always. In your own league the abilities come with the
@@ -84,8 +136,9 @@ what a transfer market mostly consists of.
   three seasons keeps the man who made it so. The world has no managers of its own to appoint
   (docs/manager-market.md), so this would be the thing to build first.
 - A style never bends. He plays the same way at home to the bottom club and away to the champions,
-  and the same way at 0-3 down. The instructions are his, not the game's.
-- Nothing about the club shapes the style. A seed draws it, so a club with no wingers at all may
-  still be handed a manager who wants two, and will spend a season buying them — true enough to life,
-  but it is chance rather than circumstance.
+  and the same way at 0-3 down. The instructions are his, not the game's; only the shape changes,
+  and only when it has stopped working.
+- The style itself never changes once the career has begun: nobody is sacked or appointed. What
+  moves is the shape — after a run of bad results, and after signings that make another shape fit
+  the squad better.
 - He has no name. The screens say the style, not the man.

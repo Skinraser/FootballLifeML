@@ -17,8 +17,12 @@ public sealed partial class CareerGame
                                          int Up, int Down, IReadOnlyList<SeasonOutcomeRow> Rows);
 
     /// <param name="Seasons">Every season the career has, newest first, so the screen can look back.</param>
+    /// <param name="Seasons">Every season the career has, newest first, with the name this country gives each.</param>
     public sealed record CountrySeasonView(int Country, string Name, long? NationId, int Season,
-                                           IReadOnlyList<int> Seasons, IReadOnlyList<CountryDivision> Divisions);
+                                           IReadOnlyList<SeasonName> Seasons, IReadOnlyList<CountryDivision> Divisions);
+
+    /// <summary>A season of this country: the year it starts in, and what the country calls it.</summary>
+    public sealed record SeasonName(int Year, string Label);
 
     /// <summary>
     /// One country's divisions and what became of them. <paramref name="country"/> is the code the
@@ -46,6 +50,10 @@ public sealed partial class CareerGame
                 outcome.Rows);
         }).ToList();
         var first = leagues.FirstOrDefault();
-        return new CountrySeasonView(country, first?.Country.Name ?? "", first?.NationId, season, Seasons(), divisions);
+        // a country names its own seasons: Norway plays 2026, England 2026/27 (WorldCalendar)
+        var seasons = Seasons()
+            .Select(y => new SeasonName(y, first == null ? $"{y}/{(y + 1) % 100:00}" : WorldCalendar.SeasonLabel(first.Country, y)))
+            .ToList();
+        return new CountrySeasonView(country, first?.Country.Name ?? "", first?.NationId, season, seasons, divisions);
     }
 }

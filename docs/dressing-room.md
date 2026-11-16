@@ -48,7 +48,7 @@ pitch; that is what lets a career that was already running carry on unchanged.
   pitch than to the ones who watched.
 - **A word** (`MoraleWord`) — a promise kept or broken, a request answered, a team talk. Felt at once.
 
-It reaches the match through `SquadPlayer.MoraleBonus`, worth up to ±2 — the same weight as form,
+It reaches the match through `SquadPlayer.MoraleBonus`, worth up to ±0.5 of a level (it was ±2 while a level was worth a quarter of what it is in a duel now, docs/match-engine.md) — the same weight as form,
 because what a man feels about being here is worth about what his last five games are worth. It is
 subtracted from his handicap in the duels (`MatchEngine.Now`), so it lands where matches are
 decided rather than on a team rating.

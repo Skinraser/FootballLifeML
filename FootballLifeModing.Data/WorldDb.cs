@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 51;
+    public const int SchemaVersion = 53;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -738,6 +738,22 @@ public sealed class WorldDb : IDisposable
                     transaction: tx) > 0)
                 _conn.Execute("UPDATE player SET youth = 0 WHERE youth <> 0", transaction: tx);
             SetMeta("schema_version", "51", tx);
+            tx.Commit();
+        }
+        if (version < 52)
+        {
+            // 52: the shape another club's manager has changed to (docs/managers.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "52", tx);
+            tx.Commit();
+        }
+        if (version < 53)
+        {
+            // 53: the manager each other club has, chosen to suit its squad (docs/managers.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "53", tx);
             tx.Commit();
         }
     }

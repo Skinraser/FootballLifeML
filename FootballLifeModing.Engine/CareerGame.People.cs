@@ -187,6 +187,8 @@ public sealed partial class CareerGame
     void NewYear(DateOnly d)
     {
         GrowthStep(d);
+        // and the rest of the world, which used to stand still (CareerGame.WorldGrowth)
+        WorldGrowthStep(d);
         var c = Require();
         var ending = _conn.Rows<(string Name, string Ends)>("""
             SELECT p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
@@ -254,7 +256,9 @@ public sealed partial class CareerGame
     void Summer(DateOnly d)
     {
         GrowthStep(d);
+        WorldGrowthStep(d);
         Retirements(d);
+        WorldRetirements(d);
         Expiries(d);
         // every loan runs to the end of the season, so they all end here and the players go back
         // to the clubs that own them before anything counts a squad
@@ -288,8 +292,20 @@ public sealed partial class CareerGame
     /// career's seed, his id and the club that raised him, so it can be worked out for any of the
     /// 428,000 players in a world file without a row having been written for him.
     /// </summary>
+    /// <summary>
+    /// The career's seed, read once. It is written by <see cref="Start"/> and never again — there
+    /// is no statement anywhere that updates it, because everything deterministic in the career
+    /// hangs off it — while <see cref="Current"/> around it is a query, and the row it reads
+    /// changes every day. Reading the whole row to take this one number cost the world's transfer
+    /// market fifty seconds of a window Monday: <see cref="PotentialOf"/> is asked twice about
+    /// every player a club looks at, and the world looks at millions.
+    /// </summary>
+    long? _seed;
+
+    long Seed => _seed ??= Require().Seed;
+
     internal int PotentialOf(long id, int level, int age, long? raisedAt) =>
-        Growth.Potential(level, age, AcademyOf(raisedAt), Seeded.Rng(Require().Seed, 5, id));
+        Growth.Potential(level, age, AcademyOf(raisedAt), Seeded.Rng(Seed, 5, id));
 
     /// <summary>Half a season of growth or decline for every player at the league's clubs.</summary>
     internal void GrowthStep(DateOnly d)
@@ -450,6 +466,9 @@ public sealed partial class CareerGame
             WHERE p.club_id = k.club_id AND k.ends <= @end AND k.club_id IN (SELECT club_id FROM career_club)
             """, new { end = Iso(d) });
         var left = new List<string>();
+        // the shapes are read before the transaction opens: a connection with one open gives a
+        // command without it nothing (CareerGame.Shapes, CareerGame.Managers)
+        foreach (var club in ending.Select(e => e.Club).Distinct()) ShapeOf(club);
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var e in ending)
@@ -458,6 +477,9 @@ public sealed partial class CareerGame
                 var rng = Seeded.Rng(c.Seed, 7, e.Player * 10_000 + d.Year);
                 var keep = e.Status switch { SquadStatus.Key or SquadStatus.Regular => 0.85, SquadStatus.Rotation or SquadStatus.Youth => 0.5, _ => 0.25 };
                 if (age >= 33) keep /= 2;
+                // a club does not let a man walk out whose line would be left without the starters its
+                // shape needs — its only keeper worth the name, its last good centre-back (Sim/LineCover.cs)
+                if (e.Club != c.ClubId && !CanLetGo(e.Player, e.Club, (int)e.Level, tx)) keep = 1;
                 if (e.Club != c.ClubId && rng.NextDouble() < keep)
                 {
                     var value = Economy.Value((int)e.Level, age);
@@ -471,6 +493,18 @@ public sealed partial class CareerGame
         }
         if (left.Count > 0)
             Send(d, "contract", "Contracts ended", $"These players have left on a free: {string.Join(", ", left)}.", importance: Importance.Stop);
+    }
+
+    /// <summary>Whether his club can do without him: his line keeps the starters its shape needs.</summary>
+    bool CanLetGo(long player, long club, int level, SqliteTransaction tx)
+    {
+        var squad = _conn.Rows<(long Id, long Position, long Level)>(
+            "SELECT id, registered_position, level FROM player WHERE club_id = @club AND youth = 0", new { club }, tx);
+        var me = squad.FirstOrDefault(p => p.Id == player);
+        if (me.Id == 0) return true;
+        if (me.Position == Positions.GK && squad.Count(p => p.Position == Positions.GK) <= MinKeepers) return false;
+        return LineCover.CanSpare(squad.Select(p => ((int)p.Position, (int)p.Level)).ToList(), Formations.ByName(ShapeOf(club)),
+            (int)me.Position, level);
     }
 
     /// <summary>He leaves his club with no new one: no contract, out of your XI and off offers.</summary>

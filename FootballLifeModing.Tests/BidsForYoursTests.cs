@@ -119,13 +119,16 @@ public class BidsForYoursTests
         game.Start("Manager", clubs[0], seed: 11);
         // everybody has money, so what stops a deal is the selling club rather than the budget
         db.Connection.Execute("UPDATE career_club SET transfer_budget = 500000000, wage_budget = 50000000");
+        // what every player was at the start, since what he was on the day he moved lies between
+        // that and what he is at the end
+        var started = db.Connection.Rows<(long Id, long Level)>("SELECT id, level FROM player").ToDictionary(p => p.Id, p => p.Level);
 
         Mondays(game, clubs[0], weeks: 40);
 
         // every fee the world paid is at least what the selling club would have asked: nobody
         // took a player off anybody for less than the asking price
-        var paid = db.Connection.Rows<(string Date, long Fee, long Level, string BirthDate)>("""
-            SELECT t.date, t.fee, p.level, p.birth_date FROM transfer t JOIN player p ON p.id = t.player_id
+        var paid = db.Connection.Rows<(string Date, long Fee, long Level, string BirthDate, long Id)>("""
+            SELECT t.date, t.fee, p.level, p.birth_date, p.id FROM transfer t JOIN player p ON p.id = t.player_id
             WHERE t.from_club_id IS NOT NULL AND t.fee > 0
             """);
         Assert.NotEmpty(paid);
@@ -134,7 +137,8 @@ public class BidsForYoursTests
             // what he was worth on the day, and a player grows over a season, so the asking price
             // is checked with a little room either side rather than to the euro
             var on = DateOnly.ParseExact(x.Date, "yyyy-MM-dd");
-            var worth = Economy.Value((int)x.Level, PlayerItem.AgeAt(x.BirthDate, on));
+            var level = Math.Min(x.Level, started.GetValueOrDefault(x.Id, x.Level));
+            var worth = Economy.Value((int)level, PlayerItem.AgeAt(x.BirthDate, on));
             Assert.True(x.Fee >= Economy.Round(worth * 1.1) * 0.8,
                 $"a player worth {worth} went for {x.Fee} on {x.Date}, under what any club would ask");
         });

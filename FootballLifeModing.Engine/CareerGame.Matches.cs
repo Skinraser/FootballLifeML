@@ -99,7 +99,7 @@ public sealed partial class CareerGame
     /// in the same order and no reason behind any of them.
     /// </summary>
     Lineup BestXi(long clubId, IReadOnlyList<SquadPlayer> squad) =>
-        Selection.BestEleven(Formations.ByName(StyleOf(clubId).Formation), squad.Where(p => p.Available).ToList());
+        Selection.BestEleven(Formations.ByName(ShapeOf(clubId)), squad.Where(p => p.Available).ToList());
 
     /// <summary>
     /// The club's XI for a match: yours as you picked it (with anybody injured or banned replaced
@@ -456,7 +456,7 @@ public sealed partial class CareerGame
             SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away,
                    f.home_goals AS HomeGoals, f.away_goals AS AwayGoals, f.played_by AS PlayedBy,
                    f.competition_id AS CompetitionId, comp.name AS Competition, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
-                   f.pens_home AS PensHome, f.pens_away AS PensAway
+                   f.pens_home AS PensHome, f.pens_away AS PensAway, f.phase AS Phase
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
                            LEFT JOIN competition comp ON comp.id = f.competition_id
             WHERE f.season = @s AND f.competition_id IS NOT NULL
@@ -548,13 +548,18 @@ public sealed partial class CareerGame
                               long? HomeGoals, long? AwayGoals, string? PlayedBy, string Cup, string CupRound, long? Leg,
                               long? PensHome = null, long? PensAway = null);
 
+    /// <param name="Phase">
+    /// The part of the season a league match belongs to — an Apertura, a split's championship
+    /// group — which is the stage of a league as a round is of a cup, and is what keeps one
+    /// tournament's round 1 apart from the other's.
+    /// </param>
     sealed record FixtureRow(long Id, long Round, string Date, long HomeId, string Home, long AwayId, string Away, long? HomeGoals, long? AwayGoals,
                              string? PlayedBy, long? CompetitionId = null, string? Competition = null,
                              string? Cup = null, string? CupRound = null, long? Leg = null,
-                             long? PensHome = null, long? PensAway = null)
+                             long? PensHome = null, long? PensAway = null, string? Phase = null)
     {
         public FixtureView View(long? yours) => new(Id, (int)Round, Date, HomeId, Home, AwayId, Away, (int?)HomeGoals, (int?)AwayGoals, PlayedBy,
-            HomeId == yours || AwayId == yours, CompetitionId, Competition, Cup == null ? "league" : WorldCalendar.Cup, null,
+            HomeId == yours || AwayId == yours, CompetitionId, Competition, Cup == null ? "league" : WorldCalendar.Cup, Cup == null ? Phase : null,
             Cup == null ? CompetitionId == null ? null : "competitions" : CupBadge.Kind,
             Cup == null ? CompetitionId : CupBadge.IdOf(Cup), (int?)PensHome, (int?)PensAway);
     }
@@ -583,7 +588,7 @@ public sealed partial class CareerGame
             SELECT f.id AS Id, f.round AS Round, f.date AS Date, f.home_club_id AS HomeId, h.name AS Home, f.away_club_id AS AwayId, a.name AS Away,
                    f.home_goals AS HomeGoals, f.away_goals AS AwayGoals, f.played_by AS PlayedBy,
                    f.competition_id AS CompetitionId, comp.name AS Competition, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
-                   f.pens_home AS PensHome, f.pens_away AS PensAway
+                   f.pens_home AS PensHome, f.pens_away AS PensAway, f.phase AS Phase
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
                            LEFT JOIN competition comp ON comp.id = f.competition_id
             WHERE f.id = @fixtureId

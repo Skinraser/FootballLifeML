@@ -25,8 +25,32 @@ public sealed partial class CareerGame
     const int CountriesADay = 400;
     /// <summary>The chance a club of the world goes after someone on the day its country trades.</summary>
     const double WorldBuyChance = 0.25;
-    /// <summary>A club with this many players signs nobody else.</summary>
+    /// <summary>
+    /// A club with this many first-team players — within <see cref="FirstTeamBelow"/> of its best
+    /// eleven — signs only a man good enough for that eleven. It used to be a head count, and the
+    /// source data lists whole clubs, youth and reserves too: City carry fifty-five names and
+    /// Liverpool sixty-four, so every big club in the world was always full and signed nobody.
+    /// </summary>
     const int WorldFullSquad = 24;
+
+    /// <summary>
+    /// From this level a player is known the world over: every country's clubs can come in for
+    /// him, not only his own country's. Below it a club shops at home, which is most of football.
+    /// Before this nobody bought abroad at all, so City could look only at the other English big
+    /// clubs — whose best men are not for sale — and the top leagues made one signing in four years.
+    /// </summary>
+    const int KnownAbroad = 75;
+
+    /// <summary>
+    /// The senior players — the academy not counted — below which a club sells nobody. It used to
+    /// be the sixteen a side needs to take the field, counted with the boys in the academy, and
+    /// the big clubs were sold down until fewer than eleven men were left to play: Bayern spent a
+    /// season with five of their own in the side and stand-ins for the rest.
+    /// </summary>
+    const int WorldSellFloor = 18;
+
+    /// <summary>A club with fewer senior players than this is in the market every day it can be.</summary>
+    const int WorldShortSquad = 20;
 
     /// <summary>
     /// How many of the world's best free agents every club can see, wherever it plays. A world
@@ -39,7 +63,24 @@ public sealed partial class CareerGame
     /// <summary>And how many of its own country's, who it would know about whatever their level.</summary>
     const int FreeAgentsAtHome = 500;
 
-    sealed record Trader(long Club, long Competition, long? Nation, List<SquadPlayer> Squad, long Transfer, long Wage);
+    sealed record Trader(long Club, long Competition, long? Nation, List<SquadPlayer> Squad, long Transfer, long Wage, long Bill = 0);
+
+    /// <summary>
+    /// The clubs the world can buy from abroad on the day: every club with a player of
+    /// <see cref="KnownAbroad"/> or better, with its whole squad, so it can be asked what it wants
+    /// and is never sold below its floor. Shared by every country trading that day.
+    /// </summary>
+    Dictionary<long, Trader> _abroad = [];
+    Dictionary<long, int> _abroadHeld = [];
+
+    /// <summary>
+    /// How long a man who has just moved is left where he is. Without it the same player went
+    /// round five clubs in one summer, each of them selling him on the week after buying him.
+    /// </summary>
+    const int SettleDays = 180;
+
+    /// <summary>The men who moved within <see cref="SettleDays"/>, read once for the day.</summary>
+    HashSet<long> _settling = [];
 
     /// <summary>
     /// A day of a window for the world's clubs: a few countries trade, each of their clubs with a
@@ -61,6 +102,22 @@ public sealed partial class CareerGame
             """, new { limit = FreeAgentsWorldwide })
             .Select(r => Known(r.Player, (int)r.Level, r.BirthDate, (int)r.Position, d))
             .ToList();
+        // and the clubs with players the whole world knows about, whom any country may come in for
+        _abroad = _conn.Rows<(long Club, long Competition, long? Nation, long Player, long Level, string BirthDate, long Position)>("""
+                SELECT c.id, c.competition_id, co.nation_id, p.id, p.level, p.birth_date, p.registered_position
+                FROM club c JOIN competition co ON co.id = c.competition_id JOIN player p ON p.club_id = c.id
+                LEFT JOIN player_growth g ON g.player_id = p.id
+                WHERE c.competition_id <> @mine AND coalesce(g.retired, 0) = 0 AND p.youth = 0
+                  AND p.id NOT IN (SELECT player_id FROM loan)
+                  AND c.id IN (SELECT club_id FROM player WHERE level >= @known AND club_id IS NOT NULL)
+                """, new { mine = c.CompetitionId, known = KnownAbroad })
+            .GroupBy(r => (r.Club, r.Competition, r.Nation))
+            .ToDictionary(g => g.Key.Club, g => new Trader(g.Key.Club, g.Key.Competition, g.Key.Nation,
+                g.Select(r => Known(r.Player, (int)r.Level, r.BirthDate, (int)r.Position, d)).ToList(), 0, 0));
+        _abroadHeld = _abroad.ToDictionary(t => t.Key, t => t.Value.Squad.Count);
+        ForgetSquads();
+        _settling = _conn.Rows<long>("SELECT DISTINCT player_id FROM transfer WHERE date > @since",
+            new { since = Iso(d.AddDays(-SettleDays)) }).ToHashSet();
         // and nobody signs the same man twice in a day, now that two countries can want him
         var taken = new HashSet<long>();
         var from = (int)(Math.Abs((long)d.DayNumber * 31) % countries.Count);
@@ -72,8 +129,8 @@ public sealed partial class CareerGame
     /// <param name="ownLeague">The competition you manage in, which trades in <see cref="Market"/> instead.</param>
     void TradeIn(long nation, DateOnly d, long seed, long ownLeague, List<SquadPlayer> known, HashSet<long> taken)
     {
-        var squads = _conn.Rows<(long Club, long Competition, long Player, long Level, string BirthDate, long Position)>("""
-            SELECT c.id, c.competition_id, p.id, p.level, p.birth_date, p.registered_position
+        var squads = _conn.Rows<(long Club, long Competition, long Player, long Level, string BirthDate, long Position, long Youth)>("""
+            SELECT c.id, c.competition_id, p.id, p.level, p.birth_date, p.registered_position, p.youth
             FROM club c JOIN competition co ON co.id = c.competition_id JOIN player p ON p.club_id = c.id
             LEFT JOIN player_growth g ON g.player_id = p.id
             WHERE co.nation_id = @nation AND coalesce(g.retired, 0) = 0
@@ -81,18 +138,19 @@ public sealed partial class CareerGame
             """, new { nation });
         if (squads.Count == 0) return;
 
-        var budgets = _conn.Rows<(long Club, long Transfer, long Wage)>("""
-            SELECT k.club_id, k.transfer_budget, k.wage_budget FROM career_club k
+        var budgets = _conn.Rows<(long Club, long Transfer, long Wage, long Bill)>("""
+            SELECT k.club_id, k.transfer_budget, k.wage_budget, k.wage_bill FROM career_club k
             JOIN club c ON c.id = k.club_id JOIN competition co ON co.id = c.competition_id
             WHERE co.nation_id = @nation
-            """, new { nation }).ToDictionary(b => b.Club, b => (b.Transfer, b.Wage));
+            """, new { nation }).ToDictionary(b => b.Club, b => (b.Transfer, b.Wage, b.Bill));
 
         var traders = squads
             .GroupBy(r => (r.Club, r.Competition))
             .Where(g => g.Key.Competition != ownLeague)
             .Select(g => new Trader(g.Key.Club, g.Key.Competition, nation,
                 g.Select(r => Known(r.Player, (int)r.Level, r.BirthDate, (int)r.Position, d)).ToList(),
-                budgets.GetValueOrDefault(g.Key.Club).Transfer, budgets.GetValueOrDefault(g.Key.Club).Wage))
+                budgets.GetValueOrDefault(g.Key.Club).Transfer, budgets.GetValueOrDefault(g.Key.Club).Wage,
+                budgets.GetValueOrDefault(g.Key.Club).Bill))
             .ToList();
 
         // who can be had here: everyone at the country's clubs, the free agents of its own —
@@ -113,8 +171,17 @@ public sealed partial class CareerGame
         var byClub = traders.ToDictionary(t => t.Club);
         // how many each club holds, kept up to date as players move, so a club at the floor is
         // never sold down below it
-        var held = traders.ToDictionary(t => t.Club, t => t.Squad.Count);
+        var seniors = squads.Where(r => r.Youth == 0).GroupBy(r => r.Club).ToDictionary(g => g.Key, g => g.Count());
+        var held = traders.ToDictionary(t => t.Club, t => seniors.GetValueOrDefault(t.Club));
         var pool = traders.SelectMany(t => t.Squad).Concat(free).ToList();
+        // and the men the whole world knows about, at clubs in other countries
+        foreach (var owner in _abroad.Values.Where(t => t.Nation != nation))
+        {
+            byClub.TryAdd(owner.Club, owner);
+            held.TryAdd(owner.Club, _abroadHeld.GetValueOrDefault(owner.Club));
+            foreach (var p in owner.Squad.Where(p => p.Level >= KnownAbroad && at.TryAdd(p.Id, owner.Club)))
+                pool.Add(p);
+        }
         // the day's signings, shared across every country trading today: a free agent the world
         // over can be wanted in two places at once and must not go to both
         var sold = taken;
@@ -122,9 +189,16 @@ public sealed partial class CareerGame
         foreach (var club in traders)
         {
             var rng = Seeded.Rng(seed, 22, club.Club * 100_000 + d.DayNumber);
-            if (rng.NextDouble() >= WorldBuyChance) continue;
-            if (club.Squad.Count >= WorldFullSquad) continue;
-            Sign(club, pool, at, byClub, held, sold, d, rng);
+            // a club without the keepers it needs is in the market every day it can be, not one in four
+            // a club with a line it cannot fill from its own starters is in the market every day it
+            // can be, not one in four, and so is one with fewer than two keepers
+            var needy = ShortLines(club).Count > 0 || club.Squad.Count(p => p.Position == Positions.GK) < MinKeepers;
+            var short_ = held.GetValueOrDefault(club.Club) < WorldShortSquad;
+            if (!needy && !short_ && rng.NextDouble() >= WorldBuyChance) continue;
+            // a first team as big as a squad needs takes only a man who would walk into its eleven
+            var eleven = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
+            var full = club.Squad.Count(p => p.Level >= eleven - FirstTeamBelow) >= WorldFullSquad;
+            Sign(club, pool, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy);
         }
         // and the ones with a youngster who is not getting a game send him out (CareerGame.Loans)
         LoansIn(traders, at, held, sold, d, seed);
@@ -132,7 +206,7 @@ public sealed partial class CareerGame
 
     /// <summary>One club's go at the line it is shortest of, within what it can pay.</summary>
     void Sign(Trader club, List<SquadPlayer> pool, Dictionary<long, long> at, Dictionary<long, Trader> byClub,
-              Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng)
+              Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng, bool upgradesOnly = false, bool lineFirst = true)
     {
         var strength = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
         // the same manager as picks the side picks the signing (CareerGame.Managers). Out here the
@@ -140,10 +214,20 @@ public sealed partial class CareerGame
         // eye comes down to the shape he needs and the age he leans towards
         var style = StyleOf(club.Club);
         var needs = Needs(club.Club, club.Squad).OrderByDescending(n => n.Value).Select(n => n.Key).ToList();
-        var positions = needs.Count > 0
-            ? needs.Take(2).ToArray()
-            : [style.Wants.Keys.ElementAt(rng.Next(style.Wants.Count))];
-        var bill = club.Squad.Sum(p => Economy.Wage(Economy.Value(p.Level, p.Age)));
+        // a club short of keepers looks for one before anything else, and one short of starters in
+        // any line of its shape looks for that line: a man good enough to start, not one more body
+        var lines = lineFirst ? ShortLines(club) : [];
+        var forLine = !lineFirst ? null
+            : club.Squad.Count(p => p.Position == Positions.GK) < MinKeepers ? LineCover.Keeper
+            : lines.Count > 0 ? lines[0] : (int?)null;
+        var positions = forLine is { } line
+            ? LineCover.PositionsOf(line, Formations.ByName(ShapeOf(club.Club)))
+            : needs.Count > 0
+                ? needs.Take(2).ToArray()
+                : [style.Wants.Keys.ElementAt(rng.Next(style.Wants.Count))];
+        // what it really pays: the source data's whole lists of youth and reserves priced at a
+        // first-team wage came to more than a big club's wage budget, so none of them could add a man
+        var bill = club.Bill > 0 ? club.Bill : club.Squad.Sum(p => Economy.Wage(Economy.Value(p.Level, p.Age)));
 
         // what a club sees when it looks at a man: not only the player he is, but the one he is
         // going to be. A nineteen-year-old three levels below your eleven with another ten in him
@@ -155,14 +239,38 @@ public sealed partial class CareerGame
 
         var want = pool
             .Where(p => positions.Contains(p.Position) && !sold.Contains(p.Id) && at.GetValueOrDefault(p.Id) != club.Club)
-            .Where(p => at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || held.GetValueOrDefault(seller) > MinSquad))
+            .Where(p => at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || held.GetValueOrDefault(seller) > WorldSellFloor))
+            .Where(p => !_settling.Contains(p.Id))
+            // a club lets a man from its eleven go only to a club at least as strong as itself:
+            // stars move up, not down, and a big club does not sell its centre-back to a side in
+            // the bottom half because the fee covered his value
+            .Where(p => at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || !byClub.TryGetValue(seller, out var owner)
+                        || !InEleven(owner, p.Id) || strength >= Eleven(owner)))
             // how far below its eleven it will look depends on how young the man is, and what it
             // weighs him at depends on whether it is short of men his age (Sim/SquadAges.cs)
             .Where(p => Reach(p) >= strength - 3 - SquadAges.Allowance(p.Age) && p.Level <= strength + 5)
+            .Where(p => !upgradesOnly || p.Level >= strength)
+            // bought to fill a line, he has to be good enough to play in it
+            .Where(p => forLine == null || p.Level >= strength - LineCover.StarterBelow)
             .Where(p => p.Age <= (at.ContainsKey(p.Id) ? 31 : 33))
+            // nobody sells a man it cannot spare: one whose line would be left with fewer starters
+            // than its shape needs, or a keeper it has only two of. Werder Bremen once sold two
+            // keepers in a summer, lost the third at the end of his contract and played a
+            // centre-back in goal until January
+            .Where(p => at.GetValueOrDefault(p.Id) is var sellerClub && (sellerClub == 0
+                        || !byClub.TryGetValue(sellerClub, out var selling)
+                        || Cover(selling).CanSpare(p.Position, p.Level)))
             .OrderByDescending(p => Reach(p) + SquadAges.Lean(club.Squad, p.Age)
                                              + style.Fit(p.Level, p.Age, p.Abilities)).Take(8).ToList();
-        if (want.Count == 0) return;
+        if (want.Count == 0)
+        {
+            // nobody to be had for the line it is short of: it shops as it otherwise would
+            // — and a full first team, as everywhere, only for a man who walks into its eleven
+            if (forLine != null)
+                Sign(club, pool, at, byClub, held, sold, d, rng,
+                    upgradesOnly: club.Squad.Count(x => x.Level >= strength - FirstTeamBelow) >= WorldFullSquad, lineFirst: false);
+            return;
+        }
 
         var p = want[rng.Next(want.Count)];
         var value = Economy.Value(p.Level, p.Age, PotentialOf(p.Id, p.Level, p.Age, Nullable(at.GetValueOrDefault(p.Id))));
@@ -189,8 +297,14 @@ public sealed partial class CareerGame
         sold.Add(p.Id);
         // the seller loses him from the side it is still trading with today, so the next club to
         // come in is weighed against the squad as it now is rather than as it was this morning
-        if (seller != 0 && byClub.TryGetValue(seller, out var from)) from.Squad.RemoveAll(x => x.Id == p.Id);
+        if (seller != 0 && byClub.TryGetValue(seller, out var from))
+        {
+            from.Squad.RemoveAll(x => x.Id == p.Id);
+            Forget(from);
+        }
+        Forget(club);
         if (seller != 0) held[seller] = held.GetValueOrDefault(seller) - 1;
+        if (seller != 0 && _abroadHeld.ContainsKey(seller)) _abroadHeld[seller]--;
         held[club.Club] = held.GetValueOrDefault(club.Club) + 1;
         at[p.Id] = club.Club;
         club.Squad.Add(p);
@@ -204,6 +318,82 @@ public sealed partial class CareerGame
     static bool Key(Dictionary<long, Trader> byClub, long seller, long player) =>
         byClub.TryGetValue(seller, out var owner)
         && owner.Squad.OrderByDescending(x => x.Level).Take(KeyPlayers).Any(x => x.Id == player);
+
+    /// <summary>
+    /// A club's lines as the market reads them: its bar for a starter, how many starters it has in
+    /// each line and how many its shape needs, and its keepers. Worked out once and kept until the
+    /// club buys or sells: read for every candidate of every club on every trading day it cost a
+    /// summer window five times as long as the trading itself.
+    /// </summary>
+    sealed record LineState(double Floor, Dictionary<int, int> Starters, Dictionary<int, int> Wanted, int Keepers)
+    {
+        public bool CanSpare(int position, int level)
+        {
+            if (position == Positions.GK && Keepers <= MinKeepers) return false;
+            if (level < Floor) return true;
+            var line = LineCover.Of(position);
+            return Starters.GetValueOrDefault(line) - 1 >= Wanted.GetValueOrDefault(line);
+        }
+
+        public List<int> Short() => Wanted.Select(w => (Line: w.Key, Short: w.Value - Starters.GetValueOrDefault(w.Key)))
+            .Where(x => x.Short > 0).OrderByDescending(x => x.Short).ThenBy(x => x.Line).Select(x => x.Line).ToList();
+    }
+
+    readonly Dictionary<Trader, LineState> _cover = new(ReferenceEqualityComparer.Instance);
+
+    /// <summary>
+    /// What is remembered about a squad, dropped: everything here is read off the players a
+    /// <see cref="Trader"/> holds, so a man leaving it or joining it makes all of it wrong at
+    /// once. Both caches are dropped together, through one call, because they went out of date
+    /// together and the loans below once forgot one of them.
+    /// </summary>
+    void Forget(Trader club)
+    {
+        _cover.Remove(club);
+        _eleven.Remove(club);
+    }
+
+    /// <summary>And the whole of it, for a new day: the traders are built again anyway.</summary>
+    void ForgetSquads()
+    {
+        _cover.Clear();
+        _eleven.Clear();
+    }
+
+    LineState Cover(Trader club)
+    {
+        if (_cover.TryGetValue(club, out var known)) return known;
+        var squad = club.Squad.Select(p => (p.Position, p.Level)).ToList();
+        var floor = LineCover.Eleven(squad.Select(p => p.Level)) - LineCover.StarterBelow;
+        return _cover[club] = new LineState(floor, LineCover.Starters(squad), LineCover.Wanted(Formations.ByName(ShapeOf(club.Club))),
+            squad.Count(p => p.Position == Positions.GK));
+    }
+
+    /// <summary>The lines of a club's shape it has too few starters for (Sim/LineCover.cs).</summary>
+    List<int> ShortLines(Trader club) => Cover(club).Short();
+
+    /// <summary>
+    /// A squad's best eleven: who they are, and how good they are. Kept beside <see cref="_cover"/>
+    /// and cleared with it, because it goes out of date on the same event — a player leaving a
+    /// squad or joining one. Both the questions below are asked of the selling club for every
+    /// player a buyer looks at, and sorting the seller's whole squad again each time was half of
+    /// what a window Monday cost.
+    /// </summary>
+    readonly Dictionary<Trader, (HashSet<long> Men, double Level)> _eleven = new(ReferenceEqualityComparer.Instance);
+
+    (HashSet<long> Men, double Level) Best(Trader owner)
+    {
+        if (_eleven.TryGetValue(owner, out var known)) return known;
+        var best = owner.Squad.OrderByDescending(x => x.Level).Take(11).ToList();
+        return _eleven[owner] = (best.Select(x => x.Id).ToHashSet(),
+                                 best.Count == 0 ? 0 : best.Average(x => (double)x.Level));
+    }
+
+    /// <summary>Whether a man is one of the eleven best of the squad that holds him.</summary>
+    bool InEleven(Trader owner, long player) => Best(owner).Men.Contains(player);
+
+    /// <summary>The level of a squad's best eleven, which is what the clubs of the market weigh each other by.</summary>
+    double Eleven(Trader owner) => Best(owner).Level;
 
     /// <summary>How many of a club's best are the ones it asks more for.</summary>
     const int KeyPlayers = 3;

@@ -5,7 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
 import {
-  Award, CountryDivision, CountrySeason, CupPlaces, LeaderRow, NationRankRow, PlaceMark, SeasonOutcomeRow,
+  Award, CountryDivision, CountrySeason, CupPlaces, Fixture, LeaderRow, NationRankRow, PlaceMark, SeasonOutcomeRow,
   StandingRow, WorldCompetition, WorldLeagueRow,
 } from '../core/models';
 import { Column, DataList } from '@ui/shared/data-list';
@@ -85,8 +85,8 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
           </div>
           @if (seasons().length > 1) {
             <div class="segs seasons">
-              @for (y of seasons().slice(0, 3); track y) {
-                <button class="seg" [class.on]="y === season()" (click)="pickSeason(y)">{{ label(y) }}</button>
+              @for (y of seasons(); track y.year) {
+                <button class="seg" [class.on]="y.year === season()" (click)="pickSeason(y.year)">{{ y.label }}</button>
               }
             </div>
           }
@@ -115,6 +115,32 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
             } @else {
               <p class="empty-state">{{ tournament() ? tournament() + ' has not been played yet.'
                 : 'This division has not played a match this season.' }}</p>
+            }
+          }
+          @case ('Results') {
+            @if (rounds().length) {
+              <div class="rounds">
+                @for (r of rounds(); track r.key) {
+                  <section class="round" [class.now]="r.key === thisRound()">
+                    <header><b>{{ r.name }}</b><span>{{ r.when }}</span>
+                      @if (r.key === thisRound()) { <em>now</em> }
+                    </header>
+                    @for (f of r.games; track f.id) {
+                      <div class="game" [class.yours]="f.yours" [class.later]="f.homeGoals === null">
+                        <span class="side home"><span class="nm">{{ f.home }}</span><fl-crest kind="clubs" [id]="f.homeId" [name]="f.home" /></span>
+                        @if (f.homeGoals !== null) {
+                          <span class="n score">{{ f.homeGoals }}–{{ f.awayGoals }}</span>
+                        } @else {
+                          <span class="score to-come">v</span>
+                        }
+                        <span class="side away"><fl-crest kind="clubs" [id]="f.awayId" [name]="f.away" /><span class="nm">{{ f.away }}</span></span>
+                      </div>
+                    }
+                  </section>
+                }
+              </div>
+            } @else {
+              <p class="empty-state">This division has no fixtures for this season yet.</p>
             }
           }
           @case ('Players') {
@@ -223,6 +249,8 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
 
     .middle { min-width: 0; min-height: 0; }
     .segs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+    /* a long career has many seasons behind it; they run along and wrap rather than being cut off */
+    .segs.seasons { flex-wrap: wrap; max-height: 76px; overflow-y: auto; }
     .seg { font: 600 12px var(--body-font); padding: 7px 13px; border: 0; border-radius: 9px; cursor: pointer;
       background: transparent; color: var(--muted); }
     .seg.on { background: var(--accent); color: #1A1205; }
@@ -232,6 +260,27 @@ const PARTS: { kind: SeasonOutcomeRow['kind']; title: string }[] = [
     .pick { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer;
       font: 600 12px var(--body-font); color: var(--muted); background: rgba(255, 255, 255, .03); }
     .pick.on { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+
+    .rounds { flex: 1; min-height: 0; overflow: auto; margin-top: 12px; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-content: start; }
+    .round { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .025); }
+    .round.now { border-color: var(--accent-line); background: var(--accent-soft); }
+    .round header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .round header b { font: 700 13px var(--heading); }
+    .round header span { font-size: 11px; color: var(--faint); }
+    .round header em { font-style: normal; margin-left: auto; font: 700 9px var(--body-font);
+      letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .game { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+      gap: 8px; padding: 4px 0; font-size: 12px; }
+    .game .side { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .game .side .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .game .side > fl-crest { --crest-size: 20px; flex: none; }
+    .game .home { justify-content: flex-end; }
+    .game .away { justify-content: flex-start; }
+    .game .score { font: 700 12px var(--heading); min-width: 34px; text-align: center; }
+    .game .to-come { color: var(--faint); font-weight: 500; }
+    .game.later .side { color: var(--muted); }
+    .game.yours { font-weight: 700; }
 
     .outcome { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 14px; align-content: start; margin-top: 12px; }
@@ -299,6 +348,8 @@ export class WorldCountryPage extends CareerPage {
   protected readonly picked = signal('');
   protected readonly view = signal('');
   protected readonly table = signal<StandingRow[]>([]);
+  /** Every fixture of the picked league's season, played and still to come. */
+  protected readonly fixtures = signal<Fixture[]>([]);
   /** The halves the league is played in (Apertura, Clausura); empty for one season-long table. */
   protected readonly tournaments = signal<string[]>([]);
   /** The half whose own table is being read, or null for the season's, which is the default. */
@@ -357,7 +408,9 @@ export class WorldCountryPage extends CareerPage {
   protected readonly views = computed(() => {
     if (!this.picked()) return ['Season'];
     const own = this.pickedIsYours() ? ['Players', 'Awards'] : [];
-    return this.pickedIsCup() ? ['Bracket', ...own, 'Season'] : ['Table', ...own, 'Season'];
+    // a cup's ties are its bracket, which already shows both the played and the still to come;
+    // a league's are a list of its rounds
+    return this.pickedIsCup() ? ['Bracket', ...own, 'Season'] : ['Table', 'Results', ...own, 'Season'];
   });
 
   protected readonly viewOf = computed(() => {
@@ -407,8 +460,15 @@ export class WorldCountryPage extends CareerPage {
     return ['var(--good)', 'var(--info)', 'var(--accent)', 'var(--warning)', 'var(--loss)'][Math.min(level, 5) - 1] ?? 'var(--purple)';
   }
 
+  /**
+   * What this country calls a season. A country that plays January to December calls it "2026";
+   * one that plays across the turn of the year calls the same season "2026/27", and the name is
+   * the country's to give, not ours — so it is read off the list the engine sends.
+   */
   protected label(year: number | null) {
-    return year === null ? '' : `${year}/${String((year + 1) % 100).padStart(2, '0')}`;
+    if (year === null) return '';
+    const known = this.seasons().find(s => s.year === year);
+    return known ? known.label : `${year}/${String((year + 1) % 100).padStart(2, '0')}`;
   }
 
   protected shortDay(iso: string | null) {
@@ -476,6 +536,7 @@ export class WorldCountryPage extends CareerPage {
     // nothing here, so the table opens on the season's again
     this.tournaments.set([]);
     this.tournament.set(null);
+    this.fixtures.set([]);
     const division = this.divisions().find(d => d.leagueId === id);
     const isLeague = division || this.competitions().find(c => c.id === id)?.kind === 'league';
     await this.notify.guard(async () => {
@@ -484,6 +545,10 @@ export class WorldCountryPage extends CareerPage {
         this.table.set(view.table);
         this.marks.set(view.places ?? []);
         this.tournaments.set(view.league?.tournaments ?? []);
+        // the rounds are read beside the table rather than only when the tab is opened: it is one
+        // call, and the tab is then there to be switched to without a wait
+        void this.api.worldLeagueFixtures(id, undefined, this.season() ?? undefined)
+          .then(f => this.fixtures.set(f.fixtures)).catch(() => undefined);
         return;
       }
       const cup = await this.api.worldCup(id, this.season() ?? undefined);
@@ -491,6 +556,37 @@ export class WorldCountryPage extends CareerPage {
     });
     void this.readYours();
   }
+
+  /**
+   * The season as rounds: each matchday, when it is played, and its matches. A round is named for
+   * the phase its matches belong to where the league has them, so an Apertura round and a
+   * Clausura round of the same number are not run together.
+   */
+  protected readonly rounds = computed(() => {
+    const by = new Map<string, { key: string; name: string; when: string; games: Fixture[] }>();
+    for (const f of this.fixtures()) {
+      const key = roundKey(f);
+      const at = by.get(key);
+      if (at) { at.games.push(f); continue; }
+      by.set(key, {
+        key,
+        name: f.stage ? `${f.stage} · round ${f.round}` : `Matchday ${f.round}`,
+        when: day(f.date),
+        games: [f],
+      });
+    }
+    return [...by.values()];
+  });
+
+  /**
+   * The round the league is on: the last one with a match played, which is where the season is
+   * now. It is the one the list marks, so the eye lands on today rather than on August. It is
+   * named by its key, because an Apertura's round 12 and a Clausura's are both round 12.
+   */
+  protected readonly thisRound = computed(() => {
+    const played = this.fixtures().filter(f => f.homeGoals !== null);
+    return played.length ? roundKey(played[played.length - 1]) : '';
+  });
 
   /**
    * One half of the season, or the season itself. Only the table changes: the places down its
@@ -574,4 +670,12 @@ export class WorldCountryPage extends CareerPage {
   protected back() {
     void this.router.navigateByUrl('/world');
   }
+}
+
+/**
+ * What tells one round from another: its number, and the part of the season it belongs to. A
+ * league played in halves has a round 12 in each of them, and they are not the same matchday.
+ */
+function roundKey(f: Fixture) {
+  return `${f.stage ?? ''}#${f.round}`;
 }

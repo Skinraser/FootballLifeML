@@ -98,15 +98,63 @@ public class MatchCalibrationTests(ITestOutputHelper output)
     [Fact]
     public void A_much_better_side_wins_but_not_by_cricket_scores()
     {
-        // two divisions apart, about 12 levels
+        // 12 levels: in this database England's divisions are about three levels apart, so this is
+        // a Premier League side away at a National League one — the FA Cup's third round
         var s = Run(Side(62, TeamPlan.Default, 1), Side(74, TeamPlan.Default, 100), 2000);
         output.WriteLine(s.ToString());
-        Assert.InRange(s.AwayGoals, 1.8, 2.9);
-        Assert.InRange(s.HomeGoals, 0.45, 1.1);
-        Assert.InRange(s.HomeWins, 0.06, 0.2);
-        // a cup tie between sides this far apart ends in a hiding now and then, not as a rule
-        Assert.InRange(s.BigWins, 0.05, 0.25);
-        Assert.True(s.MostGoals <= 10, $"a match had {s.MostGoals} goals");
+        Assert.InRange(s.AwayGoals, 2.4, 3.6);
+        Assert.InRange(s.HomeGoals, 0.35, 0.9);
+        // the giant-killing still happens, a few times in a hundred
+        Assert.InRange(s.HomeWins, 0.02, 0.1);
+        // and a hiding is common at this distance without being the rule
+        Assert.InRange(s.BigWins, 0.15, 0.4);
+        Assert.True(s.MostGoals <= 12, $"a match had {s.MostGoals} goals");
         Assert.Equal(11, s.MostOnPitch);
+    }
+
+    [Fact]
+    public void A_few_levels_inside_a_league_tell_but_do_not_decide()
+    {
+        // three levels is a top-four squad against a mid-table one. At home it should win about
+        // two matches in three, as such a side does; away it still drops points half the time
+        var home = Run(Side(81, TeamPlan.Default, 1), Side(78, TeamPlan.Default, 100), 2000, seed: 1);
+        var away = Run(Side(78, TeamPlan.Default, 1), Side(81, TeamPlan.Default, 100), 2000, seed: 2);
+        output.WriteLine(home.ToString());
+        output.WriteLine(away.ToString());
+        Assert.InRange(home.HomeWins, 0.56, 0.70);
+        Assert.InRange(1 - away.HomeWins - away.Draws, 0.44, 0.60);
+        // and it is a football score, not a rout
+        Assert.InRange(home.BigWins, 0.02, 0.12);
+    }
+
+    [Fact]
+    public void No_way_of_playing_is_worth_a_season_on_its_own()
+    {
+        // every manager's style against every other, with the same players: what each takes over a
+        // season. Instructions are trades — a deep block wins the ball deep, a narrow side gives the
+        // flanks away — so none of them should carry a side up the table by itself
+        var styles = ManagerStyles.All;
+        var points = new double[styles.Count];
+        var games = new int[styles.Count];
+        const int matches = 120;
+        for (var i = 0; i < styles.Count; i++)
+        for (var j = 0; j < styles.Count; j++)
+        {
+            if (i == j) continue;
+            var home = Side(78, styles[i].Plan, 1, styles[i].Formation);
+            var away = Side(78, styles[j].Plan, 100, styles[j].Formation);
+            for (var k = 0; k < matches; k++)
+            {
+                var r = MatchSim.Play(home, away, new Random(k * 977 + i * 31 + j));
+                points[i] += r.HomeGoals > r.AwayGoals ? 3 : r.HomeGoals == r.AwayGoals ? 1 : 0;
+                points[j] += r.AwayGoals > r.HomeGoals ? 3 : r.HomeGoals == r.AwayGoals ? 1 : 0;
+                games[i]++; games[j]++;
+            }
+        }
+        var season = Enumerable.Range(0, styles.Count).Select(i => (styles[i].Name, Points: 38 * points[i] / games[i])).ToList();
+        foreach (var s in season) output.WriteLine($"{s.Name}: {s.Points:0.0} a season");
+        var mean = season.Average(s => s.Points);
+        // it used to be 63 for counter-attacking and 44 for pressing high
+        Assert.All(season, s => Assert.InRange(s.Points, mean - 5, mean + 5));
     }
 }

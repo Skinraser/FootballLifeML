@@ -1191,7 +1191,12 @@ export interface MyCompetition {
   badgeId: number;
 }
 
-export interface CupView { id: string; name: string; country: string; rounds: CupRound[]; winner: string | null }
+export interface CupView {
+  id: string; name: string; country: string; rounds: CupRound[]; winner: string | null;
+  /** The season being read, and every season the career has, newest first. */
+  year: number;
+  seasons: SeasonName[];
+}
 
 // ---- a continental competition's season (FootballLifeModing.Engine/CareerGame.Continental.cs) ----
 
@@ -1249,7 +1254,14 @@ export interface ContinentalView {
   id: string; name: string; body: string; edition: string; stages: ContStage[]; winner: string | null;
   /** The countries whose clubs take part; empty for national teams. */
   countries: ContCountry[];
+  /** The edition being read, as the career counts them. */
+  year: number;
+  /** Every edition this save holds, newest first. */
+  editions: ContEdition[];
 }
+
+/** One edition of a competition: the year the career counts it by, and what it is called. */
+export interface ContEdition { year: number; label: string }
 
 /** A saved career: one database a save (Api.SaveStore). */
 export interface SaveInfo {
@@ -1370,13 +1382,16 @@ export interface CountryDivision {
   rows: SeasonOutcomeRow[];
 }
 
+/** A season of a country: the year it starts in, and what the country calls it ("2026", "2026/27"). */
+export interface SeasonName { year: number; label: string }
+
 export interface CountrySeason {
   country: number;
   name: string;
   nationId: number | null;
   season: number;
-  /** Every season the career has, newest first. */
-  seasons: number[];
+  /** Every season the career has, newest first, named the way this country names them. */
+  seasons: SeasonName[];
   divisions: CountryDivision[];
 }
 

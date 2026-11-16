@@ -64,7 +64,7 @@ public class RegionalLevelTests
                             ["registered_position"] = (long)SquadPositions[i], ["height"] = 180L, ["weight"] = 75L,
                         };
                         foreach (var a in Schemas.Abilities)
-                            values[Schemas.ColumnOf(a)] = (long)Math.Min(99, (league == "Top Flight" ? 60 : 48) + c * 4 + i % 3);
+                            values[Schemas.ColumnOf(a)] = (long)Math.Min(99, (league == "Top Flight" ? 56 : 44) + c * 6 + i % 3);
                         db.Insert(Schemas.Player, values, tx);
                     }
                 }
