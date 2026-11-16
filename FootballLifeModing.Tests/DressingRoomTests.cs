@@ -351,20 +351,51 @@ public class DressingRoomTests
     {
         var hard = new Personality(10, 10, 10, 14, 19);
         var brittle = new Personality(10, 10, 10, 3, 2);
-        var losing = new TalkRoom(Underdog: true, Home: false, Form: -0.8);
-        var cruising = new TalkRoom(Underdog: false, Home: true, Form: 0.8);
+        // losing is not having it coming: a weak side losing is a weak side
+        var outmatched = new TalkRoom(Underdog: true, Home: false, Form: -0.8);
+        // this is: a squad eight places below the table its strength says it belongs in
+        var letting = new TalkRoom(Underdog: false, Home: false, Form: -0.6, Behind: 8);
 
-        // a determined man takes it; a brittle one folds, whatever the week
-        Assert.True(Talks.Reaction(Talks.Blast, hard, losing, Morale.Settled, 0.5) > Talks.Lifted);
-        Assert.True(Talks.Reaction(Talks.Blast, brittle, losing, Morale.Settled, 0.5) < Talks.Stung);
+        // a steady, determined man answers it; a brittle one hears only the shouting
+        Assert.True(Talks.Reaction(Talks.Blast, hard, letting, Morale.Settled, 0.5) > Talks.Lifted);
+        Assert.True(Talks.Reaction(Talks.Blast, brittle, letting, Morale.Settled, 0.5) < Talks.Stung);
 
-        // and it reads as unfair after a good run, even to the man who can take it
-        Assert.True(Talks.Reaction(Talks.Blast, hard, losing, Morale.Settled, 0.5)
-                  > Talks.Reaction(Talks.Blast, hard, cruising, Morale.Settled, 0.5));
+        // telling off a side that is simply not good enough is telling it off for not being good
+        // enough, and an ordinary man takes it as badly as that deserves
+        var ordinary = new Personality(10, 10, 10, 10, 10);
+        Assert.True(Talks.Reaction(Talks.Blast, ordinary, outmatched, Morale.Settled, 0.5) < Talks.Stung);
+        // the hardest man alive answers it wherever it comes, which is most of what makes him
+        // that — he is a sliver of a squad, not a reason to shout at one
+        Assert.True(Talks.Reaction(Talks.Blast, hard, outmatched, Morale.Settled, 0.5) > 0);
 
-        // a man already down takes it hardest of anyone
-        Assert.True(Talks.Reaction(Talks.Blast, hard, losing, 20, 0.5)
-                  < Talks.Reaction(Talks.Blast, hard, losing, Morale.Settled, 0.5));
+        // a man already down still takes it harder than one who is not
+        Assert.True(Talks.Reaction(Talks.Blast, hard, letting, 20, 0.5)
+                  < Talks.Reaction(Talks.Blast, hard, letting, Morale.Settled, 0.5));
+    }
+
+    [Fact]
+    public void Every_thing_you_can_say_is_the_right_thing_to_say_somewhere()
+    {
+        // the question this answers: is there ever a reason to tear into them? There was not —
+        // encouragement beat a blast in every state worth measuring, which made one of the five
+        // a trap and another a free win. Each now has a room it is the best thing to say in.
+        var people = Enumerable.Range(1, 600).Select(id => Personality.Of(99, id)).ToList();
+
+        string Best(TalkRoom room, double morale, double share) => Talks.All
+            .OrderByDescending(tone => people.Average(w => Talks.Reaction(tone, w, room, morale, share)))
+            .First();
+
+        // a squad well below the table its strength says it belongs in has it coming
+        Assert.Equal(Talks.Blast, Best(new TalkRoom(false, false, -0.6, 8), Morale.Settled, 0.6));
+        // one simply outmatched needs telling it can win
+        Assert.Equal(Talks.Encourage, Best(new TalkRoom(true, false, -0.6), Morale.Settled, 0.6));
+        // and a man out of the side wants to hear he was picked, whatever else is going on
+        Assert.Equal(Talks.Trust, Best(new TalkRoom(false, true, 0.8), 80, 0.0));
+
+        // the soft word is actively wrong where the hard one is right: a side letting you down
+        // is not a side to be told it is doing fine
+        var letting = new TalkRoom(false, false, -0.6, 8);
+        Assert.True(people.Average(w => Talks.Reaction(Talks.Encourage, w, letting, Morale.Settled, 0.6)) < 0);
     }
 
     [Fact]

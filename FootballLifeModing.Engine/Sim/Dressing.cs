@@ -156,7 +156,12 @@ public static class Morale
 /// <param name="Underdog">The weaker side today, when being told they can win it means something.</param>
 /// <param name="Home">At home, where a crowd expects rather than hopes.</param>
 /// <param name="Form">The last five, -1 having lost the lot to +1 having won it.</param>
-public sealed record TalkRoom(bool Underdog, bool Home, double Form)
+/// <param name="Behind">
+/// How far below the table the squad belongs in they actually are: league position minus the rank
+/// their strength says they should hold. Positive is a side doing worse than it ought to, which is
+/// the one thing a manager has a right to lose his temper about.
+/// </param>
+public sealed record TalkRoom(bool Underdog, bool Home, double Form, int Behind = 0)
 {
     /// <summary>Nothing known: a match with no history behind it.</summary>
     public static readonly TalkRoom Unknown = new(false, true, 0);
@@ -166,6 +171,12 @@ public sealed record TalkRoom(bool Underdog, bool Home, double Form)
 
     /// <summary>Losing: the state in which it will take anything that sounds like an answer.</summary>
     public bool Struggling => Form < -0.2;
+
+    /// <summary>
+    /// Worse than they ought to be, by enough places to be nobody's bad luck. Losing is not this:
+    /// a weak side losing is a weak side, and telling it off is telling it off for being weak.
+    /// </summary>
+    public bool Underachieving => Behind >= 3;
 }
 
 /// <summary>
@@ -216,9 +227,9 @@ public static class Talks
     /// <summary>When it works, in the words a coach would use — what the screen puts under the title.</summary>
     public static string What(string tone) => tone switch
     {
-        Encourage => "For a side that doubts itself, and for an underdog. Wasted on favourites at home.",
+        Encourage => "For a side that doubts itself, and for an underdog. Wasted on favourites at home, and soft on one that is better than its table.",
         Demand => "A professional hears a standard. Anybody else hears a complaint — and a squad already winning hears nagging.",
-        Blast => "Only a determined squad answers it. It falls hardest on the men already low, and reads as unfair when they have been playing well.",
+        Blast => "For a side worse than it ought to be, and only a steady, determined one answers it. Unfair to a weak side merely losing, and hardest on the men already low.",
         Trust => "You picked them. Worth most to the men in the side today who are not used to being in it, and to the ambitious.",
         _ => "Never wrong, and worth nothing — until a bad run makes saying nothing look like having no answers.",
     };
@@ -241,10 +252,12 @@ public static class Talks
         {
             Encourage =>
                 // worth most to a man who doubts himself, and to a side nobody fancies; saying it
-                // to favourites at home tells them something they already believe
+                // to favourites at home tells them something they already believe, and saying it
+                // to a side that is better than its table is letting them off
                 (1.0 - who.DeterminationShare) * 3.2
                 + (room.Underdog ? 1.6 : 0)
                 - (room.Comfortable && room.Home ? 1.4 : 0)
+                - (room.Underachieving ? 2.4 : 0)
                 - 0.4,
             Demand =>
                 // a professional hears a standard; anybody else hears a complaint, and a side
@@ -254,13 +267,16 @@ public static class Talks
                 - (room.Comfortable ? 1.2 : 0)
                 + (room.Struggling ? 0.6 : 0),
             Blast =>
-                // the hard one: it works on a squad built to take it, and only when they have it
-                // coming. A man already low takes it worst of anyone.
+                // the hard one. It works on a squad built to take it — a steady man hears the
+                // point, a brittle one hears only the shouting — and only when they have it
+                // coming, which is being worse than they ought to be rather than merely losing.
+                // A man already low still takes it harder than anyone, but not so much harder
+                // that the occasion it was built for can never arrive.
                 who.DeterminationShare * 6.8
                 - 4.2
-                - (1.0 - who.Swing) * 1.8
-                + (room.Struggling ? 1.5 : -1.2)
-                + Math.Min(0, mood) * 2.5,
+                - (who.Swing - 1.0) * 1.8
+                + (room.Underachieving ? 3.4 : -1.2)
+                + Math.Min(0, mood) * 1.2,
             Trust =>
                 // being told you were picked on purpose is worth most to a man who hears it least
                 (1.0 - share) * 3.0

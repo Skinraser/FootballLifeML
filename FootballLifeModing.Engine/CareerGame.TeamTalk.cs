@@ -72,7 +72,15 @@ public sealed partial class CareerGame
             var (ours, theirs) = m.Home == club ? (m.Hg, m.Ag) : (m.Ag, m.Hg);
             return ours > theirs ? 1.0 : ours == theirs ? 0.0 : -1.0;
         });
-        return new TalkRoom(underdog, home, form);
+        // and how far below the table their strength says they belong they actually are. This is
+        // the one thing a manager has a right to lose his temper about: a weak side losing is a
+        // weak side, but a side eight places below where it ought to be is a side not trying.
+        // It is read the way the board reads it (CareerGame.Club, BoardOf).
+        var squads = Squads(c.CompetitionId, c.Date);
+        var rank = StrengthRanks(squads).GetValueOrDefault(club, squads.Count);
+        var position = Table().FirstOrDefault(r => r.Yours && r.Played > 0)?.Position;
+        var behind = position is { } at ? at - rank : 0;
+        return new TalkRoom(underdog, home, form, behind);
     }
 
     /// <summary>Form as the screen says it: "WWDLW", newest first, or nothing at all before a ball is kicked.</summary>

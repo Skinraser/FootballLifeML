@@ -96,13 +96,21 @@ he has been playing:
 | | |
 |---|---|
 | **Say nothing much** | Never wrong, and worth nothing — until a bad run makes saying nothing look like having no answers, and then it stings. |
-| **Tell them they can win it** | For a side that doubts itself, and for an underdog. Wasted on favourites at home, who already believe it. |
+| **Tell them they can win it** | For a side that doubts itself, and for an underdog. Wasted on favourites at home, who already believe it, and **wrong** for one that is better than its table: soft words to a side letting you down. |
 | **Tell them what you expect** | A professional hears a standard. Anybody else hears a complaint — and a side already winning hears nagging. |
-| **Tear into them** | Only a determined squad answers it, and only when they have it coming. It reads as unfair after a good run, and falls hardest on the men already low. |
+| **Tear into them** | For a side **worse than it ought to be** — its league position against the rank its strength says it should hold. Only a steady, determined squad answers it; it is unfair to a weak side merely losing, and hardest on the men already low. |
 | **Tell them you picked them for a reason** | You picked them. Worth most to the men in the side today who are not used to being in it, and to the ambitious. |
 
-The room itself is `TalkRoom`: whether anybody fancies them, whether they are at home, and how the
-last five went. A little seeded noise per man per match keeps two alike players from always
+The room itself is `TalkRoom`: whether anybody fancies them, whether they are at home, how the last
+five went, and how far **below the table their strength says they belong** they actually are, read
+the way the board reads it. That last one is what a blast is for. Losing is not it — a weak side
+losing is a weak side, and telling it off is telling it off for being weak.
+
+Each of the five is the best thing to say somewhere, which a test holds them to. A side eight
+places below where it belongs: tear into them (91% lifted, none stung), and encouragement is
+actively wrong there (65% stung). A side simply outmatched: tell them they can win it (100%
+lifted). A man out of the side: tell him you picked him. Before this, encouragement beat a blast
+in every state worth measuring — one of the five was a trap and another a free win. A little seeded noise per man per match keeps two alike players from always
 reading identically, without making the same choice give a different answer twice.
 
 It reaches the pitch through morale rather than a number of its own, so a talk that lands is felt
