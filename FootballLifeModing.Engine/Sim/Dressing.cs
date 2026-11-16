@@ -152,15 +152,31 @@ public static class Morale
     public static double Clamp(double morale) => Math.Clamp(morale, Least, Most);
 }
 
+/// <summary>The room as it is when you stand up to speak: the match, not the man.</summary>
+/// <param name="Underdog">The weaker side today, when being told they can win it means something.</param>
+/// <param name="Home">At home, where a crowd expects rather than hopes.</param>
+/// <param name="Form">The last five, -1 having lost the lot to +1 having won it.</param>
+public sealed record TalkRoom(bool Underdog, bool Home, double Form)
+{
+    /// <summary>Nothing known: a match with no history behind it.</summary>
+    public static readonly TalkRoom Unknown = new(false, true, 0);
+
+    /// <summary>Winning, and favourites: the state in which a squad stops listening.</summary>
+    public bool Comfortable => Form > 0.3 && !Underdog;
+
+    /// <summary>Losing: the state in which it will take anything that sounds like an answer.</summary>
+    public bool Struggling => Form < -0.2;
+}
+
 /// <summary>
 /// What you say to them before kick-off (docs/dressing-room.md). A talk is not worth much on its
-/// own — a point or two of mood either way — but it is worth it to the right man, and the wrong
-/// word to the wrong man costs you. It reaches the pitch through morale, which is the channel the
-/// duels already read, rather than through a number of its own.
+/// own — a point or two of mood either way — but it is worth it to the right man in the right
+/// week, and the wrong word at the wrong moment costs you. It reaches the pitch through morale,
+/// which is the channel the duels already read, rather than through a number of its own.
 /// </summary>
 public static class Talks
 {
-    /// <summary>Say nothing and let them get on with it. Never wrong, never worth anything.</summary>
+    /// <summary>Say nothing and let them get on with it. Safe, until it reads as having no answers.</summary>
     public const string Calm = "calm";
 
     /// <summary>Tell them they are good enough. The young and the faint-hearted need to hear it.</summary>
@@ -172,33 +188,83 @@ public static class Talks
     /// <summary>Tear into them. A determined squad answers it; a brittle one folds.</summary>
     public const string Blast = "blast";
 
-    public static readonly string[] All = [Calm, Encourage, Demand, Blast];
+    /// <summary>Tell them you picked them for a reason. It is worth most to a man who rarely hears it.</summary>
+    public const string Trust = "trust";
+
+    public static readonly string[] All = [Calm, Encourage, Demand, Blast, Trust];
+
+    /// <summary>Above this a man was lifted by it, below the other he was stung.</summary>
+    public const double Lifted = 1.0, Stung = -1.0;
 
     public static string Title(string tone) => tone switch
     {
         Encourage => "Tell them they can win it",
         Demand => "Tell them what you expect",
         Blast => "Tear into them",
+        Trust => "Tell them you picked them for a reason",
         _ => "Say nothing much",
+    };
+
+    /// <summary>When it works, in the words a coach would use — what the screen puts under the title.</summary>
+    public static string What(string tone) => tone switch
+    {
+        Encourage => "For a side that doubts itself, and for an underdog. Wasted on favourites at home.",
+        Demand => "A professional hears a standard. Anybody else hears a complaint — and a squad already winning hears nagging.",
+        Blast => "Only a determined squad answers it. It falls hardest on the men already low, and reads as unfair when they have been playing well.",
+        Trust => "Worth most to the men who rarely hear it: the ambitious, and the ones who have not been playing.",
+        _ => "Never wrong, and worth nothing — until a bad run makes saying nothing look like having no answers.",
     };
 
     /// <summary>
     /// What one player makes of it, as a move of his morale. Everything here is small; the point
-    /// is which way it goes for whom, not how far.
+    /// is which way it goes, for whom, and in what week — the same words are a lift in one
+    /// dressing room and an insult in another.
     /// </summary>
-    /// <param name="who">His personality, which is the whole of why it lands or does not.</param>
-    /// <param name="underdog">Whether the side is the weaker one today, when being told it can win means something.</param>
-    public static double Reaction(string tone, Personality who, bool underdog) => tone switch
+    /// <param name="who">His personality, which is most of why it lands or does not.</param>
+    /// <param name="room">The match and the run behind it.</param>
+    /// <param name="morale">What he already feels; a man who is down hears everything harder.</param>
+    /// <param name="share">How much he has been playing, 0 to 1 — whether he feels part of it.</param>
+    /// <param name="jitter">-1 to 1 of seeded noise, so two alike men are not always identical.</param>
+    public static double Reaction(string tone, Personality who, TalkRoom room, double morale, double share, double jitter = 0)
     {
-        Encourage =>
-            // it is worth most to a man who doubts himself, and nothing to one who does not
-            (1.0 - who.DeterminationShare) * 3.5 + (underdog ? 1.5 : 0) - 0.5,
-        Demand =>
-            // a professional hears a standard; anybody else hears a complaint
-            who.ProfessionalismShare * 4.0 - 1.8,
-        Blast =>
-            // the hard one: it works, but only on a squad built to take it
-            who.DeterminationShare * 7.0 - 4.5 - (1.0 - who.Swing) * 2.0,
-        _ => 0.2,
-    };
+        // how far from settled he is, negative when he is below it: it colours everything he hears
+        var mood = (morale - Morale.Settled) / 35.0;
+        var move = tone switch
+        {
+            Encourage =>
+                // worth most to a man who doubts himself, and to a side nobody fancies; saying it
+                // to favourites at home tells them something they already believe
+                (1.0 - who.DeterminationShare) * 3.2
+                + (room.Underdog ? 1.6 : 0)
+                - (room.Comfortable && room.Home ? 1.4 : 0)
+                - 0.4,
+            Demand =>
+                // a professional hears a standard; anybody else hears a complaint, and a side
+                // already winning hears it as nagging
+                who.ProfessionalismShare * 4.2
+                - 1.7
+                - (room.Comfortable ? 1.2 : 0)
+                + (room.Struggling ? 0.6 : 0),
+            Blast =>
+                // the hard one: it works on a squad built to take it, and only when they have it
+                // coming. A man already low takes it worst of anyone.
+                who.DeterminationShare * 6.8
+                - 4.2
+                - (1.0 - who.Swing) * 1.8
+                + (room.Struggling ? 1.5 : -1.2)
+                + Math.Min(0, mood) * 2.5,
+            Trust =>
+                // being told you were picked on purpose is worth most to a man who hears it least
+                (1.0 - share) * 3.0
+                + who.AmbitionShare * 1.6
+                - 1.0,
+            _ =>
+                // saying nothing is safe, until a bad run makes it look like having nothing to say
+                0.3 + (room.Struggling ? room.Form * 2.0 : 0),
+        };
+        return move + jitter * 0.6;
+    }
+
+    /// <summary>How he took it, in the word the screen uses.</summary>
+    public static string Took(double move) => move > Lifted ? "lifted" : move < Stung ? "stung" : "unmoved";
 }

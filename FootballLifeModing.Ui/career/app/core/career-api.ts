@@ -24,6 +24,7 @@ import {
   CounterResult,
   CountrySeason,
   DressingRoomView,
+  TalkOptionsView,
   TalkView,
   PromiseView,
   CupDate,
@@ -246,6 +247,7 @@ export class CareerApi {
   grantRequest = (id: number) => this.post<{ message: string }>(`/players/${id}/request/grant`, {});
   refuseRequest = (id: number, promise?: string) => this.post<{ message: string }>(`/players/${id}/request/refuse`, { promise });
   talkFor = (fixtureId: number) => this.get<TalkView | null>(`/fixtures/${fixtureId}/talk`);
+  talkOptions = (fixtureId: number) => this.get<TalkOptionsView>(`/fixtures/${fixtureId}/talk/options`);
   teamTalk = (fixtureId: number, tone: string) => this.post<TalkView>(`/fixtures/${fixtureId}/talk`, { tone });
 
   training = () => this.get<TrainingView | null>('/training');

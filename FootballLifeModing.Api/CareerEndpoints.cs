@@ -217,6 +217,9 @@ static class CareerEndpoints
         g.MapPost("/players/{id:long}/request/refuse", (World w, long id, RefuseRequest r) =>
             Run(w, c => new { message = c.RefuseRequest(id, string.IsNullOrWhiteSpace(r.Promise) ? null : r.Promise) }));
         g.MapGet("/fixtures/{id:long}/talk", (World w, long id) => Run(w, c => c.TalkFor(id)));
+        // everything you could say, and how the room would take each of it: a talk is given once,
+        // so choosing one blind was a guess rather than a decision (CareerGame.TeamTalk)
+        g.MapGet("/fixtures/{id:long}/talk/options", (World w, long id) => Run(w, c => c.TalkOptions(id)));
         g.MapPost("/fixtures/{id:long}/talk", (World w, long id, TalkRequest r) => Run(w, c => c.TeamTalk(id, r.Tone)));
 
         g.MapGet("/training", (World w) => Run(w, c => c.Training()));

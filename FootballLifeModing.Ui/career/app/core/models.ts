@@ -1323,6 +1323,30 @@ export interface TalkReaction { playerId: number; player: string; person: string
 
 export interface TalkView { fixtureId: number; tone: string; title: string; reactions: TalkReaction[] }
 
+/** One thing you could say, and how the room would take it. */
+export interface TalkOption {
+  tone: string;
+  title: string;
+  /** When this one works, in the words a coach would use. */
+  what: string;
+  lifted: number;
+  unmoved: number;
+  stung: number;
+}
+
+/** The room as it is this week, and everything you could say to it. */
+export interface TalkOptionsView {
+  fixtureId: number;
+  opponent: string;
+  underdog: boolean;
+  home: boolean;
+  /** The last five, newest first: "WWDLW"; empty before a ball is kicked. */
+  form: string;
+  options: TalkOption[];
+  /** What you have already said, when you have. */
+  said: TalkView | null;
+}
+
 export interface SeasonOutcomeView {
   /** Whether the season has been settled; until then there is nothing to show. */
   finished: boolean;

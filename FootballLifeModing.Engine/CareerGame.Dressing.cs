@@ -51,6 +51,40 @@ public sealed partial class CareerGame
     /// </summary>
     int MinutesOnOffer(long clubId, long season) => MatchesPlayed(clubId, season) * 90;
 
+    /// <summary>How many of the club's latest matches tell whether a man is in the side now.</summary>
+    internal const int RecentMatches = 5;
+
+    /// <summary>
+    /// The share of the minutes each player is getting, as he would judge it: the better of his
+    /// season and his last <see cref="RecentMatches"/> matches. The season alone never forgave a
+    /// bad autumn — a key man left out until November and in every side since was still on 60% in
+    /// March, still below the 80% his standing expects, and asked to leave while starting every
+    /// week. A man who is playing now knows it. The season still counts the other way: a regular
+    /// dropped for a fortnight is not furious at once, because he has had his games.
+    /// </summary>
+    internal Dictionary<long, double> PlayingShares(long clubId, long season, IReadOnlyCollection<long> players)
+    {
+        if (players.Count == 0) return [];
+        var offered = Math.Max(1, MinutesOnOffer(clubId, season));
+        var stats = SeasonStats(season, players);
+        var recent = _conn.Rows<long>("""
+            SELECT id FROM fixture WHERE season = @season AND home_goals IS NOT NULL
+              AND (home_club_id = @clubId OR away_club_id = @clubId)
+            ORDER BY date DESC, id DESC LIMIT @n
+            """, new { season, clubId, n = RecentMatches }).ToList();
+        var lately = recent.Count == 0 ? new Dictionary<long, long>()
+            : _conn.Rows<(long Id, long Minutes)>("""
+                SELECT player_id, sum(minute_off - minute_on) FROM player_match
+                WHERE fixture_id IN @recent AND player_id IN @players GROUP BY player_id
+                """, new { recent, players }).ToDictionary(r => r.Id, r => r.Minutes);
+        return players.ToDictionary(id => id, id =>
+        {
+            var whole = (stats.GetValueOrDefault(id)?.Minutes ?? 0) / (double)offered;
+            var now = recent.Count == 0 ? 0 : lately.GetValueOrDefault(id) / (recent.Count * 90.0);
+            return Math.Min(1, Math.Max(whole, now));
+        });
+    }
+
     /// <summary>Morale for a club's players, settled for anyone who has never had a row written.</summary>
     internal Dictionary<long, double> MoraleAt(long clubId) =>
         _conn.Rows<(long Id, double Morale)>(
@@ -82,23 +116,23 @@ public sealed partial class CareerGame
         if (squad.Count == 0) return;
         // nothing has been played yet, so there is nothing for anybody to feel left out of
         if (MatchesPlayed(club, c.Season) < MatchesBeforeItCounts) return;
-        var offered = Math.Max(1, MinutesOnOffer(club, c.Season));
-        var stats = SeasonStats(c.Season, squad.Select(p => p.Id).ToList());
+        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
         var now = MoraleAt(club);
         var next = new Dictionary<long, double>();
+        var playingHisPart = new HashSet<long>();
         foreach (var p in squad)
         {
             var rank = squad.Count(q => q.Level > p.Level);
             var status = ContractOf(p.Id)?.Status ?? SquadStatus.Of(rank, p.Age);
-            var minutes = stats.GetValueOrDefault(p.Id)?.Minutes ?? 0;
-            next[p.Id] = Morale.AfterWeek(now.GetValueOrDefault(p.Id, Morale.Settled), PersonOf(p.Id),
-                minutes / (double)offered, status);
+            var share = shares.GetValueOrDefault(p.Id);
+            if (share >= Morale.Expected(status)) playingHisPart.Add(p.Id);
+            next[p.Id] = Morale.AfterWeek(now.GetValueOrDefault(p.Id, Morale.Settled), PersonOf(p.Id), share, status);
         }
         WriteMorale(next);
         TellAboutUnrest(c, d, club, next, now);
         // and what the week did to the men who had asked to leave, or been promised something
         // (CareerGame.Promises)
-        AskForMoves(c, d, club, next);
+        AskForMoves(c, d, club, next, playingHisPart);
         JudgePromises(c, d, club);
     }
 
@@ -169,7 +203,7 @@ public sealed partial class CareerGame
 
     /// <param name="Mood">His morale in the words the squad uses: settled, restless, furious.</param>
     /// <param name="Person">What the staff say about him: "ambitious", "a model professional".</param>
-    /// <param name="Share">The share of the minutes he could have played, against what his standing expects.</param>
+    /// <param name="Share">The share of the minutes he could have played, season or lately, whichever is more (PlayingShares).</param>
     /// <param name="Unhappy">Unhappy enough to say so, which is not the same as having said it.</param>
     /// <param name="Asked">He has asked for a move and is waiting on your answer.</param>
     public sealed record DressingRoomPlayer(long Id, string Name, string Position, int Age, int Level, string Status,
@@ -189,8 +223,7 @@ public sealed partial class CareerGame
         var c = Require();
         if (MyClub(c) is not { } club) return null;
         var squad = Squad(club, c.Date);
-        var offered = Math.Max(1, MinutesOnOffer(club, c.Season));
-        var stats = SeasonStats(c.Season, squad.Select(p => p.Id).ToList());
+        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
         var moods = MoraleAt(club);
         // the men waiting on an answer, so the screen can offer one (CareerGame.Promises)
         var asked = OpenRequests().Select(r => r.PlayerId).ToHashSet();
@@ -202,7 +235,7 @@ public sealed partial class CareerGame
                 var morale = moods.GetValueOrDefault(p.Id, Morale.Settled);
                 return new DressingRoomPlayer(p.Id, p.Name, Positions.Names[p.Position], p.Age, p.Level, status,
                     (int)Math.Round(morale), Morale.Word(morale), PersonOf(p.Id).Read(),
-                    Math.Round((stats.GetValueOrDefault(p.Id)?.Minutes ?? 0) / (double)offered, 3),
+                    Math.Round(shares.GetValueOrDefault(p.Id), 3),
                     Morale.Expected(status), morale < Morale.Unrest, asked.Contains(p.Id));
             })
             .OrderByDescending(p => p.Asked)
@@ -211,63 +244,5 @@ public sealed partial class CareerGame
             .ToList();
         var mean = players.Count == 0 ? Morale.Settled : players.Average(p => (double)p.Morale);
         return new DressingRoomView((int)Math.Round(mean), Morale.Word(mean), players);
-    }
-
-    // ---- what you say to them before kick-off ----
-
-    /// <param name="Took">How he took it: "lifted", "unmoved" or "stung".</param>
-    public sealed record TalkReaction(long PlayerId, string Player, string Person, string Took);
-
-    public sealed record TalkView(long FixtureId, string Tone, string Title, IReadOnlyList<TalkReaction> Reactions);
-
-    /// <summary>What you have already said about a match, if anything. A talk is given once.</summary>
-    public TalkView? TalkFor(long fixtureId)
-    {
-        var said = _conn.Rows<(string Tone, string Said)>(
-            "SELECT tone, said FROM career_talk WHERE fixture_id = @fixtureId", new { fixtureId }).FirstOrDefault();
-        return said.Tone == null ? null : new TalkView(fixtureId, said.Tone, Talks.Title(said.Tone), []);
-    }
-
-    /// <summary>
-    /// Says your piece before a match of yours, once. It is worth a point or two of mood either
-    /// way, and which way depends on the man: the young need telling they are good enough, a
-    /// professional hears a standard where anybody else hears a complaint, and tearing into them
-    /// only works on a squad built to take it (<see cref="Talks"/>).
-    /// </summary>
-    public TalkView TeamTalk(long fixtureId, string tone)
-    {
-        var c = Require();
-        var club = AtWork(c);
-        if (!Talks.All.Contains(tone)) throw new ArgumentException($"'{tone}' isn't something to say to them");
-        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_talk WHERE fixture_id = @fixtureId", new { fixtureId }) > 0)
-            throw new InvalidOperationException("you have already spoken to them about this match");
-        var f = _conn.Rows<(long Home, long Away, long? Goals)>(
-            "SELECT home_club_id, away_club_id, home_goals FROM fixture WHERE id = @fixtureId", new { fixtureId }).FirstOrDefault();
-        if (f.Home == 0) throw new KeyNotFoundException($"no fixture {fixtureId}");
-        if (f.Home != club && f.Away != club) throw new InvalidOperationException("that isn't your match");
-        if (f.Goals != null) throw new InvalidOperationException("that match has been played");
-
-        // whether they are the weaker side today, which is when being told they can win it means
-        // something: read off the two best XIs, as the board reads a result
-        var them = f.Home == club ? f.Away : f.Home;
-        var squad = Squad(club, c.Date);
-        var underdog = BestXi(club, squad).Strength < BestXi(them, Squad(them, c.Date)).Strength;
-
-        var now = MoraleAt(club);
-        var next = new Dictionary<long, double>();
-        var reactions = new List<TalkReaction>();
-        foreach (var p in squad.Where(p => p.Available))
-        {
-            var who = PersonOf(p.Id);
-            var move = Talks.Reaction(tone, who, underdog);
-            next[p.Id] = Morale.AfterWord(now.GetValueOrDefault(p.Id, Morale.Settled), who, move);
-            reactions.Add(new TalkReaction(p.Id, p.Name, who.Read(),
-                move > 1 ? "lifted" : move < -1 ? "stung" : "unmoved"));
-        }
-        WriteMorale(next);
-        _conn.Execute("INSERT INTO career_talk (fixture_id, tone, said) VALUES (@fixtureId, @tone, @said)",
-            new { fixtureId, tone, said = Iso(c.Date) });
-        return new TalkView(fixtureId, tone, Talks.Title(tone),
-            reactions.OrderBy(r => r.Took == "lifted" ? 0 : r.Took == "stung" ? 1 : 2).ThenBy(r => r.Player).ToList());
     }
 }

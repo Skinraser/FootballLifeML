@@ -39,6 +39,11 @@ pitch; that is what lets a career that was already running carry on unchanged.
   is worth less than being played less is worth against you: nobody is delighted to be picked, they
   are only upset to be dropped. Deliberately slow — a fortnight out is a grumble, half a season of
   it is a problem.
+  The share is the better of his season and his last five matches (`PlayingShares`). On the season
+  alone a man left out until November and picked every week since still read 60% in March — under
+  the 80% a key player expects — and asked to leave while starting. A man who is playing now knows
+  it: his mood mends, and nobody playing the share his standing expects asks for a move, however
+  sore he still is. The same share judges a promise of playing time.
 - **A result** (`MoraleAfterMatch`, from `AfterYourMatch`). Worth more to the men who were on the
   pitch than to the ones who watched.
 - **A word** (`MoraleWord`) — a promise kept or broken, a request answered, a team talk. Felt at once.
@@ -76,17 +81,39 @@ feelings with him; there is nobody to tell.
 
 ## What you say before kick-off
 
-`Talks`. Four things to say, once per match, worth a point or two of mood either way. The point is
-which way it goes for whom:
+`Talks` for the rules, `CareerGame.TeamTalk.cs` for the career's side of them. Five things to say,
+once per match, worth a point or two of mood either way. The point is never how far it moves a man
+— it is which way it goes, for whom, **and in what week**: the same words are a lift in one
+dressing room and an insult in another.
 
-- **Say nothing much** — never wrong, never worth anything.
-- **Tell them they can win it** — worth most to a side that doubts itself, and more again when
-  they are the underdog; nothing to a determined one.
-- **Tell them what you expect** — a professional hears a standard, anybody else hears a complaint.
-- **Tear into them** — the hard one. A determined squad answers it; a brittle one folds.
+What a man makes of it is read off his personality, the room, what he already feels, and how much
+he has been playing:
+
+| | |
+|---|---|
+| **Say nothing much** | Never wrong, and worth nothing — until a bad run makes saying nothing look like having no answers, and then it stings. |
+| **Tell them they can win it** | For a side that doubts itself, and for an underdog. Wasted on favourites at home, who already believe it. |
+| **Tell them what you expect** | A professional hears a standard. Anybody else hears a complaint — and a side already winning hears nagging. |
+| **Tear into them** | Only a determined squad answers it, and only when they have it coming. It reads as unfair after a good run, and falls hardest on the men already low. |
+| **Tell them you picked them for a reason** | Worth most to the men who rarely hear it: the ambitious, and the ones who have not been playing. |
+
+The room itself is `TalkRoom`: whether anybody fancies them, whether they are at home, and how the
+last five went. A little seeded noise per man per match keeps two alike players from always
+reading identically, without making the same choice give a different answer twice.
 
 It reaches the pitch through morale rather than a number of its own, so a talk that lands is felt
 in the duels the same way good form is.
+
+### Reading the room before you speak
+
+A talk is given once and cannot be taken back, so choosing one blind was a guess rather than a
+decision. `TalkOptions` answers the question before it is asked: every one of the five, with how
+many of the side it would lift, sting and leave cold — this room, this week. Nothing is written
+by reading it, and what it says will happen is what happens; the same seeded noise decides both.
+
+`GET /api/career/world/../fixtures/{id}/talk/options`, drawn as a card per thing you could say on
+the match panel. Once it is said, who took it how is **grouped** — lifted, stung, then unmoved —
+because the shape of the answer is the part worth reading, not the roll-call.
 
 ## Where it is read
 

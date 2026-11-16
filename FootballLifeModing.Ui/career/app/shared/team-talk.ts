@@ -3,61 +3,110 @@ import { MatButtonModule } from '@angular/material/button';
 import { Notify } from '@ui/core/notify';
 import { CareerApi } from '../core/career-api';
 import { CareerState } from '../core/career-state';
-import { TalkView } from '../core/models';
+import { TalkOption, TalkOptionsView, TalkReaction } from '../core/models';
 
-/** The four things there are to say, in the order they escalate. */
-const TONES = [
-  { key: 'calm', label: 'Say nothing much' },
-  { key: 'encourage', label: 'Tell them they can win it' },
-  { key: 'demand', label: 'Tell them what you expect' },
-  { key: 'blast', label: 'Tear into them' },
+/** The three ways a man can take it, in the order the result reads. */
+const TOOK = [
+  { key: 'lifted', title: 'Lifted' },
+  { key: 'stung', title: 'Stung' },
+  { key: 'unmoved', title: 'Unmoved' },
 ] as const;
 
 /**
  * What you say to them before kick-off (docs/dressing-room.md). It reaches the pitch through
  * morale, which the duels already read, so a talk that lands is felt the way good form is.
  *
- * It is said once per match, and once it has been said this shows who took it how — which is the
- * only way to learn what your squad answers to.
+ * A talk is given once and cannot be taken back, so each thing you could say is shown with what
+ * it would do to this room, this week — choosing one blind was a guess, not a decision. Once it
+ * is said, who took it how is grouped rather than listed, because the shape of the answer is the
+ * part worth reading.
  */
 @Component({
   selector: 'fl-team-talk',
   imports: [MatButtonModule],
   template: `
     <h3 class="section">Before kick-off</h3>
-    @if (said(); as t) {
-      <p class="note">You have spoken to them: <b>{{ t.title }}</b>.</p>
-      @if (t.reactions.length > 0) {
-        <p class="note">{{ summary() }}</p>
-        <div class="took">
-          @for (r of moved(); track r.playerId) {
-            <span class="one" [class]="r.took">{{ r.player }}<i>{{ r.person }}</i></span>
+    @if (view(); as v) {
+      <p class="room">
+        <b>{{ v.opponent }}</b>
+        <span>{{ v.home ? 'at home' : 'away' }}</span>
+        <span [class.warn]="v.underdog">{{ v.underdog ? 'the weaker side today' : 'favourites' }}</span>
+        @if (v.form) { <span class="form">@for (r of v.form.split(''); track $index) { <i [class]="r">{{ r }}</i> }</span> }
+      </p>
+
+      @if (v.said; as said) {
+        <p class="note">You have spoken to them: <b>{{ said.title }}</b>.</p>
+        @if (said.reactions.length > 0) {
+          <div class="groups">
+            @for (g of groups(); track g.key) {
+              @if (g.players.length > 0) {
+                <section class="group" [class]="g.key">
+                  <h4>{{ g.title }}<span class="count">{{ g.players.length }}</span></h4>
+                  @for (r of g.players; track r.playerId) {
+                    <div class="one"><b>{{ r.player }}</b><i>{{ r.person }}</i></div>
+                  }
+                </section>
+              }
+            }
+          </div>
+        }
+      } @else {
+        <p class="note">
+          A word before they go out. It is worth a point or two of mood either way, and which way
+          depends on the man and on the week. What each of them would do to this room is read off
+          the squad below — it is said once, so it is worth reading first.
+        </p>
+        <div class="tones">
+          @for (o of v.options; track o.tone) {
+            <button class="tone" [disabled]="busy()" (click)="say(o)">
+              <b>{{ o.title }}</b>
+              <span class="what">{{ o.what }}</span>
+              <span class="split">
+                <i class="lifted" [class.none]="!o.lifted">▲ {{ o.lifted }}</i>
+                <i class="stung" [class.none]="!o.stung">▼ {{ o.stung }}</i>
+                <i class="unmoved">· {{ o.unmoved }} unmoved</i>
+              </span>
+            </button>
           }
         </div>
       }
-    } @else {
-      <p class="note">
-        A word before they go out. It is worth a point or two of mood either way, and which way
-        depends on the man — the young need telling they are good enough, a professional hears a
-        standard where anybody else hears a complaint, and tearing into them only works on a squad
-        built to take it. It is said once.
-      </p>
-      <div class="actions">
-        @for (tone of tones; track tone.key) {
-          <button matButton="tonal" [disabled]="busy()" (click)="say(tone.key)">{{ tone.label }}</button>
-        }
-      </div>
     }
   `,
   styles: `
-    .took { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 2px; }
-    .one {
-      display: inline-flex; flex-direction: column; padding: 4px 9px; border-radius: 7px; font-size: 12px;
-      background: var(--panel-2, rgba(255, 255, 255, 0.04)); border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .one i { font-style: normal; font-size: 10.5px; opacity: .6; }
-    .one.lifted { color: var(--win); border-color: color-mix(in srgb, var(--win) 40%, transparent); }
-    .one.stung { color: var(--loss); border-color: color-mix(in srgb, var(--loss) 40%, transparent); }
+    .room { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
+    .room b { color: var(--text); font-size: 13.5px; }
+    .room .warn { color: var(--loss); }
+    .room .form { display: inline-flex; gap: 3px; }
+    .room .form i { font-style: normal; font-size: 10.5px; font-weight: 700; width: 15px; text-align: center;
+      border-radius: 3px; background: var(--inset); }
+    .room .form i.W { color: var(--win); }
+    .room .form i.L { color: var(--loss); }
+
+    /* a card a thing you could say: what it is, when it works, and what it would do here */
+    .tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 6px 0 2px; }
+    .tone { display: flex; flex-direction: column; gap: 4px; padding: 9px 11px; border-radius: 8px; text-align: left;
+      cursor: pointer; font: inherit; color: inherit; background: var(--panel-2, rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.08); }
+    .tone:hover:not(:disabled) { border-color: var(--accent); }
+    .tone:disabled { opacity: .5; cursor: default; }
+    .tone b { font-size: 13px; }
+    .tone .what { font-size: 11px; color: var(--faint); line-height: 1.35; }
+    .tone .split { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .tone .split i { font-style: normal; }
+    .tone .split .lifted { color: var(--win); }
+    .tone .split .stung { color: var(--loss); }
+    .tone .split .unmoved { color: var(--faint); }
+    .tone .split .none { opacity: .35; }
+
+    /* and once it is said, the shape of the answer */
+    .groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; padding: 4px 0 2px; }
+    .group h4 { margin: 0 0 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; opacity: .75;
+      display: flex; align-items: center; gap: 7px; }
+    .group h4 .count { margin-left: auto; font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .group.lifted h4 { color: var(--win); }
+    .group.stung h4 { color: var(--loss); }
+    .group .one { display: flex; align-items: baseline; gap: 7px; padding: 2px 0; font-size: 12.5px; }
+    .group .one i { font-style: normal; font-size: 10.5px; opacity: .55; }
   `,
 })
 export class TeamTalk {
@@ -65,46 +114,43 @@ export class TeamTalk {
   private readonly notify = inject(Notify);
   private readonly state = inject(CareerState);
 
-  /** The match it is about; changing it loads what was said about that one. */
+  /** The match it is about; changing it loads the room for that one. */
   readonly fixtureId = input.required<number>();
 
-  protected readonly tones = TONES;
-  protected readonly said = signal<TalkView | null>(null);
+  protected readonly view = signal<TalkOptionsView | null>(null);
   protected readonly busy = signal(false);
 
-  /** The men it moved, either way; the unmoved are the majority and say nothing worth drawing. */
-  protected readonly moved = computed(() => (this.said()?.reactions ?? []).filter(r => r.took !== 'unmoved'));
-
-  protected readonly summary = computed(() => {
-    const all = this.said()?.reactions ?? [];
-    const count = (took: string) => all.filter(r => r.took === took).length;
-    return `${count('lifted')} lifted, ${count('stung')} stung, ${count('unmoved')} unmoved.`;
+  /** Who took it how, in the order the result reads; the unmoved come last. */
+  protected readonly groups = computed(() => {
+    const said = this.view()?.said;
+    const all: TalkReaction[] = said?.reactions ?? [];
+    return TOOK.map(g => ({ ...g, players: all.filter(r => r.took === g.key) }));
   });
 
   constructor() {
     effect(() => {
       const id = this.fixtureId();
-      // the career moving on can only make a talk stale, never change which match this is
+      // the career moving on can change the room — a result, an injury — so it is read again
       this.state.version();
       untracked(() => void this.load(id));
     });
   }
 
   private async load(fixtureId: number) {
-    // who took it how is worked out as it is said and never written down, so a reload of the same
-    // match would throw away the only part worth reading. It is kept until the match changes.
-    const have = this.said();
-    if (have?.fixtureId === fixtureId && have.reactions.length > 0) return;
-    this.said.set(null);
-    await this.notify.guard(async () => this.said.set(await this.api.talkFor(fixtureId)));
+    // who took it how is worked out as the talk is given and never written down, so a reload of
+    // the same match would throw away the only part worth reading. It is kept until it changes.
+    const have = this.view();
+    if (have?.fixtureId === fixtureId && (have.said?.reactions.length ?? 0) > 0) return;
+    await this.notify.guard(async () => this.view.set(await this.api.talkOptions(fixtureId)));
   }
 
-  protected async say(tone: string) {
+  protected async say(option: TalkOption) {
     if (this.busy()) return;
     this.busy.set(true);
     try {
       await this.notify.guard(async () => {
-        this.said.set(await this.api.teamTalk(this.fixtureId(), tone));
+        const said = await this.api.teamTalk(this.fixtureId(), option.tone);
+        this.view.update(v => (v ? { ...v, said } : v));
         // their mood is what it changed, and the squad screens read that
         await this.state.changed();
       });
