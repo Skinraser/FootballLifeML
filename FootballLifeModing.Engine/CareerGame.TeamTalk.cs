@@ -29,8 +29,9 @@ public sealed partial class CareerGame
 
     /// <param name="Said">What you have already said, when you have; then the options are only there to read.</param>
     /// <param name="Opponent">Who they are playing, and whether anybody fancies them.</param>
+    /// <param name="InTheRoom">How many are there to hear it: the eleven and the bench.</param>
     public sealed record TalkOptionsView(long FixtureId, string Opponent, bool Underdog, bool Home, string Form,
-                                         IReadOnlyList<TalkOption> Options, TalkView? Said);
+                                         int InTheRoom, IReadOnlyList<TalkOption> Options, TalkView? Said);
 
     /// <summary>What you have already said about a match, if anything. A talk is given once.</summary>
     public TalkView? TalkFor(long fixtureId)
@@ -86,6 +87,32 @@ public sealed partial class CareerGame
             return ours > theirs ? 'W' : ours == theirs ? 'D' : 'L';
         }));
 
+    /// <summary>
+    /// Who is in the dressing room before a match: the eleven you have picked and the men on the
+    /// bench, and nobody else. A talk is given to the side that is about to play, not to a squad
+    /// of thirty-odd — telling a reserve who is not at the ground that you picked him for a
+    /// reason is not a thing a manager can do, and the rest of them are not there to hear any of
+    /// it either. They are the men the result will be felt by, so they are the men it moves.
+    /// </summary>
+    internal List<SquadPlayer> MatchdaySquad(long club, DateOnly at)
+    {
+        var squad = Squad(club, at);
+        if (squad.Count == 0) return [];
+        var side = SideOf(club, squad);
+        return [.. side.Lineup.Filled.Select(f => f.Player), .. side.Bench];
+    }
+
+    /// <summary>
+    /// How much each of them has been playing, as a talk should read it. Before a season has got
+    /// going nobody has been left out of anything, so nobody is short — read the other way, in
+    /// week one every man alive is on nothing and being told you picked him lifts the entire
+    /// room, which is a free win and so not a choice at all.
+    /// </summary>
+    Dictionary<long, double> SharesForTalk(long club, long season, IReadOnlyCollection<long> players) =>
+        MatchesPlayed(club, season) < MatchesBeforeItCounts
+            ? players.ToDictionary(id => id, _ => 1.0)
+            : PlayingShares(club, season, players);
+
     /// <summary>A little seeded noise per man per match, so two alike players are not always identical.</summary>
     double JitterFor(Row c, long fixtureId, long playerId) =>
         Seeded.Rng(c.Seed, 79, fixtureId * 100_000 + playerId).NextDouble() * 2 - 1;
@@ -101,9 +128,9 @@ public sealed partial class CareerGame
         var club = AtWork(c);
         var (them, home) = YourFixture(c, club, fixtureId);
         var room = RoomFor(c, club, them, home);
-        var squad = Squad(club, c.Date).Where(p => p.Available).ToList();
+        var squad = MatchdaySquad(club, c.Date);
         var moods = MoraleAt(club);
-        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = SharesForTalk(club, c.Season, squad.Select(p => p.Id).ToList());
 
         var options = Talks.All.Select(tone =>
         {
@@ -114,7 +141,8 @@ public sealed partial class CareerGame
                 took.Count(t => t == "lifted"), took.Count(t => t == "unmoved"), took.Count(t => t == "stung"));
         }).ToList();
 
-        return new TalkOptionsView(fixtureId, ClubName(them), room.Underdog, home, FormLine(c, club), options, TalkFor(fixtureId));
+        return new TalkOptionsView(fixtureId, ClubName(them), room.Underdog, home, FormLine(c, club),
+            squad.Count, options, TalkFor(fixtureId));
     }
 
     /// <summary>
@@ -134,9 +162,9 @@ public sealed partial class CareerGame
         var (them, home) = YourFixture(c, club, fixtureId);
         var room = RoomFor(c, club, them, home);
 
-        var squad = Squad(club, c.Date).Where(p => p.Available).ToList();
+        var squad = MatchdaySquad(club, c.Date);
         var now = MoraleAt(club);
-        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = SharesForTalk(club, c.Season, squad.Select(p => p.Id).ToList());
         var next = new Dictionary<long, double>();
         var reactions = new List<TalkReaction>();
         foreach (var p in squad)

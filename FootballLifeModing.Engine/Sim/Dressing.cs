@@ -173,6 +173,11 @@ public sealed record TalkRoom(bool Underdog, bool Home, double Form)
 /// own — a point or two of mood either way — but it is worth it to the right man in the right
 /// week, and the wrong word at the wrong moment costs you. It reaches the pitch through morale,
 /// which is the channel the duels already read, rather than through a number of its own.
+/// <para>
+/// It is said to the men who are there: the eleven and the bench (<c>CareerGame.MatchdaySquad</c>).
+/// A reserve who is not at the ground hears none of it, which is why a talk about having picked
+/// them means anything at all.
+/// </para>
 /// </summary>
 public static class Talks
 {
@@ -188,7 +193,10 @@ public static class Talks
     /// <summary>Tear into them. A determined squad answers it; a brittle one folds.</summary>
     public const string Blast = "blast";
 
-    /// <summary>Tell them you picked them for a reason. It is worth most to a man who rarely hears it.</summary>
+    /// <summary>
+    /// Tell them you picked them for a reason. It is addressed to the side that is about to play,
+    /// so it is worth most to the man in it who is not used to being.
+    /// </summary>
     public const string Trust = "trust";
 
     public static readonly string[] All = [Calm, Encourage, Demand, Blast, Trust];
@@ -211,7 +219,7 @@ public static class Talks
         Encourage => "For a side that doubts itself, and for an underdog. Wasted on favourites at home.",
         Demand => "A professional hears a standard. Anybody else hears a complaint — and a squad already winning hears nagging.",
         Blast => "Only a determined squad answers it. It falls hardest on the men already low, and reads as unfair when they have been playing well.",
-        Trust => "Worth most to the men who rarely hear it: the ambitious, and the ones who have not been playing.",
+        Trust => "You picked them. Worth most to the men in the side today who are not used to being in it, and to the ambitious.",
         _ => "Never wrong, and worth nothing — until a bad run makes saying nothing look like having no answers.",
     };
 

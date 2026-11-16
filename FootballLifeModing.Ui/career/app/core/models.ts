@@ -1342,6 +1342,8 @@ export interface TalkOptionsView {
   home: boolean;
   /** The last five, newest first: "WWDLW"; empty before a ball is kicked. */
   form: string;
+  /** How many are there to hear it: the eleven and the bench, and nobody else. */
+  inTheRoom: number;
   options: TalkOption[];
   /** What you have already said, when you have. */
   said: TalkView | null;

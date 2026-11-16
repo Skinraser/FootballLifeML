@@ -82,7 +82,11 @@ feelings with him; there is nobody to tell.
 ## What you say before kick-off
 
 `Talks` for the rules, `CareerGame.TeamTalk.cs` for the career's side of them. Five things to say,
-once per match, worth a point or two of mood either way. The point is never how far it moves a man
+once per match, worth a point or two of mood either way.
+
+It is said to **the men who are there**: the eleven you picked and the bench, and nobody else
+(`MatchdaySquad`). A reserve who is not at the ground hears none of it and his mood does not move
+— which is also what makes telling a side you picked them for a reason mean anything. The point is never how far it moves a man
 — it is which way it goes, for whom, **and in what week**: the same words are a lift in one
 dressing room and an insult in another.
 
@@ -95,7 +99,7 @@ he has been playing:
 | **Tell them they can win it** | For a side that doubts itself, and for an underdog. Wasted on favourites at home, who already believe it. |
 | **Tell them what you expect** | A professional hears a standard. Anybody else hears a complaint — and a side already winning hears nagging. |
 | **Tear into them** | Only a determined squad answers it, and only when they have it coming. It reads as unfair after a good run, and falls hardest on the men already low. |
-| **Tell them you picked them for a reason** | Worth most to the men who rarely hear it: the ambitious, and the ones who have not been playing. |
+| **Tell them you picked them for a reason** | You picked them. Worth most to the men in the side today who are not used to being in it, and to the ambitious. |
 
 The room itself is `TalkRoom`: whether anybody fancies them, whether they are at home, and how the
 last five went. A little seeded noise per man per match keeps two alike players from always

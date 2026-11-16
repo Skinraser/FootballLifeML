@@ -391,10 +391,9 @@ public class DressingRoomTests
         Assert.Equal(Talks.All.Length, options.Options.Count);
         Assert.NotEmpty(options.Opponent);
         Assert.Null(options.Said);
-        // every man of the side is accounted for under each of them
-        var squad = game.SquadList().Count;
-        Assert.All(options.Options, o => Assert.True(o.Lifted + o.Unmoved + o.Stung > 0 &&
-                                                     o.Lifted + o.Unmoved + o.Stung <= squad));
+        // it is said to the men who are there — the eleven and the bench, never more than twenty
+        Assert.InRange(options.InTheRoom, 11, 20);
+        Assert.All(options.Options, o => Assert.Equal(options.InTheRoom, o.Lifted + o.Unmoved + o.Stung));
         // and reading it changes nothing: it is the room read, not spoken to
         Assert.Null(game.TalkFor(fixture.Id));
 
@@ -406,6 +405,60 @@ public class DressingRoomTests
 
         // and afterwards the options still read, with what was said among them
         Assert.Equal(Talks.Blast, game.TalkOptions(fixture.Id).Said?.Tone);
+    }
+
+    [Fact]
+    public void Nothing_you_can_say_lifts_the_whole_room_for_free()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        for (var i = 0; i < 60 && game.Continue().Stopped != "match"; i++) { }
+        var fixture = game.Fixtures(clubs[2]).First(f => f.HomeGoals == null);
+
+        var options = game.TalkOptions(fixture.Id);
+        // in week one nobody has been left out of anything yet, so being told you were picked is
+        // not news. Read the other way round it lifted all twenty, which is a free win and so
+        // not a choice at all — and a thing with no cost is not worth putting on a screen.
+        Assert.All(options.Options, o =>
+            Assert.True(o.Lifted < options.InTheRoom, $"{o.Tone} lifted the entire room"));
+    }
+
+    [Fact]
+    public void A_talk_is_given_to_the_men_who_are_there_and_nobody_else()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        for (var i = 0; i < 60 && game.Continue().Stopped != "match"; i++) { }
+        var fixture = game.Fixtures(clubs[2]).First(f => f.HomeGoals == null);
+
+        // three of them are hurt, so they are at the club but not at the ground. A test club is
+        // exactly twenty men, which is an eleven and a bench to the last player, so there is no
+        // other way to have somebody outside the room.
+        var hurt = game.SquadList().Take(3).Select(p => p.Id).ToList();
+        db.Connection.Execute(
+            "INSERT INTO player_state (player_id, injury, injured_until) VALUES (@id, 'Knock', '2027-06-01') " +
+            "ON CONFLICT(player_id) DO UPDATE SET injury = excluded.injury, injured_until = excluded.injured_until",
+            hurt.Select(id => new { id }));
+
+        var before = game.DressingRoom()!.Players.ToDictionary(p => p.Id, p => p.Morale);
+        var said = game.TeamTalk(fixture.Id, Talks.Trust);
+        var after = game.DressingRoom()!.Players.ToDictionary(p => p.Id, p => p.Morale);
+
+        // the eleven and the bench heard it; the three who are hurt were not there to
+        var heard = said.Reactions.Select(r => r.PlayerId).ToHashSet();
+        Assert.InRange(heard.Count, 11, 20);
+        Assert.True(heard.Count < before.Count, "everybody at the club heard it");
+        Assert.All(hurt, id => Assert.DoesNotContain(id, heard));
+
+        // and nobody outside the room moved a point either way
+        foreach (var (id, was) in before)
+            if (!heard.Contains(id))
+                Assert.Equal(was, after[id]);
+        // while somebody inside it did: telling a side you picked them is worth something to the
+        // men in it who are not used to being
+        Assert.Contains(heard, id => after[id] != before[id]);
     }
 
     static double Mood(WorldDb db, long playerId) =>

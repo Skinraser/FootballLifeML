@@ -32,6 +32,7 @@ const TOOK = [
         <span>{{ v.home ? 'at home' : 'away' }}</span>
         <span [class.warn]="v.underdog">{{ v.underdog ? 'the weaker side today' : 'favourites' }}</span>
         @if (v.form) { <span class="form">@for (r of v.form.split(''); track $index) { <i [class]="r">{{ r }}</i> }</span> }
+        <span class="who">{{ v.inTheRoom }} in the room</span>
       </p>
 
       @if (v.said; as said) {
@@ -52,9 +53,10 @@ const TOOK = [
         }
       } @else {
         <p class="note">
-          A word before they go out. It is worth a point or two of mood either way, and which way
-          depends on the man and on the week. What each of them would do to this room is read off
-          the squad below — it is said once, so it is worth reading first.
+          A word to the eleven and the bench — the men who are actually there. It is worth a point
+          or two of mood either way, and which way depends on the man and on the week. What each of
+          them would do to this room is read off the side below; it is said once, so it is worth
+          reading first.
         </p>
         <div class="tones">
           @for (o of v.options; track o.tone) {
@@ -81,6 +83,7 @@ const TOOK = [
       border-radius: 3px; background: var(--inset); }
     .room .form i.W { color: var(--win); }
     .room .form i.L { color: var(--loss); }
+    .room .who { margin-left: auto; font-size: 11.5px; color: var(--faint); }
 
     /* a card a thing you could say: what it is, when it works, and what it would do here */
     .tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 6px 0 2px; }
