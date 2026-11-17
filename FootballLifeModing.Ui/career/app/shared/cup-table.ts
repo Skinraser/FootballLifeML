@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Crest } from '@ui/shared/crest';
 import { ContStage, ContStanding } from '../core/models';
 
@@ -7,9 +7,6 @@ const COLOUR: Record<string, string> = {
   through: '#2dd4bf', playoff: '#60a5fa', drop: '#a78bfa', out: '#64748b',
 };
 const ICON: Record<string, string> = { through: '●', playoff: '◐', drop: '▼', out: '✕' };
-/** The order the bands are read in: on, on the hard way, down a competition, out. */
-const ORDER = ['through', 'playoff', 'drop', 'out'];
-
 interface Zone { kind: string; colour: string; icon: string; leads: string; from: number; to: number; best: number | null }
 
 interface Line {
@@ -26,12 +23,10 @@ interface Line {
 interface Band { key: string; title: string; of: string; colour: string | null; rows: Line[] }
 
 /**
- * A cup's table, read for what it is actually for: who is going through. The eight groups of a
- * group stage are one table banded by where each place leads — through, into a play-off, down
- * into another competition, out — rather than eight little tables you have to compare yourself,
- * and every row says what its place is worth. "By group" puts
- * the groups back for anyone who wants to read them one at a time; the bands become group
- * headings and the colours stay on the rows.
+ * A cup's table, read for what it is actually for: who is going through. Each group is its own
+ * table under its own heading, and every row is coloured by where its place leads — through, into
+ * a play-off, down into another competition, out — and says so in its chip. (There used to be a
+ * "Qualification" view as well, every group's clubs banded together by place; it was taken out.)
  *
  * The columns, the centring, the position pill, the form squares and the chips are the league
  * table's (shared/standings.ts), because a cup table that reads differently from a league table
@@ -46,12 +41,6 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
       <span class="sub">{{ sub() }}</span>
       <span class="spacer"></span>
       @if (matchdays(); as md) { <span class="md">Matchday <b>{{ md.done }}</b> of {{ md.all }}</span> }
-      @if (grouped()) {
-        <span class="toggle">
-          <button type="button" [class.on]="!byGroup()" (click)="byGroup.set(false)">Qualification</button>
-          <button type="button" [class.on]="byGroup()" (click)="byGroup.set(true)">By group</button>
-        </span>
-      }
     </div>
 
     <div class="wrap">
@@ -117,9 +106,6 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
     .head .spacer { flex: 1; }
     .md { font: 600 11px var(--body-font); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
     .md b { color: var(--accent); }
-    .toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
-    .toggle button { border: 0; background: none; color: var(--faint); font: 600 11px var(--body-font); padding: 5px 13px; cursor: pointer; }
-    .toggle button.on { background: var(--accent); color: #1a1205; }
 
     /* the league table's own, so a cup reads the way a league does (shared/standings.ts) */
     /* no scroller of its own: the screen around it scrolls, which is what lets the heading row
@@ -193,8 +179,6 @@ export class CupTable {
   /** The clubs picked out: yours, or the ones from a country you have chosen to follow. */
   readonly mine = input<readonly number[]>([]);
 
-  protected readonly byGroup = signal(false);
-
   /** How many places a group has; a league phase is one group of all of them. */
   private readonly size = computed(() =>
     this.stage().table.reduce((n, r) => Math.max(n, r.position), 0));
@@ -265,7 +249,7 @@ export class CupTable {
     return new Map([...by].map(([club, runs]) => [club, runs.slice(-5)]));
   });
 
-  /** The table read in bands: by what each place leads to, or group by group. */
+  /** The table group by group, each under its own heading, its rows coloured by where their place leads. */
   protected readonly bands = computed<Band[]>(() => {
     const mine = new Set(this.mine());
     const line = (row: ContStanding): Line => {
@@ -278,41 +262,16 @@ export class CupTable {
         yours: mine.has(row.clubId),
       };
     };
-
-    // a stage with no rules to read it by has nothing to band it into, so it stays a plain list
-    if (this.byGroup() || this.zones().length < 2) {
-      const groups = [...new Set(this.stage().table.map(r => r.group))].sort((a, b) => a - b);
-      return groups.map(group => {
-        const rows = this.stage().table.filter(r => r.group === group).sort((a, b) => a.position - b.position).map(line);
-        rows.forEach((l, i) => { l.edge = i > 0 && rows[i - 1].zone.kind !== l.zone.kind; });
-        return {
-          key: `g${group}`,
-          title: this.grouped() ? `Group ${letter(group)}` : this.stage().name,
-          of: '', colour: null, rows,
-        };
-      });
-    }
-
-    const held = new Map<string, Line[]>();
-    for (const row of this.stage().table) {
-      const l = line(row);
-      const key = `${l.zone.from}-${l.zone.to}-${l.zone.kind}`;
-      held.set(key, [...(held.get(key) ?? []), l]);
-    }
-    const groups = new Set(this.stage().table.map(r => r.group)).size;
-    return this.zones()
-      .map(z => ({ z, rows: held.get(`${z.from}-${z.to}-${z.kind}`) ?? [] }))
-      .filter(b => b.rows.length > 0)
-      .sort((a, b) => (ORDER.indexOf(a.z.kind) + 1 || 9) - (ORDER.indexOf(b.z.kind) + 1 || 9) || a.z.from - b.z.from)
-      .map(({ z, rows }) => ({
-        key: `${z.from}-${z.to}-${z.kind}`,
-        title: title(z),
-        of: places(z, groups),
-        colour: z.colour,
-        rows: rows.sort((a, b) =>
-          a.row.position - b.row.position || b.row.points - a.row.points ||
-          (b.row.goalsFor - b.row.goalsAgainst) - (a.row.goalsFor - a.row.goalsAgainst) || b.row.goalsFor - a.row.goalsFor),
-      }));
+    const groups = [...new Set(this.stage().table.map(r => r.group))].sort((a, b) => a - b);
+    return groups.map(group => {
+      const rows = this.stage().table.filter(r => r.group === group).sort((a, b) => a.position - b.position).map(line);
+      rows.forEach((l, i) => { l.edge = i > 0 && rows[i - 1].zone.kind !== l.zone.kind; });
+      return {
+        key: `g${group}`,
+        title: this.grouped() ? `Group ${letter(group)}` : this.stage().name,
+        of: '', colour: null, rows,
+      };
+    });
   });
 
   /** The key under the table: each zone, its places and where they lead. */
@@ -352,24 +311,4 @@ function nth(n: number) {
   const two = n % 100, one = n % 10;
   const end = two >= 11 && two <= 13 ? 'th' : one === 1 ? 'st' : one === 2 ? 'nd' : one === 3 ? 'rd' : 'th';
   return `${n}${end}`;
-}
-
-/** What a band says it is: "Through to the last sixteen", "Dropping into the Europa League". */
-function title(z: Zone) {
-  switch (z.kind) {
-    case 'through': return `Through to ${z.leads}`;
-    case 'playoff': return `Into ${z.leads}`;
-    case 'drop': return `Dropping into ${z.leads}`;
-    default: return 'Going out';
-  }
-}
-
-/** How many places a band is worth, and which they are: "16 places · 1st and 2nd of each group". */
-function places(z: Zone, groups: number) {
-  const run = z.from === z.to ? nth(z.from)
-    : z.to === z.from + 1 ? `${nth(z.from)} and ${nth(z.to)}`
-      : `${nth(z.from)}–${nth(z.to)}`;
-  const best = z.best ? ` · best ${z.best}` : '';
-  if (groups < 2) return `${run}${best}`;
-  return `${z.best ?? (z.to - z.from + 1) * groups} places · ${run} of each group${best}`;
 }
