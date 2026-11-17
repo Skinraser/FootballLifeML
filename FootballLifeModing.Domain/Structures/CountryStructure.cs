@@ -127,6 +127,18 @@ public sealed class SeasonPhases
     public List<SeasonTournament> Tournaments { get; set; } = [];
     /// <summary>Tournaments: the table the promotion and relegation rows read.</summary>
     public string Table { get; set; } = PhaseTables.Aggregate;
+    /// <summary>
+    /// Tournaments: the zones the clubs are drawn into for the whole season, the same zones for
+    /// every tournament, each tournament then played inside them (the Liga Profesional's two zones
+    /// of fifteen). Empty for a tournament played as one table. See <see cref="TournamentZones"/>.
+    /// </summary>
+    public List<string> Zones { get; set; } = [];
+    /// <summary>
+    /// Tournaments with zones: rounds of each tournament in which every club meets one of another
+    /// zone, on top of its zone's round robin (the Liga Profesional's derby round). A zone of an
+    /// odd size has a club free every round, and those are paired across the zones as well.
+    /// </summary>
+    public int Interzonal { get; set; }
     /// <summary>Stages: the stages of the season, in the order they are played.</summary>
     public List<SeasonStage> Stages { get; set; } = [];
 }

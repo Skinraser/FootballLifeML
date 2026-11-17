@@ -45,7 +45,9 @@ public sealed partial class CareerGame
                                  IReadOnlySet<string>? closed, string? tournament = null)
     {
         if (ParseDate(p.Final) is not { } final) return null;
-        var entrants = p.From == ChampionEntry.Winners ? tournaments : Places(p);
+        // a tournament played in zones takes its places from each zone
+        var entrants = p.From == ChampionEntry.Winners ? tournaments
+            : Places(p) * (tournament != null ? Math.Max(1, TournamentZones.Of(league.League).Count) : 1);
         // the club with the season's best record waits at the final for the winners to settle who
         // will play it, the way Uruguay's annual-table leader does
         var rounds = (entrants < 2 ? 0 : (int)Math.Ceiling(Math.Log2(entrants))) + (p.Annual > 0 ? 1 : 0);
@@ -149,10 +151,22 @@ public sealed partial class CareerGame
         var order = Table(title.League.CompetitionId, season: season).Select(r => r.ClubId).ToList();
         if (title.Rules.From != ChampionEntry.Winners)
         {
-            var table = Table(title.League.CompetitionId, phase: title.Tournament, season: season).Select(r => r.ClubId).ToList();
             var from = title.Rules.Places.Count > 0 ? title.Rules.Places[0] : 0;
             var to = title.Rules.Places.Count > 1 ? title.Rules.Places[^1] : from;
-            return from == 0 ? [] : table.Skip(from - 1).Take(Math.Max(0, to - from + 1)).ToList();
+            if (from == 0) return [];
+            List<long> Places(string? phase) => Table(title.League.CompetitionId, phase: phase, season: season)
+                .Select(r => r.ClubId).Skip(from - 1).Take(Math.Max(0, to - from + 1)).ToList();
+            // a tournament played in zones sends the places of each zone, the zones' firsts first
+            // and so on down: seeded that way, the first of one zone meets the last of the other,
+            // as the Liga Profesional's 1st A meets 8th B
+            if (title.Tournament != null && TournamentZones.Of(title.League.League) is { Count: >= 2 } zones)
+            {
+                var each = zones.Select(z => Places(TournamentZones.Phase(title.Tournament, z))).ToList();
+                return Enumerable.Range(0, each.Max(x => x.Count))
+                    .SelectMany(i => each.Where(x => i < x.Count).Select(x => x[i]))
+                    .ToList();
+            }
+            return Places(title.Tournament);
         }
         var tournaments = title.League.League.Phases is { Kind: PhaseKinds.Tournaments } ph ? ph.Tournaments : [];
         var winners = tournaments.Select(t => TournamentChampion(title.League, t, season)).OfType<long>().Distinct().ToList();

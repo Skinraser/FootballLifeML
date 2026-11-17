@@ -46,6 +46,12 @@ public static class StructureRules
         if (l.Phases is not { } ph) return ((l.Clubs - 1) * l.Rounds, (l.Clubs - 1) * l.Rounds);
         if (ph.Kind == PhaseKinds.Tournaments)
         {
+            var zones = TournamentZones.Of(l).Count;
+            if (zones >= 2)
+            {
+                var each = ph.Tournaments.Select(t => TournamentZones.MatchesPerTournament(l.Clubs, zones, t.Rounds, ph.Interzonal)).ToList();
+                return (each.Sum(x => x.Min), each.Sum(x => x.Max));
+            }
             var all = ph.Tournaments.Sum(t => (l.Clubs - 1) * t.Rounds);
             return (all, all);
         }

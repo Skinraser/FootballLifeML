@@ -133,6 +133,42 @@ public sealed partial class CareerGame
             ? name[family.Length..].Trim()
             : name;
 
+    /// <summary>
+    /// A league whose tournaments are played in zones: each tournament, then each of its zones.
+    /// Its matches between zones carry the tournament's name and its matches inside a zone the
+    /// zone's (<see cref="TournamentZones"/>), so read straight off the fixtures the tournament
+    /// would look like its interzonal rounds alone; a tournament counts every match it holds, and
+    /// a zone every match of the clubs drawn into it.
+    /// </summary>
+    List<LeaguePhaseView> ZonedPhases(LeagueStructure league, List<string> zones, long competitionId, int season)
+    {
+        var fixtures = _conn.Rows<(string? Phase, string Date, long Home, long Away, long Played)>("""
+            SELECT phase, date, home_club_id, away_club_id, CASE WHEN home_goals IS NULL THEN 0 ELSE 1 END
+            FROM fixture WHERE season = @season AND competition_id = @competitionId AND cup IS NULL
+            """, new { season, competitionId });
+        var list = new List<(string First, List<LeaguePhaseView> Views)>();
+        foreach (var t in league.Phases?.Tournaments ?? [])
+        {
+            var inIt = fixtures.Where(f => f.Phase != null && TournamentZones.Read(league, f.Phase)?.Tournament == t.Name).ToList();
+            if (inIt.Count == 0) continue;
+            var views = new List<LeaguePhaseView>
+            {
+                new(competitionId, t.Name, t.Name, inIt.SelectMany(f => new[] { f.Home, f.Away }).Distinct().Count(),
+                    (int)inIt.Sum(f => f.Played), inIt.Count),
+            };
+            foreach (var z in zones)
+            {
+                var phase = TournamentZones.Phase(t.Name, z);
+                var clubs = inIt.Where(f => f.Phase == phase).SelectMany(f => new[] { f.Home, f.Away }).ToHashSet();
+                if (clubs.Count == 0) continue;
+                var theirs = inIt.Where(f => clubs.Contains(f.Home) || clubs.Contains(f.Away)).ToList();
+                views.Add(new LeaguePhaseView(competitionId, phase, phase, clubs.Count, (int)theirs.Sum(f => f.Played), theirs.Count));
+            }
+            list.Add((inIt.Min(f => f.Date)!, views));
+        }
+        return list.OrderBy(x => x.First, StringComparer.Ordinal).SelectMany(x => x.Views).ToList();
+    }
+
     /// <param name="group">The league's own name, when it is one group of a division played in groups.</param>
     List<LeaguePhaseView> PhasesOf(long competitionId, int season, string? group)
     {
@@ -142,6 +178,9 @@ public sealed partial class CareerGame
 
     List<LeaguePhaseView> PhasesOfUncached(long competitionId, int season, string? group)
     {
+        if (WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId) is { } zonedLeague
+            && TournamentZones.Of(zonedLeague.League) is { Count: >= 2 } zones)
+            return ZonedPhases(zonedLeague.League, zones, competitionId, season);
         var rows = _conn.Rows<(string? Phase, string First, long Matches, long Played)>("""
             SELECT f.phase, min(f.date), count(*), sum(CASE WHEN f.home_goals IS NULL THEN 0 ELSE 1 END)
             FROM fixture f WHERE f.season = @season AND f.competition_id = @competitionId AND f.cup IS NULL

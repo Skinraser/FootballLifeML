@@ -204,6 +204,10 @@ export interface SeasonPhases {
   tournaments: SeasonTournament[];
   stages: SeasonStage[];
   table: string;
+  /** Tournaments: the zones the clubs are drawn into for the season (the Liga Profesional's two of fifteen). */
+  zones?: string[];
+  /** Tournaments in zones: rounds of each tournament against a club of another zone. */
+  interzonal?: number;
 }
 
 export interface LeagueStructure {

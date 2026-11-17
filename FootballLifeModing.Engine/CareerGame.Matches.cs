@@ -654,13 +654,20 @@ public sealed partial class CareerGame
         if (phase != null)
             carry = carry.Where(k => k.Value.Phase == phase).ToDictionary(k => k.Key, k => k.Value);
         var rows = new Dictionary<long, (string Club, int P, int W, int D, int L, int GF, int GA, List<char> Form)>();
+        // a tournament played in zones keeps its matches under its zones' phases and its own: its
+        // table is all of them, and a zone's is the zone's clubs over all of them, the matches they
+        // played against the other zones included (TournamentZones)
+        var zoned = phase != null ? ZonedPhase(competition, phase) : null;
         var fixtures = _conn.Rows<(long Home, string HomeName, long Away, string AwayName, long? Hg, long? Ag, string? Phase)>($"""
             SELECT f.home_club_id, h.name, f.away_club_id, a.name, f.home_goals, f.away_goals, f.phase
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
             WHERE f.season = @s AND f.competition_id = @competition
-              {(phase != null ? "AND f.phase = @phase" : "")}
+              {(zoned != null ? "AND (f.phase = @tournament OR f.phase LIKE @inZone)" : phase != null ? "AND f.phase = @phase" : "")}
             ORDER BY f.date, f.id
-            """, new { s = year, competition, phase });
+            """, new { s = year, competition, phase, tournament = zoned?.Tournament,
+                       inZone = zoned?.Tournament + TournamentZones.Separator + "%" });
+        var zoneClubs = zoned?.Zone == null ? null
+            : fixtures.Where(f => f.Phase == phase).SelectMany(f => new[] { f.Home, f.Away }).ToHashSet();
         // Once the league has split, a club in a group counts what it carried in plus its group's
         // matches. A club in no group — one the groups don't reach, or one playing in a group of
         // the league below — keeps the record the regular phase left it with. The two are counted
@@ -725,6 +732,9 @@ public sealed partial class CareerGame
         // a club whose group is in another league's competition still belongs to its own table
         foreach (var club in carry.Keys.Where(k => !rows.ContainsKey(k)))
             rows[club] = (ClubName(club), 0, 0, 0, 0, 0, 0, []);
+        if (zoneClubs != null)
+            foreach (var club in rows.Keys.Where(k => !zoneClubs.Contains(k)).ToList())
+                rows.Remove(club);
 
         var counted = rows.Select(r =>
         {
@@ -765,6 +775,15 @@ public sealed partial class CareerGame
     /// Clausura, Ecuador's two etapas). Their fixtures carry the tournament's name, as a group's
     /// do, but they are halves of one table rather than tables of their own.
     /// </summary>
+    /// <summary>
+    /// What a phase is in a league whose tournaments are played in zones: the tournament, and the
+    /// zone when it is one. Null for any other league, or a phase that is neither.
+    /// </summary>
+    internal (string Tournament, string? Zone)? ZonedPhase(long competitionId, string phase) =>
+        WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId) is { } league
+            ? TournamentZones.Read(league.League, phase)
+            : null;
+
     bool InTournaments(long competitionId) =>
         WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.League.Phases
             is { Kind: PhaseKinds.Tournaments, Tournaments.Count: > 0 };

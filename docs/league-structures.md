@@ -133,6 +133,30 @@ and down on one table over the whole season, as the Apertura/Clausura countries 
 relegation. The league's own `dates` still cover the season from the first match of the first
 tournament to the last of the last.
 
+**Tournaments in zones** (the Liga Profesional): the clubs are drawn into zones once a season,
+and every tournament is then a round robin inside each zone, plus rounds against the other zones.
+
+```jsonc
+"phases": {
+  "kind": "tournaments",
+  "zones": ["Zona A", "Zona B"],          // drawn once, kept for every tournament of the season
+  "interzonal": 1,                        // rounds per tournament in which every club meets one of another zone
+  "tournaments": [
+    { "name": "Apertura", "rounds": 1, "dates": { … },
+      "playoff": { "places": [1, 8], "format": "", "final": "2027-05-24" } }   // the best 8 of EACH zone
+  ]
+}
+```
+
+- A zone of an odd size leaves one club free each round, and the free clubs of the zones meet
+  each other that day, so the Liga Profesional's fifteen-club zones give 14 + 1 + 1 = 16 matches.
+- A match inside a zone carries the phase `Apertura · Zona A`, a match between zones `Apertura`
+  (`TournamentZones`). The tournament's table is all of them; a zone's table is the zone's clubs
+  over all of them, its interzonal matches included. The screens list each tournament, then its zones.
+- A tournament's `playoff.places` are read off **each** zone, and the field is seeded firsts first:
+  1st A, 1st B, 2nd A, … so a seeded draw pairs 1st A with 8th B, as the real knockout does.
+- Promotion and relegation still read the season's table over every tournament.
+
 **Stages** — the general form, for a season that is neither a plain split nor two tournaments:
 a league whose *first* phase is already groups, or which has a third stage after the split, or
 whose groups take clubs from another division. Moldova is the case it exists for.
@@ -284,6 +308,18 @@ is kept like any other cup winner, so the league screen names it above the table
 
 A calendar-year league has one of its tournaments shifted into the career's July-to-June year,
 and its play-off goes with it; the dates in the file are the ones that league really plays.
+
+### Byes in a play-off
+
+A play-off read off a `format` fills each round out to a power of two, the best-placed taking the
+byes: that is how six clubs over three rounds send their top two straight to the semi-finals. A
+play-off whose `stages` are written out does not: every club a stage is given plays, and only an
+odd field gives one bye, to the best-placed club. Its writer has counted the clubs — the Primera
+Nacional's Reducido opens with fourteen and sends seven on, which a bracket padded to sixteen
+would have turned into eight, and its final into two finals and two promotions.
+
+A season can also be written as **one stage** when that stage is already groups: the Primera
+Nacional is two zones and then only its play-offs.
 
 ### Dates a play-off can actually be played on
 

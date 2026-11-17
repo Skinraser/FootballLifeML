@@ -179,6 +179,9 @@ public sealed partial class CareerGame
         var list = new List<(string?, PlannedFixture)>();
         if (league.League.Phases is { Kind: PhaseKinds.Tournaments, Tournaments.Count: > 0 } phases)
         {
+            // the zones are drawn once and kept for the whole season, as the Liga Profesional's are
+            if (TournamentZones.Of(league.League) is { Count: >= 2 } zoneNames)
+                return ZonedTournaments(phases, zoneNames, clubs, shift, rng, season);
             foreach (var t in phases.Tournaments)
             {
                 var first = ParseDate(t.Dates.First);
@@ -220,6 +223,110 @@ public sealed partial class CareerGame
         }
         return RoundRobin(clubs, Math.Max(1, opening?.Groups.FirstOrDefault()?.Rounds ?? league.League.Rounds), rng, plain)
             .Select(f => ((string?)null, f)).ToList();
+    }
+
+    /// <summary>
+    /// A season of tournaments played in zones (<see cref="TournamentZones"/>): the clubs drawn into
+    /// the zones once, then every tournament a round robin inside each zone, the free club of each
+    /// round of an odd-sized zone meeting the free club of another, and the interzonal rounds on
+    /// top. Matches inside a zone carry the zone's phase, matches between zones the tournament's.
+    /// </summary>
+    List<(string? Phase, PlannedFixture Fixture)> ZonedTournaments(SeasonPhases phases, List<string> zoneNames,
+        List<long> clubs, int shift, Random rng, int season)
+    {
+        var list = new List<(string?, PlannedFixture)>();
+        var drawn = clubs.OrderBy(_ => rng.Next()).ToList();
+        var sizes = TournamentZones.Sizes(drawn.Count, zoneNames.Count);
+        var zones = new List<List<long>>();
+        var at = 0;
+        foreach (var n in sizes) { zones.Add(drawn.Skip(at).Take(n).ToList()); at += n; }
+
+        foreach (var t in phases.Tournaments)
+        {
+            var first = ParseDate(t.Dates.First);
+            var last = ParseDate(t.Dates.Last);
+            if (first == null) continue;
+            var meetings = Math.Max(1, t.Rounds);
+            var zoneRounds = zones.Max(z => (z.Count % 2 == 0 ? z.Count - 1 : z.Count) * meetings);
+            var interzonal = Math.Max(0, phases.Interzonal);
+            var (from, to) = InSeason(WorldCalendar.AddYears(first.Value, shift),
+                WorldCalendar.AddYears(last ?? first.Value, shift), season);
+            var dates = FixtureGenerator.Spread(from, to, zoneRounds + interzonal, ClosedDays());
+            if (dates.Count == 0) continue;
+            var name = t.Name.Trim().Length == 0 ? $"Tournament {list.Count + 1}" : t.Name;
+            // the interzonal rounds come in the middle of the tournament, where the derby round is
+            var middle = zoneRounds / 2;
+            var zoneDays = Enumerable.Range(0, dates.Count).Where(i => i < middle || i >= middle + interzonal).ToList();
+            var crossDays = Enumerable.Range(middle, interzonal).Where(i => i < dates.Count).ToList();
+
+            var met = new HashSet<(long, long)>();
+            var free = new Dictionary<int, List<(long Club, int Zone)>>();
+            foreach (var (zone, z) in zones.Select((zone, z) => (zone, z)))
+            {
+                var phase = TournamentZones.Phase(name, zoneNames[z]);
+                var days = zoneDays.Where(i => i < dates.Count).Select(i => dates[i]).ToList();
+                var played = RoundRobin(zone, meetings, rng, days).ToList();
+                foreach (var f in played)
+                {
+                    var round = zoneDays[f.Round - 1];
+                    list.Add((phase, f with { Round = round + 1 }));
+                }
+                // who sits each round out, to be paired across the zones
+                foreach (var g in played.GroupBy(f => f.Round))
+                {
+                    var busy = g.SelectMany(f => new[] { f.Home, f.Away }).ToHashSet();
+                    foreach (var club in zone.Where(c => !busy.Contains(c)))
+                        (free.TryGetValue(g.Key, out var l) ? l : free[g.Key] = []).Add((club, z));
+                }
+            }
+            foreach (var (round, idle) in free)
+            {
+                var day = zoneDays[round - 1];
+                foreach (var (home, away) in AcrossZones(idle, rng, met))
+                    list.Add((name, new PlannedFixture(day + 1, dates[day], home, away)));
+            }
+            foreach (var day in crossDays)
+                foreach (var (home, away) in AcrossZones(zones.SelectMany((zone, z) => zone.Select(c => (c, z))).ToList(), rng, met))
+                    list.Add((name, new PlannedFixture(day + 1, dates[day], home, away)));
+        }
+        return list;
+    }
+
+    /// <summary>
+    /// Pairs clubs of different zones, each once, avoiding a pair that has already met in the
+    /// tournament where a few more tries can: what is left over, of a zone with nobody else to
+    /// meet, sits the round out.
+    /// </summary>
+    static List<(long Home, long Away)> AcrossZones(List<(long Club, int Zone)> clubs, Random rng, HashSet<(long, long)> met)
+    {
+        List<(long, long)> best = [];
+        var bestRepeats = int.MaxValue;
+        for (var attempt = 0; attempt < 40 && bestRepeats > 0; attempt++)
+        {
+            var left = clubs.OrderBy(_ => rng.Next()).ToList();
+            var pairs = new List<(long, long)>();
+            var repeats = 0;
+            while (left.Count > 1)
+            {
+                var a = left[0];
+                left.RemoveAt(0);
+                var pick = left.FindIndex(b => b.Zone != a.Zone && !met.Contains(Key(a.Club, b.Club)));
+                if (pick < 0) { pick = left.FindIndex(b => b.Zone != a.Zone); if (pick >= 0) repeats++; }
+                if (pick < 0) continue;
+                var b = left[pick];
+                left.RemoveAt(pick);
+                pairs.Add(rng.Next(2) == 0 ? (a.Club, b.Club) : (b.Club, a.Club));
+            }
+            if (pairs.Count > best.Count || (pairs.Count == best.Count && repeats < bestRepeats))
+            {
+                best = pairs;
+                bestRepeats = repeats;
+            }
+        }
+        foreach (var (h, a) in best) met.Add(Key(h, a));
+        return best;
+
+        static (long, long) Key(long x, long y) => x < y ? (x, y) : (y, x);
     }
 
     /// <summary>

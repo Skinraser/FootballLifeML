@@ -166,6 +166,22 @@ export function matchesPerClub(l: LeagueStructure): [number, number] {
   const plain = Math.max(0, (l.clubs - 1) * l.rounds);
   if (!ph) return [plain, plain];
   if (ph.kind === 'tournaments') {
+    const zones = (ph.zones ?? []).filter(z => z.trim().length > 0).length;
+    if (zones >= 2) {
+      // as TournamentZones.MatchesPerTournament: the zone's round robin, a match against another
+      // zone on each free day where the zones are odd, and the interzonal rounds
+      const sizes = Array.from({ length: zones }, (_, i) => Math.floor(l.clubs / zones) + (i < l.clubs % zones ? 1 : 0));
+      const odd = sizes.filter(n => n % 2 === 1).length;
+      let least = 0, most = 0;
+      for (const t of ph.tournaments) {
+        const rounds = Math.max(1, t.rounds);
+        const each = sizes.map(n => (n % 2 === 1 ? n : n - 1) * rounds - (n % 2 === 1 && odd < 2 ? rounds : 0)
+          + Math.max(0, ph.interzonal ?? 0));
+        least += Math.min(...each);
+        most += Math.max(...each);
+      }
+      return [least, most];
+    }
     const all = ph.tournaments.reduce((n, t) => n + Math.max(0, (l.clubs - 1) * t.rounds), 0);
     return [all, all];
   }

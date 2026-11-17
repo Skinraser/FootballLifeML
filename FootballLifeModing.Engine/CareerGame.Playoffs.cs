@@ -192,8 +192,8 @@ public sealed partial class CareerGame
     internal bool Settled(long competition, int season, string? phase = null) => _conn.ExecuteScalar<long>($"""
         SELECT count(*) FROM fixture
         WHERE season = @season AND competition_id = @competition AND home_goals IS NULL
-          {(phase == null ? "" : "AND phase = @phase")}
-        """, new { season, competition, phase }) == 0;
+          {(phase == null ? "" : "AND (phase = @phase OR phase LIKE @inZone)")}
+        """, new { season, competition, phase, inZone = phase + TournamentZones.Separator + "%" }) == 0;
 
     int DrawPlayoffRound(LeaguePlayoff po, int index, DateOnly day, int season, DateOnly? secondDay)
     {
@@ -244,14 +244,23 @@ public sealed partial class CareerGame
             if (LeagueIn(po.League, against.League) is { } above && !Settled(above.CompetitionId, season)) return 0;
             if (Defending(po, against, season) is { } defender) clubs = clubs.Prepend(defender).ToList();
         }
-        return DrawSeededRound(po.Cup, index, clubs, day, season, secondDay);
+        // a bracket whose rounds the file writes out pairs every club it is given: its writer has
+        // counted them (the Primera Nacional's Reducido opens with fourteen and sends seven on).
+        // One read off a format leaves the byes to the draw, which is how a six-club format gives
+        // its top two seeds a bye to the semi-finals
+        return DrawSeededRound(po.Cup, index, clubs, day, season, secondDay, pad: po.Rules.Stages.Count == 0);
     }
 
     /// <summary>
     /// One round of a knockout seeded by where its clubs finished: the bracket is as big as the
     /// rounds left, the best-placed take the byes, and the better-placed club of a pair is at home.
     /// </summary>
-    int DrawSeededRound(CupStructure cup, int index, List<long> clubs, DateOnly day, int season, DateOnly? secondDay)
+    /// <param name="pad">
+    /// Fill the bracket out to a power of two with byes for the best-placed. Without it every club
+    /// plays, and only an odd field gives one bye, to the best-placed club.
+    /// </param>
+    int DrawSeededRound(CupStructure cup, int index, List<long> clubs, DateOnly day, int season, DateOnly? secondDay,
+                        bool pad = true)
     {
         if (clubs.Count < 2)
         {
@@ -265,7 +274,7 @@ public sealed partial class CareerGame
         // counted backwards would make it (Moldova's opens with four and its next has eight)
         var slots = 1;
         while (slots < clubs.Count) slots <<= 1;
-        var byes = Math.Max(0, Math.Min(clubs.Count - 2, slots - clubs.Count));
+        var byes = pad ? Math.Max(0, Math.Min(clubs.Count - 2, slots - clubs.Count)) : 0;
         // an odd field after the byes would leave the club in the middle with nobody: it takes
         // a bye too, rather than being dropped from the round without a word
         if ((clubs.Count - byes) % 2 == 1) byes++;

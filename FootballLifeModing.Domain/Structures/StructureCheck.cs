@@ -121,7 +121,9 @@ public static class StructureCheck
             var downInAPlayoff = l.Playoffs.Any(po => PlayoffStages.Leaving(po)
                 .Any(x => LevelOf(x.Key) > l.Level));
             var inAGroup = l.Relegation.Any(x => x.Group != null) || downInAPlayoff;
-            var upInAGroup = l.Promotion.Any(x => x.Group != null) || l.Playoffs.Any(x => x.Group != null);
+            // and send clubs up the same way: the Torneo Federal A's final and Reválida both go up
+            var upInAGroup = l.Promotion.Any(x => x.Group != null) || l.Playoffs.Any(x => x.Group != null)
+                || l.Playoffs.Any(po => PlayoffStages.Leaving(po).Any(x => LevelOf(x.Key) < l.Level));
             if (!m.Bottom && m.Down == 0 && !inAGroup && s.Leagues.Any(x => x.Level == l.Level + 1)) Add("relegates nobody, but there's a level below");
             if (!m.Bottom && m.Down == 0 && !inAGroup && s.Leagues.All(x => x.Level != l.Level + 1)) Add("is the lowest level: mark it as the bottom of the pyramid");
             // a league whose clubs play their second phase in another league's groups goes up
@@ -232,7 +234,23 @@ public static class StructureCheck
                 if (t.Rounds < 1) Add($"{name} needs each pair to meet at least once");
                 if (IsDate(t.Dates.First) && IsDate(t.Dates.Last) && string.CompareOrdinal(t.Dates.First, t.Dates.Last) >= 0)
                     Add($"{name}: its last match day is before its first");
+                // a tournament played in zones sends the best of each zone into its play-off
+                if (TournamentZones.Of(l) is { Count: >= 2 } zones && t.Playoff is { Places.Count: 2 } po
+                    && po.Places[1] > TournamentZones.Sizes(l.Clubs, zones.Count).Min())
+                    Add($"{name}: its play-off takes the {Ordinal(po.Places[1])} of each zone, and a zone has fewer clubs");
             }
+            if (ph.Zones.Count > 0)
+            {
+                var named = ph.Zones.Where(z => z.Trim().Length > 0).ToList();
+                if (named.Count != ph.Zones.Count) Add("each zone needs a name");
+                if (named.Count < 2) Add("a season played in zones needs at least two of them");
+                if (named.Distinct(StringComparer.Ordinal).Count() != named.Count) Add("two zones have the same name");
+                if (named.Any(z => z.Contains(TournamentZones.Separator.Trim(), StringComparison.Ordinal)))
+                    Add($"a zone's name cannot contain '{TournamentZones.Separator.Trim()}'");
+                if (named.Count >= 2 && l.Clubs < named.Count * 2) Add($"{Clubs(l.Clubs)} are too few for {named.Count} zones");
+            }
+            if (ph.Interzonal < 0) Add("its interzonal rounds cannot be fewer than none");
+            if (ph.Interzonal > 0 && ph.Zones.Count < 2) Add("interzonal rounds need the clubs played in zones");
             return;
         }
         if (ph.Kind == PhaseKinds.Stages) { CheckStages(s, l, ph, Add); return; }
@@ -300,7 +318,10 @@ public static class StructureCheck
     {
         if (ph.Groups.Count > 0) Add("a season written out in stages has no split groups");
         if (ph.Tournaments.Count > 0) Add("a season written out in stages has no tournaments");
-        if (ph.Stages.Count < 2) { Add("a season written out in stages needs at least two of them"); return; }
+        // one stage is enough when it is already groups: the Primera Nacional is two zones and
+        // nothing after them but the play-offs
+        if (ph.Stages.Count == 0 || (ph.Stages.Count == 1 && ph.Stages[0].Groups.Count < 2))
+        { Add("a season written out in stages needs at least two of them, or one played in groups"); return; }
 
         foreach (var (stage, i) in ph.Stages.Select((x, i) => (x, i)))
         {

@@ -45,7 +45,7 @@
               "from": "table",
               "places": [
                 1,
-                16
+                8
               ],
               "annual": 0,
               "format": "",
@@ -64,7 +64,7 @@
               "from": "table",
               "places": [
                 1,
-                16
+                8
               ],
               "annual": 0,
               "format": "",
@@ -72,7 +72,12 @@
             }
           }
         ],
-        "table": "aggregate"
+        "table": "aggregate",
+        "zones": [
+          "Zona A",
+          "Zona B"
+        ],
+        "interzonal": 1
       },
       "dates": {
         "first": "2027-01-22",
@@ -102,11 +107,14 @@
       ],
       "bottom": false,
       "verify": [
-        "Liga Profesional: 30 clubs playing an Apertura and a Clausura, each ending in a knockout of sixteen",
+        "Liga Profesional 2026: 30 clubs drawn into two zones of 15 for the year, the same zones in the Apertura and the Clausura",
+        "each tournament: every club plays its own zone once (14 matches), the club left free in each round meets the free club of the other zone, and one interzonal round: 16 matches, as in the real 2026 format",
+        "APPROXIMATED: the real interzonal round is the derby round (Boca v River, Racing v Independiente …); the career pairs the zones at random. The real zones were drawn on 10 December 2025; the career draws its own",
+        "the best 8 of each zone go into a one-match knockout, 1st of one zone against 8th of the other, the better-placed club at home",
+        "APPROXIMATED: the real knockout's final is played at a neutral ground; the career plays it at the better-placed club's ground",
         "the real 2026 dates: the Apertura ran 22 January to 24 May and the Clausura 23 July to 12 December",
-        "APPROXIMATED: each tournament is really two zones of 15, each club playing its own zone once plus interzonal fixtures — sixteen matches. The career plays one table of thirty, so a club plays 29 times and the sixteen who reach the knockout are the top sixteen of that table rather than the top eight of each zone",
-        "2 clubs go down, in reality one by the promedios table over three seasons and one by the season's own table; modelled as the bottom 2 of one table over both tournaments",
-        "APPROXIMATED: the Apertura and Clausura champions meet for the Trofeo de Campeones; not modelled"
+        "APPROXIMATED: 2 go down, in reality the last of the season's table over both tournaments and the last of the promedios (points per match over three seasons); modelled as the bottom 2 of the season's table, as the promedios are not in the engine",
+        "APPROXIMATED: the Apertura and Clausura champions meet for the Trofeo de Campeones, and the leader of the season's table wins a title of its own; neither is modelled"
       ]
     },
     {
@@ -119,7 +127,7 @@
       "clubs": 36,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-14",
+        "first": "2027-02-13",
         "last": "2027-11-02"
       },
       "points": {
@@ -133,43 +141,170 @@
         "goals_for",
         "playoff"
       ],
-      "promotion": [
-        {
-          "to": "arg-1",
-          "places": [
-            1,
-            1
-          ]
-        }
-      ],
+      "promotion": [],
       "playoffs": [
         {
           "for": "promotion",
-          "to": "arg-1",
-          "places": [
-            2,
-            7
-          ],
-          "format": "qf1-semis1-final1",
-          "final": "2027-12-19"
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "knockout",
+          "final": "2027-12-19",
+          "seeding": "seeded",
+          "stages": [
+            {
+              "id": "pn-final",
+              "name": "Promotion final",
+              "legs": 1,
+              "date": "2027-11-14",
+              "from": [
+                {
+                  "group": "Zona A",
+                  "places": [
+                    1,
+                    1
+                  ]
+                },
+                {
+                  "group": "Zona B",
+                  "places": [
+                    1,
+                    1
+                  ]
+                }
+              ],
+              "winners_to": "arg-1",
+              "losers_to": "red-r2"
+            },
+            {
+              "id": "red-r1",
+              "name": "Reducido first round",
+              "legs": 1,
+              "date": "2027-11-09",
+              "from": [
+                {
+                  "group": "Zona A",
+                  "places": [
+                    2,
+                    8
+                  ]
+                },
+                {
+                  "group": "Zona B",
+                  "places": [
+                    2,
+                    8
+                  ]
+                }
+              ],
+              "winners_to": "red-r2"
+            },
+            {
+              "id": "red-r2",
+              "name": "Reducido quarter-finals",
+              "legs": 2,
+              "date": "2027-11-25",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "pn-final",
+                  "of": "losers"
+                },
+                {
+                  "places": [],
+                  "stage": "red-r1",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "red-sf"
+            },
+            {
+              "id": "red-sf",
+              "name": "Reducido semi-finals",
+              "legs": 2,
+              "date": "2027-12-09",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "red-r2",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "red-f"
+            },
+            {
+              "id": "red-f",
+              "name": "Reducido final",
+              "legs": 1,
+              "date": "2027-12-19",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "red-sf",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "arg-1"
+            }
+          ]
         }
       ],
       "relegation": [
         {
           "to": "arg-3",
           "places": [
-            33,
-            36
-          ]
+            17,
+            18
+          ],
+          "group": "Zona A"
+        },
+        {
+          "to": "arg-3",
+          "places": [
+            17,
+            18
+          ],
+          "group": "Zona B"
         }
       ],
       "bottom": false,
       "verify": [
-        "Primera Nacional: 36 clubs in two zones of 18, each club playing its zone twice over plus interzonal fixtures; modelled as one table of 36, which is 35 matches against the real 34 plus interzonals",
-        "the real 2026 dates: 14 February to 2 November for the zones, the promotion final on 14 November and the Reducido's final on 19 December",
-        "2 up: the two zone winners meet in a one-off final, and the Reducido takes the second place (the loser of that final joins it); modelled as the champion up and a bracket for the places behind",
-        "4 down, two from each zone, each going to Primera B Metropolitana or the Torneo Federal A by affiliation; modelled as 4 into the level-3 group, which returns each club to its own region"
-      ]
+        "Primera Nacional 2026: 36 clubs in two zones of 18 (drawn, not regional), each club playing its own zone home and away",
+        "APPROXIMATED: the real season adds two interzonal matchdays (36 matches); the career plays the 34 zone matches only",
+        "the real 2026 dates: 13 February to 2 November for the zones, the promotion final on 14 November and the Reducido's final on 19 December",
+        "2 up: the two zone winners meet in a one-off final on neutral ground, the winner up; the Reducido is 2nd to 8th of each zone (one-off first round) and the final's loser joining at the quarter-finals, then two-legged rounds and a one-off final",
+        "APPROXIMATED: the Reducido's first round pairs the fourteen by where they finished across both zones, not 2nd v 8th of the same zone; its dates are approximate",
+        "4 down, the bottom two of each zone, each going to Primera B Metropolitana or the Torneo Federal A by affiliation (the regions)"
+      ],
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "none",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "Regular phase",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Zona A",
+                "rounds": 2,
+                "from": []
+              },
+              {
+                "name": "Zona B",
+                "rounds": 2,
+                "from": []
+              }
+            ],
+            "dates": {
+              "first": "2027-02-13",
+              "last": "2027-11-02"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "arg-3a",
@@ -199,54 +334,190 @@
       "playoffs": [
         {
           "for": "promotion",
-          "to": "arg-2",
-          "places": [
-            1,
-            4
-          ],
-          "group": "Second stage Group 1",
-          "join": [
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "knockout",
+          "final": "2027-12-06",
+          "seeding": "seeded",
+          "stages": [
             {
-              "league": null,
-              "group": "Second stage Group 2",
-              "places": [
-                1,
-                4
-              ]
-            }
-          ],
-          "format": "qf1-semis1-final1",
-          "final": "2027-10-25"
-        },
-        {
-          "for": "promotion",
-          "to": "arg-2",
-          "places": [
-            1,
-            3
-          ],
-          "group": "Reválida Group 1",
-          "join": [
+              "id": "fa-3",
+              "name": "Third stage",
+              "legs": 2,
+              "date": "2027-10-04",
+              "from": [
+                {
+                  "group": "Second stage Group 1",
+                  "places": [
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "group": "Second stage Group 2",
+                  "places": [
+                    1,
+                    4
+                  ]
+                }
+              ],
+              "winners_to": "fa-4",
+              "losers_to": "rv-2"
+            },
             {
-              "league": null,
-              "group": "Reválida Group 2",
-              "places": [
-                1,
-                3
-              ]
+              "id": "fa-4",
+              "name": "Fourth stage",
+              "legs": 2,
+              "date": "2027-10-18",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "fa-3",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "fa-5",
+              "losers_to": "rv-3"
+            },
+            {
+              "id": "fa-5",
+              "name": "Final",
+              "legs": 1,
+              "date": "2027-10-25",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "fa-4",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "arg-2",
+              "losers_to": "rv-4"
+            },
+            {
+              "id": "rv-2",
+              "name": "Reválida second round",
+              "legs": 2,
+              "date": "2027-10-11",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "fa-3",
+                  "of": "losers"
+                },
+                {
+                  "group": "Second stage Group 1",
+                  "places": [
+                    5,
+                    9
+                  ]
+                },
+                {
+                  "group": "Second stage Group 2",
+                  "places": [
+                    5,
+                    9
+                  ]
+                },
+                {
+                  "group": "Reválida Group 1",
+                  "places": [
+                    1,
+                    5
+                  ]
+                },
+                {
+                  "group": "Reválida Group 2",
+                  "places": [
+                    1,
+                    5
+                  ]
+                }
+              ],
+              "winners_to": "rv-3"
+            },
+            {
+              "id": "rv-3",
+              "name": "Reválida third round",
+              "legs": 2,
+              "date": "2027-10-25",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "fa-4",
+                  "of": "losers"
+                },
+                {
+                  "places": [],
+                  "stage": "rv-2",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "rv-4"
+            },
+            {
+              "id": "rv-4",
+              "name": "Reválida quarter-finals",
+              "legs": 2,
+              "date": "2027-11-08",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "fa-5",
+                  "of": "losers"
+                },
+                {
+                  "places": [],
+                  "stage": "rv-3",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "rv-5"
+            },
+            {
+              "id": "rv-5",
+              "name": "Reválida semi-finals",
+              "legs": 2,
+              "date": "2027-11-22",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "rv-4",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "rv-6"
+            },
+            {
+              "id": "rv-6",
+              "name": "Reválida final",
+              "legs": 1,
+              "date": "2027-12-06",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "rv-5",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "arg-2"
             }
-          ],
-          "format": "qf1-semis1-final1",
-          "final": "2027-12-05"
+          ]
         }
       ],
       "relegation": [],
       "bottom": true,
       "verify": [
-        "Torneo Federal A: the third tier for the clubs of the interior, parallel with Primera B Metropolitana",
-        "the real shape, which this file does NOT play: 37 clubs in four geographic zones (one of ten, three of nine) playing twice over from 22 March to 26 July; then four groups again — two second-stage groups of nine for the eighteen who go through, two Reválida groups for the nineteen who do not — and a knockout out of each pair, the championship's final on 25 October and the Reválida's in December",
-        "2 up: the winner of the fifth stage and the winner of the Reválida; modelled as the champion and a bracket",
-        "4 down to the Torneo Argentino del Interior, which is not in the data, so this is the bottom of the pyramid here and nobody goes down"
+        "Torneo Federal A 2026: the third tier for the clubs of the interior, parallel with Primera B Metropolitana; 37 clubs",
+        "first stage: four zones (one of ten, three of nine) played home and away, 20 March to late July 2026",
+        "APPROXIMATED: the real zones are geographic; the career deals the clubs into them evenly",
+        "second stage: two groups of nine played once for the eighteen who go through (5 of the ten-club zone, 4 of each other and the best 5th); the 5th taken here is Zona C's rather than the best 5th of the three nine-club zones",
+        "the other nineteen play the Reválida's first round in two groups (ten and nine), once each",
+        "the top four of each second-stage group play two-legged knockouts down to a one-off final (25 October 2026): its winner goes up",
+        "the Reválida: the top five of each Reválida group, the 5th to 9th of each second-stage group and the third stage's losers (24), then the fourth stage's losers and the final's loser join on the way; its one-off final's winner goes up",
+        "APPROXIMATED: Reválida dates after the first round are approximate",
+        "4 down to the Torneo Regional Federal Amateur (the bottom two of each Reválida group), which is not in the data, so this is the bottom of the pyramid here and nobody goes down"
       ],
       "region": "interior",
       "phases": {
@@ -397,8 +668,8 @@
       "clubs": 22,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-14",
-        "last": "2027-11-21"
+        "first": "2027-02-13",
+        "last": "2027-11-08"
       },
       "points": {
         "win": 3,
@@ -423,22 +694,66 @@
       "playoffs": [
         {
           "for": "promotion",
-          "to": "arg-2",
-          "places": [
-            2,
-            5
-          ],
-          "format": "semis1-final1",
-          "final": "2027-12-05"
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "knockout",
+          "final": "2027-12-19",
+          "seeding": "seeded",
+          "stages": [
+            {
+              "id": "b-qf",
+              "name": "Reducido quarter-finals",
+              "legs": 2,
+              "date": "2027-11-21",
+              "from": [
+                {
+                  "places": [
+                    2,
+                    9
+                  ]
+                }
+              ],
+              "winners_to": "b-sf"
+            },
+            {
+              "id": "b-sf",
+              "name": "Reducido semi-finals",
+              "legs": 2,
+              "date": "2027-12-05",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "b-qf",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "b-f"
+            },
+            {
+              "id": "b-f",
+              "name": "Reducido final",
+              "legs": 2,
+              "date": "2027-12-19",
+              "from": [
+                {
+                  "places": [],
+                  "stage": "b-sf",
+                  "of": "winners"
+                }
+              ],
+              "winners_to": "arg-2"
+            }
+          ]
         }
       ],
       "relegation": [],
       "bottom": true,
       "verify": [
-        "Primera B Metropolitana: the third tier for the Buenos Aires clubs, parallel with the Torneo Federal A",
-        "22 clubs. From 2026 the Apertura and Clausura were dropped for one long league, everyone against everyone home and away, which is what this plays",
-        "the real 2026 dates: it started on 14 February; no source gives its end date, so late November is a guess",
-        "2 up: the champion, and the winner of a Reducido of the eight best",
+        "Primera B Metropolitana 2026: the third tier for the Buenos Aires clubs, parallel with the Torneo Federal A",
+        "22 clubs in one long league, home and away (42 matches); the Apertura and Clausura were dropped from 2026",
+        "the real 2026 dates: 13 February to early November, the Reducido from 14 November",
+        "2 up: the champion, and the winner of a Reducido of 2nd to 9th, every round over two legs (the final's legs are approximate)",
         "2 down to Primera C, which is not in the data, so nobody goes down here"
       ],
       "region": "metro"
@@ -452,96 +767,91 @@
       "kind": "knockout",
       "rounds": [
         {
-          "id": "r1",
-          "name": "First round",
-          "date": "2027-02-17",
+          "id": "r64",
+          "name": "Round of 64",
+          "date": "2027-02-25",
           "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
+          "if_level": "penalties",
+          "venue": "neutral",
           "draw": "open"
         },
         {
-          "id": "r2",
-          "name": "Second round",
-          "date": "2027-04-14",
-          "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
-          "draw": "open"
-        },
-        {
-          "id": "r3",
+          "id": "r32",
           "name": "Round of 32",
-          "date": "2027-06-16",
+          "date": "2027-05-13",
           "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
+          "if_level": "penalties",
+          "venue": "neutral",
           "draw": "open"
         },
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-08-18",
+          "date": "2027-08-12",
           "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
+          "if_level": "penalties",
+          "venue": "neutral",
           "draw": "open"
         },
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-09-22",
+          "date": "2027-09-16",
           "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
+          "if_level": "penalties",
+          "venue": "neutral",
           "draw": "open"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-20",
+          "date": "2027-10-21",
           "legs": 1,
-          "if_level": "extra_time",
-          "venue": "home",
+          "if_level": "penalties",
+          "venue": "neutral",
           "draw": "open"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-24",
+          "date": "2027-11-25",
           "legs": 1,
-          "if_level": "extra_time",
+          "if_level": "penalties",
           "venue": "neutral",
           "draw": "open"
         }
       ],
       "entries": [
         {
-          "round": "r1",
+          "round": "r64",
           "league": "arg-1",
           "selection": "all"
         },
         {
-          "round": "r1",
+          "round": "r64",
           "league": "arg-2",
-          "selection": "all"
+          "selection": "highest",
+          "count": 15
         },
         {
-          "round": "r1",
+          "round": "r64",
           "league": "arg-3a",
-          "selection": "all"
+          "selection": "highest",
+          "count": 10
         },
         {
-          "round": "r1",
+          "round": "r64",
           "league": "arg-3b",
-          "selection": "all"
+          "selection": "highest",
+          "count": 4
         }
       ],
       "participants": [],
       "fallback": null,
       "verify": [
-        "in reality the Primera Division clubs join at the 64-club main draw after the lower tiers play preliminary rounds; with only four leagues in the data all 125 clubs are entered in the first round and the byes stand in for the missing regional clubs",
-        "Copa Argentina is played at neutral grounds throughout; modelled with 'home' for the draw and a neutral final",
+        "the main draw is 64 clubs: all 30 of the Liga Profesional, 15 of the Primera Nacional, 10 of the Federal A, 4 of Primera B and the qualifiers of Primera C and the regional tournaments",
+        "APPROXIMATED: the qualifiers are really the best-placed of last season's tables; the career takes each league's strongest clubs. Primera C and the regional clubs are not in the data, so 59 enter and 5 have byes",
+        "every tie is a one-off match at a neutral ground, level after 90 minutes going to penalties",
         "round dates are approximate"
       ]
     },
