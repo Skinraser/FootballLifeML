@@ -78,7 +78,7 @@ public sealed partial class CareerGame
                     AssociationPlaces(body, cups, r.Row.Code)))
                 .ToList();
             views.Add(new NationRankingView(body.Id, body.Name, def.Id, def.Name, def.Region, columns, ranked,
-                cups.Select(x => new ContinentalCompetitionRef(x.Id, x.Name, Short(x))).ToList()));
+                cups.Select(x => new ContinentalCompetitionRef(x.Id, x.Name, ShortName(x))).ToList()));
         }
         return views;
     }
@@ -122,12 +122,12 @@ public sealed partial class CareerGame
                 entries.Add(new ContinentalEntry("EXTRA", extra.Name.Length > 0 ? extra.Name : "An extra place", stage));
             }
             if (entries.Count > 0)
-                all.Add(new CupPlaces(competition.Id, competition.Name, Short(competition), entries.Count, entries));
+                all.Add(new CupPlaces(competition.Id, competition.Name, ShortName(competition), entries.Count, entries));
         }
         return all;
     }
 
-    static string Short(CompetitionDef c) => c.Short.Length > 0 ? c.Short : c.Name;
+    internal static string ShortName(CompetitionDef c) => c.Short.Length > 0 ? c.Short : c.Name;
 
     /// <summary>A slot in words: "Champions", "Cup winners", "4th".</summary>
     static string SlotLabel(string slot, int place) => slot switch

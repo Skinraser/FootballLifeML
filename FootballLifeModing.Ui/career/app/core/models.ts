@@ -1180,6 +1180,8 @@ export interface CupRound {
   entering: number;
   matches: number;
   ties: CupTie[];
+  /** Whether the round keeps the board the round before it left (CareerGame.Cups). */
+  bracketed: boolean;
 }
 
 /** One competition your own club is in this season, for the Competition screen's picker. */
@@ -1245,6 +1247,27 @@ export interface ContStage {
   groups: number;
   matches: ContMatch[];
   table: ContStanding[];
+  /** Whether the stage keeps the board the stage before it left (CareerGame.Continental). */
+  bracketed: boolean;
+  /** What each run of places in the table is worth; empty for a stage that has no table. */
+  zones: ContPlaceZone[];
+}
+
+/**
+ * What a run of places in a cup table leads to (CareerGame.Continental, ContPlaceZone): the
+ * stage's own out rules read for the screen, so a group table can say that its top two reach the
+ * last sixteen and its third drops into another competition.
+ */
+export interface ContPlaceZone {
+  /** The first place of the run, and `to` the last, in each group. */
+  from: number;
+  to: number;
+  /** Where they go, named: "Last 16", "Knockout play-off", "Europa League". */
+  leads: string;
+  /** through, playoff or drop. Places no rule mentions are out, which the screen says itself. */
+  kind: string;
+  /** Only the best this many across the groups, where the rule says so. */
+  best: number | null;
 }
 
 /** A country in a continental competition: our nation id (for the flag), its name, and its clubs taking part. */

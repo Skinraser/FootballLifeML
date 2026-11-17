@@ -3,8 +3,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { ContMatch, ContStage, ContStanding, CupRound, NationRankingView, WorldCompetition } from '../core/models';
+import { ContMatch, ContStage, CupRound, NationRankingView, WorldCompetition } from '../core/models';
 import { Bracket, BracketRound, cupBracket } from '../shared/bracket';
+import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
 
 /**
@@ -15,7 +16,7 @@ import { CareerPage } from '../shared/career-page';
  */
 @Component({
   selector: 'fl-world-body',
-  imports: [Crest, Bracket],
+  imports: [Crest, Bracket, CupTable],
   template: `
     <div class="body-screen">
       <!-- the confederation, and everything it runs -->
@@ -98,22 +99,7 @@ import { CareerPage } from '../shared/career-page';
             } @else {
               <div class="tables">
                 @for (s of tableStages(); track s.id) {
-                  @for (g of groupsOf(s); track g.key) {
-                    <div class="group">
-                      <h3>{{ g.continued ? '' : s.name }}@if (g.group) { <span class="when">Group {{ letter(g.group) }}</span> }</h3>
-                      <table>
-                        <tr><th></th><th class="club">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
-                        @for (r of g.rows; track r.clubId) {
-                          <tr [class.picked]="mine(r.clubId)">
-                            <td class="pos">{{ r.position }}</td>
-                            <td class="club"><fl-crest kind="clubs" [id]="r.clubId" [name]="r.club" />{{ r.club }}</td>
-                            <td>{{ r.played }}</td><td>{{ r.won }}</td><td>{{ r.drawn }}</td><td>{{ r.lost }}</td>
-                            <td>{{ r.goalsFor - r.goalsAgainst }}</td><td class="pts">{{ r.points }}</td>
-                          </tr>
-                        }
-                      </table>
-                    </div>
-                  }
+                  <fl-cup-table [stage]="s" [mine]="picks()" />
                 }
               </div>
             }
@@ -239,20 +225,8 @@ import { CareerPage } from '../shared/career-page';
       border: 1px solid var(--line); background: var(--panel-2); }
     .middle fl-bracket { margin-top: 12px; }
 
-    .tables { display: flex; flex-wrap: wrap; gap: 16px; overflow: auto; flex: 1; min-height: 0; align-content: start; margin-top: 12px; }
-    .tables .group { min-width: 280px; flex: 1 1 280px; }
-    .tables h3 { margin: 0 0 6px; font: 600 11px var(--body-font); text-transform: uppercase; letter-spacing: .06em; color: var(--faint); }
-    .tables .when { margin-left: 8px; }
-    .tables table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .tables th { text-align: right; font-weight: 500; font-size: 11px; color: var(--faint); padding: 2px 6px; }
-    .tables th.club, .tables td.club { text-align: left; }
-    .tables td { text-align: right; padding: 4px 6px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--row-line); }
-    .tables td.pos { color: var(--faint); width: 24px; }
-    .tables td.club { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
-    .tables td.club fl-crest { --crest-size: 18px; margin-right: 6px; vertical-align: -4px; }
-    .tables td.pts { font-weight: 600; }
-    .tables tr.picked td { background: var(--accent-soft); }
-    .tables tr.picked td.club { color: var(--accent); font-weight: 600; }
+    .tables { display: flex; flex-direction: column; gap: 22px; overflow: auto; flex: 1; min-height: 0; margin-top: 12px; }
+    .tables fl-cup-table { flex: none; }
 
     .results { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; margin-top: 12px; }
     .res { display: grid; grid-template-columns: 150px 74px minmax(0, 1fr) 72px minmax(0, 1fr) 100px; gap: 10px;
@@ -376,6 +350,14 @@ export class WorldBodyPage extends CareerPage {
     return id === null ? null : new Set(this.countries().find(c => c.nationId === id)?.clubs ?? []);
   });
 
+  /** The clubs a table picks out: the chosen country's, or your own. */
+  protected readonly picks = computed(() => {
+    const chosen = this.countryClubs();
+    if (chosen) return [...chosen];
+    const yours = this.state.info()?.clubId ?? null;
+    return yours === null ? [] : [yours];
+  });
+
   /** Whether a club is one of the chosen country's, or your own. */
   protected mine(club: number) {
     const chosen = this.countryClubs();
@@ -401,7 +383,11 @@ export class WorldBodyPage extends CareerPage {
    * from the start, with the ties still to be decided standing empty.
    */
   private readonly knockoutStages = computed(() =>
-    this.shownStages().filter(s => s.kind === 'knockout' || s.kind === 'final'));
+    // whole, never the country's share of them: a board is a board only if every tie of a round is
+    // on it. Take one country's ties out and what is left no longer folds — the club beside yours
+    // in the quarters is missing, and the lines lead nowhere. The filter belongs to the results
+    // and the tables, which are lists and read as well in part as whole.
+    this.stages().filter(s => s.kind === 'knockout' || s.kind === 'final'));
 
   /** Its knockout as a bracket: a stage's two-legged ties folded into one line each. */
   protected readonly bracket = computed<BracketRound[]>(() => {
@@ -420,6 +406,7 @@ export class WorldBodyPage extends CareerPage {
         played: t.score !== 'to play',
         ours: yours !== null && (t.homeId === yours || t.awayId === yours),
       })),
+      bracketed: s.bracketed,
     }));
   });
 
@@ -443,28 +430,6 @@ export class WorldBodyPage extends CareerPage {
     if (!live) return 0;
     return new Set(live.matches.flatMap(m => [m.homeId, m.awayId])).size;
   });
-
-  /** A stage's tables, group by group; a league phase of three dozen clubs reads in two halves. */
-  protected groupsOf(stage: ContStage) {
-    const groups = [...new Set(stage.table.map(r => r.group))].sort((a, b) => a - b);
-    const clubs = this.countryClubs();
-    const shown = groups
-      .map(group => ({ key: `${stage.id}-${group}`, group, rows: stage.table.filter(r => r.group === group) as ContStanding[], continued: false }))
-      .filter(g => clubs === null || groups.length === 1 || g.rows.some(r => clubs.has(r.clubId)));
-    if (shown.length === 1 && shown[0].rows.length > 24) {
-      const rows = shown[0].rows;
-      const half = Math.ceil(rows.length / 2);
-      return [
-        { ...shown[0], rows: rows.slice(0, half) },
-        { ...shown[0], key: shown[0].key + '-b', rows: rows.slice(half), continued: true },
-      ];
-    }
-    return shown;
-  }
-
-  protected letter(group: number) {
-    return group > 0 ? String.fromCharCode(64 + group) : '';
-  }
 
   /** A stage's ties, both legs folded into one line with the aggregate. */
   private tiesOf(stage: ContStage) {

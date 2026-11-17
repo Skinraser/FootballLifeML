@@ -665,4 +665,73 @@ public class ContinentalTests
         Assert.Equal(9, entered.Count);
         Assert.Equal(entered.Count, entered.Distinct().Count());
     }
+
+    [Fact]
+    public void A_group_table_says_where_each_of_its_places_leads()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+
+        // the group's top two go on in this competition, its third drops into the body's second
+        // one, and nobody says anything about its fourth — which is the table's job to say
+        var file = Path.Combine(structures, "confederations", "test.json");
+        var body = BodyStore.Load(file);
+        body.Competitions[0].Stages[0].Out =
+        [
+            new Flow { Who = "places", Places = [1, 2], To = "tcl-sf" },
+            new Flow { Who = "places", Places = [3], To = "tel-sf" },
+        ];
+        body.Competitions =
+        [
+            body.Competitions[0],
+            new CompetitionDef
+            {
+                Id = "tel", Name = "Test Europa League", Short = "TEL", Kind = "club", Edition = $"{Season}/{(Season + 1) % 100:00}",
+                Stages =
+                [
+                    new StageDef
+                    {
+                        Id = "tel-sf", Name = "Semi-finals", Kind = "knockout", Legs = 1, Clubs = 2,
+                        Dates = [$"{Season + 1}-04-21"],
+                    },
+                ],
+            },
+        ];
+        BodyStore.Save(file, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayOut(game, clubs[0]);
+
+        var zones = game.Continental("tbf/tcl")!.Stages[0].Zones!;
+        Assert.Equal(2, zones.Count);
+
+        // through: the two that stay in this competition, named by the stage they reach
+        Assert.Equal((1, 2, "through"), (zones[0].From, zones[0].To, zones[0].Kind));
+        Assert.Equal("Semi-finals", zones[0].Leads);
+
+        // and the drop: another competition, so it is named by the competition, not by its round
+        Assert.Equal((3, 3, "drop"), (zones[1].From, zones[1].To, zones[1].Kind));
+        Assert.Contains("TEL", zones[1].Leads);
+
+        // fourth is in no zone at all: a place no rule mentions is out, and the screen says so
+        Assert.DoesNotContain(zones, z => z.From <= 4 && z.To >= 4);
+    }
+
+    [Fact]
+    public void A_knockout_round_has_no_zones_because_it_has_no_table()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayOut(game, clubs[0]);
+
+        var view = game.Continental("tbf/tcl")!;
+        Assert.NotEmpty(view.Stages[0].Zones!);
+        Assert.Empty(view.Stages[1].Zones!);
+        Assert.Empty(view.Stages[2].Zones!);
+    }
 }

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cup qualification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ---------------------------------------------------------------------
+     Tokens copied from FootballLifeModing.Ui/career/career.scss, and the
+     table styles copied from shared/standings.ts, so what is below is the
+     app's own table rather than an imitation of it. The only new rules are
+     the three marked CUP.
+     --------------------------------------------------------------------- */
+  :root {
+    --bg: #070a12; --bg-band: #0b0f1b; --panel: #131a2a; --panel-head: rgba(255,255,255,.03);
+    --panel-2: #0e1422; --panel-3: #1a2233; --inset: rgba(7,10,18,.55);
+    --line: rgba(255,255,255,.07); --line-strong: rgba(255,255,255,.12); --hover: rgba(255,255,255,.04);
+    --text: #e8ecf4; --muted: #b8c0cf; --faint: #8a94a8;
+    --accent: #f5b83d; --accent-soft: rgba(245,184,61,.15); --accent-ink: #1a1205;
+    --win: #2bb673; --draw: #5a6478; --loss: #ff5c6c;
+    --heading: 'Barlow Semi Condensed', 'Barlow', system-ui, sans-serif;
+    --body-font: 'Inter', system-ui, sans-serif;
+    /* CUP: the zones a cup's places lead to */
+    --through: #2dd4bf; --playoff: #60a5fa; --drop: #a78bfa; --out: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--body-font); padding: 22px 18px 60px; }
+  .page { max-width: 1280px; margin: 0 auto; }
+  h1 { font: italic 800 30px/1 var(--heading); text-transform: uppercase; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 20px; max-width: 78ch; }
+  .lede b { color: var(--text); }
+  h2 { font: italic 800 16px/1 var(--heading); text-transform: uppercase; letter-spacing: .05em;
+       margin: 28px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
+
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .panel > header { display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+                    background: var(--panel-head); border-bottom: 1px solid var(--line); }
+  .panel h3 { font: italic 800 15px var(--heading); text-transform: uppercase; margin: 0; letter-spacing: .03em; }
+  .panel .sub { color: var(--faint); font-size: 12px; }
+  .spacer { flex: 1; }
+  .md { font: 600 11px var(--body-font); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); }
+  .md b { color: var(--accent); }
+  .toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+  .toggle button { border: 0; background: none; color: var(--faint); font: 600 11px var(--body-font); padding: 5px 13px; cursor: pointer; }
+  .toggle button.on { background: var(--accent); color: var(--accent-ink); }
+  .pad { padding: 0 14px 14px; }
+
+  /* ---- verbatim from shared/standings.ts ---- */
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--panel);
+    font: 600 11px var(--body-font); text-transform: uppercase; letter-spacing: .07em; color: var(--faint);
+    padding: 6px 8px 8px; text-align: center; border-bottom: 1px solid var(--line);
+  }
+  thead th.club, thead th.ahead { text-align: left; }
+  td { padding: 0 8px; height: 40px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.04); }
+  tbody tr { cursor: default; transition: background .12s; }
+  tbody tr:hover td { background: var(--hover); }
+  tr.zoned td { background: color-mix(in srgb, var(--zone) 7%, transparent); }
+  tr.zoned td.pos { box-shadow: inset 4px 0 0 var(--zone); }
+  tr.edge td { border-top: 1px solid color-mix(in srgb, var(--zone, var(--line-strong)) 55%, transparent); }
+  tr.yours td { background: var(--accent-soft); }
+  tr.yours td.club .name { color: var(--accent); font-weight: 700; }
+  td.pos { width: 44px; }
+  .num { display: inline-grid; place-items: center; min-width: 26px; height: 24px; border-radius: 7px;
+         font: 700 14px var(--heading); color: var(--muted); }
+  tr.zoned .num { color: var(--zone); background: color-mix(in srgb, var(--zone) 14%, transparent); }
+  td.club { text-align: left; min-width: 200px; }
+  .club-in { display: flex; align-items: center; gap: 10px; }
+  .crest { width: 22px; height: 22px; border-radius: 50%; flex: none;
+           background: linear-gradient(135deg, #2b3550, #1a2133); border: 1px solid var(--line-strong); }
+  td.club .name { font-weight: 600; white-space: nowrap; }
+  td.soft { color: var(--muted); }
+  td.plus { color: var(--win); } td.minus { color: var(--loss); }
+  td.pts, th.pts { font: 700 16px var(--heading); width: 48px; }
+  th.pts { font: 600 11px var(--body-font); }
+  td.recent, th.recent { width: 128px; min-width: 128px; }
+  .dots { display: flex; align-items: center; gap: 3px; }
+  .dots i { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center;
+            font: 600 10px var(--body-font); font-style: normal; color: #0b0e13; }
+  .dots i.W { background: var(--win); } .dots i.D { background: var(--draw); } .dots i.L { background: var(--loss); }
+  td.ahead { text-align: left; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; margin-right: 6px; padding: 3px 9px 3px 7px; border-radius: 999px;
+          font: 600 12px var(--body-font); color: var(--zone); background: color-mix(in srgb, var(--zone) 15%, transparent);
+          border: 1px solid color-mix(in srgb, var(--zone) 40%, transparent); }
+  .chip b { font-size: 11px; }
+  tr.group-head td { height: 30px; text-align: left; font: 700 12px var(--heading); text-transform: uppercase; letter-spacing: .08em;
+                     color: var(--muted); background: var(--panel-2); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 12px 2px 2px; }
+  .key .item { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 10px;
+               font-size: 12.5px; color: var(--text); background: color-mix(in srgb, var(--zone) 9%, transparent);
+               border: 1px solid color-mix(in srgb, var(--zone) 28%, transparent); }
+  .key i { width: 4px; height: 16px; border-radius: 2px; background: var(--zone); }
+  .key b { font: 700 13px var(--heading); color: var(--zone); }
+
+  /* ---- CUP 1: the band row that opens each zone, in the group-head slot ---- */
+  tr.band td { height: 32px; text-align: left; background: var(--panel-2);
+               font: 700 12px var(--heading); text-transform: uppercase; letter-spacing: .08em; color: var(--zone); }
+  tr.band .in { display: flex; align-items: center; gap: 9px; }
+  tr.band .of { margin-left: auto; color: var(--faint); font: 600 11px var(--body-font); letter-spacing: .04em; text-transform: none; }
+  tr.band i { width: 4px; height: 15px; border-radius: 2px; background: var(--zone); }
+
+  /* ---- CUP 2: the group a club is in, where the league shows only a position ---- */
+  td.pos .grp { font: 700 10px var(--body-font); letter-spacing: .05em; color: var(--faint); display: block; margin-top: -2px; }
+
+  /* ---- CUP 3: how far it is from the line, in the column the league uses for next season ---- */
+  td.ahead .line { color: var(--muted); font-size: 12.5px; }
+  td.ahead .line b { color: var(--text); font-weight: 700; }
+
+  .now-note { color: var(--faint); font-size: 12.5px; margin: 10px 0 0; max-width: 80ch; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>Cup qualification</h1>
+  <p class="lede">
+    Built out of the app's own table this time — <b>the stylesheet and the markup are copied from
+    <code>shared/standings.ts</code></b>, so the columns, the centring, the row height, the position pill, the
+    form squares and the chips are the league table's, not an approximation of it. Three rules are new, and
+    they are marked CUP in the stylesheet.
+  </p>
+
+  <h2>Group stage · 8 groups read as one</h2>
+  <div class="panel">
+    <header>
+      <h3>Group stage</h3>
+      <span class="sub">8 groups · 32 clubs</span>
+      <span class="spacer"></span>
+      <span class="md">Matchday <b>4</b> of 6</span>
+      <span class="toggle"><button class="on">Qualification</button><button>By group</button></span>
+    </header>
+    <div class="pad">
+      <table>
+        <thead>
+          <tr>
+            <th class="pos">#</th>
+            <th class="club">Club</th>
+            <th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th>
+            <th class="pts">Pts</th>
+            <th class="recent">Form</th>
+            <th class="ahead">Leads to</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="band" style="--zone: var(--through)">
+            <td colspan="12"><span class="in"><i></i>Through to the last sixteen<span class="of">16 places · 1st and 2nd of each group</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--through)">
+            <td class="pos"><span class="num">1</span><span class="grp">C</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Bayern München</span></span></td>
+            <td>4</td><td class="soft">3</td><td class="soft">1</td><td class="soft">0</td><td class="soft">9</td><td class="soft">3</td><td class="plus">+6</td>
+            <td class="pts">10</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="W">W</i><i class="D">D</i><i class="W">W</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>6</b> clear of 3rd</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--through)">
+            <td class="pos"><span class="num">1</span><span class="grp">D</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Real Madrid</span></span></td>
+            <td>4</td><td class="soft">3</td><td class="soft">0</td><td class="soft">1</td><td class="soft">8</td><td class="soft">4</td><td class="plus">+4</td>
+            <td class="pts">9</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="L">L</i><i class="W">W</i><i class="W">W</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>3</b> clear of 3rd</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--through)">
+            <td class="pos"><span class="num">2</span><span class="grp">C</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Benfica</span></span></td>
+            <td>4</td><td class="soft">2</td><td class="soft">1</td><td class="soft">1</td><td class="soft">6</td><td class="soft">4</td><td class="plus">+2</td>
+            <td class="pts">7</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="L">L</i><i class="W">W</i><i class="D">D</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>3</b> clear of 3rd</span></td>
+          </tr>
+          <tr class="zoned yours" style="--zone: var(--through)">
+            <td class="pos"><span class="num">2</span><span class="grp">D</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Klubi i Futbollit Bylis</span></span></td>
+            <td>4</td><td class="soft">2</td><td class="soft">1</td><td class="soft">1</td><td class="soft">5</td><td class="soft">4</td><td class="plus">+1</td>
+            <td class="pts">7</td>
+            <td class="recent"><span class="dots"><i class="D">D</i><i class="W">W</i><i class="L">L</i><i class="W">W</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>1</b> clear of Feyenoord</span></td>
+          </tr>
+
+          <tr class="band" style="--zone: var(--drop)">
+            <td colspan="12"><span class="in"><i></i>Dropping into the Europa League<span class="of">8 places · 3rd of each group</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--drop)">
+            <td class="pos"><span class="num">3</span><span class="grp">D</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Feyenoord</span></span></td>
+            <td>4</td><td class="soft">2</td><td class="soft">0</td><td class="soft">2</td><td class="soft">6</td><td class="soft">6</td><td>0</td>
+            <td class="pts">6</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="L">L</i><i class="W">W</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>▼</b>Europa League</span><span class="line"><b>1</b> behind 2nd</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--drop)">
+            <td class="pos"><span class="num">3</span><span class="grp">C</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Club Brugge</span></span></td>
+            <td>4</td><td class="soft">1</td><td class="soft">1</td><td class="soft">2</td><td class="soft">3</td><td class="soft">6</td><td class="minus">−3</td>
+            <td class="pts">4</td>
+            <td class="recent"><span class="dots"><i class="L">L</i><i class="W">W</i><i class="L">L</i><i class="D">D</i></span></td>
+            <td class="ahead"><span class="chip"><b>▼</b>Europa League</span><span class="line"><b>3</b> behind 2nd</span></td>
+          </tr>
+
+          <tr class="band" style="--zone: var(--out)">
+            <td colspan="12"><span class="in"><i></i>Going out<span class="of">8 places · 4th of each group</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--out)">
+            <td class="pos"><span class="num">4</span><span class="grp">D</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Sparta Praha</span></span></td>
+            <td>4</td><td class="soft">0</td><td class="soft">1</td><td class="soft">3</td><td class="soft">3</td><td class="soft">8</td><td class="minus">−5</td>
+            <td class="pts">1</td>
+            <td class="recent"><span class="dots"><i class="L">L</i><i class="L">L</i><i class="D">D</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>✕</b>Out</span><span class="line"><b>5</b> behind 3rd</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--out)">
+            <td class="pos"><span class="num">4</span><span class="grp">C</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Celtic</span></span></td>
+            <td>4</td><td class="soft">0</td><td class="soft">1</td><td class="soft">3</td><td class="soft">2</td><td class="soft">7</td><td class="minus">−5</td>
+            <td class="pts">1</td>
+            <td class="recent"><span class="dots"><i class="L">L</i><i class="D">D</i><i class="L">L</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>✕</b>Out</span><span class="line"><b>3</b> behind 3rd</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key">
+        <span class="item" style="--zone: var(--through)"><i></i><b>1–2</b> Last sixteen</span>
+        <span class="item" style="--zone: var(--drop)"><i></i><b>3rd</b> Europa League play-off</span>
+        <span class="item" style="--zone: var(--out)"><i></i><b>4th</b> Out</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>League phase · the same table, 36 clubs</h2>
+  <div class="panel">
+    <header>
+      <h3>League phase</h3>
+      <span class="sub">36 clubs</span>
+      <span class="spacer"></span>
+      <span class="md">Matchday <b>6</b> of 8</span>
+    </header>
+    <div class="pad">
+      <table>
+        <thead>
+          <tr>
+            <th class="pos">#</th>
+            <th class="club">Club</th>
+            <th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th>
+            <th class="pts">Pts</th>
+            <th class="recent">Form</th>
+            <th class="ahead">Leads to</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="band" style="--zone: var(--through)">
+            <td colspan="12"><span class="in"><i></i>Straight to the last sixteen<span class="of">1st – 8th</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--through)">
+            <td class="pos"><span class="num">7</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Atlético Madrid</span></span></td>
+            <td>6</td><td class="soft">4</td><td class="soft">1</td><td class="soft">1</td><td class="soft">11</td><td class="soft">6</td><td class="plus">+5</td>
+            <td class="pts">13</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="W">W</i><i class="D">D</i><i class="W">W</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>2</b> clear of 9th</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--through)">
+            <td class="pos"><span class="num">8</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Bayer Leverkusen</span></span></td>
+            <td>6</td><td class="soft">4</td><td class="soft">0</td><td class="soft">2</td><td class="soft">10</td><td class="soft">6</td><td class="plus">+4</td>
+            <td class="pts">12</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="L">L</i><i class="W">W</i><i class="W">W</i></span></td>
+            <td class="ahead"><span class="chip"><b>●</b>Last 16</span><span class="line"><b>1</b> clear of 9th</span></td>
+          </tr>
+
+          <tr class="band" style="--zone: var(--playoff)">
+            <td colspan="12"><span class="in"><i></i>Into the knockout play-off<span class="of">9th – 24th</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--playoff)">
+            <td class="pos"><span class="num">9</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Aston Villa</span></span></td>
+            <td>6</td><td class="soft">3</td><td class="soft">2</td><td class="soft">1</td><td class="soft">9</td><td class="soft">6</td><td class="plus">+3</td>
+            <td class="pts">11</td>
+            <td class="recent"><span class="dots"><i class="D">D</i><i class="W">W</i><i class="W">W</i><i class="D">D</i></span></td>
+            <td class="ahead"><span class="chip"><b>◐</b>Play-off</span><span class="line"><b>1</b> behind 8th</span></td>
+          </tr>
+          <tr class="zoned yours" style="--zone: var(--playoff)">
+            <td class="pos"><span class="num">10</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Klubi i Futbollit Bylis</span></span></td>
+            <td>6</td><td class="soft">3</td><td class="soft">2</td><td class="soft">1</td><td class="soft">8</td><td class="soft">6</td><td class="plus">+2</td>
+            <td class="pts">11</td>
+            <td class="recent"><span class="dots"><i class="W">W</i><i class="D">D</i><i class="W">W</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>◐</b>Play-off</span><span class="line"><b>1</b> behind 8th</span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--playoff)">
+            <td class="pos"><span class="num">24</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Stuttgart</span></span></td>
+            <td>6</td><td class="soft">2</td><td class="soft">0</td><td class="soft">4</td><td class="soft">5</td><td class="soft">9</td><td class="minus">−4</td>
+            <td class="pts">6</td>
+            <td class="recent"><span class="dots"><i class="L">L</i><i class="L">L</i><i class="W">W</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>◐</b>Play-off</span><span class="line"><b>1</b> clear of 25th</span></td>
+          </tr>
+
+          <tr class="band" style="--zone: var(--out)">
+            <td colspan="12"><span class="in"><i></i>Going out<span class="of">25th – 36th</span></span></td>
+          </tr>
+          <tr class="zoned" style="--zone: var(--out)">
+            <td class="pos"><span class="num">25</span></td>
+            <td class="club"><span class="club-in"><span class="crest"></span><span class="name">Young Boys</span></span></td>
+            <td>6</td><td class="soft">1</td><td class="soft">2</td><td class="soft">3</td><td class="soft">4</td><td class="soft">9</td><td class="minus">−5</td>
+            <td class="pts">5</td>
+            <td class="recent"><span class="dots"><i class="L">L</i><i class="D">D</i><i class="L">L</i><i class="L">L</i></span></td>
+            <td class="ahead"><span class="chip"><b>✕</b>Out</span><span class="line"><b>1</b> behind 24th</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="key">
+        <span class="item" style="--zone: var(--through)"><i></i><b>1–8</b> Last sixteen</span>
+        <span class="item" style="--zone: var(--playoff)"><i></i><b>9–24</b> Knockout play-off</span>
+        <span class="item" style="--zone: var(--out)"><i></i><b>25–36</b> Out</span>
+      </div>
+      <p class="now-note">
+        The position pill is the league table's own; for a group stage the group's letter sits under it, which is
+        the only thing a cup needs that a league does not.
+      </p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

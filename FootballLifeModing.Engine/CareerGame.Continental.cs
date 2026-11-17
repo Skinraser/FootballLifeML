@@ -765,6 +765,52 @@ public sealed partial class CareerGame
         return other == null ? null : StagesOf(other).GetValueOrDefault(stageId);
     }
 
+    /// <summary>
+    /// What each run of places in a stage's table leads to, read off its own <c>out</c> rules.
+    /// Only a stage with a table has any: a knockout round sends its winners on, which is not a
+    /// thing a table says. Places no rule mentions are left out of the list, because a place that
+    /// goes nowhere is a club going home and the screen can say so without being told.
+    /// </summary>
+    internal List<ContPlaceZone> ZonesOf(BodyStructure body, CompetitionDef competition, StageDef stage)
+    {
+        if (stage.Kind is not ("groups" or "league_phase" or "column_league")) return [];
+        var stages = StagesOf(body);
+        var zones = new List<(int From, int To, string Leads, string? Stage, string? Competition, int? Best)>();
+        foreach (var flow in stage.Out.Where(f => f.Who == "places" && f.Places.Count > 0))
+        {
+            var from = flow.Places[0];
+            var to = flow.Places.Count > 1 ? flow.Places[^1] : from;
+            if (from < 1) continue;
+            var target = Target(body, stages, flow.To);
+            // a round of this competition is named by itself; one of another by the competition,
+            // because "Europa League" is what a club dropping into it is being told
+            var same = target != null && target.Competition.Id == competition.Id;
+            var leads = target?.Stage.Name is { Length: > 0 } named
+                ? same ? named : $"{ShortName(target!.Competition)} · {named}"
+                : flow.To;
+            zones.Add((from, to, leads, target?.Stage.Id, target?.Competition.Id, flow.Best));
+        }
+        // The best places in the table are going through, whatever they are going through to — a
+        // qualifying group's winners reach the finals, which is not a drop however far away the
+        // competition they reach is called. After them: the same round again is still going
+        // through (the best third places of a group stage); a second route out of places that
+        // already have one, or a further round of this competition or of the one the best places
+        // reach, is a play-off; and anything else is a drop into another competition.
+        var ordered = zones.OrderBy(z => z.From).ThenBy(z => z.To).ToList();
+        var best = ordered.FirstOrDefault();
+        var read = new List<ContPlaceZone>();
+        for (var i = 0; i < ordered.Count; i++)
+        {
+            var z = ordered[i];
+            var again = ordered.Take(i).Any(e => e.From <= z.To && z.From <= e.To);
+            var kind = i == 0 || z.Stage == best.Stage ? "through"
+                : again || (z.Competition != null && (z.Competition == competition.Id || z.Competition == best.Competition)) ? "playoff"
+                : "drop";
+            read.Add(new ContPlaceZone(z.From, z.To, z.Leads, kind, z.Best));
+        }
+        return read;
+    }
+
     /// <summary>The year a competition's own file is written for, however it is scheduled.</summary>
     static int? YearOf(CompetitionDef competition) =>
         competition.Kind == "national_team" ? TournamentYear(competition) : FirstYear(competition);
@@ -938,6 +984,7 @@ public sealed partial class CareerGame
         var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club").ToDictionary(x => x.Id, x => x.Name);
 
         var schedule = national ? TournamentSchedule(found.Competition, shift) : Schedule(found.Competition, shift, ClosedDays());
+        var board = BoardStages(found.Competition);
         var stages = found.Competition.Stages.Select(s =>
         {
             var dates = schedule.GetValueOrDefault(s.Id) ?? [];
@@ -953,7 +1000,8 @@ public sealed partial class CareerGame
                 : [];
             return new ContStageView(s.Id, s.Name, s.Kind, dates.Count > 0 ? Iso(dates[0]) : null,
                 dates.Count > 1 ? Iso(dates[^1]) : null, s.Legs, s.Groups ?? 0,
-                matches.Select(m => m.View(names)).ToList(), table);
+                matches.Select(m => m.View(names)).ToList(), table, board.Contains(s.Id),
+                ZonesOf(found.Body, found.Competition, s));
         }).ToList();
 
         var winner = _conn.ExecuteScalar<long?>("SELECT club_id FROM career_cont_won WHERE edition = @edition AND competition = @competition",
@@ -967,6 +1015,47 @@ public sealed partial class CareerGame
         return new ContinentalView($"{found.Body.Id}/{found.Competition.Id}", found.Competition.Name, found.Body.Name,
             EditionLabel(found.Competition, edition), stages, winner == null ? null : names.GetValueOrDefault(winner.Value),
             national ? [] : CountriesIn(stages), edition, editions);
+    }
+
+    /// <summary>
+    /// The stages of a competition that keep the board the stage before them left: each takes the
+    /// winners of one knockout of the same competition and nobody else, which is the one case
+    /// <see cref="BracketOrder(BodyStructure, CompetitionDef, StageDef, int, List{long})"/> draws in
+    /// order. A stage anyone else enters — a group stage's qualifiers, clubs dropping in from
+    /// another competition — is drawn afresh, and the screen must not pretend it folds into a board.
+    /// </summary>
+    HashSet<string> BoardStages(CompetitionDef competition)
+    {
+        var sources = new Dictionary<string, List<(CompetitionDef From, StageDef Stage, Flow Flow)>>();
+        foreach (var b in Bodies())
+        {
+            var stages = StagesOf(b);
+            foreach (var c in b.Competitions)
+            foreach (var s in c.Stages)
+            foreach (var f in s.Out)
+            {
+                if (f.Next || Target(b, stages, f.To) is not { } t || t.Competition.Id != competition.Id) continue;
+                if (!sources.TryGetValue(t.Stage.Id, out var list)) sources[t.Stage.Id] = list = [];
+                list.Add((c, s, f));
+            }
+        }
+        // and a stage clubs enter the competition at is no board either: CONCACAF's round of 16
+        // takes six winners of the round before it and two clubs who start there
+        var entered = competition.Entry.Rows.SelectMany(r => r.Places.Select(p => p.Stage))
+            .Concat(competition.Entry.Holders.Select(h => h.Stage))
+            .Concat(competition.Entry.Extra.Select(e => e.Stage))
+            .Where(id => id.Length > 0).ToHashSet();
+        return competition.Stages
+            .Where((s, i) => s.Kind is "knockout" or "final"
+                        // a place given per region names the stage without its region's suffix
+                        && !entered.Any(id => s.Id == id || s.Id.StartsWith(id + "-", StringComparison.Ordinal))
+                        && sources.GetValueOrDefault(s.Id) is { Count: 1 } from
+                        && from[0].From.Id == competition.Id && from[0].Stage.Kind == "knockout"
+                        && from[0].Flow.Who == "winners"
+                        // and it is the stage immediately before it that feeds it, since that is
+                        // the one the screen draws beside it
+                        && i > 0 && competition.Stages[i - 1].Id == from[0].Stage.Id)
+            .Select(s => s.Id).ToHashSet();
     }
 
     /// <summary>The countries whose clubs play in this edition, and which clubs they are, for the screen to filter by.</summary>
@@ -1009,8 +1098,29 @@ public sealed record ContMatchView(int Group, int Matchday, int Tie, int Leg, st
                                    long AwayId, string Away, int? HomeGoals, int? AwayGoals, long? WinnerId, string? DecidedBy,
                                    int? PensHome = null, int? PensAway = null);
 
+/// <param name="Bracketed">
+/// Whether this stage keeps the board the stage before it left: its ties are that stage's winners,
+/// paired in its own order, so a club that wins stays on its side of the bracket. False for a round
+/// drawn afresh, which is every round others also enter.
+/// </param>
 public sealed record ContStageView(string Id, string Name, string Kind, string? From, string? To, int Legs, int Groups,
-                                   IReadOnlyList<ContMatchView> Matches, IReadOnlyList<ContStandingRow> Table);
+                                   IReadOnlyList<ContMatchView> Matches, IReadOnlyList<ContStandingRow> Table,
+                                   bool Bracketed = false, IReadOnlyList<ContPlaceZone>? Zones = null);
+
+/// <summary>
+/// What a run of places in a table is worth: where those clubs go when the stage ends. It is the
+/// stage's own <c>out</c> rules read for the screen, so a group table can say that its top two
+/// reach the last sixteen and its third drops into another competition — which is the whole of
+/// what a group is for, and the one thing the table never said.
+/// </summary>
+/// <param name="From">The first place of the run, and <paramref name="To"/> the last, in each group.</param>
+/// <param name="Leads">Where they go, named: "Last 16", "Knockout play-off", "Europa League".</param>
+/// <param name="Kind">
+/// through (on in this competition), playoff (on, but by a further round), or drop (into another
+/// competition). Places no rule mentions are out, which the screen says for itself.
+/// </param>
+/// <param name="Best">Only the best this many across the groups, where the rule says so.</param>
+public sealed record ContPlaceZone(int From, int To, string Leads, string Kind, int? Best = null);
 
 /// <param name="Countries">The countries whose clubs take part, with those clubs; empty for a competition of national teams.</param>
 /// <param name="Year">The edition being read, as the career counts them.</param>

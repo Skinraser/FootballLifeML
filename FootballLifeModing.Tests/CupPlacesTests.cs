@@ -110,4 +110,81 @@ public class CupPlacesTests
             Assert.All(ranking.Rows, r => Assert.All(r.Places!, p => Assert.Equal(p.Entries.Count, p.Count)));
         }
     }
+
+    /// <summary>
+    /// The real files, read the way the cup table reads them: what each run of places in a table
+    /// is worth. This is the one thing a group table never said, and it is the whole reason a
+    /// club is playing the group (CareerGame.Continental, ZonesOf; docs/continental.md).
+    /// </summary>
+    [Fact]
+    public void The_league_phase_of_the_Champions_League_says_who_goes_straight_through_and_who_plays_off()
+    {
+        var (tmp, db, game) = World();
+        using var _t = tmp;
+        using var _d = db;
+
+        var uefa = game.Bodies().Single(b => b.Id == "uefa");
+        var ucl = uefa.Competitions.Single(c => c.Id == "ucl");
+        var phase = ucl.Stages.Single(s => s.Id == "ucl-lp");
+
+        var zones = game.ZonesOf(uefa, ucl, phase);
+        Assert.Equal(2, zones.Count);
+        Assert.Equal((1, 8, "through"), (zones[0].From, zones[0].To, zones[0].Kind));
+        Assert.Equal((9, 24, "playoff"), (zones[1].From, zones[1].To, zones[1].Kind));
+        // a round of this competition is named by itself, with no competition in front of it
+        Assert.DoesNotContain("·", zones[0].Leads);
+        Assert.DoesNotContain("·", zones[1].Leads);
+        // and 25th to 36th are in no zone at all: they are out, which the table says for itself
+        Assert.DoesNotContain(zones, z => z.To > 24);
+    }
+
+    [Fact]
+    public void A_group_that_feeds_another_competition_says_which_one()
+    {
+        var (tmp, db, game) = World();
+        using var _t = tmp;
+        using var _d = db;
+
+        // the Libertadores group stage: its top two go to the last sixteen, its third into the
+        // Sudamericana. One is going on, the other is going down, and they are not the same thing.
+        var conmebol = game.Bodies().Single(b => b.Id == "conmebol");
+        var lib = conmebol.Competitions.Single(c => c.Id == "lib");
+        var zones = game.ZonesOf(conmebol, lib, lib.Stages.Single(s => s.Id == "lib-gs"));
+
+        Assert.Equal(2, zones.Count);
+        Assert.Equal((1, 2, "through"), (zones[0].From, zones[0].To, zones[0].Kind));
+        Assert.Equal((3, 3, "drop"), (zones[1].From, zones[1].To, zones[1].Kind));
+        Assert.Contains("·", zones[1].Leads);
+        Assert.StartsWith(ShortOf(conmebol, "sud"), zones[1].Leads);
+    }
+
+    /// <summary>
+    /// A qualifying group's winners reach the finals. That is a different competition, but it is
+    /// not a drop — the best places in a table are going through, wherever through is.
+    /// </summary>
+    [Fact]
+    public void Winning_a_qualifying_group_is_going_through_not_dropping_out()
+    {
+        var (tmp, db, game) = World();
+        using var _t = tmp;
+        using var _d = db;
+
+        var uefa = game.Bodies().Single(b => b.Id == "uefa");
+        var q = uefa.Competitions.Single(c => c.Id == "euro-q");
+        var zones = game.ZonesOf(uefa, q, q.Stages.Single(s => s.Id == "euro-q-gs"));
+
+        Assert.NotEmpty(zones);
+        Assert.Equal("through", zones[0].Kind);
+        Assert.DoesNotContain(zones, z => z.Kind == "drop");
+        // the runners-up have two routes written for them: the best eight join the winners, and
+        // the rest play off for the places left. The second route is a play-off, not a drop.
+        var second = zones.Where(z => z.From == 2).ToList();
+        Assert.Equal(["through", "playoff"], second.Select(z => z.Kind).ToArray());
+    }
+
+    static string ShortOf(FootballLifeModing.Domain.Structures.BodyStructure body, string competition)
+    {
+        var c = body.Competitions.Single(x => x.Id == competition);
+        return c.Short.Length > 0 ? c.Short : c.Name;
+    }
 }

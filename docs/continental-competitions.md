@@ -346,3 +346,38 @@ Spots, are counted too; they carry the slot `EXTRA` and the rule's own name.
 
 Ranks come from `LiveOrder`, which is the ranking as the career has moved it, not the file's —
 so a country that has climbed shows the places its new rank earns.
+
+## The qualification table (built 2026-11-17)
+
+A cup's group stage was eight little tables side by side, each with P W D L GD Pts and nothing
+else — so the one thing a club was actually playing for, going through, was the one thing the
+table never said. The **Tables** view of a competition is now a single table banded by where each
+place leads, and a group's letter sits under the position rather than over a table of its own.
+
+`ZonesOf` (`CareerGame.Continental.cs`) reads it off the stage's own `out` rules, which already
+say where each run of places goes, and gives each run a `ContPlaceZone`:
+
+| Kind | What it is |
+|---|---|
+| `through` | the best places in the table — the first rule written, and any later one that reaches the same round (the best third places of a group stage). A qualifying group's winners reach the finals, which is a different competition and still not a drop |
+| `playoff` | a further round of this competition, or of the one the best places reach — and a second route out of places that already have one, which is what a play-off is |
+| `drop` | into another competition: the Libertadores' third place into the Sudamericana |
+
+Places no rule mentions are **out**, which is not written down anywhere: the screen fills the gaps
+itself, because a place that goes nowhere is a club going home.
+
+`fl-cup-table` (`career/app/shared/cup-table.ts`) draws it with the league table's own columns,
+centring, position pill, form squares and chips (`shared/standings.ts`), because a cup table that
+reads differently from a league table for no reason is a second thing to learn. What it adds is
+the band that opens each zone (with how many places it is worth: "16 places · 1st and 2nd of each
+group"), the group letter under the pill, and, beside the chip, **how far the club is from the
+nearer of the two lines its place sits between** — "2 clear of 9th", "1 behind 8th". That is the
+whole of what a cup table has to say about a club: whether it is holding a place or chasing one.
+
+**By group** puts the groups back for anyone who wants to read them one at a time; the bands
+become group headings and the zone colours stay on the rows. It is offered only where there is
+more than one group — a league phase of thirty-six is already one table.
+
+The columns give way to the panel they are in rather than to the window (a container query): the
+goals for and against go first, then the form, so what a place leads to and how far it is from the
+next line are never the parts cut.
