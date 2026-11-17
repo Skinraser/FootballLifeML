@@ -717,6 +717,12 @@ static class SchemaSql
                                                             opening INTEGER NOT NULL, asking INTEGER NOT NULL,
                                                             weeks INTEGER NOT NULL DEFAULT 0)
             """;
+        // schema 57: a player at another club who has asked to leave (docs/contracts.md, part 5):
+        // when, why, and whether his club let him
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_world_request (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                       asked_on TEXT NOT NULL, reason TEXT NOT NULL, granted INTEGER NOT NULL)
+            """;
     }
 
     static string Column(FieldDef f)

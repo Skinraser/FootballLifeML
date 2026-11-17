@@ -122,8 +122,21 @@ public class BidsForYoursTests
         // what every player was at the start, since what he was on the day he moved lies between
         // that and what he is at the end
         var started = db.Connection.Rows<(long Id, long Level)>("SELECT id, level FROM player").ToDictionary(p => p.Id, p => p.Level);
+        // long deals all round, so a price is what a man is worth: the time left on a contract
+        // (FeeValueTests) is not what this is about
+        db.Connection.Execute("UPDATE contract SET ends = '2031-06-30'");
 
-        Mondays(game, clubs[0], weeks: 40);
+        // and the lists watched as the weeks go by: a man a club has put up for sale goes for the
+        // price it asks that week, which comes down while nobody buys (WorldListingTests)
+        var listedAt = new Dictionary<long, long>();
+        for (var i = 0; i < 40 * 9; i++)
+        {
+            var r = game.Continue();
+            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "match" && game.NextToPlay(clubs[0]) is { } next) game.Simulate(next);
+            foreach (var (player, asking) in db.Connection.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed WHERE waiting = 0"))
+                listedAt[player] = Math.Min(asking, listedAt.GetValueOrDefault(player, long.MaxValue));
+        }
 
         // every fee the world paid is at least what the selling club would have asked: nobody
         // took a player off anybody for less than the asking price
@@ -139,8 +152,16 @@ public class BidsForYoursTests
             var on = DateOnly.ParseExact(x.Date, "yyyy-MM-dd");
             var level = Math.Min(x.Level, started.GetValueOrDefault(x.Id, x.Level));
             var worth = Economy.Value((int)level, PlayerItem.AgeAt(x.BirthDate, on));
-            Assert.True(x.Fee >= Economy.Round(worth * 1.1) * 0.8,
-                $"a player worth {worth} went for {x.Fee} on {x.Date}, under what any club would ask");
+            // a listed man's price is set again on the morning he is sold, before anybody comes, so it
+            // may be a week's step (under a tenth, Listing.Asking) below the last one seen here
+            if (listedAt.TryGetValue(x.Id, out var asked))
+                Assert.True(x.Fee >= asked * 0.9, $"a listed player went for {x.Fee} on {x.Date}, under the {asked} his club asked");
+            else
+                // what a club asks is 1.1 of what he is worth for the time left on his deal (FeeValue),
+                // and a man in his last months is worth 0.6 of himself: some of the world's contracts
+                // are only written once its season begins, after the long deals above
+                Assert.True(x.Fee >= Economy.Round(worth * Listing.ContractFactor(0) * 1.1) * 0.8,
+                    $"a player worth {worth} went for {x.Fee} on {x.Date}, under what any club would ask");
         });
     }
 

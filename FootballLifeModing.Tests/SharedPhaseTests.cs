@@ -380,14 +380,14 @@ public class SharedPhaseTests
             """);
         Assert.NotNull(winner);
         // the winner plays in the top flight next season: a club from below goes up, and a top-flight
-        // club that came through the play-off stays where it is (which of the two it is depends on
-        // how the season's matches fell, so both are checked)
-        var winnerLeague = db.Connection.ExecuteScalar<string>(
-            "SELECT co.name FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @winner", new { winner });
-        if (winnerLeague == "Top Flight")
-            Assert.DoesNotContain(game.Moves(Season), m => m.ClubId == winner);
+        // club that came through the play-off stays where it is. Which of the two it is depends on how
+        // the season's matches fell, so both are checked — on the moves, since by now a promoted
+        // club already belongs to the league it went up to
+        var moved = game.Moves(Season).FirstOrDefault(m => m.ClubId == winner);
+        if (moved != null)
+            Assert.True(moved.Up && moved.To == "Top Flight", $"the play-off winner went {moved.From} -> {moved.To}");
         else
-            Assert.Contains(game.Moves(Season), m => m.ClubId == winner && m.Up && m.To == "Top Flight");
+            Assert.Contains(game.Table(Id(db, "Top Flight"), regularOnly: true), r => r.ClubId == winner);
     }
 
     [Fact]

@@ -392,6 +392,12 @@ export class NegotiationDialog {
         this.say({ who: this.p.name, text: r.message, tone: 'him' });
         if (r.terms) this.wage = r.terms.wage;
         break;
+      case 'declined':
+        // the fee was agreed, but the man himself will not come: a step down, or a club at home he
+        // would rather stay at. Nothing more to talk about
+        this.say({ who: this.p.name, text: r.message, tone: 'bad' });
+        this.done.set(true);
+        break;
       case 'gone':
         // somebody else has signed him while you were arguing about the fee. There is nothing
         // left to talk about, and the page behind has to reload: he has moved clubs

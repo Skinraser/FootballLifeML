@@ -320,6 +320,21 @@ public class TopLeaguesRunTests
             var released = movesOfYear.Count(m => m.To == null && !m.Date.EndsWith("-06-30") && seenListed.ContainsKey(m.Player));
             report.Append($"let go unsold, the club paying off his contract: {released}\n");
 
+            // the players who asked to leave this year, and what their clubs said
+            var asks = db.Connection.Query<(string Reason, long Granted, long Count)>(
+                "SELECT reason, granted, count(*) FROM career_world_request WHERE asked_on >= @from AND asked_on < @until GROUP BY reason, granted",
+                new { from, until }).ToList();
+            report.Append($"asked to leave: {asks.Sum(a => a.Count)} ({asks.Where(a => a.Granted == 1).Sum(a => a.Count)} let go, "
+                        + $"{asks.Where(a => a.Granted == 0).Sum(a => a.Count)} refused); "
+                        + string.Join(", ", asks.GroupBy(a => a.Reason).Select(g => $"{g.Key}: {g.Sum(a => a.Count)}")) + "\n");
+            foreach (var a in db.Connection.Query<(string Name, long Level, string Club, long Granted, string Reason)>("""
+                         SELECT p.name, p.level, c.name, r.granted, r.reason FROM career_world_request r JOIN player p ON p.id = r.player_id
+                         JOIN club c ON c.id = r.club_id
+                         WHERE r.asked_on >= @from AND r.asked_on < @until AND p.level >= 80 AND c.competition_id IN @ids
+                         ORDER BY p.level DESC LIMIT 10
+                         """, new { from, until, ids = leagues.Select(l => l.Id).ToArray() }))
+                report.Append($"    {a.Name} {a.Level}, {a.Club}: {a.Reason} — {(a.Granted == 1 ? "let go" : "refused")}\n");
+
             // the year's contract talks, and who of any note left a top-league club on a free, and why
             var talks = db.Connection.Query<(string Answer, long Count)>(
                 "SELECT answer, count(*) FROM career_renewal WHERE talked_on >= @from AND talked_on < @until GROUP BY answer",

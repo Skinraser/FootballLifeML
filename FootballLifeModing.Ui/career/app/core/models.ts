@@ -609,7 +609,7 @@ export interface Negotiation {
 }
 
 export interface OfferResult {
-  answer: 'accepted' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone';
+  answer: 'accepted' | 'countered' | 'rejected' | 'terms' | 'broken' | 'gone' | 'declined';
   asking: number;
   message: string;
   terms: Terms | null;

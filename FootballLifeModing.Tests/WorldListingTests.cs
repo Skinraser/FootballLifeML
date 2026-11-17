@@ -89,8 +89,10 @@ public class WorldListingTests
         Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT waiting FROM career_world_listed WHERE player_id = @boy", new { boy }));
         // and nobody the club needs is on its list
         var plan = game.PlanOf(clubs[5], new DateOnly(2027, 6, 7));
-        var listed = db.Connection.Query<long>("SELECT player_id FROM career_world_listed WHERE club_id = @club", new { club = clubs[5] });
-        Assert.All(listed, p => Assert.False(SquadPlan.Needed(plan[p]), $"{p} is needed and listed"));
+        // and nobody the club needs is on its list, unless he asked to go and it let him (Sim/Wishes.cs)
+        var listed = db.Connection.Query<(long Player, string Reason)>(
+            "SELECT player_id, reason FROM career_world_listed WHERE club_id = @club", new { club = clubs[5] });
+        Assert.All(listed, l => Assert.True(!SquadPlan.Needed(plan[l.Player]) || l.Reason == "asked", $"{l.Player} is needed and listed"));
     }
 
     [Fact]

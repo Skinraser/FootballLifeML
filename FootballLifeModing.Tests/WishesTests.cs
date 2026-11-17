@@ -1,0 +1,73 @@
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>What a player himself wants: to leave, and whether to go where a fee is agreed (Sim/Wishes.cs).</summary>
+public class WishesTests
+{
+    static readonly Personality Ordinary = new(10, 10, 10, 10, 10);
+    static readonly Personality Ambitious = new(19, 10, 10, 10, 10);
+    static readonly Personality Content = new(3, 10, 10, 10, 10);
+    static readonly Personality Loyal = new(10, 19, 10, 10, 10);
+
+    [Fact]
+    public void An_ambitious_man_not_playing_asks_to_leave_and_a_content_one_does_not()
+    {
+        // good enough to start here, playing a third of the time
+        Assert.True(Wishes.AsksToLeave(Ambitious, played: 0.35, expects: 0.85, aboveClub: 0, wanted: true).Asks);
+        Assert.False(Wishes.AsksToLeave(Content, played: 0.35, expects: 0.85, aboveClub: 0, wanted: true).Asks);
+    }
+
+    [Fact]
+    public void An_ambitious_man_far_better_than_his_side_asks_to_move_up()
+    {
+        var (asks, why) = Wishes.AsksToLeave(Ambitious, played: 0.85, expects: 0.85, aboveClub: 8, wanted: true);
+        Assert.True(asks);
+        Assert.Equal(RenewalReason.StepUp, why);
+    }
+
+    [Fact]
+    public void Nobody_asks_to_leave_when_nobody_else_would_have_him()
+    {
+        Assert.False(Wishes.AsksToLeave(Ambitious, played: 0.0, expects: 0.85, aboveClub: 8, wanted: false).Asks);
+    }
+
+    [Fact]
+    public void A_club_lets_go_a_man_it_can_do_without_and_keeps_one_it_cannot()
+    {
+        Assert.True(Wishes.ClubLetsGo(SquadRole.Cover, replaced: false, need: 0));
+        Assert.True(Wishes.ClubLetsGo(SquadRole.Starter, replaced: true, need: 0));
+        Assert.False(Wishes.ClubLetsGo(SquadRole.Starter, replaced: false, need: 0));
+        // unless it needs the money
+        Assert.True(Wishes.ClubLetsGo(SquadRole.Starter, replaced: false, need: 0.5));
+    }
+
+    [Fact]
+    public void An_ambitious_man_will_not_drop_down_and_an_older_one_minds_less()
+    {
+        // he is 82 and the club that has agreed a fee plays at 72
+        var young = Wishes.AcceptsMove(Ambitious, level: 82, buyer: 72, age: 26, offered: 20_000, paid: 15_000, wantedHome: false);
+        Assert.False(young.Goes);
+        Assert.Equal(Wishes.StepDown, young.Why);
+        Assert.True(Wishes.AcceptsMove(Content, level: 82, buyer: 72, age: 26, offered: 20_000, paid: 15_000, wantedHome: false).Goes);
+        // a few levels down is nothing
+        Assert.True(Wishes.AcceptsMove(Ambitious, level: 82, buyer: 80, age: 26, offered: 20_000, paid: 15_000, wantedHome: false).Goes);
+    }
+
+    [Fact]
+    public void Nobody_moves_for_less_money()
+    {
+        var r = Wishes.AcceptsMove(Ordinary, level: 75, buyer: 76, age: 27, offered: 7_000, paid: 15_000, wantedHome: false);
+        Assert.False(r.Goes);
+        Assert.Equal(Wishes.LessMoney, r.Why);
+    }
+
+    [Fact]
+    public void A_loyal_man_stays_with_a_club_that_still_wants_him_and_goes_when_it_does_not()
+    {
+        var wanted = Wishes.AcceptsMove(Loyal, level: 75, buyer: 76, age: 27, offered: 15_000, paid: 15_000, wantedHome: true);
+        Assert.False(wanted.Goes);
+        Assert.Equal(Wishes.Stays, wanted.Why);
+        Assert.True(Wishes.AcceptsMove(Loyal, level: 75, buyer: 76, age: 27, offered: 15_000, paid: 15_000, wantedHome: false).Goes);
+    }
+}

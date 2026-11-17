@@ -444,11 +444,14 @@ public sealed partial class CareerGame
         var p = want[rng.Next(want.Count)];
         var value = Economy.Value(p.Level, p.Age, PotentialOf(p.Id, p.Level, p.Age, Nullable(at.GetValueOrDefault(p.Id))));
         var status = StatusIn(club.Squad, p.Id, p.Level, p.Age);
-        var wage = Contracts.Demand(value, status, 0, staying: false);
+        var seller = at.GetValueOrDefault(p.Id);
+        // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
+        var paid = seller != 0 ? ContractOf(p.Id)?.Wage ?? 0 : 0;
+        var wage = WageOffered(value, status, paid, club.Wage - bill);
         if (bill + wage > club.Wage) return;
+        if (!Goes(p.Id, p.Level, p.Age, strength, wage, seller == 0 ? null : seller).Goes) return;
 
         long fee = 0;
-        var seller = at.GetValueOrDefault(p.Id);
         if (seller != 0)
         {
             // the fee is on what he is worth for the time left on his deal (FeeValue); his wage above is not

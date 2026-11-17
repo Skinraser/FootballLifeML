@@ -16,7 +16,7 @@ public sealed partial class CareerGame
     /// <summary>Why a man is on another club's list.</summary>
     internal static class ListingReasons
     {
-        public const string Surplus = "surplus", Refused = "refused";
+        public const string Surplus = "surplus", Refused = "refused", Asked = "asked";
     }
 
     /// <summary>How old a surplus man can be and still be loaned out before he is put up for sale.</summary>
@@ -64,6 +64,7 @@ public sealed partial class CareerGame
         var add = new List<object>();
         var ready = new List<object>();
         var drop = new List<long>();
+        var requests = new List<object>();
         foreach (var batch in clubs.Chunk(RenewalClubBatch))
         {
             var ids = batch.ToList();
@@ -73,11 +74,18 @@ public sealed partial class CareerGame
                 .ToDictionary(x => x.Id, x => (int)x.Potential);
             var ends = _conn.Rows<(long Player, string Ends)>("SELECT player_id, ends FROM contract WHERE club_id IN @ids", new { ids })
                 .ToDictionary(x => x.Player, x => x.Ends);
+            var money = _conn.Rows<(long Club, long Balance, long Budget, long Bill)>(
+                    "SELECT club_id, balance, wage_budget, wage_bill FROM career_club WHERE club_id IN @ids", new { ids })
+                .ToDictionary(x => x.Club);
             foreach (var club in ids)
             {
                 if (!squads.TryGetValue(club, out var squad) || squad.Count < 11) continue;
                 int Ceiling(SquadPlayer p) => ceilings.TryGetValue(p.Id, out var x) ? x : PotentialOf(p.Id, p.Level, p.Age, club);
-                var plan = SquadPlan.Of(Formations.ByName(ShapeOf(club)), squad, Ceiling);
+                var shape = Formations.ByName(ShapeOf(club));
+                var plan = SquadPlan.Of(shape, squad, Ceiling);
+                var eleven = Selection.BestEleven(shape, squad.Select(x => x with { Available = true, Fitness = 100, Form = 6.5, Morale = Morale.Settled }).ToList()).Strength;
+                var best = squad.OrderByDescending(x => x.Level).Take(3).Select(x => x.Id).ToHashSet();
+                var need = money.TryGetValue(club, out var m) ? Listing.Need(m.Balance, m.Budget, m.Bill) : 0;
                 foreach (var p in squad)
                 {
                     var on = listed.TryGetValue(p.Id, out var row);
@@ -85,6 +93,24 @@ public sealed partial class CareerGame
                     {
                         // needed again: a surplus man comes off; a man who will not sign stays on
                         if (on && row.Reason == ListingReasons.Surplus) drop.Add(p.Id);
+                        if (on || lent.Contains(p.Id)) continue;
+                        // a man the club needs may want out all the same (Sim/Wishes.cs): not playing
+                        // what his level here expects, or better than the side and ambitious enough to mind
+                        var (asks, why) = Wishes.AsksToLeave(Personality.Of(c.Seed, p.Id), Renewal.Plays(plan[p.Id]),
+                            Renewal.Expects(p.Level, eleven, p.Age), p.Level - eleven, p.Level >= KnownAbroad || p.Level > eleven);
+                        if (!asks) continue;
+                        // and the club lets him go if it can do without him or needs the money
+                        var replaced = squad.Any(x => x.Id != p.Id && LineCover.Of(x.Position) == LineCover.Of(p.Position)
+                                                      && x.Level >= p.Level - 3 && plan[x.Id] != SquadRole.Starter);
+                        var granted = Wishes.ClubLetsGo(plan[p.Id], replaced, need);
+                        requests.Add(new { player = p.Id, club, on = Iso(d), reason = why, granted = granted ? 1 : 0 });
+                        if (granted)
+                        {
+                            // one of its best costs what a club asks for one of its best (TransferRules)
+                            var worth = Listing.Opening(Economy.Value(p.Level, p.Age, Ceiling(p)), MonthsLeft(ends.GetValueOrDefault(p.Id), d));
+                            add.Add(new { player = p.Id, club, since = Iso(d), reason = ListingReasons.Asked, waiting = 0,
+                                          opening = best.Contains(p.Id) ? Economy.Round(worth * 1.5) : worth });
+                        }
                         continue;
                     }
                     if (lent.Contains(p.Id)) continue;
@@ -100,6 +126,11 @@ public sealed partial class CareerGame
             }
         }
         using var tx = _conn.BeginTransaction();
+        _conn.Execute("""
+            INSERT INTO career_world_request (player_id, club_id, asked_on, reason, granted) VALUES (@player, @club, @on, @reason, @granted)
+            ON CONFLICT(player_id) DO UPDATE SET club_id = excluded.club_id, asked_on = excluded.asked_on,
+                reason = excluded.reason, granted = excluded.granted
+            """, requests, tx);
         _conn.Execute("DELETE FROM career_world_listed WHERE player_id IN @drop", new { drop }, tx);
         _conn.Execute("""
             INSERT INTO career_world_listed (player_id, club_id, since, reason, waiting, opening, asking, weeks)
@@ -221,8 +252,10 @@ public sealed partial class CareerGame
             var buyer = suitors[rng.Next(suitors.Count)];
             var value = Economy.Value((int)x.Level, age);
             var status = x.Level >= buyer.Strength ? SquadStatus.Regular : age <= 20 ? SquadStatus.Youth : SquadStatus.Rotation;
-            var wage = Contracts.Demand(value, status, x.Wage, staying: false);
+            // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
+            var wage = WageOffered(value, status, x.Wage, buyer.Room);
             if (wage > buyer.Room) continue;
+            if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club).Goes) continue;
             // a club that sold him itself lately wants a reason to have him back (BuyBackReason)
             var sold = _conn.Rows<(long Id, long? Level)>("""
                 SELECT id, level FROM transfer WHERE from_club_id = @buyer AND player_id = @player AND date >= @since

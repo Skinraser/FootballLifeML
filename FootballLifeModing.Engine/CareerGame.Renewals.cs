@@ -49,6 +49,9 @@ public sealed partial class CareerGame
             """, new { yours, today = Iso(d), far = Iso(d.AddMonths(StarterRenewalMonths)), refused = RenewalAnswers.Refused, opened = Iso(opened) });
         if (due.Count == 0) return;
 
+        // the men whose clubs would not let them go when they asked: none of them signs again there
+        var held = _conn.Rows<(long Player, long Club)>("SELECT player_id, club_id FROM career_world_request WHERE granted = 0").ToHashSet();
+
         // the window after this one, which decides whether this is a man's last chance to sign
         var next = d.Month == 1 ? new DateOnly(d.Year, 6, 1) : new DateOnly(d.Year + 1, 1, 1);
         var near = Iso(d.AddMonths(RenewalMonths));
@@ -100,8 +103,10 @@ public sealed partial class CareerGame
                     var room = budget - (bill - deal.Wage);
                     if (budget > 0 && offer > room) offer = Math.Max(deal.Wage, Math.Max(Economy.WageFloor, room));
                     var lastWindow = string.CompareOrdinal(deal.Ends, Iso(next)) < 0;
-                    var (answer, reason) = Renewal.Answer(who, new RenewalTalk(Renewal.Plays(role), expects, p.Level - eleven, offer, demand,
-                        p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
+                    var (answer, reason) = held.Contains((p.Id, club.Key))
+                        ? (RenewalAnswer.Refuses, Wishes.Reason)
+                        : Renewal.Answer(who, new RenewalTalk(Renewal.Plays(role), expects, p.Level - eleven, offer, demand,
+                            p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
                     var kept = answer switch
                     {
                         RenewalAnswer.Signs => RenewalAnswers.Signed,

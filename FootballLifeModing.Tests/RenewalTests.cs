@@ -157,6 +157,29 @@ public class RenewalTests
     }
 
     [Fact]
+    public void A_man_his_club_would_not_let_go_will_not_sign_again()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var club = clubs[5];
+        AllEnding(db, club);
+        var day = new DateOnly(2027, 1, 4);
+        var plan = game.PlanOf(club, day);
+        var man = plan.First(p => p.Value == SquadRole.Starter).Key;
+        // he asked to leave in the summer and his club said no (Sim/Wishes.cs)
+        db.Connection.Execute("""
+            INSERT INTO career_world_request (player_id, club_id, asked_on, reason, granted) VALUES (@man, @club, '2026-07-06', 'wants a bigger club', 0)
+            """, new { man, club });
+
+        game.RenewalTalks(day);
+        var (answer, reason) = db.Connection.QuerySingle<(string, string)>(
+            "SELECT answer, reason FROM career_renewal WHERE player_id = @man", new { man });
+        Assert.Equal("refused", answer);
+        Assert.Equal(Wishes.Reason, reason);
+    }
+
+    [Fact]
     public void Outside_a_window_nobody_talks()
     {
         var (tmp, db, game, clubs) = Career();

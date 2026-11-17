@@ -364,6 +364,17 @@ public sealed partial class CareerGame
                 return new OfferResult(answer == Haggle.BrokenOff ? "broken" : answer.ToString().ToLowerInvariant(), wants, text, terms, talk);
             }
         }
+        // and whether he wants to come at all: not down to a club far below him, nor, if he is loyal,
+        // away from a club that still wants him (Sim/Wishes.cs). The money is argued over next, so it
+        // is not held against you here
+        var (goes, unwilling) = Goes(playerId, p.Level, p.Age, ClubStrength(c.ClubId), Math.Max(w, ContractOf(playerId)?.Wage ?? 0), p.ClubId);
+        if (!goes)
+        {
+            CloseTalk(TalkKinds.Transfer, playerId);
+            var no = $"{p.Name} {unwilling} and will not join you" + (p.ClubId == null ? "." : $", whatever {p.Club} have agreed.");
+            Send(c.Date, "transfer", $"{p.Name} turns you down", no, "player", playerId);
+            return new OfferResult("declined", asking, no, terms, talk);
+        }
         // and now the man himself, who has a view of his own about the money
         if (WageTalk(playerId, p, w, staying: false, out var wageAnswer, out var wageWants, out var wageTalk) is { } said)
         {

@@ -245,8 +245,10 @@ public sealed partial class CareerGame
         var p = candidates[Math.Min(rng.Next(candidates.Count), rng.Next(candidates.Count))];
         var value = Economy.Value(p.Level, p.Age);
         var status = StatusIn(squad, p.Id, p.Level, p.Age);
-        var wage = Contracts.Demand(value, status, ContractOf(p.Id)?.Wage ?? 0, staying: false);
+        // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
+        var wage = WageOffered(value, status, p.Club == null ? 0 : ContractOf(p.Id)?.Wage ?? 0, money.Wage - bill);
         if (bill + wage > money.Wage) return null;
+        if (!Goes(p.Id, p.Level, p.Age, strength, wage, p.Club).Goes) return null;
         var years = Contracts.Years(p.Age, rng);
         var clause = Contracts.ReleaseClause(value, rng);
 

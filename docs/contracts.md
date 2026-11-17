@@ -1,6 +1,6 @@
 # Contracts, the transfer list, and leaving on a free
 
-Status: planned 2026-11-17. Parts 1–4 are built; 5 and 6 are not.
+Status: planned 2026-11-17. Parts 1–5 are built; 6 is measured with every run but not finished.
 
 ## Why
 
@@ -147,10 +147,31 @@ less, and everybody knows his club is about to lose him for nothing. His **wages
 it — what a man is paid follows what he is worth, not how long he has left — nor are his release
 clause or a squad's value.
 
-### 5. The player's own say
-An ambitious player clearly better than his club's eleven, or one who is not playing, asks to leave;
-an AI club puts him on its list (your club already has this, docs/dressing-room.md). A player can
-also turn down a move he does not want — to a club well below his level, or for less than he earns.
+### 5. The player's own say (built)
+`Sim/Wishes.cs` holds the rules, `CareerGame.Wishes.cs` reads them; schema 57 keeps every other
+club's requests in `career_world_request` (yours stay `career_request`, docs/dressing-room.md).
+
+**Asking to leave.** In the window review (part 3) each man a club still needs weighs what a man
+weighs over a new deal — the minutes his level here expects and does not get, being better than the
+side when he is ambitious, little to keep him when other clubs would have him — with no money on the
+table, and leaning further before he asks than before he refuses to sign. He asks only when other
+clubs would want him (`Wishes.AsksToLeave`). His club lets him go if it can do without him — he is
+not in its eleven, or it has a man in his line within three levels of him — or if it needs the money
+(`Listing.Need` 0.3 or more); then he is listed, at the price a club asks for one of its three best if
+he is one. Otherwise it refuses, and a man refused does not sign a new deal there (part 2).
+
+**Turning a move down** (`Wishes.AcceptsMove`). Whatever the clubs have agreed, a man goes only if he
+wants to, and at every door: the world's market, your league's, a listed man's buyer, and your own
+signings. He starts out willing and three things hold him back:
+
+| | |
+|---|---|
+| **A step down** | a club more than three levels below him; an ambitious man minds it most, a man of 31 or more half as much |
+| **Less money** | a wage under what he earns now. A buying club offers what he asks if its wage room allows, and otherwise what room it has |
+| **A club that still wants him** | a loyal man is hard to prise from a club that has not listed him or let him go; a man it has put up for sale is keener to go |
+
+For your own signings the money is argued over afterwards (`WageTalk`), so only a step down and a
+club at home count; a man who will not come says why, and the talks end (`declined`).
 
 ### 6. Measuring it
 `TopLeaguesRunTests` reports, per season and league: renewals agreed and refused, players listed,
