@@ -606,7 +606,16 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 // and a reporter finds something to ask about, if the week has given him one
                 // (docs/press.md)
                 PressFor(d);
-                if (window != null) { Market(d); WorldMarket(d); }
+                if (window != null)
+                {
+                    // the clubs talk to the men whose deals are running down before anybody is
+                    // bought or sold, so a man who will not sign is on the market the same week
+                    // (CareerGame.Renewals)
+                    RenewalTalks(d);
+                    Market(d);
+                    // and the rest of the world does its week's business too (CareerGame.WorldMarket)
+                    WorldMarket(d);
+                }
             }
             if (d.Day == 1)
             {

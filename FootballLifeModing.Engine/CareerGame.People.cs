@@ -455,37 +455,26 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// Contracts that end this summer: your players leave on a free; other clubs keep most of
-    /// the players they rely on and let the rest go.
+    /// Contracts that end this summer, and the men who leave on a free. At another club that is
+    /// whoever did not sign again in the talks through the year (CareerGame.Renewals): a man it did
+    /// not need, or one who would not stay. It used to be a roll of the dice on the day — 85% of key
+    /// players kept, 25% of backups — and Kudus, Caicedo and Isak walked out that way. Your own
+    /// players are yours to renew, from their cards; one you have not renewed leaves.
     /// </summary>
     void Expiries(DateOnly d)
     {
         var c = Require();
-        var ending = _conn.Rows<(long Player, string Name, long Club, string Status, long Level, string BirthDate)>("""
-            SELECT k.player_id, p.name, k.club_id, k.status, p.level, p.birth_date FROM contract k JOIN player p ON p.id = k.player_id
+        var ending = _conn.Rows<(long Player, string Name, long Club, string Status, long Level, string Ends)>("""
+            SELECT k.player_id, p.name, k.club_id, k.status, p.level, k.ends FROM contract k JOIN player p ON p.id = k.player_id
             WHERE p.club_id = k.club_id AND k.ends <= @end AND k.club_id IN (SELECT club_id FROM career_club)
             """, new { end = Iso(d) });
         var left = new List<string>();
-        // the shapes are read before the transaction opens: a connection with one open gives a
-        // command without it nothing (CareerGame.Shapes, CareerGame.Managers)
-        foreach (var club in ending.Select(e => e.Club).Distinct()) ShapeOf(club);
+        var known = ending.Where(e => e.Club != c.ClubId && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
+            .Select(e => $"{e.Name} ({ClubName(e.Club)}, {WhyNotRenewed(e.Player, e.Club, e.Ends)})").ToList();
         using (var tx = _conn.BeginTransaction())
         {
             foreach (var e in ending)
             {
-                var age = Domain.Model.PlayerItem.AgeAt(e.BirthDate, d);
-                var rng = Seeded.Rng(c.Seed, 7, e.Player * 10_000 + d.Year);
-                var keep = e.Status switch { SquadStatus.Key or SquadStatus.Regular => 0.85, SquadStatus.Rotation or SquadStatus.Youth => 0.5, _ => 0.25 };
-                if (age >= 33) keep /= 2;
-                // a club does not let a man walk out whose line would be left without the starters its
-                // shape needs — its only keeper worth the name, its last good centre-back (Sim/LineCover.cs)
-                if (e.Club != c.ClubId && !CanLetGo(e.Player, e.Club, (int)e.Level, tx)) keep = 1;
-                if (e.Club != c.ClubId && rng.NextDouble() < keep)
-                {
-                    var value = Economy.Value((int)e.Level, age);
-                    SignContract(e.Player, e.Club, Contracts.Wage(value, e.Status), Contracts.Years(age, rng), e.Status, c.SeasonYear + 1, d, Contracts.ReleaseClause(value, rng), tx);
-                    continue;
-                }
                 LeaveClub(e.Player, e.Club, d, tx);
                 if (e.Club == c.ClubId) left.Add(e.Name);
             }
@@ -493,18 +482,8 @@ public sealed partial class CareerGame
         }
         if (left.Count > 0)
             Send(d, "contract", "Contracts ended", $"These players have left on a free: {string.Join(", ", left)}.", importance: Importance.Stop);
-    }
-
-    /// <summary>Whether his club can do without him: his line keeps the starters its shape needs.</summary>
-    bool CanLetGo(long player, long club, int level, SqliteTransaction tx)
-    {
-        var squad = _conn.Rows<(long Id, long Position, long Level)>(
-            "SELECT id, registered_position, level FROM player WHERE club_id = @club AND youth = 0", new { club }, tx);
-        var me = squad.FirstOrDefault(p => p.Id == player);
-        if (me.Id == 0) return true;
-        if (me.Position == Positions.GK && squad.Count(p => p.Position == Positions.GK) <= MinKeepers) return false;
-        return LineCover.CanSpare(squad.Select(p => ((int)p.Position, (int)p.Level)).ToList(), Formations.ByName(ShapeOf(club)),
-            (int)me.Position, level);
+        if (known.Count > 0)
+            Send(d, "news", "Leaving on a free", string.Join("; ", known) + ".");
     }
 
     /// <summary>He leaves his club with no new one: no contract, out of your XI and off offers.</summary>
@@ -522,7 +501,9 @@ public sealed partial class CareerGame
         DropMatchDetail(playerId, tx);
         _conn.Execute("UPDATE career_loan_request SET status = 'gone' WHERE player_id = @playerId AND status = 'open'",
             new { playerId }, tx);
-        _conn.Execute("INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee) VALUES (@date, @playerId, @clubId, NULL, 0)",
-            new { date = Iso(d), playerId, clubId }, tx);
+        _conn.Execute("""
+            INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee, level)
+            VALUES (@date, @playerId, @clubId, NULL, 0, (SELECT level FROM player WHERE id = @playerId))
+            """, new { date = Iso(d), playerId, clubId }, tx);
     }
 }

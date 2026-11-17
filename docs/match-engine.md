@@ -23,9 +23,11 @@ ball (or the one it's meant for) and the opponent who meets him there.
 | Counter-attack | after winning the ball | pace + the passer | marking, worse if their side has men forward | a tactical foul (often a booking) |
 
 - **The odds of a duel.** Each action has its own base odds. The ability gap between the two
-  players moves them by `Skill · DuelCap · tanh(gap / DuelCap)` on the log-odds scale — 0.08 a point
-  for a small gap, levelling off past about four points, so a far better player still loses the
-  ball now and then (see *Strength and the result* below). Both sides' plans shift them further. On top come home advantage, being
+  players moves them by `Skill · DuelCap · tanh(gap / DuelCap)` on the log-odds scale — 0.08 a point,
+  counting nearly in full up to about ten points and levelling off past it, so a far better player
+  still loses the ball now and then (see *Strength and the result* below). Every duel also takes the
+  same small shift against the side with the ball (`Difficulty`, 0.15) — the same for every side
+  and level, so that real squads create the 25–27 shots a match a top league does. Both sides' plans shift them further. On top come home advantage, being
   a man down, and the last half hour, when legs and concentration go.
 - **What the players bring.** They play with their real 25 abilities, minus being out of position,
   tiredness (from match fitness and from the minutes played) and bad form.
@@ -154,22 +156,22 @@ alone until the engine settles on one convention, and only the domestic cups sho
   default sides.
 - **Strength and the result.** In this database a division is about three levels below the one
   above it (Premier League 81, Championship 77, League One 75, League Two 72), and a league's
-  strongest and weakest sides are about five apart. A stronger XI, with equal instructions:
+  strongest and weakest sides are about six apart. What a stronger side gets out of a match is
+  whatever its players win in their duels; nothing is set per club. Real squads, a few thousand
+  matches each (`MatchupRunTests`):
 
-  | Gap | Stronger side at home: W/D/L | Away: W/D/L | Wins by 5+ (home / away) |
-  |---|---|---|---|
-  | 0 | 43 / 24 / 33 | 33 / 24 / 43 | – |
-  | 2 | 57 / 23 / 20 | 43 / 25 / 32 | 1% |
-  | 3 | 63 / 21 / 16 | 54 / 23 / 23 | 2% / 1% |
-  | 5 | 74 / 16 / 10 | 64 / 21 / 15 | 5% / 3% |
-  | 8 | 85 / 10 / 5 | 77 / 14 / 8 | 12% / 7% |
-  | 10 | 90 / 7 / 3 | 82 / 13 / 5 | 16% / 11% |
-  | 12 | 93 / 6 / 1 | 89 / 8 / 4 | 23% / 15% |
+  | Match | Gap | Stronger side's W/D/L |
+  |---|---|---|
+  | Liverpool v Crystal Palace | 3.0 | 57 / 20 / 22 |
+  | Liverpool v Hull | 5.6 | 71 / 19 / 9 |
+  | Real Madrid v Málaga | 7.7 | 80 / 13 / 6 |
+  | A Premier League side away at a National League one (synthetic) | 12 | 96 / 3 / 1, 47% by 4+ |
 
-  Three levels is a top-four squad against a mid-table one: about two wins in three at home, the
-  rate such sides really have. Twelve is a Premier League side at a National League one. It used to
-  be 0.017 a point, which made three levels worth less than playing at home and a league's best
-  squad a 63-point side.
+  Over a season a level of the side a club actually fields is worth about 6–7 points (4.5–8.7), and the strongest
+  squad of each top-five league wins its first season. The gap used to stop counting past about four
+  points (`DuelCap` 4): a world-class winger beat a full-back twenty points slower barely more often
+  than one five points slower, a level was worth about five points a season, and Liverpool, Real
+  Madrid and Inter finished 10th, 14th and 12th with the best squads in their leagues.
 - **Everything else counted in levels was scaled with it.** Out of position a man loses nothing in
   a position he plays as well, a level in one he can play and four in one he cannot (it was 1, 5
   and 14); form and morale are worth up to half a level each (it was two). Left as they were, a

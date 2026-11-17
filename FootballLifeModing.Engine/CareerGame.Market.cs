@@ -54,7 +54,10 @@ public sealed partial class CareerGame
                    .FirstOrDefault() is { BirthDate: not null } me)
             _conn.Execute("INSERT INTO player_growth (player_id, potential, season_start_level) VALUES (@playerId, @potential, @level)",
                 new { playerId, potential = PotentialOf(playerId, (int)me.Level, PlayerItem.AgeAt(me.BirthDate, d), from), level = me.Level }, tx);
-        _conn.Execute("INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee) VALUES (@date, @playerId, @from, @to, @fee)",
+        _conn.Execute("""
+            INSERT INTO transfer (date, player_id, from_club_id, to_club_id, fee, level)
+            VALUES (@date, @playerId, @from, @to, @fee, (SELECT level FROM player WHERE id = @playerId))
+            """,
             new { date = Iso(d), playerId, from, to, fee }, tx);
         MoveMoney(from, to, fee, wage, oldWage, tx);
         if (to == c.ClubId) _conn.Execute("DELETE FROM shortlist WHERE player_id = @playerId", new { playerId }, tx);
@@ -213,15 +216,25 @@ public sealed partial class CareerGame
         var money = Budgets(buyer);
         var bill = WageBill(buyer, squad);
         var style = StyleOf(buyer);
+        // the lines it is short of starters in, which is a reason to have back a man it sold
+        var short_ = LineCover.Short(squad.Select(x => (x.Position, x.Level)).ToList(), Formations.ByName(ShapeOf(buyer))).ToHashSet();
+        var forShortLine = positions.Any(x => short_.Contains(LineCover.Of(x)));
         var candidates = OnTheMarket(positions, (int)strength - 3, (int)strength + 5, buyer, rng.Next(100_000), d)
             .Where(p => p.Age <= (p.Club == null ? 33 : 31))
             // and a keeper only from a club that can spare him (CareerGame.Youth, MinKeepers)
             // and only a man his club can spare: not one whose line it would leave short of starters,
             // nor a keeper it has only two of (Sim/LineCover.cs)
             .Where(p => p.Club is not { } from || Spare(p.Id, from))
-            // nor a man who has only just moved: he is left to settle, as out in the world (SettleDays)
+            // nor a man who has moved in this window: he is left to settle, as out in the world (SettlingSince)
             .Where(p => p.Club == null || _conn.ExecuteScalar<long>(
-                "SELECT count(*) FROM transfer WHERE player_id = @id AND date > @since", new { id = p.Id, since = Iso(d.AddDays(-SettleDays)) }) == 0)
+                "SELECT count(*) FROM transfer WHERE player_id = @id AND date >= @since", new { id = p.Id, since = SettlingSince(d) }) == 0)
+            // nor a man it sold lately, unless there is a reason to have him back (BuyBackReason)
+            .Where(p => _conn.Rows<(long Id, long? Level)>("""
+                    SELECT id, level FROM transfer WHERE from_club_id = @buyer AND player_id = @id AND date >= @since
+                    ORDER BY date DESC LIMIT 1
+                    """, new { buyer, id = p.Id, since = Iso(d.AddYears(-BuyBackYears)) }).FirstOrDefault() is not { Id: > 0 } sold
+                        || BuyBackReason(sold.Level, p.Level, free: p.Club == null,
+                                         wantedForLine: forShortLine && p.Level >= strength - LineCover.StarterBelow))
             // his level is most of it, but what the manager makes of him decides between players
             // of a level: pace for the counter-attacker, a head for the man who plays it long
             .OrderByDescending(p => p.Level + style.Fit(p.Level, p.Age, p.Abilities)).Take(6).ToList();

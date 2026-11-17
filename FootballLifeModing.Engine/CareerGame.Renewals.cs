@@ -1,0 +1,163 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Engine;
+
+// Talks about new contracts at every club but yours (docs/contracts.md, part 2). A club offers a
+// new deal to the players it still needs (Sim/SquadPlan.cs) as their contracts run down, once a
+// window, and each of them answers for himself (Sim/Renewal.cs): he signs, he waits, or he will
+// not sign and leaves when his deal ends. Nothing is rolled: what happens follows from the club's
+// squad and money and from the player. Your own players are yours to talk to, from their cards.
+public sealed partial class CareerGame
+{
+    /// <summary>How far ahead of the end of his deal a club talks to a man it needs.</summary>
+    const int RenewalMonths = 12;
+
+    /// <summary>And to one in its eleven, whom it cannot afford to let run down.</summary>
+    const int StarterRenewalMonths = 18;
+
+    /// <summary>How many clubs' squads are read at a time.</summary>
+    const int RenewalClubBatch = 400;
+
+    /// <summary>The answers as they are kept.</summary>
+    internal static class RenewalAnswers
+    {
+        public const string Signed = "signed", Waits = "waits", Refused = "refused";
+    }
+
+    /// <summary>
+    /// A Monday of a window: every club talks to the men it needs whose deals are running down and
+    /// that it has not talked to yet this window — a man who said he would wait is asked again, a
+    /// man who said no is not.
+    /// </summary>
+    internal void RenewalTalks(DateOnly d)
+    {
+        var c = Require();
+        if (SeasonCalendar.WindowOpened(d) is not { } opened) return;
+        var yours = MyClub(c) ?? 0;
+        var due = _conn.Rows<(long Player, long Club, string Ends, long Wage)>("""
+            SELECT k.player_id, k.club_id, k.ends, k.wage FROM contract k JOIN player p ON p.id = k.player_id
+            LEFT JOIN career_renewal r ON r.player_id = k.player_id
+            WHERE p.club_id = k.club_id AND p.youth = 0 AND k.club_id <> @yours
+              AND k.ends > @today AND k.ends <= @far
+              -- once a window, whatever he said; and a man who has turned this deal down for good
+              -- is not asked about it again
+              AND (r.player_id IS NULL OR r.talked_on < @opened)
+              AND NOT coalesce(r.club_id = k.club_id AND r.contract_ends = k.ends AND r.answer = @refused, 0)
+              AND k.player_id NOT IN (SELECT player_id FROM loan)
+            """, new { yours, today = Iso(d), far = Iso(d.AddMonths(StarterRenewalMonths)), refused = RenewalAnswers.Refused, opened = Iso(opened) });
+        if (due.Count == 0) return;
+
+        // the window after this one, which decides whether this is a man's last chance to sign
+        var next = d.Month == 1 ? new DateOnly(d.Year, 6, 1) : new DateOnly(d.Year + 1, 1, 1);
+        var near = Iso(d.AddMonths(RenewalMonths));
+        var talked = new List<object>();
+        var renewed = new List<(long Player, long Club, long Wage, long Old, int Years, string Status, string Ends, long? Clause)>();
+        var refused = new List<(long Player, long Club, string Reason)>();
+
+        foreach (var batch in due.GroupBy(x => x.Club).Chunk(RenewalClubBatch))
+        {
+            var ids = batch.Select(g => g.Key).ToList();
+            var squads = Players("p.club_id IN @ids", new { ids }, d).GroupBy(p => p.ClubId).ToDictionary(g => g.Key, g => g.ToList());
+            var ceilings = _conn.Rows<(long Id, long Potential)>(
+                    "SELECT g.player_id, g.potential FROM player_growth g JOIN player p ON p.id = g.player_id WHERE p.club_id IN @ids", new { ids })
+                .ToDictionary(x => x.Id, x => (int)x.Potential);
+            var money = _conn.Rows<(long Club, long WageBudget, long WageBill)>(
+                    "SELECT club_id, wage_budget, wage_bill FROM career_club WHERE club_id IN @ids", new { ids })
+                .ToDictionary(x => x.Club);
+            foreach (var club in batch)
+            {
+                if (!squads.TryGetValue(club.Key, out var squad) || squad.Count < 11) continue;
+                var shape = Formations.ByName(ShapeOf(club.Key));
+                int Ceiling(SquadPlayer p) => ceilings.TryGetValue(p.Id, out var x) ? x : PotentialOf(p.Id, p.Level, p.Age, club.Key);
+                var plan = SquadPlan.Of(shape, squad, Ceiling);
+                var eleven = Selection.BestEleven(shape, squad.Select(p => p with { Available = true, Fitness = 100, Form = 6.5, Morale = Sim.Morale.Settled }).ToList()).Strength;
+                var best = squad.OrderByDescending(p => p.Level).Take(3).Select(p => p.Id).ToHashSet();
+                var (budget, bill) = money.TryGetValue(club.Key, out var m) ? (m.WageBudget, m.WageBill) : (0L, 0L);
+                foreach (var deal in club)
+                {
+                    var p = squad.FirstOrDefault(x => x.Id == deal.Player);
+                    // a man it does not need is not offered anything: he is for sale (part 3) or he goes
+                    if (p == null || !plan.TryGetValue(p.Id, out var role) || !SquadPlan.Needed(role)) continue;
+                    // talks open a year out, or eighteen months for a man in the side
+                    if (role != SquadRole.Starter && string.CompareOrdinal(deal.Ends, near) > 0) continue;
+                    var value = Economy.Value(p.Level, p.Age, Ceiling(p));
+                    var status = Renewal.StatusOf(role, best.Contains(p.Id));
+                    var who = Personality.Of(c.Seed, p.Id);
+                    var expects = Renewal.Expects(p.Level, eleven, p.Age);
+                    var wants = expects >= 0.6 ? (best.Contains(p.Id) ? SquadStatus.Key : SquadStatus.Regular)
+                        : expects >= 0.35 ? SquadStatus.Rotation : p.Age <= 20 ? SquadStatus.Youth : SquadStatus.Backup;
+                    var demand = Renewal.Demand(who, value, wants, deal.Wage);
+                    // what the club would pay a man in his place, and never less than he earns now: a
+                    // club that wants to keep a man does not open by cutting his pay. How far it goes
+                    // towards what he asks is how much it needs him (Renewal.MeetsDemand). What it is
+                    // already paying him is in its bill, so only a rise needs room in its wage budget —
+                    // a club with none offers him what he has, and if that is not enough, that is its
+                    // own doing
+                    var offer = Renewal.Offer(Math.Max(Contracts.Wage(value, status), deal.Wage), demand, role);
+                    var room = budget - (bill - deal.Wage);
+                    if (budget > 0 && offer > room) offer = Math.Max(deal.Wage, Math.Max(Economy.WageFloor, room));
+                    var lastWindow = string.CompareOrdinal(deal.Ends, Iso(next)) < 0;
+                    var (answer, reason) = Renewal.Answer(who, new RenewalTalk(Renewal.Plays(role), expects, p.Level - eleven, offer, demand,
+                        p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
+                    var kept = answer switch
+                    {
+                        RenewalAnswer.Signs => RenewalAnswers.Signed,
+                        RenewalAnswer.Waits => RenewalAnswers.Waits,
+                        _ => RenewalAnswers.Refused,
+                    };
+                    talked.Add(new { player = p.Id, club = club.Key, ends = deal.Ends, talked = Iso(d), answer = kept, reason, offer });
+                    if (answer == RenewalAnswer.Signs)
+                    {
+                        var rng = Seeded.Rng(c.Seed, 8, p.Id * 10_000 + d.DayNumber);
+                        renewed.Add((p.Id, club.Key, offer, deal.Wage, Contracts.Years(p.Age, rng), status, deal.Ends,
+                            Contracts.ReleaseClause(value, rng)));
+                        bill += offer - deal.Wage;
+                    }
+                    else if (answer == RenewalAnswer.Refuses) refused.Add((p.Id, club.Key, reason));
+                }
+            }
+        }
+
+        using (var tx = _conn.BeginTransaction())
+        {
+            _conn.Execute("""
+                INSERT INTO career_renewal (player_id, club_id, contract_ends, talked_on, answer, reason, offer)
+                VALUES (@player, @club, @ends, @talked, @answer, @reason, @offer)
+                ON CONFLICT(player_id) DO UPDATE SET club_id = excluded.club_id, contract_ends = excluded.contract_ends,
+                    talked_on = excluded.talked_on, answer = excluded.answer, reason = excluded.reason, offer = excluded.offer
+                """, talked, tx);
+            foreach (var r in renewed)
+            {
+                // the years he signs for are added to the deal he has, as they are for yours
+                SignContract(r.Player, r.Club, r.Wage, r.Years, r.Status, c.SeasonYear, d, r.Clause, tx, after: SeasonEnding(r.Ends));
+                _conn.Execute("""
+                    UPDATE career_club SET wage_bill = max(0, wage_bill + @diff), running_cost = max(0, wage_bill + @diff) * @running / 100
+                    WHERE club_id = @club
+                    """, new { diff = r.Wage - r.Old, club = r.Club, running = (long)Math.Round(ClubFinance.RunningOfWages * 100) }, tx);
+            }
+            tx.Commit();
+        }
+
+        // the famous ones who will not sign make the news
+        var known = refused.Select(r => (r.Reason, r.Club, P: _conn.Rows<(string Name, long Level)>(
+                "SELECT name, level FROM player WHERE id = @id", new { id = r.Player }).First()))
+            .Where(x => x.P.Level >= 80).OrderByDescending(x => x.P.Level).Take(8).ToList();
+        if (known.Count > 0)
+            Send(d, "news", "Turning down new contracts",
+                string.Join("; ", known.Select(x => $"{x.P.Name} ({ClubName(x.Club)}) {x.Reason}")) + ".");
+    }
+
+    /// <summary>
+    /// Why a man whose contract has just ended at another club did not sign again, as the talks left
+    /// it: what he said and why, or that he was never offered one.
+    /// </summary>
+    internal string WhyNotRenewed(long player, long club, string ends) =>
+        _conn.Rows<(string Answer, string Reason)>(
+                "SELECT answer, reason FROM career_renewal WHERE player_id = @player AND club_id = @club AND contract_ends = @ends",
+                new { player, club, ends })
+            .FirstOrDefault() is { Answer: not null } r
+            ? r.Answer == RenewalAnswers.Refused ? $"turned down a new deal: {r.Reason}" : $"never agreed one: {r.Reason}"
+            : "was not offered a new deal";
+}

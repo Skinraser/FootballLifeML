@@ -379,7 +379,15 @@ public class SharedPhaseTests
             SELECT winner_club_id FROM career_cup_tie WHERE cup = 't-2a-po1' ORDER BY round_no DESC LIMIT 1
             """);
         Assert.NotNull(winner);
-        Assert.Contains(game.Moves(Season), m => m.ClubId == winner && m.Up && m.To == "Top Flight");
+        // the winner plays in the top flight next season: a club from below goes up, and a top-flight
+        // club that came through the play-off stays where it is (which of the two it is depends on
+        // how the season's matches fell, so both are checked)
+        var winnerLeague = db.Connection.ExecuteScalar<string>(
+            "SELECT co.name FROM club c JOIN competition co ON co.id = c.competition_id WHERE c.id = @winner", new { winner });
+        if (winnerLeague == "Top Flight")
+            Assert.DoesNotContain(game.Moves(Season), m => m.ClubId == winner);
+        else
+            Assert.Contains(game.Moves(Season), m => m.ClubId == winner && m.Up && m.To == "Top Flight");
     }
 
     [Fact]

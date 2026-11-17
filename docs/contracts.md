@@ -1,0 +1,138 @@
+# Contracts, the transfer list, and leaving on a free
+
+Status: planned 2026-11-17. Parts 1 and 2 are built; the rest is not.
+
+## Why
+
+A three-season run of the top five leagues (`TopLeaguesRunTests`, docs/sweep/top-clubs-transfers.md)
+had Premier League clubs letting their best players walk for nothing: Kudus and Gallagher from
+Tottenham, Caicedo from Chelsea, Isak from Liverpool, Gvardiol from City, Kamara from Arsenal a year
+after a 42m fee. The cause is one line of `Expiries` (CareerGame.People.cs): on 30 June every AI
+contract that ends is renewed by a roll of the dice — 85% for a key or regular player, 50% for
+rotation and youth, 25% for a backup, halved from 33 — and squad status is ranked over the whole
+list of names a club holds (Liverpool 64), so good players are often "backups". Nobody talks to a
+player before that day, he has no say in it, AI clubs never put anybody up for sale, and what a
+player costs takes no notice of how long his contract has left.
+
+The aim: renewals, sales and free transfers come out of what the club needs and what the player
+wants. A player leaving on a free stays possible, but as the consequence of a club's transfer
+policy going wrong or of a player who does not want to stay — never as a rule.
+
+## What is decided
+
+- A club opens talks with a player it still needs when he enters the **last year** of his deal
+  (a key man earlier), and tries again each window until he signs or turns it down for good.
+- A player turns a new deal down for any of: **too little playing time** for his standing, a club
+  **below his level** when he is ambitious, a **wage offer below** what he thinks he is worth, and
+  **low loyalty** with a chance of a move. His personality (docs/dressing-room.md) weighs each.
+- A listed player's asking price is **not a schedule**. It follows from the club's situation —
+  how much it needs the money, what his wages weigh on its bill, whether it has a man to replace
+  him, how many clubs have come in, and how long his contract has left — and from the player.
+- How long a contract has left changes his price **everywhere**, your own players included, but
+  hardly at all between four years and one; it counts over the **last few windows**.
+
+## The parts
+
+### 1. Squad planning — who a club still needs (built)
+`Sim/SquadPlan.cs`, read through `CareerGame.PlanOf(club, day)` (CareerGame.SquadPlans.cs). Every
+senior player of a club gets one role, from its squad and its manager's shape and nothing else:
+
+| Role | Who |
+|---|---|
+| **Starter** | The eleven its shape would pick (`Selection.BestEleven`), with everybody fit, available and in ordinary form: a club does not plan next season round who is hurt this week. A man out of position counts at the level he plays there, so a midfielder who plays on the left can fill a 4-4-2's wide place. |
+| **Cover** | The second eleven picked the same way from the rest, so every place is two deep — and a third keeper, the one place nobody else can fill. |
+| **Prospect** | 23 or under, in neither eleven, whose ceiling reaches a starter's level here (the eleven less six, `LineCover.StarterBelow`) less the allowance a club makes for youth when it buys (`SquadAges.Allowance`: six at 19, four at 21, two at 23). His ceiling, not the discounted reach a fee is set by: a club keeps a boy for what he could become. A ceiling is never below what he already is. |
+| **Surplus** | Everybody else. |
+
+On the real world file at the start of a career (`SquadPlanRunTests`), the Premier League's clubs
+hold 220 starters, 240 cover, 209 prospects and 500 surplus — the surplus is almost all reserves
+of 16 to 22 whose ceilings do not reach the side, and the odd man behind two elevens (Mudryk at
+Tottenham, Chavarría at Chelsea). Every regular whose contract runs out in 2027 — the men the
+season runs let go on a free, Caicedo, Kudus, Gakpo, Semenyo — is a starter or cover.
+
+Found on the way: a ceiling kept in `player_growth` can be below the player's level (Ngumoha, 78
+with a ceiling of 77), so it was written before he improved and not moved since. The plan reads
+past it; where else it matters is still to be looked at.
+
+### 2. Renewal talks (built)
+`CareerGame.Renewals.cs` holds the talks, `Sim/Renewal.cs` the player's answer; schema 55 keeps them
+in `career_renewal` (the deal they were about, when, his answer, why, and the wage offered). The roll
+of the dice in `Expiries` is gone.
+
+**When.** On every Monday of a window, before anybody is bought or sold, each club but yours talks
+to the senior men it needs (part 1) whose deals end within a year — eighteen months for a man in its
+eleven. A man is talked to once a window whatever he said; a man who waits is asked again next
+window; a man who refuses is not asked about that deal again. A man the club does not need is not
+offered anything.
+
+**What the club offers.** What it would pay a man in his place (`Contracts.Wage` for his role:
+key or regular for a starter, rotation for cover, youth for a prospect), never less than he earns now,
+and as far towards what he asks as it needs him (`Renewal.Offer`): all the way for a starter, halfway
+for cover, not at all for a prospect. What it pays him already is in its bill, so only a rise needs
+room in its wage budget; a club with none offers him what he has.
+
+**What he asks.** The going rate for the place he thinks he has — his level against the club's
+eleven (`Renewal.Expects`) — and more than he has now, moved by his ambition and loyalty
+(`Renewal.Demand`).
+
+**What he says** (`Renewal.Answer`). A man starts out minded to stay — the club wants him — and
+these pull him away, each weighed by who he is:
+
+| | |
+|---|---|
+| **Minutes** | the share of minutes his role gets against what his level here expects; an ambitious man minds more |
+| **A bigger club** | how far he is above the club's eleven — to an ambitious man only |
+| **Money** | an offer short of his demand; more than he asked is welcome |
+| **Somewhere else** | his loyalty, counting for more when other clubs would want him (75 or better, or better than his side) |
+| **Security** | from 30, and more from 32, a man wants to know where he will be next year |
+
+Leaning clearly one way he signs or refuses; in between he waits. In the last window before his deal
+ends waiting is no answer, and he decides. On 30 June whoever has not signed leaves on a free, and
+the news names the well-known ones and why.
+
+Three seasons of the top five leagues (`TopLeaguesRunTests`): about 3,600–6,100 deals signed a year
+against 165–416 refusals. Men of 78 or better leaving a top-five club on a free, retirements apart,
+went from about 33 a season to 13–23 — mostly good squad players at big clubs who wanted to play
+(Gakpo at Liverpool, Kulusevski at Tottenham, Xavi Simons), some over money at clubs with no room
+(Ben White, Joe Gomez, Gallagher), and a few who wanted a bigger club (Alphonso Davies at Newcastle).
+A refuser simply runs his deal down for now; part 3 is what lets his club sell him first.
+
+Not yet: your own players' answers do not use these reasons (they are negotiated on their cards as
+before), the world's players are judged on their role's share of minutes rather than the minutes
+they actually played, and nobody at another club has a mood that carries over between talks.
+
+### 3. A transfer list for every club
+`CareerGame.Selling` is yours alone today. Every club lists its surplus players and the ones who
+have turned down a new deal, with an asking price (part 4). Both markets (`CareerGame.Market`,
+`CareerGame.WorldMarket`) look at listed players first and bid for them more often; a club takes a
+man off its list when it needs him again (an injury, a sale in his line).
+
+### 4. What a player costs
+`Economy.Value` and `TransferRules` gain how long his contract has left: next to nothing until his
+last few windows, then falling towards what a club would pay to have him now rather than for free in
+the summer. A selling club's asking price for a listed man moves with its situation (money, wage
+bill, cover in his line, interest, time left) rather than by a fixed step.
+
+### 5. The player's own say
+An ambitious player clearly better than his club's eleven, or one who is not playing, asks to leave;
+an AI club puts him on its list (your club already has this, docs/dressing-room.md). A player can
+also turn down a move he does not want — to a club well below his level, or for less than he earns.
+
+### 6. Measuring it
+`TopLeaguesRunTests` reports, per season and league: renewals agreed and refused, players listed,
+sold off the list and at what share of their value, and every player of 78+ who left on a free with
+the reason. Tests per rule, and a run of the top five leagues before and after.
+
+## Order
+
+1 first — everything reads it. Then 2 and 3, which touch different files and can go side by side
+(2: `CareerGame.People.cs` and a new renewal file; 3: the two markets and `CareerGame.Selling`).
+3 waits until the world-market rework another session has in `CareerGame.WorldMarket.cs` is
+committed. 4 builds on 3, 5 on 2 and 3, 6 runs throughout.
+
+## Still open
+
+- What a club's need for money is read from (balance, wage bill against budget, budget for next
+  season) — docs/economy.md has the pieces.
+- Morale is kept only for your club; the rest of the world's players are judged on playing time and
+  personality, without a stored mood. Whether that is enough is to be seen in part 6.

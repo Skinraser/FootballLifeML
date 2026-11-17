@@ -48,6 +48,14 @@ public static class SeasonCalendar
         _ => null,
     };
 
+    /// <summary>The first day of the window open on this date, or null when none is open.</summary>
+    public static DateOnly? WindowOpened(DateOnly d) => Window(d) switch
+    {
+        "Summer window" => new DateOnly(d.Year, 6, 1),
+        "January window" => new DateOnly(d.Year, 1, 1),
+        _ => null,
+    };
+
     /// <summary>The open window on a date, if any: summer (to 1 September) or January.</summary>
     public static string? Window(DateOnly d) => d.Month switch
     {

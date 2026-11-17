@@ -52,4 +52,40 @@ public class LineCoverTests
         // a back five wants a third centre-back that a back four does not
         Assert.Contains(LineCover.CentreBack, LineCover.Short(Side(), Formations.ByName("5-3-2")));
     }
+
+    [Fact]
+    public void A_full_side_shops_for_the_line_whose_weakest_starter_is_weakest()
+    {
+        // every line at 80 but the left-back, who is 76: that is the place a signing improves
+        var side = Side();
+        side.Remove((Positions.LB, 80));
+        side.Add((Positions.LB, 76));
+        Assert.Equal(LineCover.FullBack, LineCover.Weakest(side, FourThreeThree));
+    }
+
+    [Fact]
+    public void A_signing_has_to_beat_the_weakest_man_his_line_would_start()
+    {
+        // two central midfielders start in a 4-3-3 and both are 80: a third at 80 sits on the bench,
+        // one at 81 walks in; a 4-3-3 has no attacking midfielder's place at all, however good
+        Assert.False(LineCover.WouldStart(Side(), FourThreeThree, Positions.CMF, 80));
+        Assert.True(LineCover.WouldStart(Side(), FourThreeThree, Positions.CMF, 81));
+        Assert.False(LineCover.WouldStart(Side(), FourThreeThree, Positions.AMF, 90));
+        // a line with fewer men than the shape starts takes anybody
+        var side = Side();
+        side.RemoveAll(p => p.Position == Positions.CF);
+        Assert.True(LineCover.WouldStart(side, FourThreeThree, Positions.CF, 60));
+    }
+
+    [Fact]
+    public void The_men_who_start_are_the_best_of_each_line_not_the_best_eleven_by_level()
+    {
+        // six central midfielders at 85 and the rest at 80: a 4-3-3 starts two of the 85s, and the
+        // other four are squad players however good they are
+        var squad = Side().Select((p, i) => ((long)i, p.Position, p.Level)).ToList();
+        for (var i = 0; i < 6; i++) squad.Add((100 + i, Positions.CMF, 85));
+        var starting = LineCover.StartingMen(squad, FourThreeThree);
+        Assert.Equal(11, starting.Count);
+        Assert.Equal(2, starting.Count(id => id >= 100));
+    }
 }

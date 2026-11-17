@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 53;
+    public const int SchemaVersion = 55;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -754,6 +754,25 @@ public sealed class WorldDb : IDisposable
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             SetMeta("schema_version", "53", tx);
+            tx.Commit();
+        }
+        if (version < 54)
+        {
+            // 54: how good a player was on the day he moved, so a club that sold him can tell whether
+            // he has become a better player since (CareerGame.WorldMarket, buying a man back)
+            using var tx = _conn.BeginTransaction();
+            if (_conn.ExecuteScalar<long>("SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'transfer'", transaction: tx) > 0
+                && _conn.ExecuteScalar<long>("SELECT count(*) FROM pragma_table_info('transfer') WHERE name = 'level'", transaction: tx) == 0)
+                _conn.Execute("ALTER TABLE transfer ADD COLUMN level INTEGER", transaction: tx);
+            SetMeta("schema_version", "54", tx);
+            tx.Commit();
+        }
+        if (version < 55)
+        {
+            // 55: a club's talks with a player about a new contract (docs/contracts.md, part 2)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "55", tx);
             tx.Commit();
         }
     }

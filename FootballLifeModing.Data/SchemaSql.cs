@@ -211,7 +211,7 @@ static class SchemaSql
         yield return "CREATE TABLE IF NOT EXISTS shortlist (player_id INTEGER PRIMARY KEY, added TEXT NOT NULL)";
         yield return """
             CREATE TABLE IF NOT EXISTS transfer (id INTEGER PRIMARY KEY, date TEXT NOT NULL, player_id INTEGER NOT NULL,
-                                                 from_club_id INTEGER, to_club_id INTEGER, fee INTEGER NOT NULL)
+                                                 from_club_id INTEGER, to_club_id INTEGER, fee INTEGER NOT NULL, level INTEGER)
             """;
         // schema 5: each player's contract (one at a time; loans come later)
         yield return """
@@ -701,6 +701,13 @@ static class SchemaSql
                                                      line TEXT, answered TEXT)
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_press_open ON career_press (answered, date)";
+        // schema 55: a club's talks with a player about a new contract (docs/contracts.md, part 2):
+        // the deal they were about, when they last talked, what he said and why
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_renewal (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                       contract_ends TEXT NOT NULL, talked_on TEXT NOT NULL,
+                                                       answer TEXT NOT NULL, reason TEXT NOT NULL, offer INTEGER NOT NULL)
+            """;
     }
 
     static string Column(FieldDef f)

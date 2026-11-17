@@ -137,11 +137,27 @@ public static class MatchEngine
 
     /// <summary>
     /// Where a duel's ability gap stops counting in full: the gap is read as
-    /// <c>DuelCap · tanh(gap / DuelCap)</c>, so a few points' edge is worth nearly all of itself and
-    /// twenty points is worth hardly more than five. A far better player still loses the ball now
-    /// and then, and it keeps a mismatch to 3–0 or 4–0 rather than 9–0.
+    /// <c>DuelCap · tanh(gap / DuelCap)</c>, so an edge of a few points counts nearly in full and
+    /// only a mismatch of fifteen or twenty is held back. A far better player still loses the ball
+    /// now and then, and a Premier League side at a non-league one wins 3–0 rather than 7–0.
+    /// <para>
+    /// It was 4, which held every gap to the worth of about four points: a winger twenty points
+    /// quicker than his full-back beat him barely more often than one five points quicker, so the
+    /// stars of the best sides counted for little and a league's strongest squad won the title only
+    /// now and then. Real Madrid's eleven was three levels better than mid-table Betis's and won
+    /// 63% of those matches at home; it is 80% now.
+    /// </para>
     /// </summary>
-    internal static double DuelCap = 4;
+    internal static double DuelCap = 10;
+
+    /// <summary>
+    /// A shift every duel takes against the side with the ball, the same for every side and every
+    /// level: how hard it is to get anywhere in football. With the gaps counting in full a side that
+    /// beats its man creates more than one held back used to, and real squads were having 31
+    /// shots a match between them rather than the 25–27 of a top league; this takes the game back
+    /// there without favouring anybody.
+    /// </summary>
+    internal static double Difficulty = 0.15;
     const double HomeEdge = 0.07;
     /// <summary>Fouls per duel the defender takes on, before aggression and pressing.</summary>
     const double FoulPerDuel = 0.18;
@@ -382,7 +398,7 @@ public static class MatchEngine
         double Duel(bool home, double attack, double defend, double baseOdds, double plan = 0)
         {
             var gap = attack - defend;
-            var logit = baseOdds + Skill * DuelCap * Math.Tanh(gap / DuelCap) + plan + (s.Neutral ? 0 : home ? HomeEdge : -HomeEdge * 0.4)
+            var logit = baseOdds - Difficulty + Skill * DuelCap * Math.Tanh(gap / DuelCap) + plan + (s.Neutral ? 0 : home ? HomeEdge : -HomeEdge * 0.4)
                         + 0.22 * (Men(home) - Men(!home))
                         // legs and concentration go in the last half hour, which favours whoever has the ball
                         + 0.16 * Math.Max(0, s.Clock / 60.0 - 60) / 30;

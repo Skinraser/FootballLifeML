@@ -95,8 +95,12 @@ public class ObjectiveTests
         using var _t = tmp;
         using var _d = db;
         var game = new CareerGame(db, structures);
-        game.Start("Manager", top[0], seed: 9);
-        SharedPhaseTests.PlayOut(game, top[0]);
+        // a club from the middle of the league: this world's weakest is so far below the rest that
+        // it loses every match and its manager is sacked in May, and a manager who has gone has no
+        // season of his to write up
+        var club = top[top.Count / 2 - 1];
+        game.Start("Manager", club, seed: 9);
+        SharedPhaseTests.PlayOut(game, club);
 
         var answered = game.Objectives()
             .Where(o => o.Outcome != CareerGame.ObjectiveOutcomes.Superseded).ToList();
@@ -111,7 +115,7 @@ public class ObjectiveTests
         // and the league's answer agrees with where the club actually finished
         var league = answered.Single(o => o.Kind == CareerGame.ObjectiveKinds.League);
         var place = db.Connection.ExecuteScalar<long>("SELECT position FROM career_season WHERE club_id = @club",
-            new { club = top[0] });
+            new { club });
         Assert.Equal((int)place, league.Result);
         Assert.Equal(place <= league.Target ? CareerGame.ObjectiveOutcomes.Met : CareerGame.ObjectiveOutcomes.Missed,
                      league.Outcome);

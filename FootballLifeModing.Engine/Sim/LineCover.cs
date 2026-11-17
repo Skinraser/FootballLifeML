@@ -87,4 +87,40 @@ public static class LineCover
         var starters = squad.Count(p => Of(p.Position) == line && p.Level >= floor);
         return starters - 1 >= Wanted(shape).GetValueOrDefault(line);
     }
+
+    /// <summary>
+    /// The level of the weakest man a line would start: the shape's n-th best there, or none at
+    /// all when the line has fewer than n. A line with nobody to put in it is as weak as can be.
+    /// </summary>
+    static int WorstStarter(IReadOnlyCollection<(int Position, int Level)> squad, int line, int wanted)
+    {
+        var levels = squad.Where(p => Of(p.Position) == line).Select(p => p.Level).OrderDescending().Take(wanted).ToList();
+        return levels.Count < wanted ? 0 : levels[^1];
+    }
+
+    /// <summary>
+    /// The line of the shape whose weakest starter is the weakest in the side: where a club that
+    /// already has a squad goes looking, because it is the one place a signing improves the eleven.
+    /// </summary>
+    public static int Weakest(IReadOnlyCollection<(int Position, int Level)> squad, Formation shape) =>
+        Wanted(shape).OrderBy(w => WorstStarter(squad, w.Key, w.Value)).ThenBy(w => w.Key).First().Key;
+
+    /// <summary>
+    /// Whether a man would start for a squad in this shape: his line is one the shape plays, and he
+    /// is better than the weakest man it would start there (or it has too few to fill it).
+    /// </summary>
+    public static bool WouldStart(IReadOnlyCollection<(int Position, int Level)> squad, Formation shape, int position, int level)
+    {
+        var line = Of(position);
+        return Wanted(shape).TryGetValue(line, out var wanted) && level > WorstStarter(squad, line, wanted);
+    }
+
+    /// <summary>The men a squad starts in this shape: the best of each line, as many as the shape puts there.</summary>
+    public static HashSet<long> StartingMen(IEnumerable<(long Id, int Position, int Level)> squad, Formation shape)
+    {
+        var wanted = Wanted(shape);
+        return squad.GroupBy(p => Of(p.Position))
+            .SelectMany(g => g.OrderByDescending(p => p.Level).Take(wanted.GetValueOrDefault(g.Key)))
+            .Select(p => p.Id).ToHashSet();
+    }
 }

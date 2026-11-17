@@ -94,24 +94,42 @@ what a transfer market mostly consists of.
   wants a back five.
 - **When he can sign at all** (`TradeIn`, `CareerGame.WorldMarket`) — a club whose first team
   (players within twelve levels of its best eleven) is already 24 strong signs only a man who would
-  walk into that eleven. It used to be a head count of everyone on the books, and the source data
+  walk into that eleven: it goes for the line of its shape whose weakest starter is weakest
+  (`LineCover.Weakest`), and only for a man better than him (`LineCover.WouldStart`). It used to
+  shop for a position drawn from its manager's wishes and sign anybody at the level of its eleven,
+  which is how Real Madrid came to own six first-choice central midfielders and play two of them out
+  wide, three levels below its best eleven. It used to be a head count of everyone on the books, and the source data
   lists whole clubs with their youth and reserves: City carry 55 names, Liverpool 64, so every big
   club in the world was always "full", and in four seasons the top five leagues made one signing.
   Its wage room is read off what it really pays (`career_club.wage_bill`), not off a first-team wage
   for every one of those names.
 - **Where he looks** — at home for most players, as before; and at players of level 75 or better
   anywhere in the world (`KnownAbroad`), who are known everywhere. A club asks what it wants for its
-  best three as before, and lets a man from its best eleven go only to a club at least as strong as
-  itself: stars move up, squad players move on. A man who has just moved stays put for six months
-  (`SettleDays`); before that one player went round five clubs in a summer.
-- **Every line covered** (`Sim/LineCover.cs`, both markets and `Expiries`) — a line is the keeper,
+  best three as before, and lets a man who starts for it go only to a club at least as strong as
+  itself: stars move up, squad players move on. Who starts is read off its shape — the best of each
+  line, as many as the shape plays there — so a sixth good central midfielder is a squad player
+  and can be sold. A man moves once in a window and may move again
+  in the next one (`SettlingSince`): bought in the summer he can go in January, bought in January
+  he can go in the summer. Before any rule one player went round five clubs in a summer.
+- **Buying a man back** (`BuyBackReason`) — for two years after selling a man a club needs a
+  reason to have him back: it is short of starters in his line and he would start there, he has
+  become three levels better than the player it sold (the level is kept with each transfer), or he
+  comes on a free. Without one it does not; Frimpong went from Liverpool to Arsenal and back inside
+  seven months. A club never sells a man whose line it would leave short in the first place
+  (*Every line covered*, below).
+- **Every line covered** (`Sim/LineCover.cs`, both markets) — a line is the keeper,
   the centre-backs, the full-backs, the holding and the central midfield, the wide men, the
   attacking midfield and the forwards. A man is a starter for his line when he is within six levels
   of his side's eleven, and the shape the club plays says how many starters each line needs: a
   4-3-3 two centre-backs, a 5-3-2 three. A club short in any line goes for that line first, on any
-  day it can trade, and only for a man good enough to start; if nobody is to be had it shops as it
-  otherwise would. A club never sells a man whose line it would leave short, nor lets one go at the
-  end of his contract — and never keeps fewer than two keepers. It came from City, who sold their
+  day it can trade, and only for a man good enough to start, looking as far down as a starter may be
+  (six below its eleven, not the usual three: the world's best keepers are 83–85, so a side whose
+  eleven is 85 could otherwise never find one); if nobody is to be had it shops as it otherwise
+  would. A club never sells a man whose line it would leave short — whether he stays at the end of
+  his contract is a matter of talks he has a say in (docs/contracts.md) — and never keeps fewer than two keepers fit for its first team (within twelve levels of
+  its eleven; the academy's boys do not count). Counting them was how Real Madrid, with four academy
+  keepers rated 53–70, sold Lunin in July, lost Courtois to retirement in June and played a 57 in
+  goal for the next two seasons. It came from City, who sold their
   keeper, let the next two go on frees, played two academy keepers rated 40, let in a hundred and one
   and went down; and Werder Bremen, who did the same and took no points at all.
 - **Who he signs** (`TryBuy` in `CareerGame.Market`, `Sign` in `CareerGame.WorldMarket`) —
