@@ -286,7 +286,10 @@ public class StagedLeagueTests
         var fromTop = game.Table(Id(db, "Top Flight"), regularOnly: true).TakeLast(2).Select(r => r.ClubId).ToHashSet();
         var group = game.Table(second, phase: Group1).Where(r => fromTop.Contains(r.ClubId)).ToList();
         Assert.Equal(2, group.Count);
-        Assert.All(group, r => Assert.True(r.GoalsAgainst < 5 * r.Played,
+        // a club with no team concedes ten a match to stand-ins; this world's weakest top-flight side,
+        // with its real squad, concedes three or four a match to the second division (10 to 26 in five
+        // over 75 seeded runs), so the line is drawn well clear of that
+        Assert.All(group, r => Assert.True(r.GoalsAgainst < 7 * r.Played,
             $"{r.Club} conceded {r.GoalsAgainst} in {r.Played}: it played with no team"));
         Assert.Contains(group, r => r.GoalsFor > 0);
     }

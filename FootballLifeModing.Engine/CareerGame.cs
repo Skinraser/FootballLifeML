@@ -612,6 +612,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                     // bought or sold, so a man who will not sign is on the market the same week
                     // (CareerGame.Renewals)
                     RenewalTalks(d);
+                    // and the players every other club has put up for sale are priced and come up
+                    // (CareerGame.Listing)
+                    ListingWeek(d);
                     Market(d);
                     // and the rest of the world does its week's business too (CareerGame.WorldMarket)
                     WorldMarket(d);

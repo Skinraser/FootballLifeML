@@ -55,6 +55,7 @@ public sealed partial class CareerGame
         var talked = new List<object>();
         var renewed = new List<(long Player, long Club, long Wage, long Old, int Years, string Status, string Ends, long? Clause)>();
         var refused = new List<(long Player, long Club, string Reason)>();
+        var forSale = new List<(long Player, long Club, int Level, int Age, int Potential, string Ends)>();
 
         foreach (var batch in due.GroupBy(x => x.Club).Chunk(RenewalClubBatch))
         {
@@ -115,7 +116,11 @@ public sealed partial class CareerGame
                             Contracts.ReleaseClause(value, rng)));
                         bill += offer - deal.Wage;
                     }
-                    else if (answer == RenewalAnswer.Refuses) refused.Add((p.Id, club.Key, reason));
+                    else if (answer == RenewalAnswer.Refuses)
+                    {
+                        refused.Add((p.Id, club.Key, reason));
+                        forSale.Add((p.Id, club.Key, p.Level, p.Age, Ceiling(p), deal.Ends));
+                    }
                 }
             }
         }
@@ -139,6 +144,10 @@ public sealed partial class CareerGame
             }
             tx.Commit();
         }
+
+        // a man who will not sign is put up for sale: his club would rather have a fee than nothing
+        // (CareerGame.Listing)
+        ListRefusers(forSale, d);
 
         // the famous ones who will not sign make the news
         var known = refused.Select(r => (r.Reason, r.Club, P: _conn.Rows<(string Name, long Level)>(

@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 55;
+    public const int SchemaVersion = 56;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -773,6 +773,14 @@ public sealed class WorldDb : IDisposable
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             SetMeta("schema_version", "55", tx);
+            tx.Commit();
+        }
+        if (version < 56)
+        {
+            // 56: the players every other club has put up for sale (docs/contracts.md, part 3)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "56", tx);
             tx.Commit();
         }
     }

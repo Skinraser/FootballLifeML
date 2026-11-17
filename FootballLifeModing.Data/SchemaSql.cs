@@ -708,6 +708,15 @@ static class SchemaSql
                                                        contract_ends TEXT NOT NULL, talked_on TEXT NOT NULL,
                                                        answer TEXT NOT NULL, reason TEXT NOT NULL, offer INTEGER NOT NULL)
             """;
+        // schema 56: the players every other club has put up for sale (docs/contracts.md, part 3):
+        // since when, why, whether he is still waiting to be loaned first, what he opened at, what is
+        // asked now, and how many window weeks he has gone unsold
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_world_listed (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                            since TEXT NOT NULL, reason TEXT NOT NULL, waiting INTEGER NOT NULL,
+                                                            opening INTEGER NOT NULL, asking INTEGER NOT NULL,
+                                                            weeks INTEGER NOT NULL DEFAULT 0)
+            """;
     }
 
     static string Column(FieldDef f)

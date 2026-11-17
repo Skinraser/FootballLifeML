@@ -139,8 +139,12 @@ public class TopLeaguesRunTests
             var parts = new Dictionary<long, List<(double Out, double Shape, double Position, double Tired, double Mood)>>();
             var residuals = new List<(double Residual, long Europe)>();
             var bestXi = typeof(CareerGame).GetMethod("BestXi", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+            var seenListed = new Dictionary<long, (long Club, long Opening, string Reason)>();
             void Sample()
             {
+                foreach (var l in db.Connection.Query<(long Player, long Club, long Opening, string Reason)>(
+                             "SELECT player_id, club_id, opening, reason FROM career_world_listed WHERE waiting = 0"))
+                    seenListed[l.Player] = (l.Club, l.Opening, l.Reason);
                 var today = DateOnly.Parse(game.Info().Date);
                 var clubs = db.Connection.Query<long>("SELECT id FROM club WHERE competition_id IN @ids", new { ids = leagues.Select(l => l.Id).ToArray() });
                 foreach (var id in clubs)
@@ -165,6 +169,10 @@ public class TopLeaguesRunTests
                 if (game.Info().SeasonOver) { game.NextSeason(); continue; }
                 var to = string.CompareOrdinal(next.ToString("yyyy-MM-dd"), until) < 0 ? next.ToString("yyyy-MM-dd") : until;
                 if (string.CompareOrdinal(game.Info().Date, to) < 0) game.SimulateTo(to);
+                if (SeasonCalendar.Window(DateOnly.Parse(game.Info().Date)) != null)
+                    foreach (var l in db.Connection.Query<(long Player, long Club, long Opening, string Reason)>(
+                                 "SELECT player_id, club_id, opening, reason FROM career_world_listed WHERE waiting = 0"))
+                        seenListed[l.Player] = (l.Club, l.Opening, l.Reason);
                 if (string.CompareOrdinal(game.Info().Date, next.ToString("yyyy-MM-dd")) >= 0 && next.Month is >= 8 or <= 5)
                 {
                     Sample();
@@ -286,6 +294,31 @@ public class TopLeaguesRunTests
             foreach (var g in paid.Where(m => m.To != null).GroupBy(m => m.To!).OrderByDescending(g => g.Sum(m => m.Fee)).Take(10))
                 report.Append($"    {g.Key,-28} {g.Count(),3} in  {g.Sum(m => m.Fee),15:N0}"
                             + $"   sold {paid.Where(m => m.From == g.Key).Sum(m => m.Fee),15:N0}\n");
+
+            // the lists: who was on them, who was sold off them and at what share of what was first asked,
+            // and who was let go unsold
+            var listedNow = db.Connection.Query<(string Reason, long Waiting, long Count)>(
+                "SELECT reason, waiting, count(*) FROM career_world_listed GROUP BY reason, waiting").ToList();
+            report.Append($"\nlisted at the end of the year: {string.Join(", ", listedNow.Select(l => $"{l.Count} {l.Reason}{(l.Waiting != 0 ? " (waiting for a loan)" : "")}"))}\n");
+            var movesOfYear = db.Connection.Query<(long Player, long? From, long? To, long Fee, long? Level, string Date)>(
+                "SELECT player_id, from_club_id, to_club_id, fee, level, date FROM transfer WHERE date >= @from AND date < @until",
+                new { from, until }).ToList();
+            var offList = movesOfYear.Where(m => m.To != null && seenListed.TryGetValue(m.Player, out var l) && l.Club == m.From).ToList();
+            if (offList.Count > 0)
+            {
+                var shares = offList.Select(m => seenListed[m.Player].Opening > 0 ? (double)m.Fee / seenListed[m.Player].Opening : 0).OrderBy(x => x).ToList();
+                report.Append($"sold off a list: {offList.Count} ({offList.Count(m => seenListed[m.Player].Reason == "refused")} who would not sign), "
+                            + $"fee against the opening price: median {shares[shares.Count / 2]:0.00}, lowest {shares[0]:0.00}\n");
+                var topIds = leagues.Select(l => l.Id).ToArray();
+                var bigOnes = offList.Where(m => (m.Level ?? 0) >= 78).OrderByDescending(m => m.Fee).Take(12).ToList();
+                foreach (var m in bigOnes)
+                    report.Append($"    {db.Connection.ExecuteScalar<string>("SELECT name FROM player WHERE id = @id", new { id = m.Player })} {m.Level} "
+                                + $"{db.Connection.ExecuteScalar<string>("SELECT name FROM club WHERE id = @id", new { id = m.From })} -> "
+                                + $"{db.Connection.ExecuteScalar<string>("SELECT name FROM club WHERE id = @id", new { id = m.To })} "
+                                + $"{m.Fee:N0} (opened {seenListed[m.Player].Opening:N0}, {seenListed[m.Player].Reason})\n");
+            }
+            var released = movesOfYear.Count(m => m.To == null && !m.Date.EndsWith("-06-30") && seenListed.ContainsKey(m.Player));
+            report.Append($"let go unsold, the club paying off his contract: {released}\n");
 
             // the year's contract talks, and who of any note left a top-league club on a free, and why
             var talks = db.Connection.Query<(string Answer, long Count)>(

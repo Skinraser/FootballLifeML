@@ -99,8 +99,12 @@ public sealed partial class CareerGame
     }
 
     /// <summary>A player who has left, or been sold, is nobody's to sell any more.</summary>
-    internal void Unlisted(long playerId, Microsoft.Data.Sqlite.SqliteTransaction? tx = null) =>
+    internal void Unlisted(long playerId, Microsoft.Data.Sqlite.SqliteTransaction? tx = null)
+    {
         _conn.Execute("DELETE FROM career_listed WHERE player_id = @playerId", new { playerId }, tx);
+        // and off any other club's list (CareerGame.Listing)
+        _conn.Execute("DELETE FROM career_world_listed WHERE player_id = @playerId", new { playerId }, tx);
+    }
 
     // ---- who comes for them ----
 

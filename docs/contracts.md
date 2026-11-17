@@ -1,6 +1,6 @@
 # Contracts, the transfer list, and leaving on a free
 
-Status: planned 2026-11-17. Parts 1 and 2 are built; the rest is not.
+Status: planned 2026-11-17. Parts 1–3 are built, part 4 for listed players only; 5 and 6 are not.
 
 ## Why
 
@@ -101,17 +101,46 @@ Not yet: your own players' answers do not use these reasons (they are negotiated
 before), the world's players are judged on their role's share of minutes rather than the minutes
 they actually played, and nobody at another club has a mood that carries over between talks.
 
-### 3. A transfer list for every club
-`CareerGame.Selling` is yours alone today. Every club lists its surplus players and the ones who
-have turned down a new deal, with an asking price (part 4). Both markets (`CareerGame.Market`,
-`CareerGame.WorldMarket`) look at listed players first and bid for them more often; a club takes a
-man off its list when it needs him again (an injury, a sale in his line).
+### 3. A transfer list for every club (built)
+`CareerGame.Listing.cs`; schema 56 keeps every other club's list in `career_world_listed` (yours
+stays `career_listed`, CareerGame.Selling). It runs on each Monday of a window, after the contract
+talks and before anybody else buys or sells (`ListingWeek`):
 
-### 4. What a player costs
-`Economy.Value` and `TransferRules` gain how long his contract has left: next to nothing until his
-last few windows, then falling towards what a club would pay to have him now rather than for free in
-the summer. A selling club's asking price for a listed man moves with its situation (money, wage
-bill, cover in his line, interest, time left) rather than by a fixed step.
+- **Who goes on it.** Once a window each club but yours goes through its plan (part 1): a man it
+  has no place for is listed; a man it needs again comes off. A surplus man of 21 or under is given
+  that window to be loaned out (the AI loans, `CareerGame.Loans`) and is listed only if nobody took
+  him. A man who turns down a new deal (part 2) is listed the moment he says so — his club would
+  rather have a fee than nothing — and stays listed until he is sold or his deal runs out.
+- **Who comes.** Each week a listed man has the chance a man on your own list has (45%) that a
+  club comes in: one whose eleven puts him in its band (further below it for a young man,
+  `SquadAges.Allowance`), with the fee in its transfer budget and his wage in its wage room, and
+  not one that sold him lately without a reason to want him back. It pays what is asked. And a club
+  out shopping in the ordinary way (`Sign`) looks at listed men first and buys one at his price,
+  without the seller's protections — a club does not guard a man it has put up for sale.
+- **Nobody came.** On the last Monday of a window a club decides whether to keep an unsold man or
+  pay off half of what his contract still owes and let him go (`Listing.Releases`): only a club
+  short of money or wage room, for a man whose wages count on its bill, who has had a window on the
+  list and whose deal does not end soon anyway. A club at ease keeps him and waits.
+
+Three seasons of the top five leagues: about 17,000–19,000 men on the world's lists at any time,
+nearly all lower-league surplus; 1,400–4,600 a season sold off a list, at a median 0.88–0.95 of
+what they opened at; 200–620 let go unsold. The men who would not sign now go for a fee — Gakpo
+from Liverpool to Real Madrid, Joe Gomez to Barcelona, Gallagher to Dortmund, Ødegaard from
+Arsenal to Betis for 65m — and men of 78 or better leaving a top-five club on a free (retirements
+apart) fell from about 33 a season before any of this to 19, 9 and 1.
+
+### 4. What a player costs (built for listed players)
+`Sim/Listing.cs`. A listed man **opens at what he is worth** — `Economy.Value` for his level, age
+and ceiling — times what his contract leaves a buyer (`Listing.ContractFactor`): all of it from
+eighteen months up, 0.92 from twelve, 0.78 from six, 0.6 in his last months. Then, each window week
+he goes unsold, the price comes down (`Listing.Asking`) — by 1.5% a week for a club at ease, faster
+the more the club is short of wage room or money (`Listing.Need`: its bill over its budget, or a
+balance below nothing) and the more of its bill his wages are — and no further than his deal makes
+worth holding out for: 0.6 of the opening price with a year or more left, 0.45 with six months,
+0.25 when he is about to walk, each lower still for a club in trouble.
+
+Not yet: the time left on a contract does not move the fee of an ordinary (unlisted) transfer or of
+a bid for one of yours.
 
 ### 5. The player's own say
 An ambitious player clearly better than his club's eleven, or one who is not playing, asks to leave;

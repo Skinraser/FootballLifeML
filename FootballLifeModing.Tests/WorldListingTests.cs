@@ -1,0 +1,156 @@
+using Dapper;
+using FootballLifeModing.Data;
+using FootballLifeModing.Domain.Schema;
+using FootballLifeModing.Engine;
+using FootballLifeModing.Engine.Sim;
+
+namespace FootballLifeModing.Tests;
+
+/// <summary>Every other club's transfer list (CareerGame.Listing, docs/contracts.md parts 3 and 4).</summary>
+public class WorldListingTests
+{
+    static (TempDir Tmp, WorldDb Db, CareerGame Game, List<long> Clubs) Career()
+    {
+        var (tmp, db, clubs) = CareerTests.League();
+        var game = new CareerGame(db);
+        game.Start("Test Manager", clubs[2], season: 2026, seed: 4);
+        return (tmp, db, game, clubs);
+    }
+
+    /// <summary>
+    /// Fills a club to two good men for every place of any shape, so that a man added below them is
+    /// one it has no place for: the test league's clubs hold barely more than an eleven and its cover.
+    /// </summary>
+    static void TwoDeep(WorldDb db, long club)
+    {
+        var level = db.Connection.ExecuteScalar<long>("SELECT max(level) FROM player WHERE club_id = @club", new { club });
+        int[] positions = [Positions.GK, Positions.CB, Positions.CB, Positions.LB, Positions.RB, Positions.DMF, Positions.CMF, Positions.CMF,
+                           Positions.LMF, Positions.RMF, Positions.AMF, Positions.LWF, Positions.RWF, Positions.SS, Positions.CF, Positions.CF];
+        foreach (var (position, i) in positions.Concat(positions).Select((p, i) => (p, i)))
+            Add(db, club, $"Depth {i}", 1998, (int)level, position, "2030-06-30");
+    }
+
+    /// <summary>A senior player at a club, far below its side: nobody it will ever need.</summary>
+    static long Spare(WorldDb db, long club, int born, int ability, string ends = "2029-06-30")
+    {
+        TwoDeepOnce(db, club);
+        return Add(db, club, $"Spare {born}-{ability}", born, ability, Positions.CB, ends);
+    }
+
+    static readonly HashSet<(WorldDb, long)> Filled = [];
+
+    static void TwoDeepOnce(WorldDb db, long club)
+    {
+        if (Filled.Add((db, club))) TwoDeep(db, club);
+    }
+
+    static long Add(WorldDb db, long club, string name, int born, int ability, int position, string ends)
+    {
+        var nation = db.Connection.ExecuteScalar<long>("SELECT nation_id FROM club WHERE id = @club", new { club });
+        var values = new Dictionary<string, object?>
+        {
+            ["name"] = name, ["birth_date"] = $"{born}-03-01", ["nation_id"] = nation, ["club_id"] = club,
+            ["registered_position"] = (long)position, ["height"] = 180L, ["weight"] = 75L,
+        };
+        foreach (var a in Schemas.Abilities) values[Schemas.ColumnOf(a)] = (long)ability;
+        using var tx = db.Connection.BeginTransaction();
+        var id = db.Insert(Schemas.Player, values, tx);
+        tx.Commit();
+        db.Connection.Execute("""
+            INSERT INTO contract (player_id, club_id, wage, starts, ends, status) VALUES (@id, @club, 5000, '2026-07-01', @ends, 'backup')
+            ON CONFLICT(player_id) DO UPDATE SET ends = excluded.ends
+            """, new { id, club, ends });
+        return id;
+    }
+
+    [Fact]
+    public void A_man_a_club_has_no_place_for_is_listed_and_a_boy_is_given_a_window_to_be_loaned()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var man = Spare(db, clubs[5], 1995, 60);
+        var boy = Spare(db, clubs[5], 2007, 60);
+        // a boy with nothing above him: his ceiling is what he is
+        db.Connection.Execute("""
+            INSERT INTO player_growth (player_id, potential, season_start_level) SELECT id, level, level FROM player WHERE id = @boy
+            ON CONFLICT(player_id) DO UPDATE SET potential = excluded.potential
+            """, new { boy });
+
+        game.ReviewListings(new DateOnly(2027, 1, 4));
+        var rows = db.Connection.Query<(long Player, long Waiting, string Reason)>("SELECT player_id, waiting, reason FROM career_world_listed")
+            .ToDictionary(x => x.Player);
+        Assert.Equal(0, rows[man].Waiting);
+        Assert.Equal(1, rows[boy].Waiting);
+        Assert.Equal("surplus", rows[man].Reason);
+
+        // a window later nobody has taken the boy on loan, and he is for sale too
+        game.ReviewListings(new DateOnly(2027, 6, 7));
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT waiting FROM career_world_listed WHERE player_id = @boy", new { boy }));
+        // and nobody the club needs is on its list
+        var plan = game.PlanOf(clubs[5], new DateOnly(2027, 6, 7));
+        var listed = db.Connection.Query<long>("SELECT player_id FROM career_world_listed WHERE club_id = @club", new { club = clubs[5] });
+        Assert.All(listed, p => Assert.False(SquadPlan.Needed(plan[p]), $"{p} is needed and listed"));
+    }
+
+    [Fact]
+    public void Your_own_players_are_never_on_another_clubs_list()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var yours = Spare(db, clubs[2], 1995, 60);
+        game.ReviewListings(new DateOnly(2027, 1, 4));
+        Assert.Equal(0, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_world_listed WHERE player_id = @yours", new { yours }));
+    }
+
+    [Fact]
+    public void A_man_who_will_not_sign_is_put_up_for_sale()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var player = db.Connection.ExecuteScalar<long>("SELECT id FROM player WHERE club_id = @club LIMIT 1", new { club = clubs[5] });
+        game.ListRefusers([(player, clubs[5], 70, 27, 70, "2027-06-30")], new DateOnly(2027, 1, 4));
+        Assert.Equal("refused", db.Connection.ExecuteScalar<string>("SELECT reason FROM career_world_listed WHERE player_id = @player", new { player }));
+    }
+
+    [Fact]
+    public void The_price_comes_down_week_by_week_without_a_buyer()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var man = Spare(db, clubs[5], 1995, 60);
+        game.ReviewListings(new DateOnly(2027, 1, 4));
+        // nobody in this league buys a man that far below them, so the weeks go by
+        var asked = new List<long>();
+        foreach (var day in new[] { 4, 11, 18, 25 })
+        {
+            game.ListingWeek(new DateOnly(2027, 1, day));
+            asked.Add(db.Connection.ExecuteScalar<long>("SELECT asking FROM career_world_listed WHERE player_id = @man", new { man }));
+        }
+        Assert.True(asked.Zip(asked.Skip(1)).All(x => x.Second <= x.First), string.Join(", ", asked));
+        Assert.True(asked[^1] < asked[0], string.Join(", ", asked));
+    }
+
+    [Fact]
+    public void A_club_in_trouble_lets_an_unsold_man_go_and_a_club_at_ease_keeps_him()
+    {
+        var (tmp, db, game, clubs) = Career();
+        using var _t = tmp;
+        using var _d = db;
+        var poor = Spare(db, clubs[5], 1995, 60);
+        var rich = Spare(db, clubs[6], 1995, 60);
+        // one club's wage bill is well over its budget; the other has room
+        db.Connection.Execute("UPDATE career_club SET wage_budget = 100000, wage_bill = 150000, balance = -5000000 WHERE club_id = @club", new { club = clubs[5] });
+        db.Connection.Execute("UPDATE career_club SET wage_budget = 300000, wage_bill = 100000, balance = 50000000 WHERE club_id = @club", new { club = clubs[6] });
+        db.Connection.Execute("UPDATE contract SET wage = 20000 WHERE player_id IN (@poor, @rich)", new { poor, rich });
+        game.ReviewListings(new DateOnly(2027, 1, 4));
+        // a window on the list, ending on its last Monday
+        foreach (var day in new[] { 4, 11, 18, 25 }) game.ListingWeek(new DateOnly(2027, 1, day));
+
+        Assert.Null(db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @poor", new { poor }));
+        Assert.Equal(clubs[6], db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @rich", new { rich }));
+    }
+}

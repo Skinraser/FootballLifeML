@@ -79,6 +79,12 @@ public sealed partial class CareerGame
     /// <summary>The men who moved in the open window, read once for the day (<see cref="SettlingSince"/>).</summary>
     HashSet<long> _settling = [];
 
+    /// <summary>How much ahead of everybody else a listed man stands when a club ranks what it could sign.</summary>
+    const double ListedFirst = 2.0;
+
+    /// <summary>The men other clubs have put up for sale, and what each asks, read once for the day.</summary>
+    Dictionary<long, long> _listedAsking = [];
+
     /// <summary>How long a club that sold a man needs a reason to buy him back.</summary>
     const int BuyBackYears = 2;
 
@@ -134,6 +140,9 @@ public sealed partial class CareerGame
             _abroad.Values.SelectMany(t => t.Squad.Where(p => p.Level >= KnownAbroad)).ToList(),
             _abroad.Values.SelectMany(t => t.Squad.Select(p => (p.Id, t.Club))).ToDictionary(x => x.Id, x => x.Club));
         ForgetSquads();
+        // the players other clubs have put up for sale, and what they ask (CareerGame.Listing)
+        _listedAsking = _conn.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed WHERE waiting = 0")
+            .ToDictionary(x => x.Player, x => x.Asking);
         _settling = _conn.Rows<long>("SELECT DISTINCT player_id FROM transfer WHERE date >= @since",
             new { since = SettlingSince(d) }).ToHashSet();
         // and what each club has sold lately, so it does not simply buy a man back
@@ -389,7 +398,9 @@ public sealed partial class CareerGame
         var below = forLine != null ? LineCover.StarterBelow : 3.0;
         var want = shelf.Within(positions, strength, below)
             .Where(p => !sold.Contains(p.Id) && at.GetValueOrDefault(p.Id) != club.Club)
-            .Where(p => at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || held.GetValueOrDefault(seller) > WorldSellFloor))
+            // a man his club has put up for sale it does not need: none of what follows protects him
+            .Where(p => _listedAsking.ContainsKey(p.Id)
+                        || at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || held.GetValueOrDefault(seller) > WorldSellFloor))
             .Where(p => !_settling.Contains(p.Id))
             // and not a man it sold lately, unless there is a reason to have him back
             .Where(p => !_soldLately.TryGetValue((club.Club, p.Id), out var soldAt)
@@ -397,7 +408,8 @@ public sealed partial class CareerGame
             // a club lets a man from its eleven go only to a club at least as strong as itself:
             // stars move up, not down, and a big club does not sell its centre-back to a side in
             // the bottom half because the fee covered his value
-            .Where(p => at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || !byClub.TryGetValue(seller, out var owner)
+            .Where(p => _listedAsking.ContainsKey(p.Id)
+                        || at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || !byClub.TryGetValue(seller, out var owner)
                         || !InEleven(owner, p.Id) || strength >= Eleven(owner)))
             // how far below its eleven it will look depends on how young the man is, and what it
             // weighs him at depends on whether it is short of men his age (Sim/SquadAges.cs)
@@ -412,10 +424,12 @@ public sealed partial class CareerGame
             // than its shape needs, or a keeper it has only two of. Werder Bremen once sold two
             // keepers in a summer, lost the third at the end of his contract and played a
             // centre-back in goal until January
-            .Where(p => at.GetValueOrDefault(p.Id) is var sellerClub && (sellerClub == 0
+            .Where(p => _listedAsking.ContainsKey(p.Id)
+                        || at.GetValueOrDefault(p.Id) is var sellerClub && (sellerClub == 0
                         || !byClub.TryGetValue(sellerClub, out var selling)
                         || Cover(selling).CanSpare(p.Position, p.Level)))
-            .OrderByDescending(p => Reach(p) + SquadAges.Lean(club.Squad, p.Age)
+            // a man openly for sale is the first a club looks at: he can be had
+            .OrderByDescending(p => (_listedAsking.ContainsKey(p.Id) ? ListedFirst : 0) + Reach(p) + SquadAges.Lean(club.Squad, p.Age)
                                              + style.Fit(p.Level, p.Age, p.Abilities)).Take(8).ToList();
         if (want.Count == 0)
         {
@@ -438,14 +452,23 @@ public sealed partial class CareerGame
         if (seller != 0)
         {
             fee = Economy.Round(value * (1 + rng.NextDouble() * 0.3));
-            // The selling club has a say, exactly as a club in your own league does: it asks more
-            // for one of its best and can simply refuse. Without this the world's clubs could not
-            // say no to anybody — a side's best player went to whoever could cover his value,
-            // which is not a transfer market, it is a shop (docs/roadmap.md, CareerGame.Market).
-            var (answer, asking) = TransferRules.Answer(fee, value, Key(byClub, seller, p.Id));
-            if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
-            else if (answer != OfferAnswer.Accepted) return;
-            if (fee > club.Transfer) return;
+            // a listed man is had for what his club asks: the price is its answer already
+            if (_listedAsking.TryGetValue(p.Id, out var asked))
+            {
+                if (asked > club.Transfer) return;
+                fee = asked;
+            }
+            else
+            {
+                // The selling club has a say, exactly as a club in your own league does: it asks more
+                // for one of its best and can simply refuse. Without this the world's clubs could not
+                // say no to anybody — a side's best player went to whoever could cover his value,
+                // which is not a transfer market, it is a shop (docs/roadmap.md, CareerGame.Market).
+                var (answer, asking) = TransferRules.Answer(fee, value, Key(byClub, seller, p.Id));
+                if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
+                else if (answer != OfferAnswer.Accepted) return;
+                if (fee > club.Transfer) return;
+            }
         }
         Move(p.Id, seller == 0 ? null : seller, club.Club, fee, wage, Contracts.Years(p.Age, rng), status,
              Contracts.ReleaseClause(value, rng), d);
