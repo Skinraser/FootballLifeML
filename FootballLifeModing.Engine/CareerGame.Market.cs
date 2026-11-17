@@ -161,7 +161,8 @@ public sealed partial class CareerGame
         // worth the Premier League's attention does not get a bid from a village side instead
         var shortlist = bids.OrderByDescending(x => x.Strength).Take(Suitors).ToList();
         var (buyer, _, player) = shortlist[rng.Next(shortlist.Count)];
-        var value = Economy.Value(player.Level, player.Age);
+        // what he is worth to them, for the time left on his deal (FeeValue)
+        var value = FeeValue(Economy.Value(player.Level, player.Age), ContractOf(player.Id)?.Ends, d);
         var bid = Economy.Round(value * (0.9 + rng.NextDouble() * 0.35));
         if (bid > Budgets(buyer).Transfer) return;
         _conn.Execute("""
@@ -259,8 +260,10 @@ public sealed partial class CareerGame
 
         // a club at the floor does not sell: it would be left unable to field a side
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id = @club", new { club = p.Club.Value }) <= MinSquad) return null;
-        var fee = Economy.Round(value * (1 + rng.NextDouble() * 0.3));
-        var (answer, asking) = TransferRules.Answer(fee, value, KeyPlayer(p.Club.Value, p.Id, d));
+        // the fee is on what he is worth for the time left on his deal (FeeValue); his wages above are not
+        var worth = FeeValue(value, ContractOf(p.Id)?.Ends, d);
+        var fee = Economy.Round(worth * (1 + rng.NextDouble() * 0.3));
+        var (answer, asking) = TransferRules.Answer(fee, worth, KeyPlayer(p.Club.Value, p.Id, d));
         if (answer == OfferAnswer.Countered && asking <= money.Transfer) fee = asking;
         else if (answer != OfferAnswer.Accepted) return null;
         if (fee > money.Transfer) return null;
@@ -313,7 +316,7 @@ public sealed partial class CareerGame
             WHERE o.status = 'pending' AND p.club_id = @club ORDER BY o.date DESC
             """, new { club = MyClub(c) })
             .Select(o => new OfferView(o.Id, o.Date, o.Player, o.Name, o.Buyer, o.BuyerName, o.Fee,
-                Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), o.Expires))
+                FeeValue(Economy.Value((int)o.Level, PlayerItem.AgeAt(o.BirthDate, c.Date)), ContractOf(o.Player)?.Ends, c.Date), o.Expires))
             .ToList();
     }
 

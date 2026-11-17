@@ -134,6 +134,16 @@ public sealed partial class CareerGame
             """, rows);
     }
 
+    /// <summary>
+    /// What a player is worth to a club buying him: what he is worth (Economy.Value), for the time
+    /// left on his deal (Listing.ContractFactor) — all of it from eighteen months up, less over his
+    /// last three windows, because his club is about to lose him for nothing. It sets every fee and
+    /// every asking price in the game, yours included; his wages are set on what he is worth, which a
+    /// contract running out does not change. A man with no contract costs no fee at all.
+    /// </summary>
+    internal static long FeeValue(long value, string? ends, DateOnly d) =>
+        ends is { Length: > 0 } ? Economy.Round(value * Listing.ContractFactor(MonthsLeft(ends, d))) : value;
+
     /// <summary>Whole months from a day to the end of a contract, none when there is none.</summary>
     static int MonthsLeft(string? ends, DateOnly d) =>
         ends is { Length: > 0 } && DateOnly.TryParse(ends, out var e) ? Math.Max(0, (e.Year - d.Year) * 12 + e.Month - d.Month) : 0;

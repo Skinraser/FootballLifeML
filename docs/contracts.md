@@ -1,6 +1,6 @@
 # Contracts, the transfer list, and leaving on a free
 
-Status: planned 2026-11-17. Parts 1–3 are built, part 4 for listed players only; 5 and 6 are not.
+Status: planned 2026-11-17. Parts 1–4 are built; 5 and 6 are not.
 
 ## Why
 
@@ -129,7 +129,7 @@ from Liverpool to Real Madrid, Joe Gomez to Barcelona, Gallagher to Dortmund, Ø
 Arsenal to Betis for 65m — and men of 78 or better leaving a top-five club on a free (retirements
 apart) fell from about 33 a season before any of this to 19, 9 and 1.
 
-### 4. What a player costs (built for listed players)
+### 4. What a player costs (built)
 `Sim/Listing.cs`. A listed man **opens at what he is worth** — `Economy.Value` for his level, age
 and ceiling — times what his contract leaves a buyer (`Listing.ContractFactor`): all of it from
 eighteen months up, 0.92 from twelve, 0.78 from six, 0.6 in his last months. Then, each window week
@@ -139,8 +139,13 @@ balance below nothing) and the more of its bill his wages are — and no further
 worth holding out for: 0.6 of the opening price with a year or more left, 0.45 with six months,
 0.25 when he is about to walk, each lower still for a club in trouble.
 
-Not yet: the time left on a contract does not move the fee of an ordinary (unlisted) transfer or of
-a bid for one of yours.
+The same contract factor sets **every fee in the game** (`CareerGame.FeeValue`): what a club asks
+and pays in the world's market and your league's, a bid for one of your players and what you can
+haggle it up to, what a club asks you for one of its men, and the price your own list suggests. A
+man with eighteen months or more left costs what he is worth; over his last three windows he costs
+less, and everybody knows his club is about to lose him for nothing. His **wages are not** moved by
+it — what a man is paid follows what he is worth, not how long he has left — nor are his release
+clause or a squad's value.
 
 ### 5. The player's own say
 An ambitious player clearly better than his club's eleven, or one who is not playing, asks to leave;

@@ -451,7 +451,9 @@ public sealed partial class CareerGame
         var seller = at.GetValueOrDefault(p.Id);
         if (seller != 0)
         {
-            fee = Economy.Round(value * (1 + rng.NextDouble() * 0.3));
+            // the fee is on what he is worth for the time left on his deal (FeeValue); his wage above is not
+            var worth = FeeValue(value, ContractOf(p.Id)?.Ends, d);
+            fee = Economy.Round(worth * (1 + rng.NextDouble() * 0.3));
             // a listed man is had for what his club asks: the price is its answer already
             if (_listedAsking.TryGetValue(p.Id, out var asked))
             {
@@ -464,7 +466,7 @@ public sealed partial class CareerGame
                 // for one of its best and can simply refuse. Without this the world's clubs could not
                 // say no to anybody — a side's best player went to whoever could cover his value,
                 // which is not a transfer market, it is a shop (docs/roadmap.md, CareerGame.Market).
-                var (answer, asking) = TransferRules.Answer(fee, value, Key(byClub, seller, p.Id));
+                var (answer, asking) = TransferRules.Answer(fee, worth, Key(byClub, seller, p.Id));
                 if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
                 else if (answer != OfferAnswer.Accepted) return;
                 if (fee > club.Transfer) return;

@@ -191,7 +191,7 @@ public sealed partial class CareerGame
         var contract = k == null ? null : new ContractView(k.Wage, k.Starts, k.Ends, k.ReleaseClause, k.Status);
 
         long? asking = null;
-        if (clubId is { } other && other != mine) asking = TransferRules.Answer(0, value, KeyPlayer(other, id, c.Date)).Asking;
+        if (clubId is { } other && other != mine) asking = TransferRules.Answer(0, FeeValue(value, k?.Ends, c.Date), KeyPlayer(other, id, c.Date)).Asking;
         else if (clubId == null) asking = 0;
         TermsView? terms = null;
         if (growth.Retired == 0)
@@ -326,7 +326,8 @@ public sealed partial class CareerGame
                 return new OfferResult("broken", cold.Asking, off, terms);
             }
             var (keen, why) = SellKeenness(seller, playerId, p.Level, p.Age, c.Date);
-            var want = TransferRules.Answer(0, p.Value, KeyPlayer(seller, playerId, c.Date)).Asking;
+            // what his club asks, for the time left on his deal (FeeValue)
+            var want = TransferRules.Answer(0, FeeValue(p.Value, p.Contract?.Ends, c.Date), KeyPlayer(seller, playerId, c.Date)).Asking;
             var t = BeginTalk(TalkKinds.Transfer, playerId, seller, null, want, keen, SellGiveaway, playerId, why,
                 c.Date, rival: RivalFor(playerId, p.Level, want, seller, c.Date));
             var (answer, wants) = Push(t, fee, c.Date);

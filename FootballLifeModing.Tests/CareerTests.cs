@@ -312,6 +312,9 @@ public class CareerTests
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[1], season: 2026, seed: 7);
             var player = game.SquadList().First(p => p.Status == SquadStatus.Rotation);
+            // a long deal, so his price is what he is worth: the time left on a contract (FeeValue) is
+            // FeeValueTests' business, not this one's
+            db.Connection.Execute("UPDATE contract SET ends = '2030-06-30' WHERE player_id = @id", new { id = player.Id });
             // the buyer has money to burn, so what it will pay is what it makes of the player
             db.Connection.Execute("UPDATE career_club SET transfer_budget = 1000000000 WHERE club_id = @buyer", new { buyer = clubs[5] });
             var value = game.Player(player.Id).Value;

@@ -24,6 +24,9 @@ public class SellingTests
             Assert.Empty(game.Selling().Listed);
 
             var man = game.SquadList(clubs[3]).OrderByDescending(p => p.Level).Skip(6).First();
+            // a long deal, so his price is what he is worth: the time left on a contract (FeeValue) is
+            // FeeValueTests' business, not this one's
+            db.Connection.Execute("UPDATE contract SET ends = '2030-06-30' WHERE player_id = @id", new { id = man.Id });
             game.ListForTransfer(man.Id);
 
             var listed = Assert.Single(game.Selling().Listed);
@@ -104,6 +107,9 @@ public class SellingTests
             """, new { mine });
         Assert.NotEmpty(wanted);
         var man = game.SquadList(mine).First(p => p.Id == wanted[0]);
+        // a long deal, so his price is what he is worth: the time left on a contract (FeeValue) is
+        // FeeValueTests' business, not this one's
+        db.Connection.Execute("UPDATE contract SET ends = '2030-06-30' WHERE player_id = @id", new { id = man.Id });
         // priced at what a club would pay, so the only question is whether anybody comes
         var price = Economy.Round(man.Value * 1.1);
         game.ListForTransfer(man.Id, price);

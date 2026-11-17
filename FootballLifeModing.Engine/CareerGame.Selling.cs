@@ -64,7 +64,7 @@ public sealed partial class CareerGame
     /// (<see cref="TransferRules.Answer"/>), so the number is not one you have to guess at.
     /// </summary>
     internal long SuggestedAsking(long club, long playerId, int level, int age, DateOnly at) =>
-        TransferRules.Answer(0, Economy.Value(level, age), KeyPlayer(club, playerId, at)).Asking;
+        TransferRules.Answer(0, FeeValue(Economy.Value(level, age), ContractOf(playerId)?.Ends, at), KeyPlayer(club, playerId, at)).Asking;
 
     /// <summary>Puts a player up for sale at a price. Naming no price takes the one a club would ask.</summary>
     public string ListForTransfer(long playerId, long? asking = null)
@@ -82,7 +82,7 @@ public sealed partial class CareerGame
             INSERT INTO career_listed (player_id, asking, listed) VALUES (@playerId, @want, @day)
             ON CONFLICT(player_id) DO UPDATE SET asking = excluded.asking
             """, new { playerId, want, day = Iso(c.Date) });
-        var worth = Economy.Value(p.Level, p.Age);
+        var worth = FeeValue(Economy.Value(p.Level, p.Age), p.Contract?.Ends, c.Date);
         return want > worth * Fanciful
             ? $"{p.Name} is listed at €{Money(want)}. Nobody will come near that for a player worth €{Money(worth)}."
             : $"{p.Name} is listed at €{Money(want)}. Clubs that want a player of his kind will come to you.";
@@ -133,7 +133,7 @@ public sealed partial class CareerGame
 
         var want = squad[rng.Next(squad.Count)];
         var asking = listed[want.Id];
-        var value = Economy.Value(want.Level, want.Age);
+        var value = FeeValue(Economy.Value(want.Level, want.Age), ContractOf(want.Id)?.Ends, d);
         // what the club that comes will put on the table: your price when it is a price anybody
         // would pay, and otherwise a try-on you are free to refuse
         long bid;
