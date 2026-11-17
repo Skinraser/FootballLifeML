@@ -20,9 +20,6 @@ interface Line {
   /** A rule where the zone changes, for a table read group by group. */
   edge: boolean;
   form: string[];
-  /** How far it is from the nearest line: "6", "clear of 3rd". */
-  gap: string;
-  gapText: string;
   yours: boolean;
 }
 
@@ -32,7 +29,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
  * A cup's table, read for what it is actually for: who is going through. The eight groups of a
  * group stage are one table banded by where each place leads — through, into a play-off, down
  * into another competition, out — rather than eight little tables you have to compare yourself,
- * and every row says what its place is worth and how far it is from losing it. "By group" puts
+ * and every row says what its place is worth. "By group" puts
  * the groups back for anyone who wants to read them one at a time; the bands become group
  * headings and the colours stay on the rows.
  *
@@ -94,8 +91,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
                   @for (r of l.form; track $index) { <i [class]="r" [title]="word(r)">{{ r }}</i> }
                 </span></td>
                 <td class="ahead">
-                  <span class="chip" [title]="l.zone.leads"><b>{{ l.zone.icon }}</b>{{ chip(l.zone) }}</span>
-                  @if (l.gapText) { <span class="line">@if (l.gap) { <b>{{ l.gap }}</b> }{{ l.gapText }}</span> }
+                  <span class="chip" [title]="l.zone.leads"><b>{{ l.zone.icon }}</b><span class="what">{{ chip(l.zone) }}</span></span>
                 </td>
               </tr>
             }
@@ -149,7 +145,7 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
     td.club { text-align: left; min-width: 160px; max-width: 220px; }
     .club-in { display: flex; align-items: center; gap: 10px; }
     .club-in fl-crest { --crest-size: 22px; flex: none; }
-    td.club .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    td.club .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
     td.soft { color: var(--muted); }
     td.plus { color: var(--win, #2bb673); } td.minus { color: var(--loss, #ff5c6c); }
     td.pts, th.pts { font: 700 16px var(--heading); width: 48px; }
@@ -164,6 +160,9 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
       font: 600 12px var(--body-font); color: var(--zone); background: color-mix(in srgb, var(--zone) 15%, transparent);
       border: 1px solid color-mix(in srgb, var(--zone) 40%, transparent); }
     .chip b { font-size: 11px; }
+    /* a long round's name is cut here rather than allowed to push the table past its panel: the
+       band over the row has already said it in full, and the chip keeps it as its title */
+    .chip .what { overflow: hidden; text-overflow: ellipsis; max-width: 108px; }
 
     /* the band that opens a zone, in the slot a league's group heading uses */
     tr.band td { height: 32px; text-align: left; background: var(--panel-2);
@@ -175,9 +174,6 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
 
     /* the group a club is in, where a league shows only a position */
     td.pos .grp { font: 700 10px var(--body-font); letter-spacing: .05em; color: var(--faint); display: block; margin-top: -2px; }
-    /* how far it is from the line, in the column a league uses for next season */
-    td.ahead .line { color: var(--muted); font-size: 12.5px; }
-    td.ahead .line b { color: var(--text); font-weight: 700; margin-right: 4px; }
 
     .key { display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 12px 2px 2px; }
     .key .item { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 10px;
@@ -187,9 +183,9 @@ interface Band { key: string; title: string; of: string; colour: string | null; 
     .key b { font: 700 13px var(--heading); color: var(--zone); }
 
     /* the panel it sits in, not the window: the goals for and against go first, then the form,
-       so that what a place leads to and how far it is from the next line are never the parts cut */
-    @container (max-width: 1040px) { th.wide, td.wide { display: none; } }
-    @container (max-width: 940px) { th.recent, td.recent { display: none; } }
+       so that what a place leads to is never the part cut */
+    @container (max-width: 760px) { th.wide, td.wide { display: none; } }
+    @container (max-width: 640px) { th.recent, td.recent { display: none; } }
   `,
 })
 export class CupTable {
@@ -272,22 +268,13 @@ export class CupTable {
   /** The table read in bands: by what each place leads to, or group by group. */
   protected readonly bands = computed<Band[]>(() => {
     const mine = new Set(this.mine());
-    const at = new Map(this.stage().table.map(r => [`${r.group}#${r.position}`, r]));
     const line = (row: ContStanding): Line => {
       const zone = this.zoneAt(row.position);
-      // the nearer of the two lines his place sits between: whether he is holding a place or
-      // chasing one is the whole of what a cup table has to say about him
-      const above = zone.from - 1, below = zone.to + 1;
-      const up = above >= 1 && (row.position - zone.from <= zone.to - row.position || below > this.size());
-      const other = up ? at.get(`${row.group}#${above}`) : below <= this.size() ? at.get(`${row.group}#${below}`) : undefined;
-      const by = other ? Math.abs(other.points - row.points) : 0;
       return {
         row, zone,
         grp: this.grouped() ? letter(row.group) : '',
         edge: false,
         form: this.form().get(row.clubId) ?? [],
-        gap: other && by > 0 ? `${by}` : '',
-        gapText: !other ? '' : by === 0 ? `level with ${nth(up ? above : below)}` : up ? `behind ${nth(above)}` : `clear of ${nth(below)}`,
         yours: mine.has(row.clubId),
       };
     };
@@ -335,11 +322,13 @@ export class CupTable {
   })));
 
   /**
-   * What the chip says: the competition a place leads to, not the round of it. The band over the
-   * row has already said the round, and a chip that reads "Sudamericana · Knockout round
-   * play-offs" on every row of a zone is a column of text where a label would do.
+   * What the chip says. The band over the row has already named the zone in full, so the chip is
+   * a label rather than a second copy of it: a play-off is a play-off, a drop is named by the
+   * competition it drops into, and going through is named by the round it reaches.
    */
   protected chip(z: Zone) {
+    if (z.kind === 'playoff') return 'Play-off';
+    if (z.kind === 'out') return 'Out';
     const at = z.leads.indexOf(' · ');
     return at > 0 ? z.leads.slice(0, at) : z.leads;
   }

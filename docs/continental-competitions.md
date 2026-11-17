@@ -369,15 +369,14 @@ itself, because a place that goes nowhere is a club going home.
 `fl-cup-table` (`career/app/shared/cup-table.ts`) draws it with the league table's own columns,
 centring, position pill, form squares and chips (`shared/standings.ts`), because a cup table that
 reads differently from a league table for no reason is a second thing to learn. What it adds is
-the band that opens each zone (with how many places it is worth: "16 places · 1st and 2nd of each
-group"), the group letter under the pill, and, beside the chip, **how far the club is from the
-nearer of the two lines its place sits between** — "2 clear of 9th", "1 behind 8th". That is the
-whole of what a cup table has to say about a club: whether it is holding a place or chasing one.
+the band that opens each zone — with how many places it is worth: "16 places · 1st and 2nd of
+each group" — and the group letter under the pill. The chip in the last column is a label rather
+than a second copy of the band: a play-off is "Play-off", a drop is named by the competition it
+drops into, and going through is named by the round it reaches.
 
 **By group** puts the groups back for anyone who wants to read them one at a time; the bands
 become group headings and the zone colours stay on the rows. It is offered only where there is
 more than one group — a league phase of thirty-six is already one table.
 
 The columns give way to the panel they are in rather than to the window (a container query): the
-goals for and against go first, then the form, so what a place leads to and how far it is from the
-next line are never the parts cut.
+goals for and against go first, then the form, so what a place leads to is never the part cut.
