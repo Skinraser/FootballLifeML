@@ -159,6 +159,12 @@ public sealed partial class CareerGame
     /// <see cref="Board.Expectation"/>'s, so a vacancy and an objective read the same club the
     /// same way; what is added here is the number, and the league's own relegation places, so a
     /// club told to stay up is told what staying up actually means in its division.
+    /// <para>
+    /// One thing is read on top of it: the day. A manager who takes the job part-way through a
+    /// season is asked for what the club's own position and the matches left can still deliver,
+    /// not for the season the board opened with (CareerGame.MidSeason). Nothing is re-based on 1
+    /// July, when nothing has been played.
+    /// </para>
     /// </summary>
     void SetLeagueObjective(Row c, DateOnly on, int season)
     {
@@ -167,9 +173,21 @@ public sealed partial class CareerGame
         var clubs = squads.Count;
         var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, clubs);
         var (name, target, text, why) = LeagueTarget(c.CompetitionId, rank, clubs);
+        long place = target;
+        string? reason = null;
+        if (ArrivingMidSeason(c, on, rank, clubs, name, target, DropFrom(c.CompetitionId)) is { } here)
+            (place, text, why, reason) = here;
         Objective(c, on, season, ObjectiveKinds.League, c.CompetitionId.ToString(CultureInfo.InvariantCulture),
-                  name, target, text, why);
+                  name, place, text, why, reason);
     }
+
+    /// <summary>
+    /// The first place that goes down in a league, from its own file; 0 where the file names none
+    /// and the band's own last safe place has to do.
+    /// </summary>
+    int DropFrom(long competitionId) =>
+        WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.League
+            .Relegation.SelectMany(m => m.Places).DefaultIfEmpty(0).Min() ?? 0;
 
     /// <summary>
     /// The place the board will ask for in a league, and how it words it, for a squad of this
@@ -179,11 +197,10 @@ public sealed partial class CareerGame
     internal (string League, int Target, string Text, string Why) LeagueTarget(long competitionId, int rank, int clubs)
     {
         var (target, _) = Board.Expectation(rank, clubs);
-        var structure = WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.League;
         var name = _conn.ExecuteScalar<string>("SELECT name FROM competition WHERE id = @id", new { id = competitionId })
                    ?? "your league";
         // the last safe place, where the file says how many go down; otherwise the band's own
-        var drop = structure?.Relegation.SelectMany(m => m.Places).DefaultIfEmpty(0).Min() ?? 0;
+        var drop = DropFrom(competitionId);
         if (drop > 1 && target >= drop) target = drop - 1;
         var (text, why) = LeagueWords(target, rank, clubs, name, drop);
         return (name, target, text, why);

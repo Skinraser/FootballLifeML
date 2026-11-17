@@ -1,6 +1,7 @@
 # What the board asks of you
 
-Status: 2026-11-08. Code: `FootballLifeModing.Engine/CareerGame.Objectives.cs`. Schema 27.
+Status: 2026-11-17. Code: `FootballLifeModing.Engine/CareerGame.Objectives.cs`,
+`CareerGame.MidSeason.cs`. Schema 27.
 Companion to [manager-market.md](manager-market.md), which covers the board's confidence and the
 job market the objectives feed.
 
@@ -43,6 +44,7 @@ written up — what became of it (`outcome`, `result`, `result_text`).
 | **The league, the domestic cups, and the books** | when the season is laid out, on 1 July. `BeginSeason` writes them and the board's opening message lists them in full. |
 | **A European campaign** | the day the draw puts you in one, which is not 1 July: a continental edition settles its field when its first stage comes round. `EnsureObjectives` notices the new `career_cont_entry` row and the board writes to you about it that day. |
 | **A super cup** | the day it is staged, which is before the league has started. Its two clubs are last season's champions and last season's cup winners, so they are only knowable once that season has been written up (`CareerGame.SuperCups`). |
+| **A club you take over** | the day you walk in. `TakeTheClub` asks straight away rather than leaving it to whenever a screen is next opened, because what is asked is read off the table as it stands that day (below). |
 
 `EnsureObjectives` is the single way in. It is idempotent and leaves at once when nothing is
 missing, so the day loop calls it every day; that is also what gives a career begun before schema
@@ -89,6 +91,52 @@ The thresholds are written as shares of a season's income rather than as sums of
 move with the club and with the economy. When this ask was first built it could not be failed —
 a Premier League season left a club a quarter of a billion up — which turned out to be the
 economy's fault rather than the ask's, and was [fixed on 2026-11-09](economy.md).
+
+## Walking into a season somebody else began
+
+`CareerGame.MidSeason.cs`. A board that appoints a manager in January does not hand him the
+ambitions it had in August. The season it opened with — a European place, a title — was written
+for a club that was somewhere else at the time, and the fixtures that were going to deliver it
+have been played. So **the league ask is re-based on the day you take the job**: it starts from
+the place the club is actually in, moves towards what the squad deserves, and moves only as far as
+the run-in can carry it.
+
+- **Where you are** is the starting point: the table as the matches played up to that day left it
+  (`StandingOn` — read straight off the fixtures, no carry and no groups, because its only use is
+  to be compared with itself).
+- **What the squad deserves** is still `Board.Expectation`, so a strong side that has
+  underperformed is asked for more than a weak one that has not.
+- **How far it can move** is the run-in: a place is worth about two matches (`MatchesAPlace`),
+  which is the generous end of what a long unbeaten run does to a tight table. Arrive in September
+  and that reach covers the whole table, so the ask is the squad's own and nothing is re-based in
+  practice; arrive in April and it is two or three places either way.
+- **Nothing beyond the arithmetic.** A club further ahead than every point still on the table can
+  bring back (3 × the matches left) cannot be caught by winning the lot, so its place is not named.
+  The clubs above play on too, which makes this a ceiling rather than a promise — but a ceiling is
+  what was missing.
+
+It moves **both ways**: a side flattering itself in 3rd with the tenth-best squad and four matches
+left is asked for 5th, not asked to hold a place it has no business in.
+
+> **Climb to 5th or better.** You took the job with the club 8th of 8 in the Test League and 6
+> matches left, and the board reads your squad as the 1st strongest of them. That is as far up the
+> table as the matches left can carry a side of this strength, and it is what you will be judged
+> on.
+
+The row also keeps a `reason` — *Asked on the day you took the job, with the club 8th of 8 and 6
+matches left* — so a season you read back says why the ask was the one it was.
+
+The ask the board writes on **1 July is untouched**: a season nobody has played has no table to
+re-base from, so the squad's own deserts are the whole of it. The test is the spell, not the date
+— if the club had played no league match on the day your spell at it began, you were given it
+whole and nothing here runs, which is also what leaves a career begun before schema 27 the ask it
+would always have had.
+
+The same baseline decides the sacking. `SackCheck` asks `AboveWhereYouFoundThem` before it rolls:
+a manager whose club stands higher than it did the day his spell began has done the job he was
+given, however low the board's patience has fallen, and is not sacked for a run he inherited. A
+manager who was there from the first match day inherited nothing, so there is no baseline and the
+question answers itself with a no ([manager-market.md](manager-market.md)).
 
 ## The one thing that may change an objective
 

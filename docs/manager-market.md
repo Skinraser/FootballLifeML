@@ -61,7 +61,9 @@ whether you resigned, were sacked, or walked out for somebody else.
 
 Taking a job moves you the same day: the career's club and league change, the board's confidence
 starts again at its opening value, the lineup is picked afresh from your new squad, every other
-conversation ends, and the club you left goes on the market. The new club's league gets the
+conversation ends, the new board says what it wants of you — read off the table as it stands that
+day, not off the season it opened ([objectives.md](objectives.md)) — and the club you left goes on
+the market. The new club's league gets the
 contracts and the budgets that until then only your own league had.
 
 ## Leaving with nowhere to go
@@ -98,6 +100,15 @@ While you are between jobs:
 The board sacks you when its confidence has fallen below the warning mark, your season has had at
 least eight matches to say something, and the dice fall against you — the lower the confidence, the
 likelier each Monday is.
+
+**Unless you have lifted them.** A manager who took the club over part-way through a season is
+judged against the season he walked into, not against the number the board named in August for a
+club that was somewhere else at the time. If it stands higher in the table than it did on the day
+his spell began (`AboveWhereYouFoundThem`), the run the board has been grumbling about has still
+carried the club forward, and nobody is sacked for that. A manager who was there from the first
+match day inherited nothing, so nothing here protects him. What the board asks of a mid-season
+appointment in the first place is re-based the same way, on the same day
+([objectives.md](objectives.md)).
 
 Being sacked costs you six reputation the day it happens, walking out of a job whose board had
 already lost patience costs three, and a season with no club of yours in it at all costs three

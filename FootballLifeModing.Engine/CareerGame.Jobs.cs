@@ -394,6 +394,10 @@ public sealed partial class CareerGame
         ForgetSponsorReview();
         // the club you walked out on now has a job open of its own
         if (from != null) OpenVacancyAt(c.ClubId, day, $"{from} are looking for a manager");
+        // what the board expects of you here, asked on the day you walk in rather than whenever a
+        // screen is next opened: a season taken over in January is read from the table as it
+        // stands today (CareerGame.MidSeason)
+        if (Current is { } now) EnsureObjectives(now, day);
         AutoPick();
         Send(day, "board", $"Welcome to {to}", $"The board welcomes {c.ManagerName} as the new manager of {to}.");
         return from == null ? $"You are the manager of {to}." : $"You have left {from} for {to}.";
@@ -527,6 +531,12 @@ public sealed partial class CareerGame
               AND (home_club_id = @club OR away_club_id = @club)
             """, new { s = c.Season, club = c.ClubId });
         if (played < 8) return false;
+        // A man who took the club over part-way through a season is judged against the season he
+        // walked into. If the club stands higher than it did on the day he arrived, the run that
+        // has the board grumbling has still carried it forward, and nobody is sacked for that —
+        // whatever number the board named back in August, when the club was somewhere else
+        // (CareerGame.MidSeason, docs/objectives.md).
+        if (AboveWhereYouFoundThem(c)) return false;
         var rng = Seeded.Rng(c.Seed, 34, day.DayNumber);
         if (rng.NextDouble() > (Board.WarningBelow - c.BoardConfidence + crowd) / 100.0) return false;
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
