@@ -74,7 +74,7 @@
      "db_id": 7989
     },
     {
-     "club": "Rayon Sports FC",
+     "club": "Rayon Sports",
      "db_id": 8675
     },
     {
@@ -82,7 +82,7 @@
      "db_id": null
     },
     {
-     "club": "Etoile de l'Est FC",
+     "club": "Étoile de l'Est",
      "db_id": null
     }
    ],
@@ -381,7 +381,7 @@
      ]
     },
     {
-     "name": "Etoile de l'Est FC",
+     "name": "Étoile de l'Est",
      "short_name": "Etoile de l'Est",
      "sources": [
       "https://globalsportsarchive.com/en/soccer/team/etoile-de-lest-fc/52087/squad"

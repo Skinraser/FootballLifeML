@@ -1,0 +1,216 @@
+{
+ "id": "caribbean-cup",
+ "name": "Concacaf Caribbean Cup",
+ "short": "Caribbean Cup",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "JAM",
+     "TRI"
+    ],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "car-gs",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "DOM"
+    ],
+    "places": [
+     {
+      "slot": "LC",
+      "stage": "car-gs",
+      "count": 1
+     },
+     {
+      "slot": "CH",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HAI",
+     "SUR"
+    ],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "car-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "The other two places go to the CFU Club Shield's finalists; DOM's LC is the Copa de la Liga winner, HAI's CH its Champion des Champions"
+  ]
+ },
+ "stages": [
+  {
+   "id": "car-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 10,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 2,
+   "meetings": 1,
+   "pots": 5,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "goals_for",
+    "h2h_points",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "car-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-04",
+    "2026-09-17"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "car-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "car-final",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "car-third",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-10-13",
+    "2026-10-20"
+   ],
+   "notes": [
+    "1A–2B and 1B–2A; group winners at home second"
+   ],
+   "verify": [
+    "no extra time in the semi-finals (Wikipedia only)"
+   ]
+  },
+  {
+   "id": "car-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-12-01"
+   ],
+   "notes": [],
+   "verify": [
+    "two legs"
+   ]
+  },
+  {
+   "id": "car-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r16",
+     "next": true
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-12-05"
+   ],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

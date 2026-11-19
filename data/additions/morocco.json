@@ -26,7 +26,7 @@
       ],
       "line_up": [
         {
-          "club": "AS Forces Armées Royales",
+          "club": "AS FAR",
           "db_id": 7759
         },
         {
@@ -34,15 +34,15 @@
           "db_id": 8087
         },
         {
-          "club": "Club Omnisport de Meknès",
+          "club": "CODM Meknès",
           "db_id": 8773
         },
         {
-          "club": "Difaa Hassani Jadidi",
+          "club": "Difaâ Hassani El Jadidi",
           "db_id": 7757
         },
         {
-          "club": "Fath Union Sport Rabat",
+          "club": "FUS Rabat",
           "db_id": 8767
         },
         {
@@ -50,7 +50,7 @@
           "db_id": 8769
         },
         {
-          "club": "Ittihad Riadi de Tanger",
+          "club": "Ittihad Tanger",
           "db_id": 8780
         },
         {
@@ -58,7 +58,7 @@
           "db_id": 7997
         },
         {
-          "club": "MA Tétouan",
+          "club": "Moghreb Tétouan",
           "db_id": 8778
         },
         {
@@ -70,7 +70,7 @@
           "db_id": 7780
         },
         {
-          "club": "Raja Club Athletic",
+          "club": "Raja Casablanca",
           "db_id": 7793
         },
         {
@@ -82,11 +82,11 @@
           "db_id": 8953
         },
         {
-          "club": "Widad Sportive Témara",
+          "club": "Widad Témara",
           "db_id": 8093
         },
         {
-          "club": "Wydad Athletic Club",
+          "club": "Wydad Casablanca",
           "db_id": 7753
         }
       ],
@@ -121,15 +121,15 @@
           "db_id": 8091
         },
         {
-          "club": "Kénitra Athletic Club",
+          "club": "KAC Kénitra",
           "db_id": 8919
         },
         {
-          "club": "Mouloudia Club d'Oujda",
+          "club": "MC Oujda",
           "db_id": 8933
         },
         {
-          "club": "Olympique Club de Safi",
+          "club": "OC Safi",
           "db_id": 8952
         },
         {
@@ -137,7 +137,7 @@
           "db_id": 8092
         },
         {
-          "club": "SC Chabab Mohammedia",
+          "club": "Chabab Mohammédia",
           "db_id": 8774
         },
         {
@@ -149,7 +149,7 @@
           "db_id": 7865
         },
         {
-          "club": "Union Sportive de Bejaad",
+          "club": "US Bejaad",
           "db_id": 8565
         },
         {
@@ -157,29 +157,29 @@
           "db_id": 7833
         },
         {
-          "club": "Yacoub Mansour",
+          "club": "Union Yacoub El Mansour",
           "db_id": 8462
         },
         {
-          "club": "Ittihad Zemmouri de Khémisset",
+          "club": "Ittihad Khémisset",
           "db_id": null,
           "from": "National Amateur (not in the database)"
         },
         {
-          "club": "Olympique Club de Khouribga",
+          "club": "OC Khouribga",
           "db_id": null,
           "from": "National Amateur (not in the database)"
         }
       ],
       "leaving": [
         {
-          "club": "RAC Casablanca",
+          "club": "Racing Casablanca",
           "db_id": 8775,
           "to_league": null,
           "why": "relegated to the National Amateur after 2025-26 (not in the database)"
         },
         {
-          "club": "Raja Club de Béni Mellal",
+          "club": "Raja Béni Mellal",
           "db_id": 8776,
           "to_league": null,
           "why": "relegated to the National Amateur after 2025-26 (not in the database)"
@@ -187,7 +187,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Ittihad Zemmouri de Khémisset",
+          "name": "Ittihad Khémisset",
           "short_name": "IZ Khémisset",
           "sources": [
             "https://soccer365.ru/clubs/8876/",
@@ -385,7 +385,7 @@
           ]
         },
         {
-          "name": "Olympique Club de Khouribga",
+          "name": "OC Khouribga",
           "short_name": "OC Khouribga",
           "sources": [
             "https://soccer365.ru/clubs/7796/",
@@ -713,7 +713,7 @@
           ]
         },
         {
-          "club": "Union Sportive de Bejaad",
+          "club": "US Bejaad",
           "sources": [
             "https://www.besoccer.com/team/squad/us-boujaad"
           ],
@@ -842,7 +842,7 @@
           ]
         },
         {
-          "club": "Union Sportive de Bejaad",
+          "club": "US Bejaad",
           "sources": [],
           "players": [
             {

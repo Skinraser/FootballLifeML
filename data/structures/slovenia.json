@@ -204,5 +204,85 @@
         "all dates other than the season's start and end are approximate"
       ]
     }
-  ]
+  ],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "slo-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

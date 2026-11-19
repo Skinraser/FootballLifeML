@@ -1,0 +1,213 @@
+{
+ "id": "asian-cup",
+ "name": "AFC Asian Cup",
+ "short": "Asian Cup",
+ "kind": "national_team",
+ "edition": "2027",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "KSA"
+    ],
+    "places": [
+     {
+      "slot": "host",
+      "stage": "ac-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "ranking",
+      "stage": "ac-gs",
+      "count": 23
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Hosts: Saudi Arabia",
+   "Qualifying for 2027 was over before a 2026/27 career begins, so the other 23 places go to the AFC's best in the ranking"
+  ]
+ },
+ "stages": [
+  {
+   "id": "ac-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 24,
+   "groups": 6,
+   "meetings": 1,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2027-01-07",
+    "2027-01-12",
+    "2027-01-17"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "ac-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      3
+     ],
+     "best": 4,
+     "to": "ac-r16",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ac-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "advance": 8,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-01-22"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ac-qf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ac-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-01-26"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ac-sf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ac-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-01-30"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ac-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ac-f",
+   "name": "Final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-02-05"
+   ],
+   "out": [],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "The tournament runs 7 January to 5 February 2027 in Riyadh, Jeddah and Al Khobar (AFC); the match days in between are spread over it",
+  "The 24 finalists are the AFC's best in the ranking, not the teams that really qualified"
+ ]
+}

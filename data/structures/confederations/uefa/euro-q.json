@@ -1,0 +1,113 @@
+{
+ "id": "euro-q",
+ "name": "UEFA European Championship qualifying",
+ "short": "Euro qualifying",
+ "kind": "national_team",
+ "edition": "2027",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "all",
+      "stage": "euro-q-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Every UEFA association enters, the four hosts included"
+  ]
+ },
+ "stages": [
+  {
+   "id": "euro-q-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 54,
+   "groups": 12,
+   "meetings": 2,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2027-03-25",
+    "2027-03-28",
+    "2027-06-09",
+    "2027-06-12",
+    "2027-09-23",
+    "2027-09-26",
+    "2027-09-30",
+    "2027-10-03",
+    "2027-11-11",
+    "2027-11-14"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "euro-gs",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "best": 8,
+     "to": "euro-gs",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "to": "euro-po-f",
+     "next": false,
+     "worst": 4
+    }
+   ],
+   "notes": [
+    "Twelve groups, drawn 6 December 2026 in Belfast; played March to November 2027",
+    "The eight Nations League quarter-finalists go in the four-team groups, which play only the last match days"
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": [],
+   "small_groups": {
+    "competition": "unl",
+    "stage": "unl-sf"
+   }
+  }
+ ],
+ "verify": [
+  "Hosts get no reserved place: they qualify like anyone else (UEFA's case when neither reserved place is used)",
+  "Runners-up are ranked by points, goal difference and goals; UEFA leaves out the matches against a five-team group's last team"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "afcon-q",
+ "name": "Africa Cup of Nations qualification",
+ "short": "AFCON qualifying",
+ "kind": "national_team",
+ "edition": "2027",
+ "every": 2,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "all",
+      "stage": "afcon-q-gs",
+      "count": 48
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Every CAF association enters; the three co-hosts play their group too"
+  ]
+ },
+ "stages": [
+  {
+   "id": "afcon-q-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 48,
+   "groups": 12,
+   "meetings": 2,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2026-09-24",
+    "2026-10-02",
+    "2026-11-11",
+    "2026-11-15",
+    "2027-03-24",
+    "2027-03-28"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "afcon-gs",
+     "next": false
+    }
+   ],
+   "notes": [
+    "CAF's own matchday windows: 21 September - 6 October 2026, 9-17 November 2026, 22-30 March 2027"
+   ],
+   "verify": [
+    "In reality Kenya, Uganda and Tanzania are already qualified as co-hosts, so only one other team comes through each of their groups; here all twelve groups send their top two"
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": []
+  }
+ ],
+ "verify": []
+}

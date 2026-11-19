@@ -18,70 +18,70 @@
       ],
       "line_up": [
         {
-          "club": "Aalesunds FK",
+          "club": "Aalesund",
           "db_id": 566,
           "from": "Norwegian First Division (promoted 2025)"
         },
         {
-          "club": "FK Bodø/Glimt",
+          "club": "Bodø/Glimt",
           "db_id": 312
         },
         {
-          "club": "Fredrikstad FK",
+          "club": "Fredrikstad",
           "db_id": 826
         },
         {
-          "club": "Hamarkameratene",
+          "club": "HamKam",
           "db_id": 367
         },
         {
-          "club": "IK Start",
+          "club": "Start",
           "db_id": 981,
           "from": "Norwegian First Division (promoted 2025)"
         },
         {
-          "club": "KFUM-Kameratene Oslo",
+          "club": "KFUM Oslo",
           "db_id": 6532
         },
         {
-          "club": "Kristiansund BK",
+          "club": "Kristiansund",
           "db_id": 6491
         },
         {
-          "club": "Lillestrøm SK",
+          "club": "Lillestrøm",
           "db_id": 841,
           "from": "Norwegian First Division (promoted 2025)"
         },
         {
-          "club": "Molde FK",
+          "club": "Molde",
           "db_id": 311
         },
         {
-          "club": "Rosenborg BK",
+          "club": "Rosenborg",
           "db_id": 911
         },
         {
-          "club": "SK Brann",
+          "club": "Brann",
           "db_id": 912
         },
         {
-          "club": "Sandefjord Fotball",
+          "club": "Sandefjord",
           "db_id": 964
         },
         {
-          "club": "Sarpsborg 08 FF",
+          "club": "Sarpsborg 08",
           "db_id": 5076
         },
         {
-          "club": "Tromsø IL",
+          "club": "Tromsø",
           "db_id": 988
         },
         {
-          "club": "Viking FK",
+          "club": "Viking",
           "db_id": 994
         },
         {
-          "club": "Vålerenga Fotball",
+          "club": "Vålerenga",
           "db_id": 997
         }
       ],
@@ -99,21 +99,21 @@
       ],
       "line_up": [
         {
-          "club": "Bryne FK",
+          "club": "Bryne",
           "db_id": 576,
           "from": "Eliteserien (relegated 2025)"
         },
         {
-          "club": "Egersunds IK Fotball",
+          "club": "Egersund",
           "db_id": 728
         },
         {
-          "club": "FK Haugesund",
+          "club": "Haugesund",
           "db_id": 833,
           "from": "Eliteserien (relegated 2025)"
         },
         {
-          "club": "IL Hødd",
+          "club": "Hødd",
           "db_id": 834
         },
         {
@@ -121,23 +121,23 @@
           "db_id": 839
         },
         {
-          "club": "Lyn 1896 FK",
+          "club": "Lyn",
           "db_id": 843
         },
         {
-          "club": "Moss FK",
+          "club": "Moss",
           "db_id": 848
         },
         {
-          "club": "Odds BK",
+          "club": "Odd",
           "db_id": 906
         },
         {
-          "club": "Ranheim IL Fotball",
+          "club": "Ranheim",
           "db_id": 706
         },
         {
-          "club": "Raufoss Fotball",
+          "club": "Raufoss",
           "db_id": 910
         },
         {
@@ -146,25 +146,25 @@
           "from": "2. divisjon (promoted 2025)"
         },
         {
-          "club": "Sogndal Fotball",
+          "club": "Sogndal",
           "db_id": 977
         },
         {
-          "club": "Stabæk Fotball",
+          "club": "Stabæk",
           "db_id": 980
         },
         {
-          "club": "Strømmen IF",
+          "club": "Strømmen",
           "db_id": 985,
           "from": "2. divisjon (promoted 2025)"
         },
         {
-          "club": "Strømsgodset Toppfotball",
+          "club": "Strømsgodset",
           "db_id": 986,
           "from": "Eliteserien (relegated 2025)"
         },
         {
-          "club": "Åsane IL",
+          "club": "Åsane",
           "db_id": 998
         }
       ],
@@ -182,63 +182,63 @@
       ],
       "line_up": [
         {
-          "club": "Arendal Fotball",
+          "club": "Arendal",
           "db_id": 6487
         },
         {
-          "club": "Bjarg IL",
+          "club": "Bjarg",
           "db_id": 5078,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "Brattvåg IL",
+          "club": "Brattvåg",
           "db_id": 573
         },
         {
-          "club": "FK Eik Tønsberg 871",
+          "club": "Eik Tønsberg",
           "db_id": 5089
         },
         {
-          "club": "FK Jerv",
+          "club": "Jerv",
           "db_id": 835
         },
         {
-          "club": "FK Vidar",
+          "club": "Vidar",
           "db_id": 993,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "Kvik Halden FK",
+          "club": "Kvik Halden",
           "db_id": 6537,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "Lysekloster IL",
+          "club": "Lysekloster",
           "db_id": 5082
         },
         {
-          "club": "Mjøndalen IF",
+          "club": "Mjøndalen",
           "db_id": 847,
           "from": "1. divisjon (relegated 2025)"
         },
         {
-          "club": "Notodden FK",
+          "club": "Notodden",
           "db_id": 6458
         },
         {
-          "club": "Pors Fotball",
+          "club": "Pors",
           "db_id": 909
         },
         {
-          "club": "SK Træff",
+          "club": "Træff",
           "db_id": 989
         },
         {
-          "club": "Sandviken IL",
+          "club": "Sandviken",
           "db_id": 5069
         },
         {
-          "club": "Sotra SK",
+          "club": "Sotra",
           "db_id": 5070
         }
       ],
@@ -256,63 +256,63 @@
       ],
       "line_up": [
         {
-          "club": "Eidsvold Turnforening",
+          "club": "Eidsvold Turn",
           "db_id": 707
         },
         {
-          "club": "Follo FK",
+          "club": "Follo",
           "db_id": 6457
         },
         {
-          "club": "Grorud IL",
+          "club": "Grorud",
           "db_id": 831
         },
         {
-          "club": "Hønefoss BK",
+          "club": "Hønefoss",
           "db_id": 842
         },
         {
-          "club": "IK Junkeren",
+          "club": "Junkeren",
           "db_id": 5067,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "IL Stjørdals-Blink",
+          "club": "Stjørdals-Blink",
           "db_id": 982
         },
         {
-          "club": "Kjelsås IL",
+          "club": "Kjelsås",
           "db_id": 837
         },
         {
-          "club": "Levanger FK",
+          "club": "Levanger",
           "db_id": 6428
         },
         {
-          "club": "Lørenskog IF",
+          "club": "Lørenskog",
           "db_id": 844,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "Rana FK",
+          "club": "Rana",
           "db_id": 5085
         },
         {
-          "club": "SK Trygg/Lade",
+          "club": "Trygg/Lade",
           "db_id": 5084,
           "from": "3. divisjon (promoted 2025)"
         },
         {
-          "club": "Skeid Fotball",
+          "club": "Skeid",
           "db_id": 975,
           "from": "1. divisjon (relegated 2025)"
         },
         {
-          "club": "Tromsdalen UIL",
+          "club": "Tromsdalen",
           "db_id": 987
         },
         {
-          "club": "Ullensaker/Kisa IL",
+          "club": "Ull/Kisa",
           "db_id": 4615
         }
       ],

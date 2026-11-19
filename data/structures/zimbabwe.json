@@ -136,5 +136,55 @@
       "source": "Independence Trophy / Uhuru Cup",
       "reason": "an invitational one-off match, not a competition with a bracket"
     }
-  ]
+  ],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "zim-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

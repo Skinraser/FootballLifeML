@@ -1981,7 +1981,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Dinamo-2 Makhachkala",
+          "club": "Dynamo-2 Makhachkala",
           "sources": [
             "https://fnl.pro/team/dinamo-2-mahachkala?tab=roster",
             "https://fnl-app.fnl.pro/api/v1/team/players?leagueId=300&seasonId=14034&teamId=10069"
@@ -4163,7 +4163,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Dinamo St Petersburg",
+          "club": "Dynamo St. Petersburg",
           "sources": [
             "https://fnl.pro/team/dinamo-spb?tab=roster",
             "https://fnl-app.fnl.pro/api/v1/team/players?leagueId=300&seasonId=14034&teamId=10045"
@@ -6213,7 +6213,7 @@
           ]
         },
         {
-          "club": "Volna NN",
+          "club": "Volna Nizhny Novgorod",
           "sources": [
             "https://fnl.pro/team/volna?tab=roster",
             "https://soccer365.ru/clubs/18615/"
@@ -6302,7 +6302,7 @@
           ]
         },
         {
-          "club": "Saturn Ramenskoe",
+          "club": "Saturn Ramenskoye",
           "sources": [
             "https://fnl.pro/team/saturn?tab=roster",
             "https://soccer365.ru/clubs/8073/"
@@ -7341,7 +7341,7 @@
           ]
         },
         {
-          "name": "Krylja Sovetov-2 Samara",
+          "name": "Krylia Sovetov-2 Samara",
           "short_name": "KS-2",
           "sources": [
             "https://fnl.pro/team/krylya-sovetov-2?tab=roster",

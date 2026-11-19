@@ -252,7 +252,7 @@ type Row<T> = T & { key: number };
     .sct .bar i, .region .bar i { display: block; height: 100%; border-radius: 2px; }
     .sct .eta { font-size: 11px; color: var(--faint); }
 
-    .grow { flex: 1; min-height: 0; }
+    .grow { flex: 1; min-height: 0; overflow: auto; }
     .regions { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
     .region { display: grid; grid-template-columns: 130px 1fr 44px; gap: 10px; align-items: center; font-size: 12px; }
     .region .bar { height: 6px; border-radius: 3px; }

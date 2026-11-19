@@ -27,15 +27,15 @@
       ],
       "line_up": [
         {
-          "club": "FK Austria Vienna",
+          "club": "Austria Wien",
           "db_id": 1054
         },
         {
-          "club": "Fussballclub RB Salzburg",
+          "club": "Red Bull Salzburg",
           "db_id": 175
         },
         {
-          "club": "Grazer AK 1902",
+          "club": "Grazer AK",
           "db_id": 2215
         },
         {
@@ -43,7 +43,7 @@
           "db_id": 214
         },
         {
-          "club": "SC Austria Lustenau",
+          "club": "Austria Lustenau",
           "db_id": 389,
           "from": "Austrian First Division (2025/26 champions)"
         },
@@ -52,15 +52,15 @@
           "db_id": 957
         },
         {
-          "club": "Sportklub Rapid",
+          "club": "Rapid Wien",
           "db_id": 1069
         },
         {
-          "club": "Sportklub Sturm Graz",
+          "club": "Sturm Graz",
           "db_id": 215
         },
         {
-          "club": "Sportvereinigung Ried",
+          "club": "SV Ried",
           "db_id": 1085
         },
         {
@@ -96,20 +96,20 @@
           "from": "Regionalliga Mitte 2025/26 champions"
         },
         {
-          "club": "Admira/Wacker",
+          "club": "Admira Wacker",
           "db_id": 1439
         },
         {
-          "club": "FAC Wien",
+          "club": "Floridsdorfer AC",
           "db_id": 941
         },
         {
-          "club": "FC Blau-Weiß Linz",
+          "club": "Blau-Weiß Linz",
           "db_id": 949,
           "from": "relegated from the Bundesliga"
         },
         {
-          "club": "FC Hertha Wels",
+          "club": "Hertha Wels",
           "db_id": 2884
         },
         {
@@ -117,12 +117,12 @@
           "db_id": 7611
         },
         {
-          "club": "FC Wacker Innsbruck",
+          "club": "Wacker Innsbruck",
           "db_id": 5157,
           "from": "Regionalliga West 2025/26 champions"
         },
         {
-          "club": "First Vienna FC",
+          "club": "First Vienna",
           "db_id": 352
         },
         {
@@ -134,11 +134,11 @@
           "db_id": 5145
         },
         {
-          "club": "SV Austria Salzburg",
+          "club": "Austria Salzburg",
           "db_id": 1484
         },
         {
-          "club": "SV Kapfenberg",
+          "club": "Kapfenberger SV",
           "db_id": 945
         },
         {
@@ -146,11 +146,11 @@
           "db_id": 5533
         },
         {
-          "club": "Sportklub Rapid II",
+          "club": "Rapid Wien II",
           "db_id": 5170
         },
         {
-          "club": "Sportklub Sturm Graz II",
+          "club": "Sturm Graz II",
           "db_id": 5146
         },
         {
@@ -362,7 +362,7 @@
           "db_id": 1376
         },
         {
-          "club": "Favoritner Athletik Club",
+          "club": "Favoritner AC",
           "db_id": 5173
         },
         {
@@ -394,19 +394,19 @@
           "db_id": 4398
         },
         {
-          "club": "SV Wienerberg 1921",
+          "club": "SV Wienerberg",
           "db_id": 5193
         },
         {
-          "club": "Sportverein Horn",
+          "club": "SV Horn",
           "db_id": 5190
         },
         {
-          "club": "Sportverein Leobendorf",
+          "club": "SV Leobendorf",
           "db_id": 5189
         },
         {
-          "club": "Sportvereinigung Donau",
+          "club": "SV Donau",
           "db_id": 5164
         },
         {
@@ -445,11 +445,11 @@
           "db_id": 1119
         },
         {
-          "club": "Fußballclub Gleisdorf 09",
+          "club": "FC Gleisdorf 09",
           "db_id": 5174
         },
         {
-          "club": "SK Austria Klagenfurt",
+          "club": "Austria Klagenfurt",
           "db_id": 1499,
           "from": "Austrian First Division (forced relegation after insolvency, 2025/26)"
         },
@@ -466,23 +466,23 @@
           "db_id": 947
         },
         {
-          "club": "Sportclub Kalsdorf",
+          "club": "SC Kalsdorf",
           "db_id": 5159
         },
         {
-          "club": "Sportclub Weiz",
+          "club": "SC Weiz",
           "db_id": 5177
         },
         {
-          "club": "Sportklub Treibach",
+          "club": "SK Treibach",
           "db_id": 1125
         },
         {
-          "club": "Sportverein Lafnitz",
+          "club": "SV Lafnitz",
           "db_id": 1475
         },
         {
-          "club": "Sportverein Tillmitsch",
+          "club": "SV Tillmitsch",
           "db_id": 1779
         },
         {
@@ -502,7 +502,7 @@
       ],
       "leaving": [
         {
-          "club": "Arbeiter Sport Klub Oedt",
+          "club": "ASK Oedt",
           "db_id": 1717,
           "to_league": null,
           "why": "Upper Austrian club; withdrew voluntarily from the Regionalliga in May 2026 and plays in the OÖ Landesliga (not in the database)"
@@ -997,22 +997,22 @@
           "from": "Regionalliga West group"
         },
         {
-          "club": "Fussballclub Kitzbühel",
+          "club": "FC Kitzbühel",
           "db_id": 1152,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Fussballclub Kufstein",
+          "club": "FC Kufstein",
           "db_id": 958,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Fussballclub Lauterach",
+          "club": "FC Lauterach",
           "db_id": 5171,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Fussballclub Wolfurt",
+          "club": "FC Wolfurt",
           "db_id": 1169,
           "from": "Regionalliga West group"
         },
@@ -1032,27 +1032,27 @@
           "from": "Regionalliga West group"
         },
         {
-          "club": "Sportclub Imst",
+          "club": "SC Imst",
           "db_id": 1359,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Sportclub Röthis",
+          "club": "SC Röthis",
           "db_id": 1179,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Sportclub Schwaz",
+          "club": "SC Schwaz",
           "db_id": 1156,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Sportverein Fügen",
+          "club": "SV Fügen",
           "db_id": 1343,
           "from": "Regionalliga West group"
         },
         {
-          "club": "Sportverein Lochau",
+          "club": "SV Lochau",
           "db_id": 1164,
           "from": "Regionalliga West group"
         },
@@ -1077,7 +1077,7 @@
           "from": "Regionalliga Nord group"
         },
         {
-          "club": "SPG Wallern/St.Marienkir.",
+          "club": "SPG Wallern/St. Marienkirchen",
           "db_id": 2225,
           "from": "Regionalliga Nord group"
         },
@@ -1097,22 +1097,22 @@
           "from": "Regionalliga Nord group"
         },
         {
-          "club": "Sportklub Vorwärts Steyr",
+          "club": "Vorwärts Steyr",
           "db_id": 1078,
           "from": "Regionalliga Nord group"
         },
         {
-          "club": "Sportverein Grödig",
+          "club": "SV Grödig",
           "db_id": 1096,
           "from": "Regionalliga Nord group (promoted from the Salzburger Liga 2025/26)"
         },
         {
-          "club": "Sportverein Kuchl",
+          "club": "SV Kuchl",
           "db_id": 1273,
           "from": "Regionalliga Nord group"
         },
         {
-          "club": "Sportverein Wals-Grünau",
+          "club": "SV Wals-Grünau",
           "db_id": 1282,
           "from": "Regionalliga Nord group"
         },

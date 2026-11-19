@@ -263,6 +263,84 @@
       ]
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "champion"
+          },
+          "note": "the winner of the championship play-off"
+        },
+        {
+          "slots": [
+            "2",
+            "3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the runner-up and the best not yet in on the aggregate table"
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "uru-cu"
+          },
+          "note": "the Copa Uruguay winner (2027)"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": champion, runner-up, the best not yet in on the aggregate, the Copa Uruguay winner from 2027",
+        "verify: whether the runner-up is the championship play-off's loser or the aggregate table's best not yet in (modelled as the latter)"
+      ]
+    }
+  },
   "excluded": [
     {
       "source": "Torneo Intermedio",

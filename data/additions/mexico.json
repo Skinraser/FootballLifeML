@@ -23,72 +23,72 @@
       ],
       "line_up": [
         {
-          "club": "CD Atlas",
+          "club": "Atlas",
           "db_id": 10348
         },
         {
-          "club": "CD Cruz Azul",
+          "club": "Cruz Azul",
           "db_id": 10301
         },
         {
-          "club": "CD Guadalajara",
+          "club": "Chivas",
           "db_id": 10357
         },
         {
-          "club": "CD Necaxa",
+          "club": "Necaxa",
           "db_id": 10358
         },
         {
-          "club": "CD Santos Laguna",
+          "club": "Santos Laguna",
           "db_id": 10350
         },
         {
-          "club": "CF Atlante",
+          "club": "Atlante",
           "db_id": 10325,
           "from": "took over Mazatlán FC's Liga MX registration (April 2026)"
         },
         {
-          "club": "CF Monterrey",
+          "club": "Monterrey",
           "db_id": 10302
         },
         {
-          "club": "CF Puebla de la Franja",
+          "club": "Puebla",
           "db_id": 10362
         },
         {
-          "club": "Club América",
+          "club": "América",
           "db_id": 10300
         },
         {
-          "club": "Club Atlético San Luis",
+          "club": "Atlético San Luis",
           "db_id": 10728
         },
         {
-          "club": "Club León",
+          "club": "León",
           "db_id": 10359
         },
         {
-          "club": "Deportivo Toluca",
+          "club": "Toluca",
           "db_id": 10324
         },
         {
-          "club": "Fútbol Club Juárez",
+          "club": "FC Juárez",
           "db_id": 10681
         },
         {
-          "club": "Pachuca CF",
+          "club": "Pachuca",
           "db_id": 10352
         },
         {
-          "club": "Pumas de la UNAM",
+          "club": "Pumas UNAM",
           "db_id": 10360
         },
         {
-          "club": "Querétaro FC",
+          "club": "Querétaro",
           "db_id": 10364
         },
         {
-          "club": "Tigres de la UANL",
+          "club": "Tigres UANL",
           "db_id": 10303
         },
         {
@@ -125,33 +125,33 @@
           "from": "Cruz Azul Hidalgo, new entrant"
         },
         {
-          "club": "CDS Tampico Madero",
+          "club": "Tampico Madero",
           "db_id": 10365,
           "from": "Jaiba Brava"
         },
         {
-          "club": "Cancún Fútbol Club",
+          "club": "Cancún FC",
           "db_id": 10376
         },
         {
-          "club": "Club Atlético La Paz",
+          "club": "Atlético La Paz",
           "db_id": 10466
         },
         {
-          "club": "Club Atlético Morelia",
+          "club": "Atlético Morelia",
           "db_id": 10349
         },
         {
-          "club": "Correcaminos de la UAT",
+          "club": "Correcaminos UAT",
           "db_id": 10363
         },
         {
-          "club": "Coyotes de Tlaxcala FC",
+          "club": "Tlaxcala FC",
           "db_id": 10676,
           "from": "Tlaxcala FC"
         },
         {
-          "club": "Dorados de Sinaloa",
+          "club": "Dorados",
           "db_id": 10730
         },
         {
@@ -164,32 +164,32 @@
           "from": "ex-Celaya FC, relocated to Veracruz"
         },
         {
-          "club": "Tepatitlán Fútbol Club",
+          "club": "Tepatitlán FC",
           "db_id": 10682
         },
         {
-          "club": "UdeG",
+          "club": "Leones Negros",
           "db_id": 10729,
           "from": "Leones Negros UdeG"
         },
         {
-          "club": "Venados Fútbol Club",
+          "club": "Venados FC",
           "db_id": 10680
         },
         {
-          "club": "Club Deportivo Tapatío",
+          "club": "Tapatío",
           "db_id": null
         }
       ],
       "leaving": [
         {
-          "club": "CD Irapuato",
+          "club": "Irapuato",
           "db_id": 10366,
           "to_league": null,
           "why": "lost its place in June 2026 over a trademark dispute; outside the levels in the database"
         },
         {
-          "club": "Mazatlán Fútbol Club",
+          "club": "Mazatlán",
           "db_id": 10375,
           "to_league": null,
           "why": "registration sold to Atlante (now in Liga MX); the club no longer plays"
@@ -197,7 +197,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Club Deportivo Tapatío",
+          "name": "Tapatío",
           "short_name": "Tapatío",
           "sources": [
             "https://en.wikipedia.org/wiki/C.D._Tapat%C3%ADo",
@@ -457,7 +457,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Club Deportivo Tapatío",
+          "club": "Tapatío",
           "sources": [],
           "players": [
             {

@@ -519,15 +519,15 @@
       "name": "Norte",
       "clubs": [
         "Fafe",
-        "Leça Futebol Clube",
+        "Leça",
         "Marco 09",
-        "P. Ferreira",
+        "Paços de Ferreira",
         "Paredes",
-        "S. João Ver",
-        "Sport Clube Vianense",
+        "São João de Ver",
+        "Vianense",
         "Trofense",
-        "Varzim Sport Clube",
-        "Vitória SC B"
+        "Varzim",
+        "Vitória de Guimarães B"
       ],
       "verify": [
         "Liga 3's first phase splits its twenty by geography: Série A is the northern ten, Série B the southern. A club the list does not name — one just promoted or relegated — joins whichever série is smaller"
@@ -539,14 +539,14 @@
       "clubs": [
         "Atlético CP",
         "Belenenses",
-        "Caldas Sport Clube",
+        "Caldas",
         "Louletano",
-        "Lusitano Ginásio Clube",
+        "Lusitano de Évora",
         "Mafra",
         "Oliveirense",
-        "Sp. Covilhã",
+        "Sporting da Covilhã",
         "União de Santarém",
-        "Vit. Sernache"
+        "Vitória de Sernache"
       ],
       "verify": []
     }
@@ -790,5 +790,85 @@
       ]
     }
   ],
-  "excluded": []
+  "excluded": [],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "por-tp"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

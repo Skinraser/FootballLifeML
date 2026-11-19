@@ -130,6 +130,27 @@ export class PlayoffEditor {
     this.changed.emit();
   }
 
+  /** What the play-off is for. A continental one sends nobody to a league, so its rounds' destinations are cleared. */
+  protected setFor(value: string) {
+    const po = this.playoff();
+    po.for = value;
+    if (value === 'continental') {
+      po.to = '';
+      po.id ??= `${this.league().id}-continental`;
+      for (const s of po.stages ?? []) {
+        if (s.winnersTo && !(po.stages ?? []).some(x => x.id === s.winnersTo)) s.winnersTo = null;
+        if (s.losersTo && !(po.stages ?? []).some(x => x.id === s.losersTo)) s.losersTo = null;
+      }
+    }
+    this.changed.emit();
+  }
+
+  /** The best clubs not yet in: a continental play-off's field after the places before it are handed out. */
+  protected addBest(stage: PlayoffStage) {
+    stage.from.push({ league: null, group: null, places: [], stage: null, of: null, best: 2 });
+    this.changed.emit();
+  }
+
   protected addPool(stage: PlayoffStage) {
     stage.from.push({ league: null, group: null, places: [1, 2], stage: null, of: null });
     this.changed.emit();

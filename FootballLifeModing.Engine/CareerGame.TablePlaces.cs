@@ -1,3 +1,4 @@
+using FootballLifeModing.Data;
 using FootballLifeModing.Domain.Structures;
 
 namespace FootballLifeModing.Engine;
@@ -82,6 +83,14 @@ public sealed partial class CareerGame
     public List<PlaceMark> TablePlaces(string leagueStructureId)
     {
         var marks = QualificationPlaces(leagueStructureId);
+        // a play-off for the last place the ranking gives off the table takes that place: it is
+        // won in the play-off, not by finishing there, so the table does not mark it
+        var playedOff = WorldLeagues().FirstOrDefault(l => l.League.Id == leagueStructureId)?.Country.Leagues
+            .SelectMany(l => l.Playoffs).Count(p => p.For == PlayoffPurposes.Continental && p.Takes == PlayoffTakes.Last) ?? 0;
+        foreach (var last in marks.OrderByDescending(m => m.Position).Take(playedOff).ToList()) marks.Remove(last);
+        // the lowest place the confederations take straight off the table: a continental play-off
+        // that takes the best clubs left over starts just below it
+        var lowestContinental = marks.Select(m => m.Position).DefaultIfEmpty(0).Max();
         if (WorldLeagues().FirstOrDefault(l => l.League.Id == leagueStructureId) is not { } league) return marks;
         var stages = SeasonStages.Of(league.League);
         // where a season ends in groups, its final places belong to the group that decides them
@@ -112,6 +121,11 @@ public sealed partial class CareerGame
             AddDecided(m.Places, PlaceKinds.Promotion, "Promoted", $"Promotion to {NameOf(m.To)}", NameOf(m.To));
         foreach (var p in league.League.Playoffs.Where(p => p.Group == null))
             AddDecided(p.Places, PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), NameOf(p.To));
+        foreach (var p in league.League.Playoffs.Where(p => p.For == PlayoffPurposes.Continental && p.Places.Count == 0))
+        {
+            var best = (p.Best ?? 0) + p.Stages.SelectMany(st => st.From).Sum(f => f.Best ?? 0);
+            if (best > 0) AddDecided([lowestContinental + 1, lowestContinental + best], PlaceKinds.Playoff, "Play-off", PlayoffLabel(p), null);
+        }
         foreach (var m in league.League.Relegation.Where(m => m.Group == null))
             AddDecided(m.Places, PlaceKinds.Relegation, "Relegated", $"Relegation to {NameOf(m.To)}", NameOf(m.To));
         // the rows that read one group's table belong to that group's table, whichever stage the
@@ -218,7 +232,8 @@ public sealed partial class CareerGame
         // "Promotion play-off for a place in Liga 1, against Liga 1's Relegation Group 7th"
         string PlayoffLabel(Playoff p)
         {
-            var what = p.For == "relegation" ? "Relegation play-off" : "Promotion play-off";
+            if (p.For == PlayoffPurposes.Continental) return "Play-off for a continental place";
+            var what = p.For == PlayoffPurposes.Relegation ? "Relegation play-off" : "Promotion play-off";
             var label = p.To.Length > 0 ? $"{what} for a place in {NameOf(p.To)}" : what;
             if (p.Against is { } a)
                 label += $", against {NameOf(a.League)}'s {(a.Group is { Length: > 0 } g ? g + " " : "")}{Ordinal(a.Place)}";
@@ -277,6 +292,67 @@ public sealed partial class CareerGame
         var competition = Current?.CompetitionId;
         if (competition == null) return [];
         var league = WorldLeagues().FirstOrDefault(l => l.CompetitionId == competition);
-        return league == null ? [] : TablePlaces(league.League.Id);
+        return league == null ? [] : TableMarks(league.League.Id, null, null);
+    }
+
+    /// <summary>
+    /// The marks of the table being shown. A league played in tournaments has a table for each
+    /// tournament and one for the season, and they lead to different things:
+    /// <list type="bullet">
+    /// <item>a tournament's table leads into its own knockout — the best eight of each zone of
+    /// the Liga Profesional's Apertura — or, where the tournaments' winners meet for the title
+    /// (Uruguay), its first place leads there. Nothing the season's table settles is marked on it.</item>
+    /// <item>the season's table settles the continental places and relegation, but only once every
+    /// tournament has been played and every title play-off won: until then nothing on it is decided,
+    /// and it shows nothing.</item>
+    /// </list>
+    /// Any other league's table is marked as <see cref="TablePlaces(string, int?)"/> has it.
+    /// </summary>
+    public List<PlaceMark> TableMarks(string leagueStructureId, string? phase, int? season)
+    {
+        var l = WorldLeagues().FirstOrDefault(x => x.League.Id == leagueStructureId);
+        if (l?.League.Phases is not { Kind: PhaseKinds.Tournaments, Tournaments.Count: > 0 } phases)
+            return TablePlaces(leagueStructureId, season);
+        var year = season ?? SeasonNow(l);
+        if (phase == null) return SeasonDecided(l, year) ? TablePlaces(leagueStructureId, season) : [];
+        var tournament = phases.Tournaments.FirstOrDefault(t => t.Name == phase);
+        // a zone or a phase of another kind keeps the marks it always had
+        return tournament == null ? TablePlaces(leagueStructureId, season) : TournamentMarks(l, tournament);
+    }
+
+    /// <summary>The places of a tournament's table that go on into what decides its champion, in each zone where it has them.</summary>
+    static List<PlaceMark> TournamentMarks(WorldLeague l, SeasonTournament t)
+    {
+        var zones = TournamentZones.Of(l.League);
+        var groups = zones.Count >= 2 ? zones.Select(z => (string?)z).ToList() : [null];
+        if (t.Playoff is { From: ChampionEntry.Table, Places.Count: > 0 } po)
+        {
+            var from = po.Places[0];
+            var to = po.Places.Count > 1 ? po.Places[^1] : from;
+            var name = po.Name.Trim().Length > 0 ? po.Name.Trim() : $"{t.Name} knockout";
+            return groups.SelectMany(g => Enumerable.Range(from, Math.Max(0, to - from + 1))
+                    .Select(p => new PlaceMark(p, name, "Knockout", "", $"Into the {name}", PlaceKinds.Playoff, g)))
+                .ToList();
+        }
+        // the tournament's winner goes into the season's final against the other's
+        if (t.Playoff == null && l.League.Champion is { From: ChampionEntry.Winners } final)
+        {
+            var name = final.Name.Trim().Length > 0 ? final.Name.Trim() : "Championship play-off";
+            return groups.Select(g => new PlaceMark(1, name, "Final", "", $"Into the {name}", PlaceKinds.Playoff, g)).ToList();
+        }
+        return [];
+    }
+
+    /// <summary>
+    /// Whether a season played in tournaments has been decided: every match played, and every
+    /// knockout that crowns a champion won.
+    /// </summary>
+    bool SeasonDecided(WorldLeague l, int season)
+    {
+        var (laid, unplayed) = _conn.Rows<(long Laid, long Unplayed)>("""
+            SELECT count(*), count(*) - count(home_goals) FROM fixture WHERE season = @season AND competition_id = @id
+            """, new { season, id = l.CompetitionId }).First();
+        if (laid == 0 || unplayed > 0) return false;
+        return TitlePlayoffs().Where(t => t.League.CompetitionId == l.CompetitionId).All(t => TitleWinner(t, season) != null);
     }
 }

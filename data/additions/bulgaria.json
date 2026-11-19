@@ -18,7 +18,7 @@
       ],
       "line_up": [
         {
-          "club": "Arda 1924 Kardzhali",
+          "club": "Arda Kardzhali",
           "db_id": 6429
         },
         {
@@ -51,7 +51,7 @@
           "db_id": 3710
         },
         {
-          "club": "Lokomotiv 1929 Sofia",
+          "club": "Lokomotiv Sofia",
           "db_id": 3762
         },
         {
@@ -71,7 +71,7 @@
           "db_id": 3765
         },
         {
-          "club": "Spartak 1918 Varna",
+          "club": "Spartak Varna",
           "db_id": 3332
         }
       ],
@@ -99,11 +99,11 @@
           "db_id": 3340
         },
         {
-          "club": "Chernomorets 1919 Burgas",
+          "club": "Chernomorets Burgas",
           "db_id": 3339
         },
         {
-          "club": "Dobrudzha 1919 Dobrich",
+          "club": "Dobrudzha Dobrich",
           "db_id": 3329,
           "from": "Bulgarian First League (relegated 2025/26)"
         },
@@ -120,7 +120,7 @@
           "db_id": 6422
         },
         {
-          "club": "Lokomotiv Gorna",
+          "club": "Lokomotiv Gorna Oryahovitsa",
           "db_id": 3711
         },
         {
@@ -128,11 +128,11 @@
           "db_id": 3337
         },
         {
-          "club": "Marek 1915 Dupnitsa",
+          "club": "Marek Dupnitsa",
           "db_id": 974
         },
         {
-          "club": "Montana 1921",
+          "club": "Montana",
           "db_id": 3763,
           "from": "Bulgarian First League (relegated 2025/26)"
         },
@@ -163,7 +163,7 @@
           "db_id": 6425
         },
         {
-          "club": "Yantra 2019 Gabrovo",
+          "club": "Yantra Gabrovo",
           "db_id": 6423
         }
       ],

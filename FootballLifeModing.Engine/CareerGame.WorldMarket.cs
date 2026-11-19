@@ -152,6 +152,9 @@ public sealed partial class CareerGame
                 """, new { since = Iso(d.AddYears(-BuyBackYears)) })
             // the latest sale of a man by a club is the one that counts: the rows come oldest first
             .GroupBy(x => (x.Club, x.Player)).ToDictionary(g => g.Key, g => g.Last().Level);
+        // and the veterans a club can reach for above its usual band: who is bankrolled, and where
+        // each man past thirty comes from (Veteran)
+        ReadVeterans(d, known);
         // and nobody signs the same man twice in a day, now that two countries can want him
         var taken = new HashSet<long>();
         foreach (var n in countries)
@@ -351,6 +354,68 @@ public sealed partial class CareerGame
             reach, shared);
     }
 
+    /// <summary>
+    /// How far above its usual band a club reaches for a man past his best whom it can draw: a club
+    /// whose owners bankroll it, or one that is home to him. It pays what a club five or more levels
+    /// better would have paid, and makes up the step down in money (<see cref="VeteranLure"/>).
+    /// </summary>
+    const int VeteranReach = 8;
+
+    /// <summary>How much more a reaching club offers for each level a man drops to come: a tenth.</summary>
+    const double VeteranLure = 0.10;
+
+    /// <summary>The top-division clubs whose owners put money in (ClubFinance.OwnerMoney).</summary>
+    HashSet<long> _bankrolled = [];
+
+    /// <summary>The top divisions of the world, the ones a man comes home to.</summary>
+    HashSet<long> _topFlights = [];
+    int _topFlightsSeason;
+
+    /// <summary>For every man past thirty good enough to be wanted abroad: the country he plays for, and the club he started at.</summary>
+    Dictionary<long, (long? Nation, long? First)> _veterans = [];
+
+    /// <summary>
+    /// The veterans a club could reach for, laid out on a shelf of their own: a few hundred men
+    /// rather than the fifteen thousand of the day's shelf, which every top-flight club in the world
+    /// would otherwise walk a second time, thirteen levels deep.
+    /// </summary>
+    Shelf? _veteranShelf;
+
+    void ReadVeterans(DateOnly d, List<SquadPlayer> free)
+    {
+        var codes = NationCodes();
+        // the top divisions do not change inside a season: read once a season, not every day of a window
+        if (_topFlightsSeason != Require().SeasonYear) (_topFlights, _topFlightsSeason) = (TopFlights(LeagueTiers()), Require().SeasonYear);
+        var owned = _conn.Rows<(long Id, long? Nation)>("SELECT id, nation_id FROM competition")
+            .Where(l => l.Nation is { } n && ClubFinance.Backing(codes.GetValueOrDefault(n), _topFlights.Contains(l.Id)) > 0)
+            .Select(l => l.Id).ToList();
+        _bankrolled = _conn.Rows<long>("SELECT id FROM club WHERE competition_id IN @owned", new { owned }).ToHashSet();
+        var first = FirstClubs(d);
+        _veterans = _conn.Rows<(long Player, long? Nation)>(
+                "SELECT id, nation_id FROM player WHERE level >= @known AND birth_date <= @born",
+                new { known = KnownAbroad, born = Iso(d.AddYears(-Wishes.VeteranAge)) })
+            .ToDictionary(x => x.Player, x => (x.Nation, first.TryGetValue(x.Player, out var f) ? f : (long?)null));
+        bool Reachable(SquadPlayer p) => p.Age >= Wishes.VeteranAge && _veterans.ContainsKey(p.Id);
+        var at = new Dictionary<long, long>();
+        var pool = new List<SquadPlayer>();
+        foreach (var t in _abroad.Values)
+            foreach (var p in t.Squad.Where(p => p.Level >= KnownAbroad && Reachable(p)))
+            {
+                pool.Add(p);
+                at[p.Id] = t.Club;
+            }
+        pool.AddRange(free.Where(Reachable));
+        _veteranShelf = Shelve(pool, at);
+    }
+
+    /// <summary>
+    /// Whether a club can reach for this man above its band: he is past thirty, and the club is
+    /// bankrolled, is the club he started at, or is a top-division club of his own country.
+    /// </summary>
+    bool Veteran(Trader club, SquadPlayer p) =>
+        p.Age >= Wishes.VeteranAge && _veterans.TryGetValue(p.Id, out var v)
+        && (_bankrolled.Contains(club.Club) || v.First == club.Club || (_topFlights.Contains(club.Competition) && v.Nation == club.Nation));
+
     /// <summary>One club's go at the line it is shortest of, within what it can pay.</summary>
     void Sign(Trader club, Shelf shelf, Dictionary<long, long> at, Dictionary<long, Trader> byClub,
               Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng, bool upgradesOnly = false, bool lineFirst = true)
@@ -396,7 +461,12 @@ public sealed partial class CareerGame
         // only three below its eleven: the world's best keepers are 83 to 85, so a side whose
         // eleven is 85 could otherwise never find one
         var below = forLine != null ? LineCover.StarterBelow : 3.0;
-        var want = shelf.Within(positions, strength, below)
+        // a club that can draw a veteran above its band looks there too (Veteran)
+        var reaches = _bankrolled.Contains(club.Club) || _topFlights.Contains(club.Competition);
+        var above = reaches && _veteranShelf != null
+            ? _veteranShelf.Within(positions, strength + VeteranReach, VeteranReach).Where(p => p.Level > strength + 5 && Veteran(club, p))
+            : [];
+        var want = shelf.Within(positions, strength, below).Concat(above)
             .Where(p => !sold.Contains(p.Id) && at.GetValueOrDefault(p.Id) != club.Club)
             // a man his club has put up for sale it does not need: none of what follows protects him
             .Where(p => _listedAsking.ContainsKey(p.Id)
@@ -410,16 +480,19 @@ public sealed partial class CareerGame
             // the bottom half because the fee covered his value
             .Where(p => _listedAsking.ContainsKey(p.Id)
                         || at.GetValueOrDefault(p.Id) is var seller && (seller == 0 || !byClub.TryGetValue(seller, out var owner)
-                        || !InEleven(owner, p.Id) || strength >= Eleven(owner)))
+                        || !InEleven(owner, p.Id) || strength >= Eleven(owner)
+                        // past thirty, a man who is not one of its three best goes where he is wanted:
+                        // the club takes the fee while there is one to take
+                        || Veteran(club, p) && !Key(byClub, seller, p.Id)))
             // how far below its eleven it will look depends on how young the man is, and what it
             // weighs him at depends on whether it is short of men his age (Sim/SquadAges.cs)
-            .Where(p => Reach(p) >= strength - below - SquadAges.Allowance(p.Age) && p.Level <= strength + 5)
+            .Where(p => Reach(p) >= strength - below - SquadAges.Allowance(p.Age)
+                        && (p.Level <= strength + 5 || Veteran(club, p) && p.Level <= strength + 5 + VeteranReach))
             // and a man bought to improve it has to walk into it: better than the weakest man the
             // shape starts in his line, whatever the rest of the eleven is worth
             .Where(p => !upgradesOnly || LineCover.WouldStart(squadLines, shape, p.Position, p.Level))
             // bought to fill a line, he has to be good enough to play in it
             .Where(p => forLine == null || p.Level >= strength - LineCover.StarterBelow)
-            .Where(p => p.Age <= (at.ContainsKey(p.Id) ? 31 : 33))
             // nobody sells a man it cannot spare: one whose line would be left with fewer starters
             // than its shape needs, or a keeper it has only two of. Werder Bremen once sold two
             // keepers in a summer, lost the third at the end of his contract and played a
@@ -430,7 +503,7 @@ public sealed partial class CareerGame
                         || Cover(selling).CanSpare(p.Position, p.Level)))
             // a man openly for sale is the first a club looks at: he can be had
             .OrderByDescending(p => (_listedAsking.ContainsKey(p.Id) ? ListedFirst : 0) + Reach(p) + SquadAges.Lean(club.Squad, p.Age)
-                                             + style.Fit(p.Level, p.Age, p.Abilities)).Take(8).ToList();
+                                             + style.Fit(p.Level, p.Age, p.Abilities) - AgeWeight(p.Age, p.Position)).Take(8).ToList();
         if (want.Count == 0)
         {
             // nobody to be had for the line it is short of: it shops as it otherwise would
@@ -447,9 +520,13 @@ public sealed partial class CareerGame
         var seller = at.GetValueOrDefault(p.Id);
         // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
         var paid = seller != 0 ? ContractOf(p.Id)?.Wage ?? 0 : 0;
-        var wage = WageOffered(value, status, paid, club.Wage - bill);
+        var wage = WageOffered(value, status, paid, club.Wage - bill, p.Age, seller == 0 ? MonthsFree(p.Id, d) : 0);
+        // a club reaching down to him makes up the step down in money, as far as its room allows:
+        // a tenth more for every level he drops beyond the few nobody minds
+        if (Veteran(club, p) && p.Level - strength > 3)
+            wage = Math.Max(wage, Math.Min(club.Wage - bill, Economy.Round(wage * (1 + VeteranLure * (p.Level - strength - 3)))));
         if (bill + wage > club.Wage) return;
-        if (!Goes(p.Id, p.Level, p.Age, strength, wage, seller == 0 ? null : seller).Goes) return;
+        if (!Goes(p.Id, p.Level, p.Age, strength, wage, seller == 0 ? null : seller, club.Club).Goes) return;
 
         long fee = 0;
         if (seller != 0)
@@ -471,7 +548,13 @@ public sealed partial class CareerGame
                 // which is not a transfer market, it is a shop (docs/roadmap.md, CareerGame.Market).
                 var (answer, asking) = TransferRules.Answer(fee, worth, Key(byClub, seller, p.Id));
                 if (answer == OfferAnswer.Countered && asking <= club.Transfer) fee = asking;
-                else if (answer != OfferAnswer.Accepted) return;
+                else if (answer != OfferAnswer.Accepted)
+                {
+                    // his club kept him — it said no, or asked more than the buyer has — from a move
+                    // he may have wanted, and he may not forget it (CareerGame.Suitors)
+                    Turned(p.Id, seller, club.Club, wage, d);
+                    return;
+                }
                 if (fee > club.Transfer) return;
             }
         }
@@ -512,7 +595,11 @@ public sealed partial class CareerGame
     {
         public bool CanSpare(int position, int level)
         {
-            if (position == Positions.GK && Keepers <= MinKeepers) return false;
+            // a keeper goes if two fit for the first team are left behind him, or if he is not one
+            // of them. A club does not need two keepers good enough to start — nobody has that —
+            // so it was never able to sell its first choice to anyone, and a big club whose keeper
+            // retired could buy nobody: Bayern played a 60 in goal for a season after Neuer
+            if (position == Positions.GK) return level < Floor - KeeperBelow || Keepers > MinKeepers;
             if (level < Floor) return true;
             var line = LineCover.Of(position);
             return Starters.GetValueOrDefault(line) - 1 >= Wanted.GetValueOrDefault(line);
@@ -554,6 +641,20 @@ public sealed partial class CareerGame
             // then kept it from ever buying one when he went
             squad.Count(p => p.Position == Positions.GK && p.Level >= floor - KeeperBelow));
     }
+
+    /// <summary>
+    /// What a man's age takes off him in a buyer's eyes: nothing to 30 (32 for a keeper), then
+    /// half a level a year. A club signs an older man when he is clearly the better player, or when
+    /// its manager likes experience (ManagerStyle.Fit, which is worth about a level either way),
+    /// and a younger one when there is little between them — there is no age past which nobody
+    /// would look. There used to be: nobody signed a man of 32 from a club or 34 without one, which
+    /// left half the world's good keepers, who play to 35 or 36, too old to be bought.
+    /// </summary>
+    internal static double AgeWeight(int age, int position) =>
+        Math.Max(0, age - (position == Positions.GK ? KeeperPrime : OutfieldPrime)) * AgeWeightPerYear;
+
+    const int OutfieldPrime = 30, KeeperPrime = 32;
+    const double AgeWeightPerYear = 0.5;
 
     /// <summary>How far below a side's starters a keeper can be and still count as one of its two.</summary>
     const int KeeperBelow = 6;

@@ -1,0 +1,76 @@
+{
+ "id": "euro-po",
+ "name": "Euro play-offs",
+ "short": "Play-offs",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [],
+  "holders": [],
+  "extra": [
+   {
+    "name": "Nations League group winners",
+    "count": 4,
+    "stage": "euro-po-f",
+    "rule": "the best-ranked 2026-27 Nations League group winners of Leagues A, B and C not already qualified, then League D's, then the best of the ranking",
+    "from": "unl",
+    "stages": [
+     "unl-a",
+     "unl-b",
+     "unl-c"
+    ],
+    "places": [
+     1,
+     1
+    ],
+    "fallback": [
+     "unl-d"
+    ]
+   }
+  ],
+  "members": [],
+  "notes": [
+   "The four runners-up left after the eight best qualify, and the four best-ranked Nations League group winners who have not qualified",
+   "UEFA's case where no host place is used: hosts qualify like anyone else"
+  ]
+ },
+ "stages": [
+  {
+   "id": "euro-po-f",
+   "name": "Play-offs",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": false,
+   "draw": "fixed",
+   "dates": [
+    "2028-03-24",
+    "2028-03-28"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "euro-gs",
+     "next": false
+    }
+   ],
+   "legs": 2,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "Four ties over two legs; each winner goes to the finals"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "UEFA keeps two places for the best-ranked hosts that don't qualify, and the play-off shrinks to two or three paths when they're used; here the hosts qualify like anyone else, which is UEFA's own case when no host place is used",
+  "Nations League group winners are ranked by points, goal difference and goals within each league, not by UEFA's overall Nations League ranking"
+ ]
+}

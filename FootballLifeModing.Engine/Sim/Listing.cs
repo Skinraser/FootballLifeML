@@ -40,17 +40,24 @@ public static class Listing
     /// <summary>
     /// What the club asks after <paramref name="weeksListed"/> window weeks without a sale. It comes
     /// down faster the more the club needs the money or the room, and the more of its bill his wages
-    /// are; and it does not come down past what the time left on his deal makes worth holding out
-    /// for — a man with years left is still worth a fair price, one leaving in the summer is worth
-    /// whatever anybody will give.
+    /// are, to what the time left on his deal makes worth holding out for — a man with years left
+    /// is still worth a fair price, one leaving in the summer is worth whatever anybody will give.
+    /// And if nobody has come for him even there, the club stops holding out: it keeps coming down,
+    /// a third as fast, to two fifths of that — a man it cannot sell at a fair price it would rather
+    /// sell cheaply than keep paying, or lose for nothing.
     /// </summary>
     /// <param name="wageWeight">His wages as a share of the club's wage bill.</param>
     public static long Asking(long opening, int weeksListed, double need, double wageWeight, int monthsLeft)
     {
         var pace = 0.015 + 0.03 * need + 0.5 * Math.Min(wageWeight, 0.1);
         var floor = (monthsLeft >= 12 ? 0.6 : monthsLeft >= 6 ? 0.45 : 0.25) * (1 - 0.3 * need);
-        return Economy.Round(opening * Math.Max(floor, 1 - pace * Math.Max(0, weeksListed)));
+        var down = 1 - pace * Math.Max(0, weeksListed);
+        var share = down >= floor ? down : Math.Max(floor * LastPrice, floor - (floor - down) / 3);
+        return Economy.Round(opening * share);
     }
+
+    /// <summary>How far under its fair floor a club will go for a man nobody wants even there.</summary>
+    public const double LastPrice = 0.4;
 
     /// <summary>
     /// Whether a club lets a man it has failed to sell go, paying off half of what his contract still

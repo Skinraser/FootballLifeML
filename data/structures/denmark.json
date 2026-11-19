@@ -68,7 +68,32 @@
         "playoff"
       ],
       "promotion": [],
-      "playoffs": [],
+      "playoffs": [
+        {
+          "for": "continental",
+          "id": "den-europe",
+          "takes": "last",
+          "to": "",
+          "places": [
+            4,
+            4
+          ],
+          "group": "Championship round",
+          "join": [
+            {
+              "group": "Relegation round",
+              "places": [
+                1,
+                1
+              ]
+            }
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "stages": [],
+          "seeding": "seeded"
+        }
+      ],
       "relegation": [
         {
           "to": "den-2",
@@ -82,7 +107,8 @@
       "verify": [
         "the bottom 2 of the relegation round go down to the 1st Division; no relegation play-off in the 2026/27 rules found",
         "season runs 24 Jul 2026 - 30 May 2027 (Wikipedia); the other dates are approximate",
-        "22 regular rounds, then a 6-club championship round and a 6-club relegation round of 10 matches each, points carried over in full"
+        "22 regular rounds, then a 6-club championship round and a 6-club relegation round of 10 matches each, points carried over in full",
+        "verify: the Conference League play-off (the Championship round's 4th against the Relegation round's winner, one two-legged tie) is for the last place UEFA's ranking gives off the table"
       ]
     },
     {
@@ -294,5 +320,85 @@
       ]
     }
   ],
-  "excluded": []
+  "excluded": [],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "den-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

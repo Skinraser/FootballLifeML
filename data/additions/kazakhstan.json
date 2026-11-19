@@ -43,15 +43,15 @@
           "db_id": 4610
         },
         {
-          "club": "FK Ertis Pavlodar",
+          "club": "Ertis Pavlodar",
           "db_id": 2988
         },
         {
-          "club": "FK Oqjetpes Kókshetaý",
+          "club": "Oqjetpes Kókshetaý",
           "db_id": 4578
         },
         {
-          "club": "FK Ūlytau Zhezkazgan",
+          "club": "Ūlytau Zhezkazgan",
           "db_id": 5482
         },
         {
@@ -113,7 +113,7 @@
           "db_id": 5484
         },
         {
-          "club": "FK Han-Täńiri Almaty",
+          "club": "Han-Täńiri Almaty",
           "db_id": 2758
         },
         {
@@ -125,7 +125,7 @@
           "db_id": 4580
         },
         {
-          "club": "FK Tūran Türkistan",
+          "club": "Tūran Türkistan",
           "db_id": 2729,
           "from": "Kazakhstan Premier League 2025 (relegated)"
         },
@@ -160,7 +160,7 @@
       ],
       "leaving": [
         {
-          "club": "FK AKAS Almaty",
+          "club": "AKAS Almaty",
           "db_id": 2963,
           "to_league": null,
           "why": "not in the 2026 First League (2025 First League side; not entered in the 2026 First or Second League lists on kpl.kz)"

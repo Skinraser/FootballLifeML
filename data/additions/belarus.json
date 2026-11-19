@@ -22,19 +22,19 @@
       ],
       "line_up": [
         {
-          "club": "FC Arsenal Dzerzhinsk",
+          "club": "Arsenal Dzerzhinsk",
           "db_id": 2256
         },
         {
-          "club": "FC BATE Borisov",
+          "club": "BATE Borisov",
           "db_id": 822
         },
         {
-          "club": "FC Dinamo Brest",
+          "club": "Dinamo Brest",
           "db_id": 679
         },
         {
-          "club": "FC Dinamo Minsk",
+          "club": "Dinamo Minsk",
           "db_id": 3659
         },
         {
@@ -42,7 +42,7 @@
           "db_id": 5120
         },
         {
-          "club": "FC Isloch Minsk Region",
+          "club": "Isloch Minsk Raion",
           "db_id": 6421
         },
         {
@@ -50,19 +50,19 @@
           "db_id": 2252
         },
         {
-          "club": "FC Naftan-Novopolotsk",
+          "club": "Naftan Novopolotsk",
           "db_id": 681
         },
         {
-          "club": "FC Neman Grodno",
+          "club": "Neman Grodno",
           "db_id": 3660
         },
         {
-          "club": "FC Slavia Mozyr",
+          "club": "Slavia Mozyr",
           "db_id": 824
         },
         {
-          "club": "FC Torpedo-BelAZ Zhodino",
+          "club": "Torpedo-BelAZ Zhodino",
           "db_id": 4585
         },
         {
@@ -79,7 +79,7 @@
           "from": "Belarusian First League (2025 champions)"
         },
         {
-          "club": "Dnepr-Mogilev",
+          "club": "Dnepr Mogilev",
           "db_id": 2257,
           "from": "Belarusian First League (2025 runners-up)"
         },
@@ -91,13 +91,13 @@
       ],
       "leaving": [
         {
-          "club": "FC Molodechno-2018",
+          "club": "FC Molodechno",
           "db_id": 680,
           "to_league": "Belarusian First League",
           "why": "relegated (16th in 2025)"
         },
         {
-          "club": "FC Slutsk-2024",
+          "club": "FC Slutsk",
           "db_id": 2253,
           "to_league": "Belarusian First League",
           "why": "relegated (15th in 2025)"
@@ -159,7 +159,7 @@
           "db_id": 2457
         },
         {
-          "club": "FC Slonim–2017",
+          "club": "FC Slonim",
           "db_id": 2254
         },
         {
@@ -175,12 +175,12 @@
           "db_id": 4587
         },
         {
-          "club": "FC Molodechno-2018",
+          "club": "FC Molodechno",
           "db_id": 680,
           "from": "Belarusian Highest League"
         },
         {
-          "club": "FC Slutsk-2024",
+          "club": "FC Slutsk",
           "db_id": 2253,
           "from": "Belarusian Highest League"
         },
@@ -190,7 +190,7 @@
           "from": "Belarusian Highest League"
         },
         {
-          "club": "FC SKA-1938 Minsk",
+          "club": "SKA-1938 Minsk",
           "db_id": null,
           "from": "Belarusian Second League (2025 champions; not in the database)"
         },
@@ -208,7 +208,7 @@
           "why": "promoted (won the 2025 promotion play-off)"
         },
         {
-          "club": "Dnepr-Mogilev",
+          "club": "Dnepr Mogilev",
           "db_id": 2257,
           "to_league": "Belarusian Highest League",
           "why": "promoted (2025 runners-up)"
@@ -222,7 +222,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FC SKA-1938 Minsk",
+          "name": "SKA-1938 Minsk",
           "short_name": "SKA-1938",
           "sources": [
             "https://stat.football.by/stat/belarus/2026_1/teams/43/",

@@ -216,6 +216,8 @@ public static class StructureCheck
             if (down != up)
                 p.Add(new(upper[0].Id, $"Between level {level} and {level + 1}: {Clubs(down)} {(down == 1 ? "goes" : "go")} down but {up} {(up == 1 ? "comes" : "come")} up, so the leagues would change size"));
         }
+        // which club takes each continental place, and the play-offs some of them are played for
+        p.AddRange(ContinentalCheck.OfCountry(s));
         return p;
     }
 
@@ -401,6 +403,12 @@ public static class StructureCheck
             foreach (var e in c.Entries)
             {
                 if (!roundIds.Contains(e.Round)) Add($"an entry names the round '{e.Round}', which it doesn't have");
+                if (e.Clubs.Count > 0)
+                {
+                    if (e.League.Length > 0) Add("an entry names both a league and clubs");
+                    if (e.Clubs.Any(n => n.Trim().Length == 0)) Add("an entry names a club with no name");
+                    continue;
+                }
                 if (!leagues.Contains(e.League)) Add($"an entry names '{e.League}', which isn't a league of this country");
                 if (e.Selection != CupSelections.All && e.Count is not > 0) Add("an entry that picks some of a league's clubs needs how many");
             }

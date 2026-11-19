@@ -42,7 +42,7 @@
           "from": "Brazilian National Second Division (promoted, 2025 Série B)"
         },
         {
-          "club": "Clube do Remo",
+          "club": "Remo",
           "db_id": 11122,
           "from": "Brazilian National Second Division (promoted, 2025 Série B)"
         },
@@ -60,11 +60,11 @@
           "db_id": 11031
         },
         {
-          "club": "Esporte Clube Bahia SAF",
+          "club": "Bahia",
           "db_id": 11087
         },
         {
-          "club": "Esporte Clube Vitória",
+          "club": "Vitória",
           "db_id": 11067
         },
         {
@@ -72,7 +72,7 @@
           "db_id": 11044
         },
         {
-          "club": "Fluminense Football Club",
+          "club": "Fluminense",
           "db_id": 11045
         },
         {
@@ -80,7 +80,7 @@
           "db_id": 11046
         },
         {
-          "club": "Mirassol Futebol Clube",
+          "club": "Mirassol",
           "db_id": 11136
         },
         {
@@ -92,15 +92,15 @@
           "db_id": 11089
         },
         {
-          "club": "Santos Futebol Clube",
+          "club": "Santos",
           "db_id": 11048
         },
         {
-          "club": "Sport Club Internacional",
+          "club": "Internacional",
           "db_id": 11047
         },
         {
-          "club": "São Paulo Futebol Clube",
+          "club": "São Paulo",
           "db_id": 11049
         },
         {
@@ -122,11 +122,11 @@
       ],
       "line_up": [
         {
-          "club": "América Futebol Clube SAF (MG)",
+          "club": "América-MG",
           "db_id": 11085
         },
         {
-          "club": "Athletic Club SAF (MG)",
+          "club": "Athletic-MG",
           "db_id": 11138
         },
         {
@@ -134,37 +134,37 @@
           "db_id": 11086
         },
         {
-          "club": "Avaí Futebol Clube",
+          "club": "Avaí",
           "db_id": 11166
         },
         {
-          "club": "Botafogo Futebol Clube (SP)",
+          "club": "Botafogo-SP",
           "db_id": 11206
         },
         {
-          "club": "Ceará Sporting Club",
+          "club": "Ceará",
           "db_id": 11088,
           "from": "Brazilian National First Division (relegated, 2025 Série A)"
         },
         {
-          "club": "Clube Náutico Capibaribe",
+          "club": "Náutico",
           "db_id": 11898,
           "from": "Brazilian National Third Division (promoted, 2025 Série C)"
         },
         {
-          "club": "Clube de Regatas Brasil",
+          "club": "CRB",
           "db_id": 11091
         },
         {
-          "club": "Criciúma Esporte Clube",
+          "club": "Criciúma",
           "db_id": 11896
         },
         {
-          "club": "Cuiabá Esporte Clube SAF",
+          "club": "Cuiabá",
           "db_id": 11893
         },
         {
-          "club": "Esporte Clube Juventude",
+          "club": "Juventude",
           "db_id": 11120,
           "from": "Brazilian National First Division (relegated, 2025 Série A)"
         },
@@ -174,11 +174,11 @@
           "from": "Brazilian National First Division (relegated, 2025 Série A)"
         },
         {
-          "club": "Goiás Esporte Clube",
+          "club": "Goiás",
           "db_id": 11066
         },
         {
-          "club": "Grêmio Novorizontino SAF",
+          "club": "Novorizontino",
           "db_id": 11425
         },
         {
@@ -187,7 +187,7 @@
           "from": "Brazilian National Third Division (promoted, 2025 Série C)"
         },
         {
-          "club": "Operário Ferroviário Esporte Clube",
+          "club": "Operário-PR",
           "db_id": 11131
         },
         {
@@ -196,7 +196,7 @@
           "from": "Brazilian National Third Division (promoted, 2025 Série C)"
         },
         {
-          "club": "Sport Club do Recife",
+          "club": "Sport",
           "db_id": 11902,
           "from": "Brazilian National First Division (relegated, 2025 Série A)"
         },
@@ -206,7 +206,7 @@
           "from": "Brazilian National Third Division (promoted, 2025 Série C)"
         },
         {
-          "club": "Vila Nova Futebol Clube",
+          "club": "Vila Nova",
           "db_id": 11172
         }
       ],
@@ -230,15 +230,15 @@
           "from": "Brazilian National Second Division (relegated, 2025 Série B)"
         },
         {
-          "club": "Anápolis Futebol Clube",
+          "club": "Anápolis",
           "db_id": 11821
         },
         {
-          "club": "Associação Desportiva Confiança SAF",
+          "club": "Confiança",
           "db_id": 11840
         },
         {
-          "club": "Botafogo Futebol Clube SAF (PB)",
+          "club": "Botafogo-PB",
           "db_id": 11827
         },
         {
@@ -259,11 +259,11 @@
           "db_id": 11836
         },
         {
-          "club": "Floresta Esporte Clube",
+          "club": "Floresta",
           "db_id": 11441
         },
         {
-          "club": "Guarani Futebol Clube",
+          "club": "Guarani",
           "db_id": 11897
         },
         {
@@ -271,7 +271,7 @@
           "db_id": 11841
         },
         {
-          "club": "Ituano Futebol Clube",
+          "club": "Ituano",
           "db_id": 11168
         },
         {
@@ -279,7 +279,7 @@
           "db_id": 11426
         },
         {
-          "club": "Paysandu Sport Club",
+          "club": "Paysandu",
           "db_id": 11899,
           "from": "Brazilian National Second Division (relegated, 2025 Série B)"
         },
@@ -289,39 +289,39 @@
           "from": "Brazilian National Second Division (relegated, 2025 Série B)"
         },
         {
-          "club": "Ypiranga Futebol Clube (RS)",
+          "club": "Ypiranga-RS",
           "db_id": 11895
         },
         {
-          "club": "Barra Futebol Clube (SC)",
+          "club": "Barra",
           "db_id": null,
           "from": "2025 Série D semi-finalist (Série D not in the database)"
         },
         {
-          "club": "Associação Atlética Internacional (Limeira)",
+          "club": "Inter de Limeira",
           "db_id": null,
           "from": "2025 Série D semi-finalist (Série D not in the database)"
         },
         {
-          "club": "Maranhão Atlético Clube",
+          "club": "Maranhão",
           "db_id": null,
           "from": "2025 Série D semi-finalist (Série D not in the database)"
         },
         {
-          "club": "Santa Cruz Futebol Clube",
+          "club": "Santa Cruz",
           "db_id": null,
           "from": "2025 Série D semi-finalist (Série D not in the database)"
         }
       ],
       "leaving": [
         {
-          "club": "ABC Futebol Clube",
+          "club": "ABC",
           "db_id": 11165,
           "to_league": null,
           "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
         },
         {
-          "club": "Centro Sportivo Alagoano",
+          "club": "CSA",
           "db_id": 11167,
           "to_league": null,
           "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
@@ -333,7 +333,7 @@
           "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
         },
         {
-          "club": "Tombense Futebol Clube",
+          "club": "Tombense",
           "db_id": 11891,
           "to_league": null,
           "why": "relegated from 2025 Série C; plays 2026 Série D (not in the database)"
@@ -341,7 +341,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Barra Futebol Clube (SC)",
+          "name": "Barra",
           "short_name": "Barra",
           "sources": [
             "https://www.fotmob.com/teams/1320333/squad/barra-fc",
@@ -630,7 +630,7 @@
           ]
         },
         {
-          "name": "Associação Atlética Internacional (Limeira)",
+          "name": "Inter de Limeira",
           "short_name": "Inter de Limeira",
           "sources": [
             "https://www.fotmob.com/teams/581840/squad/inter-de-limeira",
@@ -937,7 +937,7 @@
           ]
         },
         {
-          "name": "Maranhão Atlético Clube",
+          "name": "Maranhão",
           "short_name": "Maranhão",
           "sources": [
             "https://www.fotmob.com/teams/197781/squad/maranhao",
@@ -1163,7 +1163,7 @@
           ]
         },
         {
-          "name": "Santa Cruz Futebol Clube",
+          "name": "Santa Cruz",
           "short_name": "Santa Cruz",
           "sources": [
             "https://www.fotmob.com/teams/9920/squad/santa-cruz",

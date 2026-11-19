@@ -173,7 +173,11 @@ const SET_PIECES: [string, string][] = [
   styles: `
     .tactics { display: grid; grid-template-columns: 320px minmax(0, 1fr) 360px; gap: 18px; height: 100%; min-height: 0; }
     .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; overflow-y: auto; }
+    /* a panel in a scrolling column keeps its own height: left to shrink, it is squeezed under
+       its content and the foot of it — the set-piece takers, the last line of the ratings — is
+       cut off with no way to reach it, because the column itself then has nothing to scroll. */
     .col > .panel { display: flex; flex-direction: column; gap: 10px; }
+    .col > .panel:not(.squad) { flex: none; }
     .muted { color: var(--faint); font-size: 12px; }
     .small { font-size: 11px; }
     .label.good { color: #6fe6d3; }

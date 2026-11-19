@@ -100,13 +100,19 @@
           <section class="box main-col">
             <div class="box-head"><h3>Who enters</h3></div>
             <p class="hint-text">Each row lets some or all of a league's clubs in at a round. A club takes the first row that picks it,
-              so put the narrower rows (clubs in Europe, the newly promoted) above the "all" row of the same league.</p>
+              so put the narrower rows (clubs in Europe, the newly promoted) above the "all" row of the same league.
+              A row of named clubs takes them from whatever league they play in, and makes them this country's:
+              they leave their league country's cup and continental places (Liechtenstein's clubs in Switzerland).</p>
         @for (e of cup().entries; track $index; let i = $index; let last = $last) {
           <div class="entry">
             <mat-form-field subscriptSizing="dynamic" class="league"><mat-label>League</mat-label>
-              <mat-select [value]="e.league" (selectionChange)="edit(entryWriter(e, 'league', $event.value))">
+              <mat-select [value]="e.league" (selectionChange)="setLeague(e, $event.value)">
                 @for (l of leagueChoices(); track l.id) { <mat-option [value]="l.id">{{ l.label }}</mat-option> }
               </mat-select></mat-form-field>
+            @if (e.league === '') {
+              <mat-form-field subscriptSizing="dynamic" class="named"><mat-label>Clubs, one per line, as the data names them</mat-label>
+                <textarea matInput rows="4" [ngModel]="clubsText(e)" (ngModelChange)="setClubs(e, $event)"></textarea></mat-form-field>
+            } @else {
             <mat-form-field subscriptSizing="dynamic" class="selection"><mat-label>Clubs</mat-label>
               <mat-select [value]="e.selection" (selectionChange)="setSelection(e, $event.value)">
                 @for (k of catalog().cupSelections; track k.key) { <mat-option [value]="k.key">{{ k.label }}</mat-option> }
@@ -114,6 +120,7 @@
             @if (e.selection !== 'all') {
               <mat-form-field subscriptSizing="dynamic" class="count"><mat-label>How many</mat-label>
                 <input matInput type="number" min="1" [ngModel]="e.count" (ngModelChange)="edit(entryWriter(e, 'count', num($event, 1)))" /></mat-form-field>
+            }
             }
             <mat-form-field subscriptSizing="dynamic" class="at"><mat-label>Enter at</mat-label>
               <mat-select [value]="e.round" (selectionChange)="edit(entryWriter(e, 'round', $event.value))">
@@ -123,6 +130,13 @@
             <button matButton class="icon" (click)="moveEntry(i, 1)" [disabled]="last" aria-label="Move down">↓</button>
             <button matButton class="icon" (click)="removeEntry(i)" aria-label="Remove row">✕</button>
           </div>
+          @if (e.league === '' && e.clubs?.length) {
+            <div class="named-list">
+              @for (n of e.clubs; track $index) {
+                <span class="chip" [class.missing]="namedClubs()[n] === null">{{ n }} <span class="muted">· {{ whereIs(n) }}</span></span>
+              }
+            </div>
+          }
         }
         <button matButton="tonal" (click)="addEntry()">Add a row</button>
         @if (leftOut().length) {

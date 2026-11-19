@@ -33,6 +33,8 @@ export class CupEditor {
   /** A league or cup to open, from a link on this page. */
   readonly open = output<string>();
   readonly remove = output<void>();
+  /** Each club an entry names, with the league the data has it in (null: not in the data). */
+  readonly namedClubs = input<Record<string, string | null>>({});
 
   protected readonly nice = niceDate;
   /** The round open in the round editor. */
@@ -59,7 +61,7 @@ export class CupEditor {
       const last = i === c.rounds.length - 1;
       return {
         r, i, last, p,
-        entering: c.entries.filter(e => e.round === r.id).map(e => `${this.nameOf(e.league)} · ${e.selection === 'all' ? 'all' : (e.count ?? '?') + ' ' + (this.choice(cat.cupSelections, e.selection)?.label ?? e.selection).toLowerCase()}`),
+        entering: c.entries.filter(e => e.round === r.id).map(e => e.clubs?.length ? `${e.clubs.length} named clubs` : `${this.nameOf(e.league)} · ${e.selection === 'all' ? 'all' : (e.count ?? '?') + ' ' + (this.choice(cat.cupSelections, e.selection)?.label ?? e.selection).toLowerCase()}`),
         ties: p ? `${p.matches} ${last ? (p.matches === 1 ? 'match' : 'matches') : p.matches === 1 ? 'tie' : 'ties'}` : '',
         clubs: p ? `${p.clubs} clubs${p.byes ? ` · ${p.byes} bye${p.byes === 1 ? '' : 's'}` : ''}` : '',
         dates: r.legs === 2 ? `${niceDate(r.date)} · ${niceDate(r.secondDate)}` : niceDate(r.date),
@@ -93,7 +95,9 @@ export class CupEditor {
     const leagues = [...s.leagues].sort((a, b) => a.level - b.level || a.name.localeCompare(b.name))
       .map(l => ({ id: l.id, label: `${l.name}  ·  level ${l.level}` }));
     const groups = s.groups.map(g => ({ id: g.id, label: `All of level ${g.level} (${g.leagues.length} leagues)` }));
-    return [...leagues, ...groups];
+    // clubs named one by one, from whatever league they play in: a country whose clubs play in
+    // another's (Liechtenstein's, in Switzerland)
+    return [...leagues, ...groups, { id: '', label: 'Named clubs, from any league' }];
   });
 
   protected readonly otherCups = computed(() => (this.version(), this.structure().cups.filter(c => c !== this.cup() && c.kind === 'knockout')));
@@ -215,6 +219,32 @@ export class CupEditor {
 
   protected removeEntry(i: number) {
     this.edit(() => this.cup().entries.splice(i, 1));
+  }
+
+  protected setLeague(e: CupEntry, league: string) {
+    this.edit(() => {
+      e.league = league;
+      if (league === '') {
+        e.selection = 'all';
+        e.count = null;
+        e.clubs = e.clubs ?? [];
+      } else {
+        delete e.clubs;
+      }
+    });
+  }
+
+  protected clubsText(e: CupEntry) { return (e.clubs ?? []).join('\n'); }
+
+  protected setClubs(e: CupEntry, text: string) {
+    this.edit(() => (e.clubs = text.split('\n').map(x => x.trim()).filter(x => x.length > 0)));
+  }
+
+  /** Where the data has a named club: its league, or a note that it lacks it. */
+  protected whereIs(name: string) {
+    const known = this.namedClubs();
+    if (!(name in known)) return 'checked when saved';
+    return known[name] ?? 'not in the data: skipped';
   }
 
   protected setSelection(e: CupEntry, selection: string) {

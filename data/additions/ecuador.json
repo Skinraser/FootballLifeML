@@ -24,23 +24,23 @@
       ],
       "line_up": [
         {
-          "club": "Barcelona Sporting Club",
+          "club": "Barcelona SC",
           "db_id": 11107
         },
         {
-          "club": "Club Deportivo Cuenca",
+          "club": "Deportivo Cuenca",
           "db_id": 11204
         },
         {
-          "club": "Club Deportivo Universidad Católica del Ecuador",
+          "club": "Universidad Católica del Ecuador",
           "db_id": 11927
         },
         {
-          "club": "Club Sport Emelec",
+          "club": "Emelec",
           "db_id": 11188
         },
         {
-          "club": "Delfín Sporting Club",
+          "club": "Delfín",
           "db_id": 11921
         },
         {
@@ -48,7 +48,7 @@
           "db_id": 11108
         },
         {
-          "club": "Libertad Fútbol Club de Loja",
+          "club": "Libertad FC",
           "db_id": 11471
         },
         {
@@ -64,11 +64,11 @@
           "db_id": 12049
         },
         {
-          "club": "Orense Sporting Club",
+          "club": "Orense",
           "db_id": 12060
         },
         {
-          "club": "Sociedad Deportiva Aucas",
+          "club": "Aucas",
           "db_id": 11133
         },
         {
@@ -81,19 +81,19 @@
           "from": "Ecuadorian Serie B"
         },
         {
-          "club": "Leones Fútbol Club",
+          "club": "Leones FC",
           "db_id": 11476,
           "from": "Ecuadorian Serie B"
         },
         {
-          "club": "Manta Fútbol Club",
+          "club": "Manta",
           "db_id": 11926,
           "from": "Ecuadorian Serie B"
         }
       ],
       "leaving": [
         {
-          "club": "Cumbayá Fútbol Club",
+          "club": "Cumbayá",
           "db_id": 11456,
           "to_league": "Ecuadorian Serie B",
           "why": "plays Serie B in 2026 (relegated)"
@@ -105,7 +105,7 @@
           "why": "administratively relegated to Serie B in December 2025"
         },
         {
-          "club": "Imbabura Sporting Club",
+          "club": "Imbabura",
           "db_id": 12035,
           "to_league": null,
           "why": "relegated from Serie B 2025 to the Segunda Categoría (not in the database)"
@@ -126,31 +126,31 @@
       ],
       "line_up": [
         {
-          "club": "22 de Julio Fútbol Club",
+          "club": "22 de Julio",
           "db_id": 11652
         },
         {
-          "club": "9 de Octubre Fútbol Club",
+          "club": "9 de Octubre",
           "db_id": 11930
         },
         {
-          "club": "Gualaceo Sporting Club",
+          "club": "Gualaceo",
           "db_id": 12051
         },
         {
-          "club": "Independiente Jrs.",
+          "club": "Independiente Juniors",
           "db_id": 12068
         },
         {
-          "club": "San Antonio Fútbol Club",
+          "club": "San Antonio FC Ibarra",
           "db_id": 11480
         },
         {
-          "club": "Vinotinto F.C.",
+          "club": "Vinotinto",
           "db_id": 11748
         },
         {
-          "club": "Cumbayá Fútbol Club",
+          "club": "Cumbayá",
           "db_id": 11456,
           "from": "Ecuadorian Serie A"
         },
@@ -165,17 +165,17 @@
           "from": "Segunda Categoría"
         },
         {
-          "club": "Liga Deportiva Universitaria de Portoviejo",
+          "club": "LDU Portoviejo",
           "db_id": null,
           "from": "Segunda Categoría"
         },
         {
-          "club": "Sociedad Deportivo Santo Domingo",
+          "club": "Santo Domingo",
           "db_id": null,
           "from": null
         },
         {
-          "club": "Atlético Fútbol Club (Guayaquil)",
+          "club": "Atlético FC Guayaquil",
           "db_id": null,
           "from": null
         }
@@ -188,13 +188,13 @@
           "why": "promoted as 2025 Serie B champion"
         },
         {
-          "club": "Leones Fútbol Club",
+          "club": "Leones FC",
           "db_id": 11476,
           "to_league": "Ecuadorian Serie A",
           "why": "promoted as 2025 Serie B runner-up"
         },
         {
-          "club": "Manta Fútbol Club",
+          "club": "Manta",
           "db_id": 11926,
           "to_league": "Ecuadorian Serie A",
           "why": "in Serie A since 2025"
@@ -482,7 +482,7 @@
           ]
         },
         {
-          "name": "Liga Deportiva Universitaria de Portoviejo",
+          "name": "LDU Portoviejo",
           "short_name": "Liga de Portoviejo",
           "sources": [
             "https://es.wikipedia.org/wiki/Liga_Deportiva_Universitaria_de_Portoviejo",
@@ -687,7 +687,7 @@
           ]
         },
         {
-          "name": "Sociedad Deportivo Santo Domingo",
+          "name": "Santo Domingo",
           "short_name": "Santo Domingo",
           "sources": [
             "https://es.wikipedia.org/wiki/Sociedad_Deportivo_Santo_Domingo",
@@ -1027,7 +1027,7 @@
           ]
         },
         {
-          "name": "Atlético Fútbol Club (Guayaquil)",
+          "name": "Atlético FC Guayaquil",
           "short_name": "Atlético FC",
           "sources": [
             "https://es.wikipedia.org/wiki/Atl%C3%A9tico_F%C3%BAtbol_Club_(Guayaquil)",
@@ -1273,7 +1273,7 @@
       ],
       "squad_additions": [
         {
-          "club": "22 de Julio Fútbol Club",
+          "club": "22 de Julio",
           "sources": [
             "https://es.wikipedia.org/wiki/22_de_Julio_F%C3%BAtbol_Club",
             "https://www.besoccer.com/team/squad/22-de-julio-fc"

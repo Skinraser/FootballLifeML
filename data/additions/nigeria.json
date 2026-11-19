@@ -23,19 +23,19 @@
       ],
       "line_up": [
         {
-          "club": "Abia Warriors F.C.",
+          "club": "Abia Warriors",
           "db_id": 8022
         },
         {
-          "club": "Barau F.C.",
+          "club": "Barau FC",
           "db_id": 8506
         },
         {
-          "club": "Bendel Insurance F.C.",
+          "club": "Bendel Insurance",
           "db_id": 7994
         },
         {
-          "club": "Doma United F.C.",
+          "club": "Doma United",
           "db_id": 8372
         },
         {
@@ -43,43 +43,43 @@
           "db_id": 8632
         },
         {
-          "club": "Enyimba Aba F.C.",
+          "club": "Enyimba",
           "db_id": 8623
         },
         {
-          "club": "Ikorodu City F.C.",
+          "club": "Ikorodu City",
           "db_id": 8106
         },
         {
-          "club": "Inter Lagos F.C.",
+          "club": "Inter Lagos",
           "db_id": 8468
         },
         {
-          "club": "Kano Pillars F.C.",
+          "club": "Kano Pillars",
           "db_id": 8818
         },
         {
-          "club": "Katsina United F.C.",
+          "club": "Katsina United",
           "db_id": 8154
         },
         {
-          "club": "Kun Khalifat F.C.",
+          "club": "Kun Khalifat",
           "db_id": 8416
         },
         {
-          "club": "Kwara United F.C.",
+          "club": "Kwara United",
           "db_id": 8815
         },
         {
-          "club": "Nasarawa United F.C.",
+          "club": "Nasarawa United",
           "db_id": 8958
         },
         {
-          "club": "Niger Tornadoes F.C.",
+          "club": "Niger Tornadoes",
           "db_id": 8816
         },
         {
-          "club": "Plateau United F.C.",
+          "club": "Plateau United",
           "db_id": 8631
         },
         {
@@ -87,25 +87,25 @@
           "db_id": 8817
         },
         {
-          "club": "Rivers United F.C.",
+          "club": "Rivers United",
           "db_id": 8132
         },
         {
-          "club": "Shooting Stars S.C.",
+          "club": "Shooting Stars",
           "db_id": 7838
         },
         {
-          "club": "Sporting Lagos F.C.",
+          "club": "Sporting Lagos",
           "db_id": 8413
         },
         {
-          "club": "Warri Wolves F.C.",
+          "club": "Warri Wolves",
           "db_id": 8630
         }
       ],
       "leaving": [
         {
-          "club": "Remo Stars F.C.",
+          "club": "Remo Stars",
           "db_id": 8163,
           "to_league": "Nigerian Second Division A",
           "why": "relegated to the NNL after 2025/26, drawn into Conference A"
@@ -124,12 +124,12 @@
       ],
       "line_up": [
         {
-          "club": "Remo Stars F.C.",
+          "club": "Remo Stars",
           "db_id": 8163,
           "from": "Nigerian Premier League"
         },
         {
-          "club": "Crown F.C. Ogbomosho",
+          "club": "Crown FC",
           "db_id": 7819
         },
         {
@@ -137,42 +137,42 @@
           "db_id": 8527
         },
         {
-          "club": "Edel F.C. of Oba",
+          "club": "Edel FC",
           "db_id": 8448
         },
         {
-          "club": "Sunshine Stars F.C.",
+          "club": "Sunshine Stars",
           "db_id": 8820
         },
         {
-          "club": "Heartland F.C.",
+          "club": "Heartland",
           "db_id": 8627
         },
         {
-          "club": "Abeokuta Stormers S.C.",
+          "club": "Abeokuta Stormers",
           "db_id": 8298,
           "from": "Nigerian Second Division B"
         },
         {
-          "club": "Rovers F.C. of Calabar",
+          "club": "Calabar Rovers",
           "db_id": 8626,
           "from": "Nigerian Second Division B (bought OYC FC's Conference A place)"
         },
         {
-          "club": "Eko United F.C.",
+          "club": "Eko United",
           "db_id": null,
           "from": "Nationwide League One (promoted)"
         }
       ],
       "leaving": [
         {
-          "club": "Abia Comets F.C.",
+          "club": "Abia Comets",
           "db_id": 8209,
           "to_league": "Nigerian Second Division B",
           "why": "drawn into Conference B"
         },
         {
-          "club": "Bayelsa United F.C.",
+          "club": "Bayelsa United",
           "db_id": 8967,
           "to_league": "Nigerian Second Division B",
           "why": "drawn into Conference B"
@@ -184,13 +184,13 @@
           "why": "drawn into Conference B"
         },
         {
-          "club": "Smart City F.C. of Lagos",
+          "club": "Smart City FC",
           "db_id": 8374,
           "to_league": "Nigerian Second Division B",
           "why": "drawn into Conference B"
         },
         {
-          "club": "El-Kanemi Warriors F.C.",
+          "club": "El-Kanemi Warriors",
           "db_id": 8624,
           "to_league": null,
           "why": "in NNL Conference C (North), not in the database"
@@ -202,7 +202,7 @@
           "why": "in NNL Conference D (North), not in the database"
         },
         {
-          "club": "Gateway United F.C.",
+          "club": "Gateway United",
           "db_id": 8960,
           "to_league": null,
           "why": "relegated to the Nationwide League One after 2025/26"
@@ -210,7 +210,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Eko United F.C.",
+          "name": "Eko United",
           "short_name": "Eko United",
           "home_kit": "plain #ffd700 #000000 #ffd700",
           "sources": [
@@ -411,19 +411,19 @@
       ],
       "line_up": [
         {
-          "club": "Akwa United F.C.",
+          "club": "Akwa United",
           "db_id": 8583
         },
         {
-          "club": "Abakaliki F.C.",
+          "club": "Abakaliki FC",
           "db_id": 8529
         },
         {
-          "club": "Ekiti United F.C.",
+          "club": "Ekiti United",
           "db_id": 8268
         },
         {
-          "club": "Bayelsa United F.C.",
+          "club": "Bayelsa United",
           "db_id": 8967,
           "from": "Nigerian Second Division A"
         },
@@ -433,53 +433,53 @@
           "from": "Nigerian Second Division A"
         },
         {
-          "club": "Abia Comets F.C.",
+          "club": "Abia Comets",
           "db_id": 8209,
           "from": "Nigerian Second Division A (bought Right2Win FC's place)"
         },
         {
-          "club": "Smart City F.C. of Lagos",
+          "club": "Smart City FC",
           "db_id": 8374,
           "from": "Nigerian Second Division A"
         },
         {
-          "club": "Dokkar Khairu F.C.",
+          "club": "Dokkar Khairu FC",
           "db_id": null,
           "from": "Nationwide League One (promoted)"
         },
         {
-          "club": "Akubudike F.C.",
+          "club": "Akubudike FC",
           "db_id": null,
           "from": "bought Solution FC's NNL place"
         }
       ],
       "leaving": [
         {
-          "club": "Abeokuta Stormers S.C.",
+          "club": "Abeokuta Stormers",
           "db_id": 8298,
           "to_league": "Nigerian Second Division A",
           "why": "drawn into Conference A"
         },
         {
-          "club": "Rovers F.C. of Calabar",
+          "club": "Calabar Rovers",
           "db_id": 8626,
           "to_league": "Nigerian Second Division A",
           "why": "drawn into Conference A (bought OYC FC's place)"
         },
         {
-          "club": "First Bank F.C.",
+          "club": "First Bank",
           "db_id": 8909,
           "to_league": null,
           "why": "relegated to the Nationwide League One after 2025/26"
         },
         {
-          "club": "Osun United F.C., Osogbo",
+          "club": "Osun United",
           "db_id": 8153,
           "to_league": null,
           "why": "relegated to the Nationwide League One after 2025/26"
         },
         {
-          "club": "Solution F.C. of Anambra",
+          "club": "Solution FC",
           "db_id": 8471,
           "to_league": null,
           "why": "Anambra State withdrew funding; its NNL place was sold to Akubudike FC"
@@ -487,7 +487,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Dokkar Khairu F.C.",
+          "name": "Dokkar Khairu FC",
           "short_name": "Dokkar Khairu",
           "sources": [
             "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",
@@ -673,7 +673,7 @@
           ]
         },
         {
-          "name": "Akubudike F.C.",
+          "name": "Akubudike FC",
           "short_name": "Akubudike",
           "sources": [
             "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nigeria_National_League",

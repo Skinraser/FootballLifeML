@@ -1,0 +1,131 @@
+{
+ "id": "ofc-nations-cup",
+ "name": "OFC Men's Nations Cup",
+ "short": "OFC Nations Cup",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "ranking",
+      "stage": "onc-gs",
+      "count": 8
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Eight teams, two groups of four"
+  ]
+ },
+ "stages": [
+  {
+   "id": "onc-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 8,
+   "groups": 2,
+   "meetings": 1,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2028-06-10",
+    "2028-06-14",
+    "2028-06-18"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "onc-sf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "onc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-24"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "onc-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "onc-f",
+   "name": "Final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-28"
+   ],
+   "out": [],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "The format follows the 2024 edition; the 2028 one was not published",
+  "The field is the confederation's best eight in the ranking, not a qualified one"
+ ]
+}

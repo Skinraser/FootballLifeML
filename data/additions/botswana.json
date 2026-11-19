@@ -26,7 +26,7 @@
           "db_id": 8619
         },
         {
-          "club": "Extension Gunners FC",
+          "club": "Extension Gunners",
           "db_id": 8621
         },
         {
@@ -34,7 +34,7 @@
           "db_id": 7816
         },
         {
-          "club": "Jwaneng Galaxy FC",
+          "club": "Jwaneng Galaxy",
           "db_id": 8060
         },
         {
@@ -42,11 +42,11 @@
           "db_id": 8453
         },
         {
-          "club": "Mochudi Centre Chiefs FC",
+          "club": "Mochudi Centre Chiefs",
           "db_id": 8620
         },
         {
-          "club": "Morupule Wanderers FC",
+          "club": "Morupule Wanderers",
           "db_id": 8272
         },
         {
@@ -58,19 +58,19 @@
           "db_id": 8023
         },
         {
-          "club": "Police XI FC",
+          "club": "Police XI",
           "db_id": 8617
         },
         {
-          "club": "Sua Flamingoes FC",
+          "club": "Sua Flamingoes",
           "db_id": 8316
         },
         {
-          "club": "TAFIC FC",
+          "club": "TAFIC",
           "db_id": 8622
         },
         {
-          "club": "Township Rollers FC",
+          "club": "Township Rollers",
           "db_id": 8618
         },
         {
@@ -91,19 +91,19 @@
       ],
       "leaving": [
         {
-          "club": "Black Lions FC Gaborone",
+          "club": "Black Lions",
           "db_id": 8558,
           "to_league": null,
           "why": "relegated to the First Division (not in the database) after 2025-26"
         },
         {
-          "club": "Calendar Stars FC",
+          "club": "Calendar Stars",
           "db_id": 8536,
           "to_league": null,
           "why": "relegated to the First Division (not in the database) after 2025-26"
         },
         {
-          "club": "Santa Green FC",
+          "club": "Santa Green",
           "db_id": 8556,
           "to_league": null,
           "why": "relegated to the First Division (not in the database) after 2025-26"

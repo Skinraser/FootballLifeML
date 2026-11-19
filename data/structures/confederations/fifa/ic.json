@@ -1,0 +1,208 @@
+{
+ "id": "ic",
+ "name": "FIFA Intercontinental Cup",
+ "short": "Intercontinental",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "OFC"
+    ],
+    "places": [
+     {
+      "slot": "OFC Champions League winner",
+      "stage": "ic-r1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "of": "afc/acle",
+    "place": "winner",
+    "stage": "ic-r1",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   },
+   {
+    "of": "caf/cl",
+    "place": "winner",
+    "stage": "ic-aap",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   },
+   {
+    "of": "conmebol/lib",
+    "place": "winner",
+    "stage": "ic-derby",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   },
+   {
+    "of": "concacaf/ccc",
+    "place": "winner",
+    "stage": "ic-derby",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   },
+   {
+    "of": "uefa/ucl",
+    "place": "winner",
+    "stage": "ic-final",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   }
+  ],
+  "extra": [],
+  "members": [],
+  "notes": []
+ },
+ "stages": [
+  {
+   "id": "ic-r1",
+   "name": "First round",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ic-aap",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": [
+    "date and venue"
+   ]
+  },
+  {
+   "id": "ic-aap",
+   "name": "African–Asian–Pacific Cup",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ic-challenger",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": [
+    "date and venue"
+   ]
+  },
+  {
+   "id": "ic-derby",
+   "name": "Derby of the Americas",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ic-challenger",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-12-09"
+   ],
+   "venue": "Jassim bin Hamad Stadium, Al Rayyan",
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ic-challenger",
+   "name": "Challenger Cup",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ic-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-12-12"
+   ],
+   "venue": "Qatar",
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ic-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2026-12-16"
+   ],
+   "venue": "Ahmad bin Ali Stadium, Al Rayyan",
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

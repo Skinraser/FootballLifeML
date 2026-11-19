@@ -253,7 +253,15 @@ import { PageHead } from '../shared/page-head';
     .cmp-key .you { width: 12px; height: 6px; border-radius: 3px; background: rgba(196, 140, 98, .55); }
     .cmp-key .them { width: 4px; height: 12px; border-radius: 2px; background: #6fe6d3; vertical-align: -2px; }
 
-    @media (max-width: 1400px) { .jobs-split { grid-template-columns: minmax(0, 1fr); } }
+    /* One column is one column: without putting the panels back in it, the ones sent to column 2
+       made a second column of their own, the list was squeezed to nothing and the panel with
+       "Apply for this job" at the foot of it stood off the side of the window. */
+    @media (max-width: 1400px) {
+      .jobs-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr); }
+      .jobs-split > .cards { grid-column: 1; grid-row: 1; }
+      .jobs-split > .detail { grid-column: 1; grid-row: 2; }
+      .jobs-split > .brief { display: none; }
+    }
     .jobs { grid-template-rows: auto auto 1fr; }
     .three { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr) minmax(280px, 1fr); gap: 14px; min-height: 0; }
     .spacer { flex: 1; }

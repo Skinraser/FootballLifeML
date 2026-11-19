@@ -32,7 +32,7 @@
           "db_id": 10040
         },
         {
-          "club": "Bali United FC",
+          "club": "Bali United",
           "db_id": 10162
         },
         {
@@ -44,7 +44,7 @@
           "db_id": 9955
         },
         {
-          "club": "Dewa United Banten FC",
+          "club": "Dewa United",
           "db_id": 9591
         },
         {
@@ -52,11 +52,11 @@
           "db_id": 9772
         },
         {
-          "club": "Madura United FC",
+          "club": "Madura United",
           "db_id": 9956
         },
         {
-          "club": "Maluku Utara United FC",
+          "club": "Malut United",
           "db_id": 9714
         },
         {
@@ -122,7 +122,7 @@
           "db_id": 10039
         },
         {
-          "club": "Persikad Kota Depok",
+          "club": "Persikad Depok",
           "db_id": 9773
         },
         {
@@ -130,11 +130,11 @@
           "db_id": 9359
         },
         {
-          "club": "Semen Padang FC",
+          "club": "Semen Padang",
           "db_id": 9363
         },
         {
-          "club": "Sumsel Utd",
+          "club": "Sumsel United",
           "db_id": 9771
         },
         {
@@ -514,15 +514,15 @@
       ],
       "line_up": [
         {
-          "club": "Delta Raya Sidoarjo FC",
+          "club": "Deltras",
           "db_id": 9361
         },
         {
-          "club": "Kendal Tornado FC",
+          "club": "Kendal Tornado",
           "db_id": 9542
         },
         {
-          "club": "PS Barito Putera",
+          "club": "Barito Putera",
           "db_id": 9362
         },
         {
@@ -551,7 +551,7 @@
           "from": "Liga Nusantara (promoted, formerly Dejan FC)"
         },
         {
-          "club": "RANS Nusantara FC",
+          "club": "RANS Nusantara",
           "db_id": null,
           "from": "Liga Nusantara (promoted)"
         }
@@ -908,7 +908,7 @@
           ]
         },
         {
-          "name": "RANS Nusantara FC",
+          "name": "RANS Nusantara",
           "short_name": "RANS",
           "home_kit": "plain #6000bf #6000bf #6000bf",
           "sources": [

@@ -30,12 +30,12 @@
           "db_id": 820
         },
         {
-          "club": "Banská Bystrica",
+          "club": "Dukla Banská Bystrica",
           "db_id": 2162,
           "from": "Slovak Second Division (champion 2025-26)"
         },
         {
-          "club": "Dun. Streda",
+          "club": "DAC Dunajská Streda",
           "db_id": 2159
         },
         {
@@ -43,35 +43,35 @@
           "db_id": 5655
         },
         {
-          "club": "FC Spartak Trnava",
+          "club": "Spartak Trnava",
           "db_id": 2178
         },
         {
-          "club": "FK Železiarne Podbrezová",
+          "club": "Podbrezová",
           "db_id": 6459
         },
         {
-          "club": "KFC Komárno",
+          "club": "Komárno",
           "db_id": 5653
         },
         {
-          "club": "MFK Ružomberok",
+          "club": "Ružomberok",
           "db_id": 821
         },
         {
-          "club": "MFK Skalica",
+          "club": "Skalica",
           "db_id": 5647
         },
         {
-          "club": "MFK Zemplín Michalovce",
+          "club": "Zemplín Michalovce",
           "db_id": 6466
         },
         {
-          "club": "MŠK Žilina",
+          "club": "Žilina",
           "db_id": 2175
         },
         {
-          "club": "ŠK Slovan Bratislava",
+          "club": "Slovan Bratislava",
           "db_id": 281
         }
       ],
@@ -88,7 +88,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "MFK Bytča",
+          "name": "Bytča",
           "short_name": "Bytča",
           "sources": [
             "https://sportnet.sme.sk/futbalnet/k/mfk-bytca/tim/dospeli-m-a/hraci/",
@@ -370,7 +370,7 @@
       ],
       "squad_additions": [
         {
-          "club": "FC Slovan Galanta",
+          "club": "Slovan Galanta",
           "sources": [
             "https://sportnet.sme.sk/futbalnet/k/fc-slovan-galanta/tim/dospeli-m-a/hraci/"
           ],
@@ -576,7 +576,7 @@
           ]
         },
         {
-          "club": "MŠK Žilina B",
+          "club": "Žilina B",
           "sources": [
             "https://sportnet.sme.sk/futbalnet/k/msk-zilina/tim/dospeli-m-b/hraci/"
           ],
@@ -856,30 +856,30 @@
       ],
       "line_up": [
         {
-          "club": "FC Petržalka",
+          "club": "Petržalka",
           "db_id": 742
         },
         {
-          "club": "FC Slovan Galanta",
+          "club": "Slovan Galanta",
           "db_id": 5656,
           "from": "3. liga West (champion)"
         },
         {
-          "club": "FC TATRAN Prešov",
+          "club": "Tatran Prešov",
           "db_id": 2180,
           "from": "Slovak First Division (relegated 2025-26)"
         },
         {
-          "club": "FC ŠTK 1914 Šamorín",
+          "club": "Šamorín",
           "db_id": 5639
         },
         {
-          "club": "FK Humenné",
+          "club": "Humenné",
           "db_id": 2157,
           "from": "3. liga East (champion)"
         },
         {
-          "club": "FK Inter Bratislava",
+          "club": "Inter Bratislava",
           "db_id": 2169
         },
         {
@@ -891,19 +891,19 @@
           "db_id": 5623
         },
         {
-          "club": "MFK Zvolen",
+          "club": "Zvolen",
           "db_id": 5638
         },
         {
-          "club": "MŠK Považská Bystrica",
+          "club": "Považská Bystrica",
           "db_id": 2769
         },
         {
-          "club": "MŠK Žilina B",
+          "club": "Žilina B",
           "db_id": 5632
         },
         {
-          "club": "OFK Malženice",
+          "club": "Malženice",
           "db_id": 2852
         },
         {
@@ -915,11 +915,11 @@
           "db_id": 6461
         },
         {
-          "club": "ŠK Slovan Bratislava U21",
+          "club": "Slovan Bratislava U21",
           "db_id": 6464
         },
         {
-          "club": "MFK Bytča",
+          "club": "Bytča",
           "db_id": null,
           "from": "3. liga Central (champion)"
         }

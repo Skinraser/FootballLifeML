@@ -234,6 +234,37 @@
   }
 }
 
+// ------------------------------------------------- the bars, in a narrow window
+
+// The window is not always as wide as the canvas drew it, and nothing in these two bars gave way:
+// the badge, the pill, the date and the button each took the room they wanted, so a narrower window
+// pushed the right-hand end of the bar out of sight — Advance with it, where nothing could reach it,
+// since the page clips what hangs over. So the bars give way instead, in the order a studio would
+// drop things: the standing pill first, then the small print under the button and the date, then the
+// room around the section names.
+.pages a.next {
+  min-width: 0;
+
+  b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 1500px) {
+  .top { gap: 16px; padding: 0 16px; }
+  .top .club { max-width: 240px; }
+  .top .standing { display: none; }
+  .top .sections { gap: 2px; a { padding: 0 12px; } }
+  .top .advance { padding: 0 14px 0 16px; small { display: none; } }
+  .pages { gap: 18px; padding: 0 16px; }
+}
+
+@media (max-width: 1240px) {
+  .top .club { max-width: 190px; }
+  .top .when small { display: none; }
+  .top .pad { display: none; }
+  .top .sections a { font-size: 13px; padding: 0 9px; }
+  .pages { gap: 14px; }
+}
+
 // ---------------------------------------------------------------- the screen
 
 .content {

@@ -1,0 +1,293 @@
+{
+ "id": "cac",
+ "name": "Concacaf Central American Cup",
+ "short": "CAC",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "CRC",
+     "GUA"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "4",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HON",
+     "SLV",
+     "PAN"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "NCA"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "cac-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BLZ"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "cac-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Each country fills its places from Apertura and Clausura champions, finalists and its combined table"
+  ]
+ },
+ "stages": [
+  {
+   "id": "cac-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 20,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 4,
+   "meetings": 1,
+   "pots": 5,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "goals_for",
+    "h2h_points",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "max_two_per_association"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "cac-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-28",
+    "2026-08-27"
+   ],
+   "notes": [
+    "Each club plays the others once, 2 at home and 2 away"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cac-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cac-sf",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "cac-playin",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-08",
+    "2026-09-15"
+   ],
+   "notes": [
+    "1A–2B, 1B–2D, 1C–2A, 1D–2C; group winners at home second"
+   ],
+   "verify": [
+    "the bracket (inferred from 2026)"
+   ]
+  },
+  {
+   "id": "cac-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cac-final",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-10-20",
+    "2026-10-27"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cac-playin",
+   "name": "Play-in",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-10-20",
+    "2026-10-27"
+   ],
+   "notes": [
+    "The quarter-final losers, paired by half of the bracket"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cac-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r16",
+     "next": true
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-12-02",
+    "2026-12-06"
+   ],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the tiebreaks of two-legged ties (away goals, extra time, penalties: Wikipedia only)"
+ ]
+}

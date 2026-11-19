@@ -27,19 +27,19 @@
           "db_id": 300
         },
         {
-          "club": "Amed Sportif Faaliyetler",
+          "club": "Amedspor",
           "db_id": 4502
         },
         {
-          "club": "Başakşehir Futbol Kulübü",
+          "club": "Başakşehir",
           "db_id": 202
         },
         {
-          "club": "Beşiktaş A.Ş.",
+          "club": "Beşiktaş",
           "db_id": 107
         },
         {
-          "club": "Erzurumspor FK",
+          "club": "Erzurumspor",
           "db_id": 6189
         },
         {
@@ -47,15 +47,15 @@
           "db_id": 329
         },
         {
-          "club": "Fenerbahçe A.Ş.",
+          "club": "Fenerbahçe",
           "db_id": 56
         },
         {
-          "club": "Galatasaray A.Ş.",
+          "club": "Galatasaray",
           "db_id": 30
         },
         {
-          "club": "Gaziantep FK",
+          "club": "Gaziantep",
           "db_id": 323
         },
         {
@@ -63,11 +63,11 @@
           "db_id": 168
         },
         {
-          "club": "Göztepe A.Ş.",
+          "club": "Göztepe",
           "db_id": 301
         },
         {
-          "club": "Kasımpaşa A.Ş.",
+          "club": "Kasımpaşa",
           "db_id": 239
         },
         {
@@ -79,19 +79,19 @@
           "db_id": 302
         },
         {
-          "club": "Rizespor A.Ş.",
+          "club": "Çaykur Rizespor",
           "db_id": 322
         },
         {
-          "club": "Samsunspor A.Ş.",
+          "club": "Samsunspor",
           "db_id": 324
         },
         {
-          "club": "Trabzonspor A.Ş.",
+          "club": "Trabzonspor",
           "db_id": 193
         },
         {
-          "club": "Çorum Futbol Kulübü A.Ş.",
+          "club": "Çorum",
           "db_id": 6195
         }
       ],
@@ -108,7 +108,7 @@
       ],
       "line_up": [
         {
-          "club": "Ankara Keçiörengücü",
+          "club": "Keçiörengücü",
           "db_id": 4499
         },
         {
@@ -116,15 +116,15 @@
           "db_id": 201
         },
         {
-          "club": "Bandırma Spor",
+          "club": "Bandırmaspor",
           "db_id": 757
         },
         {
-          "club": "Batman Petrol Spor A.Ş.",
+          "club": "Batman Petrolspor",
           "db_id": 770
         },
         {
-          "club": "Bodrum Futbol Kulübü",
+          "club": "Bodrum",
           "db_id": 6170
         },
         {
@@ -140,11 +140,11 @@
           "db_id": 6251
         },
         {
-          "club": "Fatih Karagümrük A.Ş.",
+          "club": "Fatih Karagümrük",
           "db_id": 327
         },
         {
-          "club": "Iğdır Futbol Kulübü",
+          "club": "Iğdır",
           "db_id": 6259
         },
         {
@@ -152,7 +152,7 @@
           "db_id": 203
         },
         {
-          "club": "Manisa Futbol Kulübü",
+          "club": "Manisa",
           "db_id": 6177
         },
         {
@@ -160,11 +160,11 @@
           "db_id": 6262
         },
         {
-          "club": "Muğlaspor Kulübü",
+          "club": "Muğlaspor",
           "db_id": 4505
         },
         {
-          "club": "Pendikspor Futbol A.Ş.",
+          "club": "Pendikspor",
           "db_id": 767
         },
         {
@@ -176,7 +176,7 @@
           "db_id": 774
         },
         {
-          "club": "Van Spor Futbol Kulübü",
+          "club": "Vanspor",
           "db_id": 2367
         },
         {
@@ -184,7 +184,7 @@
           "db_id": 4496
         },
         {
-          "club": "İstanbulspor A.Ş.",
+          "club": "İstanbulspor",
           "db_id": 2365
         }
       ],
@@ -203,23 +203,23 @@
       ],
       "line_up": [
         {
-          "club": "12 Bingöl Spor",
+          "club": "12 Bingölspor",
           "db_id": 6221
         },
         {
-          "club": "1461 Trabzon FK",
+          "club": "1461 Trabzon",
           "db_id": 6205
         },
         {
-          "club": "24Erzincanspor",
+          "club": "24 Erzincanspor",
           "db_id": 6200
         },
         {
-          "club": "52 Orduspor FK",
+          "club": "52 Orduspor",
           "db_id": 6242
         },
         {
-          "club": "Adana 01 FK",
+          "club": "Adana 01",
           "db_id": 6270
         },
         {
@@ -235,15 +235,15 @@
           "db_id": 4510
         },
         {
-          "club": "K.Maraş İstiklal",
+          "club": "Kahramanmaraş İstiklalspor",
           "db_id": 6275
         },
         {
-          "club": "Karacabey Bld.",
+          "club": "Karacabey Belediyespor",
           "db_id": 6162
         },
         {
-          "club": "Kütahyaspor Futbol",
+          "club": "Kütahyaspor",
           "db_id": 4507
         },
         {
@@ -251,15 +251,15 @@
           "db_id": 4489
         },
         {
-          "club": "MKE Ankaragücü",
+          "club": "Ankaragücü",
           "db_id": 2362
         },
         {
-          "club": "Sakaryaspor A.Ş.",
+          "club": "Sakaryaspor",
           "db_id": 760
         },
         {
-          "club": "Serik Spor Futbol A.Ş.",
+          "club": "Serikspor",
           "db_id": 6220
         },
         {
@@ -267,7 +267,7 @@
           "db_id": 4497
         },
         {
-          "club": "İskenderunspor A.Ş.",
+          "club": "İskenderunspor",
           "db_id": 6191
         },
         {
@@ -536,19 +536,19 @@
       ],
       "line_up": [
         {
-          "club": "68 Aksaray Belediye Spor",
+          "club": "68 Aksaray Belediyespor",
           "db_id": 6218
         },
         {
-          "club": "Adana Demirspor A.Ş.",
+          "club": "Adana Demirspor",
           "db_id": 4490
         },
         {
-          "club": "Aliağa Futbol A.Ş.",
+          "club": "Aliağa",
           "db_id": 6210
         },
         {
-          "club": "Arnavutköy Bld.",
+          "club": "Arnavutköy Belediyespor",
           "db_id": 6229
         },
         {
@@ -560,7 +560,7 @@
           "db_id": 6248
         },
         {
-          "club": "Güzide Gebze Spor Kulübü",
+          "club": "Güzide Gebze",
           "db_id": 6216
         },
         {
@@ -568,7 +568,7 @@
           "db_id": 759
         },
         {
-          "club": "Isparta 32 Spor Kulübü",
+          "club": "Isparta 32 Spor",
           "db_id": 6190
         },
         {
@@ -576,19 +576,19 @@
           "db_id": 6201
         },
         {
-          "club": "Menemen Futbol Kulübü",
+          "club": "Menemen",
           "db_id": 6175
         },
         {
-          "club": "Muş Spor Kulübü",
+          "club": "Muşspor",
           "db_id": 6264
         },
         {
-          "club": "Sebat Gençlik Spor",
+          "club": "Sebat Gençlikspor",
           "db_id": 6280
         },
         {
-          "club": "Sincan Bld. Ankaraspor",
+          "club": "Ankaraspor",
           "db_id": 765
         },
         {
@@ -600,7 +600,7 @@
           "db_id": 6246
         },
         {
-          "club": "İnegöl Kafkas SK",
+          "club": "İnegöl Kafkas",
           "db_id": 6223
         },
         {

@@ -455,7 +455,10 @@ const KINDS: Record<string, string> = {
     .world-main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; min-height: 0; }
     .world-main > .panel { min-height: 0; }
     .beside { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
-    .beside > .panel { display: flex; flex-direction: column; gap: 10px; }
+    /* the column beside the map does not scroll — the map is the height of the screen — so each
+       panel in it scrolls on its own; without it the list of competitions and the world ranking
+       simply stopped where the panel did. */
+    .beside > .panel { display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; }
     .beside > .panel.grow { flex: 1; min-height: 0; }
     .beside .head { display: flex; justify-content: space-between; align-items: baseline; }
     .beside .muted { color: var(--faint); font-size: 11px; }

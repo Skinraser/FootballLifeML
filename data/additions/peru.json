@@ -35,49 +35,49 @@
           "db_id": 11852
         },
         {
-          "club": "Club Alianza Lima",
+          "club": "Alianza Lima",
           "db_id": 11082
         },
         {
-          "club": "Club Atlético Grau",
+          "club": "Atlético Grau",
           "db_id": 11946
         },
         {
-          "club": "Club Deportivo Garcilaso",
+          "club": "Deportivo Garcilaso",
           "db_id": 11949
         },
         {
-          "club": "Club Deportivo Moquegua",
+          "club": "Deportivo Moquegua",
           "db_id": 11674,
           "from": "Peruvian Second Division"
         },
         {
-          "club": "Club Sport Huancayo",
+          "club": "Sport Huancayo",
           "db_id": 12001
         },
         {
-          "club": "Comerciantes",
+          "club": "Comerciantes Unidos",
           "db_id": 12003
         },
         {
-          "club": "Cristal",
+          "club": "Sporting Cristal",
           "db_id": 11077
         },
         {
-          "club": "Cusco Fútbol Club S.A.",
+          "club": "Cusco FC",
           "db_id": 12005
         },
         {
-          "club": "Football Club Melgar",
+          "club": "Melgar",
           "db_id": 11843
         },
         {
-          "club": "Fútbol Club Cajamarca",
+          "club": "FC Cajamarca",
           "db_id": 11751,
           "from": "Peruvian Second Division"
         },
         {
-          "club": "Juan Pablo II",
+          "club": "Juan Pablo II College",
           "db_id": 11685
         },
         {
@@ -113,7 +113,7 @@
       ],
       "line_up": [
         {
-          "club": "AD Comerciantes",
+          "club": "Comerciantes FC",
           "db_id": 11638
         },
         {
@@ -122,11 +122,11 @@
           "from": "Peruvian First Division"
         },
         {
-          "club": "Asociación Deportiva Agropecuaria",
+          "club": "ADA Jaén",
           "db_id": 12008
         },
         {
-          "club": "Ayacucho Fútbol Club",
+          "club": "Ayacucho FC",
           "db_id": 12002,
           "from": "Peruvian First Division"
         },
@@ -140,7 +140,7 @@
           "db_id": 11998
         },
         {
-          "club": "Club Deportivo Santos FC",
+          "club": "Santos FC",
           "db_id": 12013
         },
         {
@@ -148,7 +148,7 @@
           "db_id": 11947
         },
         {
-          "club": "EGB Tacna",
+          "club": "Bentín Tacna Heroica",
           "db_id": 12014
         },
         {
@@ -157,19 +157,19 @@
           "from": "Copa Perú"
         },
         {
-          "club": "Fútbol Club San Marcos",
+          "club": "FC San Marcos",
           "db_id": 11675
         },
         {
-          "club": "Llacuabamba",
+          "club": "Deportivo Llacuabamba",
           "db_id": 12015
         },
         {
-          "club": "Mannucci",
+          "club": "Carlos A. Mannucci",
           "db_id": 11951
         },
         {
-          "club": "Pirata Fútbol Club",
+          "club": "Pirata FC",
           "db_id": 12012
         },
         {

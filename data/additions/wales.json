@@ -34,7 +34,7 @@
           "db_id": 750
         },
         {
-          "club": "Cardiff Met University",
+          "club": "Cardiff Met",
           "db_id": 2377
         },
         {
@@ -67,7 +67,7 @@
           "from": "Cymru North"
         },
         {
-          "club": "Ammanford AFC",
+          "club": "Ammanford",
           "db_id": null,
           "from": "Cymru South"
         },
@@ -82,7 +82,7 @@
           "from": "Cymru North"
         },
         {
-          "club": "Llandudno FC",
+          "club": "Llandudno",
           "db_id": null,
           "from": "Cymru North"
         },
@@ -337,7 +337,7 @@
           ]
         },
         {
-          "name": "Ammanford AFC",
+          "name": "Ammanford",
           "short_name": "Ammanford",
           "sources": [
             "https://en.wikipedia.org/wiki/Ammanford_A.F.C.",
@@ -1154,7 +1154,7 @@
           ]
         },
         {
-          "name": "Llandudno FC",
+          "name": "Llandudno",
           "short_name": "Llandudno",
           "sources": [
             "https://en.wikipedia.org/wiki/Llandudno_F.C.",

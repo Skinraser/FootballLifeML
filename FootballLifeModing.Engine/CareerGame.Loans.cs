@@ -260,7 +260,7 @@ public sealed partial class CareerGame
             var rng = Seeded.Rng(Require().Seed, 25, loan.PlayerId);
             var status = StatusIn(squad, loan.PlayerId, level, age);
             Move(loan.PlayerId, loan.OwnerClubId, loan.ClubId, fee,
-                Contracts.Demand(Economy.Value(level, age), status, wage, staying: false), Contracts.Years(age, rng), status,
+                Contracts.Demand(Economy.Value(level, age), status, wage, staying: false, age), Contracts.Years(age, rng), status,
                 Contracts.ReleaseClause(Economy.Value(level, age), rng), d);
             return;
         }

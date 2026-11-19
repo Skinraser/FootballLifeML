@@ -1,0 +1,102 @@
+{
+  "country": 218,
+  "name": "Liechtenstein",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-06-10",
+        "closes": "2026-09-01"
+      },
+      {
+        "opens": "2027-01-10",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "Liechtenstein has no league: its clubs play in the Swiss pyramid, so the season and windows are Switzerland's"
+    ]
+  },
+  "leagues": [],
+  "groups": [],
+  "cups": [
+    {
+      "id": "lie-cup",
+      "name": "Liechtenstein Cup",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2026-10-21",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-04-14",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-05-06",
+          "legs": 1,
+          "if_level": "extra_time",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "qf",
+          "league": "",
+          "selection": "all",
+          "clubs": [
+            "FC Vaduz",
+            "USV Eschen/Mauren",
+            "FC Balzers",
+            "FC Triesen",
+            "FC Ruggell",
+            "FC Schaan",
+            "FC Triesenberg"
+          ]
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "Liechtenstein's seven clubs all play in Swiss leagues; only FC Vaduz and USV Eschen/Mauren are in the data, so the others are skipped and the two meet in the final",
+        "the real cup also takes the clubs' reserve sides and starts in August with more rounds; here everyone enters at the quarter-finals and the strongest get the byes",
+        "round dates are approximate; the final is played around Ascension Day at the Rheinpark Stadion"
+      ]
+    }
+  ],
+  "excluded": [],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "lie-cup"
+          },
+          "note": "the Liechtenstein Cup winner, UEFA's only place for an association with no league"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
+}

@@ -153,9 +153,10 @@ public class BidsForYoursTests
             var level = Math.Min(x.Level, started.GetValueOrDefault(x.Id, x.Level));
             var worth = Economy.Value((int)level, PlayerItem.AgeAt(x.BirthDate, on));
             // a listed man's price is set again on the morning he is sold, before anybody comes, so it
-            // may be a week's step (under a tenth, Listing.Asking) below the last one seen here
+            // may be a week's step below the last one seen here: under a tenth of what he opened at
+            // (Listing.Asking), which near the floor is up to a sixth of what was being asked
             if (listedAt.TryGetValue(x.Id, out var asked))
-                Assert.True(x.Fee >= asked * 0.9, $"a listed player went for {x.Fee} on {x.Date}, under the {asked} his club asked");
+                Assert.True(x.Fee >= asked * 0.8, $"a listed player went for {x.Fee} on {x.Date}, under the {asked} his club asked");
             else
                 // what a club asks is 1.1 of what he is worth for the time left on his deal (FeeValue),
                 // and a man in his last months is worth 0.6 of himself: some of the world's contracts

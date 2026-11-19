@@ -1,0 +1,463 @@
+{
+ "id": "lib",
+ "name": "Copa Libertadores",
+ "short": "Libertadores",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "BRA"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "4",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "5",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "6",
+      "stage": "lib-s2",
+      "count": 1
+     },
+     {
+      "slot": "7",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "ARG"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "4",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "5",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "6",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHI",
+     "COL"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "lib-s2",
+      "count": 1
+     },
+     {
+      "slot": "4",
+      "stage": "lib-s2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "BOL",
+     "ECU",
+     "PAR",
+     "PER",
+     "URU",
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "2",
+      "stage": "lib-gs",
+      "count": 1
+     },
+     {
+      "slot": "3",
+      "stage": "lib-s2",
+      "count": 1
+     },
+     {
+      "slot": "4",
+      "stage": "lib-s1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "of": "lib",
+    "place": "winner",
+    "stage": "lib-gs",
+    "by_region": false,
+    "adds": true,
+    "passes_down": true,
+    "note": ""
+   },
+   {
+    "of": "sud",
+    "place": "winner",
+    "stage": "lib-gs",
+    "by_region": false,
+    "adds": true,
+    "passes_down": true,
+    "note": ""
+   }
+  ],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "A club that already has a place passes its berth to the best club not yet qualified; relegated clubs can't enter"
+  ]
+ },
+ "stages": [
+  {
+   "id": "lib-s1",
+   "name": "First stage",
+   "kind": "knockout",
+   "clubs": 6,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "pots",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-s2",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-02-03",
+    "2026-02-10"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "lib-s2",
+   "name": "Second stage",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-s3",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-02-17",
+    "2026-02-24"
+   ],
+   "notes": [
+    "First-stage winners may meet a compatriot"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lib-s3",
+   "name": "Third stage",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-gs",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "sud-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-03-03",
+    "2026-03-10"
+   ],
+   "notes": [
+    "C1–C8, C2–C7, C3–C6, C4–C5; the better-ranked club hosts the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lib-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 32,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 8,
+   "meetings": 2,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "red_cards",
+    "yellow_cards",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart",
+    "holder_pot_one"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "lib-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      3
+     ],
+     "to": "sud-kpo",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-04-07",
+    "2026-04-14",
+    "2026-04-28",
+    "2026-05-05",
+    "2026-05-19",
+    "2026-05-26"
+   ],
+   "notes": [
+    "Third-stage winners in pot 4 may join a compatriot"
+   ],
+   "verify": [
+    "pot 1 = the holder and the 7 best-ranked direct entrants (inferred from 2026)"
+   ]
+  },
+  {
+   "id": "lib-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-11",
+    "2026-08-18"
+   ],
+   "notes": [
+    "Seeds by group-stage record; the higher seed hosts the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lib-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-08",
+    "2026-09-15"
+   ],
+   "notes": [
+    "S1 = A v H, S2 = B v G, S3 = C v F, S4 = D v E"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lib-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lib-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-10-14",
+    "2026-10-21"
+   ],
+   "notes": [
+    "S1 v S4, S2 v S3"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lib-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2026-11-28"
+   ],
+   "venue": "Estadio Centenario, Montevideo",
+   "notes": [
+    "One match at a venue picked in advance"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

@@ -1,0 +1,913 @@
+{
+ "id": "afc",
+ "name": "AFC",
+ "kind": "confederation",
+ "confederation": "AFC",
+ "reference": "docs/continental/afc.md",
+ "regions": [
+  {
+   "id": "west",
+   "name": "West (West, South and Central zones)",
+   "members": [
+    "KSA",
+    "UAE",
+    "IRN",
+    "QAT",
+    "UZB",
+    "JOR",
+    "IRQ",
+    "BHR",
+    "OMA",
+    "KUW",
+    "TKM",
+    "TJK",
+    "KGZ",
+    "LBN",
+    "IND",
+    "BAN",
+    "SYR",
+    "MDV",
+    "BHU",
+    "PLE",
+    "NEP",
+    "AFG",
+    "SRI",
+    "YEM",
+    "PAK"
+   ]
+  },
+  {
+   "id": "east",
+   "name": "East (East and ASEAN zones)",
+   "members": [
+    "JPN",
+    "KOR",
+    "THA",
+    "CHN",
+    "AUS",
+    "MAS",
+    "SIN",
+    "VIE",
+    "CAM",
+    "IDN",
+    "HKG",
+    "PHI",
+    "TPE",
+    "MYA",
+    "MNG",
+    "PRK",
+    "LAO",
+    "MAC",
+    "BRU",
+    "TLS",
+    "GUM",
+    "NMI"
+   ]
+  }
+ ],
+ "rankings": [
+  {
+   "id": "afc-west",
+   "name": "Association ranking, West",
+   "of": "association",
+   "method": "afc_association",
+   "region": "west",
+   "seasons": 8,
+   "decimals": 3,
+   "truncate": false,
+   "fixed": "season_end",
+   "decides": "Places two seasons later: 2025/26 sets 2027/28",
+   "points": {
+    "acle_preliminary_win": 0.3,
+    "acle_preliminary_draw": 0.15,
+    "acl2_preliminary_win": 0.2,
+    "acl2_preliminary_draw": 0.1,
+    "acgl_preliminary_win": 0.1,
+    "acgl_preliminary_draw": 0.05,
+    "acgl_preliminary_out": 0.5,
+    "win": 3,
+    "draw": 1,
+    "group_bonus": 3,
+    "round_of_16_bonus": 3,
+    "quarter_final_bonus": 1.5,
+    "acgl_quarter_final_bonus": 3,
+    "semi_final_bonus": 1.5,
+    "final_bonus": 1.5,
+    "acl2_share": 0.6667,
+    "acgl_share": 0.3333
+   },
+   "columns": [
+    {
+     "label": "2017",
+     "weight": 0.3
+    },
+    {
+     "label": "2018",
+     "weight": 0.4
+    },
+    {
+     "label": "2019",
+     "weight": 0.5
+    },
+    {
+     "label": "2021",
+     "weight": 0.6
+    },
+    {
+     "label": "2022",
+     "weight": 0.7
+    },
+    {
+     "label": "2023/24",
+     "weight": 0.8
+    },
+    {
+     "label": "2024/25",
+     "weight": 0.9
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "KSA",
+     "values": [
+      18.6,
+      10,
+      26.35,
+      20.95,
+      19.075,
+      27.1,
+      34.542,
+      31.1
+     ]
+    },
+    {
+     "code": "UAE",
+     "values": [
+      11.35,
+      8.1,
+      7.633,
+      14.4,
+      8.083,
+      25.5,
+      16.4,
+      19.55
+     ]
+    },
+    {
+     "code": "IRN",
+     "values": [
+      16.2,
+      18.85,
+      11.5,
+      14.225,
+      13.25,
+      9.3,
+      13.274,
+      16.102
+     ]
+    },
+    {
+     "code": "QAT",
+     "values": [
+      13.4,
+      19.85,
+      15.9,
+      7.3,
+      13.5,
+      8.1,
+      14.701,
+      15.896
+     ]
+    },
+    {
+     "code": "UZB",
+     "values": [
+      5.05,
+      9.4,
+      9,
+      8.96,
+      10.057,
+      11.25,
+      10.333,
+      6.76
+     ]
+    },
+    {
+     "code": "JOR",
+     "values": [
+      4.9,
+      7.633,
+      7.967,
+      4.893,
+      6,
+      5.415,
+      12,
+      12.555
+     ]
+    },
+    {
+     "code": "IRQ",
+     "values": [
+      8.933,
+      8.633,
+      8.3,
+      3.25,
+      7.45,
+      7.473,
+      8.5,
+      11.086
+     ]
+    },
+    {
+     "code": "BHR",
+     "values": [
+      3.467,
+      1.633,
+      2.5,
+      5.51,
+      5.215,
+      7.02,
+      7.583,
+      7.207
+     ]
+    },
+    {
+     "code": "OMA",
+     "values": [
+      2.2,
+      1.583,
+      1.433,
+      0,
+      6.795,
+      9.78,
+      9,
+      6.722
+     ]
+    },
+    {
+     "code": "KUW",
+     "values": [
+      0,
+      0,
+      3.433,
+      7.07,
+      4.16,
+      3.165,
+      8.075,
+      9.572
+     ]
+    },
+    {
+     "code": "TKM",
+     "values": [
+      4.483,
+      7.583,
+      5.267,
+      3.125,
+      2.64,
+      3.463,
+      7.45,
+      6.494
+     ]
+    },
+    {
+     "code": "TJK",
+     "values": [
+      12.9,
+      4.433,
+      3,
+      4.97,
+      2.493,
+      2.23,
+      3.276,
+      5.774
+     ]
+    },
+    {
+     "code": "KGZ",
+     "values": [
+      1.4,
+      0.15,
+      2.433,
+      0.835,
+      0.565,
+      11.83,
+      4.6,
+      6.158
+     ]
+    },
+    {
+     "code": "LBN",
+     "values": [
+      0.833,
+      3.933,
+      6.933,
+      2.67,
+      1.525,
+      4.84,
+      4.5,
+      5.806
+     ]
+    },
+    {
+     "code": "IND",
+     "values": [
+      6.25,
+      4.417,
+      3.217,
+      3.677,
+      4.797,
+      3.453,
+      6.5,
+      1.338
+     ]
+    },
+    {
+     "code": "BAN",
+     "values": [
+      1.333,
+      1.433,
+      6.933,
+      2.79,
+      3.76,
+      4.73,
+      1.5,
+      2.433
+     ]
+    },
+    {
+     "code": "SYR",
+     "values": [
+      5.933,
+      2,
+      3.133,
+      1.785,
+      2.89,
+      1.4,
+      2.5,
+      1
+     ]
+    },
+    {
+     "code": "MDV",
+     "values": [
+      4.3,
+      4.3,
+      0,
+      0.2,
+      2.03,
+      2.64,
+      1.5,
+      0.5
+     ]
+    },
+    {
+     "code": "BHU",
+     "values": [
+      0.15,
+      0.15,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      3.6,
+      2.544
+     ]
+    },
+    {
+     "code": "PLE",
+     "values": [
+      0.2,
+      0.15,
+      2.967,
+      0.835,
+      0.61,
+      0.1,
+      2.5,
+      0
+     ]
+    },
+    {
+     "code": "NEP",
+     "values": [
+      0,
+      0,
+      0.667,
+      0.2,
+      0.1,
+      0.2,
+      0.5,
+      0
+     ]
+    },
+    {
+     "code": "AFG",
+     "values": [
+      0.15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "code": "SRI",
+     "values": [
+      0.1,
+      0,
+      0.35,
+      0.1,
+      0.2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "YEM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "PAK",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": [
+    "which clubs divide the main-stage average",
+    "2020 doesn't count; the 2017 season stands in for it (AFC Competitions Committee, 2020 and 2022)"
+   ]
+  },
+  {
+   "id": "afc-east",
+   "name": "Association ranking, East",
+   "of": "association",
+   "method": "afc_association",
+   "region": "east",
+   "seasons": 8,
+   "decimals": 3,
+   "truncate": false,
+   "fixed": "season_end",
+   "decides": "Places two seasons later: 2025/26 sets 2027/28",
+   "points": {
+    "acle_preliminary_win": 0.3,
+    "acle_preliminary_draw": 0.15,
+    "acl2_preliminary_win": 0.2,
+    "acl2_preliminary_draw": 0.1,
+    "acgl_preliminary_win": 0.1,
+    "acgl_preliminary_draw": 0.05,
+    "acgl_preliminary_out": 0.5,
+    "win": 3,
+    "draw": 1,
+    "group_bonus": 3,
+    "round_of_16_bonus": 3,
+    "quarter_final_bonus": 1.5,
+    "acgl_quarter_final_bonus": 3,
+    "semi_final_bonus": 1.5,
+    "final_bonus": 1.5,
+    "acl2_share": 0.6667,
+    "acgl_share": 0.3333
+   },
+   "columns": [
+    {
+     "label": "2017",
+     "weight": 0.3
+    },
+    {
+     "label": "2018",
+     "weight": 0.4
+    },
+    {
+     "label": "2019",
+     "weight": 0.5
+    },
+    {
+     "label": "2021",
+     "weight": 0.6
+    },
+    {
+     "label": "2022",
+     "weight": 0.7
+    },
+    {
+     "label": "2023/24",
+     "weight": 0.8
+    },
+    {
+     "label": "2024/25",
+     "weight": 0.9
+    },
+    {
+     "label": "2025/26",
+     "weight": 1
+    }
+   ],
+   "table": [
+    {
+     "code": "JPN",
+     "values": [
+      21.85,
+      13.85,
+      21.8,
+      17.875,
+      20.088,
+      21.35,
+      27.97,
+      30.375
+     ]
+    },
+    {
+     "code": "KOR",
+     "values": [
+      9.95,
+      18.35,
+      13.6,
+      22.75,
+      15.8,
+      22.35,
+      14.762,
+      14.333
+     ]
+    },
+    {
+     "code": "THA",
+     "values": [
+      15.05,
+      16.2,
+      5.05,
+      8.5,
+      11.11,
+      8.567,
+      14.875,
+      16.208
+     ]
+    },
+    {
+     "code": "CHN",
+     "values": [
+      24.567,
+      16.2,
+      17.35,
+      0.8,
+      0.5,
+      11.9,
+      10.25,
+      7.383
+     ]
+    },
+    {
+     "code": "AUS",
+     "values": [
+      5.9,
+      7.3,
+      2.6,
+      0,
+      7.9,
+      10.593,
+      12.796,
+      17.667
+     ]
+    },
+    {
+     "code": "MAS",
+     "values": [
+      4.395,
+      3.633,
+      4.45,
+      4,
+      9.677,
+      6.213,
+      15.511,
+      12.083
+     ]
+    },
+    {
+     "code": "SIN",
+     "values": [
+      5.138,
+      5.617,
+      4.133,
+      0,
+      3.253,
+      3.64,
+      14.833,
+      14.5
+     ]
+    },
+    {
+     "code": "VIE",
+     "values": [
+      2.8,
+      3.267,
+      10.752,
+      6,
+      5.3,
+      5.4,
+      11.333,
+      8.667
+     ]
+    },
+    {
+     "code": "CAM",
+     "values": [
+      1.683,
+      2.25,
+      1,
+      0,
+      2.07,
+      5.62,
+      11,
+      10.1
+     ]
+    },
+    {
+     "code": "IDN",
+     "values": [
+      0,
+      4.1,
+      5.045,
+      0,
+      3.96,
+      3.56,
+      7.204,
+      11.033
+     ]
+    },
+    {
+     "code": "HKG",
+     "values": [
+      1.75,
+      3.3,
+      3.65,
+      7.333,
+      6.587,
+      4.9,
+      3.333,
+      4.333
+     ]
+    },
+    {
+     "code": "PHI",
+     "values": [
+      8.12,
+      5.843,
+      4.782,
+      2.6,
+      0.3,
+      0.6,
+      3.667,
+      5.875
+     ]
+    },
+    {
+     "code": "TPE",
+     "values": [
+      0,
+      0,
+      0.333,
+      2,
+      0,
+      5.145,
+      6.05,
+      3.6
+     ]
+    },
+    {
+     "code": "MYA",
+     "values": [
+      1.3,
+      4.062,
+      1.6,
+      0,
+      0,
+      1.64,
+      7.15,
+      2.05
+     ]
+    },
+    {
+     "code": "MNG",
+     "values": [
+      0,
+      0.1,
+      0.1,
+      0,
+      0.1,
+      5.08,
+      2.2,
+      3.6
+     ]
+    },
+    {
+     "code": "PRK",
+     "values": [
+      3.433,
+      7.433,
+      11.067,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "LAO",
+     "values": [
+      0.15,
+      0.15,
+      0.333,
+      0,
+      0,
+      0.1,
+      1.65,
+      1.55
+     ]
+    },
+    {
+     "code": "MAC",
+     "values": [
+      0,
+      4,
+      0,
+      0,
+      0,
+      1.37,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "BRU",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0,
+      0.5
+     ]
+    },
+    {
+     "code": "TLS",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "GUM",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "code": "NMI",
+     "values": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "verify": []
+  }
+ ],
+ "competitions": [
+  "afc-wcq",
+  "asian-cup",
+  "acle",
+  "acl2",
+  "acgl"
+ ],
+ "slots": [
+  {
+   "id": "1",
+   "label": "1st",
+   "source": {
+    "kind": "table",
+    "place": 1
+   }
+  },
+  {
+   "id": "2",
+   "label": "2nd",
+   "source": {
+    "kind": "table",
+    "place": 2
+   }
+  },
+  {
+   "id": "3",
+   "label": "3rd",
+   "source": {
+    "kind": "table",
+    "place": 3
+   }
+  },
+  {
+   "id": "4",
+   "label": "4th",
+   "source": {
+    "kind": "table",
+    "place": 4
+   }
+  },
+  {
+   "id": "5",
+   "label": "5th",
+   "source": {
+    "kind": "table",
+    "place": 5
+   }
+  },
+  {
+   "id": "6",
+   "label": "6th",
+   "source": {
+    "kind": "table",
+    "place": 6
+   }
+  }
+ ],
+ "exclude": [],
+ "caps": [
+  {
+   "competitions": [],
+   "max": 6,
+   "holders": false,
+   "note": "At most 6 places per association across the three competitions [3.19-3.20]"
+  },
+  {
+   "competitions": [
+    "acle"
+   ],
+   "max": 5,
+   "holders": false,
+   "note": ""
+  },
+  {
+   "competitions": [
+    "acl2"
+   ],
+   "max": 2,
+   "holders": false,
+   "note": ""
+  },
+  {
+   "competitions": [
+    "acgl"
+   ],
+   "max": 2,
+   "holders": false,
+   "note": ""
+  }
+ ],
+ "verify": [
+  "the match dates of the preliminary and group stages (Wikipedia gives only ranges)"
+ ]
+}

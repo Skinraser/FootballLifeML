@@ -106,66 +106,22 @@ public class MatchDetailTests
     }
 
     [Fact]
-    public void The_squad_screen_reads_it_back_per_ninety_as_well_as_in_total()
-    {
-        var (tmp, db, game, mine) = Played();
-        using (tmp)
-        using (db)
-        {
-            var rows = game.SquadDetail();
-            Assert.NotEmpty(rows);
-            Assert.All(rows, r =>
-            {
-                // the totals are the sums, and nothing is invented on the way out
-                var sum = db.Connection.Rows<(long Shots, long Passes, long Done, long Tackles)>("""
-                    SELECT sum(d.shots), sum(d.passes), sum(d.passes_done), sum(d.tackles)
-                    FROM player_match_detail d JOIN fixture f ON f.id = d.fixture_id
-                    WHERE d.player_id = @p AND f.season = @season
-                    """, new { p = r.PlayerId, season = game.Current!.SeasonYear }).Single();
-                Assert.Equal((int)sum.Shots, r.Shots);
-                Assert.Equal((int)sum.Passes, r.Passes);
-                Assert.Equal((int)sum.Tackles, r.Tackles);
-                Assert.InRange(r.PassAccuracy, 0, 100);
-                Assert.InRange(r.DribbleSuccess, 0, 100);
-                Assert.InRange(r.DuelsWon, 0, 100);
-                if (r.Passes > 0) Assert.Equal(sum.Done * 100.0 / sum.Passes, r.PassAccuracy, 3);
-                // per 90 is the total against the minutes, which is the point of showing it
-                if (r.Minutes > 0) Assert.Equal(r.Shots * 90.0 / r.Minutes, r.ShotsPer90, 3);
-            });
-            // and it is about your own squad, not the league
-            var yours = game.SquadList().Select(p => p.Id).ToHashSet();
-            Assert.All(rows, r => Assert.Contains(r.PlayerId, yours));
-        }
-    }
-
-    [Fact]
     public void A_player_who_leaves_takes_his_numbers_with_him()
     {
         var (tmp, db, game, mine) = Played();
         using (tmp)
         using (db)
         {
-            var had = game.SquadDetail().FirstOrDefault(r => r.Minutes > 0);
+            var had = db.Connection.ExecuteScalar<long?>("""
+                SELECT d.player_id FROM player_match_detail d JOIN player p ON p.id = d.player_id
+                WHERE p.club_id = @club LIMIT 1
+                """, new { club = mine });
             Assert.True(had != null, "nobody had played any minutes");
-            Assert.True(db.Connection.ExecuteScalar<long>(
-                "SELECT count(*) FROM player_match_detail WHERE player_id = @p", new { p = had!.PlayerId }) > 0);
 
-            game.Release(had.PlayerId);
+            game.Release(had!.Value);
             Assert.Equal(0, db.Connection.ExecuteScalar<long>(
-                "SELECT count(*) FROM player_match_detail WHERE player_id = @p", new { p = had.PlayerId }));
-            Assert.DoesNotContain(game.SquadDetail(), r => r.PlayerId == had.PlayerId);
+                "SELECT count(*) FROM player_match_detail WHERE player_id = @p", new { p = had.Value }));
         }
-    }
-
-    [Fact]
-    public void Nothing_is_kept_at_all_between_jobs()
-    {
-        var (tmp, db, structures, clubs) = ContinentalTests.Continent(WorldSeasonTests.Season);
-        using var _t = tmp;
-        using var _d = db;
-        var game = new CareerGame(db, structures);
-        // a career that has not started has no club, so there is nobody whose detail to keep
-        Assert.Empty(game.SquadDetail());
     }
 
     // ---- what the world keeps ----

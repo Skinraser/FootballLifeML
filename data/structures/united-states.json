@@ -181,5 +181,82 @@
       ]
     }
   ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "MLS1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "MLS2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "MLS3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "MLS4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "MLS5"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "USOC"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "usa-oc"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "MLS Cup play-off clubs"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "MLS1-MLS5 are the best clubs of the MLS season not yet in, and USOC the U.S. Open Cup winner (the body's defaults)",
+        "verify: the real places go to the MLS Cup winner, the Supporters' Shield winner and the conference leaders"
+      ]
+    }
+  },
   "excluded": []
 }

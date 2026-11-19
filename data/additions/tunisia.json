@@ -39,11 +39,11 @@
           "db_id": 8601
         },
         {
-          "club": "Club Athlétique Bizertin",
+          "club": "CA Bizertin",
           "db_id": 8784
         },
         {
-          "club": "Club Sportif Sfaxien",
+          "club": "CS Sfaxien",
           "db_id": 7763
         },
         {
@@ -51,7 +51,7 @@
           "db_id": 9009
         },
         {
-          "club": "Espérance Tunis",
+          "club": "Espérance de Tunis",
           "db_id": 7754
         },
         {
@@ -83,7 +83,7 @@
           "db_id": 7825
         },
         {
-          "club": "Étoile Sportive du Sahel",
+          "club": "Étoile du Sahel",
           "db_id": 7995
         }
       ],
@@ -109,7 +109,7 @@
           "db_id": 8098
         },
         {
-          "club": "Avenir Sportif de Gabès",
+          "club": "AS Gabès",
           "db_id": 8971
         },
         {
@@ -125,7 +125,7 @@
           "db_id": 8992
         },
         {
-          "club": "Astre Sportif d'Agareb",
+          "club": "AS Agareb",
           "db_id": 8997,
           "from": "Ligue Professionnelle 2 - Group B"
         },
@@ -140,7 +140,7 @@
           "from": "Ligue Professionnelle 2 - Group B"
         },
         {
-          "club": "Océano Club de Kerkennah",
+          "club": "Océano Kerkennah",
           "db_id": 8984,
           "from": "Ligue Professionnelle 2 - Group B"
         },
@@ -179,7 +179,7 @@
           "why": "drawn into Group B for 2026-27"
         },
         {
-          "club": "Club Sportif de Korba",
+          "club": "CS Korba",
           "db_id": 9005,
           "to_league": "Ligue Professionnelle 2 - Group B",
           "why": "drawn into Group B for 2026-27"
@@ -197,7 +197,7 @@
           "why": "drawn into Group B for 2026-27"
         },
         {
-          "club": "Sporting Club de Moknine",
+          "club": "SC Moknine",
           "db_id": 8991,
           "to_league": "Ligue Professionnelle 2 - Group B",
           "why": "drawn into Group B for 2026-27"
@@ -618,7 +618,7 @@
           "from": "Ligue Professionnelle 2 - Group A"
         },
         {
-          "club": "Club Sportif de Korba",
+          "club": "CS Korba",
           "db_id": 9005,
           "from": "Ligue Professionnelle 2 - Group A"
         },
@@ -633,7 +633,7 @@
           "from": "Ligue Professionnelle 2 - Group A"
         },
         {
-          "club": "Sporting Club de Moknine",
+          "club": "SC Moknine",
           "db_id": 8991,
           "from": "Ligue Professionnelle 2 - Group A"
         },
@@ -674,7 +674,7 @@
       ],
       "leaving": [
         {
-          "club": "Astre Sportif d'Agareb",
+          "club": "AS Agareb",
           "db_id": 8997,
           "to_league": "Ligue Professionnelle 2 - Group A",
           "why": "drawn into Group A for 2026-27"
@@ -692,7 +692,7 @@
           "why": "drawn into Group A for 2026-27"
         },
         {
-          "club": "Océano Club de Kerkennah",
+          "club": "Océano Kerkennah",
           "db_id": 8984,
           "to_league": "Ligue Professionnelle 2 - Group A",
           "why": "drawn into Group A for 2026-27"
@@ -716,7 +716,7 @@
           "why": "relegated to Ligue 3 after 2025-26 (not in the database)"
         },
         {
-          "club": "O. Sidi Bouzid",
+          "club": "Olympique Sidi Bouzid",
           "db_id": 8987,
           "to_league": null,
           "why": "relegated to Ligue 3 after 2025-26 (not in the database)"

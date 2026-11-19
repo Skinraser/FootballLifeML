@@ -105,7 +105,8 @@ function allFates(s: CountryStructure): Map<string, Fate[]> {
             });
         continue;
       }
-      const what = p.for === 'relegation' ? 'Play-off to keep its place' : `Play-off for a place in ${name(p.to)}`;
+      const what = p.for === 'relegation' ? 'Play-off to keep its place'
+        : p.for === 'continental' ? 'Play-off for a continental place' : `Play-off for a place in ${name(p.to)}`;
       const against = p.against
         ? ` against ${name(p.against.league)}'s ${p.against.group ? p.against.group + ' ' : ''}${ordinal(p.against.place)}` : '';
       if (p.places.length) add(p.in ?? l.id, p.group, { places: pair(p.places), kind: 'playoff', text: what + against, owner: l.id });

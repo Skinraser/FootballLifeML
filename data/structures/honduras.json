@@ -157,5 +157,45 @@
   ],
   "verify": [
     "no domestic cup: the Honduran season is only the Apertura and Clausura championships"
-  ]
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

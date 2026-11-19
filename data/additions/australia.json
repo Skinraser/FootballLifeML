@@ -137,7 +137,7 @@
       ],
       "leaving": [
         {
-          "club": "St. George Willawong FC",
+          "club": "St George Willawong",
           "db_id": 9505,
           "to_league": null,
           "why": "relegated after 2025 to the Queensland Premier League 1 (not in the database)"
@@ -455,19 +455,19 @@
       ],
       "leaving": [
         {
-          "club": "Melbourne Knights FC",
+          "club": "Melbourne Knights",
           "db_id": 9257,
           "to_league": null,
           "why": "relegated after 2025 (14th) to Victoria Premier League 1 (not in the database)"
         },
         {
-          "club": "Port Melbourne SC",
+          "club": "Port Melbourne",
           "db_id": 9384,
           "to_league": null,
           "why": "relegated after 2025 (13th) to Victoria Premier League 1 (not in the database)"
         },
         {
-          "club": "Moreland City FC",
+          "club": "Moreland City",
           "db_id": 9392,
           "to_league": null,
           "why": "relegated after 2024 to Victoria Premier League 1 (not in the database)"
@@ -1471,7 +1471,7 @@
       ],
       "leaving": [
         {
-          "club": "SD Raiders FC",
+          "club": "SD Raiders",
           "db_id": 9506,
           "to_league": "National Premier Leagues - NSW",
           "why": "promoted (2025 League One runner-up)"
@@ -1489,7 +1489,7 @@
           "why": "15th in 2025, lost the play-off to Prospect United; NSW League Two (not in the database)"
         },
         {
-          "club": "Mounties Wanderers FC",
+          "club": "Mounties Wanderers",
           "db_id": 9405,
           "to_league": null,
           "why": "16th in 2025, relegated to NSW League Two (not in the database)"
@@ -2611,7 +2611,7 @@
           "db_id": 9414
         },
         {
-          "club": "SD Raiders FC",
+          "club": "SD Raiders",
           "db_id": 9506,
           "from": "Football NSW League One"
         },
@@ -3255,7 +3255,7 @@
           "db_id": 9394
         },
         {
-          "club": "New Lambton FC",
+          "club": "New Lambton",
           "db_id": null,
           "from": "NPL Northern NSW (relegated, not in the database)"
         },
@@ -3279,7 +3279,7 @@
           "why": "2025 Northern League One champion, promoted to NPL Northern NSW (not in the database)"
         },
         {
-          "club": "Thornton Redbacks FC",
+          "club": "Thornton Redbacks",
           "db_id": 9459,
           "to_league": null,
           "why": "10th in 2025, relegated to Zone League One (not in the database)"
@@ -3287,7 +3287,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "New Lambton FC",
+          "name": "New Lambton",
           "short_name": "New Lambton",
           "sources": [
             "https://northernnswfootball.com.au/news/hit1069-northern-league-one-round-nine-review-new-lambton-edge-hornets-five-goal-thriller",

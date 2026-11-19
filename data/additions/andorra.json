@@ -32,7 +32,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "CE Casa de Portugal",
+          "name": "Casa de Portugal",
           "short_name": "Casa de Portugal",
           "sources": [
             "https://www.flashscore.com/team/casa-de-portugal/Q7yx3NeM/squad/",
@@ -243,7 +243,7 @@
           ]
         },
         {
-          "name": "Sporting Club d'Escaldes",
+          "name": "Sporting Escaldes",
           "short_name": "Sporting Escaldes",
           "sources": [
             "https://www.flashscore.com/team/sporting-escaldes/Or1zrumM/squad/",
@@ -472,27 +472,27 @@
       "squad_additions": [],
       "line_up": [
         {
-          "club": "Atlètic Club d'Escaldes",
+          "club": "Atlètic Escaldes",
           "db_id": 1009
         },
         {
-          "club": "C.E. Carroi",
+          "club": "Carroi",
           "db_id": 7228
         },
         {
-          "club": "CF Esperança",
+          "club": "Esperança",
           "db_id": 2779
         },
         {
-          "club": "F.C. Ordino",
+          "club": "Ordino",
           "db_id": 5974
         },
         {
-          "club": "Fútbol Club Santa Coloma",
+          "club": "FC Santa Coloma",
           "db_id": 405
         },
         {
-          "club": "Inter Club d'Escaldes",
+          "club": "Inter Escaldes",
           "db_id": 406
         },
         {
@@ -500,23 +500,23 @@
           "db_id": 2833
         },
         {
-          "club": "Ranger's Fútbol Club",
+          "club": "Rànger's",
           "db_id": 1005
         },
         {
-          "club": "CE Casa de Portugal",
+          "club": "Casa de Portugal",
           "db_id": null,
           "from": "Segona Divisió (2025-26 champions)"
         },
         {
-          "club": "Sporting Club d'Escaldes",
+          "club": "Sporting Escaldes",
           "db_id": null,
           "from": "Segona Divisió (2025-26 runner-up; took UE Santa Coloma's place)"
         }
       ],
       "leaving": [
         {
-          "club": "U.E. Santa Coloma",
+          "club": "UE Santa Coloma",
           "db_id": 4521,
           "to_league": null,
           "why": "administratively relegated to the Segona Divisió (not in the database) before the season, FAF appeal rejected Aug 2026"

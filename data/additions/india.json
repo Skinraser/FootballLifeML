@@ -25,23 +25,23 @@
       ],
       "line_up": [
         {
-          "club": "Bengal",
+          "club": "East Bengal",
           "db_id": 9274
         },
         {
-          "club": "Bengaluru",
+          "club": "Bengaluru FC",
           "db_id": 9945
         },
         {
-          "club": "Chennai",
+          "club": "Chennaiyin FC",
           "db_id": 9950
         },
         {
-          "club": "Goa",
+          "club": "FC Goa",
           "db_id": 9948
         },
         {
-          "club": "Guwahati",
+          "club": "NorthEast United",
           "db_id": 9946
         },
         {
@@ -49,19 +49,19 @@
           "db_id": 9715
         },
         {
-          "club": "Kerala",
+          "club": "Kerala Blasters",
           "db_id": 9947
         },
         {
-          "club": "Kolkata",
+          "club": "Mohun Bagan Super Giant",
           "db_id": 9158
         },
         {
-          "club": "Mumbai",
+          "club": "Mumbai City",
           "db_id": 9949
         },
         {
-          "club": "Odisha",
+          "club": "Odisha FC",
           "db_id": 9953
         },
         {
@@ -85,13 +85,13 @@
       ],
       "leaving": [
         {
-          "club": "Jamshedpur",
+          "club": "Jamshedpur FC",
           "db_id": 9952,
           "to_league": null,
           "why": "withdrew from the ISL in July 2026; its licence passed to Churchill Brothers"
         },
         {
-          "club": "MHDN FC",
+          "club": "Mohammedan SC",
           "db_id": 10031,
           "to_league": null,
           "why": "relegated to the Indian Football League after 2025-26 (not in the database)"

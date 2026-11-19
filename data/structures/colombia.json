@@ -28,10 +28,54 @@
       ],
       "level": 1,
       "clubs": 20,
-      "rounds": 2,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-01-17",
+              "last": "2027-05-03"
+            },
+            "playoff": {
+              "name": "Apertura play-offs",
+              "from": "table",
+              "places": [
+                1,
+                8
+              ],
+              "annual": 0,
+              "format": "legs2",
+              "final": "2027-06-03"
+            }
+          },
+          {
+            "name": "Finalización",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-11",
+              "last": "2027-11-08"
+            },
+            "playoff": {
+              "name": "Finalización play-offs",
+              "from": "table",
+              "places": [
+                1,
+                8
+              ],
+              "annual": 0,
+              "format": "legs2",
+              "final": "2027-12-13"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
       "dates": {
-        "first": "2027-01-22",
-        "last": "2027-12-12"
+        "first": "2027-01-17",
+        "last": "2027-12-13"
       },
       "points": {
         "win": 3,
@@ -59,8 +103,12 @@
       ],
       "bottom": false,
       "verify": [
-        "two relegated, decided on the three-season average of first-stage points, not the single-season table; modelled as the bottom two",
-        "the season is two tournaments (Apertura and Finalizacion), each with a group phase and a final; modelled as one double round-robin",
+        "Liga BetPlay 2026: 20 clubs, two tournaments (Apertura and Finalización), each one round of 19 matchdays, each with its own champion",
+        "Apertura 2026: the best 8 go into a two-legged knockout, quarter-finals, semi-finals and final (Dimayor's 2026 format, brought in so the Apertura ended before the World Cup)",
+        "APPROXIMATED: the Finalización's best 8 really play two cuadrangulares of four (home and away) whose winners meet in a two-legged final; a tournament's play-off cannot be groups here, so the same 8 play the Apertura's two-legged knockout",
+        "APPROXIMATED: the real Apertura draw keeps 1st and 2nd apart and draws the other six; here the knockout is seeded by the table, 1st v 8th",
+        "APPROXIMATED: the Finalización adds a derby matchday (a 20th round); not modelled",
+        "two relegated, decided on the three-season average of first-stage points, not the single-season table; modelled as the bottom two of the season's table over both tournaments",
         "match dates approximate"
       ]
     },
@@ -195,6 +243,85 @@
       ]
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Apertura"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Finalización"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3",
+            "4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the best two not yet in on the aggregate table"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "col-copa"
+          },
+          "note": "the Copa Colombia winner"
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": Apertura and Finalización champions, then the best 2 on the aggregate; Sudamericana Colombia 1 is the Copa Colombia winner"
+      ]
+    }
+  },
   "excluded": [
     {
       "source": "Superliga Colombiana",

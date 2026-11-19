@@ -65,10 +65,62 @@ public static class Contracts
 
     /// <summary>
     /// The wage he asks: what his value and place in the squad earn, and more than he has now
-    /// (a little more to stay, more to move).
+    /// (a little more to stay, more to move) — the more so in his prime (<see cref="Prime"/>), when
+    /// he knows what he is worth to a club and that he will not be worth it for ever. Past it he
+    /// asks less on top: his value has fallen with his age, and so has what he can ask for.
     /// </summary>
-    public static long Demand(long value, string status, long currentWage, bool staying) =>
-        Economy.Round(Math.Max(Wage(value, status), currentWage * (staying ? 1.05 : 1.15)));
+    /// <param name="months">For a free agent, how long he has been without a club (<see cref="Unsigned"/>).</param>
+    /// <param name="star">A man still at the top past his prime (<see cref="Star"/>): he does not take less to stay.</param>
+    public static long Demand(long value, string status, long currentWage, bool staying, int age, int months = 0, bool star = false)
+    {
+        // to stay, a man in his prime asks a rise on what he has; past it he knows he is not the
+        // player he was and asks to keep the top of what a man of his age keeps (PastPrime). To
+        // move, he wants something for the upheaval, a little less of it as he gets older
+        var stay = age <= 30 ? 1.05 : age <= 32 ? 1.03 : PastPrime(age, star).Top;
+        var move = age switch { <= 30 => 1.15, <= 32 => 1.08, _ => 1.03 };
+        var asks = Math.Max(Wage(value, status) * Prime(age), currentWage * (staying ? stay : move));
+        return Economy.Round(asks * Unsigned(months));
+    }
+
+    /// <summary>
+    /// The share of what he earns now that a man past his prime keeps on a new deal: a range, not a
+    /// cliff, coming down a little at a time as he gets older — all of it at 31 and 32, 85 to 90%
+    /// at 33 and 34, 75 to 80% at 35 and 36, and less after that. He asks for the top of the range;
+    /// where a club opens in it is how much it needs him (Renewal.Keeps). A star who is still at
+    /// the top keeps everything: nobody cuts the pay of a man who is still among the best.
+    /// </summary>
+    public static (double Floor, double Top) PastPrime(int age, bool star = false) =>
+        star ? (1.0, 1.0) : age switch
+        {
+            <= 30 => (1.0, 1.0),
+            <= 32 => (0.95, 1.0),
+            <= 34 => (0.85, 0.90),
+            <= 36 => (0.75, 0.80),
+            _ => (0.65, 0.70),
+        };
+
+    /// <summary>The level a man past his prime still has to be at to keep his whole wage, and the one he must have reached.</summary>
+    public const int StarStill = 80, StarPeak = 83;
+
+    /// <summary>
+    /// Whether a man past thirty is still a star: one who was among the best in the world (83 or
+    /// more at his height) and has not fallen below 80. He is paid as one wherever he goes.
+    /// </summary>
+    public static bool Star(int level, int peak, int age) => age > 30 && level >= StarStill && Math.Max(level, peak) >= StarPeak;
+
+    /// <summary>
+    /// How much more than the going rate a man asks for his age: nothing while he is still making
+    /// his name, a tenth more from 24 to 30, when he is at his best and knows it, a little at 31 and
+    /// 32 as his prime runs out, and nothing after it.
+    /// </summary>
+    public static double Prime(int age) => age switch { <= 23 => 1.0, <= 30 => 1.1, <= 32 => 1.05, _ => 1.0 };
+
+    /// <summary>
+    /// How much of what he would ask a free agent still asks after months without a club: nobody
+    /// has come for him at his price, so he comes down — by a twelfth a month, to a little under
+    /// half of it, which is the least a man will play for before he would rather stop.
+    /// </summary>
+    public static double Unsigned(int months) => Math.Max(0.45, 1 - Math.Max(0, months) / 12.0);
 
     /// <summary>Some contracts have a release clause: a fee his club can't refuse.</summary>
     public static long? ReleaseClause(long value, Random rng) =>
@@ -104,21 +156,33 @@ public static class Growth
     /// <param name="academy">How good the club that raised him is, 0-100 (CareerGame.Standing).</param>
     public static int Potential(int level, int age, int academy, Random rng)
     {
-        // the most anyone of this age could still add, which nobody reaches
+        // the most anyone of this age could still add, which nobody reaches. A man can still come
+        // on in his late twenties and even past thirty — a late bloomer, a striker who learns the
+        // game, a centre-back who reads it better every year — but less and less, and not after 32
+        // (docs/youth.md). The world file bears it out: its men of 80 and better are most numerous
+        // at 29 and 30, not at 26.
         var ceiling = age switch
         {
             <= 16 => 26,
             <= 18 => 23,
             <= 20 => 17,
-            <= 23 => 10,
-            <= 26 => 4,
+            <= 23 => 12,
+            <= 26 => 8,
+            <= 29 => 5,
+            <= 31 => 3,
+            <= 32 => 1,
             _ => 0,
         };
         if (ceiling == 0) return Math.Min(99, level);
-        // u^shape pulls a flat roll down towards nothing: the bigger the shape, the rarer the
-        // top of the band. A good academy is not generous, it is merely less brutal.
+        // two parts. What an ordinary man of this age still has in him, read off the world file's
+        // own age curve (its men gain about a point a year from 16 to 23, half that to 27, a little
+        // more by 30), spread half either way; without it the world's young players hardly grew,
+        // every cohort came out a point or two below the one it replaced, and ten seasons on the
+        // leagues were weaker (docs/youth.md). And the exceptional part on top, the one that makes a
+        // star: u^shape pulls a flat roll down towards nothing, so the bigger the shape, the rarer
+        // the top of the band. A good academy is not generous, it is merely less brutal.
         var shape = TopShape + (BottomShape - TopShape) * (1 - Math.Clamp(academy, 0, 100) / 100.0);
-        var room = ceiling * Math.Pow(rng.NextDouble(), shape);
+        var room = Ordinary(age) * (0.5 + rng.NextDouble()) + ceiling * Exceptional * Math.Pow(rng.NextDouble(), shape);
         var reach = Math.Min(99, level + (int)Math.Round(room));
         // and the very top is thinner still, whoever you are and wherever you started. The first
         // roll says how much of his age's headroom he has; this one says that the last stretch of
@@ -131,28 +195,60 @@ public static class Growth
     }
 
     /// <summary>How the headroom roll is skewed at the best academy in the world, and at the worst.</summary>
-    const double TopShape = 2.6, BottomShape = 8.5;
+    const double TopShape = 2.6, BottomShape = 11;
+
+    /// <summary>How much of an age's headroom the exceptional roll can reach.</summary>
+    const double Exceptional = 0.5;
+
+    /// <summary>
+    /// What an ordinary man still has to come at this age, on average: the world file's age curve
+    /// from here to his peak, with what his legs will lose by then put back, over the share of it
+    /// growth gets to before the years run out.
+    /// </summary>
+    static double Ordinary(int age) => age switch
+    {
+        <= 16 => 8,
+        <= 19 => 7,
+        <= 20 => 6.5,
+        <= 21 => 6,
+        <= 22 => 5.5,
+        <= 23 => 5,
+        <= 24 => 4.5,
+        <= 25 => 4,
+        <= 26 => 3.5,
+        <= 27 => 3,
+        <= 28 => 2.4,
+        <= 29 => 1,
+        <= 30 => 0.6,
+        <= 31 => 0.3,
+        _ => 0,
+    };
 
     /// <summary>Above this, every further point is rarer again.</summary>
     const int RarefiedFrom = 76;
 
     const double RarefiedShape = 1.6;
 
-    /// <summary>Level points gained (or lost) in half a season.</summary>
+    /// <summary>
+    /// Level points gained in half a season: a share of the room he has left below his ceiling,
+    /// more the younger he is and the more he plays. It is only the climb. Growing old is the
+    /// abilities' own business, each on its clock (<see cref="Ageing"/>), so from 28 to 32 a man can
+    /// still be climbing what room he has while his legs go.
+    /// </summary>
     public static double Step(int level, int potential, int age, double playing, Random rng)
     {
         var room = Math.Max(0, potential - level);
-        var change = age switch
+        if (room == 0) return 0;
+        var rate = age switch
         {
-            <= 20 => room * 0.16 * playing,
-            <= 23 => room * 0.12 * playing,
-            <= 27 => room * 0.10 * playing,
-            <= 30 => -0.1,
-            <= 32 => -0.7,
-            <= 34 => -1.3,
-            _ => -2.0,
+            <= 23 => 0.15,
+            <= 27 => 0.13,
+            <= 30 => 0.12,
+            <= 32 => 0.08,
+            _ => 0,
         };
-        return change + (rng.NextDouble() - 0.5) * 0.8;
+        if (rate == 0) return 0;
+        return room * rate * playing + (rng.NextDouble() - 0.5) * 0.8;
     }
 
     /// <summary>
@@ -184,10 +280,6 @@ public static class Growth
 
     /// <summary>The most of his remaining room a wholly unplayed half-season can take.</summary>
     const double Wastage = 0.18;
-
-    /// <summary>Whether he hangs up his boots this summer.</summary>
-    public static bool Retires(int age, int level, Random rng) =>
-        age >= 38 || age >= 34 && rng.NextDouble() < (age - 33) * 0.2 + (level < 65 ? 0.2 : 0);
 
     /// <summary>
     /// A potential as the staff would put it: a range around the hidden number, as wide as the

@@ -444,13 +444,64 @@
           }
 
           <section class="box">
+            <div class="box-head"><h3>Play-offs for a continental place</h3></div>
+            <p class="hint-text">A play-off whose winner takes one of the country's continental places: the Eredivisie's European
+              play-offs, Austria's Europa League play-off. It moves nobody between divisions. In a confederation that gives its places
+              by ranking it is played for the last place the ranking gives off the table; in one that names its countries, the place
+              that names it under Continental places, by its id.</p>
+            @for (po of continentalPlayoffs(); track $index) {
+              @if ((po.stages?.length ?? 0) === 0) {
+                <div class="line">
+                  <mat-form-field class="medium"><mat-label>Id</mat-label>
+                    <input matInput [ngModel]="po.id ?? ''" (ngModelChange)="setPo(po, 'id', $event.trim() || null)" /></mat-form-field>
+                  <mat-form-field class="medium"><mat-label>Played for</mat-label>
+                    <mat-select [value]="po.takes ?? ''" (selectionChange)="setPo(po, 'takes', $event.value || null)">
+                      <mat-option value="last">The last place off the table (UEFA, AFC, CAF)</mat-option>
+                      <mat-option value="">A place the country names (CONMEBOL, CONCACAF)</mat-option>
+                    </mat-select></mat-form-field>
+                  <mat-form-field class="medium"><mat-label>Who plays it</mat-label>
+                    <mat-select [value]="po.best ? 'best' : 'places'" (selectionChange)="setPoField(po, $event.value)">
+                      <mat-option value="best">The best clubs not yet in</mat-option>
+                      <mat-option value="places">Fixed places of a table</mat-option>
+                    </mat-select></mat-form-field>
+                  @if (po.best) {
+                    <mat-form-field class="small"><mat-label>How many</mat-label>
+                      <input matInput type="number" min="2" [ngModel]="po.best" (ngModelChange)="setPo(po, 'best', Math.max(2, +$event || 2))" /></mat-form-field>
+                  } @else {
+                    <mat-form-field class="medium"><mat-label>Table</mat-label>
+                      <mat-select [value]="po.group ?? ''" (selectionChange)="setPo(po, 'group', $event.value || null)">
+                        <mat-option value="">{{ league().name }}</mat-option>
+                        @for (g of groupNames(); track g) { <mat-option [value]="g">{{ g }}</mat-option> }
+                      </mat-select></mat-form-field>
+                    <mat-form-field class="small"><mat-label>From place</mat-label>
+                      <input matInput type="number" min="1" [ngModel]="po.places[0] ?? 1" (ngModelChange)="setPoPlaces(po, 0, $event)" /></mat-form-field>
+                    <mat-form-field class="small"><mat-label>To place</mat-label>
+                      <input matInput type="number" min="1" [ngModel]="po.places[1] ?? po.places[0] ?? 1" (ngModelChange)="setPoPlaces(po, 1, $event)" /></mat-form-field>
+                  }
+                  <mat-form-field class="medium"><mat-label>Format</mat-label>
+                    <mat-select [value]="po.format" (selectionChange)="setPo(po, 'format', $event.value)">
+                      @for (f of catalog().playoffFormats; track f.key) { <mat-option [value]="f.key">{{ f.label }}</mat-option> }
+                    </mat-select></mat-form-field>
+                  <mat-form-field class="medium"><mat-label>Final</mat-label>
+                    <input matInput type="date" [value]="po.final ?? ''" (change)="setPo(po, 'final', $any($event.target).value || null)" /></mat-form-field>
+                  <button matButton class="icon" (click)="removePo(po)" aria-label="Remove this play-off">✕</button>
+                </div>
+                @if ((po.join?.length ?? 0) > 0) {
+                  <p class="hint-text">Joined by {{ joinText(po) }}.</p>
+                }
+              }
+            } @empty { <p class="hint-text">None.</p> }
+            <div class="line"><button matButton="tonal" (click)="addContinentalPlayoff()">Add a continental play-off</button></div>
+          </section>
+
+          <section class="box">
             <div class="box-head"><h3>Play-offs written out round by round</h3></div>
             <p class="hint-text">A round says who enters it and what becomes of the clubs that win and lose it: another round of the same
               play-off, or a league. That is how one play-off can send some clubs up, some down, and the rest into its next round.</p>
       @for (po of league().playoffs; track $index; let i = $index) {
         @if ((po.stages?.length ?? 0) === 0) {
           <div class="line">
-            <span class="muted">{{ po.for === 'relegation' ? 'Relegation' : 'Promotion' }} play-off {{ i + 1 }}
+            <span class="muted">{{ po.for === 'relegation' ? 'Relegation' : po.for === 'continental' ? 'Continental' : 'Promotion' }} play-off {{ i + 1 }}
               — set by its format, not written out</span>
             <button matButton="tonal" (click)="writeOutRounds(i)">Write its rounds out</button>
           </div>
@@ -461,7 +512,7 @@
         <mat-tab-group [selectedIndex]="openPlayoff()" (selectedIndexChange)="openPlayoff.set($event)"
                        animationDuration="0" mat-stretch-tabs="false">
           @for (po of staged(); track $index; let i = $index) {
-            <mat-tab [label]="(po.for === 'relegation' ? 'Relegation' : 'Promotion') + ' ' + (i + 1)">
+            <mat-tab [label]="(po.for === 'relegation' ? 'Relegation' : po.for === 'continental' ? 'Continental ' + (po.id ?? '') : 'Promotion') + ' ' + (i + 1)">
               <app-playoff-editor [playoff]="po" [league]="league()" [structure]="structure()"
                                   [version]="version()" [(tab)]="openRound" (changed)="changed.emit()" />
             </mat-tab>

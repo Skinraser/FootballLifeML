@@ -1,0 +1,263 @@
+{
+ "id": "cwc",
+ "name": "FIFA Club World Cup",
+ "short": "Club World Cup",
+ "kind": "club",
+ "edition": "2029",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "UEFA"
+    ],
+    "places": [
+     {
+      "slot": "Champions League winners 2026–2029",
+      "stage": "cwc-gs",
+      "count": 4
+     },
+     {
+      "slot": "ranking",
+      "stage": "cwc-gs",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CONMEBOL"
+    ],
+    "places": [
+     {
+      "slot": "Libertadores winners 2026–2029",
+      "stage": "cwc-gs",
+      "count": 4
+     },
+     {
+      "slot": "ranking",
+      "stage": "cwc-gs",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "AFC"
+    ],
+    "places": [
+     {
+      "slot": "winners and ranking",
+      "stage": "cwc-gs",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAF"
+    ],
+    "places": [
+     {
+      "slot": "winners and ranking",
+      "stage": "cwc-gs",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CONCACAF"
+    ],
+    "places": [
+     {
+      "slot": "Champions Cup winners 2025–2028",
+      "stage": "cwc-gs",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "OFC"
+    ],
+    "places": [
+     {
+      "slot": "winner or ranking",
+      "stage": "cwc-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "HOST"
+    ],
+    "places": [
+     {
+      "slot": "host club",
+      "stage": "cwc-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "As in 2025: at most 2 clubs per country, unless more are champions"
+  ]
+ },
+ "stages": [
+  {
+   "id": "cwc-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 32,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 8,
+   "meetings": 1,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "goals_for",
+    "h2h_points",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "confederations_apart",
+    "same_association_apart"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "cwc-r16",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cwc-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cwc-qf",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cwc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cwc-sf",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cwc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cwc-final",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cwc-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the 2029 format and host (reports of 48 clubs)",
+  "the tiebreakers (these are 2025's, roughly)"
+ ]
+}

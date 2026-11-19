@@ -1,0 +1,19 @@
+{
+ "id": "ofc",
+ "name": "Oceania Football Confederation",
+ "kind": "confederation",
+ "confederation": "OFC",
+ "reference": "docs/national-teams.md",
+ "regions": [],
+ "rankings": [],
+ "competitions": [
+  "ofc-wcq",
+  "ofc-nations-cup"
+ ],
+ "slots": [],
+ "exclude": [],
+ "caps": [],
+ "verify": [
+  "Oceania had no file at all before this; its club competitions (the OFC Professional League, the Champions League) are still to be written"
+ ]
+}

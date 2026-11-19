@@ -27,11 +27,11 @@
       ],
       "line_up": [
         {
-          "club": "AD San Carlos",
+          "club": "San Carlos",
           "db_id": 10710
         },
         {
-          "club": "ADM Pérez Zeledón",
+          "club": "Pérez Zeledón",
           "db_id": 10709
         },
         {
@@ -39,19 +39,19 @@
           "db_id": 10356
         },
         {
-          "club": "CS Cartaginés",
+          "club": "Cartaginés",
           "db_id": 10332
         },
         {
-          "club": "CS Herediano",
+          "club": "Herediano",
           "db_id": 10351
         },
         {
-          "club": "Club Deportivo Saprissa",
+          "club": "Saprissa",
           "db_id": 10333
         },
         {
-          "club": "Escorpiones de Belén FC",
+          "club": "Escorpiones de Belén",
           "db_id": 10429,
           "from": "Liga de Ascenso de Costa Rica (took Municipal Liberia's place, licence denied)"
         },
@@ -65,7 +65,7 @@
           "db_id": 10765
         },
         {
-          "club": "Sporting FC (CRC)",
+          "club": "Sporting FC",
           "db_id": 10790
         }
       ],
@@ -85,7 +85,7 @@
       ],
       "line_up": [
         {
-          "club": "AD Aserri",
+          "club": "Aserrí",
           "db_id": 10771
         },
         {
@@ -93,19 +93,19 @@
           "db_id": 10789
         },
         {
-          "club": "AD Cariari Pococi",
+          "club": "Cariari Pococí",
           "db_id": 10770
         },
         {
-          "club": "AD Carmelita",
+          "club": "Carmelita",
           "db_id": 10707
         },
         {
-          "club": "AD Sarchí",
+          "club": "Sarchí",
           "db_id": 10465
         },
         {
-          "club": "CS Uruguay",
+          "club": "Uruguay de Coronado",
           "db_id": 10767
         },
         {
@@ -154,7 +154,7 @@
       ],
       "leaving": [
         {
-          "club": "Deportivo Upala FC",
+          "club": "Deportivo Upala",
           "db_id": 10524,
           "to_league": null,
           "why": "relegated to Linafa (16th of the 2025-26 aggregate table; not in the database)"

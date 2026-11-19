@@ -22,7 +22,8 @@ public sealed partial class CareerGame
     internal List<WorldCup> WorldCups()
     {
         if (_worldCups != null) return _worldCups;
-        var countries = WorldLeagues().Select(l => l.Country).DistinctBy(c => c.Country).ToList();
+        // and the countries with no league of their own whose cups name their clubs (Liechtenstein)
+        var countries = WorldLeagues().Select(l => l.Country).Concat(LeaguelessCountries()).DistinctBy(c => c.Country).ToList();
         var cups = countries
             .SelectMany(c => c.Cups.Where(cup => cup.Kind == CupKinds.Knockout && cup.Rounds.Count > 0).Select(cup => new WorldCup(c, cup)))
             .ToList();
@@ -52,7 +53,10 @@ public sealed partial class CareerGame
             SELECT c.id, c.competition_id, s.strength FROM club c LEFT JOIN career_strength s ON s.club_id = c.id
             WHERE c.competition_id IN @ids AND c.parent_club_id IS NULL
               AND EXISTS (SELECT 1 FROM player p WHERE p.club_id = c.id)
-            """, new { ids });
+            """, new { ids })
+            // a club another country's cup names is that country's, and plays its cup instead (Vaduz)
+            .Where(c => !GuestOfAnother(c.Club, country.Country))
+            .ToList();
         var byCompetition = leagues.ToDictionary(l => l.CompetitionId, l => l.League.Id);
         return clubs
             .GroupBy(c => byCompetition[c.Competition])
@@ -65,12 +69,34 @@ public sealed partial class CareerGame
     /// Settles every cup's entry list for the season: each entry takes clubs from its league (or
     /// group of leagues), and a club takes the first entry that selects it, as the files intend.
     /// </summary>
-    void BeginCupSeason(int season, SqliteTransaction tx)
+    /// <param name="only">
+    /// The cups to begin, when it is not all of them: a calendar-year country's cups whose next
+    /// season opens before the career's year turns are begun when that country settles
+    /// (<see cref="BeginCupsAhead"/>).
+    /// </param>
+    void BeginCupSeason(int season, SqliteTransaction tx, IReadOnlyCollection<CupStructure>? only = null)
     {
-        var cups = WorldCups();
+        var cups = only == null ? WorldCups() : WorldCups().Where(w => only.Contains(w.Cup)).ToList();
         if (cups.Count == 0) return;
-        _conn.Execute("DELETE FROM career_cup_entry WHERE season = @season", new { season }, tx);
-        _conn.Execute("DELETE FROM career_cup_tie WHERE season = @season", new { season }, tx);
+        // a cup already under way in this season is left as it is: its country's season began
+        // before the career's did — Argentina's cup opens in February — and its entries were
+        // settled then, its early rounds played, and an Apertura's knockout won
+        var going = only != null ? [] : _conn.Rows<string>("""
+            SELECT cup FROM career_cup_entry WHERE season = @season
+            UNION SELECT cup FROM career_cup_tie WHERE season = @season AND date < @turn
+            """, new { season, turn = Iso(SeasonCalendar.Start(season)) }).ToHashSet(StringComparer.Ordinal);
+        cups = cups.Where(w => !going.Contains(w.Cup.Id)).ToList();
+        var ids = cups.Select(w => w.Cup.Id).ToList();
+        if (only == null)
+        {
+            _conn.Execute("DELETE FROM career_cup_entry WHERE season = @season AND cup NOT IN @going", new { season, going }, tx);
+            _conn.Execute("DELETE FROM career_cup_tie WHERE season = @season AND cup NOT IN @going", new { season, going }, tx);
+        }
+        else
+        {
+            _conn.Execute("DELETE FROM career_cup_entry WHERE season = @season AND cup IN @ids", new { season, ids }, tx);
+            _conn.Execute("DELETE FROM career_cup_tie WHERE season = @season AND cup IN @ids", new { season, ids }, tx);
+        }
         var rows = new List<object>();
         foreach (var country in cups.Select(c => c.Country).DistinctBy(c => c.Country))
         {
@@ -81,6 +107,12 @@ public sealed partial class CareerGame
                 var taken = new HashSet<long>();
                 foreach (var entry in cup.Entries)
                 {
+                    if (entry.Clubs.Count > 0)
+                    {
+                        foreach (var club in NamedClubs(country, entry.Clubs))
+                            if (taken.Add(club)) rows.Add(new { season, cup = cup.Id, round = entry.Round, club });
+                        continue;
+                    }
                     var members = country.Groups.FirstOrDefault(g => g.Id == entry.League)?.Leagues ?? [entry.League];
                     var available = members.SelectMany(m => left.GetValueOrDefault(m) ?? []).ToList();
                     if (available.Count == 0) continue;
@@ -110,22 +142,92 @@ public sealed partial class CareerGame
         var cups = WorldCups();
         if (cups.Count == 0) return 0;
         var c = Require();
-        var season = c.SeasonYear;
+        var laid = CountrySeasons(c.SeasonYear);
         var played = 0;
         foreach (var (country, cup) in cups.Select(w => (w.Country, w.Cup)))
+        // a cup keeps its own country's year, as that country's league does — and its seasons:
+        // Argentina's 2027 cup opens in February, while the career is still in its 2026
+        foreach (var season in CupSeasons(country, c, laid))
         {
-            // a cup keeps its own country's year, as that country's league does
             var shift = ShiftFor(country, season);
             for (var k = 0; k < cup.Rounds.Count; k++)
             {
                 var round = cup.Rounds[k];
-                var second = RoundDay(country, round.SecondDate, shift);
-                if (RoundDay(country, round.Date, shift) == day && !Drawn(season, cup.Id, round.Id))
+                var second = RoundDay(country, round.SecondDate, shift, season);
+                if (RoundDay(country, round.Date, shift, season) == day && !Drawn(season, cup.Id, round.Id))
                     played += DrawAndPlay(cup, k, day, season, second);
                 if (round.Legs == 2 && second == day) played += PlaySecondLegs(cup, round, season);
             }
         }
         return played;
+    }
+
+    /// <summary>The seasons each country has leagues laid out for, around the career's own.</summary>
+    ILookup<int, int> CountrySeasons(int year)
+    {
+        var country = WorldLeagues().GroupBy(l => l.CompetitionId).ToDictionary(g => g.Key, g => g.First().CountryCode);
+        return _conn.Rows<(long Competition, long Season)>("""
+                SELECT competition_id, season FROM career_competition_season WHERE season BETWEEN @from AND @to
+                """, new { from = year - 1, to = year + 1 })
+            .Where(r => country.ContainsKey(r.Competition))
+            .Select(r => (Country: country[r.Competition], Season: (int)r.Season))
+            .Distinct()
+            .ToLookup(r => r.Country, r => r.Season);
+    }
+
+    /// <summary>
+    /// The seasons a country's cups are played in today: every season its leagues are laid out
+    /// for. Your own country's go by the career's year, as your league does.
+    /// </summary>
+    List<int> CupSeasons(CountryStructure country, Row c, ILookup<int, int> laid)
+    {
+        if (country.Country == YourCountry(c) || !laid.Contains(country.Country)) return [c.SeasonYear];
+        return laid[country.Country].Order().ToList();
+    }
+
+    /// <summary>The country of the league you are in, if a structure file describes it.</summary>
+    int? YourCountry(Row c) => WorldLeagues().FirstOrDefault(l => l.CompetitionId == c.CompetitionId)?.CountryCode;
+
+    /// <summary>
+    /// A country that has just settled, and whose cups open their next season before the career's
+    /// year turns: Argentina's ends in December and its cup's first round is in February. Their
+    /// entries are settled now, from the clubs as they stand after the moves, which is when the
+    /// country itself would settle them. A cup that opens after the turn is begun with the rest.
+    /// </summary>
+    internal void BeginCupsAhead(int country, int season)
+    {
+        var c = Current;
+        if (c == null || country == YourCountry(c)) return;
+        var structure = WorldLeagues().FirstOrDefault(l => l.CountryCode == country)?.Country;
+        if (structure == null) return;
+        var shift = ShiftFor(structure, season);
+        var turn = SeasonCalendar.Start(season);
+        var early = structure.Cups
+            .Where(cup => cup.Kind == CupKinds.Knockout && cup.Rounds.Count > 0
+                          && RoundDate(cup.Rounds[0].Date, shift) is { } first && first < turn)
+            .ToList();
+        if (early.Count == 0) return;
+        if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_cup_entry WHERE season = @season AND cup IN @ids",
+                new { season, ids = early.Select(x => x.Id) }) > 0) return;
+        using var tx = _conn.BeginTransaction();
+        BeginCupSeason(season, tx, early);
+        tx.Commit();
+    }
+
+    /// <summary>
+    /// The first day a cup of the world plays in this season before the career's year turns,
+    /// if one does: a calendar-year country's cup can open before any of its leagues' matches.
+    /// </summary>
+    internal DateOnly? EarliestCupDay(int season)
+    {
+        var turn = SeasonCalendar.Start(season);
+        // only a first round still to be drawn: at a later turn of the year a calendar-year cup
+        // has played its February round already, and nothing needs playing again
+        return WorldCups()
+            .Where(w => w.Cup.Rounds.Count > 0 && !Drawn(season, w.Cup.Id, w.Cup.Rounds[0].Id))
+            .Select(w => RoundDay(w.Country, w.Cup.Rounds.FirstOrDefault()?.Date, ShiftFor(w.Country, season), season))
+            .Where(d => d is { } x && x < turn)
+            .Min();
     }
 
     static DateOnly? RoundDate(string? iso, int shift) => ParseDate(iso) is { } d ? WorldCalendar.AddYears(d, shift) : null;
@@ -138,10 +240,10 @@ public sealed partial class CareerGame
     /// approximate anyway; a season's own start and end are what has to be right
     /// (docs/league-structures.md).
     /// </summary>
-    DateOnly? RoundDay(CountryStructure country, string? iso, int shift)
+    DateOnly? RoundDay(CountryStructure country, string? iso, int shift, int? season = null)
     {
         if (RoundDate(iso, shift) is not { } day) return null;
-        return Midweek(day, LeagueDays(country), MidweekDays, ClosedDays());
+        return Midweek(day, LeagueDays(country, season), MidweekDays, ClosedDays());
     }
 
     /// <summary>Tuesday and Wednesday are the cups', leaving Thursday to Europe.</summary>
@@ -176,12 +278,20 @@ public sealed partial class CareerGame
 
     readonly Dictionary<(int Country, long Season), HashSet<string>> _leagueDays = [];
 
-    /// <summary>The days this country's leagues are playing this season.</summary>
-    HashSet<string> LeagueDays(CountryStructure country)
+    /// <summary>The days this country's leagues are playing in a season, the career's own unless another is named.</summary>
+    HashSet<string> LeagueDays(CountryStructure country, int? of = null)
     {
-        var season = Current?.Season ?? 0;
+        var season = of ?? Current?.Season ?? 0;
         if (_leagueDays.TryGetValue((country.Country, season), out var days)) return days;
         var ids = WorldLeagues().Where(l => l.CountryCode == country.Country).Select(l => l.CompetitionId).ToList();
+        // a country with no league keeps clear of the days of the leagues its clubs play in
+        if (ids.Count == 0)
+        {
+            var clubs = NamedClubs(country);
+            if (clubs.Count > 0)
+                ids = _conn.Rows<long>("SELECT DISTINCT competition_id FROM club WHERE id IN @clubs AND competition_id IS NOT NULL",
+                    new { clubs });
+        }
         days = ids.Count == 0
             ? []
             : _conn.Rows<string>("SELECT DISTINCT date FROM fixture WHERE season = @season AND competition_id IN @ids",
@@ -433,12 +543,15 @@ public sealed partial class CareerGame
         var c = Current;
         if (c == null) return [];
         var days = new Dictionary<string, string>(StringComparer.Ordinal);
+        // each cup in its country's season, which need not be the career's (CountrySeasonNow)
+        var now = new Dictionary<int, int>();
         foreach (var (country, cup) in WorldCups().Select(w => (w.Country, w.Cup)))
             foreach (var round in cup.Rounds)
             {
-                var shift = ShiftFor(country, c.SeasonYear);
-                if (RoundDay(country, round.Date, shift) is { } day) days[$"{cup.Id}/{round.Id}"] = Iso(day);
-                if (RoundDay(country, round.SecondDate, shift) is { } second) days[$"{cup.Id}/{round.Id}/2"] = Iso(second);
+                if (!now.TryGetValue(country.Country, out var season)) now[country.Country] = season = CountrySeasonNow(country.Country);
+                var shift = ShiftFor(country, season);
+                if (RoundDay(country, round.Date, shift, season) is { } day) days[$"{cup.Id}/{round.Id}"] = Iso(day);
+                if (RoundDay(country, round.SecondDate, shift, season) is { } second) days[$"{cup.Id}/{round.Id}/2"] = Iso(second);
             }
         return days;
     }
@@ -454,7 +567,10 @@ public sealed partial class CareerGame
         if (w == null) return null;
         var c = Current;
         if (c == null) return null;
-        var season = of ?? c.SeasonYear;
+        // a cup is in its country's season, which need not be the career's: Argentina's 2027 cup
+        // is under way in February 2027, and that is the edition the screen opens on
+        var now = CountrySeasonNow(w.Country.Country);
+        var season = of ?? now;
         var shift = ShiftFor(w.Country, season);
         var ties = _conn.Rows<CupTieRow>("""
             SELECT t.id AS Id, t.round AS Round, t.round_no AS RoundNo, t.slot AS Slot, t.date AS Date, t.second_date AS SecondDate,
@@ -469,15 +585,19 @@ public sealed partial class CareerGame
         var rounds = w.Cup.Rounds.Select((r, i) =>
         {
             var mine = ties.Where(t => t.RoundNo == i).ToList();
-            return new CupRoundView(r.Id, r.Name, Iso(RoundDay(w.Country, r.Date, shift) ?? SeasonCalendar.Start(season)),
-                r.Legs == 2 && RoundDay(w.Country, r.SecondDate, shift) is { } sd ? Iso(sd) : null,
+            return new CupRoundView(r.Id, r.Name, Iso(RoundDay(w.Country, r.Date, shift, season) ?? SeasonCalendar.Start(season)),
+                r.Legs == 2 && RoundDay(w.Country, r.SecondDate, shift, season) is { } sd ? Iso(sd) : null,
                 r.Legs, entering.GetValueOrDefault(r.Id), mine.Count(t => t.AwayId != null),
-                mine.Select(t => t.View()).ToList());
+                mine.Select(t => t.View()).ToList(),
+                i > 0 && entering.GetValueOrDefault(r.Id) == 0 && mine.All(t => t.AwayId != null));
         }).ToList();
         var won = ties.Where(t => t.RoundNo == w.Cup.Rounds.Count - 1 && t.WinnerId != null)
             .Select(t => t.WinnerId == t.HomeId ? t.Home : t.Away).FirstOrDefault();
         // a cup's seasons are its country's, named the way that country names them
-        var seasons = Seasons().Select(y => new SeasonName(y, WorldCalendar.SeasonLabel(w.Country, y))).ToList();
+        var seasons = CountrySeasons(w.Country.Country, now)
+            .Union(_conn.Rows<long>("SELECT DISTINCT season FROM career_cup_tie WHERE cup = @cup", new { cup = cupId }).Select(x => (int)x))
+            .OrderDescending()
+            .Select(y => new SeasonName(y, WorldCalendar.SeasonLabel(w.Country, y))).ToList();
         return new CupView(cupId, w.Cup.Name, w.Country.Name, rounds, won, season, seasons);
     }
 
@@ -599,8 +719,13 @@ public sealed record CupTieView(int Slot, string Date, string? SecondDate, long 
                                 long? WinnerId, string? DecidedBy, bool Bye,
                                 int? ExtraHomeGoals = null, int? ExtraAwayGoals = null, int? PensHome = null, int? PensAway = null);
 
+/// <param name="Bracketed">
+/// Whether the round keeps the board the round before it left: nobody enters at it and nobody had
+/// a bye, so its ties are the previous round's winners paired in that round's own order and a club
+/// stays on its side of the bracket. A round clubs enter at is drawn afresh among them all.
+/// </param>
 public sealed record CupRoundView(string Id, string Name, string Date, string? SecondDate, int Legs, int Entering, int Matches,
-                                  IReadOnlyList<CupTieView> Ties);
+                                  IReadOnlyList<CupTieView> Ties, bool Bracketed = false);
 
 /// <param name="Year">The season being read.</param>
 /// <param name="Seasons">Every season the career has, newest first, for looking back.</param>

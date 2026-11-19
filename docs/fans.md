@@ -2,7 +2,7 @@
 
 Status: 2026-11-12. Code: `FootballLifeModing.Engine/Sim/Fans.cs`,
 `FootballLifeModing.Engine/CareerGame.Fans.cs`. Schema 44. Part of [economy.md](economy.md).
-Screen: **Board & club**.
+Screen: **Club → Supporters**.
 
 ## What this replaced
 

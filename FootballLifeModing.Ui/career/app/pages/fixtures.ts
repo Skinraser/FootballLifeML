@@ -10,7 +10,6 @@ import { day, outcome, score } from '../core/format';
 import { ExportReport, Fixture, GameLinkStatus, MatchStats, MatchView, PlayerLine } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { TeamTalk } from '../shared/team-talk';
-import { PageHead } from '../shared/page-head';
 
 const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: '🟥', injury: '✚', sub: '⇄' };
 
@@ -21,27 +20,23 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
  */
 @Component({
   selector: 'fl-fixtures',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, PageHead, TeamTalk],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, RouterLink, Crest, DataList, TeamTalk],
   template: `
     <div class="screen fixtures">
-      <fl-page-head eyebrow="Season" heading="Fixtures"
-                    text="Your season's matches. On match day: export to FL26, play it, then enter the result.">
-        <span class="chip" [class.good]="link()?.installed" [class.warn]="!link()?.installed">
-          {{ link()?.installed ? 'FL26 linked' : 'FL26 not linked' }}</span>
-      </fl-page-head>
-
       <div class="split fixtures-split">
       <section class="panel season-list">
         <div class="list-head">
           <div>
             <span class="label info">Season {{ state.info()?.season }}</span>
-            <h2>Fixtures &amp; results</h2>
+            <h2>Fixtures</h2>
           </div>
           <div class="comps" role="group" aria-label="Competition">
             @for (c of comps(); track c.id) {
               <button [class.on]="comp() === c.id" [attr.aria-pressed]="comp() === c.id" (click)="comp.set(c.id)">{{ c.label }}</button>
             }
           </div>
+          <span class="chip" [class.good]="link()?.installed" [class.warn]="!link()?.installed">
+            {{ link()?.installed ? 'FL26 linked' : 'FL26 not linked' }}</span>
         </div>
         <div class="months">
           @for (r of months(); track r.key) {
@@ -65,7 +60,8 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
         </div>
       </section>
       <div class="right-col">
-      <section class="panel race">
+      <section class="panel season-card">
+        <div class="race">
         <div class="race-head">
           <span class="label">Points race · {{ state.info()?.competition }}</span>
           <span class="muted"><i class="mine"></i> you · <i class="euro"></i> {{ race().euroLabel }} · <i class="safe"></i> {{ race().safeLabel }}</span>
@@ -78,13 +74,13 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
           <polyline [attr.points]="race().line" class="line" />
         </svg>
         <div class="race-foot"><span>MD1</span><span>MD{{ Math.max(1, Math.round(race().played / 2)) }}</span><span>MD{{ race().played }}</span></div>
-      </section>
+        </div>
 
-      <section class="panel record-card">
+        <div class="record">
         <div class="three">
-          <div class="tile good"><div class="n">{{ tally().w }}</div><div class="muted">Won</div></div>
-          <div class="tile"><div class="n">{{ tally().d }}</div><div class="muted">Drawn</div></div>
-          <div class="tile bad"><div class="n">{{ tally().l }}</div><div class="muted">Lost</div></div>
+          <div class="tile good"><span class="n">{{ tally().w }}</span><span class="muted">Won</span></div>
+          <div class="tile"><span class="n">{{ tally().d }}</span><span class="muted">Drawn</span></div>
+          <div class="tile bad"><span class="n">{{ tally().l }}</span><span class="muted">Lost</span></div>
         </div>
         @for (sp of splits(); track sp.key) {
           <div class="split-row">
@@ -93,30 +89,38 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
             <span class="n">{{ sp.text }}</span>
           </div>
         }
+        </div>
       </section>
 
-      <section class="panel scroll">
+      <section class="panel scroll match-card">
         @if (match(); as m) {
-          <span class="chip">{{ m.fixture.stage ?? 'Round ' + m.fixture.round }} · {{ day(m.fixture.date) }}</span>
-          <div class="big-score">
-            <span class="team">
-              <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 34px" />{{ m.fixture.home }}</span>
-            <span class="score">{{ score(m.fixture) }}</span>
-            <span class="team">{{ m.fixture.away }}
-              <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 34px" /></span>
+          <div class="match-head">
+            <span class="chip">{{ m.fixture.stage ?? 'Round ' + m.fixture.round }} · {{ day(m.fixture.date) }}</span>
+            <div class="big-score">
+              <span class="team">
+                <fl-crest kind="clubs" [id]="m.fixture.homeId" [name]="m.fixture.home" style="--crest-size: 28px" />{{ m.fixture.home }}</span>
+              <span class="score">{{ score(m.fixture) }}</span>
+              <span class="team">{{ m.fixture.away }}
+                <fl-crest kind="clubs" [id]="m.fixture.awayId" [name]="m.fixture.away" style="--crest-size: 28px" /></span>
+            </div>
+            @if (m.fixture.homeGoals !== null) {
+              <button matButton="filled" [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">Match report</button>
+            }
           </div>
           <!-- who was in the other dugout: every club of the world has a manager with a style of
                his own, and it is his shape and his instructions the engine plays
                (CareerGame.Managers). It is worth knowing before the match and worth knowing after
                it, so it is said either way -->
-          @for (d of dugouts(m); track d.club) {
-            <div class="dugout">
-              <span class="label">{{ d.club }}</span>
-              <b>{{ d.manager.style }} <i>{{ d.manager.formation }}</i></b>
-              <span class="muted">{{ d.manager.how }}</span>
-              <span class="plan">{{ d.manager.plan }}</span>
-            </div>
-          }
+          <div class="dugouts">
+            @for (d of dugouts(m); track d.club) {
+              <div class="dugout" [title]="d.manager.plan">
+                <span class="label">{{ d.club }}</span>
+                <b>{{ d.manager.style }} <i>{{ d.manager.formation }}</i></b>
+                <span class="muted">{{ d.manager.how }}</span>
+              </div>
+            }
+            @if (m.fixture.homeGoals !== null) { <span class="muted played-by">{{ playedBy(m.fixture.playedBy) }}</span> }
+          </div>
           @if (m.fixture.homeGoals === null) {
             @if (m.homeStrength !== null) {
               <p class="center muted">XI strength {{ m.homeStrength }} v {{ m.awayStrength }}</p>
@@ -177,11 +181,9 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
               }
             }
           } @else {
-            <p class="center muted">{{ playedBy(m.fixture.playedBy) }}</p>
-            <div class="actions center">
-              <button matButton="filled" [routerLink]="['/match/report']" [queryParams]="{ fixture: m.fixture.id }">Read the match report</button>
-            </div>
+            <div class="stats-time">
             @if (m.stats; as s) {
+              <div>
               <h3 class="section">Statistics</h3>
               <div class="match-stats">
                 @for (row of statRows(s); track row.label) {
@@ -193,12 +195,16 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
                   </div>
                 }
               </div>
+              </div>
             }
+            <div>
             <h3 class="section">Timeline</h3>
             <div class="timeline">
               @for (e of timeline(); track $index) {
                 <div class="event" [class.away]="e.away"><span class="min">{{ e.minute }}'</span><span class="icon">{{ e.icon }}</span>{{ e.text }}</div>
               } @empty { <p class="muted">Nothing of note.</p> }
+            </div>
+            </div>
             </div>
             <div class="lineups">
               @for (side of sides(); track side.name) {
@@ -223,6 +229,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
             </div>
           }
         } @else if (tie(); as t) {
+          <div class="match-head">
           <span class="chip">
             <fl-crest [kind]="t.badgeKind ?? 'cups'" [id]="t.badgeId" [name]="t.competition ?? ''"
                       style="--crest-size: 16px; margin-right: 6px; vertical-align: -3px" />
@@ -230,10 +237,11 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
           </span>
           <div class="big-score">
             <span class="team">
-              <fl-crest kind="clubs" [id]="t.homeId" [name]="t.home" style="--crest-size: 34px" />{{ t.home }}</span>
+              <fl-crest kind="clubs" [id]="t.homeId" [name]="t.home" style="--crest-size: 28px" />{{ t.home }}</span>
             <span class="score">{{ score(t) }}</span>
             <span class="team">{{ t.away }}
-              <fl-crest kind="clubs" [id]="t.awayId" [name]="t.away" style="--crest-size: 34px" /></span>
+              <fl-crest kind="clubs" [id]="t.awayId" [name]="t.away" style="--crest-size: 28px" /></span>
+          </div>
           </div>
           <p class="muted">The rest of the world plays its cups and its European nights on its own, so this one has a
             result but no report. Your league matches are the ones you manage.</p>
@@ -247,41 +255,41 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .fixtures { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
     .fixtures > *:not(.split) { flex: none; }
     .fixtures .split { flex: 1; min-height: 0; }
-    .fixtures .split.fixtures-split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .fixtures .split.fixtures-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
     .spacer { flex: 1; }
     .muted { color: var(--faint); font-size: 12px; }
     .label.info { color: #8cc4ff; }
 
     /* --------------------------------------------- the season, month by month */
-    .season-list { display: flex; flex-direction: column; min-height: 0; padding: 18px 12px 12px; }
-    .list-head { display: flex; align-items: center; gap: 16px; padding: 0 10px 14px; }
+    .season-list { display: flex; flex-direction: column; min-height: 0; padding: 14px 8px 8px; }
+    .list-head { display: flex; align-items: center; gap: 12px; padding: 0 8px 10px; }
     .list-head > div:first-child { flex: 1; }
-    .list-head h2 { font-size: 30px; margin-top: 6px; }
+    .list-head h2 { font-size: 22px; margin-top: 4px; }
     .comps { display: flex; padding: 4px; border-radius: 12px; background: var(--fill); border: 1px solid var(--line); }
-    .comps button { height: 34px; padding: 0 16px; border: 0; border-radius: 9px; cursor: pointer; font: 600 13px var(--body-font);
+    .comps button { height: 28px; padding: 0 12px; border: 0; border-radius: 9px; cursor: pointer; font: 600 12px var(--body-font);
       background: none; color: #9aa4b6; }
     .comps button.on { background: rgba(255, 255, 255, .1); color: #f5f7fa; }
 
     .months { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-    .month { display: flex; align-items: center; gap: 10px; padding: 12px 16px 6px; }
+    .month { display: flex; align-items: center; gap: 10px; padding: 8px 12px 3px; }
     .month i { flex: 1; height: 1px; background: rgba(255, 255, 255, .06); }
 
-    .fx { display: grid; grid-template-columns: 62px 128px 46px 22px minmax(0, 1fr) 70px 60px; gap: 12px; align-items: center;
-      min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--text); text-align: left;
+    .fx { display: grid; grid-template-columns: 48px minmax(0, 96px) 40px 18px minmax(0, 1fr) 46px 44px; gap: 9px; align-items: center;
+      min-height: 32px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--text); text-align: left;
       font: inherit; cursor: pointer; }
     .fx:hover { background: rgba(255, 255, 255, .04); }
     .fx.on { background: rgba(255, 255, 255, .06); }
     .fx.next { background: rgba(245, 184, 61, .07); box-shadow: inset 0 0 0 1px rgba(245, 184, 61, .3); }
-    .fx .when { font-size: 14px; color: var(--faint); }
-    .fx .comp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted);
+    .fx .when { font-size: 12px; color: var(--faint); }
+    .fx .comp { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fx .comp i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-    .fx .ha { font-size: 11px; font-weight: 600; text-align: center; padding: 3px 0; border-radius: 6px;
+    .fx .ha { font-size: 10px; font-weight: 600; text-align: center; padding: 2px 0; border-radius: 6px;
       background: rgba(255, 255, 255, .05); color: var(--muted); }
-    .fx .opp { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fx .sc { font-size: 19px; text-align: right; }
+    .fx .opp { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx .sc { font-size: 15px; text-align: right; }
     .fx .sc.none { color: var(--faint); }
-    .fx .res { justify-self: end; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 4px 9px; border-radius: 7px;
+    .fx .res { justify-self: end; font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 3px 7px; border-radius: 6px;
       background: transparent; color: var(--faint); }
     .fx .res.W { background: rgba(61, 217, 193, .15); color: #6fe6d3; }
     .fx .res.D { background: rgba(255, 255, 255, .07); color: var(--muted); }
@@ -291,13 +299,14 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     /* ------------------------------------------------------ the right column */
     .right-col { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
     .right-col > .panel.scroll { flex: 1; min-height: 0; }
-    .race { flex: none; display: flex; flex-direction: column; gap: 10px; }
+    .season-card { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 18px; padding: 12px 16px; }
+    .race { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .race-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .race-head .muted i { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 2px; }
     .race-head .mine { background: var(--accent); }
     .race-head .euro { background: #8cc4ff; }
     .race-head .safe { background: var(--pink); }
-    .race svg { width: 100%; height: 150px; }
+    .race svg { width: 100%; height: 64px; }
     .race .grid { stroke: rgba(255, 255, 255, .05); fill: none; }
     .race .pace { fill: none; stroke-width: 1.5; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
     .race .pace.euro { stroke: #8cc4ff; }
@@ -306,26 +315,34 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .race .line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     .race-foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); }
 
-    .record-card { flex: none; display: flex; flex-direction: column; gap: 12px; }
-    .record-card .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .record-card .tile { padding: 12px 14px; }
-    .record-card .tile .n { font-size: 34px; line-height: 1; }
-    .record-card .tile.good .n { color: #6fe6d3; }
-    .record-card .tile.bad .n { color: var(--pink); }
-    .split-row { display: grid; grid-template-columns: 60px 1fr 90px; gap: 12px; align-items: center; font-size: 12px; }
-    .split-row .meter { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; }
+    .record { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .record .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .record .tile { display: flex; flex-direction: row; align-items: baseline; gap: 6px; padding: 6px 10px; }
+    .record .tile .n { font-size: 22px; line-height: 1; }
+    .record .tile.good .n { color: #6fe6d3; }
+    .record .tile.bad .n { color: var(--pink); }
+    .split-row { display: grid; grid-template-columns: 40px 1fr 70px; gap: 8px; align-items: center; font-size: 11px; }
+    .split-row .meter { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; }
     .split-row .meter .w { background: var(--good); }
     .split-row .meter .d { background: var(--draw); }
     .split-row .meter .l { background: var(--loss); }
-    .split-row .n { font-size: 14px; text-align: right; }
+    .split-row .n { font-size: 12px; text-align: right; }
 
-    .dugout { display: flex; flex-direction: column; gap: 2px; margin: 10px 0; padding: 10px 12px;
+    .match-head { display: flex; align-items: center; gap: 12px; }
+    .match-head > .chip { flex: none; }
+    .match-head .big-score { flex: 1; min-width: 0; margin: 0; gap: 12px; }
+    .match-head .big-score .team { font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .match-head .big-score .score { font-size: 34px; min-width: 84px; color: var(--accent); }
+    .dugouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0 4px; align-items: center; }
+    .dugouts .played-by { font-size: 12px; }
+    .dugout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 10px;
       border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--inset); border-radius: 6px; }
     .dugout .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--faint); }
     .dugout b { font: 700 15px var(--heading); text-transform: uppercase; }
     .dugout b i { font-style: normal; color: var(--accent); margin-left: 6px; }
-    .dugout .muted { font-size: 12.5px; color: var(--muted); }
-    .dugout .plan { font-size: 11.5px; color: var(--faint); }
+    .dugout b { font-size: 13px; }
+    .dugout .muted { font-size: 12px; color: var(--muted); }
+    .stats-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 
     .match-day { border: 1px solid #5a2a36; background: #1a1438; }
     .match-day header { display: flex; align-items: center; gap: 14px; padding: 12px 18px;
@@ -360,7 +377,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
 
     .center { text-align: center; }
     .small { font-size: 12px; }
-    .section { font: 700 15px var(--heading); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 16px 0 6px; }
+    .section { font: 700 13px var(--heading); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin: 12px 0 6px; }
     .steps { padding-left: 20px; line-height: 1.7; margin: 0; }
     .match-stats { display: flex; flex-direction: column; gap: 6px; }
     .match-stats .stat { display: grid; grid-template-columns: 44px 1fr 44px; grid-template-areas: "h meter a" "h label a";
@@ -379,7 +396,7 @@ const EVENT_ICONS: Record<string, string> = { goal: '⚽', yellow: '🟨', red: 
     .event .min { width: 34px; color: var(--muted); text-align: right; }
     .event.away .min { text-align: left; }
     .lineups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .lineups td { padding: 4px 6px; font-size: 13px; }
+    .lineups td { padding: 3px 6px; height: 28px; font-size: 12.5px; }
     .lineups tr.sub td { color: var(--muted); }
     .pos { width: 40px; color: var(--muted); }
     .tag { margin-left: 4px; font-size: 11px; }

@@ -27,11 +27,11 @@
       ],
       "line_up": [
         {
-          "club": "BSC Young Boys",
+          "club": "Young Boys",
           "db_id": 195
         },
         {
-          "club": "FC Basel 1893",
+          "club": "FC Basel",
           "db_id": 180
         },
         {
@@ -51,11 +51,11 @@
           "db_id": 2353
         },
         {
-          "club": "FC St. Gallen 1879",
+          "club": "FC St. Gallen",
           "db_id": 2354
         },
         {
-          "club": "FC Thun Berner Oberland",
+          "club": "FC Thun",
           "db_id": 4974
         },
         {
@@ -90,7 +90,7 @@
       ],
       "line_up": [
         {
-          "club": "Etoile Carouge FC",
+          "club": "Étoile Carouge",
           "db_id": 390
         },
         {
@@ -102,15 +102,15 @@
           "db_id": 938
         },
         {
-          "club": "FC Stade Lausanne-Ouchy",
+          "club": "Stade Lausanne-Ouchy",
           "db_id": 915
         },
         {
-          "club": "FC Stade Nyonnais",
+          "club": "Stade Nyonnais",
           "db_id": 922
         },
         {
-          "club": "FC Wil 1900",
+          "club": "FC Wil",
           "db_id": 801
         },
         {
@@ -119,7 +119,7 @@
           "from": "Swiss Super League (relegated)"
         },
         {
-          "club": "Neuchâtel Xamax FCS",
+          "club": "Neuchâtel Xamax",
           "db_id": 2358
         },
         {
@@ -128,7 +128,7 @@
           "from": "Swiss Promotion League (2025/26 champion)"
         },
         {
-          "club": "Yverdon Sport FC",
+          "club": "Yverdon-Sport",
           "db_id": 384
         }
       ],
@@ -152,7 +152,7 @@
           "from": "Swiss Challenge League (relegated)"
         },
         {
-          "club": "BSC Young Boys U21",
+          "club": "Young Boys U21",
           "db_id": 7417
         },
         {
@@ -161,7 +161,7 @@
           "from": "1. Liga Classic Group 1 (promoted via play-offs)"
         },
         {
-          "club": "FC Basel 1893 U21",
+          "club": "FC Basel U21",
           "db_id": 5325
         },
         {
@@ -169,7 +169,7 @@
           "db_id": 7423
         },
         {
-          "club": "FC Biel-Bienne 1896",
+          "club": "FC Biel-Bienne",
           "db_id": 928
         },
         {
@@ -217,7 +217,7 @@
           "db_id": 5338
         },
         {
-          "club": "SC YF Juventus",
+          "club": "YF Juventus",
           "db_id": 926,
           "from": "1. Liga Classic Group 3 (champion)"
         }
@@ -1164,7 +1164,7 @@
           "db_id": 7433
         },
         {
-          "club": "FC Baden 1897",
+          "club": "FC Baden",
           "db_id": 913
         },
         {
@@ -1188,7 +1188,7 @@
           "db_id": 932
         },
         {
-          "club": "FC St. Gallen 1879 U21",
+          "club": "FC St. Gallen U21",
           "db_id": 7421
         },
         {

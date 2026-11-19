@@ -87,7 +87,7 @@ function parseHints(hints: string) {
 
       <nav class="pages" [attr.aria-label]="(section()?.title ?? '') + ' pages'">
         @for (p of pages(); track p.path) {
-          <a [routerLink]="p.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: p.path === '/' }"
+          <a [routerLink]="p.path" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: exact(p) }"
              [style.--tone]="section()?.colour">
             {{ p.title }}
             @if (p.path === '/inbox' && (info()?.unread ?? 0) > 0) { <span class="count">{{ info()?.unread }}</span> }
@@ -192,6 +192,14 @@ export class App {
     { initialValue: this.router.url },
   );
   protected readonly current = computed(() => '/' + (this.url().split(/[/?#]/)[1] ?? ''));
+
+  /**
+   * Whether a page's pill lights only on its own URL. A page that another page sits under —
+   * Board, with Finances and Supporters beneath it — would otherwise stay lit on both of them.
+   */
+  protected exact(page: RailItem): boolean {
+    return page.path === '/' || this.pages().some(o => o.path.startsWith(page.path + '/'));
+  }
 
   /** While the career has stopped you, the hint bar says what the dialog's buttons do. */
   private readonly dialogs = signal(0);

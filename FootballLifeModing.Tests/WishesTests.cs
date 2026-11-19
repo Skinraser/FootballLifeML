@@ -70,4 +70,29 @@ public class WishesTests
         Assert.Equal(Wishes.Stays, wanted.Why);
         Assert.True(Wishes.AcceptsMove(Loyal, level: 75, buyer: 76, age: 27, offered: 15_000, paid: 15_000, wantedHome: false).Goes);
     }
+
+    [Fact]
+    public void Past_thirty_a_big_rise_draws_a_man_down_a_level_he_would_not_drop_for_less()
+    {
+        // an 84 at 32 asked to go to a side of 72 for what he earns now, and for twice it
+        var same = Wishes.AcceptsMove(Ordinary, level: 84, buyer: 72, age: 32, offered: 200_000, paid: 200_000, wantedHome: true);
+        var twice = Wishes.AcceptsMove(Ordinary, level: 84, buyer: 72, age: 32, offered: 400_000, paid: 200_000, wantedHome: true);
+        Assert.False(same.Goes);
+        Assert.True(twice.Goes);
+        // at 26 the same money does not buy his best years
+        Assert.False(Wishes.AcceptsMove(Ambitious, level: 84, buyer: 72, age: 26, offered: 400_000, paid: 200_000, wantedHome: true).Goes);
+    }
+
+    [Fact]
+    public void A_veteran_goes_home_for_less_than_he_would_go_anywhere_else()
+    {
+        // the same step down for the same money: to a stranger no, to the club he started at yes
+        var talk = (level: 84, buyer: 74, age: 33, offered: 150_000L, paid: 150_000L);
+        Assert.False(Wishes.AcceptsMove(Ambitious, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true).Goes);
+        Assert.True(Wishes.AcceptsMove(Ambitious, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true, homecoming: Wishes.HisClub).Goes);
+        // his country counts for something, but less than his own club: an ordinary man goes home
+        // for it, an ambitious one does not
+        Assert.True(Wishes.AcceptsMove(Ordinary, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true, homecoming: Wishes.HisCountry).Goes);
+        Assert.False(Wishes.AcceptsMove(Ambitious, talk.level, talk.buyer, talk.age, talk.offered, talk.paid, wantedHome: true, homecoming: Wishes.HisCountry).Goes);
+    }
 }

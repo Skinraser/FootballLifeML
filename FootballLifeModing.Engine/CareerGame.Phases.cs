@@ -32,9 +32,21 @@ public sealed partial class CareerGame
     /// only written every few days, so a stage begun on this day must be laid out after it, not
     /// after whatever date the career row last recorded.
     /// </param>
-    internal void StagesDue(int season, DateOnly? on = null)
+    internal void StagesDue(int year, DateOnly? on = null)
     {
-        foreach (var league in StagedLeagues())
+        var staged = StagedLeagues();
+        if (staged.Count == 0) return;
+        // a league of the world goes by its own seasons, not the career's: a calendar-year league
+        // can be in its next season months before the career turns its year, and a stage due then
+        // would otherwise wait for July
+        var open = _conn.Rows<(long Competition, long Season)>("""
+                SELECT competition_id, season FROM career_competition_season
+                WHERE season BETWEEN @from AND @to AND state <> @settled AND competition_id IN @ids
+                """, new { from = year - 1, to = year + 1, settled = SeasonSettled, ids = staged.Select(l => l.CompetitionId) })
+            .ToLookup(r => r.Competition, r => (int)r.Season);
+        foreach (var league in staged)
+        foreach (var season in InCareerYear(league) || !open.Contains(league.CompetitionId)
+                     ? [year] : open[league.CompetitionId].Order().ToList())
         {
             var stages = SeasonStages.Of(league.League);
             var next = StagesBegun(league, stages, season);

@@ -1,7 +1,7 @@
 # Facing the media
 
 Status: 2026-11-12. Code: `FootballLifeModing.Engine/Sim/Press.cs`,
-`FootballLifeModing.Engine/CareerGame.Press.cs`. Schema 46. Screen: **Board & club**.
+`FootballLifeModing.Engine/CareerGame.Press.cs`. Schema 46. Screen: **Club → Supporters**.
 The media half of [fans.md](fans.md).
 
 ## What this replaced

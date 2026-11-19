@@ -134,6 +134,44 @@ public static class ClubFinance
             Economy.Round(Trading(squadValue) * CommercialOfTrading));
     }
 
+    /// <summary>
+    /// A club's share of its league's broadcasting money, against an equal split (1.0): half the
+    /// pool is shared equally, and half by how big the club is, which is how the real leagues
+    /// share it out — by results over the years, by audience, by how many people follow the club.
+    /// Its size here is what its squad is worth, under a square root, so a giant takes about twice
+    /// what the smallest club in its league does and not twenty times. The league's pool is the
+    /// same as it was: the shares average 1. It used to be an equal split, which handed Lecce what
+    /// Inter got and Mainz what Bayern got, and left the small clubs of a big league with half as
+    /// much again as they spent on wages while the big clubs had almost no room at all.
+    /// </summary>
+    /// <param name="squadValue">What the club's squad is worth.</param>
+    /// <param name="leagueMeanRoot">The average square root of squad value over the clubs of its league.</param>
+    public static double TvShare(double squadValue, double leagueMeanRoot) =>
+        leagueMeanRoot <= 0 ? 1.0 : TvEqual + (1 - TvEqual) * Math.Sqrt(Math.Max(0, squadValue)) / leagueMeanRoot;
+
+    /// <summary>The part of a league's broadcasting money every club gets alike.</summary>
+    public const double TvEqual = 0.5;
+
+    /// <summary>
+    /// What the owners put into each club of a country's top division a season, on top of anything
+    /// its football earns. Everywhere else a club lives on what its squad and its league bring in;
+    /// in these countries it does not. The Saudi clubs are owned by the state's investment fund,
+    /// the Qatari and Emirati ones by the state or its families; MLS clubs are paid out of the
+    /// league's central pot and its owners' pockets, which is how a league whose football earns a
+    /// fraction of the Premier League's pays Messi; Liga MX, the Brasileirão and the Süper Lig
+    /// clubs are backed by owners and presidents who spend beyond the gate. It is a fact about the
+    /// world the database does not hold, so it is kept here, by country (docs/economy.md).
+    /// </summary>
+    public static readonly IReadOnlyDictionary<string, long> OwnerMoney = new Dictionary<string, long>
+    {
+        ["KSA"] = 50_000_000, ["QAT"] = 25_000_000, ["UAE"] = 25_000_000, ["USA"] = 25_000_000,
+        ["BRA"] = 15_000_000, ["MEX"] = 12_000_000, ["TUR"] = 12_000_000,
+    };
+
+    /// <summary>What the owners put into a club a season (<see cref="OwnerMoney"/>): the top division only.</summary>
+    public static long Backing(string? nationCode, bool topFlight) =>
+        topFlight && nationCode != null && OwnerMoney.TryGetValue(nationCode, out var money) ? money : 0;
+
     /// <summary>What the ground holds, from what the squad is worth.</summary>
     public static int Capacity(long squadValue) =>
         (int)Math.Clamp(Math.Round(800 + 2400 * Math.Pow(Math.Max(0.01, squadValue / 1e6), 0.45)), 500, 90_000);

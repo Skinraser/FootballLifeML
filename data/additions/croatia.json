@@ -33,7 +33,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "GNK Dinamo Zagreb II",
+          "name": "Dinamo Zagreb II",
           "short_name": "Dinamo II",
           "sources": [
             "https://en.wikipedia.org/wiki/GNK_Dinamo_Zagreb_II",
@@ -342,7 +342,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "NK Koprivnica",
+          "club": "Koprivnica",
           "sources": [
             "https://semafor.hns.family/klubovi/915/nk-koprivnica/",
             "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
@@ -580,7 +580,7 @@
           ]
         },
         {
-          "club": "NK Uljanik Pula",
+          "club": "Uljanik",
           "sources": [
             "https://semafor.hns.family/klubovi/5053/nk-uljanik-p/",
             "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"
@@ -771,7 +771,7 @@
           ]
         },
         {
-          "club": "NK Slavonija Požega",
+          "club": "Slavonija Požega",
           "sources": [
             "https://semafor.hns.family/klubovi/651/nk-slavonija-pozega/",
             "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/"

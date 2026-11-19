@@ -34,7 +34,7 @@
           "db_id": 11953
         },
         {
-          "club": "Caracas Fútbol Club",
+          "club": "Caracas FC",
           "db_id": 11191
         },
         {
@@ -42,11 +42,11 @@
           "db_id": 12053
         },
         {
-          "club": "Deportivo Rayo Zuliano",
+          "club": "Rayo Zuliano",
           "db_id": 11492
         },
         {
-          "club": "Deportivo Táchira F.C.",
+          "club": "Deportivo Táchira",
           "db_id": 11078
         },
         {
@@ -58,11 +58,11 @@
           "db_id": 11954
         },
         {
-          "club": "Monagas Sport Club",
+          "club": "Monagas SC",
           "db_id": 11952
         },
         {
-          "club": "Portuguesa Fútbol Club",
+          "club": "Portuguesa FC",
           "db_id": 11955
         },
         {
@@ -70,23 +70,23 @@
           "db_id": 12075
         },
         {
-          "club": "Zamora Fútbol Club",
+          "club": "Zamora FC",
           "db_id": 11985
         },
         {
-          "club": "Anzoátegui Fútbol Club",
+          "club": "Anzoátegui FC",
           "db_id": 11677,
           "from": "Venezuelan Second Division (in the top flight since 2025, replacing Angostura)"
         },
         {
-          "club": "Trujillanos Fútbol Club",
+          "club": "Trujillanos",
           "db_id": 11956,
           "from": "Venezuelan Second Division (2025 Liga FUTVE 2 champion)"
         }
       ],
       "leaving": [
         {
-          "club": "Angostura Fútbol Club",
+          "club": "Angostura FC",
           "db_id": 12917,
           "to_league": null,
           "why": "lost its top-flight licence for 2025 (Anzoátegui took its place); played the 2025 Segunda, then left professional football - in no 2026 league"
@@ -107,7 +107,7 @@
       ],
       "line_up": [
         {
-          "club": "A.C Club Deportivo Atletico Barinas",
+          "club": "Atlético Barinas",
           "db_id": 12935
         },
         {
@@ -115,7 +115,7 @@
           "db_id": 12804
         },
         {
-          "club": "Aragua Fútbol Club",
+          "club": "Aragua FC",
           "db_id": 12838
         },
         {
@@ -151,19 +151,19 @@
           "db_id": 12127
         },
         {
-          "club": "Monagas Sport Club B",
+          "club": "Monagas SC B",
           "db_id": 12919
         },
         {
-          "club": "Real Frontera S.C.",
+          "club": "Real Frontera",
           "db_id": 12920
         },
         {
-          "club": "Ureña Sport Club",
+          "club": "Ureña SC",
           "db_id": 12918
         },
         {
-          "club": "Yaracuyanos F.C.",
+          "club": "Yaracuyanos",
           "db_id": 12916,
           "from": "Venezuelan Premier Division (relegated after 2025, already in this league in the database)"
         },
@@ -175,13 +175,13 @@
       ],
       "leaving": [
         {
-          "club": "Anzoátegui Fútbol Club",
+          "club": "Anzoátegui FC",
           "db_id": 11677,
           "to_league": "Venezuelan Premier Division",
           "why": "in the top flight since 2025"
         },
         {
-          "club": "Trujillanos Fútbol Club",
+          "club": "Trujillanos",
           "db_id": 11956,
           "to_league": "Venezuelan Premier Division",
           "why": "promoted as 2025 Liga FUTVE 2 champion"

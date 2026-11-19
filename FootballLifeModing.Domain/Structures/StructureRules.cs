@@ -73,7 +73,9 @@ public static class StructureRules
         // run of places to follow either
         var promotion = l.Promotion.Where(m => m.Group == null).ToList();
         var relegation = l.Relegation.Where(m => m.Group == null).ToList();
-        var playoffs = l.Playoffs.Where(p => p.Group == null && p.Stages.Count == 0).ToList();
+        // and a continental play-off moves nobody between divisions: it is a country's business
+        // with its confederation, not part of the run of places up and down
+        var playoffs = l.Playoffs.Where(p => p.Group == null && p.Stages.Count == 0 && p.For != PlayoffPurposes.Continental).ToList();
         if (promotion.Count > 1 || relegation.Count > 1) return null;
         var up = promotion.FirstOrDefault();
         var down = relegation.FirstOrDefault();
@@ -102,7 +104,7 @@ public static class StructureRules
     {
         var keptUp = l.Promotion.Where(x => x.Group != null).ToList();
         var keptDown = l.Relegation.Where(x => x.Group != null).ToList();
-        var keptTies = l.Playoffs.Where(x => x.Group != null || x.Stages.Count > 0).ToList();
+        var keptTies = l.Playoffs.Where(x => x.Group != null || x.Stages.Count > 0 || x.For == PlayoffPurposes.Continental).ToList();
         l.Promotion = (m.Up > 0 && m.UpTo != null ? [new Movement { To = m.UpTo, Places = [1, m.Up] }] : new List<Movement>())
             .Concat(keptUp).ToList();
         var ties = new List<Playoff>();

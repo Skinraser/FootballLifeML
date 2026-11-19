@@ -22,7 +22,7 @@
       ],
       "line_up": [
         {
-          "club": "Alashkert FC",
+          "club": "Alashkert",
           "db_id": 5458
         },
         {
@@ -38,7 +38,7 @@
           "db_id": 5488
         },
         {
-          "club": "FC Noah Yerevan",
+          "club": "Noah",
           "db_id": 5504
         },
         {
@@ -46,7 +46,7 @@
           "db_id": 5514
         },
         {
-          "club": "Gandzasar Kapan FC",
+          "club": "Gandzasar Kapan",
           "db_id": 5456
         },
         {
@@ -62,7 +62,7 @@
           "db_id": 5516
         },
         {
-          "club": "Sardarapat FC",
+          "club": "Sardarapat",
           "db_id": null,
           "from": "Armenian First League (not in the database)"
         },
@@ -75,7 +75,7 @@
       "leaving": [],
       "missing_clubs": [
         {
-          "name": "Sardarapat FC",
+          "name": "Sardarapat",
           "short_name": "Sardarapat",
           "sources": [
             "https://en.wikipedia.org/wiki/FC_Sardarapat",

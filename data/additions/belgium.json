@@ -28,23 +28,23 @@
           "db_id": 205
         },
         {
-          "club": "Club Brugge KV",
+          "club": "Club Brugge",
           "db_id": 103
         },
         {
-          "club": "K Racing Club Genk",
+          "club": "Genk",
           "db_id": 152
         },
         {
-          "club": "K Sint-Truidense VV",
+          "club": "Sint-Truiden",
           "db_id": 298
         },
         {
-          "club": "KAA Gent",
+          "club": "Gent",
           "db_id": 153
         },
         {
-          "club": "KSV Cercle Brugge",
+          "club": "Cercle Brugge",
           "db_id": 204
         },
         {
@@ -52,11 +52,11 @@
           "db_id": 3370
         },
         {
-          "club": "KVC Westerlo",
+          "club": "Westerlo",
           "db_id": 305
         },
         {
-          "club": "Lommel SK",
+          "club": "Lommel",
           "db_id": 6697
         },
         {
@@ -64,27 +64,27 @@
           "db_id": 303
         },
         {
-          "club": "R Antwerp FC",
+          "club": "Antwerp",
           "db_id": 297
         },
         {
-          "club": "R Standard de Liège",
+          "club": "Standard de Liège",
           "db_id": 154
         },
         {
-          "club": "RAAL La Louvière",
+          "club": "La Louvière",
           "db_id": 240
         },
         {
-          "club": "RSC Anderlecht",
+          "club": "Anderlecht",
           "db_id": 38
         },
         {
-          "club": "SK Beveren",
+          "club": "Beveren",
           "db_id": 5107
         },
         {
-          "club": "SV Zulte Waregem",
+          "club": "Zulte Waregem",
           "db_id": 206
         },
         {
@@ -92,7 +92,7 @@
           "db_id": 304
         },
         {
-          "club": "Yellow Red KV Mechelen",
+          "club": "KV Mechelen",
           "db_id": 155
         }
       ],
@@ -120,7 +120,7 @@
           "db_id": 7613
         },
         {
-          "club": "FCV Dender EH",
+          "club": "Dender",
           "db_id": 241
         },
         {
@@ -128,15 +128,15 @@
           "db_id": 7614
         },
         {
-          "club": "Jong KAA Gent",
+          "club": "Jong Gent",
           "db_id": 7612
         },
         {
-          "club": "KAS Eupen",
+          "club": "Eupen",
           "db_id": 2378
         },
         {
-          "club": "KSC Lokeren",
+          "club": "Lokeren",
           "db_id": 5105
         },
         {
@@ -144,7 +144,7 @@
           "db_id": 3580
         },
         {
-          "club": "R Excelsior Virton",
+          "club": "Virton",
           "db_id": 3645
         },
         {
@@ -152,19 +152,19 @@
           "db_id": 3617
         },
         {
-          "club": "RFC Seraing",
+          "club": "Seraing",
           "db_id": 3314
         },
         {
-          "club": "RSC Anderlecht Futures",
+          "club": "Anderlecht Futures",
           "db_id": 2755
         },
         {
-          "club": "Royal Francs Borains",
+          "club": "Francs Borains",
           "db_id": 5065
         },
         {
-          "club": "SK Lierse",
+          "club": "Lierse",
           "db_id": 2282
         },
         {
@@ -186,59 +186,59 @@
       ],
       "line_up": [
         {
-          "club": "Hoogstraten VV",
+          "club": "Hoogstraten",
           "db_id": 3357
         },
         {
-          "club": "K Lyra-Lierse",
+          "club": "Lyra-Lierse",
           "db_id": 3396
         },
         {
-          "club": "KFC Dessel Sport",
+          "club": "Dessel Sport",
           "db_id": 2366
         },
         {
-          "club": "KFC Houtvenne",
+          "club": "Houtvenne",
           "db_id": 6682
         },
         {
-          "club": "KFC Merelbeke",
+          "club": "Merelbeke",
           "db_id": 5109
         },
         {
-          "club": "KSK Heist",
+          "club": "Heist",
           "db_id": 3256
         },
         {
-          "club": "KVK Tienen",
+          "club": "Tienen",
           "db_id": 3637
         },
         {
-          "club": "KVV Thes Sport",
+          "club": "Thes Sport",
           "db_id": 6705
         },
         {
-          "club": "KVV Zelzate",
+          "club": "Zelzate",
           "db_id": 2336
         },
         {
-          "club": "R Knokke FC",
+          "club": "Knokke",
           "db_id": 5111
         },
         {
-          "club": "Racing Club Harelbeke",
+          "club": "Harelbeke",
           "db_id": 3254
         },
         {
-          "club": "Royal FC Mandel United",
+          "club": "Mandel United",
           "db_id": 2333
         },
         {
-          "club": "SK Roeselare",
+          "club": "Roeselare",
           "db_id": 2920
         },
         {
-          "club": "SV Belisia Bilzen",
+          "club": "Belisia Bilzen",
           "db_id": 6672
         },
         {
@@ -847,39 +847,39 @@
       ],
       "line_up": [
         {
-          "club": "Cercle Sportif Onhaye",
+          "club": "Onhaye",
           "db_id": 6689
         },
         {
-          "club": "FC Flénu",
+          "club": "Flénu",
           "db_id": 2340
         },
         {
-          "club": "Olympic Club Charleroi",
+          "club": "Olympic Charleroi",
           "db_id": 5104
         },
         {
-          "club": "RAEC Mons",
+          "club": "Mons",
           "db_id": 2312
         },
         {
-          "club": "RFC Meux",
+          "club": "Meux",
           "db_id": 3676
         },
         {
-          "club": "RSC Habay-La-Neuve",
+          "club": "Habay-la-Neuve",
           "db_id": 2307
         },
         {
-          "club": "RU Tubize-Braine",
+          "club": "Tubize-Braine",
           "db_id": 2921
         },
         {
-          "club": "RWDM Brussels",
+          "club": "RWDM",
           "db_id": 3620
         },
         {
-          "club": "Union Rochefortoise FC",
+          "club": "Rochefort",
           "db_id": 3630
         },
         {

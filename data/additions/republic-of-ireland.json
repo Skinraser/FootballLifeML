@@ -19,7 +19,7 @@
       ],
       "line_up": [
         {
-          "club": "Bohemian F.C.",
+          "club": "Bohemians",
           "db_id": 5452
         },
         {
@@ -31,7 +31,7 @@
           "db_id": 725
         },
         {
-          "club": "Dundalk F.C.",
+          "club": "Dundalk",
           "db_id": 5518
         },
         {
@@ -43,7 +43,7 @@
           "db_id": 5520
         },
         {
-          "club": "Shelbourne F.C.",
+          "club": "Shelbourne",
           "db_id": 5521
         },
         {
@@ -51,11 +51,11 @@
           "db_id": 5522
         },
         {
-          "club": "St. Patrick's Athletic",
+          "club": "St Patrick's Athletic",
           "db_id": 5523
         },
         {
-          "club": "Waterford F.C.",
+          "club": "Waterford",
           "db_id": 5047
         }
       ],
@@ -77,7 +77,7 @@
           "db_id": 5451
         },
         {
-          "club": "Bray Wanderers FC",
+          "club": "Bray Wanderers",
           "db_id": 722
         },
         {
@@ -93,7 +93,7 @@
           "db_id": 723
         },
         {
-          "club": "Kerry F.C.",
+          "club": "Kerry FC",
           "db_id": 5055
         },
         {
@@ -105,11 +105,11 @@
           "db_id": 2617
         },
         {
-          "club": "U.C.D.",
+          "club": "UCD",
           "db_id": 724
         },
         {
-          "club": "Wexford F.C.",
+          "club": "Wexford",
           "db_id": 5048
         }
       ],

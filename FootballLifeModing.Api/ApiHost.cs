@@ -292,7 +292,9 @@ public static class ApiHost
             var leagues = (await w.Run(db => db.Competitions())).GroupBy(c => c.NationGameId).ToDictionary(g => g.Key, g => g.Count());
             var files = w.Structures.LoadAll().ToDictionary(f => f.Structure.Country);
             var rows = new List<object>();
-            foreach (var n in nations.Where(n => n.Clubs > 0).OrderByDescending(n => n.Clubs))
+            // a country with no clubs of its own still shows once it has a file: Liechtenstein's
+            // clubs play in Switzerland, and its file is a cup of them
+            foreach (var n in nations.Where(n => n.Clubs > 0 || files.ContainsKey((int)n.GameId)).OrderByDescending(n => n.Clubs))
             {
                 int? problems = null;
                 if (files.TryGetValue((int)n.GameId, out var f))
@@ -344,6 +346,10 @@ public static class ApiHost
     static string? PathOf(World w, int country) => w.Structures.LoadAll().Where(f => f.Structure.Country == country).Select(f => f.Path).FirstOrDefault();
 
     /// <summary>A country's structure (the edited copy, or the file's), its leagues in the data, and its problems.</summary>
+    /// <summary>The confederations' files, for what a country's continental places refer to.</summary>
+    static List<BodyStructure> Bodies(World w) =>
+        new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure).ToList();
+
     static async Task<object> Country(World w, int country, CountryStructure? edited)
     {
         var s = edited ?? w.Structures.LoadAll().Where(f => f.Structure.Country == country).Select(f => f.Structure).FirstOrDefault();
@@ -351,6 +357,8 @@ public static class ApiHost
         var named = (await w.Run(db => db.SourceClubs(country))).ToLookup(c => c.Source);
         var (teams, parents) = await w.Run(db => (db.ClubTeams(country), db.ParentLinks()));
         var clubs = sources.ToDictionary(x => x.Source, x => x.Clubs);
+        // the country's code: its continental places are checked, and listed, against it
+        var code = (await w.Run(db => db.Nations())).FirstOrDefault(n => n.GameId == country)?.Code;
         if (s != null) StructureRules.SyncGroups(s, StructureRules.Prefix(s));
         return new
         {
@@ -362,14 +370,31 @@ public static class ApiHost
                 // the clubs themselves, so a league's page can say who plays in it
                 clubList = named[x.Source].Select(c => new { name = c.Name, strength = Math.Round(c.Strength, 1) }),
             }),
-            problems = s == null ? [] : StructureCheck.Problems(s, clubs, teams, parents),
+            problems = s == null ? [] : StructureCheck.Problems(s, clubs, teams, parents)
+                .Concat(ContinentalCheck.AgainstBodies(s, Bodies(w), code)).ToList(),
             cupPreviews = s == null ? [] : s.Cups.Where(c => c.Kind == CupKinds.Knockout).ToDictionary(c => c.Id, c => CupRules.Preview(s, c)),
+            // the places the confederations can give it, for its continental editor
+            continental = ContinentalInfo.Of(code, Bodies(w)),
             // what each league's season will actually be played as, stage by stage: a cup has had
             // this all along, and a league in stages is the harder thing to picture
             leaguePreviews = s == null ? [] : s.Leagues.ToDictionary(l => l.Id, l => LeagueRules.Preview(s, l)),
             // and what its play-offs will play, round by round, with what becomes of each side
             playoffPreviews = s == null ? [] : s.Leagues.ToDictionary(l => l.Id, l => LeagueRules.Playoffs(s, l)),
+            // the clubs a cup names one by one, and where the data has each: a name it lacks is skipped
+            namedClubs = s == null ? [] : await NamedClubs(w, s),
         };
+    }
+
+    /// <summary>Each club a cup entry names, with the league the data has it in, or null where the data lacks it.</summary>
+    static async Task<Dictionary<string, string?>> NamedClubs(World w, CountryStructure s)
+    {
+        var names = s.Cups.SelectMany(c => c.Entries).SelectMany(e => e.Clubs).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        if (names.Count == 0) return [];
+        return await w.Run(db => names.ToDictionary(n => n, n =>
+        {
+            var hit = db.Clubs(n.Trim(), limit: 50).FirstOrDefault(c => string.Equals(c.Name.Trim(), n.Trim(), StringComparison.OrdinalIgnoreCase));
+            return hit == null ? null : hit.League ?? hit.Nation;
+        }));
     }
 
     // ---- the gamepad ----

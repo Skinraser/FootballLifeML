@@ -26,8 +26,8 @@ public static class PlayoffStages
     /// <summary>The clubs a play-off takes from the tables: its own run and every run that joins it.</summary>
     public static int Entrants(Playoff p) =>
         p.Stages.Count > 0
-            ? p.Stages.Sum(st => st.From.Where(f => f.Stage == null).Sum(f => Span(f.Places)))
-            : Span(p.Places) + p.Join.Sum(j => Span(j.Places));
+            ? p.Stages.Sum(st => st.From.Where(f => f.Stage == null).Sum(f => Span(f.Places) + (f.Best ?? 0)))
+            : Span(p.Places) + p.Join.Sum(j => Span(j.Places)) + (p.Best ?? 0);
 
     /// <summary>
     /// The stages, in the order they are played. A file that writes them out is taken as it is; a
@@ -60,12 +60,13 @@ public static class PlayoffStages
                 Date = last ? p.Final : null,
                 From = k == 0
                     ? [new StageSource { League = p.In, Group = p.Group, Places = p.Places },
-                       .. p.Join.Select(j => new StageSource { League = j.League ?? p.In, Group = j.Group, Places = j.Places })]
+                       .. p.Join.Select(j => new StageSource { League = j.League ?? p.In, Group = j.Group, Places = j.Places }),
+                       .. p.Best is > 0 ? [new StageSource { Best = p.Best }] : new List<StageSource>()]
                     : [new StageSource { Stage = IdOf(k - 1, rounds), Of = StageOutcome.Winners }],
                 // The fixed formats settle one place, in the last round, and nothing else moves.
                 // A promotion play-off is won — its winner goes up; a relegation one is survived
                 // — its winner keeps the place it had and the club beaten in it goes down.
-                WinnersTo = last && p.For != "relegation" ? NullIfBlank(p.To) : null,
+                WinnersTo = last && p.For == PlayoffPurposes.Promotion ? NullIfBlank(p.To) : null,
                 LosersTo = last && p.For == "relegation" ? NullIfBlank(p.To) : null,
             });
         }
@@ -115,7 +116,7 @@ public static class PlayoffStages
         var n = 0;
         foreach (var from in stage.From)
         {
-            if (from.Stage == null) { n += Span(from.Places); continue; }
+            if (from.Stage == null) { n += Span(from.Places) + (from.Best ?? 0); continue; }
             if (!byId.TryGetValue(from.Stage, out var earlier) || earlier == stage) continue;
             var there = Size(earlier, byId, stages, seen);
             n += from.Of == StageOutcome.Losers ? there / 2 : there / 2 + there % 2;

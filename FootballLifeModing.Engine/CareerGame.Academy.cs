@@ -60,7 +60,10 @@ public sealed partial class CareerGame
                 Growth.Range(ceiling[p.Id], p.Level, spread),
                 FirstWage(p.Level, p.Age), p.Level >= weakest))
             .ToList();
-        return new AcademyScreen(players, senior.Count, money.WageBill, money.WageBudget, FirstContractYears);
+        var plan = _conn.QueryFirstOrDefault<(long Spend, string? Focus)>("SELECT spend, focus FROM career_academy WHERE club_id = @club", new { club });
+        var running = _conn.ExecuteScalar<long?>("SELECT (running_cost + operating_cost) * 52 FROM career_club WHERE club_id = @club", new { club }) ?? 0;
+        return new AcademyScreen(players, senior.Count, money.WageBill, money.WageBudget, FirstContractYears,
+            AcademyRatingOf(club), AcademyOf(club), plan.Spend, Intake.AiSpend(running, 1), plan.Focus, AcademyFocuses);
     }
 
     /// <summary>
@@ -93,6 +96,25 @@ public sealed partial class CareerGame
         }
         Send(c.Date, "squad", $"{boy.Name} signs his first professional contract",
             $"{boy.Name} ({boy.Age}) comes up from the academy on €{Money(wage)} a week for {FirstContractYears} years.");
+        return Academy()!;
+    }
+
+    /// <summary>
+    /// What you put into the academy each season and what your head of youth looks for
+    /// (docs/youth.md, parts 3 and 7). The money is paid each summer and moves the academy a few
+    /// points a season at most (Intake.Move); the focus changes who arrives, not how good they are.
+    /// </summary>
+    public AcademyScreen SetAcademyPlan(long spend, string? focus)
+    {
+        var c = Require();
+        var club = AtWork(c);
+        if (spend < 0) throw new InvalidOperationException("the academy cannot be paid less than nothing");
+        if (focus is { Length: > 0 } && !AcademyFocuses.Contains(focus))
+            throw new InvalidOperationException($"a head of youth can look for {string.Join(", ", AcademyFocuses)}");
+        _conn.Execute("""
+            INSERT INTO career_academy (club_id, rating, spend, focus) VALUES (@club, @rating, @spend, @focus)
+            ON CONFLICT(club_id) DO UPDATE SET spend = excluded.spend, focus = excluded.focus
+            """, new { club, rating = (double)AcademyRatingOf(club), spend, focus = focus is { Length: > 0 } ? focus : null });
         return Academy()!;
     }
 

@@ -63,5 +63,35 @@
       "name": "JFF Champions Cup",
       "reason": "Jamaica has had no regularly played national knockout cup in recent seasons; the domestic season is decided by the Premier League play-offs, so no cup is modelled."
     }
-  ]
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

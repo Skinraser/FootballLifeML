@@ -108,5 +108,45 @@
     }
   ],
   "groups": [],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CC"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "can-champ"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CPL1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CPL2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "CC is the Canadian Championship winner and CPL1-CPL2 the Canadian Premier League's best not yet in (the body's defaults)"
+      ]
+    }
+  },
   "excluded": []
 }

@@ -34,8 +34,8 @@ public class DeterminismRunTests
         // and the confederations, whose club competitions are what a country's best clubs play midweek
         var bodies = Path.Combine(structures, "confederations");
         Directory.CreateDirectory(bodies);
-        foreach (var f in Directory.EnumerateFiles(StructureTests.RepoFile("data", "structures", "confederations"), "*.json"))
-            File.Copy(f, Path.Combine(bodies, Path.GetFileName(f)));
+        foreach (var (folder, body) in new BodyStore(StructureTests.RepoFile("data", "structures", "confederations")).LoadAll())
+            BodyStore.Save(Path.Combine(bodies, Path.GetFileName(folder)), body);
         WorldDb Copy(string name)
         {
             var copy = Path.Combine(tmp.Path, name);

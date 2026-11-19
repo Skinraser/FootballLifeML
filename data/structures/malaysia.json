@@ -214,5 +214,75 @@
       "source": "MFL Challenge Cup",
       "reason": "a cup for A1 Semi-Pro League clubs and Super League reserve sides, which aren't in the data"
     }
-  ]
+  ],
+  "continental": {
+    "afc": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

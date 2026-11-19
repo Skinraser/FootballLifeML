@@ -85,7 +85,7 @@ public class ContinentalTests
             });
 
         var bodies = Directory.CreateDirectory(Path.Combine(structures, "confederations")).FullName;
-        BodyStore.Save(Path.Combine(bodies, "test.json"), new BodyStructure
+        BodyStore.Save(Path.Combine(bodies, "test"), new BodyStructure
         {
             Id = "tbf",
             Name = "Test Confederation",
@@ -170,7 +170,7 @@ public class ContinentalTests
         // six places handed out by rank, and two more that no association's league decides: one
         // the body gives to its best association of last season, one the holder would have had —
         // and there is no holder in a first edition, so that place has to be played for by somebody
-        var file = Path.Combine(structures, "confederations", "test.json");
+        var file = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(file);
         var entry = body.Competitions[0].Entry;
         entry.Rows =
@@ -203,7 +203,7 @@ public class ContinentalTests
         // the first competition takes each association's champion, and gives its best association
         // one more place — which falls on that association's runner-up. The second competition
         // then asks for runners-up, and must not ask for one who is already in the first.
-        var file = Path.Combine(structures, "confederations", "test.json");
+        var file = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(file);
         var first = body.Competitions[0];
         first.Entry.Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "CH", Stage = "tcl-grp" }] }];
@@ -441,7 +441,7 @@ public class ContinentalTests
         var (tmp, db, structures, clubs) = Continent(Season);
         using var _t = tmp;
         using var _d = db;
-        var path = Path.Combine(structures, "confederations", "test.json");
+        var path = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(path);
         body.Competitions[0].Stages[1].Dates = [];   // the semi-finals lose their dates
         BodyStore.Save(path, body);
@@ -484,6 +484,30 @@ public class ContinentalTests
     }
 
     [Fact]
+    public void Named_teams_go_in_the_smaller_groups_and_play_only_the_last_match_days()
+    {
+        // Euro qualifying with Russia back: 55 teams in 12 groups, seven of five and five of four,
+        // and the eight Nations League quarter-finalists in the groups of four
+        var rng = new Random(5);
+        var pool = Enumerable.Range(1, 55).Select(i => (long)i).ToList();
+        var small = pool.Take(8).ToHashSet();
+        var stage = new StageDef { Id = "gs", Kind = "groups", Groups = 12, Meetings = 2 };
+        var dates = Enumerable.Range(0, 10).Select(i => new DateOnly(2027, 3, 1).AddDays(i * 30)).ToList();
+        var matches = CareerGame.GroupDraw(pool, stage, dates, rng, small);
+
+        var groups = matches.SelectMany(m => new[] { (m.Group, Team: m.Home), (m.Group, Team: m.Away) }).Distinct()
+            .GroupBy(x => x.Group).ToDictionary(g => g.Key, g => g.Select(x => x.Team).ToList());
+        Assert.Equal(12, groups.Count);
+        Assert.Equal(7, groups.Values.Count(g => g.Count == 5));
+        Assert.Equal(5, groups.Values.Count(g => g.Count == 4));
+        Assert.All(small, t => Assert.Equal(4, groups.Values.Single(g => g.Contains(t)).Count));
+        // a group of four plays its six rounds on the last six days, leaving the first four free
+        foreach (var g in groups.Where(g => g.Value.Count == 4))
+            Assert.All(matches.Where(m => m.Group == g.Key), m => Assert.True(m.Date >= dates[4], $"{m.Date} is before {dates[4]}"));
+        Assert.All(pool, t => Assert.Single(groups.Values, g => g.Contains(t)));
+    }
+
+    [Fact]
     public void A_league_says_which_of_its_places_lead_into_the_continental_cup()
     {
         var (tmp, db, structures, clubs) = Continent(Season);
@@ -500,6 +524,41 @@ public class ContinentalTests
         Assert.Contains("Test Champions League", places[0].Label);
         // third place leads nowhere, and a second-tier league gives out nothing at all
         Assert.DoesNotContain(places, p => p.Position > 2);
+    }
+
+    /// <summary>
+    /// A second competition whose places go to the best clubs not already in the first, as the
+    /// Sudamericana's S1 to S6 do. The draw has always read them that way; the table did not mark
+    /// them at all, so Argentina's 7th to 12th showed nothing.
+    /// </summary>
+    [Fact]
+    public void Places_that_go_to_the_next_clubs_not_in_are_marked_below_the_senior_ones()
+    {
+        var (tmp, db, structures, clubs) = Continent(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var file = Path.Combine(structures, "confederations", "test");
+        var body = BodyStore.Load(file);
+        var second = BodyStore.Load(file).Competitions[0];
+        second.Id = "tel";
+        second.Name = "Test Second Competition";
+        second.Short = "TEL";
+        second.Entry.Rows = [new AccessRow { Ranks = [1, 4], Places = [new SlotPlace { Slot = "S1", Stage = "tel-grp" },
+                                                                        new SlotPlace { Slot = "S2", Stage = "tel-grp" }] }];
+        second.Entry.Extra = [];
+        second.Entry.Holders = [];
+        foreach (var stage in second.Stages) stage.Id = stage.Id.Replace("tcl-", "tel-");
+        foreach (var stage in second.Stages)
+            foreach (var flow in stage.Out)
+                flow.To = flow.To?.Replace("tcl-", "tel-") ?? flow.To;
+        body.Competitions = [body.Competitions[0], second];
+        BodyStore.Save(file, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        // the senior competition has 1st and 2nd, so the next two go to the second
+        var places = game.QualificationPlaces("tsa-1");
+        Assert.Equal([(1, "tcl"), (2, "tcl"), (3, "tel"), (4, "tel")], places.Select(p => (p.Position, p.Kind)));
     }
 
     [Fact]
@@ -532,7 +591,7 @@ public class ContinentalTests
         using var _t = tmp;
         using var _d = db;
         // the body runs two competitions, so there is a lesser one to fall into
-        var file = Path.Combine(structures, "confederations", "test.json");
+        var file = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(file);
         var second = BodyStore.Load(file).Competitions[0];
         second.Id = "tel";
@@ -638,7 +697,7 @@ public class ContinentalTests
         using var _t = tmp;
         using var _d = db;
         // the best association of the ranking gets one place of its own, on top of its two by rank
-        var file = Path.Combine(structures, "confederations", "test.json");
+        var file = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(file);
         body.Competitions[0].Entry.Extra = [new ExtraPlaces { Name = "Performance spot", Count = 1, Stage = "tcl-grp" }];
         BodyStore.Save(file, body);
@@ -675,7 +734,7 @@ public class ContinentalTests
 
         // the group's top two go on in this competition, its third drops into the body's second
         // one, and nobody says anything about its fourth — which is the table's job to say
-        var file = Path.Combine(structures, "confederations", "test.json");
+        var file = Path.Combine(structures, "confederations", "test");
         var body = BodyStore.Load(file);
         body.Competitions[0].Stages[0].Out =
         [

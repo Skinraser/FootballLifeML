@@ -65,7 +65,7 @@ public class NationalCupTests
                                 "from": "{{Season + 1}}-01-07", "to": "{{Season + 1}}-02-05"}]}
               """);
         var bodies = Directory.CreateDirectory(Path.Combine(structures, "confederations")).FullName;
-        BodyStore.Save(Path.Combine(bodies, "afc.json"), new BodyStructure
+        BodyStore.Save(Path.Combine(bodies, "afc"), new BodyStructure
         {
             Id = "afc", Name = "Test Confederation", Kind = "confederation", Confederation = "AFC",
             Competitions =
@@ -185,7 +185,7 @@ public class NationalCupTests
         using var _d = db;
         // half the countries move to the other confederation, and the cup invites two of them
         db.Connection.Execute("UPDATE nation SET confederation = 2 WHERE name IN ('Country 6', 'Country 7')");
-        var path = Path.Combine(structures, "confederations", "afc.json");
+        var path = Path.Combine(structures, "confederations", "afc");
         var body = BodyStore.Load(path);
         var entry = body.Competitions[0].Entry;
         entry.Rows[0].Places[0].Count = 6;
@@ -225,7 +225,7 @@ public class NationalCupTests
         var (tmp, db, structures, clubs) = World();
         using var _t = tmp;
         using var _d = db;
-        var path = Path.Combine(structures, "confederations", "afc.json");
+        var path = Path.Combine(structures, "confederations", "afc");
         var body = BodyStore.Load(path);
         // the cup takes nobody of its own any more: its field comes through qualifying
         body.Competitions[0].Entry.Rows.Clear();
@@ -268,6 +268,138 @@ public class NationalCupTests
     }
 
     /// <summary>
+    /// A play-off whose places another competition's results fill when it is drawn, as the Euro
+    /// play-offs take the Nations League group winners who have not qualified: League A's teams
+    /// are all through, so the place falls to League B's winner, and then to the ranking.
+    /// </summary>
+    [Fact]
+    public void A_play_off_takes_the_group_winners_not_already_through()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        var cup = body.Competitions[0];
+        cup.Entry.Rows.Clear();
+        cup.Stages.Insert(0, new StageDef
+        {
+            Id = "lc-po", Name = "Play-off", Kind = "knockout", Clubs = 2, Advance = 1, Legs = 1, ExtraTime = true,
+            Draw = "fixed", Dates = [$"{Season + 1}-01-03"],
+            Out = [new Flow { Who = "winners", To = "lc-gs" }],
+        });
+        cup.Entry.Extra =
+        [
+            new ExtraPlaces
+            {
+                Name = "Group winners", Count = 2, Stage = "lc-po",
+                From = "mini-nl", Stages = ["nl-a"], Places = [1, 1], Fallback = ["nl-b"],
+            },
+        ];
+        StageDef League(string id) => new()
+        {
+            Id = id, Name = id, Kind = "groups", Clubs = 4, Groups = 1, Meetings = 1, Draw = "pots",
+            Tiebreakers = ["points", "goal_difference", "goals_for"],
+            Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+        };
+        var a = League("nl-a");
+        // League A's teams all go to the cup itself, so none of them needs the play-off
+        a.Out = [new Flow { Who = "places", Places = [1, 4], To = "lc-gs" }];
+        body.Competitions.Insert(0, new CompetitionDef
+        {
+            Id = "mini-nl", Name = "Mini Nations League", Short = "MNL", Kind = "national_team", Edition = $"{Season}",
+            Entry = new EntryRules
+            {
+                Rows =
+                [
+                    new AccessRow { Members = ["N0", "N1", "N2", "N3"], Places = [new SlotPlace { Slot = "ranking", Stage = "nl-a", Count = 1 }] },
+                    new AccessRow { Members = ["N4", "N5", "N6", "N7"], Places = [new SlotPlace { Slot = "ranking", Stage = "nl-b", Count = 1 }] },
+                ],
+            },
+            Stages = [a, League("nl-b")],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 4));
+
+        var code = db.Connection.Query<(long Team, string Code)>("""
+            SELECT c.id, n.code FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.kind = 1
+            """).ToDictionary(x => x.Team, x => x.Code);
+        var bWinner = game.Continental("mini-nl")!.Stages.Single(s => s.Id == "nl-b").Table.Single(r => r.Position == 1).ClubId;
+        var playOff = db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-po'").ToList();
+        Assert.Equal(2, playOff.Count);
+        Assert.Contains(bWinner, playOff);
+        Assert.All(playOff, t => Assert.DoesNotContain(code[t], new[] { "N0", "N1", "N2", "N3" }));
+    }
+
+    /// <summary>
+    /// Guests picked by another confederation's own competition, as the Copa América takes
+    /// CONCACAF's from its Nations League: the places go to the best of that table, not to the
+    /// best of the ranking.
+    /// </summary>
+    [Fact]
+    public void Guests_can_come_from_another_confederations_competition()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        db.Connection.Execute("UPDATE nation SET confederation = 2 WHERE name IN ('Country 4', 'Country 5', 'Country 6', 'Country 7')");
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        var cup = body.Competitions[0];
+        cup.Entry.Rows[0].Places[0] = new SlotPlace { Slot = "all", Stage = "lc-gs", Count = 1 };
+        cup.Entry.Extra =
+        [
+            new ExtraPlaces
+            {
+                Name = "Guests", Count = 2, Stage = "lc-gs",
+                From = "other/mini-nl", Stages = ["nl-a"], Places = [1, 2],
+            },
+        ];
+        BodyStore.Save(path, body);
+        BodyStore.Save(Path.Combine(structures, "confederations", "other"), new BodyStructure
+        {
+            Id = "other", Name = "Other Confederation", Kind = "confederation", Confederation = "CONMEBOL",
+            Competitions =
+            [
+                new CompetitionDef
+                {
+                    Id = "mini-nl", Name = "Mini Nations League", Short = "MNL", Kind = "national_team", Edition = $"{Season}",
+                    Entry = new EntryRules
+                    {
+                        Rows = [new AccessRow { Places = [new SlotPlace { Slot = "all", Stage = "nl-a", Count = 1 }] }],
+                    },
+                    Stages =
+                    [
+                        new StageDef
+                        {
+                            Id = "nl-a", Name = "League A", Kind = "groups", Clubs = 4, Groups = 1, Meetings = 1, Draw = "pots",
+                            Tiebreakers = ["points", "goal_difference", "goals_for"],
+                            Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                        },
+                    ],
+                },
+            ],
+        });
+        Assert.DoesNotContain(BodyCheck.Problems(BodyStore.Load(path), [BodyStore.Load(path), BodyStore.Load(Path.Combine(structures, "confederations", "other"))]),
+            p => p.Message.Contains("come from"));
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 8));
+
+        var table = game.Continental("mini-nl")!.Stages.Single(s => s.Id == "nl-a").Table;
+        var field = db.Connection.Query<long>(
+            "SELECT club_id FROM career_cont_entry WHERE competition = 'little-cup' AND stage = 'lc-gs'").ToList();
+        // the confederation's own four, and the top two of the other's table
+        Assert.Equal(6, field.Count);
+        Assert.All(table.Where(r => r.Position <= 2), r => Assert.Contains(r.ClubId, field));
+    }
+
+    /// <summary>
     /// A competition played in tiers keeps them from one edition to the next: the winner of the
     /// lower league goes up and the bottom of the upper one comes down, as the Nations Leagues do.
     /// </summary>
@@ -277,7 +409,7 @@ public class NationalCupTests
         var (tmp, db, structures, clubs) = World();
         using var _t = tmp;
         using var _d = db;
-        var path = Path.Combine(structures, "confederations", "afc.json");
+        var path = Path.Combine(structures, "confederations", "afc");
         var body = BodyStore.Load(path);
         body.Competitions.Clear();
         body.Competitions.Add(new CompetitionDef
@@ -349,7 +481,7 @@ public class NationalCupTests
         var (tmp, db, structures, clubs) = World();
         using var _t = tmp;
         using var _d = db;
-        var path = Path.Combine(structures, "confederations", "afc.json");
+        var path = Path.Combine(structures, "confederations", "afc");
         var body = BodyStore.Load(path);
         body.Competitions.Clear();
 

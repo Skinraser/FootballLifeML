@@ -25,11 +25,11 @@
       ],
       "line_up": [
         {
-          "club": "1º Agosto",
+          "club": "Primeiro de Agosto",
           "db_id": 8911
         },
         {
-          "club": "1º Maio Benguela",
+          "club": "Primeiro de Maio",
           "db_id": 8914
         },
         {
@@ -57,15 +57,15 @@
           "db_id": 7803
         },
         {
-          "club": "Petro Luanda",
+          "club": "Petro de Luanda",
           "db_id": 8910
         },
         {
-          "club": "Recreativo Libolo",
+          "club": "Recreativo do Libolo",
           "db_id": 7791
         },
         {
-          "club": "S. Salvador Kongo",
+          "club": "São Salvador do Kongo",
           "db_id": 8973
         },
         {
@@ -77,17 +77,17 @@
           "db_id": 8978
         },
         {
-          "club": "Futebol Clube de Cabinda",
+          "club": "FC Cabinda",
           "db_id": null,
           "from": "Segundona 2025/26 (finalist)"
         },
         {
-          "club": "Clube Recreativo da Caála",
+          "club": "Recreativo da Caála",
           "db_id": null,
           "from": "Segundona 2025/26 (champions)"
         },
         {
-          "club": "Futebol Clube de Luanda",
+          "club": "FC Luanda",
           "db_id": null,
           "from": "Segundona 2025/26 (play-off winner over Sporting de Luanda)"
         }
@@ -114,7 +114,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Futebol Clube de Cabinda",
+          "name": "FC Cabinda",
           "short_name": "FC Cabinda",
           "sources": [
             "https://www.rsssf.org/tablesa/ango2027.html",
@@ -301,7 +301,7 @@
           ]
         },
         {
-          "name": "Clube Recreativo da Caála",
+          "name": "Recreativo da Caála",
           "short_name": "Recreativo da Caála",
           "sources": [
             "https://www.rsssf.org/tablesa/ango2027.html",
@@ -490,7 +490,7 @@
           ]
         },
         {
-          "name": "Futebol Clube de Luanda",
+          "name": "FC Luanda",
           "short_name": "FC Luanda",
           "sources": [
             "https://www.rsssf.org/tablesa/ango2027.html",

@@ -1,0 +1,147 @@
+{
+ "id": "gold-cup",
+ "name": "Concacaf Gold Cup",
+ "short": "Gold Cup",
+ "kind": "national_team",
+ "edition": "2027",
+ "every": 2,
+ "entry": {
+  "rows": [],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "The field comes through the Nations League"
+  ]
+ },
+ "stages": [
+  {
+   "id": "gc-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 16,
+   "groups": 4,
+   "meetings": 1,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2027-06-19",
+    "2027-06-23",
+    "2027-06-27"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "gc-qf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "gc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-07-01"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "gc-sf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "gc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-07-05"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "gc-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "gc-f",
+   "name": "Final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2027-07-11"
+   ],
+   "out": [],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "Sixteen teams from the Nations League: League A's top twelve, League B's three group winners and League C's best winner, standing in for the real Gold Cup prelims"
+ ]
+}

@@ -23,37 +23,37 @@
    ],
    "line_up": [
     {
-     "club": "Bashkimi 1947",
+     "club": "Bashkimi",
      "db_id": 6526
     },
     {
-     "club": "FC Struga Trim-Lum",
+     "club": "Struga",
      "db_id": 4536
     },
     {
-     "club": "FK Bregalnica 2008 Štip",
+     "club": "Bregalnica Štip",
      "db_id": 6819,
      "from": "North Macedonian Second League"
     },
     {
-     "club": "FK Sileks Kratovo",
+     "club": "Sileks",
      "db_id": 536
     },
     {
-     "club": "FK Skopje",
+     "club": "Skopje",
      "db_id": 815,
      "from": "North Macedonian Second League"
     },
     {
-     "club": "FK Vardar Skopje",
+     "club": "Vardar",
      "db_id": 537
     },
     {
-     "club": "KF Arsimi-1973 Čegrane",
+     "club": "Arsimi",
      "db_id": 4539
     },
     {
-     "club": "KF Shkëndija Tetovo",
+     "club": "Shkëndija",
      "db_id": 967
     },
     {
@@ -86,92 +86,92 @@
      "db_id": 2776
     },
     {
-     "club": "FC Belasica Strumica",
+     "club": "Belasica",
      "db_id": 966
     },
     {
-     "club": "FC Shkupi 1927",
+     "club": "Shkupi",
      "db_id": 4524,
      "from": "North Macedonian First League"
     },
     {
-     "club": "FK AP Brera Strumica",
+     "club": "AP Brera",
      "db_id": 2883,
      "from": "North Macedonian First League"
     },
     {
-     "club": "FK Kožuf Gevgelija",
+     "club": "Kožuf",
      "db_id": 5564
     },
     {
-     "club": "FK Novaci 2005",
+     "club": "Novaci",
      "db_id": 5566
     },
     {
-     "club": "FK Pelister Bitola",
+     "club": "Pelister",
      "db_id": 535,
      "from": "North Macedonian First League"
     },
     {
-     "club": "FK Rabotnički Skopje",
+     "club": "Rabotnički",
      "db_id": 559,
      "from": "North Macedonian First League"
     },
     {
-     "club": "FK Teteks 1953 Tetovo",
+     "club": "Teteks",
      "db_id": 5350
     },
     {
-     "club": "GFK Ohrid Lychnidos",
+     "club": "Ohrid",
      "db_id": 5427
     },
     {
-     "club": "GFK Osogovo Kočani",
+     "club": "Osogovo",
      "db_id": 813
     },
     {
-     "club": "Makedonija GjP",
+     "club": "Makedonija Gjorče Petrov",
      "db_id": 487,
      "from": "North Macedonian First League"
     },
     {
-     "club": "FK Euromilk Gorno Lisiče",
+     "club": "Gorno Lisiče",
      "db_id": null,
      "from": "Third League North (play-off)"
     },
     {
-     "club": "KF Kamjani",
+     "club": "Kamjani",
      "db_id": null,
      "from": "Third League West (play-off)"
     }
    ],
    "leaving": [
     {
-     "club": "FK Golemo Konjari",
+     "club": "Golemo Konjari",
      "db_id": 2458,
      "to_league": null,
      "why": "16th in 2025-26, relegated to the Third League (not in the database)"
     },
     {
-     "club": "FK Kamenica Sasa",
+     "club": "Kamenica Sasa",
      "db_id": 814,
      "to_league": null,
      "why": "11th in 2025-26, lost the play-off to Euromilk, relegated to the Third League"
     },
     {
-     "club": "FK Prespa Resen",
+     "club": "Prespa",
      "db_id": 5568,
      "to_league": null,
      "why": "13th in 2025-26, relegated to the Third League"
     },
     {
-     "club": "FK Sloga 1934 Vinica",
+     "club": "Sloga Vinica",
      "db_id": 4541,
      "to_league": null,
      "why": "14th in 2025-26, relegated to the Third League"
     },
     {
-     "club": "GFK Vardar Negotino",
+     "club": "Vardar Negotino",
      "db_id": 4525,
      "to_league": null,
      "why": "12th in 2025-26, relegated to the Third League"
@@ -179,7 +179,7 @@
    ],
    "missing_clubs": [
     {
-     "name": "FK Euromilk Gorno Lisiče",
+     "name": "Gorno Lisiče",
      "short_name": "Gorno Lisiče",
      "sources": [
       "https://www.ffm.mk/natprevaruvanje/vtora-mfl-26-27/",
@@ -471,7 +471,7 @@
      ]
     },
     {
-     "name": "KF Kamjani",
+     "name": "Kamjani",
      "short_name": "Kamjani",
      "sources": [
       "https://www.ffm.mk/natprevaruvanje/vtora-mfl-26-27/",

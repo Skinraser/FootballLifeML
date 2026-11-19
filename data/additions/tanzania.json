@@ -23,11 +23,11 @@
    ],
    "line_up": [
     {
-     "club": "Azam Football Club",
+     "club": "Azam FC",
      "db_id": 7930
     },
     {
-     "club": "Coastal Union FC",
+     "club": "Coastal Union",
      "db_id": 8006
     },
     {
@@ -39,7 +39,7 @@
      "db_id": 8333
     },
     {
-     "club": "JKT Tanzania Sports Club",
+     "club": "JKT Tanzania",
      "db_id": 7929
     },
     {
@@ -47,7 +47,7 @@
      "db_id": 8334
     },
     {
-     "club": "Mbeya City Council FC",
+     "club": "Mbeya City",
      "db_id": 8028
     },
     {
@@ -55,11 +55,11 @@
      "db_id": 8280
     },
     {
-     "club": "Pamba Jiji Football Club",
+     "club": "Pamba Jiji",
      "db_id": 8245
     },
     {
-     "club": "Simba Sports Club",
+     "club": "Simba SC",
      "db_id": 7993
     },
     {
@@ -67,23 +67,23 @@
      "db_id": 8302
     },
     {
-     "club": "Tabora United FC",
+     "club": "Tabora United",
      "db_id": 8332
     },
     {
-     "club": "Young Africans SC",
+     "club": "Young Africans",
      "db_id": 8685
     },
     {
-     "club": "Geita Gold FC",
+     "club": "Geita Gold",
      "db_id": null
     },
     {
-     "club": "Kagera Sugar FC",
+     "club": "Kagera Sugar",
      "db_id": null
     },
     {
-     "club": "Polisi Tanzania FC",
+     "club": "Polisi Tanzania",
      "db_id": null
     }
    ],
@@ -95,13 +95,13 @@
      "why": "relegated in 2025/26 to the Championship League (not in the database)"
     },
     {
-     "club": "Mtibwa Sugar Sports Club",
+     "club": "Mtibwa Sugar",
      "db_id": 8591,
      "to_league": null,
      "why": "relegated in 2025/26 to the Championship League (not in the database)"
     },
     {
-     "club": "Prisons SC",
+     "club": "Tanzania Prisons",
      "db_id": 8667,
      "to_league": null,
      "why": "relegated in 2025/26 to the Championship League (not in the database)"
@@ -109,7 +109,7 @@
    ],
    "missing_clubs": [
     {
-     "name": "Geita Gold FC",
+     "name": "Geita Gold",
      "short_name": "Geita Gold",
      "sources": [
       "https://globalsportsarchive.com/en/soccer/team/geita-gold-fc/41443/squad",
@@ -513,7 +513,7 @@
      ]
     },
     {
-     "name": "Kagera Sugar FC",
+     "name": "Kagera Sugar",
      "short_name": "Kagera Sugar",
      "sources": [
       "https://globalsportsarchive.com/en/soccer/team/kagera-sugar-fc/16084/squad",
@@ -905,7 +905,7 @@
      ]
     },
     {
-     "name": "Polisi Tanzania FC",
+     "name": "Polisi Tanzania",
      "short_name": "Polisi Tanzania",
      "sources": [
       "https://globalsportsarchive.com/en/soccer/team/polisi-tanzania-fc/13790/squad"

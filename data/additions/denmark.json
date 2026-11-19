@@ -20,16 +20,16 @@
       ],
       "line_up": [
         {
-          "club": "Aarhus Gymnastikforening",
+          "club": "AGF",
           "db_id": 210
         },
         {
-          "club": "Alliance Club Horsens",
+          "club": "AC Horsens",
           "db_id": 4567,
           "from": "Betinia Liga"
         },
         {
-          "club": "Brøndby IF",
+          "club": "Brøndby",
           "db_id": 188
         },
         {
@@ -41,28 +41,28 @@
           "db_id": 158
         },
         {
-          "club": "Football Club København",
+          "club": "FC København",
           "db_id": 157
         },
         {
-          "club": "Lyngby Boldklub",
+          "club": "Lyngby",
           "db_id": 5092,
           "from": "Betinia Liga"
         },
         {
-          "club": "Odense Boldklub",
+          "club": "OB",
           "db_id": 212
         },
         {
-          "club": "Randers Football Club",
+          "club": "Randers FC",
           "db_id": 213
         },
         {
-          "club": "Silkeborg Idrætsforening",
+          "club": "Silkeborg IF",
           "db_id": 306
         },
         {
-          "club": "Sønderjyske Fodbold",
+          "club": "Sønderjyske",
           "db_id": 307
         },
         {
@@ -89,7 +89,7 @@
           "from": "CampoBet 2. Division"
         },
         {
-          "club": "Aalborg Boldspilklub",
+          "club": "AaB",
           "db_id": 4568
         },
         {
@@ -101,32 +101,32 @@
           "db_id": 4893
         },
         {
-          "club": "Fodbold Club Fredericia",
+          "club": "FC Fredericia",
           "db_id": 308,
           "from": "3F Superliga"
         },
         {
-          "club": "Herfølge Boldklub Køge",
+          "club": "HB Køge",
           "db_id": 3633
         },
         {
-          "club": "Hillerød Fodbold",
+          "club": "Hillerød",
           "db_id": 4977
         },
         {
-          "club": "Hobro Idræts Klub",
+          "club": "Hobro IK",
           "db_id": 7344
         },
         {
-          "club": "Hvidovre Idrætsforening",
+          "club": "Hvidovre IF",
           "db_id": 5063
         },
         {
-          "club": "Kolding Idrætsforening",
+          "club": "Kolding IF",
           "db_id": 3307
         },
         {
-          "club": "Vejle Boldklub",
+          "club": "Vejle BK",
           "db_id": 309,
           "from": "3F Superliga"
         },
@@ -151,12 +151,12 @@
       ],
       "line_up": [
         {
-          "club": "Boldklubben af 1893",
+          "club": "B.93",
           "db_id": 4609,
           "from": "Betinia Liga"
         },
         {
-          "club": "Brabrand Idrætsforening",
+          "club": "Brabrand IF",
           "db_id": 7343
         },
         {
@@ -165,7 +165,7 @@
           "from": "3. Division (not in the database)"
         },
         {
-          "club": "Football Club Roskilde",
+          "club": "FC Roskilde",
           "db_id": 7365
         },
         {
@@ -173,33 +173,33 @@
           "db_id": 4894
         },
         {
-          "club": "Hellerup Idræts Klub",
+          "club": "Hellerup IK",
           "db_id": 4971
         },
         {
-          "club": "Middelfart Boldklub",
+          "club": "Middelfart",
           "db_id": 7345,
           "from": "Betinia Liga"
         },
         {
-          "club": "Nykøbing Football Club",
+          "club": "Nykøbing FC",
           "db_id": 7465,
           "from": "3. Division (not in the database)"
         },
         {
-          "club": "Næstved Boldklub",
+          "club": "Næstved BK",
           "db_id": 5126
         },
         {
-          "club": "Skive Idræts Klub",
+          "club": "Skive IK",
           "db_id": 5140
         },
         {
-          "club": "Thisted Fodbold Club",
+          "club": "Thisted FC",
           "db_id": 5200
         },
         {
-          "club": "Vejlby Skovbakken Aarhus",
+          "club": "VSK Aarhus",
           "db_id": 3634
         }
       ],

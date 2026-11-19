@@ -55,10 +55,12 @@ public class ManagerMarketTests
                 ];
                 for (var i = 0; i < eleven.Length; i++) Player($"C{c} {Positions.Names[eleven[i]]}{i}", club, eleven[i], 26);
             }
-            // the market: two of every position at 19 and two at 33, all the same level
+            // the market: two of every position at 19 and two at 30, all the same level. Thirty, not
+            // older: past it a buyer marks a man down for his age whoever is in the dugout
+            // (CareerGame.AgeWeight), and this is about the manager's eye alone
             foreach (var position in new[] { Positions.GK, Positions.CB, Positions.LB, Positions.RB, Positions.DMF, Positions.CMF,
                                              Positions.LMF, Positions.RMF, Positions.AMF, Positions.LWF, Positions.RWF, Positions.SS, Positions.CF })
-            foreach (var age in new[] { 19, 19, 33, 33 })
+            foreach (var age in new[] { 19, 19, 30, 30 })
                 Player($"Free {Positions.Names[position]} {age}-{Guid.NewGuid():N}", null, position, age);
             tx.Commit();
         }
@@ -121,7 +123,7 @@ public class ManagerMarketTests
         Assert.NotEmpty(young);
         Assert.NotEmpty(old);
         // with this seed it comes out absolute: the young-minded sign the nineteen-year-olds and
-        // the old-minded the thirty-three-year-olds, of players identical in every other way
+        // the old-minded the thirty-year-olds, of players identical in every other way
         Assert.True(young.Average() < old.Average(),
             $"the young-minded signed at {young.Average():0.0}, the old-minded at {old.Average():0.0}");
     }

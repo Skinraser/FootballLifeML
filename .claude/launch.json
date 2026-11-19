@@ -231,6 +231,74 @@
         "--no-window"
       ],
       "port": 5197
+    },
+    {
+      "name": "fl26-career-slowday",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/4c52207b-d543-41d9-97b3-01a0b72f5797/scratchpad/err/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5199",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5199,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-brackets",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/4c52207b-d543-41d9-97b3-01a0b72f5797/scratchpad/br/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5201",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5201,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-career-fixtures",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev-RiderProjects-FootballLifeModing/2daf9690-0398-469d-ba7a-d29e8488bc2d/scratchpad/geo/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5203",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.CareerDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5203,
+      "autoPort": false
+    },
+    {
+      "name": "fl26-db-places",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "FL26_DB=/private/tmp/claude-501/-Users-pavelsinaev--claude-spares-spare-yDm9mF/c090492e-652e-483c-879b-c0fb406b5ab8/scratchpad/places/world.fl26db",
+        "FL26_API_URL=http://127.0.0.1:5205",
+        "dotnet",
+        "run",
+        "--project",
+        "FootballLifeModing.DatabaseDesktop",
+        "-p:SkipUiBuild=true",
+        "--",
+        "--no-window"
+      ],
+      "port": 5205,
+      "autoPort": false
     }
   ]
 }

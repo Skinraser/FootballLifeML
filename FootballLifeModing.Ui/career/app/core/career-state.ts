@@ -74,12 +74,17 @@ export class CareerState {
     if (!info?.started || this.busy()) return;
     this.busy.set(true);
     try {
-      // a day at a time, every screen brought up to date after each, so the calendar shows the
-      // days going by rather than jumping to the next match day when it is all over
+      // a day at a time, the clock moved on after each so the calendar shows the days going by
+      // rather than jumping to the next match day when it is all over. Only the clock, though:
+      // bumping the version makes the open screen load everything it shows again — the home page
+      // alone asks for the inbox, the fixtures, the tactics, the opposition and a dozen crests —
+      // and doing that for every day of a run cost more than the football did. The days in
+      // between are passed through; the one you stop on is the one worth drawing.
       let r = await this.api.continueStep();
       let played = r.simulated;
       for (let step = 0; r.more && step < 400; step++) {
-        await this.changed();
+        await this.refresh();
+        void this.showAlerts();
         r = await this.api.continueStep();
         played += r.simulated;
       }

@@ -395,7 +395,7 @@ public class CareerTests
         Assert.True(Economy.Value(62, 27) / Economy.Wage(Economy.Value(62, 27))
                   < Economy.Value(82, 27) / Economy.Wage(Economy.Value(82, 27)));
         Assert.Equal(Economy.WageFloor, Economy.Wage(Economy.Value(40, 27)));
-        Assert.True(Contracts.Demand(1_000_000, SquadStatus.Key, 0, staying: false) > Contracts.Demand(1_000_000, SquadStatus.Backup, 0, staying: false));
+        Assert.True(Contracts.Demand(1_000_000, SquadStatus.Key, 0, staying: false, 27) > Contracts.Demand(1_000_000, SquadStatus.Backup, 0, staying: false, 27));
     }
 
     /// <summary>A side of eleven players at one level, plus a bench, for trying the match engine out.</summary>

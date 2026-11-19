@@ -93,9 +93,6 @@ static class CareerEndpoints
         g.MapPost("/alerts/seen", (World w, SeenRequest r) => Run(w, c => { c.MarkSeen(r.Ids ?? []); return true; }));
 
         g.MapGet("/squad", (World w, long? clubId) => Run(w, c => c.SquadList(clubId)));
-        // what your squad has been doing on the ball, which is kept for your club alone
-        // (docs/match-detail.md)
-        g.MapGet("/squad/detail", (World w) => Run(w, c => c.SquadDetail()));
         g.MapGet("/players/{id:long}", (World w, long id) => Run(w, c => c.Player(id)));
         g.MapPost("/players/{id:long}/release", (World w, long id) => Run(w, c => { c.Release(id); return true; }));
         g.MapPost("/players/{id:long}/renew", (World w, long id, RenewRequest r) => Run(w, c => c.Renew(id, r.Wage, r.Years)));
@@ -230,6 +227,8 @@ static class CareerEndpoints
         g.MapGet("/academy", (World w) => Run(w, c => c.Academy()));
         g.MapPost("/academy/{id:long}/promote", (World w, long id) => Run(w, c => c.Promote(id)));
         g.MapPost("/academy/{id:long}/release", (World w, long id) => Run(w, c => c.ReleaseYouth(id)));
+        // what goes into it a season, and what the head of youth looks for (docs/youth.md, part 7)
+        g.MapPost("/academy/plan", (World w, AcademyPlanRequest r) => Run(w, c => c.SetAcademyPlan(r.Spend, r.Focus)));
 
         g.MapGet("/staff", (World w) => Run(w, c => c.Staff()));
         g.MapPost("/staff/{id:long}/hire", (World w, long id) => Run(w, c => c.Hire(id)));
@@ -288,6 +287,9 @@ public sealed record SayRequest(string Line);
 public sealed record LoanCounterRequest(int WageShare);
 public sealed record BorrowRequest(long PlayerId, int WageShare, long? OptionFee);
 public sealed record TrainingRequest(string Emphasis, string Intensity);
+
+/// <summary>What goes into your academy a season, and what your head of youth looks for (docs/youth.md).</summary>
+public sealed record AcademyPlanRequest(long Spend, string? Focus);
 public sealed record FocusRequest(long PlayerId, string Focus);
 public sealed record SendOutRequest(long PlayerId, int WageShare);
 public sealed record RenewRequest(long Wage, int Years);

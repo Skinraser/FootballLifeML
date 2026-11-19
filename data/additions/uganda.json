@@ -34,7 +34,7 @@
      "db_id": 8686
     },
     {
-     "club": "KCCA",
+     "club": "KCCA FC",
      "db_id": 8728
     },
     {
@@ -50,7 +50,7 @@
      "db_id": 7924
     },
     {
-     "club": "Mbarara City FC",
+     "club": "Mbarara City",
      "db_id": 8192
     },
     {
@@ -62,19 +62,19 @@
      "db_id": 8587
     },
     {
-     "club": "Sports Club Villa",
+     "club": "SC Villa",
      "db_id": 7992
     },
     {
-     "club": "UPDF",
+     "club": "UPDF FC",
      "db_id": 8191
     },
     {
-     "club": "URA",
+     "club": "URA FC",
      "db_id": 7828
     },
     {
-     "club": "Vipers Sports Club",
+     "club": "Vipers SC",
      "db_id": 8007
     },
     {
@@ -86,7 +86,7 @@
      "db_id": null
     },
     {
-     "club": "Kigezi Homeboyz FC",
+     "club": "Kigezi Homeboyz",
      "db_id": null
     },
     {
@@ -96,7 +96,7 @@
    ],
    "leaving": [
     {
-     "club": "Buhimba United Saints FC",
+     "club": "Buhimba United Saints",
      "db_id": 8517,
      "to_league": null,
      "why": "relegated in 2025/26 to the FUFA Big League (not in the database)"
@@ -650,7 +650,7 @@
      ]
     },
     {
-     "name": "Kigezi Homeboyz FC",
+     "name": "Kigezi Homeboyz",
      "short_name": "Kigezi Homeboyz",
      "sources": [
       "https://globalsportsarchive.com/en/soccer/team/kigezi-homeboyz-fc/76776/squad"

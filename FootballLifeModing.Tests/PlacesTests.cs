@@ -69,9 +69,9 @@ public class PlacesTests
     public void Those_names_are_read_for_the_town_they_do_carry()
     {
         Assert.Equal("Mogoşoaia", Places.In("Romania", "ACS Progresul Mogoşoaia"));
-        // Lyngby Boldklub is the one here that was also looked up, and the lookup is finer than
-        // the reading: the town's own name is Kongens Lyngby
-        Assert.Equal("Kongens Lyngby", Places.In("Denmark", "Lyngby Boldklub"));
+        // Lyngby (the club once named Lyngby Boldklub) was also looked up, and the lookup is finer
+        // than the reading: the town's own name is Kongens Lyngby
+        Assert.Equal("Kongens Lyngby", Places.In("Denmark", "Lyngby"));
         Assert.Equal("Gela", Places.In("Italy", "Città di Gela"));
         Assert.Equal("Limache", Places.In("Chile", "Club de Deportes Limache"));
         // and where the name carries none, none is invented
@@ -145,16 +145,16 @@ public class PlacesTests
         // them at all.
         Assert.True(Places.LookedUpCount > 1000,
             $"the looked-up towns should run to thousands, not {Places.LookedUpCount}");
-        Assert.Equal("Cairo", Places.In("Egypt", "Zamalek Sporting Club"));
+        Assert.Equal("Cairo", Places.In("Egypt", "Zamalek"));
     }
 
     [Fact]
     public void A_looked_up_town_beats_a_reading_of_the_name()
     {
-        // Tigre is a town in the list, so reading the name of Club Atlético Tigre gives "Tigre" —
-        // the partido. The club actually plays in Victoria, inside it, and somebody looked that
-        // up. The lookup is a source; the reading is only ever a rule, so the source wins.
-        Assert.Equal("Victoria", Places.In("Argentina", "Club Atlético Tigre"));
+        // Tigre is a town in the list, so reading the club's name, Tigre, gives "Tigre" — the
+        // partido. The club actually plays in Victoria, inside it, and somebody looked that up.
+        // The lookup is a source; the reading is only ever a rule, so the source wins.
+        Assert.Equal("Victoria", Places.In("Argentina", "Tigre"));
         Assert.Equal("Tigre", Places.In("Argentina", "Some Other Club de Tigre"));
     }
 
@@ -169,8 +169,8 @@ public class PlacesTests
                      ("England", "Liverpool", "Everton"),
                      ("Scotland", "Celtic", "Rangers"),
                      ("Italy", "Juventus", "Torino"),
-                     ("Italy", "S.S. Lazio", "AS Roma"),
-                     ("Egypt", "Al-Ahly Sporting Club", "Zamalek Sporting Club"),
+                     ("Italy", "Lazio", "Roma"),
+                     ("Egypt", "Al-Ahly", "Zamalek"),
                  })
         {
             var one = Places.In(nation, a);

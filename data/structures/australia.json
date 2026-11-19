@@ -454,19 +454,19 @@
       "id": "qld",
       "name": "Queensland",
       "clubs": [
-        "Brisbane City FC",
-        "Brisbane Olympic FC",
+        "Brisbane City",
+        "Brisbane Olympic",
         "Brisbane Roar",
         "Brisbane Roar Youth",
         "Eastern Suburbs FC",
-        "Gold Coast Knights SC",
+        "Gold Coast Knights",
         "Gold Coast United",
         "Magic United",
         "Moreton City Excelsior",
         "Peninsula Power",
-        "Queensland Lions FC",
+        "Queensland Lions",
         "Rochedale Rovers",
-        "Wynnum Wolves FC"
+        "Wynnum Wolves"
       ],
       "verify": [
         "a club plays in its own state federation's league and cannot be dealt into another state",
@@ -482,18 +482,18 @@
         "Avondale FC",
         "Bentleigh Greens",
         "Caroline Springs George Cross",
-        "Dandenong City FC",
-        "Dandenong Thunder FC",
-        "Green Gully SC",
+        "Dandenong City",
+        "Dandenong Thunder",
+        "Green Gully",
         "Heidelberg United",
-        "Hume City FC",
-        "Melbourne City FC",
+        "Hume City",
+        "Melbourne City",
         "Melbourne City Youth",
         "Melbourne Victory",
         "Oakleigh Cannons",
         "Preston Lions",
-        "South Melbourne FC",
-        "St. Albans Dinamo FC"
+        "South Melbourne",
+        "St Albans Saints"
       ],
       "verify": []
     },
@@ -501,50 +501,50 @@
       "id": "nsw",
       "name": "New South Wales",
       "clubs": [
-        "APIA Leichhardt FC",
-        "Bankstown City Lions FC",
-        "Blacktown City FC",
-        "Blacktown Spartans FC",
+        "APIA Leichhardt",
+        "Bankstown City",
+        "Blacktown City",
+        "Blacktown Spartans",
         "Bulls FC Academy",
-        "Canterbury Bankstown FC",
+        "Canterbury Bankstown",
         "Central Coast Mariners",
         "Central Coast Mariners Academy",
         "Cessnock City Hornets",
         "Dudley Redhead United",
-        "Dulwich Hill FC",
+        "Dulwich Hill",
         "Hakoah Sydney City East",
-        "Hills United Brumbies FC",
+        "Hills United",
         "Hurstville ZFC",
-        "Inter Lions FC",
-        "Lake Macquarie City FC",
-        "Macarthur Football Club",
+        "Inter Lions",
+        "Lake Macquarie City",
+        "Macarthur FC",
         "Macarthur Rams",
-        "Manly United FC",
-        "Marconi Stallions FC",
+        "Manly United",
+        "Marconi Stallions",
         "Mt Druitt Rangers",
-        "NWS Spirit FC",
-        "New Lambton FC",
+        "NWS Spirit",
+        "New Lambton",
         "Newcastle Croatia",
-        "Newcastle Jets FC",
+        "Newcastle Jets",
         "Newcastle Jets Youth",
         "Northern Tigers",
         "Prospect United",
-        "Rockdale Ilinden FC",
-        "Rydalmere Lions FC",
-        "SD Raiders FC",
+        "Rockdale Ilinden",
+        "Rydalmere Lions",
+        "SD Raiders",
         "Singleton Strikers",
-        "South Cardiff FC",
-        "St. George City FA",
-        "St. George FC",
-        "Sutherland Sharks FC",
+        "South Cardiff",
+        "St George City",
+        "St George FC",
+        "Sutherland Sharks",
         "Sydney FC Youth",
-        "Sydney Football Club",
+        "Sydney FC",
         "Sydney Olympic FC",
-        "Sydney United 58 FC",
-        "Toronto-Awaba FC",
+        "Sydney United 58",
+        "Toronto-Awaba",
         "UNSW FC",
-        "Wallsend FC",
-        "West Wallsend FC",
+        "Wallsend",
+        "West Wallsend",
         "Western Sydney Wanderers",
         "Western Sydney Wanderers Youth",
         "Wollongong Wolves"
@@ -553,5 +553,75 @@
         "Northern New South Wales is its own federation, but both of its leagues sit in New South Wales: its clubs are of the state, so a club promoted or relegated at level two stays in New South Wales"
       ]
     }
-  ]
+  ],
+  "continental": {
+    "afc": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

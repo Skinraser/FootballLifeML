@@ -1,0 +1,546 @@
+{
+ "id": "uel",
+ "name": "UEFA Europa League",
+ "short": "UEL",
+ "kind": "club",
+ "edition": "2026/27",
+ "entry": {
+  "ranking": "uefa-association",
+  "rows": [
+   {
+    "ranks": [
+     1,
+     5
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-lp",
+      "count": 1
+     },
+     {
+      "slot": "N5",
+      "stage": "uel-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     6,
+     6
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-lp",
+      "count": 1
+     },
+     {
+      "slot": "N4",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     7,
+     7
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-lp",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     8,
+     12
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-po",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "uel-q2",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     13,
+     15
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-q3-mp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     16,
+     33
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "uel-q1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "of": "uecl",
+    "place": "winner",
+    "stage": "uel-lp",
+    "by_region": false,
+    "adds": true,
+    "note": "If it also qualified for the UEL through its league, its place goes to the best club coefficient in the main path; if it qualified for the UCL, it chooses"
+   }
+  ],
+  "extra": [],
+  "members": [
+   {
+    "code": "LIE",
+    "only": [
+     "CW"
+    ],
+    "note": ""
+   }
+  ],
+  "notes": [
+   "A cup winner already in the UCL passes its place to the best league club not yet qualified, and every club below moves up one stage"
+  ]
+ },
+ "stages": [
+  {
+   "id": "uel-q1",
+   "name": "First qualifying round",
+   "kind": "knockout",
+   "clubs": 18,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-q2",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-q2-mp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-09",
+    "2026-07-16"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-q2",
+   "name": "Second qualifying round",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-q3-mp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-q3-mp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-23",
+    "2026-07-30"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-q3-cp",
+   "name": "Third qualifying round",
+   "kind": "knockout",
+   "path": "champions",
+   "clubs": 12,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-po",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-po-cp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-06",
+    "2026-08-13"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-q3-mp",
+   "name": "Third qualifying round",
+   "kind": "knockout",
+   "path": "main",
+   "clubs": 14,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-po",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-po-mp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-06",
+    "2026-08-13"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-po",
+   "name": "Play-off round",
+   "kind": "knockout",
+   "clubs": 24,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-lp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-lp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-20",
+    "2026-08-27"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-lp",
+   "name": "League phase",
+   "kind": "league_phase",
+   "clubs": 36,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "matches": 8,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "goals_for",
+    "away_goals_for",
+    "wins",
+    "away_wins",
+    "opponents_points",
+    "opponents_goal_difference",
+    "opponents_goals_for",
+    "fair_play",
+    "club_ranking"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart",
+    "max_two_per_association",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      8
+     ],
+     "to": "uel-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      9,
+      24
+     ],
+     "to": "uel-kpo",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-17",
+    "2026-10-15",
+    "2026-10-22",
+    "2026-11-05",
+    "2026-11-26",
+    "2026-12-10",
+    "2027-01-21",
+    "2027-01-28"
+   ],
+   "notes": [
+    "Pot 1 is the top 9 by club coefficient (no place for the holder)"
+   ],
+   "verify": [
+    "that the UEL uses the UCL's league phase tiebreakers",
+    "the matchday dates from Wikipedia"
+   ]
+  },
+  {
+   "id": "uel-kpo",
+   "name": "Knockout phase play-offs",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-02-18",
+    "2027-02-25"
+   ],
+   "notes": [
+    "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
+   ],
+   "verify": []
+  },
+  {
+   "id": "uel-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-03-11",
+    "2027-03-18"
+   ],
+   "notes": [
+    "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
+   ],
+   "verify": []
+  },
+  {
+   "id": "uel-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-04-08",
+    "2027-04-15"
+   ],
+   "notes": [
+    "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "uel-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "uel-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-04-29",
+    "2027-05-06"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "uel-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-05-26"
+   ],
+   "venue": "Frankfurt",
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

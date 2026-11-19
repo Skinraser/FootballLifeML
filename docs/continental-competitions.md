@@ -27,15 +27,17 @@ it has been built, and **not under the names used below** — the plan's `Contin
 | Access lists and what a rank is worth | `CareerGame.Qualification.cs` — `AssociationPlaces`, `LiveOrder` — and `CareerGame.TablePlaces.cs` for the marks on a table |
 | Competitions, stages, draws, ties | `CareerGame.Continental.cs`, over `career_cont_entry`, `career_cont_match`, `career_cont_drawn` and `career_cont_won` |
 | Domestic cups (build order step 1) | **Built**: `CareerGame.Cups.cs` and `CareerGame.NationalCups.cs`, over `career_cup_entry`, `career_cup_tie` and `career_cup_won` |
-| OFC | `data/structures/confederations/ofc.json` exists, against "not requested yet" below |
+| OFC | `data/structures/confederations/ofc/` exists, against "not requested yet" below |
 
 The rules themselves are still data in `data/structures/confederations/`, as planned, and
 [league-structures.md](league-structures.md) covers which table settles which place.
 
 ## Where the rules live (built 2026-10-26)
 
-Each confederation and FIFA has one file in `data/structures/confederations/`, next to the country
-files, and its own entry at the top of the **Structures** list. The model is in
+Each confederation and FIFA has a folder in `data/structures/confederations/`, next to the country
+files: `body.json` for the body itself (its rankings, regions and the order of its competitions)
+and one file per competition, named by its id (`uefa/ucl.json`). See
+[continental-places.md](continental-places.md) §6. Each has its own entry at the top of the **Structures** list. The model is in
 `FootballLifeModing.Domain/Structures/BodyStructure.cs`.
 
 **Editing in the app** works like a country:
@@ -150,6 +152,9 @@ The five formulas are one `IRankingSystem` each (see the references for the exac
   2026/27 association and club rankings, and the CONMEBOL top 30.
 
 ### 2. Qualification: slot sources
+
+**Built 2026-11-18**, in a different shape from the sketch below: see
+[continental-places.md](continental-places.md).
 
 A place in an access list says *what* a country gets ("rank 6: N3 → UCL Q3 league path"). How a
 country fills "N3" or "cup winner" is the country's own business, and very different around the

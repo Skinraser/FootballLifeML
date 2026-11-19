@@ -18,7 +18,7 @@
       ],
       "line_up": [
         {
-          "club": "ACS Deportiva Alianza FC",
+          "club": "Alianza FC",
           "db_id": 10647
         },
         {
@@ -26,19 +26,19 @@
           "db_id": 10773
         },
         {
-          "club": "CD Plaza Amador",
+          "club": "Plaza Amador",
           "db_id": 10649
         },
         {
-          "club": "CD Árabe Unido",
+          "club": "Árabe Unido",
           "db_id": 10650
         },
         {
-          "club": "Club Deportivo Universitario",
+          "club": "CD Universitario",
           "db_id": 10800
         },
         {
-          "club": "Herrera Fútbol Club",
+          "club": "Herrera FC",
           "db_id": 10792
         },
         {
@@ -58,7 +58,7 @@
           "db_id": 10436
         },
         {
-          "club": "Union Cocle Futbol Club",
+          "club": "Unión Coclé",
           "db_id": 10805,
           "from": "Liga Prom (2025 champion, not in the database)"
         },

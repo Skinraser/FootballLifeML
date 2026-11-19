@@ -115,13 +115,23 @@ public sealed partial class CareerGame
     long? BringThrough(long club, long? nation, int position, int around, DateOnly on,
                        NamePool names, TemplatePool templates, Random rng, SqliteTransaction tx)
     {
-        var template = templates.For(position, nation, rng);
-        if (template == null) return null;
-
         // young and not yet what he will be: a few points under his club, and the youngest the
         // furthest under it
         var age = 16 + rng.Next(4);
         var level = Math.Clamp(around - (20 - age) - rng.Next(0, 5), 40, 99);
+        return MakeBoy(club, nation, position, age, level, on, names, templates, rng, tx, academy: false);
+    }
+
+    /// <summary>
+    /// A made-up boy of this age and about this level, copied from a real player of his position so
+    /// his abilities hang together. In the academy (CareerGame.Intake) or straight into the squad
+    /// (a club too thin to field a side, <see cref="FillThinSquads"/>).
+    /// </summary>
+    long? MakeBoy(long club, long? nation, int position, int age, int level, DateOnly on,
+                  NamePool names, TemplatePool templates, Random rng, SqliteTransaction tx, bool academy)
+    {
+        var template = templates.For(position, nation, rng);
+        if (template == null) return null;
         var move = level - (int)PlayerLevel.Of(c => Convert.ToInt64(template[c] ?? 0L, CultureInfo.InvariantCulture));
 
         var values = new Dictionary<string, object?>
@@ -137,6 +147,8 @@ public sealed partial class CareerGame
             ["registered_position"] = (long)position,
         };
         foreach (var column in CopiedColumns) values[column] = template[column];
+        // the template's own flag is not his: whether he is in the academy is decided here
+        values["youth"] = academy;
         foreach (var column in AbilityColumnNames)
             values[column] = (long)Math.Clamp(Convert.ToInt64(template[column] ?? 40L, CultureInfo.InvariantCulture) + move + rng.Next(-2, 3), 40, 99);
         return db.Insert(Schemas.Player, values, tx);

@@ -182,6 +182,35 @@ public class ZonedTournamentTests
         Assert.Equal(["Apertura", "Apertura · Zona A", "Apertura · Zona B", "Clausura", "Clausura · Zona A", "Clausura · Zona B"], phases);
     }
 
+    /// <summary>
+    /// What the World tab shows for a tournament played in zones: the zones' tables, one under the
+    /// other and each numbered from its own first, with the places into the knockout marked on each.
+    /// It used to show one table of every club, which is not how the tournament is decided.
+    /// </summary>
+    [Fact]
+    public void A_zoned_tournament_is_shown_as_its_zones_tables()
+    {
+        var (tmp, db, structures, clubs, _) = World(Season, 10, Zoned(Season,
+            apertura: new ChampionPlayoff { Name = "Apertura knockout", Places = [1, 2], Format = "", Final = $"{Season + 1}-01-09" }));
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayOut(game, clubs[0]);
+
+        var shown = game.WorldZoneTables("test-1", "Apertura")!;
+        Assert.Equal(["Zona A", "Zona B"], shown.Select(r => r.Group).Distinct());
+        Assert.All(shown.GroupBy(r => r.Group), g => Assert.Equal([1, 2, 3, 4, 5], g.Select(r => r.Position)));
+        Assert.Equal(game.WorldTable("test-1", TournamentZones.Phase("Apertura", "Zona A")).Select(r => r.ClubId),
+            shown.Where(r => r.Group == "Zona A").Select(r => r.ClubId));
+
+        var marks = game.TableMarks("test-1", "Apertura", null);
+        Assert.Equal([("Zona A", 1), ("Zona A", 2), ("Zona B", 1), ("Zona B", 2)], marks.Select(m => (m.Group!, m.Position)));
+        // a zone, the season and a tournament without zones are shown as they always were
+        Assert.Null(game.WorldZoneTables("test-1", TournamentZones.Phase("Apertura", "Zona A")));
+        Assert.Null(game.WorldZoneTables("test-2", "Apertura"));
+    }
+
     [Fact]
     public void The_knockout_takes_the_best_of_each_zone_first_of_one_against_last_of_the_other()
     {

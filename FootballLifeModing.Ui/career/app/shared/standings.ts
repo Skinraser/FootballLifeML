@@ -13,7 +13,7 @@ const MOVE_COLOUR: Record<string, string> = {
 /** One thing a place leads to, as a row and the key under the table show it. */
 interface Zone { key: string; kind: string; colour: string; chip: string; icon: string; label: string; tip: string }
 
-interface Line { row: StandingRow; zones: Zone[]; main: Zone | null; edge: boolean; groupHead: string | null }
+interface Line { row: StandingRow; nth: number; zones: Zone[]; main: Zone | null; edge: boolean; groupHead: string | null }
 
 /**
  * A league table that says what each place is worth. Each zone (the Champions League places,
@@ -46,7 +46,7 @@ interface Line { row: StandingRow; zones: Zone[]; main: Zone | null; edge: boole
             }
             <tr [class.yours]="l.row.yours" [class.edge]="l.edge" [class.zoned]="l.main"
                 [style.--zone]="l.main?.colour ?? null" (click)="open.emit(l.row.clubId)">
-              <td class="pos"><span class="num">{{ l.row.position }}</span></td>
+              <td class="pos"><span class="num">{{ l.nth }}</span></td>
               <td class="club"><span class="club-in">
                 <fl-crest kind="clubs" [id]="l.row.clubId" [name]="l.row.club" />
                 <span class="name" [title]="l.row.club">{{ l.row.club }}</span>
@@ -217,7 +217,7 @@ export class Standings {
       // a line where a zone begins or ends, so the table reads in its bands
       const edge = i > 0 && (main?.key ?? null) !== last && !groupHead;
       last = main?.key ?? null;
-      return { row, zones, main, edge, groupHead };
+      return { row, nth: row.group ? nth : row.position, zones, main, edge, groupHead };
     });
   });
 

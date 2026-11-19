@@ -51,11 +51,23 @@ public class PotentialTests
     }
 
     [Fact]
-    public void Nobody_old_has_anything_left()
+    public void A_man_can_still_come_on_late_but_not_after_thirty_two()
     {
+        // at 29 a few men still have a little to come, never much
+        var late = Roll(74, 29, academy: 60, n: 20_000);
+        Assert.Contains(late, p => p > 74);
+        Assert.All(late, p => Assert.InRange(p, 74, 79));
+        Assert.True(late.Average() - 74 < 1.5, $"a 29-year-old has {late.Average() - 74:0.0} points to come on average");
+        // and at 33 nobody does
         var rng = new Random(1);
-        Assert.Equal(74, Growth.Potential(74, 29, 100, rng));
         Assert.Equal(74, Growth.Potential(74, 33, 100, rng));
+        Assert.All(Roll(74, 33, academy: 100, n: 2_000), p => Assert.Equal(74, p));
+        // a 31-year-old with room who plays still climbs a little, less than a younger man; at 33 nobody does
+        var climbing = Enumerable.Range(0, 400).Select(i => Growth.Step(76, 79, 31, 1.0, new Random(i))).Average();
+        var younger = Enumerable.Range(0, 400).Select(i => Growth.Step(76, 79, 25, 1.0, new Random(i))).Average();
+        Assert.InRange(climbing, 0.1, younger - 0.05);
+        Assert.Equal(0, Growth.Step(76, 76, 31, 1.0, new Random(1)));
+        Assert.Equal(0, Growth.Step(76, 79, 33, 1.0, new Random(1)));
     }
 
     [Fact]

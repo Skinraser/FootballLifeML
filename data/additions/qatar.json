@@ -24,52 +24,52 @@
       ],
       "line_up": [
         {
-          "club": "Al-Ahli Sports Club",
+          "club": "Al-Ahli Doha",
           "db_id": 9329
         },
         {
-          "club": "Al-Arabi Sports Club",
+          "club": "Al-Arabi",
           "db_id": 9189
         },
         {
-          "club": "Al-Duhail Sports Club",
+          "club": "Al-Duhail",
           "db_id": 9916
         },
         {
-          "club": "Al-Gharafa Sports Club",
+          "club": "Al-Gharafa",
           "db_id": 9136
         },
         {
-          "club": "Al-Rayyan Sports Club",
+          "club": "Al-Rayyan",
           "db_id": 9134
         },
         {
-          "club": "Al-Sadd Sports Club",
+          "club": "Al-Sadd",
           "db_id": 9143
         },
         {
-          "club": "Al-Sailiya Sports Club",
+          "club": "Al-Sailiya",
           "db_id": 9162
         },
         {
-          "club": "Al-Shahaniya Sports Club",
+          "club": "Al-Shahaniya",
           "db_id": 9212
         },
         {
-          "club": "Al-Shamal Sports Club",
+          "club": "Al-Shamal",
           "db_id": 9331
         },
         {
-          "club": "Al-Wakrah Sport Club",
+          "club": "Al-Wakrah",
           "db_id": 9330
         },
         {
-          "club": "Lusail Sport Club",
+          "club": "Lusail",
           "db_id": 9935,
           "from": "Qatari Second Division (champions 2025-26)"
         },
         {
-          "club": "Qatar Sports Club",
+          "club": "Qatar SC",
           "db_id": 10063
         }
       ],
@@ -89,7 +89,7 @@
       ],
       "line_up": [
         {
-          "club": "Al-Bidda Sports Club",
+          "club": "Al-Bidda",
           "db_id": 9933
         },
         {
@@ -101,15 +101,15 @@
           "db_id": 9187
         },
         {
-          "club": "Al-Khor Sports Club",
+          "club": "Al-Khor",
           "db_id": 10091
         },
         {
-          "club": "Al-Markhiya Sports Club",
+          "club": "Al-Markhiya",
           "db_id": 9210
         },
         {
-          "club": "Al-Mesaimeer Sports Club",
+          "club": "Al-Mesaimeer",
           "db_id": 9211
         },
         {
@@ -121,15 +121,15 @@
           "db_id": 10285
         },
         {
-          "club": "Al-Waab Sports Club",
+          "club": "Al-Waab",
           "db_id": 9934
         },
         {
-          "club": "Muaither Sports Club",
+          "club": "Muaither",
           "db_id": 9213
         },
         {
-          "club": "Umm Salal Sport Club",
+          "club": "Umm Salal",
           "db_id": 9209
         }
       ],

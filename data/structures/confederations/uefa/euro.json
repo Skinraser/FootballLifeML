@@ -1,0 +1,187 @@
+{
+ "id": "euro",
+ "name": "UEFA European Championship",
+ "short": "Euro",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Hosts: England, Scotland, Wales and Ireland",
+   "The field comes through qualifying and the play-offs"
+  ]
+ },
+ "stages": [
+  {
+   "id": "euro-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 24,
+   "groups": 6,
+   "meetings": 1,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2028-06-09",
+    "2028-06-13",
+    "2028-06-17"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "euro-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      3
+     ],
+     "best": 4,
+     "to": "euro-r16",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "euro-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "advance": 8,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-22"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "euro-qf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "euro-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-28"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "euro-sf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "euro-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-07-04"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "euro-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "euro-f",
+   "name": "Final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-07-09"
+   ],
+   "out": [],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "9 June to 9 July 2028 is UEFA's projected window; the match days in between are spread over it"
+ ]
+}

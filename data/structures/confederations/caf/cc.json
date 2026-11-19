@@ -1,0 +1,268 @@
+{
+ "id": "cc",
+ "name": "CAF Confederation Cup",
+ "short": "CC",
+ "kind": "club",
+ "edition": "2026/27",
+ "entry": {
+  "ranking": "caf-association",
+  "rows": [
+   {
+    "ranks": [
+     1,
+     12
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "cc-r1",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     13,
+     54
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CW",
+      "stage": "cc-r1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "of": "cc",
+    "place": "winner",
+    "stage": "cc-r1",
+    "by_region": false,
+    "adds": false,
+    "note": ""
+   }
+  ],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "A cup winner already in the CL passes its place to the next best league club (in practice; the rules say the cup runner-up)"
+  ]
+ },
+ "stages": [
+  {
+   "id": "cc-r1",
+   "name": "First preliminary round",
+   "kind": "knockout",
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "regional",
+   "draw_rules": [
+    "same_association_apart"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cc-r2",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-04",
+    "2026-09-11"
+   ],
+   "notes": [
+    "The best-ranked clubs (club ranking) skip to the second round: 64 minus the entrants",
+    "Drawn by geography; an unranked club meeting a ranked one is at home first"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cc-r2",
+   "name": "Second preliminary round",
+   "kind": "knockout",
+   "clubs": 32,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "regional",
+   "draw_rules": [
+    "same_association_apart"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cc-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-10-16",
+    "2026-10-23"
+   ],
+   "notes": [
+    "Drawn together with the first round, as a bracket; clubs with a bye host the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cc-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 4,
+   "meetings": 2,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "h2h_away_goals",
+    "h2h_reapply",
+    "goal_difference",
+    "goals_for",
+    "away_goals_for",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "max_two_per_association"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "cc-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-11-27",
+    "2026-12-04",
+    "2026-12-18",
+    "2027-01-08",
+    "2027-01-15",
+    "2027-01-22"
+   ],
+   "notes": [
+    "Pots by club ranking; with only two clubs tied, head-to-head away goals come before re-applying"
+   ],
+   "verify": [
+    "how CAF limits clubs of one association in a group now (at most 2 in the 2019 rules)"
+   ]
+  },
+  {
+   "id": "cc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_group_apart"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cc-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-02-26",
+    "2027-03-05"
+   ],
+   "notes": [
+    "Group winners against runners-up, who are at home first; clubs of one association can meet"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "open",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "cc-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-04-09",
+    "2027-04-16"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "cc-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [],
+   "notes": [],
+   "verify": [
+    "the dates (9–31 May 2027)"
+   ]
+  }
+ ],
+ "verify": []
+}

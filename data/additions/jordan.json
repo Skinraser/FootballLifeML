@@ -19,57 +19,57 @@
       ],
       "line_up": [
         {
-          "club": "Al-Baqa'a Club",
+          "club": "Al-Baqa'a",
           "db_id": 9290
         },
         {
-          "club": "Al-Faisaly Sports Club",
+          "club": "Al-Faisaly",
           "db_id": 9291
         },
         {
-          "club": "Al-Hussein Sport Club",
+          "club": "Al-Hussein",
           "db_id": 9159
         },
         {
-          "club": "Al-Jazeera Club of Amman",
+          "club": "Al-Jazeera",
           "db_id": 9292
         },
         {
-          "club": "Al-Ramtha Sports Club",
+          "club": "Al-Ramtha",
           "db_id": 9293
         },
         {
-          "club": "Al-Salt Sports Club",
+          "club": "Al-Salt",
           "db_id": 10107
         },
         {
-          "club": "Al-Wehdat Sports Club",
+          "club": "Al-Wehdat",
           "db_id": 9149
         },
         {
-          "club": "Shabab Al-Ordon Club",
+          "club": "Shabab Al-Ordon",
           "db_id": 9883
         },
         {
-          "club": "Doqara SC",
+          "club": "Doqara",
           "db_id": null,
           "from": "Jordanian First Division (promoted)"
         },
         {
-          "club": "Al-Arabi SC (Irbid)",
+          "club": "Al-Arabi Irbid",
           "db_id": null,
           "from": "Jordanian First Division (promoted)"
         }
       ],
       "leaving": [
         {
-          "club": "Al-Ahli Sport Club",
+          "club": "Al-Ahli Amman",
           "db_id": 9289,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
         },
         {
-          "club": "Sama Al-Sarhan SC",
+          "club": "Sama Al-Sarhan",
           "db_id": 9884,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
@@ -77,7 +77,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Doqara SC",
+          "name": "Doqara",
           "short_name": "Doqara",
           "sources": [
             "https://en.wikipedia.org/wiki/Doqara_SC"
@@ -413,7 +413,7 @@
           ]
         },
         {
-          "name": "Al-Arabi SC (Irbid)",
+          "name": "Al-Arabi Irbid",
           "short_name": "Al-Arabi",
           "sources": [
             "https://en.wikipedia.org/wiki/Al-Arabi_SC_(Irbid)"

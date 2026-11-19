@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTabsModule } from '@angular/material/tabs';
-import { CountryData, CountryStructure, GroupEntry, LeagueStructure, PhaseJoin, SeasonPhases, SeasonStage, StageGroup, StructureCatalog, LeagueGroupPreview, PlayoffStagePreview } from '../../core/models';
+import { CountryData, CountryStructure, GroupEntry, LeagueStructure, PhaseJoin, Playoff, SeasonPhases, SeasonStage, StageGroup, StructureCatalog, LeagueGroupPreview, PlayoffStagePreview } from '../../core/models';
 import { FateTable, fatesOf, placeRun } from './fates';
 import { levelsOf, niceDate, playoffSpan, stageSpans } from './season-rows';
 import { Timeline, TimelineRow, TimelineSpan } from './timeline';
@@ -250,6 +250,57 @@ export class LeagueEditor {
   protected edit(write: (l: LeagueStructure) => void) {
     write(this.league());
     this.changed.emit();
+  }
+
+  // ---- continental play-offs (docs/continental-places.md) ----
+
+  /** The league's play-offs for a continental place. */
+  protected readonly continentalPlayoffs = computed(() => (this.version(), this.league().playoffs.filter(p => p.for === 'continental')));
+
+  /** The groups of this league's season, as tables a play-off can take its places from. */
+  protected readonly groupNames = computed(() => {
+    this.version();
+    const ph = this.league().phases;
+    return [...(ph?.groups ?? []).map(g => g.name), ...(ph?.stages ?? []).flatMap(st => st.groups.map(g => g.name))].filter(n => !!n);
+  });
+
+  protected addContinentalPlayoff() {
+    this.edit(l => l.playoffs.push({
+      for: 'continental', id: `${l.id}-continental${l.playoffs.filter(p => p.for === 'continental').length + 1}`,
+      best: 2, takes: 'last', to: '', places: [], format: 'knockout', seeding: 'seeded', final: null, join: [],
+    }));
+  }
+
+  protected setPo<K extends keyof Playoff>(po: Playoff, key: K, value: Playoff[K]) {
+    this.edit(() => {
+      if (value === null || value === undefined) delete po[key];
+      else po[key] = value;
+    });
+  }
+
+  /** Who plays it: the best clubs not yet in, or fixed places. */
+  protected setPoField(po: Playoff, how: 'best' | 'places') {
+    this.edit(() => {
+      if (how === 'best') { po.best = Math.max(2, po.best ?? 2); po.places = []; }
+      else { delete po.best; po.places = po.places?.length ? po.places : [5, 6]; }
+    });
+  }
+
+  protected setPoPlaces(po: Playoff, at: 0 | 1, v: string | number) {
+    this.edit(() => {
+      const n = Math.max(1, +v || 1);
+      const places = [po.places[0] ?? n, po.places[1] ?? po.places[0] ?? n];
+      places[at] = n;
+      po.places = places;
+    });
+  }
+
+  protected removePo(po: Playoff) {
+    this.edit(l => (l.playoffs = l.playoffs.filter(p => p !== po)));
+  }
+
+  protected joinText(po: Playoff) {
+    return (po.join ?? []).map(j => `${j.group ?? j.league ?? 'the table'} ${j.places.join('–')}`).join(', ');
   }
 
   protected setName(v: string) { this.edit(l => (l.name = v)); }

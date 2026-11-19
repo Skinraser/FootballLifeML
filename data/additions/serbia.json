@@ -21,53 +21,53 @@
       ],
       "line_up": [
         {
-          "club": "FK Crvena zvezda Beograd",
+          "club": "Crvena zvezda",
           "db_id": 167
         },
         {
-          "club": "FK IMT Novi Beograd",
+          "club": "IMT",
           "db_id": 5586
         },
         {
-          "club": "FK Mačva Šabac",
+          "club": "Mačva",
           "db_id": 5348,
           "from": "Serbian First League (promoted 2025-26)"
         },
         {
-          "club": "FK Mladost Lučani",
+          "club": "Mladost Lučani",
           "db_id": 752
         },
         {
-          "club": "FK Novi Pazar",
+          "club": "Novi Pazar",
           "db_id": 5666
         },
         {
-          "club": "FK Partizan Beograd",
+          "club": "Partizan",
           "db_id": 106
         },
         {
-          "club": "FK Radnik Surdulica",
+          "club": "Radnik Surdulica",
           "db_id": 5390
         },
         {
-          "club": "FK Radnički Niš",
+          "club": "Radnički Niš",
           "db_id": 2383
         },
         {
-          "club": "FK Vojvodina Novi Sad",
+          "club": "Vojvodina",
           "db_id": 2384
         },
         {
-          "club": "FK Zemun",
+          "club": "Zemun",
           "db_id": 2380,
           "from": "Serbian First League (promoted 2025-26)"
         },
         {
-          "club": "FK Čukarički Beograd",
+          "club": "Čukarički",
           "db_id": 751
         },
         {
-          "club": "FK Železničar Pančevo",
+          "club": "Železničar Pančevo",
           "db_id": 5599
         },
         {
@@ -94,57 +94,57 @@
       ],
       "line_up": [
         {
-          "club": "FK Bor 1919",
+          "club": "Bor 1919",
           "db_id": 5346,
           "from": "Serbian League (promoted 2025-26)"
         },
         {
-          "club": "FK Borac 1926 Čačak",
+          "club": "Borac Čačak",
           "db_id": 753
         },
         {
-          "club": "FK Javor Matis Ivanjica",
+          "club": "Javor Ivanjica",
           "db_id": 5362,
           "from": "Serbian SuperLeague (relegated 2025-26)"
         },
         {
-          "club": "FK Jedinstvo Ub",
+          "club": "Jedinstvo Ub",
           "db_id": 5366
         },
         {
-          "club": "FK Loznica",
+          "club": "Loznica",
           "db_id": 5356
         },
         {
-          "club": "FK Napredak Kruševac",
+          "club": "Napredak",
           "db_id": 2381,
           "from": "Serbian SuperLeague (relegated 2025-26)"
         },
         {
-          "club": "FK Proleter 023 Zrenjanin",
+          "club": "Proleter Zrenjanin",
           "db_id": 7724,
           "from": "Serbian League (promoted 2025-26)"
         },
         {
-          "club": "FK Smederevo 1924",
+          "club": "Smederevo 1924",
           "db_id": 501
         },
         {
-          "club": "FK TSC Bačka Topola",
+          "club": "TSC",
           "db_id": 5385,
           "from": "Serbian SuperLeague (relegated 2025-26)"
         },
         {
-          "club": "FK Teleoptik Zemun",
+          "club": "Teleoptik",
           "db_id": 898,
           "from": "Serbian League (promoted 2025-26)"
         },
         {
-          "club": "FK Voždovac Beograd",
+          "club": "Voždovac",
           "db_id": 5372
         },
         {
-          "club": "GFK Dubočica Leskovac",
+          "club": "Dubočica",
           "db_id": 900
         },
         {
@@ -157,18 +157,18 @@
           "db_id": 5590
         },
         {
-          "club": "RFK Grafičar Beograd",
+          "club": "Grafičar",
           "db_id": 5370
         },
         {
-          "club": "Spartak",
+          "club": "Spartak Subotica",
           "db_id": 5587,
           "from": "Serbian SuperLeague (relegated 2025-26)"
         }
       ],
       "leaving": [
         {
-          "club": "FK Naftagas Elemir",
+          "club": "Naftagas",
           "db_id": 5602,
           "to_league": null,
           "why": "duplicate of FK Proleter 023 Zrenjanin: Naftagas Elemir won the 2025-26 Serbian League Vojvodina and plays the 2026-27 First League as Proleter 023 (Sofascore's Proleter 023 page is the old fk-naftagas-elemir team; soccer365 still calls it Naftagas). The club's place is held by Proleter 023 [7724], which has the current squad"
@@ -177,7 +177,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "FK Teleoptik Zemun",
+          "club": "Teleoptik",
           "sources": [
             "https://en.wikipedia.org/wiki/FK_Teleoptik",
             "https://www.besoccer.com/team/squad/teleoptik"

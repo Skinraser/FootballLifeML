@@ -25,15 +25,15 @@
           "db_id": 2271
         },
         {
-          "club": "BK Häcken",
+          "club": "Häcken",
           "db_id": 2272
         },
         {
-          "club": "Degerfors IF",
+          "club": "Degerfors",
           "db_id": 2273
         },
         {
-          "club": "Djurgårdens IF",
+          "club": "Djurgården",
           "db_id": 2274
         },
         {
@@ -41,19 +41,19 @@
           "db_id": 3312
         },
         {
-          "club": "Halmstads BK",
+          "club": "Halmstad",
           "db_id": 2278
         },
         {
-          "club": "Hammarby IF",
+          "club": "Hammarby",
           "db_id": 2279
         },
         {
-          "club": "IF Brommapojkarna",
+          "club": "Brommapojkarna",
           "db_id": 3313
         },
         {
-          "club": "IF Elfsborg",
+          "club": "Elfsborg",
           "db_id": 321
         },
         {
@@ -61,7 +61,7 @@
           "db_id": 2310
         },
         {
-          "club": "IK Sirius FK",
+          "club": "Sirius",
           "db_id": 3315
         },
         {
@@ -74,16 +74,16 @@
           "db_id": 179
         },
         {
-          "club": "Mjällby AIF",
+          "club": "Mjällby",
           "db_id": 2343
         },
         {
-          "club": "Västerås SK FK",
+          "club": "Västerås SK",
           "db_id": 2347,
           "from": "Swedish First Division Elite"
         },
         {
-          "club": "Örgryte IS",
+          "club": "Örgryte",
           "db_id": 2349,
           "from": "Swedish First Division Elite"
         }
@@ -103,7 +103,7 @@
       ],
       "line_up": [
         {
-          "club": "Falkenbergs FF",
+          "club": "Falkenberg",
           "db_id": 2275
         },
         {
@@ -111,11 +111,11 @@
           "db_id": 2276
         },
         {
-          "club": "Helsingborgs IF",
+          "club": "Helsingborg",
           "db_id": 2280
         },
         {
-          "club": "IFK Norrköping FK",
+          "club": "IFK Norrköping",
           "db_id": 2319,
           "from": "Swedish Premier Division"
         },
@@ -125,11 +125,11 @@
           "from": "Swedish Premier Division"
         },
         {
-          "club": "IK Brage",
+          "club": "Brage",
           "db_id": 2323
         },
         {
-          "club": "IK Oddevold",
+          "club": "Oddevold",
           "db_id": 2324
         },
         {
@@ -142,12 +142,12 @@
           "from": "Swedish First Division South"
         },
         {
-          "club": "Nordic United FC",
+          "club": "Nordic United",
           "db_id": 7348,
           "from": "Swedish First Division North"
         },
         {
-          "club": "Norrby IF",
+          "club": "Norrby",
           "db_id": 3318,
           "from": "Swedish First Division South"
         },
@@ -156,7 +156,7 @@
           "db_id": 2344
         },
         {
-          "club": "Varbergs BoIS FC",
+          "club": "Varbergs BoIS",
           "db_id": 3632
         },
         {
@@ -164,12 +164,12 @@
           "db_id": 2348
         },
         {
-          "club": "Östers IF",
+          "club": "Öster",
           "db_id": 2350,
           "from": "Swedish Premier Division"
         },
         {
-          "club": "Östersunds FK",
+          "club": "Östersund",
           "db_id": 457
         }
       ],
@@ -190,7 +190,7 @@
       ],
       "line_up": [
         {
-          "club": "Assyriska FF",
+          "club": "Assyriska",
           "db_id": 3310
         },
         {
@@ -198,7 +198,7 @@
           "db_id": 7347
         },
         {
-          "club": "Enköpings SK FK",
+          "club": "Enköpings SK",
           "db_id": 3311
         },
         {
@@ -220,7 +220,7 @@
           "db_id": 7349
         },
         {
-          "club": "Gefle IF FF",
+          "club": "Gefle IF",
           "db_id": 2277
         },
         {
@@ -228,7 +228,7 @@
           "db_id": 5561
         },
         {
-          "club": "IF Karlstad Fotboll",
+          "club": "IF Karlstad",
           "db_id": 3316
         },
         {
@@ -245,7 +245,7 @@
           "from": "Division 2 (not in the database)"
         },
         {
-          "club": "Sollentuna FK",
+          "club": "Sollentuna",
           "db_id": 5591
         },
         {
@@ -254,7 +254,7 @@
           "from": "Swedish First Division Elite"
         },
         {
-          "club": "Vasalund IF",
+          "club": "Vasalund",
           "db_id": 6557
         }
       ],
@@ -306,7 +306,7 @@
           "db_id": 6093
         },
         {
-          "club": "Jönköpings Södra IF",
+          "club": "Jönköpings Södra",
           "db_id": 5676
         },
         {
@@ -328,7 +328,7 @@
           "db_id": 3320
         },
         {
-          "club": "Trelleborgs FF",
+          "club": "Trelleborg",
           "db_id": 2345,
           "from": "Swedish First Division Elite"
         },
@@ -343,11 +343,11 @@
           "from": "Swedish First Division Elite"
         },
         {
-          "club": "Ängelholms FF",
+          "club": "Ängelholm",
           "db_id": 4400
         },
         {
-          "club": "Åtvidabergs FF",
+          "club": "Åtvidaberg",
           "db_id": 7714,
           "from": "Division 2 (not in the database)"
         }

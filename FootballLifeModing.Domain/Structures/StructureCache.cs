@@ -40,9 +40,13 @@ static class StructureCache
         return fresh;
     }
 
+    /// <summary>
+    /// Every file under the folder, sub-folders included: a confederation is a folder of files
+    /// (BodyStore), so an edit to one of its competitions has to be noticed as well.
+    /// </summary>
     static Stamp StampOf(string dir)
     {
-        var files = new DirectoryInfo(dir).GetFiles("*.json");
+        var files = new DirectoryInfo(dir).GetFiles("*.json", SearchOption.AllDirectories);
         long newest = 0, bytes = 0;
         foreach (var f in files)
         {

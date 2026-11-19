@@ -36,52 +36,36 @@ const LINES: { chip: string; of: string[] }[] = [
       @if (state.info()?.managing === false) {
         <fl-between-jobs what="Signing players" />
       } @else {
-        <div class="money-row">
-          <section class="panel budget">
-            <div class="row"><span class="label accent">Transfer budget</span><span class="muted">squad worth {{ money(purse()?.squadValue) }}</span></div>
-            <div class="n big">{{ money(purse()?.transferBudget) }}</div>
-            <div class="spend"><span class="left" [style.width.%]="100 - spent()"></span><span class="used" [style.width.%]="spent()"></span></div>
-          </section>
-
-          <section class="panel wide-card">
-            <div class="dial" role="img" [attr.aria-label]="'Wage budget ' + wagesUsed() + ' percent used'"
-                 [style.background]="'conic-gradient(#5AA9FF 0 ' + wagesUsed() + '%, rgba(255,255,255,.07) ' + wagesUsed() + '% 100%)'">
-              <span class="n">{{ wagesUsed() }}%</span>
-            </div>
-            <div>
-              <div class="label">Wage room</div>
-              <div class="n mid">{{ money(purse()?.wageBill) }} <span class="muted">/ week</span></div>
-              <div class="muted">of {{ money(purse()?.wageBudget) }}</div>
-            </div>
-          </section>
-
-          <section class="panel wide-card">
-            <div class="box purple"><span class="n">{{ shortlist().length }}</span><small>listed</small></div>
-            <div>
-              <div class="label">Shortlist</div>
-              <div class="line">{{ shortlist().length ? shortlist()[0].name : 'Nobody shortlisted yet' }}</div>
-              <div class="muted">{{ shortlist().length > 1 ? (shortlist().length - 1) + ' more being watched' : 'star a player to watch him' }}</div>
-            </div>
-          </section>
-
-          <section class="panel wide-card">
-            <div class="box gold"><span class="n">{{ offers().length }}</span><small>bids</small></div>
-            <div>
-              <div class="label">Window</div>
-              <div class="line">{{ state.info()?.window ?? 'Window closed' }}</div>
-              <div class="muted">{{ offers().length ? 'clubs are bidding for your players' : 'nobody is bidding today' }}</div>
-            </div>
-          </section>
-        </div>
-
-        <div class="filter-bar">
+        <!--
+          One strip, not a row of tiles. The tabs are where they were; beside them stand the only
+          two figures this screen alone has. The shortlist and the window had a tile each, and
+          every number on them was already on the screen: the counts are on the tabs under them,
+          the window's name is on the chip beside the heading and again in the top bar. The tiles
+          cost 178px of a 640px screen, which the list they sat over did not have to spare.
+        -->
+        <div class="deck">
           <div class="segments plain">
             @for (t of tabs; track t; let i = $index) {
               <button [class.on]="tab() === i" (click)="selectTab(i)">{{ t }}<small>{{ counts()[i] }}</small></button>
             }
           </div>
-        </div>
 
+          <span class="rule"></span>
+
+          <div class="meters">
+            <div class="meter">
+              <div class="ln"><span class="k">Budget</span><span class="n v accent">{{ money(purse()?.transferBudget) }}</span></div>
+              <div class="bar"><i class="gold" [style.width.%]="spent()"></i></div>
+              <div class="of">squad worth {{ money(purse()?.squadValue) }}</div>
+            </div>
+            <div class="meter wages">
+              <div class="ln"><span class="k">Wages</span>
+                <span class="n v info">{{ money(purse()?.wageBill) }}<small>/wk</small></span></div>
+              <div class="bar"><i class="blue" [style.width.%]="wagesUsed()"></i></div>
+              <div class="of">{{ wagesUsed() }}% of {{ money(purse()?.wageBudget) }}</div>
+            </div>
+          </div>
+        </div>
 
         <div class="split" [class.searching]="tab() === 0">
           @if (tab() === 0) {
@@ -259,31 +243,52 @@ const LINES: { chip: string; of: string[] }[] = [
     </div>
   `,
   styles: `
-    /* ---------------------------------------- the four cards across the top */
-    .money-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 18px; }
-    .money-row > .panel { padding: 16px 20px; }
-    .budget { display: flex; flex-direction: column; justify-content: space-between; }
-    .budget .row { display: flex; justify-content: space-between; align-items: baseline; }
-    .budget .n.big { font: 700 34px var(--heading); color: var(--accent); line-height: 1; }
-    .budget .spend { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; }
-    .budget .spend .left { background: rgba(255, 255, 255, .14); }
-    .budget .spend .used { background: linear-gradient(90deg, var(--accent-lip), var(--accent-2)); }
-    .wide-card { display: flex; align-items: center; gap: 16px; }
-    .wide-card .dial { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-    .wide-card .dial .n { width: 50px; height: 50px; border-radius: 50%; background: #10172a; display: grid; place-items: center; font-size: 15px; }
-    .wide-card .box { width: 62px; height: 62px; border-radius: 14px; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; flex: none; }
-    .wide-card .box.purple { background: rgba(139, 124, 255, .12); border: 1px solid rgba(139, 124, 255, .3); color: #b3a8ff; }
-    .wide-card .box.gold { background: var(--accent-soft); border: 1px solid var(--accent-line); color: var(--accent); }
-    .wide-card .box .n { font-size: 24px; line-height: 1; }
-    .wide-card .box small { font-size: 10px; }
-    .wide-card .n.mid { font-size: 22px; margin-top: 4px; }
-    .wide-card .line { font-weight: 600; font-size: 14px; margin-top: 6px; }
-    .wide-card .muted, .budget .muted { color: var(--faint); font-size: 12px; }
+    /* ------------------------------------------- the deck: tabs, and the money */
+    /* 48px where the four tiles took 178. The tabs keep the left; the budget and the wage bill
+       stand on the right, each a figure, a 3px bar and the line it is measured against. */
+    .deck {
+      display: flex; align-items: center; gap: 18px; min-width: 0;
+      height: 48px; box-sizing: border-box; padding: 0 14px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .025);
+    }
+    .deck .segments { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .deck .segments::-webkit-scrollbar { display: none; }
+    .deck .segments button { height: 30px; padding: 0 13px; font-size: 12.5px; flex: none; }
+    .deck .rule { width: 1px; height: 26px; background: var(--line-strong); flex: none; }
+
+    .meters { display: flex; align-items: center; gap: 18px; flex: none; }
+    .meter { display: flex; flex-direction: column; gap: 4px; min-width: 128px; }
+    .meter .ln { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .meter .k { font: 600 9.5px var(--body-font); letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
+    .meter .v { font: 700 16px/1 var(--heading); }
+    .meter .v.accent { color: var(--accent); }
+    .meter .v.info { color: var(--info); }
+    .meter .v small { font-size: 10.5px; font-weight: 500; color: var(--faint); margin-left: 1px; }
+    .meter .of { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+    .meter .bar { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+    .meter .bar i { display: block; height: 100%; border-radius: 2px; }
+    .meter .bar .gold { background: linear-gradient(90deg, var(--accent-lip), var(--accent-2)); }
+    .meter .bar .blue { background: var(--info); }
+
+    /* a narrower window puts the money under the tabs rather than squeezing either, and lays each
+       meter out along one line instead of stacking it, so the second row costs about 30px */
+    @media (max-width: 1240px) {
+      .deck { height: auto; flex-wrap: wrap; padding: 7px 14px; gap: 6px 18px; }
+      .deck .segments { flex: 1 0 100%; }
+      .deck .rule { display: none; }
+      .meters { flex: 1; justify-content: flex-start; gap: 22px; }
+      .meter { flex-direction: row; align-items: center; gap: 9px; min-width: 0; }
+      .meter .ln { gap: 8px; }
+      .meter .bar { width: 46px; flex: none; }
+    }
+    /* and a narrow one keeps the figure a signing actually depends on */
+    @media (max-width: 1000px) {
+      .meter.wages { display: none; }
+    }
 
     /* ------------------------------------------------- the search's filters */
     .transfers .split.searching { grid-template-columns: 280px minmax(0, 1.1fr) minmax(360px, 1fr); }
-    .filters { display: flex; flex-direction: column; gap: 12px; }
+    .filters { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
     .filters .fl { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); }
     .filters .in { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong);
       background: var(--fill); color: var(--text); font: inherit; font-size: 13px; }
@@ -326,7 +331,7 @@ const LINES: { chip: string; of: string[] }[] = [
     .for-sale .acts { display: flex; gap: 6px; }
     @media (max-width: 1100px) { .for-sale li { grid-template-columns: minmax(0, 1fr); } }
 
-    .transfers { grid-template-rows: auto auto auto auto 1fr; }
+    .transfers { grid-template-rows: auto auto minmax(0, 1fr); }
     .transfers .split { grid-template-columns: minmax(0, 1.65fr) minmax(350px, 1fr); }
     .list-panel { padding: 10px 12px 12px; }
     .spacer { flex: 1; }

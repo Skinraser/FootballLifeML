@@ -89,3 +89,7 @@ h3 {
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .narrow { max-width: 760px; }
 .kind { margin-top: 18px; }
+
+.named { flex: 1 1 18rem; }
+.named-list { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.25rem 0 0.75rem; }
+.named-list .missing { opacity: 0.6; text-decoration: line-through; }

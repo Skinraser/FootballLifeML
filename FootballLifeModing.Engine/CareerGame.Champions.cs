@@ -86,9 +86,18 @@ public sealed partial class CareerGame
         var titles = TitlePlayoffs();
         if (titles.Count == 0) return 0;
         var c = Require();
-        var season = c.SeasonYear;
+        var year = c.SeasonYear;
+        // a league of the world plays its country's seasons, not the career's: Argentina's 2027
+        // Apertura and its knockout are played from January to May, while the career is still in
+        // its 2026 — so a play-off is looked for in every season of its league that has matches
+        var laid = _conn.Rows<(long Competition, long Season)>("""
+            SELECT competition_id, season FROM career_competition_season
+            WHERE season BETWEEN @from AND @to AND competition_id IN @ids
+            """, new { from = year - 1, to = year + 1, ids = titles.Select(t => t.League.CompetitionId).Distinct() })
+            .ToLookup(x => x.Competition, x => (int)x.Season);
         var played = 0;
         foreach (var title in titles)
+        foreach (var season in InCareerYear(title.League) ? [year] : laid[title.League.CompetitionId].Order().ToList())
         {
             var shift = ShiftFor(title.League.Country, season);
             var own = shift + MovedYears(title, shift, season);
@@ -126,6 +135,8 @@ public sealed partial class CareerGame
             ? tournaments.LastOrDefault()
             : tournaments.FirstOrDefault(x => x.Name == title.Tournament);
         if (t == null || ParseDate(t.Dates.First) is not { } first) return 0;
+        // only your own league's tournaments are moved (TournamentDates), so only its knockouts go with them
+        if (!InCareerYear(title.League)) return 0;
         var from = WorldCalendar.AddYears(first, shift);
         var to = WorldCalendar.AddYears(ParseDate(t.Dates.Last) ?? first, shift);
         return InSeason(from, to, season).From.Year - from.Year;
@@ -194,28 +205,33 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Who is champion of a tournament, or of the season, once its play-off is over.</summary>
-    public long? ChampionOf(string structureId, string? tournament = null)
+    /// <param name="season">The league's season to read; the one it is in now when none is given (SeasonNow).</param>
+    public long? ChampionOf(string structureId, string? tournament = null, int? season = null)
     {
         var c = Current;
         if (c == null) return null;
         var title = TitlePlayoffs().FirstOrDefault(t => t.League.League.Id == structureId && t.Tournament == tournament);
         if (title == null) return null;
-        return _conn.ExecuteScalar<long?>("""
+        return TitleWinner(title, season ?? SeasonNow(title.League));
+    }
+
+    /// <summary>The club that won a champion play-off in a season, once its final is played.</summary>
+    long? TitleWinner(TitlePlayoff title, int season) =>
+        _conn.ExecuteScalar<long?>("""
             SELECT winner_club_id FROM career_cup_tie
             WHERE season = @season AND cup = @cup AND round_no = @last AND winner_club_id IS NOT NULL LIMIT 1
-            """, new { season = c.SeasonYear, cup = title.Cup.Id, last = title.Cup.Rounds.Count - 1 });
-    }
+            """, new { season, cup = title.Cup.Id, last = title.Cup.Rounds.Count - 1 });
 
     /// <summary>
     /// Who has been crowned in a league so far this season: a tournament's champion once its
     /// play-off is over, and the season's once the last one is.
     /// </summary>
-    public List<LeagueChampion> ChampionsOf(string structureId)
+    public List<LeagueChampion> ChampionsOf(string structureId, int? season = null)
     {
         var list = new List<LeagueChampion>();
         foreach (var title in TitlePlayoffs().Where(t => t.League.League.Id == structureId))
         {
-            if (ChampionOf(structureId, title.Tournament) is not { } club) continue;
+            if (ChampionOf(structureId, title.Tournament, season) is not { } club) continue;
             var name = _conn.ExecuteScalar<string?>("SELECT name FROM club WHERE id = @club", new { club });
             if (name != null) list.Add(new LeagueChampion(title.Tournament, club, name));
         }

@@ -22,31 +22,31 @@
       ],
       "line_up": [
         {
-          "club": "Al-Arabi Sporting Club",
+          "club": "Al-Arabi Kuwait",
           "db_id": 9284
         },
         {
-          "club": "Al-Jahra Sporting Club",
+          "club": "Al-Jahra",
           "db_id": 9255
         },
         {
-          "club": "Al-Naser Sporting Club",
+          "club": "Al-Naser",
           "db_id": 9300
         },
         {
-          "club": "Al-Qadsia Sporting Club",
+          "club": "Al-Qadsia",
           "db_id": 9285
         },
         {
-          "club": "Al-Salmiya Sporting Club",
+          "club": "Al-Salmiya",
           "db_id": 9288
         },
         {
-          "club": "Al-Shabab Sporting Club",
+          "club": "Al-Shabab Kuwait",
           "db_id": 9298
         },
         {
-          "club": "Al-Tadamun Sporting Club",
+          "club": "Al-Tadamun",
           "db_id": 9286
         },
         {
@@ -54,11 +54,11 @@
           "db_id": 9296
         },
         {
-          "club": "Kazma Sporting Club",
+          "club": "Kazma",
           "db_id": 9287
         },
         {
-          "club": "Kuwait Sporting Club",
+          "club": "Kuwait SC",
           "db_id": 9108
         },
         {
@@ -67,7 +67,7 @@
           "from": "Kuwaiti First Division (2025-26 champion)"
         },
         {
-          "club": "Al-Sahel Sporting Club",
+          "club": "Al-Sahel",
           "db_id": 9299,
           "from": "Kuwaiti First Division (2025-26 runner-up)"
         }

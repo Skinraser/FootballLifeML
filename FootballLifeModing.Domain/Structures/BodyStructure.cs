@@ -2,8 +2,8 @@ namespace FootballLifeModing.Domain.Structures;
 
 // The rules of a confederation (UEFA, AFC, CAF, CONCACAF, CONMEBOL) or of FIFA: its rankings and
 // its competitions, each with who enters where and how every stage is played
-// (docs/continental-competitions.md). One JSON file per body in data/structures/confederations,
-// beside the country files. Like those, the files hold rules only: which clubs fill a place
+// (docs/continental-competitions.md). One folder per body in data/structures/confederations,
+// beside the country files: body.json and a file per competition (BodyStore). Like those, the files hold rules only: which clubs fill a place
 // ("CH", "CW", "3") is decided by the country's own structure and the season's results.
 
 public sealed class BodyStructure
@@ -21,6 +21,18 @@ public sealed class BodyStructure
     public List<Region> Regions { get; set; } = [];
     public List<RankingDef> Rankings { get; set; } = [];
     public List<CompetitionDef> Competitions { get; set; } = [];
+    /// <summary>
+    /// The names the access lists give places ("CH", "N3", "CW"), each with what it means where a
+    /// country's own file does not say (docs/continental-places.md). A name not listed goes to
+    /// the best club of the country not yet in.
+    /// </summary>
+    public List<SlotDef> Slots { get; set; } = [];
+    /// <summary>Where a place goes whose club is already in; the best club not yet in when null.</summary>
+    public PlaceSource? PassDown { get; set; }
+    /// <summary>Clubs that may not take a place: see <see cref="PlaceExclusions"/>.</summary>
+    public List<string> Exclude { get; set; } = [];
+    /// <summary>At most so many clubs of one association.</summary>
+    public List<CapRule> Caps { get; set; } = [];
     public List<string> Verify { get; set; } = [];
 }
 
@@ -90,6 +102,12 @@ public sealed class CompetitionDef
     public string Kind { get; set; } = "club";
     /// <summary>The edition the dates are for, e.g. "2026/27" or "2027".</summary>
     public string Edition { get; set; } = "";
+    /// <summary>
+    /// How many years apart a competition for countries is played: the Euro every 4, the Nations
+    /// League every 2, counted from the year its file is written for (<see cref="Cycle"/>). Null:
+    /// every year.
+    /// </summary>
+    public int? Every { get; set; }
     public EntryRules Entry { get; set; } = new();
     /// <summary>
     /// A competition played in tiers that a country keeps from one edition to the next, going up
@@ -159,6 +177,12 @@ public sealed class HolderEntry
     public bool ByRegion { get; set; }
     /// <summary>The place comes on top of the association's (UEFA, CONMEBOL), rather than out of them (AFC, CAF).</summary>
     public bool Adds { get; set; } = true;
+    /// <summary>
+    /// A holder that has a place through its league as well keeps the holder's place, and its
+    /// league place passes to the next club of its country (CONMEBOL). Without it the holder's
+    /// place is the one left over, for the body to hand out (UEFA).
+    /// </summary>
+    public bool PassesDown { get; set; }
     public string Note { get; set; } = "";
 }
 
@@ -169,6 +193,26 @@ public sealed class ExtraPlaces
     public int Count { get; set; }
     public string Stage { get; set; } = "";
     public string Rule { get; set; } = "";
+    /// <summary>
+    /// Another competition whose results fill these places, when the stage is drawn — an id of the
+    /// body's own, or "body/competition" for another body's (the Copa América's CONCACAF guests),
+    /// with teams not already through to where the stage leads: the Euro play-offs take the
+    /// best-ranked Nations League group winners who did not qualify; short of teams, the ranking of
+    /// the body the competition belongs to fills the rest. Null: the best of the body's
+    /// ranking not in yet stand in for them, when the edition begins.
+    /// </summary>
+    public string? From { get; set; }
+    /// <summary>From: its stages, best first (League A, then B, then C); within one, by points, goal difference, goals.</summary>
+    public List<string> Stages { get; set; } = [];
+    /// <summary>From: the places in each group that count (the group winners: [1, 1]).</summary>
+    public List<int> Places { get; set; } = [];
+    /// <summary>From: the stages read only when <see cref="Stages"/> leave places empty (League D); then the body's ranking.</summary>
+    public List<string> Fallback { get; set; } = [];
+    /// <summary>
+    /// From: which of its editions, in years before this one's (World Cup qualifying from 2029
+    /// takes the 2028 Nations League: 1). Null: the one the files' own years pair it with.
+    /// </summary>
+    public int? YearsBefore { get; set; }
 }
 
 public sealed class MemberRule
@@ -216,6 +260,13 @@ public sealed class StageDef
     public string Draw { get; set; } = "";
     /// <summary>Restrictions on the draw, from <see cref="BodyCatalog.DrawRules"/>.</summary>
     public List<string> DrawRules { get; set; } = [];
+    /// <summary>
+    /// Groups: the teams that go in the smaller groups when the groups are not all one size, and
+    /// play only the last match days: those who played this stage of another competition of the
+    /// body (Euro qualifying's four-team groups take the Nations League quarter-finalists, who are
+    /// busy on the first two). Null: the draw makes no difference.
+    /// </summary>
+    public SmallGroups? SmallGroups { get; set; }
 
     public List<Flow> Out { get; set; } = [];
     /// <summary>Match dates of this edition (each leg or matchday), as yyyy-MM-dd.</summary>
@@ -247,6 +298,16 @@ public sealed class TierMove
     public string Note { get; set; } = "";
 }
 
+/// <summary>Who goes in a stage's smaller groups: the teams in one stage of another competition (<see cref="StageDef.SmallGroups"/>).</summary>
+public sealed class SmallGroups
+{
+    /// <summary>A competition of the same body.</summary>
+    public string Competition { get; set; } = "";
+    public string Stage { get; set; } = "";
+    /// <summary>Which of its editions, in years before this one's; null: the one the files' own years pair it with.</summary>
+    public int? YearsBefore { get; set; }
+}
+
 public sealed class Flow
 {
     /// <summary>"winners", "losers" or "places".</summary>
@@ -255,6 +316,8 @@ public sealed class Flow
     public List<int> Places { get; set; } = [];
     /// <summary>Only the best this many of them across the groups (best runners-up, best third-placed).</summary>
     public int? Best { get; set; }
+    /// <summary>Only the worst this many of them across the groups: the runners-up left after the best ones.</summary>
+    public int? Worst { get; set; }
     /// <summary>A stage id of this body, or "body/stage".</summary>
     public string To { get; set; } = "";
     /// <summary>The place is in the next edition (a regional cup that qualifies for the Champions Cup).</summary>

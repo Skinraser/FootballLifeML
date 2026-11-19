@@ -20,55 +20,55 @@
       ],
       "line_up": [
         {
-          "club": "Al-Ahli SC",
+          "club": "Al-Ittihad Aleppo",
           "db_id": 9352
         },
         {
-          "club": "Al-Fotuwa Sport Club",
+          "club": "Al-Fotuwa",
           "db_id": 9343
         },
         {
-          "club": "Al-Hurriya Sporting Club",
+          "club": "Al-Hurriya",
           "db_id": 9353
         },
         {
-          "club": "Al-Jaish Sports Club",
+          "club": "Al-Jaish",
           "db_id": 9351
         },
         {
-          "club": "Al-Karamah Sporting Club",
+          "club": "Al-Karamah",
           "db_id": 9350
         },
         {
-          "club": "Al-Shorta SC",
+          "club": "Al-Shorta Damascus",
           "db_id": 9348
         },
         {
-          "club": "Al-Taliyah Sports Club",
+          "club": "Al-Taliyah",
           "db_id": 9214
         },
         {
-          "club": "Al-Wahda Sports Club",
+          "club": "Al-Wahda Damascus",
           "db_id": 9347
         },
         {
-          "club": "Damascus Al-Ahli SC",
+          "club": "Al-Ahli Damascus",
           "db_id": 9349
         },
         {
-          "club": "Homs Al-Fidaa SC",
+          "club": "Homs Al-Fidaa",
           "db_id": 9346
         },
         {
-          "club": "Hutteen Sporting Club",
+          "club": "Hutteen",
           "db_id": 9345
         },
         {
-          "club": "Tishreen Sporting Club",
+          "club": "Tishreen",
           "db_id": 9354
         },
         {
-          "club": "Al-Nawair SC",
+          "club": "Al-Nawair",
           "db_id": null,
           "from": "Syrian First Division (promoted)"
         },
@@ -80,25 +80,25 @@
       ],
       "leaving": [
         {
-          "club": "Jableh Sporting Club",
+          "club": "Jableh",
           "db_id": 9344,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
         },
         {
-          "club": "Khan Shaykhun SC",
+          "club": "Khan Shaykhun",
           "db_id": 9780,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
         },
         {
-          "club": "Omayyah Sports Club",
+          "club": "Omayyah",
           "db_id": 10066,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
         },
         {
-          "club": "Al-Shouleh Sports Club",
+          "club": "Al-Shouleh",
           "db_id": 9863,
           "to_league": null,
           "why": "relegated to the First Division (not in the database)"
@@ -106,7 +106,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Al-Nawair SC",
+          "name": "Al-Nawair",
           "short_name": "Nawair",
           "sources": [
             "https://en.wikipedia.org/wiki/Nawair_SC"

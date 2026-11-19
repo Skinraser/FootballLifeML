@@ -19,7 +19,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Balzan FC",
+          "name": "Balzan",
           "short_name": "Balzan",
           "sources": [
             "https://en.wikipedia.org/wiki/Balzan_F.C.",
@@ -300,7 +300,7 @@
           ]
         },
         {
-          "name": "Birżebbuġa St. Peter's FC",
+          "name": "Birżebbuġa St. Peter's",
           "short_name": "Birżebbuġa",
           "sources": [
             "https://en.wikipedia.org/wiki/Bir%C5%BCebbu%C4%A1a_St._Peter%27s_F.C.",
@@ -622,65 +622,65 @@
       "squad_additions": [],
       "line_up": [
         {
-          "club": "Birkirkara FC",
+          "club": "Birkirkara",
           "db_id": 538
         },
         {
-          "club": "Floriana FC",
+          "club": "Floriana",
           "db_id": 539
         },
         {
-          "club": "Gżira United FC",
+          "club": "Gżira United",
           "db_id": 3369
         },
         {
-          "club": "Hibernians FC",
+          "club": "Hibernians",
           "db_id": 541
         },
         {
-          "club": "Marsaxlokk FC",
+          "club": "Marsaxlokk",
           "db_id": 973
         },
         {
-          "club": "Mosta FC",
+          "club": "Mosta",
           "db_id": 836
         },
         {
-          "club": "Sliema Wanderers FC",
+          "club": "Sliema Wanderers",
           "db_id": 543
         },
         {
-          "club": "Valletta FC",
+          "club": "Valletta",
           "db_id": 544
         },
         {
-          "club": "Ħamrun Spartans FC",
+          "club": "Ħamrun Spartans",
           "db_id": 540
         },
         {
-          "club": "Żabbar St. Patrick FC",
+          "club": "Żabbar St. Patrick",
           "db_id": 718
         },
         {
-          "club": "Balzan FC",
+          "club": "Balzan",
           "db_id": null,
           "from": "Maltese Challenge League (champions-promoted 2025-26)"
         },
         {
-          "club": "Birżebbuġa St. Peter's FC",
+          "club": "Birżebbuġa St. Peter's",
           "db_id": null,
           "from": "Maltese Challenge League (promoted 2025-26)"
         }
       ],
       "leaving": [
         {
-          "club": "Naxxar Lions FC",
+          "club": "Naxxar Lions",
           "db_id": 542,
           "to_league": null,
           "why": "relegated to the Challenge League (not in the database)"
         },
         {
-          "club": "Tarxien Rainbows FC",
+          "club": "Tarxien Rainbows",
           "db_id": 972,
           "to_league": null,
           "why": "relegated to the Challenge League (not in the database)"

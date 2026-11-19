@@ -21,7 +21,7 @@
       ],
       "line_up": [
         {
-          "club": "Albion Football Club",
+          "club": "Albion",
           "db_id": 12023,
           "from": "Uruguayan Second Professional Division (promoted, 2025)"
         },
@@ -35,40 +35,40 @@
           "from": "Uruguayan Second Professional Division (promoted, 2025)"
         },
         {
-          "club": "Cerro Largo Fútbol Club",
+          "club": "Cerro Largo",
           "db_id": 12073
         },
         {
-          "club": "Club Atlético Cerro",
+          "club": "Cerro",
           "db_id": 11429
         },
         {
-          "club": "Club Atlético Peñarol",
+          "club": "Peñarol",
           "db_id": 11056
         },
         {
-          "club": "Club Atlético Progreso",
+          "club": "Progreso",
           "db_id": 11437
         },
         {
-          "club": "Club Deportivo Maldonado",
+          "club": "Deportivo Maldonado",
           "db_id": 11194,
           "from": "Uruguayan Second Professional Division (promoted, 2025)"
         },
         {
-          "club": "Danubio Fútbol Club",
+          "club": "Danubio",
           "db_id": 11430
         },
         {
-          "club": "Defensor Sporting Club",
+          "club": "Defensor Sporting",
           "db_id": 11432
         },
         {
-          "club": "Juventud",
+          "club": "Juventud de Las Piedras",
           "db_id": 11222
         },
         {
-          "club": "Liverpool Fútbol Club",
+          "club": "Liverpool Montevideo",
           "db_id": 11433
         },
         {
@@ -84,7 +84,7 @@
           "db_id": 11223
         },
         {
-          "club": "Wanderers",
+          "club": "Montevideo Wanderers",
           "db_id": 11440
         }
       ],
@@ -103,37 +103,37 @@
       ],
       "line_up": [
         {
-          "club": "Centro Atlético Fénix",
+          "club": "Fénix",
           "db_id": 11957
         },
         {
-          "club": "Club Atlético Atenas",
+          "club": "Atenas",
           "db_id": 12074
         },
         {
-          "club": "Club Atlético Rentistas",
+          "club": "Rentistas",
           "db_id": 11193
         },
         {
-          "club": "Club Plaza Colonia",
+          "club": "Plaza Colonia",
           "db_id": 11963,
           "from": "Uruguayan First Division (relegated, 2025)"
         },
         {
-          "club": "Club Sportivo Cerrito",
+          "club": "Cerrito",
           "db_id": 11964
         },
         {
-          "club": "Colón Fútbol Club",
+          "club": "Colón FC",
           "db_id": 11960
         },
         {
-          "club": "Huracán Fútbol Club",
+          "club": "Huracán FC",
           "db_id": 12019,
           "from": "2025 Divisional C (promoted; level not in the database)"
         },
         {
-          "club": "La Luz Fútbol Club",
+          "club": "La Luz",
           "db_id": 11965
         },
         {
@@ -146,17 +146,17 @@
           "db_id": 11968
         },
         {
-          "club": "Paysandú Fútbol Club",
+          "club": "Paysandú FC",
           "db_id": 12071,
           "from": "2025 Divisional C (promoted; level not in the database)"
         },
         {
-          "club": "River Plate",
+          "club": "River Plate Montevideo",
           "db_id": 11439,
           "from": "Uruguayan First Division (relegated, 2025)"
         },
         {
-          "club": "Tacuarembó Fútbol Club",
+          "club": "Tacuarembó",
           "db_id": 11225
         },
         {

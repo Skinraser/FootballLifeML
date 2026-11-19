@@ -27,11 +27,11 @@
           "db_id": 379
         },
         {
-          "club": "ETO FC Győr",
+          "club": "Győri ETO",
           "db_id": 380
         },
         {
-          "club": "Ferencvárosi Torna Club",
+          "club": "Ferencváros",
           "db_id": 224
         },
         {
@@ -40,11 +40,11 @@
           "from": "Hungarian Division II (promoted 2025/26)"
         },
         {
-          "club": "Kisvárda FC",
+          "club": "Kisvárda",
           "db_id": 4255
         },
         {
-          "club": "MTK Budapest FC",
+          "club": "MTK",
           "db_id": 386
         },
         {
@@ -52,7 +52,7 @@
           "db_id": 803
         },
         {
-          "club": "Paksi Futball Club",
+          "club": "Paks",
           "db_id": 6441
         },
         {
@@ -60,16 +60,16 @@
           "db_id": 4262
         },
         {
-          "club": "Vasas Futball Club",
+          "club": "Vasas",
           "db_id": 394,
           "from": "Hungarian Division II (promoted 2025/26)"
         },
         {
-          "club": "ZTE Football Club",
+          "club": "ZTE",
           "db_id": 397
         },
         {
-          "club": "Újpest Football Club",
+          "club": "Újpest",
           "db_id": 391
         }
       ],
@@ -96,15 +96,15 @@
           "from": "Hungarian Division I (relegated 2025/26)"
         },
         {
-          "club": "FC Csákvár",
+          "club": "Csákvár",
           "db_id": 4261
         },
         {
-          "club": "FC Nagykanizsa",
+          "club": "Nagykanizsa",
           "db_id": 7454
         },
         {
-          "club": "Futball Club Ajka",
+          "club": "Ajka",
           "db_id": 6439
         },
         {
@@ -112,11 +112,11 @@
           "db_id": 6444
         },
         {
-          "club": "Karcagi Sportegyesület",
+          "club": "Karcag",
           "db_id": 6440
         },
         {
-          "club": "Kazincbarcika Sport Club",
+          "club": "Kazincbarcika",
           "db_id": 6435,
           "from": "Hungarian Division I (relegated 2025/26)"
         },
@@ -125,15 +125,15 @@
           "db_id": 4266
         },
         {
-          "club": "Kozármisleny FC",
+          "club": "Kozármisleny",
           "db_id": 4253
         },
         {
-          "club": "Mezőkövesd FC",
+          "club": "Mezőkövesd",
           "db_id": 4252
         },
         {
-          "club": "Soroksár SC",
+          "club": "Soroksár",
           "db_id": 6437
         },
         {
@@ -141,15 +141,15 @@
           "db_id": 4259
         },
         {
-          "club": "Szentlőrinc SE",
+          "club": "Szentlőrinc",
           "db_id": 6442
         },
         {
-          "club": "Tiszakécskei LC",
+          "club": "Tiszakécske",
           "db_id": 4264
         },
         {
-          "club": "Videoton FC Fehérvár",
+          "club": "Fehérvár",
           "db_id": 388
         }
       ],

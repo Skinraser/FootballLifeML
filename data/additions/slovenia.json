@@ -19,45 +19,45 @@
       ],
       "line_up": [
         {
-          "club": "FC Koper",
+          "club": "Koper",
           "db_id": 2217
         },
         {
-          "club": "NK Aluminij Kidričevo",
+          "club": "Aluminij",
           "db_id": 5125
         },
         {
-          "club": "NK Bravo Ljubljana",
+          "club": "Bravo",
           "db_id": 5670
         },
         {
-          "club": "NK Brinje Grosuplje",
+          "club": "Brinje Grosuplje",
           "db_id": 6476,
           "from": "Slovenian Second League (champions 2025/26)"
         },
         {
-          "club": "NK Celje",
+          "club": "Celje",
           "db_id": 2232
         },
         {
-          "club": "NK Kalcer Radomlje",
+          "club": "Radomlje",
           "db_id": 6481
         },
         {
-          "club": "NK Maribor",
+          "club": "Maribor",
           "db_id": 2213
         },
         {
-          "club": "NK Nafta 1903 Lendava",
+          "club": "Nafta 1903",
           "db_id": 5122,
           "from": "Slovenian Second League (won the 2025/26 promotion play-off against Primorje)"
         },
         {
-          "club": "NK Olimpija Ljubljana",
+          "club": "Olimpija Ljubljana",
           "db_id": 2234
         },
         {
-          "club": "NŠ Mura Murska Sobota",
+          "club": "Mura",
           "db_id": 2214
         }
       ],
@@ -87,56 +87,56 @@
           "db_id": 5421
         },
         {
-          "club": "ND Beltinci",
+          "club": "Beltinci",
           "db_id": 564
         },
         {
-          "club": "ND Bilje",
+          "club": "Bilje",
           "db_id": 6477
         },
         {
-          "club": "ND Primorje Ajdovščina",
+          "club": "Primorje",
           "db_id": 2231,
           "from": "Slovenian First League (lost the 2025/26 relegation play-off)"
         },
         {
-          "club": "ND Slovan Ljubljana",
+          "club": "Slovan Ljubljana",
           "db_id": 6478
         },
         {
-          "club": "NK Brežice 1919",
+          "club": "Brežice 1919",
           "db_id": 5673
         },
         {
-          "club": "NK Dren Vrhnika",
+          "club": "Dren Vrhnika",
           "db_id": 2482
         },
         {
-          "club": "NK Jadran Dekani",
+          "club": "Jadran Dekani",
           "db_id": 6483
         },
         {
-          "club": "NK Jesenice",
+          "club": "Jesenice",
           "db_id": 6482
         },
         {
-          "club": "NK Krka Novo Mesto",
+          "club": "Krka",
           "db_id": 5123
         },
         {
-          "club": "NK Krško Posavje",
+          "club": "Krško Posavje",
           "db_id": 6475
         },
         {
-          "club": "NK Rudar Velenje",
+          "club": "Rudar Velenje",
           "db_id": 2233
         },
         {
-          "club": "NK Tabor Sežana",
+          "club": "Tabor Sežana",
           "db_id": 968
         },
         {
-          "club": "NK Triglav Kranj",
+          "club": "Triglav Kranj",
           "db_id": 2235
         }
       ],
@@ -144,7 +144,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "NK Dren Vrhnika",
+          "club": "Dren Vrhnika",
           "sources": [
             "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga/klubi/nk-vrhnika/mostvo"
           ],

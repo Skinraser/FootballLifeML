@@ -237,7 +237,15 @@ public sealed record AcademyPlayer(long Id, string Name, string Position, string
 
 /// <param name="Senior">How many are in the senior squad, which is what promoting adds to.</param>
 /// <param name="Years">How long a first professional contract runs.</param>
-public sealed record AcademyScreen(IReadOnlyList<AcademyPlayer> Players, int Senior, long WageBill, long WageBudget, int Years);
+/// <param name="Rating">How good the academy is, 0-100 (docs/youth.md, part 3).</param>
+/// <param name="Standing">The club's standing, which the academy drifts back to without money.</param>
+/// <param name="Spend">What you put into the academy a season, paid each summer.</param>
+/// <param name="Ordinary">An ordinary season's spending for a club like yours: it keeps the academy where it is.</param>
+/// <param name="Focus">What your head of youth looks for first; null for whatever the squad will need.</param>
+/// <param name="Focuses">The focuses he can be given.</param>
+public sealed record AcademyScreen(IReadOnlyList<AcademyPlayer> Players, int Senior, long WageBill, long WageBudget, int Years,
+                                   int Rating = 0, int Standing = 0, long Spend = 0, long Ordinary = 0, string? Focus = null,
+                                   IReadOnlyList<string>? Focuses = null);
 
 public sealed record TrainingPlayer(long Id, string Name, string Position, int Age, int Level, string? Potential, string Focus);
 

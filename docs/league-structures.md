@@ -275,6 +275,18 @@ marks go through the same settling, so a finished season puts Europe on the cham
 exactly as a running one does. (Before, they did not: they came back at their league position
 with no group and landed on the regular phase.)
 
+### Continental play-offs and places
+
+A play-off can be played for a continental place: `"for": "continental"`, with an `"id"` the
+country's `"continental"` section points at, and either fixed places (Austria's Championship
+group 5th against its Relegation group winner) or `"best": n`, the best n clubs of the final
+table with no continental place yet (the Eredivisie's European play-offs). It moves nobody
+between divisions, and the country's season does not wait for it. In a confederation that
+gives its places by ranking (UEFA, the AFC, the CAF) it says `"takes": "last"`, the last
+place the ranking gives off the table; in one that names its countries (CONMEBOL, CONCACAF)
+the country's `"continental"` section names the place it is for, and says which club takes
+every other place: [continental-places.md](continental-places.md).
+
 ### Champion play-offs
 
 The knockout that decides a champion rather than a division — the Mexican *liguilla*, the

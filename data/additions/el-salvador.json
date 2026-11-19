@@ -23,43 +23,43 @@
       ],
       "line_up": [
         {
-          "club": "Alianza FC San Salvador",
+          "club": "Alianza",
           "db_id": 10326
         },
         {
-          "club": "CD Águila",
+          "club": "Águila",
           "db_id": 10327
         },
         {
-          "club": "CD Municipal Limeño",
+          "club": "Municipal Limeño",
           "db_id": 10329
         },
         {
-          "club": "CD FAS Santa Ana",
+          "club": "FAS",
           "db_id": 10353
         },
         {
-          "club": "CD Luis Angel Firpo",
+          "club": "Luis Ángel Firpo",
           "db_id": 10354
         },
         {
-          "club": "Inter F.A.",
+          "club": "Inter FA",
           "db_id": 10572
         },
         {
-          "club": "CD Platense Zacatecoluca",
+          "club": "Platense Zacatecoluca",
           "db_id": 10923
         },
         {
-          "club": "CD Fuerte San Francisco",
+          "club": "Fuerte San Francisco",
           "db_id": 10932
         },
         {
-          "club": "CD Cacahuatique",
+          "club": "Cacahuatique",
           "db_id": 10961
         },
         {
-          "club": "AD Isidro Metapán",
+          "club": "Isidro Metapán",
           "db_id": 10965
         },
         {
@@ -75,7 +75,7 @@
       ],
       "leaving": [
         {
-          "club": "CD Hércules San Salvador",
+          "club": "Hércules",
           "db_id": 10571,
           "to_league": null,
           "why": "sold its Primera División place to Atlético Balboa (June 2026)"

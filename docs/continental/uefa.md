@@ -254,6 +254,9 @@ From the league phase on nothing drops down. Places 25–36 of a league phase ar
   - It still holds a rank: 26th in 2025, 28th in 2026.
   - **The career readmits Russia from 2026/27** (see "The career's 2026/27" above). Exclusion is kept as a rule-set option, so an association can still be excluded in the sandbox.
 - **Liechtenstein:** has no league (its clubs play in Switzerland), so it only gets a cup-winner place in the UECL.
+  In the files, `liechtenstein.json` has no league and one cup, the Liechtenstein Cup, whose entry names its clubs
+  one by one (`clubs`). A club named there is Liechtenstein's: it plays that cup and not the Swiss Cup, its UEFA
+  points count for Liechtenstein, and it takes no Swiss place in Europe. Only FC Vaduz and USV Eschen/Mauren are in the data.
 - **Banned pairings in draws:** historically RUS–UKR, KOS–SRB, KOS–BIH, KOS–RUS, ARM–AZE, GIB–ESP and BLR–UKR. **verify** the 2026/27 list.
 
 ## Formats [REG Art. 14–19, C36]

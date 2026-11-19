@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Routing;
 namespace FootballLifeModing.Api;
 
 /// <summary>
-/// The confederations and FIFA (docs/continental-competitions.md), one file each in the
-/// structures folder's confederations subfolder. Like the countries, the UI edits a copy, has
+/// The confederations and FIFA (docs/continental-competitions.md), one folder each in the
+/// structures folder's confederations subfolder: body.json and a file per competition. Like the countries, the UI edits a copy, has
 /// it checked after every change, and saves it to the file.
 /// </summary>
 static class BodyEndpoints
@@ -15,11 +15,12 @@ static class BodyEndpoints
     {
         api.MapGet("/structures/bodies", (World w) =>
         {
-            var all = Store(w).LoadAll().Select(f => f.Structure).ToList();
-            return all.Select(b => new
+            var files = Store(w).LoadAll();
+            var all = files.Select(f => f.Structure).ToList();
+            return files.Select(f => new
             {
-                id = b.Id, name = b.Name, kind = b.Kind, competitions = b.Competitions.Count,
-                problems = BodyCheck.Problems(b, all).Count, verify = VerifyCount(b),
+                id = f.Structure.Id, name = f.Structure.Name, kind = f.Structure.Kind, competitions = f.Structure.Competitions.Count,
+                problems = Problems(f.Path, f.Structure, all).Count, verify = VerifyCount(f.Structure),
             });
         });
 
@@ -29,15 +30,13 @@ static class BodyEndpoints
         api.MapPost("/structures/bodies/{id}/check", (World w, string id, BodyStructure edited) =>
         {
             var all = Others(w, id).Append(edited).ToList();
-            return new { problems = BodyCheck.Problems(edited, all), inputs = BodyCheck.Inputs(edited) };
+            return new { problems = Problems(FolderOf(w, id), edited, all), inputs = BodyCheck.Inputs(edited) };
         });
 
         api.MapPut("/structures/bodies/{id}", async (World w, string id, BodyStructure edited) =>
         {
             if (edited.Id != id) throw new ArgumentException("a confederation's id can't be changed: other files refer to it");
-            var path = Store(w).LoadAll().Where(f => f.Structure.Id == id).Select(f => f.Path).FirstOrDefault()
-                       ?? throw new KeyNotFoundException($"no confederation '{id}'");
-            BodyStore.Save(path, edited);
+            BodyStore.Save(FolderOf(w, id) ?? throw new KeyNotFoundException($"no confederation '{id}'"), edited);
             return await Body(w, id);
         });
     }
@@ -57,7 +56,7 @@ static class BodyEndpoints
         {
             structure = body,
             file = path,
-            problems = BodyCheck.Problems(body, all),
+            problems = Problems(path, body, all),
             inputs = BodyCheck.Inputs(body),
             nations,
             // other bodies' competitions and stages, for holders and flows that cross over ("uefa/ucl")
@@ -74,6 +73,19 @@ static class BodyEndpoints
             },
         };
     }
+
+    /// <summary>
+    /// The check's problems, and the competition files in the body's folder that its body.json
+    /// does not list: those are never loaded, so whatever they say would silently not be played.
+    /// </summary>
+    static List<BodyProblem> Problems(string? folder, BodyStructure body, IReadOnlyList<BodyStructure> all) =>
+        BodyCheck.Problems(body, all)
+            .Concat((folder == null ? [] : BodyStore.Unlisted(folder, body)).Select(f =>
+                new BodyProblem(null, null, $"{f} is in the folder but body.json does not list it, so it is not loaded")))
+            .ToList();
+
+    static string? FolderOf(World w, string id) =>
+        Store(w).LoadAll().Where(f => f.Structure.Id == id).Select(f => f.Path).FirstOrDefault();
 
     static IEnumerable<BodyStructure> Others(World w, string id) =>
         Store(w).LoadAll().Select(f => f.Structure).Where(b => b.Id != id);

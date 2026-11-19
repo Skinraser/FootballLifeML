@@ -31,19 +31,19 @@
       ],
       "line_up": [
         {
-          "club": "AC Milan",
+          "club": "Milan",
           "db_id": 21
         },
         {
-          "club": "AC Monza",
+          "club": "Monza",
           "db_id": 289
         },
         {
-          "club": "ACF Fiorentina",
+          "club": "Fiorentina",
           "db_id": 24
         },
         {
-          "club": "AS Roma",
+          "club": "Roma",
           "db_id": 25
         },
         {
@@ -51,23 +51,23 @@
           "db_id": 79
         },
         {
-          "club": "Bologna FC 1909",
+          "club": "Bologna",
           "db_id": 48
         },
         {
-          "club": "Cagliari Calcio",
+          "club": "Cagliari",
           "db_id": 109
         },
         {
-          "club": "Como 1907",
+          "club": "Como",
           "db_id": 264
         },
         {
-          "club": "FC Internazionale Milano",
+          "club": "Inter",
           "db_id": 19
         },
         {
-          "club": "Frosinone Calcio",
+          "club": "Frosinone",
           "db_id": 271
         },
         {
@@ -79,15 +79,15 @@
           "db_id": 20
         },
         {
-          "club": "Parma Calcio 1913",
+          "club": "Parma",
           "db_id": 23
         },
         {
-          "club": "Parthenope",
+          "club": "Napoli",
           "db_id": 111
         },
         {
-          "club": "S.S. Lazio",
+          "club": "Lazio",
           "db_id": 22
         },
         {
@@ -95,19 +95,19 @@
           "db_id": 113
         },
         {
-          "club": "U.S. Sassuolo Calcio",
+          "club": "Sassuolo",
           "db_id": 190
         },
         {
-          "club": "Udinese Calcio",
+          "club": "Udinese",
           "db_id": 49
         },
         {
-          "club": "Unione Sportiva Lecce",
+          "club": "Lecce",
           "db_id": 272
         },
         {
-          "club": "Venezia Football Club",
+          "club": "Venezia",
           "db_id": 268
         }
       ],
@@ -129,7 +129,7 @@
           "db_id": 3321
         },
         {
-          "club": "Ascoli Calcio 1898",
+          "club": "Ascoli",
           "db_id": 466
         },
         {
@@ -137,67 +137,67 @@
           "db_id": 3322
         },
         {
-          "club": "Calcio Padova",
+          "club": "Padova",
           "db_id": 223
         },
         {
-          "club": "Carrarese Calcio 1908",
+          "club": "Carrarese",
           "db_id": 263
         },
         {
-          "club": "Catanzaro 1929",
+          "club": "Catanzaro",
           "db_id": 270
         },
         {
-          "club": "Cesena Football Club",
+          "club": "Cesena",
           "db_id": 173
         },
         {
-          "club": "Empoli Football Club",
+          "club": "Empoli",
           "db_id": 80
         },
         {
-          "club": "FC Südtirol",
+          "club": "Südtirol",
           "db_id": 267
         },
         {
-          "club": "Hellas Verona FC",
+          "club": "Hellas Verona",
           "db_id": 114
         },
         {
-          "club": "Lanerossi Vicenza",
+          "club": "Vicenza",
           "db_id": 497
         },
         {
-          "club": "Mantova 1911",
+          "club": "Mantova",
           "db_id": 287
         },
         {
-          "club": "Modena F.C. 2018 S.R.L",
+          "club": "Modena",
           "db_id": 81
         },
         {
-          "club": "Palermo F.C.",
+          "club": "Palermo",
           "db_id": 82
         },
         {
-          "club": "Pisa Sporting Club",
+          "club": "Pisa",
           "db_id": 273
         },
         {
-          "club": "S.S. Juve Stabia 1907",
+          "club": "Juve Stabia",
           "db_id": 230
         },
         {
-          "club": "U.S. Avellino 1912",
+          "club": "Avellino",
           "db_id": 249
         },
         {
-          "club": "U.S. Cremonese",
+          "club": "Cremonese",
           "db_id": 265
         },
         {
-          "club": "Unione Calcio Sampdoria",
+          "club": "Sampdoria",
           "db_id": 83
         },
         {
@@ -219,19 +219,19 @@
       ],
       "line_up": [
         {
-          "club": "AC Reggiana 1919",
+          "club": "Reggiana",
           "db_id": 266
         },
         {
-          "club": "Atalanta Under 23",
+          "club": "Atalanta U23",
           "db_id": 2929
         },
         {
-          "club": "Campobasso Football Club",
+          "club": "Campobasso",
           "db_id": 4449
         },
         {
-          "club": "Delfino Pescara",
+          "club": "Pescara",
           "db_id": 112
         },
         {
@@ -239,7 +239,7 @@
           "db_id": 3326
         },
         {
-          "club": "Grosseto 1912",
+          "club": "Grosseto",
           "db_id": 7463
         },
         {
@@ -251,15 +251,15 @@
           "db_id": 3101
         },
         {
-          "club": "Latina Calcio 1932",
+          "club": "Latina",
           "db_id": 6167
         },
         {
-          "club": "Livorno 1915",
+          "club": "Livorno",
           "db_id": 3336
         },
         {
-          "club": "Ostiamare Lido Calcio",
+          "club": "Ostiamare",
           "db_id": 6773
         },
         {
@@ -271,7 +271,7 @@
           "db_id": 4425
         },
         {
-          "club": "Pineto Calcio",
+          "club": "Pineto",
           "db_id": 4403
         },
         {
@@ -283,7 +283,7 @@
           "db_id": 6164
         },
         {
-          "club": "Spezia Calcio",
+          "club": "Spezia",
           "db_id": 177
         },
         {
@@ -295,7 +295,7 @@
           "db_id": 7453
         },
         {
-          "club": "Vis Pesaro 1898",
+          "club": "Vis Pesaro",
           "db_id": 3354
         }
       ],
@@ -313,7 +313,7 @@
       ],
       "line_up": [
         {
-          "club": "AZ Picerno",
+          "club": "Picerno",
           "db_id": 4413
         },
         {
@@ -321,15 +321,15 @@
           "db_id": 4408
         },
         {
-          "club": "Barletta 1922",
+          "club": "Barletta",
           "db_id": 6778
         },
         {
-          "club": "Calcio Foggia 1920",
+          "club": "Foggia",
           "db_id": 474
         },
         {
-          "club": "Casarano Calcio",
+          "club": "Casarano",
           "db_id": 468
         },
         {
@@ -337,11 +337,11 @@
           "db_id": 3323
         },
         {
-          "club": "Catania Football Club",
+          "club": "Catania",
           "db_id": 3324
         },
         {
-          "club": "Cavese 1919",
+          "club": "Cavese",
           "db_id": 6286
         },
         {
@@ -353,11 +353,11 @@
           "db_id": 6287
         },
         {
-          "club": "Giugliano 1928",
+          "club": "Giugliano",
           "db_id": 417
         },
         {
-          "club": "Inter Under 23",
+          "club": "Inter U23",
           "db_id": 3211
         },
         {
@@ -365,23 +365,23 @@
           "db_id": 6529
         },
         {
-          "club": "Potenza Calcio",
+          "club": "Potenza",
           "db_id": 4450
         },
         {
-          "club": "SSC Bari",
+          "club": "Bari",
           "db_id": 108
         },
         {
-          "club": "Savoia 1908",
+          "club": "Savoia",
           "db_id": 494
         },
         {
-          "club": "Scafatese Calcio 1922",
+          "club": "Scafatese",
           "db_id": 7469
         },
         {
-          "club": "Sorrento Calcio 1945",
+          "club": "Sorrento",
           "db_id": 6775
         },
         {
@@ -389,7 +389,7 @@
           "db_id": 4455
         },
         {
-          "club": "U.S. Salernitana 1919",
+          "club": "Salernitana",
           "db_id": 493
         }
       ],
@@ -407,7 +407,7 @@
       ],
       "line_up": [
         {
-          "club": "A.S. Cittadella S.R.L.",
+          "club": "Cittadella",
           "db_id": 3325
         },
         {
@@ -423,7 +423,7 @@
           "db_id": 4439
         },
         {
-          "club": "Calcio Desenzano",
+          "club": "Desenzano",
           "db_id": 2455
         },
         {
@@ -443,7 +443,7 @@
           "db_id": 6528
         },
         {
-          "club": "Lecco 1912",
+          "club": "Lecco",
           "db_id": 3335
         },
         {
@@ -451,15 +451,15 @@
           "db_id": 476
         },
         {
-          "club": "Novara Football Club",
+          "club": "Novara",
           "db_id": 482
         },
         {
-          "club": "Ospitaletto Franciacorta",
+          "club": "Ospitaletto",
           "db_id": 3346
         },
         {
-          "club": "Pergolettese 1932",
+          "club": "Pergolettese",
           "db_id": 4435
         },
         {
@@ -471,11 +471,11 @@
           "db_id": 990
         },
         {
-          "club": "Trento 1921",
+          "club": "Trento",
           "db_id": 6166
         },
         {
-          "club": "Treviso FBC 1993",
+          "club": "Treviso",
           "db_id": 7455
         },
         {
@@ -483,7 +483,7 @@
           "db_id": 3230
         },
         {
-          "club": "Zebre Under 23",
+          "club": "Juventus Next Gen",
           "db_id": 4464
         }
       ],
@@ -507,7 +507,7 @@
           "db_id": 2902
         },
         {
-          "club": "Calcio Avola 1949",
+          "club": "Avola",
           "db_id": 7673
         },
         {
@@ -515,7 +515,7 @@
           "db_id": 3047
         },
         {
-          "club": "Città di Gela",
+          "club": "Gela",
           "db_id": 3333
         },
         {
@@ -523,11 +523,11 @@
           "db_id": 7684
         },
         {
-          "club": "Enna Calcio",
+          "club": "Enna",
           "db_id": 6531
         },
         {
-          "club": "Licata Calcio",
+          "club": "Licata",
           "db_id": 7700
         },
         {
@@ -539,7 +539,7 @@
           "db_id": 7702
         },
         {
-          "club": "Nissa F.C.",
+          "club": "Nissa",
           "db_id": 4409
         },
         {
@@ -547,27 +547,27 @@
           "db_id": 6768
         },
         {
-          "club": "Ragusa Calcio",
+          "club": "Ragusa",
           "db_id": 6784
         },
         {
-          "club": "Reggina 1914",
+          "club": "Reggina",
           "db_id": 492
         },
         {
-          "club": "Sambiase Calcio 1923",
+          "club": "Sambiase",
           "db_id": 4411
         },
         {
-          "club": "Siracusa Calcio 1924",
+          "club": "Siracusa",
           "db_id": 4267
         },
         {
-          "club": "Trapani 1905 FC",
+          "club": "Trapani",
           "db_id": 496
         },
         {
-          "club": "Vibonese Calcio",
+          "club": "Vibonese",
           "db_id": 6782
         },
         {
@@ -579,7 +579,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Calcio Avola 1949",
+          "club": "Avola",
           "sources": [
             "https://www.calcioavola1949.it/groups/263962328722/prima-squadra",
             "https://www.notiziariocalcio.com/serie-d/avola-colpo-esterno-castrumfavara-gol-langella-378102",
@@ -798,7 +798,7 @@
           ]
         },
         {
-          "club": "Città di Gela",
+          "club": "Gela",
           "sources": [
             "https://www.corrieredigela.com/2026/09/03/calcio-serie-d-biancazzurri-verso-lesordio-tra-calciomercato-e-precampionato/",
             "https://quotidianodigela.it/live-gela-milazzo-finita",
@@ -990,23 +990,23 @@
           "db_id": 7639
         },
         {
-          "club": "Brindisi Football Club",
+          "club": "Brindisi",
           "db_id": 7709
         },
         {
-          "club": "Ebolitana Calcio 1925",
+          "club": "Ebolitana",
           "db_id": 7697
         },
         {
-          "club": "FBC Gravina",
+          "club": "Gravina",
           "db_id": 4444
         },
         {
-          "club": "Fidelis Andria 2018",
+          "club": "Fidelis Andria",
           "db_id": 473
         },
         {
-          "club": "Flegrea Puteolana",
+          "club": "Turris",
           "db_id": 480
         },
         {
@@ -1014,23 +1014,23 @@
           "db_id": 984
         },
         {
-          "club": "Gladiator 1924",
+          "club": "Gladiator",
           "db_id": 7711
         },
         {
-          "club": "Ischia Calcio",
+          "club": "Ischia",
           "db_id": 7625
         },
         {
-          "club": "Manfredonia Calcio 1932",
+          "club": "Manfredonia",
           "db_id": 6779
         },
         {
-          "club": "Martina Calcio 1947",
+          "club": "Martina",
           "db_id": 6780
         },
         {
-          "club": "Melfi 1929",
+          "club": "Melfi",
           "db_id": 7710
         },
         {
@@ -1038,19 +1038,19 @@
           "db_id": 419
         },
         {
-          "club": "Nocerina Calcio 1910",
+          "club": "Nocerina",
           "db_id": 7627
         },
         {
-          "club": "Palmese (NA)",
+          "club": "Palmese",
           "db_id": 7708
         },
         {
-          "club": "Puteoli Real Normanna",
+          "club": "Real Normanna",
           "db_id": 3043
         },
         {
-          "club": "Real Forio 2014",
+          "club": "Real Forio",
           "db_id": 7674
         },
         {
@@ -1083,7 +1083,7 @@
           "db_id": 7638
         },
         {
-          "club": "Anzio Calcio 1924",
+          "club": "Anzio",
           "db_id": 7667
         },
         {
@@ -1099,7 +1099,7 @@
           "db_id": 7644
         },
         {
-          "club": "Città di Anagni Calcio",
+          "club": "Anagni",
           "db_id": 7695
         },
         {
@@ -1115,7 +1115,7 @@
           "db_id": 7659
         },
         {
-          "club": "Monastir 1983",
+          "club": "Monastir",
           "db_id": 7666
         },
         {
@@ -1123,19 +1123,19 @@
           "db_id": 6774
         },
         {
-          "club": "Polisportiva Ossese",
+          "club": "Ossese",
           "db_id": 7683
         },
         {
-          "club": "Sarnese 1926",
+          "club": "Sarnese",
           "db_id": 4437
         },
         {
-          "club": "Trastevere Calcio",
+          "club": "Trastevere",
           "db_id": 7665
         },
         {
-          "club": "Unipomezia 1938",
+          "club": "Unipomezia",
           "db_id": 4443
         },
         {
@@ -1143,7 +1143,7 @@
           "db_id": 7630
         },
         {
-          "club": "Viterbese 1908",
+          "club": "Viterbese",
           "db_id": 7664
         }
       ],
@@ -1151,7 +1151,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Viterbese 1908",
+          "club": "Viterbese",
           "sources": [
             "https://www.vigorcampagnanogialloblu.it/prima-squadra/",
             "https://www.tusciaweb.eu/2026/10/la-viterbese-batte-3-2-monastir-raggiunge-sardi-al-secondo-posto/",
@@ -1441,11 +1441,11 @@
           "db_id": 7691
         },
         {
-          "club": "Brian Lignano Calcio",
+          "club": "Brian Lignano",
           "db_id": 7688
         },
         {
-          "club": "Calcio Schio",
+          "club": "Schio",
           "db_id": 7661
         },
         {
@@ -1461,7 +1461,7 @@
           "db_id": 7658
         },
         {
-          "club": "Conegliano 1907",
+          "club": "Conegliano",
           "db_id": 7698
         },
         {
@@ -1481,7 +1481,7 @@
           "db_id": 7704
         },
         {
-          "club": "Luparense Football Club",
+          "club": "Luparense",
           "db_id": 7705
         },
         {
@@ -1493,15 +1493,15 @@
           "db_id": 7640
         },
         {
-          "club": "Sandonà 1922",
+          "club": "Sandonà",
           "db_id": 7641
         },
         {
-          "club": "Triestina Calcio 1918",
+          "club": "Triestina",
           "db_id": 3353
         },
         {
-          "club": "Union Clodiense Chioggia",
+          "club": "Clodiense",
           "db_id": 7656
         },
         {
@@ -1529,7 +1529,7 @@
           "db_id": 464
         },
         {
-          "club": "Angelana 1930",
+          "club": "Angelana",
           "db_id": 7696
         },
         {
@@ -1537,27 +1537,27 @@
           "db_id": 4465
         },
         {
-          "club": "Città di Lanciano F.C.",
+          "club": "Lanciano",
           "db_id": 7637
         },
         {
-          "club": "Città di Teramo 1913",
+          "club": "Teramo",
           "db_id": 3351
         },
         {
-          "club": "FC Vigor Senigallia",
+          "club": "Vigor Senigallia",
           "db_id": 6772
         },
         {
-          "club": "Foligno Calcio",
+          "club": "Foligno",
           "db_id": 7707
         },
         {
-          "club": "Forsempronese 1949",
+          "club": "Fossombrone",
           "db_id": 4428
         },
         {
-          "club": "Giulianova Calcio 1924",
+          "club": "Giulianova",
           "db_id": 4457
         },
         {
@@ -1565,15 +1565,15 @@
           "db_id": 7682
         },
         {
-          "club": "L'Aquila 1927",
+          "club": "L'Aquila",
           "db_id": 418
         },
         {
-          "club": "Maceratese 1922",
+          "club": "Maceratese",
           "db_id": 3342
         },
         {
-          "club": "Notaresco Calcio 1924",
+          "club": "Notaresco",
           "db_id": 4406
         },
         {
@@ -1585,15 +1585,15 @@
           "db_id": 6530
         },
         {
-          "club": "Santegidiese 1948",
+          "club": "Santegidiese",
           "db_id": 7669
         },
         {
-          "club": "Sporting Club Trestina",
+          "club": "Trestina",
           "db_id": 7653
         },
         {
-          "club": "Termoli 1920",
+          "club": "Termoli",
           "db_id": 6781
         }
       ],
@@ -1613,7 +1613,7 @@
       ],
       "line_up": [
         {
-          "club": "Aquila Montevarchi 1902",
+          "club": "Montevarchi",
           "db_id": 7671
         },
         {
@@ -1625,7 +1625,7 @@
           "db_id": 7686
         },
         {
-          "club": "GhiviBorgo VDS",
+          "club": "Ghiviborgo",
           "db_id": 7663
         },
         {
@@ -1633,7 +1633,7 @@
           "db_id": 7670
         },
         {
-          "club": "Lucchese Calcio",
+          "club": "Lucchese",
           "db_id": 7626
         },
         {
@@ -1661,23 +1661,23 @@
           "db_id": 4469
         },
         {
-          "club": "Scandicci 1908",
+          "club": "Scandicci",
           "db_id": 7699
         },
         {
-          "club": "Seravezza Pozzi Calcio",
+          "club": "Seravezza Pozzi",
           "db_id": 7657
         },
         {
-          "club": "Siena FC",
+          "club": "Siena",
           "db_id": 7629
         },
         {
-          "club": "Tau Calcio Altopascio",
+          "club": "Tau Altopascio",
           "db_id": 7676
         },
         {
-          "club": "Ternana Calcio",
+          "club": "Ternana",
           "db_id": 3352
         },
         {
@@ -1701,11 +1701,11 @@
       ],
       "line_up": [
         {
-          "club": "Arconatese 1926",
+          "club": "Arconatese",
           "db_id": 7646
         },
         {
-          "club": "Aurora Pro Patria 1919",
+          "club": "Pro Patria",
           "db_id": 3348
         },
         {
@@ -1713,7 +1713,7 @@
           "db_id": 4410
         },
         {
-          "club": "Castellanzese 1921",
+          "club": "Castellanzese",
           "db_id": 4454
         },
         {
@@ -1721,31 +1721,31 @@
           "db_id": 4448
         },
         {
-          "club": "Città di Pontedera",
+          "club": "Pontedera",
           "db_id": 3347
         },
         {
-          "club": "Correggese Calcio 1948",
+          "club": "Correggese",
           "db_id": 6527
         },
         {
-          "club": "Crema 1908",
+          "club": "Crema",
           "db_id": 4416
         },
         {
-          "club": "Lentigione Calcio",
+          "club": "Lentigione",
           "db_id": 6816
         },
         {
-          "club": "Oltrepò FBC Broni",
+          "club": "Oltrepò",
           "db_id": 4412
         },
         {
-          "club": "Pavia Calcio 1911",
+          "club": "Pavia",
           "db_id": 3186
         },
         {
-          "club": "Pistoiese Football Club",
+          "club": "Pistoiese",
           "db_id": 485
         },
         {
@@ -1753,11 +1753,11 @@
           "db_id": 488
         },
         {
-          "club": "Sant’Angelo 1907",
+          "club": "Sant'Angelo",
           "db_id": 6771
         },
         {
-          "club": "Solbiatese Calcio 1911",
+          "club": "Solbiatese",
           "db_id": 7642
         },
         {
@@ -1765,11 +1765,11 @@
           "db_id": 4427
         },
         {
-          "club": "Varese Football Club",
+          "club": "Varese",
           "db_id": 7692
         },
         {
-          "club": "Varesina Sport C.V.",
+          "club": "Varesina",
           "db_id": 4430
         }
       ],
@@ -1789,11 +1789,11 @@
       ],
       "line_up": [
         {
-          "club": "Calcio Brusaporto",
+          "club": "Brusaporto",
           "db_id": 4418
         },
         {
-          "club": "Calcio Pavonese",
+          "club": "Pavonese",
           "db_id": 7687
         },
         {
@@ -1809,7 +1809,7 @@
           "db_id": 7634
         },
         {
-          "club": "Fiorenzuola 1922",
+          "club": "Fiorenzuola",
           "db_id": 7624
         },
         {
@@ -1825,11 +1825,11 @@
           "db_id": 7678
         },
         {
-          "club": "Piacenza Calcio 1919",
+          "club": "Piacenza",
           "db_id": 484
         },
         {
-          "club": "Pro Palazzolo 1913",
+          "club": "Pro Palazzolo",
           "db_id": 6807
         },
         {
@@ -1841,11 +1841,11 @@
           "db_id": 3116
         },
         {
-          "club": "Scanzorosciate Calcio",
+          "club": "Scanzorosciate",
           "db_id": 4452
         },
         {
-          "club": "Tritium Calcio 1908",
+          "club": "Tritium",
           "db_id": 7632
         },
         {
@@ -1877,7 +1877,7 @@
       ],
       "line_up": [
         {
-          "club": "Alessandria Calcio 1912",
+          "club": "Alessandria",
           "db_id": 7623
         },
         {
@@ -1885,11 +1885,11 @@
           "db_id": 7645
         },
         {
-          "club": "Biellese 1902",
+          "club": "Biellese",
           "db_id": 7694
         },
         {
-          "club": "Borgosesia Calcio",
+          "club": "Borgosesia",
           "db_id": 7621
         },
         {
@@ -1897,15 +1897,15 @@
           "db_id": 6770
         },
         {
-          "club": "Celle Varazze F.B.C.",
+          "club": "Celle Varazze",
           "db_id": 7636
         },
         {
-          "club": "Chisola Calcio",
+          "club": "Chisola",
           "db_id": 7647
         },
         {
-          "club": "Derthona FBC 1908",
+          "club": "Derthona",
           "db_id": 7703
         },
         {
@@ -1917,7 +1917,7 @@
           "db_id": 7648
         },
         {
-          "club": "Imperia Calcio",
+          "club": "Imperia",
           "db_id": 7693
         },
         {
@@ -1925,11 +1925,11 @@
           "db_id": 7649
         },
         {
-          "club": "Ligorna 1922",
+          "club": "Ligorna",
           "db_id": 7655
         },
         {
-          "club": "Millesimo Calcio",
+          "club": "Millesimo",
           "db_id": 7690
         },
         {
@@ -1937,11 +1937,11 @@
           "db_id": 7701
         },
         {
-          "club": "Sanremese Calcio",
+          "club": "Sanremese",
           "db_id": 7622
         },
         {
-          "club": "Sestri Levante 1919",
+          "club": "Sestri Levante",
           "db_id": 7631
         },
         {
@@ -1953,7 +1953,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Millesimo Calcio",
+          "club": "Millesimo",
           "sources": [
             "https://www.ivg.it/2026/07/millesimo-al-via-la-preparazione-verso-la-storica-serie-d",
             "https://www.settimanasport.com/2026/08/23/leggi-notizia/argomenti/serie-d-3/articolo/coppa-italia-serie-d-millesimo-fezzanese-live.html",

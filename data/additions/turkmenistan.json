@@ -18,27 +18,27 @@
       ],
       "line_up": [
         {
-          "club": "Altyn Asyr FK Aşgabat",
+          "club": "Altyn Asyr",
           "db_id": 10125
         },
         {
-          "club": "Aşgabat FK",
+          "club": "Aşgabat",
           "db_id": 10122
         },
         {
-          "club": "FK Ahal Änew",
+          "club": "Ahal",
           "db_id": 10014
         },
         {
-          "club": "FK Arkadag",
+          "club": "Arkadag",
           "db_id": 9720
         },
         {
-          "club": "Köpetdag Aşgabat FK",
+          "club": "Köpetdag",
           "db_id": 9999
         },
         {
-          "club": "Merw FK Mary",
+          "club": "Merw",
           "db_id": 10008
         },
         {
@@ -46,7 +46,7 @@
           "db_id": 10005
         },
         {
-          "club": "Şagadam FK Türkmenbaşy",
+          "club": "Şagadam",
           "db_id": 10015
         }
       ],

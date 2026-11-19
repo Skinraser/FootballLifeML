@@ -1,0 +1,115 @@
+{
+ "id": "cfu-shield",
+ "name": "CFU Club Shield",
+ "short": "Club Shield",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "AIA",
+     "ARU",
+     "ATG",
+     "BAH",
+     "BER",
+     "BRB",
+     "CAY",
+     "CUB",
+     "CUW",
+     "DMA",
+     "GRN",
+     "GUY",
+     "LCA",
+     "MSR",
+     "PUR",
+     "SKN",
+     "TCA",
+     "VGB",
+     "VIN",
+     "VIR"
+    ],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "shield-ko",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "For the Caribbean's smaller leagues"
+  ]
+ },
+ "stages": [
+  {
+   "id": "shield-ko",
+   "name": "Knockout rounds",
+   "kind": "knockout",
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "open",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "shield-final",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": [
+    "the format before the final"
+   ]
+  },
+  {
+   "id": "shield-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "car-gs",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "car-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-02"
+   ],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the size (20 or 22 clubs) and who may enter: Mount Pleasant (JAM) won it in 2026 as Caribbean Cup holder"
+ ]
+}

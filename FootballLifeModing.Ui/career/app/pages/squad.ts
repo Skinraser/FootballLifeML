@@ -1,28 +1,49 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { RouterLink } from '@angular/router';
 import { reason, reasonShort, reasonTag, money, status } from '../core/format';
 import { DressingRoomView, PlayerCard, SquadRow } from '../core/models';
 import { CareerPage } from '../shared/career-page';
 import { confirm, firstValue, openCareerDialog } from '../shared/dialogs';
 import { NegotiationDialog, TalkData, TalkKind } from '../shared/negotiation-dialog';
 
-/** The four columns of the depth chart, and which positions each one gathers. */
-const LINES: { key: string; name: string; colour: string; of: string[]; roles: [string, string[]][] }[] = [
-  { key: 'GK', name: 'Goalkeepers', colour: '#F5B83D', of: ['GK'], roles: [['Keepers', ['GK']]] },
-  {
-    key: 'DEF', name: 'Defenders', colour: '#5AA9FF', of: ['CB', 'LB', 'RB'],
-    roles: [['Centre-backs', ['CB']], ['Full-backs', ['LB', 'RB']]],
-  },
-  {
-    key: 'MID', name: 'Midfielders', colour: '#3DD9C1', of: ['DMF', 'CMF', 'LMF', 'RMF', 'AMF'],
-    roles: [['Holding', ['DMF']], ['Central', ['CMF']], ['Wide & attacking', ['LMF', 'RMF', 'AMF']]],
-  },
-  {
-    key: 'ATT', name: 'Forwards', colour: '#FF8C97', of: ['LWF', 'RWF', 'SS', 'CF'],
-    roles: [['Wingers', ['LWF', 'RWF']], ['Strikers', ['SS', 'CF']]],
-  },
+/** The four lines of a squad, the positions each gathers, and the colour it is drawn in. */
+const LINES: { key: string; name: string; colour: string; of: string[] }[] = [
+  { key: 'GK', name: 'Goalkeepers', colour: '#F5B83D', of: ['GK'] },
+  { key: 'DEF', name: 'Defenders', colour: '#5AA9FF', of: ['CB', 'LB', 'RB'] },
+  { key: 'MID', name: 'Midfielders', colour: '#3DD9C1', of: ['DMF', 'CMF', 'LMF', 'RMF', 'AMF'] },
+  { key: 'ATT', name: 'Forwards', colour: '#FF8C97', of: ['LWF', 'RWF', 'SS', 'CF'] },
 ];
+
+/** Keeper first, forwards last, as a squad list reads (CareerGame.Order). */
+const POSITIONS = ['GK', 'LB', 'CB', 'RB', 'DMF', 'CMF', 'LMF', 'RMF', 'AMF', 'LWF', 'RWF', 'SS', 'CF'];
+const order = (position: string) => {
+  const i = POSITIONS.indexOf(position);
+  return i < 0 ? POSITIONS.length : i;
+};
+
+/** The columns of the squad list, and how a row is read for sorting by each; position sorts by the list's own order. */
+const COLUMNS: { key: string; label: string; title: string; num?: boolean; value?: (r: SquadRow) => number | string | null }[] = [
+  { key: 'pos', label: 'Pos', title: 'Position' },
+  { key: 'name', label: 'Player', title: 'Name', value: r => r.name },
+  { key: 'age', label: 'Age', title: 'Age', num: true, value: r => r.age },
+  { key: 'ovr', label: 'Ovr', title: 'Level', num: true, value: r => r.level },
+  { key: 'pot', label: 'Pot', title: 'What the staff think he can become', num: true,
+    value: r => (r.potential ? Number(r.potential.split(/[^0-9]+/).filter(Boolean).pop()) : null) },
+  { key: 'chg', label: '±', title: 'Level gained since the season began', num: true, value: r => r.levelChange },
+  { key: 'fit', label: 'Fit', title: 'Fitness', num: true, value: r => r.fitness },
+  { key: 'form', label: 'Form', title: 'Form over the last five', num: true, value: r => r.form },
+  { key: 'apps', label: 'Apps', title: 'Appearances this season', num: true, value: r => r.apps },
+  { key: 'goals', label: 'G', title: 'Goals this season', num: true, value: r => r.goals },
+  { key: 'ast', label: 'A', title: 'Assists this season', num: true, value: r => r.assists },
+  { key: 'rating', label: 'Rtg', title: 'Average match rating', num: true, value: r => r.rating },
+  { key: 'value', label: 'Value', title: 'Market value', num: true, value: r => r.value },
+  { key: 'wage', label: 'Wage', title: 'Wage a week', num: true, value: r => r.wage },
+  { key: 'role', label: 'Role', title: 'Squad status', value: r => r.status },
+  { key: 'ends', label: 'Contract', title: 'When his contract ends', num: true, value: r => r.contractEnds },
+];
+
+/** Columns that read best smallest first when you first sort by them. */
+const ASCENDING = new Set(['pos', 'name', 'age', 'ends', 'role']);
 
 /** The six sides of the radar, and the abilities each one averages. */
 const RADAR: [string, string[]][] = [
@@ -35,12 +56,11 @@ const RADAR: [string, string[]][] = [
 ];
 
 /**
- * The squad as the design canvas draws it: the shape of it across the top, a depth chart of four
- * columns under that, and the player you have picked opened out beside them.
+ * The squad: the shape of it across the top, one list of every player under that (by position
+ * until you sort it by another column), and the player you have picked opened out beside it.
  */
 @Component({
   selector: 'fl-squad',
-  imports: [RouterLink],
   template: `
     <div class="squad">
       <!-- --------------------------------------------------- the shape of it -->
@@ -50,7 +70,6 @@ const RADAR: [string, string[]][] = [
           <h1>Squad</h1>
           <p>Avg level <b class="n">{{ averages().level }}</b> · age <b class="n">{{ averages().age }}</b>
              · value <b class="n">{{ money(averages().value) }}</b></p>
-          <a class="to-stats" routerLink="/squad/stats">Statistics by position ›</a>
         </div>
 
         @for (m of minis(); track m.title) {
@@ -80,55 +99,49 @@ const RADAR: [string, string[]][] = [
         </section>
       </div>
 
-      <!-- ------------------------------------------------------- depth chart -->
+      <!-- ------------------------------------------------------- the squad list -->
       <div class="body">
-        <section class="depth" aria-label="Depth chart">
-          @for (c of columns(); track c.key) {
-            <div class="panel line">
-              <i class="rule" aria-hidden="true" [style.background]="c.colour" [style.boxShadow]="'0 0 18px ' + c.colour"></i>
-              <div class="line-head">
-                <div>
-                  <h2>{{ c.name }}</h2>
-                  <small>{{ c.count }} players</small>
-                </div>
-                <div class="ring" role="img" [attr.aria-label]="c.name + ' average level ' + c.avg"
-                     [style.background]="'conic-gradient(' + c.colour + ' 0 ' + c.avg + '%, rgba(255,255,255,.08) ' + c.avg + '% 100%)'">
-                  <span class="n">{{ c.avg }}</span>
-                </div>
-              </div>
-              <div class="players">
-                @for (g of c.groups; track g.role) {
-                  <div class="role"><span class="label">{{ g.role }}</span><i></i></div>
-                  @for (p of g.players; track p.id) {
-                    <button class="pr" [class.on]="p.id === picked()" (click)="pick(p.id)"
-                            [attr.aria-current]="p.id === picked()">
-                      <span class="disc" [style.background]="'conic-gradient(' + c.colour + ' 0 ' + p.fitness + '%, rgba(255,255,255,.08) ' + p.fitness + '% 100%)'">
-                        <span>{{ initials(p.name) }}</span>
-                      </span>
-                      <span class="who">
-                        <span class="line1">
-                          <span class="nm">{{ shortName(p.name) }}</span>
-                          @if (p.slot) { <span class="xi">XI</span> }
-                        </span>
-                        <span class="line2">
-                          @if (p.unavailable) {
-                            <!-- why he cannot play matters more than his age does, so it takes the line -->
-                            <span class="flag out" [title]="reason(p.unavailable)">{{ reasonTag(p.unavailable) }}</span>
-                            <small class="why" [title]="reason(p.unavailable)">{{ reasonShort(p.unavailable) }}</small>
-                          } @else {
-                            <span>{{ p.age }} · {{ p.position }}</span>
-                            @if (p.contractEnds && endingSoon(p)) { <span class="flag ends">ENDS</span> }
-                          }
-                        </span>
-                      </span>
-                      <span class="ovr n" [class]="tier(p.level)">{{ p.level }}</span>
-                    </button>
+        <section class="panel list" aria-label="Squad list">
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  @for (c of cols; track c.key) {
+                    <th [class.num]="c.num" [class.on]="sort().key === c.key" [title]="c.title" (click)="sortBy(c.key)">{{ c.label }}{{ arrow(c.key) }}</th>
                   }
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of list(); track p.id; let i = $index) {
+                  <tr [class.on]="p.id === picked()" [class.gap]="newLine(i)" (click)="pick(p.id)" [attr.aria-selected]="p.id === picked()">
+                    <td><span class="pos" [style.background]="lineColour(p.position) + '22'" [style.color]="lineColour(p.position)">{{ p.position }}</span></td>
+                    <td class="name">
+                      <span class="nm">{{ p.name }}</span>
+                      @if (p.slot) { <span class="xi" title="In your starting XI">XI</span> }
+                      @if (p.unavailable) { <span class="flag out" [title]="reason(p.unavailable)">{{ reasonTag(p.unavailable) }}</span> }
+                      @if (p.loan) { <span class="flag loan" [title]="p.loan">LOAN</span> }
+                    </td>
+                    <td class="num">{{ p.age }}</td>
+                    <td class="num"><span class="ovr n" [class]="tier(p.level)">{{ p.level }}</span></td>
+                    <td class="num pot">{{ p.potential ?? '' }}</td>
+                    <td class="num" [class.up]="p.levelChange > 0" [class.down]="p.levelChange < 0">{{ p.levelChange > 0 ? '+' + p.levelChange : p.levelChange || '' }}</td>
+                    <td class="num" [style.color]="fitColour(p.fitness)">{{ p.fitness }}%</td>
+                    <td class="num">{{ p.form.toFixed(1) }}</td>
+                    <td class="num">{{ p.apps }}</td>
+                    <td class="num">{{ p.goals }}</td>
+                    <td class="num">{{ p.assists }}</td>
+                    <td class="num">{{ p.rating?.toFixed(2) ?? '—' }}</td>
+                    <td class="num">{{ money(p.value) }}</td>
+                    <td class="num">{{ money(p.wage) }}</td>
+                    <td class="role">{{ status(p.status) }}</td>
+                    <td class="num" [class.ends]="endingSoon(p)">{{ ends(p.contractEnds) }}</td>
+                  </tr>
+                } @empty {
+                  <tr><td class="empty-state" [attr.colspan]="cols.length">Nobody in the squad.</td></tr>
                 }
-                @if (c.count === 0) { <p class="empty-state">Nobody here.</p> }
-              </div>
-            </div>
-          }
+              </tbody>
+            </table>
+          </div>
         </section>
 
         <!-- ------------------------------------------------ the chosen player -->
@@ -216,13 +229,14 @@ const RADAR: [string, string[]][] = [
               </div>
             </div>
           } @else {
-            <p class="empty-state">Choose a player from the depth chart.</p>
+            <p class="empty-state">Choose a player from the list.</p>
           }
         </aside>
       </div>
     </div>
   `,
   styles: `
+    :host { display: block; min-width: 0; height: 100%; contain: inline-size; }
     .squad { display: flex; flex-direction: column; gap: 18px; min-height: 100%; }
     .muted { color: var(--faint); font-size: 12px; }
     .small { font-size: 11px; }
@@ -236,9 +250,6 @@ const RADAR: [string, string[]][] = [
     .strip h1 { font-size: 46px; margin-top: 8px; }
     .strip .title p { margin: 8px 0 0; font-size: 13px; color: var(--faint); }
     .strip .title b { color: var(--text); font-size: 15px; }
-    .strip .title .to-stats { margin-top: 8px; align-self: flex-start; font: 600 12px var(--body-font); color: var(--accent);
-      text-decoration: none; }
-    .strip .title .to-stats:hover { text-decoration: underline; }
 
     .mini { flex: 1; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
     .mini-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -253,42 +264,40 @@ const RADAR: [string, string[]][] = [
     .warn i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
     .warn b { font-weight: 600; }
 
-    /* -------------------------------------------------------- the depth chart */
+    /* --------------------------------------------------------- the squad list */
     .body { flex: 1; min-height: 0; display: flex; gap: 18px; }
-    .depth { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .line { display: flex; flex-direction: column; min-height: 0; padding: 0; }
-    .line .rule { position: absolute; left: 0; right: 0; top: 0; height: 3px; }
-    .line-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 10px; }
-    .line-head > div { flex: 1; min-width: 0; }
-    .line-head h2 { font-size: 22px; }
-    .line-head small { display: block; font-size: 12px; color: var(--faint); margin-top: 4px; }
-    .line-head .ring { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-    .line-head .ring .n { width: 38px; height: 38px; border-radius: 50%; background: #111827; display: grid; place-items: center; font-size: 15px; }
-    .players { flex: 1; overflow-y: auto; padding: 0 10px 10px; }
-    .role { display: flex; align-items: center; gap: 8px; padding: 8px 6px 6px; }
-    .role i { flex: 1; height: 1px; background: rgba(255, 255, 255, .06); }
-    .role .label { font-size: 10px; }
-
-    .pr { display: grid; grid-template-columns: 38px minmax(0, 1fr) 34px; gap: 10px; align-items: center; width: 100%;
-      padding: 7px 8px; border: 1px solid transparent; border-radius: 12px; background: none; color: var(--text);
-      text-align: left; font: inherit; cursor: pointer; }
-    .pr:hover { background: rgba(255, 255, 255, .05); }
-    .pr.on { background: rgba(245, 184, 61, .08); border-color: var(--accent-line); }
-    .disc { width: 38px; height: 38px; border-radius: 50%; padding: 2px; box-sizing: border-box; display: grid; place-items: center; }
-    .disc > span { width: 100%; height: 100%; border-radius: 50%; background: #1a2234; display: grid; place-items: center;
-      font: 700 11px var(--body-font); color: var(--text-2); }
-    .pr .line1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
-    .pr .nm { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pr .xi { font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 1px 5px; border-radius: 4px;
-      background: var(--accent-soft); color: var(--accent); }
-    .pr .line2 { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--faint); }
-    .pr .flag { font-size: 9px; font-weight: 700; letter-spacing: .06em; padding: 1px 5px; border-radius: 4px; }
-    .pr .flag.out { background: var(--danger-soft); color: var(--pink); }
+    .list { flex: 1; min-width: 0; min-height: 0; padding: 0; overflow: hidden; }
+    .scroll { height: 100%; width: 100%; overflow: auto; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th { position: sticky; top: 0; z-index: 1; background: var(--card-face, #121a2c); text-align: left; padding: 12px 10px;
+      font: italic 800 11px 'Barlow', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+      border-bottom: 2px solid var(--warning); white-space: nowrap; cursor: pointer; user-select: none; }
+    th.on { color: var(--text); }
+    td { padding: 6px 10px; border-bottom: 1px solid var(--row-line, rgba(255, 255, 255, .06)); white-space: nowrap; }
+    .num { text-align: right; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover td { background: rgba(255, 255, 255, .03); }
+    tbody tr.gap td { border-top: 1px solid var(--line-strong); }
+    tbody tr.on td { background: rgba(245, 184, 61, .08); }
+    tbody tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+    td .pos { display: inline-block; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 700;
+      letter-spacing: .06em; padding: 2px 6px; border-radius: 5px; }
+    td.name { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+    td.name .nm { font-weight: 600; }
+    td.name .xi, td.name .flag { margin-left: 6px; font-size: 9px; font-weight: 700; letter-spacing: .08em; padding: 1px 5px;
+      border-radius: 4px; vertical-align: 1px; }
+    td.name .xi { background: var(--accent-soft); color: var(--accent); }
+    td.name .flag.out { background: var(--danger-soft); color: var(--pink); }
+    td.name .flag.loan { background: rgba(90, 169, 255, .14); color: var(--info); }
+    td.pot { color: #b3a8ff; }
+    td.up { color: var(--good); }
+    td.down { color: var(--pink); }
+    td.ends { color: var(--accent); font-weight: 700; }
+    td.role { color: var(--muted); }
+    .ovr { display: inline-grid; place-items: center; min-width: 30px; height: 24px; border-radius: 7px; font-size: 14px; }
     .out-line { margin-top: 6px; display: inline-block; padding: 3px 10px; border-radius: 999px;
       background: var(--danger-soft); color: var(--danger); font: 600 11.5px var(--body-font); }
-    .pr .why { color: var(--danger); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pr .flag.ends { background: var(--warning-soft); color: var(--accent); }
-    .pr .ovr { height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 18px; }
+    .empty-state { text-align: center; padding: 30px; }
 
     .ovr.t90 { background: rgba(43, 182, 115, .18); color: #7fdca9; box-shadow: inset 0 0 0 1px rgba(43, 182, 115, .35); }
     .ovr.t80 { background: rgba(61, 217, 193, .16); color: #6fe6d3; box-shadow: inset 0 0 0 1px rgba(61, 217, 193, .32); }
@@ -366,7 +375,7 @@ const RADAR: [string, string[]][] = [
     @media (max-width: 1500px) {
       .body { flex-direction: column; }
       .man { flex: none; }
-      .depth { min-height: 420px; }
+      .list { flex: none; height: 520px; }
     }
   `,
 })
@@ -439,19 +448,53 @@ export class SquadPage extends CareerPage {
     return out.slice(0, 5);
   });
 
-  // -------------------------------------------------------- the depth chart
+  // --------------------------------------------------------- the squad list
 
-  protected readonly columns = computed(() =>
-    LINES.map(l => {
-      const players = this.rows().filter(r => l.of.includes(r.position));
-      const avg = players.length ? Math.round(players.reduce((n, r) => n + r.level, 0) / players.length) : 0;
-      return {
-        key: l.key, name: l.name, colour: l.colour, count: players.length, avg,
-        groups: l.roles
-          .map(([role, of]) => ({ role, players: players.filter(p => of.includes(p.position)).sort((a, b) => b.level - a.level) }))
-          .filter(g => g.players.length > 0),
-      };
-    }));
+  protected readonly cols = COLUMNS;
+  /** The column the list is sorted by; by position, keeper first, until you pick another. */
+  protected readonly sort = signal<{ key: string; desc: boolean }>({ key: 'pos', desc: false });
+
+  protected readonly list = computed(() => {
+    const { key, desc } = this.sort();
+    const byPos = (a: SquadRow, b: SquadRow) => order(a.position) - order(b.position) || b.level - a.level;
+    const col = COLUMNS.find(c => c.key === key);
+    if (!col?.value) return [...this.rows()].sort((a, b) => (desc ? -1 : 1) * byPos(a, b));
+    const get = col.value;
+    return [...this.rows()].sort((a, b) => {
+      const x = get(a), y = get(b);
+      if (x === y) return byPos(a, b);
+      if (x === null) return 1;
+      if (y === null) return -1;
+      const c = typeof x === 'string' ? x.localeCompare(y as string) : x - (y as number);
+      return desc ? -c : c;
+    });
+  });
+
+  /** A rule above the first man of each line, while the list reads by position. */
+  protected newLine(i: number): boolean {
+    if (i === 0 || this.sort().key !== 'pos') return false;
+    const l = this.list();
+    return this.lineOf(l[i].position) !== this.lineOf(l[i - 1].position);
+  }
+
+  private lineOf(position: string): string {
+    return LINES.find(l => l.of.includes(position))?.key ?? '';
+  }
+
+  protected sortBy(key: string) {
+    this.sort.update(s => (s.key === key ? { key, desc: !s.desc } : { key, desc: !ASCENDING.has(key) }));
+  }
+
+  protected arrow(key: string): string {
+    const s = this.sort();
+    return s.key === key ? (s.desc ? ' ▾' : ' ▴') : '';
+  }
+
+  /** 2028-06-30 → Jun 2028 */
+  protected ends(iso: string | null): string {
+    if (!iso) return '—';
+    return new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  }
 
   protected lineColour(position: string): string {
     return LINES.find(l => l.of.includes(position))?.colour ?? '#8A94A8';
@@ -476,7 +519,7 @@ export class SquadPage extends CareerPage {
   protected endingSoon(r: SquadRow): boolean {
     const season = this.state.info()?.season ?? '';
     const by = Number(season.slice(0, 4)) + 1;
-    return !!r.contractEnds && Number(r.contractEnds.slice(-4)) <= by;
+    return !!r.contractEnds && Number(r.contractEnds.slice(0, 4)) <= by;
   }
 
   // ------------------------------------------------------- the chosen player

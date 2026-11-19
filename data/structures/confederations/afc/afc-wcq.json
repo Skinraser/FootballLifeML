@@ -1,0 +1,98 @@
+{
+ "id": "afc-wcq",
+ "name": "FIFA World Cup qualification",
+ "short": "World Cup qualifying",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "all",
+      "stage": "afc-wcq-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Every AFC association enters"
+  ]
+ },
+ "stages": [
+  {
+   "id": "afc-wcq-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 46,
+   "groups": 8,
+   "meetings": 2,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2028-09-20",
+    "2028-09-24",
+    "2028-09-28",
+    "2028-10-02",
+    "2028-11-14",
+    "2028-11-18",
+    "2029-03-20",
+    "2029-03-24",
+    "2029-06-05",
+    "2029-06-09"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "best": 8,
+     "to": "fifa/wc-gs",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "best": 1,
+     "to": "fifa/wc-ipo",
+     "next": false
+    }
+   ],
+   "notes": [
+    "Played over the international windows of 2028 and 2029"
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "Eight groups in one round rather than the AFC's real three rounds; the 2030 format was not published"
+ ]
+}

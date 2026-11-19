@@ -23,47 +23,47 @@
       ],
       "line_up": [
         {
-          "club": "AJ Auxerre",
+          "club": "Auxerre",
           "db_id": 44
         },
         {
-          "club": "AS Monaco",
+          "club": "Monaco",
           "db_id": 13
         },
         {
-          "club": "Angers SCO",
+          "club": "Angers",
           "db_id": 142
         },
         {
-          "club": "ESTAC Troyes",
+          "club": "Troyes",
           "db_id": 150
         },
         {
-          "club": "FC Lorient",
+          "club": "Lorient",
           "db_id": 147
         },
         {
-          "club": "Havre AC",
+          "club": "Le Havre",
           "db_id": 146
         },
         {
-          "club": "LOSC Lille",
+          "club": "Lille",
           "db_id": 67
         },
         {
-          "club": "Le Mans FC",
+          "club": "Le Mans",
           "db_id": 66
         },
         {
-          "club": "OGC Nice",
+          "club": "Nice",
           "db_id": 70
         },
         {
-          "club": "Olympique Lyonnais",
+          "club": "Lyon",
           "db_id": 45
         },
         {
-          "club": "Olympique de Marseille",
+          "club": "Marseille",
           "db_id": 14
         },
         {
@@ -75,23 +75,23 @@
           "db_id": 15
         },
         {
-          "club": "RC Lens",
+          "club": "Lens",
           "db_id": 46
         },
         {
-          "club": "RC Strasbourg Alsace",
+          "club": "Strasbourg",
           "db_id": 262
         },
         {
-          "club": "Stade Brestois 29",
+          "club": "Brest",
           "db_id": 171
         },
         {
-          "club": "Stade Rennais FC",
+          "club": "Rennes",
           "db_id": 71
         },
         {
-          "club": "Toulouse FC",
+          "club": "Toulouse",
           "db_id": 73
         }
       ],
@@ -109,75 +109,75 @@
       ],
       "line_up": [
         {
-          "club": "AS Nancy Lorraine",
+          "club": "Nancy",
           "db_id": 148
         },
         {
-          "club": "AS Saint-Étienne",
+          "club": "Saint-Étienne",
           "db_id": 149
         },
         {
-          "club": "Clermont Foot 63",
+          "club": "Clermont",
           "db_id": 144
         },
         {
-          "club": "Dijon FCO",
+          "club": "Dijon",
           "db_id": 6818
         },
         {
-          "club": "En Avant Guingamp",
+          "club": "Guingamp",
           "db_id": 65
         },
         {
-          "club": "FC Annecy",
+          "club": "Annecy",
           "db_id": 328
         },
         {
-          "club": "FC Metz",
+          "club": "Metz",
           "db_id": 243
         },
         {
-          "club": "FC Nantes",
+          "club": "Nantes",
           "db_id": 69
         },
         {
-          "club": "FC Sochaux-Montbéliard",
+          "club": "Sochaux",
           "db_id": 72
         },
         {
-          "club": "Grenoble Foot 38",
+          "club": "Grenoble",
           "db_id": 285
         },
         {
-          "club": "Montpellier Hérault SC",
+          "club": "Montpellier",
           "db_id": 68
         },
         {
-          "club": "Pau FC",
+          "club": "Pau",
           "db_id": 295
         },
         {
-          "club": "Red Star FC",
+          "club": "Red Star",
           "db_id": 261
         },
         {
-          "club": "Rodez Aveyron Football",
+          "club": "Rodez",
           "db_id": 286
         },
         {
-          "club": "Stade Lavallois MFC",
+          "club": "Laval",
           "db_id": 145
         },
         {
-          "club": "Stade de Reims",
+          "club": "Reims",
           "db_id": 172
         },
         {
-          "club": "US Boulogne CO",
+          "club": "Boulogne",
           "db_id": 258
         },
         {
-          "club": "USL Dunkerque",
+          "club": "Dunkerque",
           "db_id": 259
         }
       ],
@@ -196,35 +196,35 @@
       ],
       "line_up": [
         {
-          "club": "AS Cannes",
+          "club": "Cannes",
           "db_id": 6767
         },
         {
-          "club": "Amiens SC",
+          "club": "Amiens",
           "db_id": 257
         },
         {
-          "club": "Bourg en Bresse 01",
+          "club": "Bourg-en-Bresse",
           "db_id": 2394
         },
         {
-          "club": "FC Versailles",
+          "club": "Versailles",
           "db_id": 3295
         },
         {
-          "club": "FC Villefranche",
+          "club": "Villefranche",
           "db_id": 3297
         },
         {
-          "club": "Football Club Fleury 91",
+          "club": "Fleury",
           "db_id": 4628
         },
         {
-          "club": "Football Club Rouen 1899",
+          "club": "Rouen",
           "db_id": 7146
         },
         {
-          "club": "Le Puy Foot 43",
+          "club": "Le Puy",
           "db_id": 6974
         },
         {
@@ -232,39 +232,39 @@
           "db_id": 2461
         },
         {
-          "club": "Quevilly-Rouen Metropole",
+          "club": "Quevilly-Rouen",
           "db_id": 4619
         },
         {
-          "club": "SC Aubagne Air Bel",
+          "club": "Aubagne",
           "db_id": 3209
         },
         {
-          "club": "SC Bastia",
+          "club": "Bastia",
           "db_id": 64
         },
         {
-          "club": "Stade Malherbe Caen",
+          "club": "Caen",
           "db_id": 143
         },
         {
-          "club": "US Concarneau",
+          "club": "Concarneau",
           "db_id": 3720
         },
         {
-          "club": "US Orléans",
+          "club": "Orléans",
           "db_id": 3291
         },
         {
-          "club": "US Thionville Lusitanos",
+          "club": "Thionville Lusitanos",
           "db_id": 2722
         },
         {
-          "club": "Valenciennes FC",
+          "club": "Valenciennes",
           "db_id": 174
         },
         {
-          "club": "Vendée FC La Roche",
+          "club": "La Roche VF",
           "db_id": 3201
         }
       ],
@@ -283,7 +283,7 @@
       ],
       "line_up": [
         {
-          "club": "Angoulême Charente FC",
+          "club": "Angoulême",
           "db_id": 3266
         },
         {
@@ -291,27 +291,27 @@
           "db_id": 6843
         },
         {
-          "club": "Dinan Léhon FC",
+          "club": "Dinan-Léhon",
           "db_id": 3690
         },
         {
-          "club": "Football Club de Chauray",
+          "club": "Chauray",
           "db_id": 6862
         },
         {
-          "club": "Garde Saint-Ivy Pontivy",
+          "club": "Pontivy",
           "db_id": 3269
         },
         {
-          "club": "Le Poiré-sur-Vie VF",
+          "club": "Le Poiré-sur-Vie",
           "db_id": 6721
         },
         {
-          "club": "Olympique Saumur FC",
+          "club": "Saumur",
           "db_id": 3730
         },
         {
-          "club": "SCS Locminé",
+          "club": "Locminé",
           "db_id": 3721
         },
         {
@@ -319,38 +319,38 @@
           "db_id": 7159
         },
         {
-          "club": "Tarbes Pyrénées Football",
+          "club": "Tarbes",
           "db_id": 3284
         },
         {
-          "club": "US Avranches",
+          "club": "Avranches",
           "db_id": 3286
         },
         {
-          "club": "US Granville",
+          "club": "Granville",
           "db_id": 3300
         },
         {
-          "club": "US Saint-Malo",
+          "club": "Saint-Malo",
           "db_id": 3274
         },
         {
-          "club": "Vendée Herbiers Football",
+          "club": "Les Herbiers",
           "db_id": 5582
         },
         {
-          "club": "Voltigeurs Châteaubriant",
+          "club": "Châteaubriant",
           "db_id": 2399
         },
         {
-          "club": "FC Lorient II",
+          "club": "Lorient II",
           "db_id": null,
           "from": "promoted from National 3 in 2025 (reserve side of FC Lorient)"
         }
       ],
       "leaving": [
         {
-          "club": "FC Girondins de Bordeaux",
+          "club": "Bordeaux",
           "db_id": 7036,
           "to_league": null,
           "why": "excluded by the DNCG on 30 June 2026 (appeal rejected 15 July); plays in the fifth tier (National 2, ex-National 3), not in the database"
@@ -358,7 +358,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FC Lorient II",
+          "name": "Lorient II",
           "short_name": "Lorient II",
           "sources": [
             "https://www.besoccer.com/team/squad/lorient-ii",
@@ -634,35 +634,35 @@
       ],
       "line_up": [
         {
-          "club": "AS Furiani-Agliani",
+          "club": "Furiani-Agliani",
           "db_id": 3691
         },
         {
-          "club": "Biesheim ASC",
+          "club": "Biesheim",
           "db_id": 6724
         },
         {
-          "club": "Entente Feignies Aulnoye",
+          "club": "Feignies-Aulnoye",
           "db_id": 4744
         },
         {
-          "club": "FC Chambly Oise",
+          "club": "Chambly",
           "db_id": 6997
         },
         {
-          "club": "FC SR Haguenau",
+          "club": "Haguenau",
           "db_id": 3255
         },
         {
-          "club": "Football Club Borgo",
+          "club": "Borgo",
           "db_id": 2817
         },
         {
-          "club": "Football Club Dieppois",
+          "club": "Dieppe",
           "db_id": 2385
         },
         {
-          "club": "Football Club Montlouis",
+          "club": "Montlouis",
           "db_id": 2500
         },
         {
@@ -670,31 +670,31 @@
           "db_id": 6922
         },
         {
-          "club": "SAS Epinal",
+          "club": "Épinal",
           "db_id": 7224
         },
         {
-          "club": "St-Pryvé St-Hilaire FC",
+          "club": "Saint-Pryvé Saint-Hilaire",
           "db_id": 6873
         },
         {
-          "club": "Stadium Racing Colmar",
+          "club": "Colmar",
           "db_id": 4743
         },
         {
-          "club": "US Chantilly",
+          "club": "Chantilly",
           "db_id": 2398
         },
         {
-          "club": "US Créteil-Lusitanos",
+          "club": "Créteil",
           "db_id": 3287
         },
         {
-          "club": "US Lusitanos Saint-Maur",
+          "club": "Saint-Maur Lusitanos",
           "db_id": 3275
         },
         {
-          "club": "US Pays du Valois",
+          "club": "Pays du Valois",
           "db_id": 4889
         }
       ],
@@ -714,19 +714,19 @@
       ],
       "line_up": [
         {
-          "club": "AS Saint-Priest",
+          "club": "Saint-Priest",
           "db_id": 3276
         },
         {
-          "club": "Andrézieux-Bouthéon FC",
+          "club": "Andrézieux",
           "db_id": 6840
         },
         {
-          "club": "Bourges Football Club",
+          "club": "Bourges",
           "db_id": 2629
         },
         {
-          "club": "Canet Roussillon FC",
+          "club": "Canet Roussillon",
           "db_id": 7106
         },
         {
@@ -734,11 +734,11 @@
           "db_id": 7093
         },
         {
-          "club": "EFC Fréjus Saint-Raphaël",
+          "club": "Fréjus Saint-Raphaël",
           "db_id": 6925
         },
         {
-          "club": "GFA Rumilly-Vallières 74",
+          "club": "Rumilly-Vallières",
           "db_id": 4794
         },
         {
@@ -750,11 +750,11 @@
           "db_id": 4625
         },
         {
-          "club": "Hyères 83 Football Club",
+          "club": "Hyères",
           "db_id": 2662
         },
         {
-          "club": "Istres FC",
+          "club": "Istres",
           "db_id": 7092
         },
         {
@@ -762,19 +762,19 @@
           "db_id": 2750
         },
         {
-          "club": "Lyon - La Duchère",
+          "club": "Lyon-La Duchère",
           "db_id": 2660
         },
         {
-          "club": "Nîmes Olympique",
+          "club": "Nîmes",
           "db_id": 7098
         },
         {
-          "club": "Sporting Club Toulon",
+          "club": "Toulon",
           "db_id": 4742
         },
         {
-          "club": "ESTAC Troyes II",
+          "club": "Troyes II",
           "db_id": null,
           "from": "promoted from National 3 (reserve side of ESTAC Troyes)"
         }
@@ -789,7 +789,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "ESTAC Troyes II",
+          "name": "Troyes II",
           "short_name": "Troyes II",
           "sources": [
             "https://www.besoccer.com/team/squad/troyes-ii",

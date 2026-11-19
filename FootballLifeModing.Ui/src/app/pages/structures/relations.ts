@@ -68,6 +68,8 @@ export function relationsOf(s: CountryStructure): Relation[] {
     for (const m of l.relegation) move(m, 'down');
 
     for (const p of l.playoffs) {
+      // a continental place is the country's business with its confederation, not a relation between its leagues
+      if (p.for === 'continental') continue;
       if (p.stages?.length) { out.push(stagedPlayoff(l, p)); continue; }
       const to = p.to ? levelOf(p.to, l.level - 1) : l.level;
       const against = p.against;

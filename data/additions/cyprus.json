@@ -23,19 +23,19 @@
       ],
       "line_up": [
         {
-          "club": "AE Kition Larnakas",
+          "club": "AEK Larnaca",
           "db_id": 4481
         },
         {
-          "club": "AE Limassol",
+          "club": "AEL Limassol",
           "db_id": 4482
         },
         {
-          "club": "ALS Omonoia 29 M",
+          "club": "Omonoia 29M",
           "db_id": 2658
         },
         {
-          "club": "APOEL Nicosia",
+          "club": "APOEL",
           "db_id": 218
         },
         {
@@ -97,11 +97,11 @@
           "db_id": 7461
         },
         {
-          "club": "AO Agias Napas",
+          "club": "Ayia Napa",
           "db_id": 1026
         },
         {
-          "club": "APE Akrotiriou",
+          "club": "APEA Akrotiri",
           "db_id": 3629
         },
         {
@@ -121,15 +121,15 @@
           "db_id": 6153
         },
         {
-          "club": "Digenis Akritas Morfou",
+          "club": "Digenis Morfou",
           "db_id": 971
         },
         {
-          "club": "Doxa THOI Katokopias",
+          "club": "Doxa Katokopias",
           "db_id": 970
         },
         {
-          "club": "EN Paralimniou",
+          "club": "Enosis Paralimni",
           "db_id": 4515
         },
         {
@@ -137,7 +137,7 @@
           "db_id": 7457
         },
         {
-          "club": "Ethnikos Achnas",
+          "club": "Ethnikos Achna",
           "db_id": 4503
         },
         {
@@ -145,11 +145,11 @@
           "db_id": 1410
         },
         {
-          "club": "MEAP Pera Choriou Nisou",
+          "club": "MEAP Nisou",
           "db_id": 6152
         },
         {
-          "club": "PAEE Keryneias",
+          "club": "PAEEK",
           "db_id": 1027
         },
         {
@@ -161,7 +161,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Ethnikos Achnas",
+          "club": "Ethnikos Achna",
           "sources": [
             "https://en.wikipedia.org/wiki/Ethnikos_Achna_FC",
             "https://www.cfa.com.cy/Gr/clubprofile/68156046/40997",

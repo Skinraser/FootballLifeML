@@ -181,7 +181,7 @@ public sealed partial class CareerGame
         {
             // the zones are drawn once and kept for the whole season, as the Liga Profesional's are
             if (TournamentZones.Of(league.League) is { Count: >= 2 } zoneNames)
-                return ZonedTournaments(phases, zoneNames, clubs, shift, rng, season);
+                return ZonedTournaments(league, phases, zoneNames, clubs, shift, rng, season);
             foreach (var t in phases.Tournaments)
             {
                 var first = ParseDate(t.Dates.First);
@@ -189,8 +189,7 @@ public sealed partial class CareerGame
                 if (first == null) continue;
                 var meetings = Math.Max(1, t.Rounds);
                 var rounds = (clubs.Count % 2 == 0 ? clubs.Count - 1 : clubs.Count) * meetings;
-                var (from, to) = InSeason(WorldCalendar.AddYears(first.Value, shift),
-                    WorldCalendar.AddYears(last ?? first.Value, shift), season);
+                var (from, to) = TournamentDates(league, first.Value, last ?? first.Value, shift, season);
                 var dates = FixtureGenerator.Spread(from, to, rounds, ClosedDays());
                 if (dates.Count == 0) continue;
                 var name = t.Name.Trim().Length == 0 ? $"Tournament {list.Count + 1}" : t.Name;
@@ -231,7 +230,7 @@ public sealed partial class CareerGame
     /// round of an odd-sized zone meeting the free club of another, and the interzonal rounds on
     /// top. Matches inside a zone carry the zone's phase, matches between zones the tournament's.
     /// </summary>
-    List<(string? Phase, PlannedFixture Fixture)> ZonedTournaments(SeasonPhases phases, List<string> zoneNames,
+    List<(string? Phase, PlannedFixture Fixture)> ZonedTournaments(WorldLeague league, SeasonPhases phases, List<string> zoneNames,
         List<long> clubs, int shift, Random rng, int season)
     {
         var list = new List<(string?, PlannedFixture)>();
@@ -249,8 +248,7 @@ public sealed partial class CareerGame
             var meetings = Math.Max(1, t.Rounds);
             var zoneRounds = zones.Max(z => (z.Count % 2 == 0 ? z.Count - 1 : z.Count) * meetings);
             var interzonal = Math.Max(0, phases.Interzonal);
-            var (from, to) = InSeason(WorldCalendar.AddYears(first.Value, shift),
-                WorldCalendar.AddYears(last ?? first.Value, shift), season);
+            var (from, to) = TournamentDates(league, first.Value, last ?? first.Value, shift, season);
             var dates = FixtureGenerator.Spread(from, to, zoneRounds + interzonal, ClosedDays());
             if (dates.Count == 0) continue;
             var name = t.Name.Trim().Length == 0 ? $"Tournament {list.Count + 1}" : t.Name;
@@ -356,6 +354,24 @@ public sealed partial class CareerGame
             dealt[dealt.Select((g, i) => (g.Count, i)).OrderBy(x => x.Count).First().i].Add(club);
         return dealt;
     }
+
+    /// <summary>
+    /// Where a tournament of a league is played: on its file's dates moved to the season being
+    /// played. Only your own league is then moved again into the career's July-to-June year
+    /// (<see cref="InSeason"/>), because your season is the career's. A league of the world plays
+    /// its country's own season — Argentina's runs January to December — so its Apertura is the one
+    /// of January to May, played on the way in when the career begins in July. Moved a year on, it
+    /// fell after the country's season ended and was crammed into the autumn on top of the Clausura.
+    /// </summary>
+    (DateOnly From, DateOnly To) TournamentDates(WorldLeague league, DateOnly first, DateOnly last, int shift, int season)
+    {
+        var from = WorldCalendar.AddYears(first, shift);
+        var to = WorldCalendar.AddYears(last, shift);
+        return InCareerYear(league) ? InSeason(from, to, season) : (from, to);
+    }
+
+    /// <summary>Whether a league is played over the career's own year: yours is; every other plays its country's.</summary>
+    internal bool InCareerYear(WorldLeague league) => Current?.CompetitionId == league.CompetitionId;
 
     /// <summary>
     /// A tournament moved into the career's own year. A league played over the calendar year has
@@ -531,9 +547,9 @@ public sealed partial class CareerGame
         // already played. A career between jobs has no sides, and the world plays on.
         var fixtures = _conn.Rows<(long Id, long Home, long Away)>("""
             SELECT id, home_club_id, away_club_id FROM fixture
-            WHERE date = @day AND home_goals IS NULL AND competition_id <> @mine
+            WHERE date = @day AND home_goals IS NULL AND (competition_id <> @mine OR @arriving)
               AND home_club_id NOT IN @sides AND away_club_id NOT IN @sides
-            """, new { day = Iso(day), mine = c.CompetitionId, sides = MySides(c) });
+            """, new { day = Iso(day), mine = c.CompetitionId, sides = MySides(c), arriving = _beforeYouArrived });
         if (fixtures.Count == 0) return 0;
         var squads = SquadsOf(fixtures.SelectMany(f => new[] { f.Home, f.Away }), day);
         var games = fixtures.Select(f => new WorldGame(f.Home, f.Away, Seeded.Rng(c.Seed, 32, f.Id))).ToList();
@@ -678,7 +694,12 @@ public sealed partial class CareerGame
         var have = _conn.ExecuteScalar<long>(
             "SELECT count(*) FROM fixture WHERE season = @s AND competition_id <> @mine",
             new { s = c.Season, mine = c.CompetitionId });
-        if (have > 0) { EnsureCompetitionSeasons(c.SeasonYear); return; }
+        if (have > 0)
+        {
+            EnsureCompetitionSeasons(c.SeasonYear);
+            FinishCatchUpOnce(c);
+            return;
+        }
 
         using (var tx = _conn.BeginTransaction())
         {
@@ -698,14 +719,46 @@ public sealed partial class CareerGame
         var from = opened is { Length: > 0 } first && DateOnly.Parse(first) < SeasonCalendar.Start(c.SeasonYear)
             ? DateOnly.Parse(first)
             : SeasonCalendar.Start(c.SeasonYear);
-        for (var d = from; d <= c.Date; d = d.AddDays(1))
+        // a cup can open before any league match of its country: a cup round in February and a
+        // league from late March would have the cup's first round fall before the catch-up began
+        if (EarliestCupDay(c.SeasonYear) is { } cupDay && cupDay < from) from = cupDay;
+        CatchUp(from, c.Date, c.SeasonYear);
+    }
+
+    /// <summary>The world's days from one to another, played as they would have been one by one.</summary>
+    void CatchUp(DateOnly from, DateOnly to, int season)
+    {
+        for (var d = from; d <= to; d = d.AddDays(1))
         {
             PlayWorldDay(d);
-            StagesDue(c.SeasonYear, d);
+            StagesDue(season, d);
             PlayCupDay(d);
             PlayPlayoffDay(d);
             PlayContinentalDay(d);
         }
+    }
+
+    bool _catchUpChecked;
+
+    /// <summary>
+    /// Once per career loaded: the catch-up with the football already played when the career
+    /// began, finished where it was cut short. It runs only while the world has no matches yet,
+    /// so if it stopped part of the way — the app closed during the minutes it takes, say — the
+    /// days after that point were never played, and no later day goes back for them: every
+    /// calendar-year league was left with its May and June matches unplayed in the past, and its
+    /// cups waiting on rounds nobody would draw. Picked up from the first such match.
+    /// </summary>
+    void FinishCatchUpOnce(Row c)
+    {
+        if (_catchUpChecked) return;
+        _catchUpChecked = true;
+        var stranded = _conn.ExecuteScalar<string?>("""
+            SELECT min(date) FROM fixture
+            WHERE date < @today AND home_goals IS NULL AND competition_id IS NOT NULL AND competition_id <> @mine
+              AND home_club_id NOT IN @sides AND away_club_id NOT IN @sides
+            """, new { today = c.GameDate, mine = c.CompetitionId, sides = MySides(c) });
+        if (ParseDate(stranded) is not { } from) return;
+        CatchUp(from, c.Date.AddDays(-1), c.SeasonYear);
     }
 
     // ---- what a season ended in ----
@@ -861,7 +914,7 @@ public sealed partial class CareerGame
         var l = WorldLeagues().FirstOrDefault(l => l.League.Id == structureId);
         if (l == null) return null;
         var c = Current;
-        var year = season ?? (c == null ? 0 : (int)c.Season);
+        var year = season ?? SeasonNow(l);
         var played = c == null ? 0 : (int)_conn.ExecuteScalar<long>(
             "SELECT count(*) FROM fixture WHERE season = @s AND competition_id = @id AND home_goals IS NOT NULL",
             new { s = year, id = l.CompetitionId });
@@ -873,13 +926,13 @@ public sealed partial class CareerGame
             ? ph.Tournaments.Select(t => t.Name).Where(n => n.Trim().Length > 0).ToList()
             : [];
         return new WorldLeagueView(structureId, l.CompetitionId, l.Name, l.Country.Name, l.League.Level, rounds, played, total,
-            c != null && l.CompetitionId == c.CompetitionId, tournaments, ChampionsOf(structureId));
+            c != null && l.CompetitionId == c.CompetitionId, tournaments, ChampionsOf(structureId, year));
     }
 
     /// <summary>A world league's table, from the matches it played in the season given.</summary>
     public List<StandingRow> WorldTable(string structureId, string? phase = null, int? season = null, bool regularOnly = false) =>
         WorldLeagueOf(structureId, season) is { } l
-            ? Table(l.CompetitionId, regularOnly, phase, season)
+            ? Table(l.CompetitionId, regularOnly, phase, season ?? WorldSeasonNow(structureId))
             : [];
 
     /// <summary>
@@ -889,9 +942,77 @@ public sealed partial class CareerGame
     public Dictionary<string, long> WorldLeagueCompetitions() =>
         WorldLeagues().GroupBy(l => l.League.Id).ToDictionary(g => g.Key, g => g.First().CompetitionId);
 
+    /// <summary>
+    /// A tournament played in zones, as it is shown: each zone's own table, one under the other
+    /// and named for its zone. The Liga Profesional's Apertura is two tables of fifteen, which is
+    /// what decides who goes into its knockout; one table of all thirty is nobody's. Null when the
+    /// phase is not such a tournament, which leaves the table as it is.
+    /// </summary>
+    public List<StandingRow>? WorldZoneTables(string structureId, string phase, int? season = null)
+    {
+        var l = WorldLeagues().FirstOrDefault(x => x.League.Id == structureId);
+        if (l == null) return null;
+        var zones = TournamentZones.Of(l.League);
+        if (zones.Count < 2 || TournamentZones.Read(l.League, phase) is not { Zone: null } read) return null;
+        var year = season ?? SeasonNow(l);
+        return zones
+            .SelectMany(z => Table(l.CompetitionId, false, TournamentZones.Phase(read.Tournament, z), year)
+                .Select(r => r with { Group = z }))
+            .ToList();
+    }
+
     /// <summary>A world league's fixtures, all of them or one round, in the season given.</summary>
     public List<FixtureView> WorldFixtures(string structureId, int? round = null, int? season = null) =>
-        WorldLeagueOf(structureId, season) is { } l ? Fixtures(null, round, l.CompetitionId, season) : [];
+        WorldLeagueOf(structureId, season) is { } l ? Fixtures(null, round, l.CompetitionId, season ?? WorldSeasonNow(structureId)) : [];
+
+    /// <summary>
+    /// The season a league of the world is in today: the latest of its own that has begun. It is
+    /// not the career's: in February 2027 the career is still in its 2026/27, while Argentina has
+    /// opened its 2027 and finished its 2026 — and its screens open on the one being played.
+    /// Your own league goes by the career's year, as everything about it does.
+    /// </summary>
+    internal int SeasonNow(WorldLeague league)
+    {
+        var c = Current;
+        if (c == null) return 0;
+        if (InCareerYear(league)) return c.SeasonYear;
+        return (int?)_conn.ExecuteScalar<long?>("""
+            SELECT max(season) FROM career_competition_season WHERE competition_id = @id AND starts <= @today
+            """, new { id = league.CompetitionId, today = c.GameDate }) ?? c.SeasonYear;
+    }
+
+    /// <summary>The season a league of the structure files (arg-1) is in today, as <see cref="SeasonNow(WorldLeague)"/>.</summary>
+    public int WorldSeasonNow(string structureId) =>
+        WorldLeagues().FirstOrDefault(l => l.League.Id == structureId) is { } l ? SeasonNow(l) : Current?.SeasonYear ?? 0;
+
+    /// <summary>
+    /// The season a country is in today: its leagues' (they share a calendar). Your own country
+    /// goes by the career's year, as its cups do (CareerGame.Cups, CupSeasons).
+    /// </summary>
+    internal int CountrySeasonNow(int country)
+    {
+        var c = Current;
+        if (c == null) return 0;
+        if (country == YourCountry(c)) return c.SeasonYear;
+        var leagues = WorldLeagues().Where(l => l.CountryCode == country).ToList();
+        return leagues.Count == 0 ? c.SeasonYear : leagues.Max(SeasonNow);
+    }
+
+    /// <summary>
+    /// The seasons a country's leagues can be looked at in, newest first: the ones they have
+    /// played in, and the one they are in now. Every country has its own — a world-wide list
+    /// offered England a 2027/28 in which nobody had played, because Argentina had begun its 2027.
+    /// </summary>
+    internal List<int> CountrySeasons(int country, int now)
+    {
+        var ids = WorldLeagues().Where(l => l.CountryCode == country).Select(l => l.CompetitionId).ToList();
+        var seasons = ids.Count == 0 ? [] : _conn.Rows<long>("""
+            SELECT DISTINCT season FROM fixture
+            WHERE competition_id IN @ids AND (season <= @now OR home_goals IS NOT NULL)
+            """, new { ids, now }).Select(x => (int)x).ToList();
+        if (!seasons.Contains(now)) seasons.Add(now);
+        return seasons.OrderDescending().ToList();
+    }
 
     /// <summary>
     /// The seasons the career has, newest first: what a screen offers when you want to look back.

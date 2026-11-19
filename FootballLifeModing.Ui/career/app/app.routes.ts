@@ -7,7 +7,6 @@ export const routes: Routes = [
   { path: 'saves', loadComponent: () => import('./pages/saves').then(m => m.SavesPage) },
   { path: 'inbox', loadComponent: () => import('./pages/inbox').then(m => m.InboxPage) },
   { path: 'squad', loadComponent: () => import('./pages/squad').then(m => m.SquadPage) },
-  { path: 'squad/stats', loadComponent: () => import('./pages/squad-stats').then(m => m.SquadStatsPage) },
   { path: 'tactics', loadComponent: () => import('./pages/tactics').then(m => m.TacticsPage) },
   { path: 'calendar', loadComponent: () => import('./pages/calendar').then(m => m.CalendarPage) },
   { path: 'fixtures', loadComponent: () => import('./pages/fixtures').then(m => m.FixturesPage) },
@@ -28,7 +27,11 @@ export const routes: Routes = [
   { path: 'staff', loadComponent: () => import('./pages/staff').then(m => m.StaffPage) },
   { path: 'academy', loadComponent: () => import('./pages/academy').then(m => m.AcademyPage) },
   { path: 'dressing-room', loadComponent: () => import('./pages/dressing-room').then(m => m.DressingRoomPage) },
+  // the club is three screens, not one scroll: what the board asks of you, the money, and the
+  // people around it. They share the hero strip (shared/club-hero) and nothing else
   { path: 'club', loadComponent: () => import('./pages/club').then(m => m.ClubPage) },
+  { path: 'club/finances', loadComponent: () => import('./pages/club-finances').then(m => m.ClubFinancesPage) },
+  { path: 'club/support', loadComponent: () => import('./pages/club-support').then(m => m.ClubSupportPage) },
   { path: 'manager', loadComponent: () => import('./pages/manager').then(m => m.ManagerPage) },
   { path: 'jobs', loadComponent: () => import('./pages/jobs').then(m => m.JobsPage) },
   { path: 'country', loadComponent: () => import('./pages/country').then(m => m.CountryPage) },
@@ -41,7 +44,7 @@ export const routes: Routes = [
  * rail leaves them out rather than offering screens with nothing on them (the engine answers
  * them with nothing either: CareerGame.Jobs, MyClub).
  */
-export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/dressing-room', '/transfers', '/development', '/staff', '/academy', '/club']);
+export const CLUB_SECTIONS = new Set(['/squad', '/tactics', '/dressing-room', '/transfers', '/development', '/staff', '/academy', '/club', '/club/finances', '/club/support']);
 
 /**
  * One screen in the top bar's second row: the pages of whichever section you are in.
@@ -78,7 +81,6 @@ export const CAREER_NAV: NavSection[] = [
     id: 'team', title: 'Team', colour: '#3DD9C1',
     pages: [
       { path: '/squad', title: 'Squad', icon: 'squad' },
-      { path: '/squad/stats', title: 'Statistics', icon: 'squad' },
       { path: '/tactics', title: 'Tactics', icon: 'tactics' },
       { path: '/dressing-room', title: 'Dressing room', icon: 'squad' },
       { path: '/development', title: 'Development', icon: 'development' },
@@ -111,7 +113,9 @@ export const CAREER_NAV: NavSection[] = [
   {
     id: 'career', title: 'Career', colour: '#FF8C97',
     pages: [
-      { path: '/club', title: 'Board & club', icon: 'club' },
+      { path: '/club', title: 'Board', icon: 'club' },
+      { path: '/club/finances', title: 'Finances', icon: 'club' },
+      { path: '/club/support', title: 'Supporters', icon: 'country' },
       { path: '/manager', title: 'Manager', icon: 'manager' },
       { path: '/jobs', title: 'Jobs', icon: 'jobs' },
       { path: '/link', title: 'FL26 link', icon: 'club' },

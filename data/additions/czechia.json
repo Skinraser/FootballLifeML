@@ -43,7 +43,7 @@
           "db_id": 4516
         },
         {
-          "club": "Hradec Kralové",
+          "club": "Hradec Králové",
           "db_id": 4545
         },
         {
@@ -59,7 +59,7 @@
           "db_id": 5215
         },
         {
-          "club": "SK Slavia Praha",
+          "club": "Slavia Praha",
           "db_id": 296
         },
         {
@@ -75,7 +75,7 @@
           "db_id": 827
         },
         {
-          "club": "Sparta Prague",
+          "club": "Sparta Praha",
           "db_id": 39
         },
         {
@@ -119,7 +119,7 @@
           "db_id": 858
         },
         {
-          "club": "Dukla Prague",
+          "club": "Dukla Praha",
           "db_id": 5201,
           "from": "Czech First Division (relegated)"
         },
@@ -150,7 +150,7 @@
           "db_id": 893
         },
         {
-          "club": "Slavia Prague B",
+          "club": "Slavia Praha B",
           "db_id": 872
         },
         {
@@ -195,11 +195,11 @@
       ],
       "line_up": [
         {
-          "club": "Admira Prague",
+          "club": "Admira Praha",
           "db_id": 865
         },
         {
-          "club": "Aritma Prague",
+          "club": "Aritma Praha",
           "db_id": 884
         },
         {
@@ -207,7 +207,7 @@
           "db_id": 3583
         },
         {
-          "club": "Dukla Prague B",
+          "club": "Dukla Praha B",
           "db_id": 3593
         },
         {
@@ -219,11 +219,11 @@
           "db_id": 5216
         },
         {
-          "club": "Loko Prague",
+          "club": "Loko Vltavín",
           "db_id": 5217
         },
         {
-          "club": "Motorlet Prague",
+          "club": "Motorlet Praha",
           "db_id": 882
         },
         {
@@ -235,11 +235,11 @@
           "db_id": 875
         },
         {
-          "club": "Slavia Prague C",
+          "club": "Slavia Praha C",
           "db_id": 3184
         },
         {
-          "club": "Sparta Prague B",
+          "club": "Sparta Praha B",
           "db_id": 857,
           "from": "Czech Second Division (relegated 2025-26)"
         },
@@ -253,7 +253,7 @@
           "from": "Czech Second Division (administratively relegated 2025-26)"
         },
         {
-          "club": "FK Benešov",
+          "club": "Benešov",
           "db_id": null,
           "from": "Divize A (promoted)"
         },
@@ -285,7 +285,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FK Benešov",
+          "name": "Benešov",
           "short_name": "Benešov",
           "sources": [
             "https://www.fkbenesov.cz/cs/s/13-soupiska/1-fk-benesov",
@@ -781,7 +781,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Admira Prague",
+          "club": "Admira Praha",
           "sources": [
             "https://fkadmira.info/tymy/a-muzstvo/kadr-a-tymu/",
             "https://us.soccerway.com/team/admira-prague/UkaqAx75/squad/"
@@ -1020,7 +1020,7 @@
           ]
         },
         {
-          "club": "Aritma Prague",
+          "club": "Aritma Praha",
           "sources": [
             "https://us.soccerway.com/team/aritma-prague/tSev8gcr/squad/",
             "https://aritma.cz/muzi-a"
@@ -1548,7 +1548,7 @@
           ]
         },
         {
-          "club": "Loko Prague",
+          "club": "Loko Vltavín",
           "sources": [
             "https://www.fklokopraha.cz/tym/34-atym/soupiska",
             "https://us.soccerway.com/team/loko-praha/W4Q6EmU6/squad/"
@@ -1906,7 +1906,7 @@
           ]
         },
         {
-          "club": "Slavia Prague C",
+          "club": "Slavia Praha C",
           "sources": [
             "https://www.slavia.cz/cze/rosters/32"
           ],

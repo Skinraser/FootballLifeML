@@ -21,6 +21,12 @@ public sealed class CountryStructure
     public List<ClubRegion> Regions { get; set; } = [];
     /// <summary>The country's cups: knockout cups and single-match super cups (docs/league-structures.md).</summary>
     public List<CupStructure> Cups { get; set; } = [];
+    /// <summary>
+    /// Which club takes each continental place, by body id ("uefa", "conmebol"):
+    /// docs/continental-places.md. Every place a body can give the country is named here, for
+    /// every body; a name left out falls back on the body's own default for it.
+    /// </summary>
+    public Dictionary<string, CountryContinental> Continental { get; set; } = [];
     public List<ExcludedLeague> Excluded { get; set; } = [];
 }
 
@@ -319,7 +325,25 @@ public sealed class Movement
 
 public sealed class Playoff
 {
+    /// <summary>What it is played for: <see cref="PlayoffPurposes"/>.</summary>
     public string For { get; set; } = "promotion";
+    /// <summary>
+    /// The name a continental place points at it by (<see cref="PlaceSource.Playoff"/>). Only a
+    /// continental play-off needs one.
+    /// </summary>
+    public string? Id { get; set; }
+    /// <summary>
+    /// A continental play-off's field taken as the best clubs of the table with no place yet,
+    /// rather than fixed positions: the Eredivisie's play-off moves down when the cup winner
+    /// finishes high. The places before the first one this play-off fills are settled first.
+    /// </summary>
+    public int? Best { get; set; }
+    /// <summary>
+    /// A continental play-off's place where no country's rule points at it: <see cref="PlayoffTakes.Last"/>,
+    /// the last place the country's ranking gives off its table. How a ranked body's place
+    /// (UEFA's) is played off at home.
+    /// </summary>
+    public string? Takes { get; set; }
     public string To { get; set; } = "";
     public List<int> Places { get; set; } = [];
     /// <summary>The group whose table its clubs are taken from, rather than the league's own.</summary>
@@ -380,6 +404,11 @@ public sealed class StageSource
     public string? Stage { get; set; }
     /// <summary>Which of that stage's clubs: winners or losers.</summary>
     public string? Of { get; set; }
+    /// <summary>
+    /// A continental play-off's clubs taken as the best of the final table with no continental
+    /// place yet, rather than fixed positions (<see cref="Playoff.Best"/>).
+    /// </summary>
+    public int? Best { get; set; }
 }
 
 /// <summary>

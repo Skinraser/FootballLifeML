@@ -91,6 +91,10 @@ public sealed partial class CareerGame
         var pulls = CountryPulls(worth, league, tiers);
         var nations = _conn.Rows<(long Competition, long? Nation)>("SELECT id, nation_id FROM competition")
             .ToDictionary(x => x.Competition, x => x.Nation);
+        var codes = NationCodes();
+        var topFlights = TopFlights(tiers);
+        // how big each league's clubs are, for their share of its broadcasting money (ClubFinance.TvShare)
+        var meanRoot = worth.GroupBy(w => league[w.Key]).ToDictionary(g => g.Key, g => g.Average(w => Math.Sqrt(w.Value)));
         var balances = _conn.Rows<(long Club, long Balance)>("SELECT club_id, balance FROM career_club")
             .ToDictionary(b => b.Club, b => b.Balance);
         // what each club ACTUALLY took from football last season — its gate, its broadcasters,
@@ -109,7 +113,15 @@ public sealed partial class CareerGame
             var competition = league[club];
             var tier = tiers.GetValueOrDefault(competition, 1);
             var pull = nations.GetValueOrDefault(competition) is { } nation ? pulls.GetValueOrDefault(nation, w.Value) : w.Value;
-            var income = ClubFinance.Of(w.Value, tier, pull);
+            // and in the countries whose clubs are bankrolled, what the owners put in: paid with
+            // the league's money, so it is income like any other (ClubFinance.OwnerMoney)
+            var backing = nations.GetValueOrDefault(competition) is { } owned
+                ? ClubFinance.Backing(codes.GetValueOrDefault(owned), topFlights.Contains(competition)) : 0;
+            var football = ClubFinance.Of(w.Value, tier, pull);
+            var income = football with
+            {
+                Tv = Economy.Round(football.Tv * ClubFinance.TvShare(w.Value, meanRoot.GetValueOrDefault(competition))) + backing,
+            };
             // what it will earn next season as the reckoning has it, unless it has a season
             // behind it, in which case what it really earned is the better guide
             // a club with no season behind it still knows roughly what its league will pay it:
@@ -147,6 +159,23 @@ public sealed partial class CareerGame
         tx.Commit();
         // what a European night pays is read from these books, which have just been rewritten
         ForgetContinentalFees();
+    }
+
+    /// <summary>
+    /// Each country's top division: the highest level its structure gives, and among leagues the
+    /// structures say nothing about — all of which come out at level 1 — the strongest, by the
+    /// average level of its players. Without that, a country with no structure file had every one
+    /// of its leagues counted as its top flight, and the American second tier was bankrolled like MLS.
+    /// </summary>
+    HashSet<long> TopFlights(Dictionary<long, int> tiers)
+    {
+        var leagues = _conn.Rows<(long Competition, long Nation, double Level)>("""
+            SELECT co.id, co.nation_id, avg(p.level) FROM competition co JOIN club c ON c.competition_id = co.id
+            JOIN player p ON p.club_id = c.id WHERE co.nation_id IS NOT NULL AND p.youth = 0 GROUP BY co.id
+            """);
+        return leagues.GroupBy(l => l.Nation)
+            .Select(g => g.OrderBy(l => tiers.GetValueOrDefault(l.Competition, 1)).ThenByDescending(l => l.Level).First().Competition)
+            .ToHashSet();
     }
 
     /// <summary>Each league's level in its country's pyramid; 1 for a league no structure file describes.</summary>
@@ -290,10 +319,13 @@ public sealed partial class CareerGame
     void PayLeaguePrize(long competition, int season, IReadOnlyList<(long Club, int Position)> table)
     {
         if (table.Count == 0) return;
-        var tv = _conn.Rows<(long Club, long Tv)>("SELECT club_id, tv_income FROM career_club WHERE club_id IN @clubs",
-            new { clubs = table.Select(t => t.Club).ToList() }).ToDictionary(x => x.Club, x => x.Tv);
+        // merit money comes out of the league's pool, so it is paid on the league's average deal: a
+        // club's own share of the pool already carries how big it is, and where it finished is all
+        // the merit money is for
+        var tv = (long)_conn.Rows<long>("SELECT tv_income FROM career_club WHERE club_id IN @clubs",
+            new { clubs = table.Select(t => t.Club).ToList() }).DefaultIfEmpty(0).Average();
         var prizes = table
-            .Select(t => new { club = t.Club, prize = ClubFinance.LeaguePrize(tv.GetValueOrDefault(t.Club), t.Position, table.Count) })
+            .Select(t => new { club = t.Club, prize = ClubFinance.LeaguePrize(tv, t.Position, table.Count) })
             .Where(p => p.prize > 0).ToList();
         if (prizes.Count == 0) return;
         _conn.Execute("UPDATE career_club SET balance = balance + @prize, in_prize = in_prize + @prize WHERE club_id = @club", prizes);

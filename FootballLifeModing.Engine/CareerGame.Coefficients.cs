@@ -160,10 +160,21 @@ public sealed partial class CareerGame
 
     Dictionary<long, string>? _clubNations;
 
-    /// <summary>Every club's association code.</summary>
-    internal Dictionary<long, string> ClubNations() => _clubNations ??= _conn
-        .Rows<(long Club, string Code)>("SELECT c.id, n.code FROM club c JOIN nation n ON n.id = c.nation_id WHERE n.code IS NOT NULL")
-        .ToDictionary(x => x.Club, x => x.Code);
+    /// <summary>
+    /// Every club's association code: its nation's, or the country's whose cup names it, for a
+    /// club that plays in another country's leagues (Vaduz is Liechtenstein's, not Switzerland's).
+    /// </summary>
+    internal Dictionary<long, string> ClubNations()
+    {
+        if (_clubNations != null) return _clubNations;
+        var map = _conn
+            .Rows<(long Club, string Code)>("SELECT c.id, n.code FROM club c JOIN nation n ON n.id = c.nation_id WHERE n.code IS NOT NULL")
+            .ToDictionary(x => x.Club, x => x.Code);
+        foreach (var (club, country) in GuestClubs())
+            if (_conn.ExecuteScalar<string?>("SELECT code FROM nation WHERE game_id = @country", new { country }) is { } code)
+                map[club] = code;
+        return _clubNations = map;
+    }
 
     /// <summary>"2026/27" where the body writes its editions that way, else "2026".</summary>
     static string EditionLabel(BodyStructure body, int edition)

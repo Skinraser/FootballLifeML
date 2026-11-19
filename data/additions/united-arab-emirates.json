@@ -20,11 +20,11 @@
       ],
       "line_up": [
         {
-          "club": "Ajman Club",
+          "club": "Ajman",
           "db_id": 10195
         },
         {
-          "club": "Al-Ain FC",
+          "club": "Al-Ain",
           "db_id": 9132
         },
         {
@@ -57,12 +57,12 @@
           "from": "UAE First Division (2025-26 runner-up)"
         },
         {
-          "club": "Hatta Sports Club",
+          "club": "Hatta",
           "db_id": 9336,
           "from": "UAE First Division (2025-26 champion)"
         },
         {
-          "club": "Kalba",
+          "club": "Ittihad Kalba",
           "db_id": 9747
         },
         {
@@ -70,11 +70,11 @@
           "db_id": 10021
         },
         {
-          "club": "Shabab Al-Ahli Dubai FC",
+          "club": "Shabab Al-Ahli",
           "db_id": 9920
         },
         {
-          "club": "Sharjah FC",
+          "club": "Sharjah",
           "db_id": 9155
         }
       ],
@@ -94,7 +94,7 @@
       ],
       "line_up": [
         {
-          "club": "Al-Arabi",
+          "club": "Al-Arabi Umm Al Quwain",
           "db_id": 9342
         },
         {
@@ -111,7 +111,7 @@
           "db_id": 10194
         },
         {
-          "club": "Al-Ittifaq Football Club",
+          "club": "Al-Ittifaq",
           "db_id": 9569
         },
         {
@@ -123,7 +123,7 @@
           "db_id": 9339
         },
         {
-          "club": "Dibba Al-Fujairah Club",
+          "club": "Dibba Al-Fujairah",
           "db_id": 10191,
           "from": "ADNOC Pro League (relegated 2025-26)"
         },
@@ -132,7 +132,7 @@
           "db_id": 9338
         },
         {
-          "club": "Dubai City Football Club",
+          "club": "Dubai City",
           "db_id": 9551
         },
         {
@@ -150,7 +150,7 @@
           "from": "UAE Second Division (promoted 2025-26)"
         },
         {
-          "club": "Fujairah Football Club",
+          "club": "Fujairah",
           "db_id": 9335
         },
         {

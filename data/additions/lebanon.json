@@ -23,11 +23,11 @@
       ],
       "line_up": [
         {
-          "club": "Al-Ahed Football Club",
+          "club": "Al-Ahed",
           "db_id": 9248
         },
         {
-          "club": "Al-Ansar Football Club",
+          "club": "Al-Ansar",
           "db_id": 9226
         },
         {
@@ -35,7 +35,7 @@
           "db_id": 10097
         },
         {
-          "club": "Club Sportif La Sagesse",
+          "club": "Sagesse",
           "db_id": 9263
         },
         {
@@ -43,11 +43,11 @@
           "db_id": 10095
         },
         {
-          "club": "Nejmeh Sporting Club",
+          "club": "Nejmeh",
           "db_id": 9245
         },
         {
-          "club": "Safa Sporting Club",
+          "club": "Safa",
           "db_id": 9246
         },
         {
@@ -59,12 +59,12 @@
           "db_id": 9247
         },
         {
-          "club": "Ikhaa Ahli",
+          "club": "Ikhaa Ahli Aley",
           "db_id": 9249,
           "from": "Lebanese Second Division"
         },
         {
-          "club": "Tripoli Sporting Club",
+          "club": "Tripoli SC",
           "db_id": 9825,
           "from": "Lebanese Second Division"
         },
@@ -82,13 +82,13 @@
           "why": "relegated"
         },
         {
-          "club": "Bourj Football Club",
+          "club": "Bourj",
           "db_id": 10060,
           "to_league": "Lebanese Second Division",
           "why": "relegated"
         },
         {
-          "club": "Al-Mabarra Club",
+          "club": "Al-Mabarra",
           "db_id": 10061,
           "to_league": null,
           "why": "withdrew on 2 September 2026 and dissolved its football teams; Chabab Ghazieh took its place"
@@ -136,7 +136,7 @@
           "db_id": 9706
         },
         {
-          "club": "Bourj Football Club",
+          "club": "Bourj",
           "db_id": 10060,
           "from": "Lebanese Premier League"
         },
@@ -158,13 +158,13 @@
       ],
       "leaving": [
         {
-          "club": "Ikhaa Ahli",
+          "club": "Ikhaa Ahli Aley",
           "db_id": 9249,
           "to_league": "Lebanese Premier League",
           "why": "promoted (2025-26 champions)"
         },
         {
-          "club": "Tripoli Sporting Club",
+          "club": "Tripoli SC",
           "db_id": 9825,
           "to_league": "Lebanese Premier League",
           "why": "promoted"
@@ -562,7 +562,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Bourj Football Club",
+          "club": "Bourj",
           "sources": [
             "https://en.wikipedia.org/wiki/Bourj_FC"
           ],

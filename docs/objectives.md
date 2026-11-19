@@ -183,7 +183,7 @@ than the whole of it. The trophies the objectives are about do count, at their o
 
 ## On the screen
 
-**Board & club** carries them: the league objective in the headline tile, then *What the board
+**Club → Board** carries them: the league objective in the headline tile, then *What the board
 asked for* — a row per objective with the ask, the reasoning under it, and its outcome once the
 season has closed. `BoardView.Objectives` carries all of them, `BoardView.Expectation` and
 `TargetPosition` the league one's own words and number.

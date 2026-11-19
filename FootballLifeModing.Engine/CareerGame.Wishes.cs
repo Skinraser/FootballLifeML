@@ -16,12 +16,27 @@ public sealed partial class CareerGame
     /// Whether a man goes to a club that has agreed a fee for him, and if not why not. His club still
     /// wants him unless it has put him up for sale or let him go when he asked.
     /// </summary>
-    internal (bool Goes, string Why) Goes(long player, int level, int age, double buyerStrength, long offered, long? from)
+    /// <param name="buyer">The club he would go to, which may be home to him (<see cref="Homecoming"/>).</param>
+    internal (bool Goes, string Why) Goes(long player, int level, int age, double buyerStrength, long offered, long? from, long buyer)
     {
         var c = Require();
         var paid = from is null ? 0 : ContractOf(player)?.Wage ?? 0;
         var wantedHome = from is { } club && !LetGo(player, club);
-        return Wishes.AcceptsMove(Personality.Of(c.Seed, player), level, buyerStrength, age, offered, paid, wantedHome);
+        return Wishes.AcceptsMove(Personality.Of(c.Seed, player), level, buyerStrength, age, offered, paid, wantedHome,
+            age >= Wishes.VeteranAge ? Homecoming(player, buyer) : Wishes.Elsewhere);
+    }
+
+    /// <summary>
+    /// What a club is to a man: the club he started at — the first he is known to have left, or the
+    /// academy he came out of — a club of the country he plays for, or neither.
+    /// </summary>
+    internal int Homecoming(long player, long club)
+    {
+        if (FirstClubs(Require().Date).TryGetValue(player, out var first) && first == club) return Wishes.HisClub;
+        return _conn.ExecuteScalar<long>("""
+            SELECT count(*) FROM player p, club c JOIN competition co ON co.id = c.competition_id
+            WHERE p.id = @player AND c.id = @club AND co.nation_id = p.nation_id
+            """, new { player, club }) > 0 ? Wishes.HisCountry : Wishes.Elsewhere;
     }
 
     /// <summary>Whether a club has made it known it will let a man go: listed by it, by you, or granted his request.</summary>
@@ -34,13 +49,45 @@ public sealed partial class CareerGame
 
     /// <summary>
     /// What a buying club offers a man a week: what he asks to move, if its wage room allows it, and
-    /// otherwise what room it has — never under what it would pay a man of his kind. Whether that is
-    /// enough for him is his to say (<see cref="Goes"/>).
+    /// otherwise what room it has — never under what it would pay a man of his kind, or under what a
+    /// free agent long without a club has come down to asking. Whether that is enough for him is his
+    /// to say (<see cref="Goes"/>).
     /// </summary>
-    static long WageOffered(long value, string status, long paid, long room)
+    /// <param name="months">How long a free agent has been without a club (<see cref="MonthsFree"/>); 0 for a man with one.</param>
+    static long WageOffered(long value, string status, long paid, long room, int age, int months)
     {
-        var asks = Contracts.Demand(value, status, paid, staying: false);
-        return asks <= room ? asks : Math.Max(Contracts.Wage(value, status), room);
+        var asks = Contracts.Demand(value, status, paid, staying: false, age, months);
+        return asks <= room ? asks : Math.Max(Economy.Round(Contracts.Wage(value, status) * Contracts.Unsigned(months)), room);
+    }
+
+    /// <summary>
+    /// The first club each man is known to have left, read in one pass over the moves and kept for
+    /// the day: asked for every veteran a club looks at, it was a scan of every move ever made for
+    /// each of them, and that grows by fifty thousand moves a season.
+    /// </summary>
+    Dictionary<long, long> FirstClubs(DateOnly d)
+    {
+        if (_firstClubsOn == d && _firstClubs != null) return _firstClubs;
+        var first = new Dictionary<long, long>();
+        foreach (var (player, club) in _conn.Rows<(long Player, long Club)>(
+                     "SELECT player_id, from_club_id FROM transfer WHERE from_club_id IS NOT NULL ORDER BY date, id"))
+            first.TryAdd(player, club);
+        _firstClubsOn = d;
+        return _firstClubs = first;
+    }
+
+    Dictionary<long, long>? _firstClubs;
+    DateOnly _firstClubsOn;
+
+    /// <summary>
+    /// Whole months a man has been without a club: since he last left one, or, if he has had none
+    /// since the career began, since it began.
+    /// </summary>
+    int MonthsFree(long player, DateOnly d)
+    {
+        var since = _conn.ExecuteScalar<string?>(
+            "SELECT max(date) FROM transfer WHERE player_id = @player AND to_club_id IS NULL", new { player }) ?? Require().StartedAt;
+        return DateOnly.TryParse(since, out var s) ? Math.Max(0, (d.Year - s.Year) * 12 + d.Month - s.Month - (d.Day < s.Day ? 1 : 0)) : 0;
     }
 
     /// <summary>The level of a club's eleven as the season has it kept (CareerGame.Matches).</summary>

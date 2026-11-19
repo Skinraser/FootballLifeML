@@ -1,0 +1,210 @@
+{
+ "id": "copa-america",
+ "name": "Copa América",
+ "short": "Copa América",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "all",
+      "stage": "ca-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [
+   {
+    "name": "CONCACAF guests",
+    "count": 6,
+    "stage": "ca-gs",
+    "rule": "The six best of the last Concacaf Nations League: its two finalists, the two beaten semi-finalists, then the two best beaten quarter-finalists",
+    "from": "concacaf/cnl",
+    "stages": [
+     "cnl-f",
+     "cnl-sf",
+     "cnl-qf"
+    ],
+    "places": [
+     1,
+     8
+    ],
+    "fallback": [
+     "cnl-a"
+    ]
+   }
+  ],
+  "members": [],
+  "notes": [
+   "All ten CONMEBOL countries and six guests from CONCACAF, picked by the Concacaf Nations League as in 2024",
+   "In 2024 the Nations League's last four went in and two play-offs between its beaten quarter-finalists gave the last two places; here the two beaten quarter-finalists with the better results take them"
+  ]
+ },
+ "stages": [
+  {
+   "id": "ca-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 16,
+   "groups": 4,
+   "meetings": 1,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2028-06-10",
+    "2028-06-14",
+    "2028-06-18"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "ca-qf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ca-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-24"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ca-sf",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ca-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-06-29"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ca-f",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "ca-third",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ca-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2028-07-07"
+   ],
+   "notes": [
+    "No extra time: a draw goes straight to penalties, as in 2024"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ca-f",
+   "name": "Final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-07-08"
+   ],
+   "out": [],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "Sixteen teams in four groups is as reported for 2028, not as published by CONMEBOL",
+  "The host had not been announced; the United States is reported"
+ ]
+}

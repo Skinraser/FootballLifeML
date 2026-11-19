@@ -20,15 +20,15 @@
       ],
       "line_up": [
         {
-          "club": "Aduana Football Club",
+          "club": "Aduana FC",
           "db_id": 7961
         },
         {
-          "club": "Asante Kotoko SC",
+          "club": "Asante Kotoko",
           "db_id": 8922
         },
         {
-          "club": "Basake Holy Stars FC",
+          "club": "Basake Holy Stars",
           "db_id": 8365
         },
         {
@@ -40,31 +40,31 @@
           "db_id": 7836
         },
         {
-          "club": "Bibiani Gold Stars FC",
+          "club": "Bibiani Gold Stars",
           "db_id": 8187
         },
         {
-          "club": "Dreams FC (GHA)",
+          "club": "Dreams FC",
           "db_id": 8114
         },
         {
-          "club": "FC Samartex 1996",
+          "club": "Samartex",
           "db_id": 7985
         },
         {
-          "club": "Heart of Lions FC",
+          "club": "Heart of Lions",
           "db_id": 8940
         },
         {
-          "club": "Hearts of Oak SC",
+          "club": "Hearts of Oak",
           "db_id": 7765
         },
         {
-          "club": "Karela United FC",
+          "club": "Karela United",
           "db_id": 8190
         },
         {
-          "club": "Medeama Sporting Club",
+          "club": "Medeama",
           "db_id": 7977
         },
         {
@@ -76,11 +76,11 @@
           "db_id": 8108
         },
         {
-          "club": "Young Apostles FC",
+          "club": "Young Apostles",
           "db_id": 8228
         },
         {
-          "club": "Ashanti Gold SC 04",
+          "club": "Ashanti Gold",
           "db_id": null,
           "from": "Division One (promoted)"
         },
@@ -97,13 +97,13 @@
       ],
       "leaving": [
         {
-          "club": "Hohoe United FC",
+          "club": "Hohoe United",
           "db_id": 8461,
           "to_league": null,
           "why": "withdrew during 2025/26, relegated and banned for three seasons"
         },
         {
-          "club": "Nations Football Club",
+          "club": "Nations FC",
           "db_id": 8188,
           "to_league": null,
           "why": "relegated to Division One after 2025/26"
@@ -117,7 +117,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Ashanti Gold SC 04",
+          "name": "Ashanti Gold",
           "short_name": "Ashanti Gold",
           "sources": [
             "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ghana_Premier_League",

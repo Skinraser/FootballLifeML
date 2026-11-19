@@ -203,4 +203,28 @@ public class FinanceTests
                 cost => Assert.True(cost > 0, "a club with income carries no costs beyond its wages"));
         }
     }
+
+    [Fact]
+    public void Owners_bankroll_the_top_division_of_a_rich_league_and_nobody_else()
+    {
+        Assert.True(ClubFinance.Backing("KSA", true) > ClubFinance.Backing("USA", true));
+        Assert.True(ClubFinance.Backing("USA", true) > 0);
+        Assert.Equal(0, ClubFinance.Backing("KSA", false));
+        Assert.Equal(0, ClubFinance.Backing("ENG", true));
+        Assert.Equal(0, ClubFinance.Backing(null, true));
+    }
+
+    [Fact]
+    public void A_bigger_club_takes_more_of_its_leagues_television_money_and_the_pool_stays_the_same()
+    {
+        double[] squads = [1.2e9, 6e8, 3e8, 1.5e8, 8e7];
+        var meanRoot = squads.Average(Math.Sqrt);
+        var shares = squads.Select(v => ClubFinance.TvShare(v, meanRoot)).ToList();
+        // the biggest takes the most, the smallest the least, and none of them nothing
+        Assert.Equal(shares.OrderByDescending(x => x), shares);
+        Assert.True(shares[^1] > ClubFinance.TvEqual);
+        Assert.InRange(shares[0] / shares[^1], 1.5, 3.0);
+        // and between them they share exactly the pool an equal split would have
+        Assert.Equal(1.0, shares.Average(), 6);
+    }
 }

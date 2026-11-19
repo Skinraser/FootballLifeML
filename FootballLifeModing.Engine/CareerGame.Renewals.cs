@@ -26,6 +26,9 @@ public sealed partial class CareerGame
         public const string Signed = "signed", Waits = "waits", Refused = "refused";
     }
 
+    /// <summary>How long into the next window a deal must still run for that window to be a chance to decide it in.</summary>
+    const int LastChanceMonths = 3;
+
     /// <summary>
     /// A Monday of a window: every club talks to the men it needs whose deals are running down and
     /// that it has not talked to yet this window — a man who said he would wait is asked again, a
@@ -51,10 +54,14 @@ public sealed partial class CareerGame
 
         // the men whose clubs would not let them go when they asked: none of them signs again there
         var held = _conn.Rows<(long Player, long Club)>("SELECT player_id, club_id FROM career_world_request WHERE granted = 0").ToHashSet();
+        // and the men whose clubs turned down a move they wanted: none of them signs again there either
+        var turned = _conn.Rows<(long Player, long Club)>("SELECT player_id, club_id FROM career_suitor").ToHashSet();
 
         // the window after this one, which decides whether this is a man's last chance to sign
         var next = d.Month == 1 ? new DateOnly(d.Year, 6, 1) : new DateOnly(d.Year + 1, 1, 1);
         var near = Iso(d.AddMonths(RenewalMonths));
+        // the best each man has been, as far as the career knows: a star past thirty is paid as one
+        var peaks = Peaks();
         var talked = new List<object>();
         var renewed = new List<(long Player, long Club, long Wage, long Old, int Years, string Status, string Ends, long? Clause)>();
         var refused = new List<(long Player, long Club, string Reason)>();
@@ -67,6 +74,7 @@ public sealed partial class CareerGame
             var ceilings = _conn.Rows<(long Id, long Potential)>(
                     "SELECT g.player_id, g.potential FROM player_growth g JOIN player p ON p.id = g.player_id WHERE p.club_id IN @ids", new { ids })
                 .ToDictionary(x => x.Id, x => (int)x.Potential);
+            // the best each man past thirty has been, as far as the career knows: a star is paid as one
             var money = _conn.Rows<(long Club, long WageBudget, long WageBill)>(
                     "SELECT club_id, wage_budget, wage_bill FROM career_club WHERE club_id IN @ids", new { ids })
                 .ToDictionary(x => x.Club);
@@ -92,19 +100,27 @@ public sealed partial class CareerGame
                     var expects = Renewal.Expects(p.Level, eleven, p.Age);
                     var wants = expects >= 0.6 ? (best.Contains(p.Id) ? SquadStatus.Key : SquadStatus.Regular)
                         : expects >= 0.35 ? SquadStatus.Rotation : p.Age <= 20 ? SquadStatus.Youth : SquadStatus.Backup;
-                    var demand = Renewal.Demand(who, value, wants, deal.Wage);
-                    // what the club would pay a man in his place, and never less than he earns now: a
-                    // club that wants to keep a man does not open by cutting his pay. How far it goes
-                    // towards what he asks is how much it needs him (Renewal.MeetsDemand). What it is
-                    // already paying him is in its bill, so only a rise needs room in its wage budget —
-                    // a club with none offers him what he has, and if that is not enough, that is its
-                    // own doing
-                    var offer = Renewal.Offer(Math.Max(Contracts.Wage(value, status), deal.Wage), demand, role);
+                    var star = Contracts.Star(p.Level, peaks.GetValueOrDefault(p.Id), p.Age);
+                    var demand = Renewal.Demand(who, value, wants, deal.Wage, p.Age, star);
+                    // what the club would pay a man in his place, and in his prime never less than he
+                    // earns now: a club that wants to keep a man at his best does not open by cutting
+                    // his pay; past it, it does (Renewal.Keeps). How far it goes towards what he asks
+                    // is how much it needs him and how many good years he has left (Renewal.Offer).
+                    // What it is already paying him is in its bill, so only a rise needs room in its
+                    // wage budget — a club with none offers him what it would keep him on, and if that
+                    // is not enough, that is its own doing
+                    var keeps = Renewal.Keeps(deal.Wage, p.Age, role, star);
+                    var offer = Renewal.Offer(Math.Max(Contracts.Wage(value, status), keeps), demand, role, p.Age, star);
                     var room = budget - (bill - deal.Wage);
-                    if (budget > 0 && offer > room) offer = Math.Max(deal.Wage, Math.Max(Economy.WageFloor, room));
-                    var lastWindow = string.CompareOrdinal(deal.Ends, Iso(next)) < 0;
+                    if (budget > 0 && offer > room) offer = Math.Max(keeps, Math.Max(Economy.WageFloor, room));
+                    // the next window is no chance to decide if he is gone, or as good as gone, by the
+                    // time it is open long enough to sell him in: a deal ending in June is decided in
+                    // January, not in a summer window that opens four weeks before he walks
+                    var lastWindow = string.CompareOrdinal(deal.Ends, Iso(next.AddMonths(LastChanceMonths))) < 0;
                     var (answer, reason) = held.Contains((p.Id, club.Key))
                         ? (RenewalAnswer.Refuses, Wishes.Reason)
+                        : turned.Contains((p.Id, club.Key))
+                        ? (RenewalAnswer.Refuses, Wishes.Turned)
                         : Renewal.Answer(who, new RenewalTalk(Renewal.Plays(role), expects, p.Level - eleven, offer, demand,
                             p.Age, Wanted: p.Level >= KnownAbroad || p.Level > eleven, lastWindow));
                     var kept = answer switch
@@ -162,6 +178,20 @@ public sealed partial class CareerGame
             Send(d, "news", "Turning down new contracts",
                 string.Join("; ", known.Select(x => $"{x.P.Name} ({ClubName(x.Club)}) {x.Reason}")) + ".");
     }
+
+    /// <summary>
+    /// The highest level each man has been at, as the career has seen him: at the start of a season
+    /// or on the day of a move. Before the career began nothing is known but where he stood on its
+    /// first day. Only the men who reached a star's level are read: nobody else's peak changes anything.
+    /// </summary>
+    internal Dictionary<long, int> Peaks() =>
+        _conn.Rows<(long Player, long Peak)>("""
+                SELECT player_id, max(level) FROM (
+                    SELECT player_id, level FROM transfer WHERE level >= @peak
+                    UNION ALL SELECT player_id, season_start_level FROM player_growth WHERE season_start_level >= @peak)
+                GROUP BY player_id
+                """, new { peak = Contracts.StarPeak })
+            .ToDictionary(x => x.Player, x => (int)x.Peak);
 
     /// <summary>
     /// Why a man whose contract has just ended at another club did not sign again, as the talks left

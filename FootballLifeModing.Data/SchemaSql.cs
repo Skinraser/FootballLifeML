@@ -723,6 +723,35 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS career_world_request (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
                                                        asked_on TEXT NOT NULL, reason TEXT NOT NULL, granted INTEGER NOT NULL)
             """;
+        // a move a player wanted and his club turned down (docs/contracts.md, part 6): who bid, on
+        // what wage, and when. He will not sign again at his club, and when his deal ends he joins
+        // the club that wanted him, on its terms, as a free agent
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_suitor (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
+                                                      suitor_id INTEGER NOT NULL, wage INTEGER NOT NULL, since TEXT NOT NULL)
+            """;
+        // the best a player has been while the career has watched him (docs/youth.md, part 6): a man
+        // who has fallen well below it and no longer plays is one who thinks about stopping
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_peak (player_id INTEGER PRIMARY KEY, peak INTEGER NOT NULL)
+            """;
+        // every club's academy (docs/youth.md, part 3): how good it is, 0-100, which moves a little
+        // each season with the club's standing and what is spent on it; and for your own club what
+        // you put into it a season and what your head of youth looks for
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_academy (club_id INTEGER PRIMARY KEY, rating REAL NOT NULL,
+                                                       spend INTEGER NOT NULL DEFAULT 0, focus TEXT)
+            """;
+        // schema 58: which club took each continental place a country had in an edition, and why
+        // (docs/continental-places.md). Settled once per body and edition, before its first draw;
+        // a place nobody could take keeps its row with no club, and the body hands it out.
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cont_place (edition INTEGER NOT NULL, body TEXT NOT NULL, country TEXT NOT NULL,
+                                                          competition TEXT NOT NULL, slot TEXT NOT NULL, n INTEGER NOT NULL,
+                                                          stage TEXT NOT NULL, club_id INTEGER, how TEXT NOT NULL,
+                                                          ord INTEGER NOT NULL,
+                                                          PRIMARY KEY (edition, body, country, competition, slot, n))
+            """;
     }
 
     static string Column(FieldDef f)

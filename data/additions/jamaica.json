@@ -19,19 +19,19 @@
       ],
       "line_up": [
         {
-          "club": "Arnett Gardens FC",
+          "club": "Arnett Gardens",
           "db_id": 10347
         },
         {
-          "club": "Cavalier FC",
+          "club": "Cavalier",
           "db_id": 10339
         },
         {
-          "club": "Chapelton Maroons FC",
+          "club": "Chapelton Maroons",
           "db_id": 10878
         },
         {
-          "club": "Dunbeholden FC",
+          "club": "Dunbeholden",
           "db_id": 10757
         },
         {
@@ -43,7 +43,7 @@
           "db_id": 10342
         },
         {
-          "club": "Mount Pleasant FC",
+          "club": "Mount Pleasant",
           "db_id": 10871
         },
         {
@@ -51,23 +51,23 @@
           "db_id": 10368
         },
         {
-          "club": "Racing United Football Club",
+          "club": "Racing United",
           "db_id": 10377
         },
         {
-          "club": "Tivoli Gardens FC",
+          "club": "Tivoli Gardens",
           "db_id": 10340
         },
         {
-          "club": "Treasure Beach FC",
+          "club": "Treasure Beach",
           "db_id": 10837
         },
         {
-          "club": "Waterhouse FC",
+          "club": "Waterhouse",
           "db_id": 10744
         },
         {
-          "club": "Humble Lions FC",
+          "club": "Humble Lions",
           "db_id": null,
           "from": "JFF Championship 2025-26 winners"
         },
@@ -79,13 +79,13 @@
       ],
       "leaving": [
         {
-          "club": "Harbour View FC",
+          "club": "Harbour View",
           "db_id": 10345,
           "to_league": null,
           "why": "relegated to the JFF Championship (14th in 2025-26; league not in the database)"
         },
         {
-          "club": "Spanish Town Police FC",
+          "club": "Spanish Town Police",
           "db_id": 10849,
           "to_league": null,
           "why": "relegated to the JFF Championship (13th in 2025-26; league not in the database)"
@@ -93,7 +93,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Humble Lions FC",
+          "name": "Humble Lions",
           "short_name": "Humble Lions",
           "sources": [
             "https://www.besoccer.com/team/squad/humble-lions",

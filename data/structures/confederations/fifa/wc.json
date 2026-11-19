@@ -1,0 +1,279 @@
+{
+ "id": "wc",
+ "name": "FIFA World Cup",
+ "short": "World Cup",
+ "kind": "national_team",
+ "edition": "2030",
+ "every": 4,
+ "entry": {
+  "rows": [],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "The whole field comes through the confederations' qualifying and the play-off tournament",
+   "Hosts: Spain, Portugal and Morocco, with one match each in Uruguay, Argentina and Paraguay"
+  ]
+ },
+ "stages": [
+  {
+   "id": "wc-ipo",
+   "name": "Play-off tournament",
+   "kind": "knockout",
+   "clubs": 6,
+   "advance": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "wc-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-03-24"
+   ],
+   "notes": [
+    "The two best-ranked teams go straight to the two finals; the other four play semi-finals"
+   ],
+   "verify": []
+  },
+  {
+   "id": "wc-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 48,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 12,
+   "meetings": 1,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "confederations_apart"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "wc-r32",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      3
+     ],
+     "best": 8,
+     "to": "wc-r32",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-06-13",
+    "2030-06-18",
+    "2030-06-23"
+   ],
+   "notes": [
+    "Pots by the FIFA ranking, the hosts in pot 1"
+   ],
+   "verify": [
+    "the 2030 tiebreakers (these are 2026's)"
+   ]
+  },
+  {
+   "id": "wc-r32",
+   "name": "Round of 32",
+   "kind": "knockout",
+   "clubs": 32,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "wc-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-06-28"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "wc-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "wc-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-07-03"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "wc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "wc-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-07-08"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "wc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "wc-final",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "wc-third",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2030-07-13"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "wc-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2030-07-20"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "wc-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2030-07-21"
+   ],
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the 2030 places per confederation (FIFA hasn't announced them; these are 2026's, and CONCACAF says it has 6 + 1 play-off)",
+  "whether the six hosts qualify automatically",
+  "the dates (June–July 2030)",
+  "June-July 2030 is the calendar's window; the match days in between are spread over it",
+  "The three hosts really qualify automatically; here they play their confederation's qualifying like everyone else"
+ ]
+}

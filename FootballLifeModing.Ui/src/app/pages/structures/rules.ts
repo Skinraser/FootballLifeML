@@ -61,8 +61,10 @@ export function movementOf(l: LeagueStructure, catalog?: StructureCatalog): Leag
   const upCount = up && !up.group ? up.places[1] : 0;
   const playoffs: PlayoffTie[] = [];
   let next = upCount + 1;
-  const staged = l.playoffs.filter(p => (p.stages?.length ?? 0) > 0);
-  for (const po of l.playoffs.filter(p => p.for !== 'relegation' && (p.stages?.length ?? 0) === 0)) {
+  // kept as they are by the movement editor: the play-offs written out round by round, and the
+  // ones for a continental place, which move nobody between divisions
+  const staged = l.playoffs.filter(p => (p.stages?.length ?? 0) > 0 || p.for === 'continental');
+  for (const po of l.playoffs.filter(p => p.for === 'promotion' && (p.stages?.length ?? 0) === 0)) {
     const tie: PlayoffTie = {
       format: po.format, to: po.to, final: po.final ?? null, against: po.against ?? null,
       teams: po.places.length === 2 ? po.places[1] - po.places[0] + 1 : 0,

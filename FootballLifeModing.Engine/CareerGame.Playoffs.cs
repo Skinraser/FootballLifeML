@@ -76,7 +76,7 @@ public sealed partial class CareerGame
         // own clubs have settled who will play it — France, Germany, Czechia and the Netherlands
         // all do it that way
         var list = StageRounds(PlayoffStages.Of(p), final, closed);
-        var what = p.For == "relegation" ? "relegation" : "promotion";
+        var what = p.For == PlayoffPurposes.Relegation ? "relegation" : p.For == PlayoffPurposes.Continental ? "continental" : "promotion";
         return new CupStructure
         {
             Id = $"{league.League.Id}-po{index + 1}",
@@ -211,6 +211,14 @@ public sealed partial class CareerGame
             clubs = [];
             foreach (var from in stage.From)
             {
+                // a continental play-off's field is the best clubs the places before it left over,
+                // so it waits for whatever settles those places (a cup final, a title play-off)
+                if (from.Best is > 0 && from.Stage == null)
+                {
+                    if (ContinentalField(po, from.Best.Value, season) is not { } field) return 0;
+                    clubs.AddRange(field);
+                    continue;
+                }
                 if (from.Stage == null) { clubs.AddRange(Run(po, from.League, from.Group, from.Places, season)); continue; }
                 var earlier = stages.FindIndex(x => string.Equals(x.Id, from.Stage, StringComparison.OrdinalIgnoreCase));
                 if (earlier < 0) continue;

@@ -183,6 +183,58 @@ public class ChampionPlayoffTests
         Assert.Equal(2, ties.Count(t => t.Round == 0 && t.Away != null));
     }
 
+    /// <summary>
+    /// What each table of a season played in tournaments is marked with. A tournament's table
+    /// leads into its own knockout and nothing else; the season's table settles relegation, and
+    /// says so only once every tournament has been played and every knockout won.
+    /// </summary>
+    [Fact]
+    public void Each_table_marks_what_it_decides_and_the_season_waits_until_it_is_decided()
+    {
+        var (tmp, db, structures, clubs) = World(Season,
+            Tournaments(Season, apertura: Liguilla($"{Season + 1}-01-09")),
+            relegation: [new Movement { To = "test-2", Places = [8, 8] }]);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+
+        // the Apertura's best four go into the Liguilla; the Clausura has no knockout of its own
+        var apertura = game.TableMarks("test-1", "Apertura", null);
+        Assert.Equal([1, 2, 3, 4], apertura.Select(m => m.Position));
+        Assert.All(apertura, m => { Assert.Equal(CareerGame.PlaceKinds.Playoff, m.Kind); Assert.Null(m.Group); });
+        Assert.Empty(game.TableMarks("test-1", "Clausura", null));
+        // nothing on the season's table is decided yet
+        Assert.Empty(game.TableMarks("test-1", null, null));
+
+        PlayOut(game, clubs[0]);
+        Assert.NotNull(game.ChampionOf("test-1", "Apertura"));
+        Assert.Contains(game.TableMarks("test-1", null, null), m => m.Kind == CareerGame.PlaceKinds.Relegation && m.Position == 8);
+        // and a tournament's table still leads only into its knockout
+        Assert.DoesNotContain(game.TableMarks("test-1", "Apertura", null), m => m.Kind == CareerGame.PlaceKinds.Relegation);
+    }
+
+    /// <summary>Where the tournaments' winners meet for the title, each tournament's first place leads there.</summary>
+    [Fact]
+    public void A_tournaments_first_place_leads_into_the_final_between_the_winners()
+    {
+        var (tmp, db, structures, clubs) = World(Season, Tournaments(Season),
+            champion: new ChampionPlayoff
+            {
+                Name = "Championship final", From = ChampionEntry.Winners, Format = "final2",
+                Final = $"{Season + 1}-06-13",
+            });
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        foreach (var t in new[] { "Apertura", "Clausura" })
+        {
+            var mark = Assert.Single(game.TableMarks("test-1", t, null));
+            Assert.Equal((1, "Championship final"), (mark.Position, mark.Competition));
+        }
+    }
+
     [Fact]
     public void The_season_ends_with_the_tournament_winners_meeting()
     {

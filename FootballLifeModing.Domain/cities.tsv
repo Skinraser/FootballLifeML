@@ -1,32 +1,32 @@
 # Towns looked up one club at a time, where the club's own name gave none.
 # nation	club	town — see Domain/Places.cs. Generated, then corrected by hand.
 nation	club	city
-Albania	AF Elbasani	Elbasan
-Albania	AS Luftëtari	Gjirokastër
-Albania	FC Dinamo City	Tirana
-Albania	FK Partizani	Tirana
-Albania	Flamurtari Football Club	Vlorë
-Albania	Futboll Klub Kukësi	Kukës
-Albania	KF Apolonia	Fier
-Albania	KF Besëlidhja Lezhë	Lezhë
-Albania	KF Egnatia	Rrogozhinë
-Albania	KF Iliria	Fushë-Krujë
-Albania	KF Korabi	Peshkopi
-Albania	KF Oriku	Orikum
-Albania	KF Skënderbeu	Korçë
-Albania	KF Sopoti Librazhd	Librazhd
-Albania	KF Teuta	Durrës
-Albania	KF Vllaznia	Shkodër
-Albania	KS Besa	Kavajë
-Albania	Klubi Futbollit Lushnja	Lushnjë
-Albania	Klubi Sportiv Burreli	Burrel
-Albania	Klubi Sportiv Kastrioti	Krujë
-Albania	Klubi Sportiv Pogradeci	Pogradec
-Albania	Klubi i Futbollit Bylis	Ballsh
-Albania	Klubi i Futbollit Laçi	Laç
-Albania	Klubi i Futbollit Tirana	Tirana
-Albania	Klubi i Futbollit Vora	Vorë
-Algeria	Amel Saad Olympic Chlef	Chlef
+Albania	Elbasani	Elbasan
+Albania	Luftëtari	Gjirokastër
+Albania	Dinamo City	Tirana
+Albania	Partizani	Tirana
+Albania	Flamurtari	Vlorë
+Albania	Kukësi	Kukës
+Albania	Apolonia	Fier
+Albania	Besëlidhja	Lezhë
+Albania	Egnatia	Rrogozhinë
+Albania	Iliria	Fushë-Krujë
+Albania	Korabi	Peshkopi
+Albania	Oriku	Orikum
+Albania	Skënderbeu	Korçë
+Albania	Sopoti	Librazhd
+Albania	Teuta	Durrës
+Albania	Vllaznia	Shkodër
+Albania	Besa	Kavajë
+Albania	Lushnja	Lushnjë
+Albania	Burreli	Burrel
+Albania	Kastrioti	Krujë
+Albania	Pogradeci	Pogradec
+Albania	Bylis	Ballsh
+Albania	Laçi	Laç
+Albania	Tirana	Tirana
+Albania	Vora	Vorë
+Algeria	ASO Chlef	Chlef
 Algeria	CR Bélouizdad	Alger
 Algeria	CR Témouchent	Aïn Témouchent
 Algeria	CS Constantine	Constantine
@@ -36,117 +36,117 @@ Algeria	JS El Biar	Alger
 Algeria	JS Kabylie	Tizi Ouzou
 Algeria	JS Saoura	Béchar
 Algeria	MB Rouissat	Rouissat
-Algeria	Mouloudia Club d'Alger	Alger
-Algeria	Mouloudia Club d'Oran	Oran
+Algeria	MC Alger	Alger
+Algeria	MC Oran	Oran
 Algeria	Olympique Akbou	Akbou
 Algeria	USM Alger	Alger
 Algeria	USM Khenchela	Khenchela
-Algeria	Union Sportive de Biskra	Biskra
-Andorra	Atlètic Club d'Escaldes	Escaldes-Engordany
-Andorra	C.E. Carroi	Andorra la Vella
-Andorra	CE Casa de Portugal	Andorra la Vella
-Andorra	CF Esperança	Andorra la Vella
-Andorra	F.C. Ordino	Ordino
-Andorra	Fútbol Club Santa Coloma	Santa Coloma
-Andorra	Inter Club d'Escaldes	Escaldes-Engordany
-Andorra	Ranger's Fútbol Club	Andorra la Vella
-Andorra	Sporting Club d'Escaldes	Escaldes-Engordany
-Andorra	U.E. Santa Coloma	Santa Coloma
-Angola	1º Agosto	Luanda
-Angola	1º Maio Benguela	Benguela
+Algeria	US Biskra	Biskra
+Andorra	Atlètic Escaldes	Escaldes-Engordany
+Andorra	Carroi	Andorra la Vella
+Andorra	Casa de Portugal	Andorra la Vella
+Andorra	Esperança	Andorra la Vella
+Andorra	Ordino	Ordino
+Andorra	FC Santa Coloma	Santa Coloma
+Andorra	Inter Escaldes	Escaldes-Engordany
+Andorra	Rànger's	Andorra la Vella
+Andorra	Sporting Escaldes	Escaldes-Engordany
+Andorra	UE Santa Coloma	Santa Coloma
+Angola	Primeiro de Agosto	Luanda
+Angola	Primeiro de Maio	Benguela
 Angola	Académica Lobito	Lobito
 Angola	Bravos Maquis	Luena
-Angola	Clube Recreativo da Caála	Caála
+Angola	Recreativo da Caála	Caála
 Angola	Desportivo Huíla	Lubango
 Angola	Desportivo Lunda Sul	Saurimo
-Angola	Futebol Clube de Cabinda	Cabinda
-Angola	Futebol Clube de Luanda	Luanda
+Angola	FC Cabinda	Cabinda
+Angola	FC Luanda	Luanda
 Angola	Guelson FC	Luanda
 Angola	Interclube	Luanda
 Angola	Kabuscorp	Luanda
 Angola	Luanda City	Luanda
-Angola	Petro Luanda	Luanda
-Angola	Recreativo Libolo	Calulo
+Angola	Petro de Luanda	Luanda
+Angola	Recreativo do Libolo	Calulo
 Angola	Redonda FC	Caxito
-Angola	S. Salvador Kongo	M'banza-Kongo
+Angola	São Salvador do Kongo	M'banza-Kongo
 Angola	Sagrada Esperança	Dundo
 Angola	Wiliete Benguela	Benguela
-Argentina	Agropecuario Argentino	Carlos Casares
+Argentina	Agropecuario	Carlos Casares
 Argentina	Alvarado	Mar del Plata
-Argentina	Argentinos Jrs.	Buenos Aires
-Argentina	Arsenal Fútbol Club de Sarandí	Sarandí
-Argentina	Asociación Atlética Estudiantes de Río Cuarto	Río Cuarto
+Argentina	Argentinos Juniors	Buenos Aires
+Argentina	Arsenal de Sarandí	Sarandí
+Argentina	Estudiantes de Río Cuarto	Río Cuarto
 Argentina	Barracas Central	Buenos Aires
-Argentina	Boca	Buenos Aires
+Argentina	Boca Juniors	Buenos Aires
 Argentina	Boca Unidos	Corrientes
-Argentina	Camioneros	9 de Abril
-Argentina	Chacarita Jrs.	Villa Maipú
+Argentina	Deportivo Camioneros	9 de Abril
+Argentina	Chacarita Juniors	Villa Maipú
 Argentina	Chaco For Ever	Resistencia
-Argentina	Club Almirante Brown	Isidro Casanova
-Argentina	Club Atlético Aldosivi	Mar del Plata
-Argentina	Club Atlético All Boys	Buenos Aires
-Argentina	Club Atlético Atlanta	Buenos Aires
-Argentina	Club Atlético Belgrano	Córdoba
-Argentina	Club Atlético Brown de Adrogué	Adrogué
-Argentina	Club Atlético Central Norte de Salta	Salta
-Argentina	Club Atlético Colegiales	Munro
-Argentina	Club Atlético Costa Brava de General Pico	General Pico
-Argentina	Club Atlético Defensores de Vilelas	Puerto Vilelas
-Argentina	Club Atlético Estudiantes de Buenos Aires	Caseros
-Argentina	Club Atlético Huracán	Buenos Aires
-Argentina	Club Atlético Huracán de Las Heras	Las Heras
-Argentina	Club Atlético Independiente de Chivilcoy	Chivilcoy
-Argentina	Club Atlético Kimberley	Mar del Plata
-Argentina	Club Atlético Lanús	Lanús
-Argentina	Club Atlético Los Andes	Lomas de Zamora
-Argentina	Club Atlético Mitre de Santiago del Estero	Santiago del Estero
-Argentina	Club Atlético Platense	Vicente López
-Argentina	Club Atlético San Martín de San Juan	San Juan
-Argentina	Club Atlético San Martín de Tucumán	San Miguel de Tucumán
-Argentina	Club Atlético San Miguel	Los Polvorines
-Argentina	Club Atlético San Telmo	Dock Sud
-Argentina	Club Atlético Sarmiento de La Banda	La Banda
-Argentina	Club Atlético Talleres de Remedios de Escalada	Remedios de Escalada
-Argentina	Club Atlético Tigre	Victoria
-Argentina	Club Atlético Unión de Santa Fe	Santa Fe
-Argentina	Club Central Córdoba de Santiago del Estero	Santiago del Estero
-Argentina	Club Ciudad de Bolívar	San Carlos de Bolívar
-Argentina	Club Comunicaciones	Buenos Aires
-Argentina	Club Defensores de Belgrano de Villa Ramallo	Villa Ramallo
-Argentina	Club Deportivo Argentino de Monte Maíz	Monte Maíz
-Argentina	Club Deportivo Armenio	Ingeniero Maschwitz
-Argentina	Club Deportivo Riestra	Buenos Aires
-Argentina	Club Deportivo Rincón	Rincón de los Sauces
-Argentina	Club Ferro Carril Oeste	Buenos Aires
-Argentina	Club Gimnasia y Esgrima de Concepción del Uruguay	Concepción del Uruguay
-Argentina	Club Social y Deportivo San Martín de Burzaco	Burzaco
-Argentina	Club Social y Deportivo Sol de Mayo de Viedma	Viedma
-Argentina	Club Sol de América de Formosa	Formosa
-Argentina	Club Sportivo Dock Sud	Dock Sud
-Argentina	Club Sportivo Italiano	Ciudad Evita
-Argentina	Club Villa Dálmine	Campana
-Argentina	Club de Gimnasia y Esgrima La Plata	La Plata
+Argentina	Almirante Brown	Isidro Casanova
+Argentina	Aldosivi	Mar del Plata
+Argentina	All Boys	Buenos Aires
+Argentina	Atlanta	Buenos Aires
+Argentina	Belgrano	Córdoba
+Argentina	Brown de Adrogué	Adrogué
+Argentina	Central Norte	Salta
+Argentina	Colegiales	Munro
+Argentina	Costa Brava	General Pico
+Argentina	Defensores de Vilelas	Puerto Vilelas
+Argentina	Estudiantes de Buenos Aires	Caseros
+Argentina	Huracán	Buenos Aires
+Argentina	Huracán Las Heras	Las Heras
+Argentina	Independiente de Chivilcoy	Chivilcoy
+Argentina	Kimberley	Mar del Plata
+Argentina	Lanús	Lanús
+Argentina	Los Andes	Lomas de Zamora
+Argentina	Mitre	Santiago del Estero
+Argentina	Platense	Vicente López
+Argentina	San Martín de San Juan	San Juan
+Argentina	San Martín de Tucumán	San Miguel de Tucumán
+Argentina	San Miguel	Los Polvorines
+Argentina	San Telmo	Dock Sud
+Argentina	Sarmiento de La Banda	La Banda
+Argentina	Talleres de Remedios de Escalada	Remedios de Escalada
+Argentina	Tigre	Victoria
+Argentina	Unión de Santa Fe	Santa Fe
+Argentina	Central Córdoba	Santiago del Estero
+Argentina	Ciudad de Bolívar	San Carlos de Bolívar
+Argentina	Comunicaciones	Buenos Aires
+Argentina	Defensores de Belgrano de Villa Ramallo	Villa Ramallo
+Argentina	Argentino de Monte Maíz	Monte Maíz
+Argentina	Deportivo Armenio	Ingeniero Maschwitz
+Argentina	Deportivo Riestra	Buenos Aires
+Argentina	Deportivo Rincón	Rincón de los Sauces
+Argentina	Ferro Carril Oeste	Buenos Aires
+Argentina	Gimnasia y Esgrima de Concepción del Uruguay	Concepción del Uruguay
+Argentina	San Martín de Burzaco	Burzaco
+Argentina	Sol de Mayo	Viedma
+Argentina	Sol de América de Formosa	Formosa
+Argentina	Dock Sud	Dock Sud
+Argentina	Sportivo Italiano	Ciudad Evita
+Argentina	Villa Dálmine	Campana
+Argentina	Gimnasia y Esgrima La Plata	La Plata
 Argentina	Colón	Santa Fe
 Argentina	Círculo Deportivo	Comandante Nicanor Otamendi
-Argentina	Def. de Belgrano	Buenos Aires
+Argentina	Defensores de Belgrano	Buenos Aires
 Argentina	Defensa y Justicia	Florencio Varela
 Argentina	Defensores Unidos	Zárate
-Argentina	Dep. Laferrere	Gregorio de Laferrère
-Argentina	Dep. Madryn	Puerto Madryn
-Argentina	Dep. Merlo	Merlo
+Argentina	Deportivo Laferrere	Gregorio de Laferrère
+Argentina	Deportivo Madryn	Puerto Madryn
+Argentina	Deportivo Merlo	Merlo
 Argentina	Douglas Haig	Pergamino
 Argentina	El Linqueño	Lincoln
 Argentina	Excursionistas	Buenos Aires
 Argentina	Flandria	Jáuregui
-Argentina	Fundación Amigos por el Deporte	Russell
+Argentina	FADEP	Russell
 Argentina	Gimnasia y Tiro	Salta
 Argentina	Independiente	Avellaneda
 Argentina	Independiente Rivadavia	Mendoza
 Argentina	Instituto	Córdoba
-Argentina	Juv. Antoniana	Salta
-Argentina	Juv. Unida Universitario	San Luis
-Argentina	Midland	Libertad
-Argentina	Newell's	Rosario
+Argentina	Juventud Antoniana	Salta
+Argentina	Juventud Unida Universitario	San Luis
+Argentina	Ferrocarril Midland	Libertad
+Argentina	Newell's Old Boys	Rosario
 Argentina	Nueva Chicago	Buenos Aires
 Argentina	Olimpo	Bahía Blanca
 Argentina	Patronato	Paraná
@@ -154,85 +154,85 @@ Argentina	Racing Club	Avellaneda
 Argentina	River Plate	Buenos Aires
 Argentina	San Lorenzo	Buenos Aires
 Argentina	Santamarina	Tandil
-Argentina	Sp. Belgrano	San Francisco
-Argentina	Sp. Las Parejas	Las Parejas
-Argentina	Talleres	Córdoba
+Argentina	Sportivo Belgrano	San Francisco
+Argentina	Sportivo Las Parejas	Las Parejas
+Argentina	Talleres de Córdoba	Córdoba
 Argentina	Tristán Suárez	Tristán Suárez
 Argentina	UAI Urquiza	Villa Lynch
 Argentina	Villa Mitre	Bahía Blanca
 Argentina	Villa San Carlos	Berisso
-Argentina	Vélez	Buenos Aires
-Armenia	Alashkert FC	Yerevan
+Argentina	Vélez Sarsfield	Buenos Aires
+Armenia	Alashkert	Yerevan
 Armenia	Ararat Yerevan	Yerevan
 Armenia	Ararat-Armenia Yerevan	Yerevan
 Armenia	BKMA Yerevan	Yerevan
-Armenia	FC Noah Yerevan	Abovyan
+Armenia	Noah	Abovyan
 Armenia	FC Syunik	Kapan
 Armenia	FC Van	Charentsavan
-Armenia	Gandzasar Kapan FC	Kapan
+Armenia	Gandzasar Kapan	Kapan
 Armenia	Pyunik Yerevan	Yerevan
-Armenia	Sardarapat FC	Armavir
+Armenia	Sardarapat	Armavir
 Armenia	Shirak Gyumri	Gyumri
 Armenia	Urartu Yerevan	Yerevan
-Australia	APIA Leichhardt FC	Leichhardt
+Australia	APIA Leichhardt	Leichhardt
 Australia	Altona Magic	Altona North
-Australia	Auckland Football Club	Auckland
-Australia	Bankstown City Lions FC	Bankstown
+Australia	Auckland FC	Auckland
+Australia	Bankstown City	Bankstown
 Australia	Belmont Swansea United	Blacksmiths
 Australia	Bonnyrigg White Eagles	Bonnyrigg
-Australia	Brisbane City FC	Newmarket
+Australia	Brisbane City	Newmarket
 Australia	Bulls FC Academy	Edensor Park
 Australia	Caroline Springs George Cross	Fraser Rise
-Australia	Dandenong City FC	Endeavour Hills
-Australia	Dandenong Thunder FC	Dandenong
+Australia	Dandenong City	Endeavour Hills
+Australia	Dandenong Thunder	Dandenong
 Australia	Dudley Redhead United	Dudley
-Australia	Dulwich Hill FC	Dulwich Hill
+Australia	Dulwich Hill	Dulwich Hill
 Australia	Eastern Suburbs FC	East Brisbane
-Australia	Gold Coast Knights SC	Carrara
-Australia	Green Gully SC	Keilor Downs
-Australia	Hills United Brumbies FC	Rouse Hill
-Australia	Hume City FC	Broadmeadows
+Australia	Gold Coast Knights	Carrara
+Australia	Green Gully	Keilor Downs
+Australia	Hills United	Rouse Hill
+Australia	Hume City	Broadmeadows
 Australia	Hurstville ZFC	Hurstville
-Australia	Inter Lions FC	Concord
+Australia	Inter Lions	Concord
 Australia	Kahibah FC	Kahibah
-Australia	Lake Macquarie City FC	Speers Point
+Australia	Lake Macquarie City	Speers Point
 Australia	Magic United	Carrara
-Australia	Marconi Stallions FC	Bossley Park
-Australia	Moreland City FC	Coburg
+Australia	Marconi Stallions	Bossley Park
+Australia	Moreland City	Coburg
 Australia	Moreton City Excelsior	Albany Creek
-Australia	Mounties Wanderers FC	Mount Pritchard
+Australia	Mounties Wanderers	Mount Pritchard
 Australia	Mt Druitt Rangers	Mount Druitt
-Australia	NWS Spirit FC	Macquarie Park
+Australia	NWS Spirit	Macquarie Park
 Australia	Northern Tigers	Hornsby
 Australia	Oakleigh Cannons	Oakleigh
 Australia	Peninsula Power	Redcliffe
-Australia	Port Melbourne SC	Port Melbourne
+Australia	Port Melbourne	Port Melbourne
 Australia	Preston Lions	Reservoir
 Australia	Prospect United	Prospect
-Australia	Queensland Lions FC	Richlands
+Australia	Queensland Lions	Richlands
 Australia	Rochedale Rovers	Rochedale
-Australia	SD Raiders FC	Moorebank
-Australia	South Melbourne FC	Albert Park
-Australia	St. George Willawong FC	Willawong
-Australia	Sydney Football Club	Sydney
+Australia	SD Raiders	Moorebank
+Australia	South Melbourne	Albert Park
+Australia	St George Willawong	Willawong
+Australia	Sydney FC	Sydney
 Australia	Sydney Olympic FC	Belmore
-Australia	Sydney United 58 FC	Edensor Park
-Australia	Thornton Redbacks FC	Thornton
+Australia	Sydney United 58	Edensor Park
+Australia	Thornton Redbacks	Thornton
 Australia	UNSW FC	Kensington
-Australia	Wallsend FC	Wallsend
+Australia	Wallsend	Wallsend
 Australia	Wellington Phoenix	Wellington
 Australia	Western Sydney Wanderers	Parramatta
 Austria	ATSV Wolfsberg	Wolfsberg
 Austria	ATUS Velden	Velden am Wörther See
-Austria	Admira/Wacker	Maria Enzersdorf
-Austria	Arbeiter Sport Klub Oedt	Traun
+Austria	Admira Wacker	Maria Enzersdorf
+Austria	ASK Oedt	Traun
 Austria	FC Dornbirn	Dornbirn
 Austria	FC Liefering	Salzburg
 Austria	FC Lustenau	Lustenau
 Austria	FC Marchfeld Donauauen	Mannsdorf an der Donau
-Austria	Favoritner Athletik Club	Wien
-Austria	Fussballclub RB Salzburg	Salzburg
-Austria	Fussballclub Wolfurt	Wolfurt
+Austria	Favoritner AC	Wien
+Austria	Red Bull Salzburg	Salzburg
+Austria	FC Wolfurt	Wolfurt
 Austria	LASK	Linz
 Austria	SC Wiener Viktoria	Wien
 Austria	SCR Altach	Altach
@@ -241,16 +241,16 @@ Austria	SU Bad Leonfelden	Bad Leonfelden
 Austria	SV Allerheiligen	Allerheiligen bei Wildon
 Austria	SV Bad Schallerbach	Bad Schallerbach
 Austria	SV Oberwart	Oberwart
-Austria	SV Wienerberg 1921	Wien
+Austria	SV Wienerberg	Wien
 Austria	SVG Bleiburg	Bleiburg
-Austria	Sportclub Imst	Imst
-Austria	Sportclub Röthis	Röthis
-Austria	Sportklub Rapid	Wien
-Austria	Sportklub Sturm Graz	Graz
-Austria	Sportverein Lafnitz	Lafnitz
-Austria	Sportverein Leobendorf	Leobendorf
-Austria	Sportverein Tillmitsch	Tillmitsch
-Austria	Sportvereinigung Donau	Wien
+Austria	SC Imst	Imst
+Austria	SC Röthis	Röthis
+Austria	Rapid Wien	Wien
+Austria	Sturm Graz	Graz
+Austria	SV Lafnitz	Lafnitz
+Austria	SV Leobendorf	Leobendorf
+Austria	SV Tillmitsch	Tillmitsch
+Austria	SV Donau	Wien
 Austria	TSV Hartberg	Hartberg
 Austria	UFC Hallein	Hallein
 Austria	Union Dietach	Dietach
@@ -258,89 +258,89 @@ Austria	WSG Tirol	Innsbruck
 Austria	Wiener Sport-Club	Wien
 Austria	Young Violets Austria	Wien
 Azerbaijan	Araz Naxçıvan	Nakhchivan
-Azerbaijan	Cəbrayıl Futbol Klubu	Jabrayil
-Azerbaijan	DİFAİ Futbol Klubu	Agsu
-Azerbaijan	Karvan FK	Yevlakh
-Azerbaijan	Kəpəz PFK	Ganja
+Azerbaijan	Cəbrayıl	Jabrayil
+Azerbaijan	DİFAİ Ağsu	Agsu
+Azerbaijan	Karvan	Yevlakh
+Azerbaijan	Kəpəz	Ganja
 Azerbaijan	MOİK	Baku
-Azerbaijan	Mingəçevir Futbol Klubu	Mingachevir
-Azerbaijan	Neftçi PFK	Baku
-Azerbaijan	Qarabağ FK	Baku
-Azerbaijan	Qəbələ Futbol Klubu	Qabala
-Azerbaijan	Sabah Futbol Klubu	Masazir
+Azerbaijan	Mingəçevir	Mingachevir
+Azerbaijan	Neftçi	Baku
+Azerbaijan	Qarabağ	Baku
+Azerbaijan	Qəbələ	Qabala
+Azerbaijan	Sabah	Masazir
 Azerbaijan	Sportinq Bakı	Baku
-Azerbaijan	Sumqayıt Futbol Klubu	Sumgayit
-Azerbaijan	Səbail Futbol Klubu	Baku
+Azerbaijan	Sumqayıt	Sumgayit
+Azerbaijan	Səbail	Baku
 Azerbaijan	Turan Tovuz	Tovuz
-Azerbaijan	Xankəndi FK	Khankendi
-Azerbaijan	Zaqatala PFK	Zaqatala
-Azerbaijan	Zirə Futbol Klubu	Baku
-Azerbaijan	İmişli PFK	Imishli
-Azerbaijan	Şahdağ Qusar FK	Qusar
-Azerbaijan	Şamaxı Futbol Klubu	Shamakhi
-Azerbaijan	Şimal FK	Siyazan
-Azerbaijan	Şəfa Futbol Klubu	Baku
-Bahrain	A'ali Club	A'ali
-Bahrain	Al-Ahli Club Manama	Manama
-Bahrain	Al-Bahrain Sports Club	Muharraq
-Bahrain	Al-Hala Sports Club	Muharraq
-Bahrain	Al-Hidd Sports Club	Hidd
-Bahrain	Al-Ittifaq Club Maqaba	Hamad Town
-Bahrain	Al-Ittihad	Manama
+Azerbaijan	Xankəndi	Khankendi
+Azerbaijan	Zaqatala	Zaqatala
+Azerbaijan	Zirə	Baku
+Azerbaijan	İmişli	Imishli
+Azerbaijan	Şahdağ Qusar	Qusar
+Azerbaijan	Şamaxı	Shamakhi
+Azerbaijan	Şimal	Siyazan
+Azerbaijan	Şəfa	Baku
+Bahrain	A'ali	A'ali
+Bahrain	Al-Ahli Manama	Manama
+Bahrain	Al-Bahrain	Muharraq
+Bahrain	Al-Hala	Muharraq
+Bahrain	Al-Hidd	Hidd
+Bahrain	Al-Ittifaq Maqaba	Hamad Town
+Bahrain	Al-Ittihad Bahrain	Manama
 Bahrain	Al-Khaldiya	Hamad Town
-Bahrain	Al-Manama Club	Manama
-Bahrain	Al-Muharraq Club	Muharraq
-Bahrain	Al-Najma Sports Club	Manama
-Bahrain	Al-Riffa Sports Club	Riffa
-Bahrain	Al-Shabab Club	Manama
-Bahrain	Al-Tadamun Buri Club	Buri
-Bahrain	Budaiya Club	Budaiya
+Bahrain	Al-Manama	Manama
+Bahrain	Al-Muharraq	Muharraq
+Bahrain	Al-Najma	Manama
+Bahrain	Al-Riffa	Riffa
+Bahrain	Al-Shabab Manama	Manama
+Bahrain	Al-Tadamun Buri	Buri
+Bahrain	Budaiya	Budaiya
 Bahrain	Buri	Buri
-Bahrain	Busaiteen Sports Club	Busaiteen
-Bahrain	East Riffa Club	Riffa
-Bahrain	Essa Town Club	Isa Town
+Bahrain	Busaiteen	Busaiteen
+Bahrain	East Riffa	Riffa
+Bahrain	Isa Town	Isa Town
 Bahrain	Ittihad Al-Reef	Shahrakan
-Bahrain	Malkiya Club	Malkiya
-Bahrain	Qalali Club	Manama
-Bahrain	Sitra Club	Sitra
+Bahrain	Malkiya	Malkiya
+Bahrain	Qalali	Manama
+Bahrain	Sitra	Sitra
 Bahrain	Umm Al-Hassam	Manama
 Belgium	Beerschot	Antwerpen
 Belgium	Charleroi	Charleroi
-Belgium	FC Flénu	Flénu
-Belgium	FCV Dender EH	Denderleeuw
-Belgium	K Lyra-Lierse	Lier
-Belgium	K Racing Club Genk	Genk
-Belgium	K Sint-Truidense VV	Sint-Truiden
-Belgium	KFC Dessel Sport	Dessel
-Belgium	KFC Houtvenne	Houtvenne
-Belgium	KFC Merelbeke	Merelbeke
-Belgium	KSV Cercle Brugge	Brugge
+Belgium	Flénu	Flénu
+Belgium	Dender	Denderleeuw
+Belgium	Lyra-Lierse	Lier
+Belgium	Genk	Genk
+Belgium	Sint-Truiden	Sint-Truiden
+Belgium	Dessel Sport	Dessel
+Belgium	Houtvenne	Houtvenne
+Belgium	Merelbeke	Merelbeke
+Belgium	Cercle Brugge	Brugge
 Belgium	KV Kortrijk	Kortrijk
-Belgium	KVC Westerlo	Westerlo
-Belgium	KVK Tienen	Tienen
-Belgium	KVV Thes Sport	Tessenderlo
-Belgium	Lommel SK	Lommel
-Belgium	Olympic Club Charleroi	Charleroi
+Belgium	Westerlo	Westerlo
+Belgium	Tienen	Tienen
+Belgium	Thes Sport	Tessenderlo
+Belgium	Lommel	Lommel
+Belgium	Olympic Charleroi	Charleroi
 Belgium	Oud-Heverlee Leuven	Leuven
-Belgium	R Standard de Liège	Liège
-Belgium	RFC Seraing	Seraing
-Belgium	RSC Anderlecht	Brussels
-Belgium	RWDM Brussels	Brussels
-Belgium	Racing Club Harelbeke	Harelbeke
-Belgium	Royal FC Mandel United	Izegem
-Belgium	Royal Francs Borains	Boussu
-Belgium	SK Lierse	Lier
-Belgium	SV Belisia Bilzen	Bilzen
-Belgium	Union Rochefortoise FC	Rochefort
+Belgium	Standard de Liège	Liège
+Belgium	Seraing	Seraing
+Belgium	Anderlecht	Brussels
+Belgium	RWDM	Brussels
+Belgium	Harelbeke	Harelbeke
+Belgium	Mandel United	Izegem
+Belgium	Francs Borains	Boussu
+Belgium	Lierse	Lier
+Belgium	Belisia Bilzen	Bilzen
+Belgium	Rochefort	Rochefort
 Belgium	Union SG	Brussels
-Belgium	Yellow Red KV Mechelen	Mechelen
-Bolivia	A.B.B.	El Alto
+Belgium	KV Mechelen	Mechelen
+Bolivia	ABB	El Alto
 Bolivia	Blooming	Santa Cruz de la Sierra
-Bolivia	Club Always Ready	El Alto
-Bolivia	Club Bolívar	La Paz
-Bolivia	Club Deportivo Aurora	Cochabamba
-Bolivia	Club The Strongest	La Paz
-Bolivia	GV San José	Oruro
+Bolivia	Always Ready	El Alto
+Bolivia	Bolívar	La Paz
+Bolivia	Aurora	Cochabamba
+Bolivia	The Strongest	La Paz
+Bolivia	San José	Oruro
 Bolivia	Guabirá	Montero
 Bolivia	Independiente Petrolero	Sucre
 Bolivia	Nacional Potosí	Potosí
@@ -350,133 +350,133 @@ Bolivia	Real Potosí	Potosí
 Bolivia	Real Tomayapo	Tarija
 Bolivia	San Antonio Bulo Bulo	Entre Ríos
 Bolivia	Universitario de Vinto	Vinto
-Bosnia and Herzegovina	FK BSK Banja Luka	Banja Luka
-Bosnia and Herzegovina	FK Borac Banja Luka	Banja Luka
-Bosnia and Herzegovina	FK Budućnost Banovići	Banovići
-Bosnia and Herzegovina	FK Drina Zvornik	Zvornik
-Bosnia and Herzegovina	FK Famos Vojkovići	Vojkovići
-Bosnia and Herzegovina	FK Igman Konjic	Konjic
-Bosnia and Herzegovina	FK Kozara Gradiška	Gradiška
-Bosnia and Herzegovina	FK Laktaši	Laktaši
-Bosnia and Herzegovina	FK Leotar Trebinje	Trebinje
-Bosnia and Herzegovina	FK Majevica	Lopare
-Bosnia and Herzegovina	FK Omarska	Omarska
-Bosnia and Herzegovina	FK Radnik Bijeljina	Bijeljina
-Bosnia and Herzegovina	FK Radnik Hadžići	Hadžići
-Bosnia and Herzegovina	FK Romanija Pale	Pale
-Bosnia and Herzegovina	FK Rudar Kakanj	Kakanj
-Bosnia and Herzegovina	FK Rudar Prijedor	Prijedor
-Bosnia and Herzegovina	FK Sarajevo	Sarajevo
-Bosnia and Herzegovina	FK Sloboda Tuzla	Tuzla
-Bosnia and Herzegovina	FK Sloga Meridian Doboj	Doboj
-Bosnia and Herzegovina	FK Sutjeska Foča	Foča
-Bosnia and Herzegovina	FK Velež Mostar	Mostar
-Bosnia and Herzegovina	FK Velež Nevesinje	Nevesinje
-Bosnia and Herzegovina	FK Zvijezda 09	Ugljevik
-Bosnia and Herzegovina	FK Željezničar Sarajevo	Sarajevo
-Bosnia and Herzegovina	HNK Tomislav	Tomislavgrad
-Bosnia and Herzegovina	HNK Čapljina	Čapljina
-Bosnia and Herzegovina	HŠK Posušje	Posušje
-Bosnia and Herzegovina	HŠK Zrinjski Mostar	Mostar
-Bosnia and Herzegovina	NK Bratstvo Gračanica	Gračanica
-Bosnia and Herzegovina	NK GOŠK Gabela	Gabela
-Bosnia and Herzegovina	NK Jedinstvo Bihać	Bihać
-Bosnia and Herzegovina	NK Stupčanica Olovo	Olovo
-Bosnia and Herzegovina	NK TOŠK Tešanj	Tešanj
-Bosnia and Herzegovina	NK Travnik	Travnik
-Bosnia and Herzegovina	NK Vitez	Vitez
-Bosnia and Herzegovina	NK Zvijezda Gradačac	Gradačac
-Bosnia and Herzegovina	NK Čelik Zenica	Zenica
-Bosnia and Herzegovina	NK Široki Brijeg	Široki Brijeg
+Bosnia and Herzegovina	BSK Banja Luka	Banja Luka
+Bosnia and Herzegovina	Borac Banja Luka	Banja Luka
+Bosnia and Herzegovina	Budućnost Banovići	Banovići
+Bosnia and Herzegovina	Drina Zvornik	Zvornik
+Bosnia and Herzegovina	Famos Vojkovići	Vojkovići
+Bosnia and Herzegovina	Igman Konjic	Konjic
+Bosnia and Herzegovina	Kozara Gradiška	Gradiška
+Bosnia and Herzegovina	Laktaši	Laktaši
+Bosnia and Herzegovina	Leotar	Trebinje
+Bosnia and Herzegovina	Majevica	Lopare
+Bosnia and Herzegovina	Omarska	Omarska
+Bosnia and Herzegovina	Radnik Bijeljina	Bijeljina
+Bosnia and Herzegovina	Radnik Hadžići	Hadžići
+Bosnia and Herzegovina	Romanija Pale	Pale
+Bosnia and Herzegovina	Rudar Kakanj	Kakanj
+Bosnia and Herzegovina	Rudar Prijedor	Prijedor
+Bosnia and Herzegovina	Sarajevo	Sarajevo
+Bosnia and Herzegovina	Sloboda Tuzla	Tuzla
+Bosnia and Herzegovina	Sloga Doboj	Doboj
+Bosnia and Herzegovina	Sutjeska Foča	Foča
+Bosnia and Herzegovina	Velež Mostar	Mostar
+Bosnia and Herzegovina	Velež Nevesinje	Nevesinje
+Bosnia and Herzegovina	Zvijezda 09	Ugljevik
+Bosnia and Herzegovina	Željezničar	Sarajevo
+Bosnia and Herzegovina	Tomislav	Tomislavgrad
+Bosnia and Herzegovina	Čapljina	Čapljina
+Bosnia and Herzegovina	Posušje	Posušje
+Bosnia and Herzegovina	Zrinjski Mostar	Mostar
+Bosnia and Herzegovina	Bratstvo Gračanica	Gračanica
+Bosnia and Herzegovina	GOŠK Gabela	Gabela
+Bosnia and Herzegovina	Jedinstvo Bihać	Bihać
+Bosnia and Herzegovina	Stupčanica Olovo	Olovo
+Bosnia and Herzegovina	TOŠK Tešanj	Tešanj
+Bosnia and Herzegovina	Travnik	Travnik
+Bosnia and Herzegovina	Vitez	Vitez
+Bosnia and Herzegovina	Zvijezda Gradačac	Gradačac
+Bosnia and Herzegovina	Čelik Zenica	Zenica
+Bosnia and Herzegovina	Široki Brijeg	Široki Brijeg
 Bosnia and Herzegovina	Slavija	Istočno Sarajevo
 Botswana	BDF XI	Gaborone
-Botswana	Black Lions FC Gaborone	Gaborone
-Botswana	Calendar Stars FC	Francistown
-Botswana	Extension Gunners FC	Lobatse
+Botswana	Black Lions	Gaborone
+Botswana	Calendar Stars	Francistown
+Botswana	Extension Gunners	Lobatse
 Botswana	Gaborone United	Gaborone
-Botswana	Jwaneng Galaxy FC	Jwaneng
+Botswana	Jwaneng Galaxy	Jwaneng
 Botswana	Matebele FC	Matebeleng
-Botswana	Mochudi Centre Chiefs FC	Mochudi
-Botswana	Morupule Wanderers FC	Palapye
+Botswana	Mochudi Centre Chiefs	Mochudi
+Botswana	Morupule Wanderers	Palapye
 Botswana	Nico United	Selebi-Phikwe
 Botswana	Orapa United	Orapa
-Botswana	Police XI FC	Gaborone
+Botswana	Police XI	Gaborone
 Botswana	Prisons XI Gaborone	Gaborone
-Botswana	Santa Green FC	Mahalapye
-Botswana	Sua Flamingoes FC	Sowa
-Botswana	TAFIC FC	Francistown
+Botswana	Santa Green	Mahalapye
+Botswana	Sua Flamingoes	Sowa
+Botswana	TAFIC	Francistown
 Botswana	Tonota FC	Tonota
-Botswana	Township Rollers FC	Gaborone
-Brazil	ABC Futebol Clube	Natal
+Botswana	Township Rollers	Gaborone
+Brazil	ABC	Natal
 Brazil	Amazonas	Manaus
-Brazil	América Futebol Clube SAF (MG)	Belo Horizonte
-Brazil	Anápolis Futebol Clube	Anápolis
-Brazil	Associação Atlética Internacional (Limeira)	Limeira
-Brazil	Associação Desportiva Confiança SAF	Aracaju
-Brazil	Athletic Club SAF (MG)	São João del-Rei
+Brazil	América-MG	Belo Horizonte
+Brazil	Anápolis	Anápolis
+Brazil	Inter de Limeira	Limeira
+Brazil	Confiança	Aracaju
+Brazil	Athletic-MG	São João del-Rei
 Brazil	Athletico Paranaense	Curitiba
 Brazil	Atlético Goianiense	Goiânia
 Brazil	Atlético Mineiro	Belo Horizonte
-Brazil	Avaí Futebol Clube	Florianópolis
-Brazil	Barra Futebol Clube (SC)	Itajaí
+Brazil	Avaí	Florianópolis
+Brazil	Barra	Itajaí
 Brazil	Botafogo	Rio de Janeiro
-Brazil	Botafogo Futebol Clube (SP)	Ribeirão Preto
-Brazil	Botafogo Futebol Clube SAF (PB)	João Pessoa
+Brazil	Botafogo-SP	Ribeirão Preto
+Brazil	Botafogo-PB	João Pessoa
 Brazil	Brusque	Brusque
 Brazil	Caxias	Caxias do Sul
-Brazil	Ceará Sporting Club	Fortaleza
-Brazil	Centro Sportivo Alagoano	Maceió
+Brazil	Ceará	Fortaleza
+Brazil	CSA	Maceió
 Brazil	Chapecoense	Chapecó
-Brazil	Clube Náutico Capibaribe	Recife
-Brazil	Clube de Regatas Brasil	Maceió
-Brazil	Clube do Remo	Belém
+Brazil	Náutico	Recife
+Brazil	CRB	Maceió
+Brazil	Remo	Belém
 Brazil	Corinthians	São Paulo
 Brazil	Coritiba	Curitiba
-Brazil	Criciúma Esporte Clube	Criciúma
+Brazil	Criciúma	Criciúma
 Brazil	Cruzeiro	Belo Horizonte
-Brazil	Cuiabá Esporte Clube SAF	Cuiabá
-Brazil	Esporte Clube Bahia SAF	Salvador
-Brazil	Esporte Clube Juventude	Caxias do Sul
-Brazil	Esporte Clube Vitória	Salvador
+Brazil	Cuiabá	Cuiabá
+Brazil	Bahia	Salvador
+Brazil	Juventude	Caxias do Sul
+Brazil	Vitória	Salvador
 Brazil	Ferroviária	Araraquara
 Brazil	Figueirense	Florianópolis
 Brazil	Flamengo	Rio de Janeiro
-Brazil	Floresta Esporte Clube	Fortaleza
-Brazil	Fluminense Football Club	Rio de Janeiro
+Brazil	Floresta	Fortaleza
+Brazil	Fluminense	Rio de Janeiro
 Brazil	Fortaleza	Fortaleza
-Brazil	Goiás Esporte Clube	Goiânia
+Brazil	Goiás	Goiânia
 Brazil	Grêmio	Porto Alegre
-Brazil	Grêmio Novorizontino SAF	Novo Horizonte
-Brazil	Guarani Futebol Clube	Campinas
+Brazil	Novorizontino	Novo Horizonte
+Brazil	Guarani	Campinas
 Brazil	Itabaiana	Itabaiana
-Brazil	Ituano Futebol Clube	Itu
+Brazil	Ituano	Itu
 Brazil	Londrina	Londrina
-Brazil	Maranhão Atlético Clube	São Luís
+Brazil	Maranhão	São Luís
 Brazil	Maringá	Maringá
-Brazil	Mirassol Futebol Clube	Mirassol
-Brazil	Operário Ferroviário Esporte Clube	Ponta Grossa
+Brazil	Mirassol	Mirassol
+Brazil	Operário-PR	Ponta Grossa
 Brazil	Palmeiras	São Paulo
-Brazil	Paysandu Sport Club	Belém
+Brazil	Paysandu	Belém
 Brazil	Ponte Preta	Campinas
 Brazil	Red Bull Bragantino	Bragança Paulista
 Brazil	Retrô	Camaragibe
-Brazil	Santa Cruz Futebol Clube	Recife
-Brazil	Santos Futebol Clube	Santos
-Brazil	Sport Club Internacional	Porto Alegre
-Brazil	Sport Club do Recife	Recife
+Brazil	Santa Cruz	Recife
+Brazil	Santos	Santos
+Brazil	Internacional	Porto Alegre
+Brazil	Sport	Recife
 Brazil	São Bernardo	São Bernardo do Campo
-Brazil	São Paulo Futebol Clube	São Paulo
-Brazil	Tombense Futebol Clube	Tombos
+Brazil	São Paulo	São Paulo
+Brazil	Tombense	Tombos
 Brazil	Vasco	Rio de Janeiro
-Brazil	Vila Nova Futebol Clube	Goiânia
+Brazil	Vila Nova	Goiânia
 Brazil	Volta Redonda	Volta Redonda
-Brazil	Ypiranga Futebol Clube (RS)	Erechim
+Brazil	Ypiranga-RS	Erechim
 Burkina Faso	AJEB	Bobo-Dioulasso
 Burkina Faso	AS Fonctionnaires	Bobo-Dioulasso
 Burkina Faso	AS Maya	Bobo-Dioulasso
 Burkina Faso	AS SONABEL	Ouagadougou
 Burkina Faso	ASFA-Yennenga	Ouagadougou
-Burkina Faso	Association Sportive des Douanes (BFA)	Ouagadougou
+Burkina Faso	AS Douanes	Ouagadougou
 Burkina Faso	CF Rahimo	Bobo-Dioulasso
 Burkina Faso	FocuSport FC	Ouagadougou
 Burkina Faso	Majestic Sporting Club	Saponé
@@ -484,58 +484,58 @@ Burkina Faso	RC Bobo	Bobo-Dioulasso
 Burkina Faso	Rail Club du Kadiogo	Ouagadougou
 Burkina Faso	Réal du Faso	Ouagadougou
 Burkina Faso	SFC Ténakourou	Niangoloko
-Burkina Faso	Salimata et Tasséré FC	Ouagadougou
+Burkina Faso	Salitas FC	Ouagadougou
 Burkina Faso	US Comoé	Banfora
 Burkina Faso	US Forces Armées	Ouagadougou
-Burkina Faso	Vitesse Football Club	Bobo-Dioulasso
+Burkina Faso	Vitesse FC	Bobo-Dioulasso
 Burkina Faso	Étoile Filante	Ouagadougou
-Cambodia	Angkor Tiger FC	Siem Reap
-Cambodia	Boeung Ket Angkor FC	Phnom Penh
+Cambodia	Angkor Tiger	Siem Reap
+Cambodia	Boeung Ket	Phnom Penh
 Cambodia	ISI Dangkor Senchey	Phnom Penh
 Cambodia	Life FC Sihanoukville	Sihanoukville
 Cambodia	MOI Kompong Dewa FC	Sihanoukville
 Cambodia	Phnom Penh Crown	Phnom Penh
 Cambodia	Svay Rieng	Svay Rieng
-Cambodia	Tiffy Army FC	Phnom Penh
-Cambodia	Visakha FC	Phnom Penh
+Cambodia	Tiffy Army	Phnom Penh
+Cambodia	Visakha	Phnom Penh
 Cameroon	APEJES FC de Mfou	Yaoundé
 Cameroon	AS Fortuna Mfou	Yaoundé
 Cameroon	Aigle Royal de Moungo	Nkongsamba
-Cameroon	Canon Sportif de Yaoundé	Yaoundé
+Cameroon	Canon Yaoundé	Yaoundé
 Cameroon	Colombe Sportive	Sangmélima
-Cameroon	Cotonsport de Garoua	Garoua
-Cameroon	Dynamo Club de Douala	Douala
+Cameroon	Coton Sport	Garoua
+Cameroon	Dynamo Douala	Douala
 Cameroon	Fauve Azur Elite	Yaoundé
-Cameroon	Gazelle FC de Garoua	Garoua
+Cameroon	Gazelle Garoua	Garoua
 Cameroon	PWD Bamenda	Bamenda
-Cameroon	Panthère Sportive du Ndé	Bangangté
-Cameroon	Stade Rénard de Melong	Melong
+Cameroon	Panthère du Ndé	Bangangté
+Cameroon	Stade Renard	Melong
 Cameroon	US Abong-Mbang	Abong-Mbang
-Cameroon	Unisport FC de Bafang	Bafang
-Cameroon	Victoria United (CMR)	Limbé
+Cameroon	Unisport Bafang	Bafang
+Cameroon	Victoria United	Limbé
 Canada	Atlético Ottawa	Ottawa
-Canada	Cavalry Football Club	Calgary
-Canada	FC Supra du Quebec	Laval
-Canada	Forge Football Club	Hamilton
-Canada	HFX Wanderers FC	Halifax
+Canada	Cavalry FC	Calgary
+Canada	FC Supra du Québec	Laval
+Canada	Forge FC	Hamilton
+Canada	HFX Wanderers	Halifax
 Canada	Inter Toronto	Toronto
-Canada	Pacific Football Club	Langford
-Canada	Vancouver Football Club	Langley
+Canada	Pacific FC	Langford
+Canada	Vancouver FC	Langley
 Chile	Audax Italiano	Santiago
 Chile	Brujas de Salamanca	Salamanca
-Chile	CDP Curicó Unido	Curicó
-Chile	Club de Deportes Limache	Limache
+Chile	Curicó Unido	Curicó
+Chile	Deportes Limache	Limache
 Chile	Cobreloa	Calama
 Chile	Cobresal	El Salvador
 Chile	Colchagua	San Fernando
-Chile	Colo Colo	Santiago
+Chile	Colo-Colo	Santiago
 Chile	Concón National	Concón
 Chile	Coquimbo Unido	Coquimbo
 Chile	Deportes Antofagasta	Antofagasta
 Chile	Deportes Copiapó	Copiapó
 Chile	Deportes Iquique	Iquique
 Chile	Deportes Linares	Linares
-Chile	Deportes Magallanes	Santiago
+Chile	Magallanes	Santiago
 Chile	Deportes Recoleta	Santiago
 Chile	Deportes Santa Cruz	Santa Cruz
 Chile	Deportes Temuco	Temuco
@@ -554,21 +554,21 @@ Chile	Santiago City	Santiago
 Chile	Santiago Morning	Santiago
 Chile	Santiago Wanderers	Valparaíso
 Chile	Trasandino de Los Andes	Los Andes
-Chile	U. de Concepción	Concepción
+Chile	Universidad de Concepción	Concepción
 Chile	Universidad Católica	Santiago
 Chile	Universidad de Chile	Santiago
 Chile	Unión Española	Santiago
 Chile	Unión La Calera	La Calera
 Chile	Unión San Felipe	San Felipe
 Chile	Ñublense	Chillán
-China PR	Beijing Guo'an	Beijing
-China PR	CQ TL Loong	Chongqing
+China PR	Beijing Guoan	Beijing
+China PR	Chongqing Tonglianglong	Chongqing
 China PR	Changchun Yatai	Changchun
 China PR	Chengdu Rongcheng	Chengdu
-China PR	Dalian K'un City	Dalian
+China PR	Dalian Kun City	Dalian
 China PR	Dalian Yingbo	Dalian
 China PR	Foshan Nanshi	Foshan
-China PR	GD GuaZ Power	Guangzhou
+China PR	Guangdong GZ-Power	Guangzhou
 China PR	Guangxi Hengchen	Nanning
 China PR	Henan FC	Zhengzhou
 China PR	Jiangxi Dingnan United	Dingnan
@@ -593,55 +593,55 @@ China PR	Wuxi Wugo	Wuxi
 China PR	Yanbian Longding	Yanji
 China PR	Yunnan Yukun	Yuxi
 China PR	Zhejiang FC	Hangzhou
-Colombia	Alianza Fútbol Club S.A.	Valledupar
-Colombia	América de Cali S.A.	Cali
+Colombia	Alianza Valledupar	Valledupar
+Colombia	América de Cali	Cali
 Colombia	Atlético Bucaramanga	Bucaramanga
-Colombia	Atlético Nacional S.A.	Medellín
-Colombia	Atlético de Cali F.C.	Cali
-Colombia	Barranquilla F.C.	Barranquilla
-Colombia	Boca Juniors de Cali F.C.	Cali
-Colombia	Bogotá Fútbol Club S.A.	Bogotá
-Colombia	Boyacá Chicó F.C.	Tunja
-Colombia	Club Llaneros S.A.	Villavicencio
+Colombia	Atlético Nacional	Medellín
+Colombia	Atlético FC	Cali
+Colombia	Barranquilla FC	Barranquilla
+Colombia	Boca Juniors de Cali	Cali
+Colombia	Bogotá FC	Bogotá
+Colombia	Boyacá Chicó	Tunja
+Colombia	Llaneros	Villavicencio
 Colombia	Cúcuta Deportivo	Cúcuta
-Colombia	Deportes Quindío S.A.	Armenia
+Colombia	Deportes Quindío	Armenia
 Colombia	Deportes Tolima	Ibagué
 Colombia	Deportivo Cali	Cali
 Colombia	Deportivo Pasto	Pasto
 Colombia	Deportivo Pereira	Pereira
-Colombia	Envigado F.C.	Envigado
-Colombia	Fortaleza F.C.	Bogotá
+Colombia	Envigado	Envigado
+Colombia	Fortaleza CEIF	Bogotá
 Colombia	Independiente Medellín	Medellín
 Colombia	Independiente Santa Fe	Bogotá
 Colombia	Independiente de Yumbo	Yumbo
 Colombia	Internacional Palmira	Palmira
 Colombia	Jaguares de Córdoba	Montería
 Colombia	Junior	Barranquilla
-Colombia	Leones F.C.	Itagüí
-Colombia	Millonarios F.C.	Bogotá
-Colombia	Once Caldas S.A.	Manizales
-Colombia	Patriotas Boyacá S.A.	Tunja
+Colombia	Leones	Itagüí
+Colombia	Millonarios	Bogotá
+Colombia	Once Caldas	Manizales
+Colombia	Patriotas Boyacá	Tunja
 Colombia	Real Cartagena	Cartagena
-Colombia	Real Cundinamarca F.C.	Bogotá
+Colombia	Real Cundinamarca	Bogotá
 Colombia	Real Santander	Piedecuesta
-Colombia	Talento Dorado S.A.	Rionegro
-Colombia	Tigres Fútbol Club S.A.	Bogotá
-Colombia	Unión Magdalena S.A.	Santa Marta
-Costa Rica	AD Aserri	Aserrí
+Colombia	Águilas Doradas	Rionegro
+Colombia	Tigres FC	Bogotá
+Colombia	Unión Magdalena	Santa Marta
+Costa Rica	Aserrí	Aserrí
 Costa Rica	AD COFUTPA Palmares	Palmares
-Costa Rica	AD Cariari Pococi	Cariari
-Costa Rica	AD Carmelita	Alajuela
+Costa Rica	Cariari Pococí	Cariari
+Costa Rica	Carmelita	Alajuela
 Costa Rica	AD Rosario	Naranjo
-Costa Rica	AD San Carlos	Quesada
-Costa Rica	AD Sarchí	Sarchí
-Costa Rica	ADM Pérez Zeledón	San Isidro de El General
+Costa Rica	San Carlos	Quesada
+Costa Rica	Sarchí	Sarchí
+Costa Rica	Pérez Zeledón	San Isidro de El General
 Costa Rica	Alajuelense	Alajuela
-Costa Rica	CS Cartaginés	Cartago
-Costa Rica	CS Herediano	Heredia
-Costa Rica	CS Uruguay	San Isidro
-Costa Rica	Club Deportivo Saprissa	San Juan de Tibás
-Costa Rica	Deportivo Upala FC	Upala
-Costa Rica	Escorpiones de Belén FC	Belén
+Costa Rica	Cartaginés	Cartago
+Costa Rica	Herediano	Heredia
+Costa Rica	Uruguay de Coronado	San Isidro
+Costa Rica	Saprissa	San Juan de Tibás
+Costa Rica	Deportivo Upala	Upala
+Costa Rica	Escorpiones de Belén	Belén
 Costa Rica	Guadalupe FC	Guadalupe
 Costa Rica	Inter de San Carlos	Pital
 Costa Rica	Jicaral - Sercoba	Jicaral
@@ -654,44 +654,44 @@ Costa Rica	Pitbulls FC	Santa Bárbara
 Costa Rica	Puntarenas FC	Puntarenas
 Costa Rica	Quepos Cambute FC	Quepos
 Costa Rica	Santa Cruz PFA	Santa Cruz
-Costa Rica	Sporting FC (CRC)	Grecia
-Croatia	HNK Fruškogorac Ilok	Ilok
-Croatia	HNK Gorica	Velika Gorica
-Croatia	HNK Orijent	Rijeka
-Croatia	HNK Rijeka	Rijeka
-Croatia	HNK Đakovo Croatia	Đakovo
-Croatia	Hr. Dragovoljac	Zagreb
-Croatia	NK BSK Bijelo Brdo	Bijelo Brdo
-Croatia	NK Bjelovar	Bjelovar
-Croatia	NK Croatia Zmijavci	Zmijavci
-Croatia	NK Dubrava Tim kabel	Zagreb
-Croatia	NK Dugo Selo	Dugo Selo
-Croatia	NK Dugopolje	Dugopolje
-Croatia	NK Inker Zaprešić	Zaprešić
-Croatia	NK Istra 1961	Pula
-Croatia	NK Koprivnica	Koprivnica
-Croatia	NK Lokomotiva Rijeka	Rijeka
-Croatia	NK Lokomotiva Zagreb	Zagreb
-Croatia	NK Lučko	Zagreb
-Croatia	NK Mladost Ždralovi	Ždralovi
-Croatia	NK Opatija	Opatija
-Croatia	NK Osijek	Osijek
-Croatia	NK Radnik Križevci	Križevci
-Croatia	NK Rudeš	Zagreb
-Croatia	NK Sesvete	Sesvete
-Croatia	NK Slaven Belupo	Koprivnica
-Croatia	NK Slavonija Požega	Požega
-Croatia	NK Trnje Zagreb	Zagreb
-Croatia	NK Uskok Klis	Klis
-Croatia	NK Varteks Varaždin	Varaždin
-Croatia	NK Zagora Unešić	Unešić
-Cyprus	AE Kition Larnakas	Larnaca
-Cyprus	AE Limassol	Limassol
+Costa Rica	Sporting FC	Grecia
+Croatia	Fruškogorac	Ilok
+Croatia	Gorica	Velika Gorica
+Croatia	Orijent	Rijeka
+Croatia	Rijeka	Rijeka
+Croatia	Đakovo Croatia	Đakovo
+Croatia	Hrvatski Dragovoljac	Zagreb
+Croatia	BSK Bijelo Brdo	Bijelo Brdo
+Croatia	Bjelovar	Bjelovar
+Croatia	Croatia Zmijavci	Zmijavci
+Croatia	Dubrava	Zagreb
+Croatia	Dugo Selo	Dugo Selo
+Croatia	Dugopolje	Dugopolje
+Croatia	Inker Zaprešić	Zaprešić
+Croatia	Istra 1961	Pula
+Croatia	Koprivnica	Koprivnica
+Croatia	Lokomotiva Rijeka	Rijeka
+Croatia	Lokomotiva Zagreb	Zagreb
+Croatia	Lučko	Zagreb
+Croatia	Mladost Ždralovi	Ždralovi
+Croatia	Opatija	Opatija
+Croatia	Osijek	Osijek
+Croatia	Radnik Križevci	Križevci
+Croatia	Rudeš	Zagreb
+Croatia	Sesvete	Sesvete
+Croatia	Slaven Belupo	Koprivnica
+Croatia	Slavonija Požega	Požega
+Croatia	Trnje	Zagreb
+Croatia	Uskok	Klis
+Croatia	Varteks	Varaždin
+Croatia	Zagora Unešić	Unešić
+Cyprus	AEK Larnaca	Larnaca
+Cyprus	AEL Limassol	Limassol
 Cyprus	AE Pano Polemidion	Pano Polemidia
-Cyprus	ALS Omonoia 29 M	Nicosia
-Cyprus	AO Agias Napas	Ayia Napa
-Cyprus	APE Akrotiriou	Akrotiri
-Cyprus	APOEL Nicosia	Nicosia
+Cyprus	Omonoia 29M	Nicosia
+Cyprus	Ayia Napa	Ayia Napa
+Cyprus	APEA Akrotiri	Akrotiri
+Cyprus	APOEL	Nicosia
 Cyprus	ASI Lysis	Larnaca
 Cyprus	Akritas Chlorakas	Chlorakas
 Cyprus	Anagennisi Deryneias	Deryneia
@@ -699,28 +699,28 @@ Cyprus	Anorthosis Famagusta	Larnaca
 Cyprus	Apollon Limassol	Limassol
 Cyprus	Aris Limassol	Limassol
 Cyprus	Chalkanoras Idaliou	Dali
-Cyprus	Digenis Akritas Morfou	Nicosia
-Cyprus	Doxa THOI Katokopias	Peristerona
-Cyprus	EN Paralimniou	Paralimni
+Cyprus	Digenis Morfou	Nicosia
+Cyprus	Doxa Katokopias	Peristerona
+Cyprus	Enosis Paralimni	Paralimni
 Cyprus	EN Ypsona	Ypsonas
 Cyprus	Ermis Aradippou	Aradippou
-Cyprus	Ethnikos Achnas	Dasaki Achnas
+Cyprus	Ethnikos Achna	Dasaki Achnas
 Cyprus	Iraklis Gerolakkou	Kato Deftera
 Cyprus	Karmiotissa	Pano Polemidia
-Cyprus	MEAP Pera Choriou Nisou	Nisou
+Cyprus	MEAP Nisou	Nisou
 Cyprus	Nea Salamis Famagusta	Larnaca
 Cyprus	Olympiakos Nicosia	Nicosia
 Cyprus	Omonoia Aradippou	Aradippou
 Cyprus	Omonoia Nicosia	Nicosia
-Cyprus	PAEE Keryneias	Lakatamia
+Cyprus	PAEEK	Lakatamia
 Cyprus	Pafos FC	Paphos
 Cyprus	Spartakos Kitiou	Kiti
 Czechia	Arsenal Česká Lípa	Česká Lípa
 Czechia	Artis Brno	Brno
 Czechia	Bohemians 1905	Prague
-Czechia	Dukla Prague	Prague
+Czechia	Dukla Praha	Prague
 Czechia	Hostouň	Hostouň
-Czechia	Hradec Kralové	Hradec Králové
+Czechia	Hradec Králové	Hradec Králové
 Czechia	Jablonec	Jablonec nad Nisou
 Czechia	Jiskra Domažlice	Domažlice
 Czechia	Karviná	Karviná
@@ -730,11 +730,11 @@ Czechia	Pardubice	Pardubice
 Czechia	Povltavská FA	Štěchovice
 Czechia	Prostějov	Prostějov
 Czechia	Písek	Písek
-Czechia	SK Slavia Praha	Prague
+Czechia	Slavia Praha	Prague
 Czechia	Slavia Kroměříž	Kroměříž
 Czechia	Slovan Liberec	Liberec
 Czechia	Slovácko	Uherské Hradiště
-Czechia	Sparta Prague	Prague
+Czechia	Sparta Praha	Prague
 Czechia	Teplice	Teplice
 Czechia	Táborsko	Tábor
 Czechia	Viktoria Žižkov	Prague
@@ -745,12 +745,12 @@ Czechia	Zlín	Zlín
 Czechia	České Budějovice	České Budějovice
 Côte d'Ivoire	AFAD Plateau	Abidjan
 Côte d'Ivoire	ASEC Mimosas	Abidjan
-Côte d'Ivoire	Bouaké Football Club	Bouaké
+Côte d'Ivoire	Bouaké FC	Bouaké
 Côte d'Ivoire	CO Korhogo	Korhogo
 Côte d'Ivoire	ES Agboville	Agboville
 Côte d'Ivoire	FC Mouna	Akoupé
 Côte d'Ivoire	FC OSA	Abidjan
-Côte d'Ivoire	Football Club San Pédro	San-Pédro
+Côte d'Ivoire	FC San Pédro	San-Pédro
 Côte d'Ivoire	ISCA	Abidjan
 Côte d'Ivoire	Olympique FC d'Adiaké	Adiaké
 Côte d'Ivoire	Racing Club d'Abidjan	Abidjan
@@ -760,89 +760,89 @@ Côte d'Ivoire	Stade d'Abidjan	Abidjan
 Côte d'Ivoire	Stella Club d'Adjamé	Abidjan
 Côte d'Ivoire	US Tchologo	Ferkessédougou
 Côte d'Ivoire	Yamoussoukro FC	Yamoussoukro
-Côte d'Ivoire	Zoman Football Club	Abidjan
+Côte d'Ivoire	Zoman FC	Abidjan
 Denmark	AB	Gladsaxe
-Denmark	Aarhus Gymnastikforening	Aarhus
-Denmark	Alliance Club Horsens	Horsens
-Denmark	Boldklubben af 1893	København
-Denmark	Brøndby IF	Brøndby
+Denmark	AGF	Aarhus
+Denmark	AC Horsens	Horsens
+Denmark	B.93	København
+Denmark	Brøndby	Brøndby
 Denmark	Esbjerg fB	Esbjerg
 Denmark	FA 2000	Frederiksberg
 Denmark	FC Midtjylland	Herning
 Denmark	FC Nordsjælland	Farum
-Denmark	Fodbold Club Fredericia	Fredericia
-Denmark	Football Club Roskilde	Roskilde
+Denmark	FC Fredericia	Fredericia
+Denmark	FC Roskilde	Roskilde
 Denmark	Fremad Amager	København
-Denmark	Hellerup Idræts Klub	Hellerup
-Denmark	Herfølge Boldklub Køge	Køge
-Denmark	Hillerød Fodbold	Hillerød
-Denmark	Hobro Idræts Klub	Hobro
-Denmark	Kolding Idrætsforening	Kolding
-Denmark	Lyngby Boldklub	Kongens Lyngby
-Denmark	Middelfart Boldklub	Middelfart
-Denmark	Næstved Boldklub	Næstved
-Denmark	Odense Boldklub	Odense
-Denmark	Silkeborg Idrætsforening	Silkeborg
-Denmark	Skive Idræts Klub	Skive
-Denmark	Sønderjyske Fodbold	Haderslev
-Denmark	Vejlby Skovbakken Aarhus	Aarhus
-Denmark	Vejle Boldklub	Vejle
+Denmark	Hellerup IK	Hellerup
+Denmark	HB Køge	Køge
+Denmark	Hillerød	Hillerød
+Denmark	Hobro IK	Hobro
+Denmark	Kolding IF	Kolding
+Denmark	Lyngby	Kongens Lyngby
+Denmark	Middelfart	Middelfart
+Denmark	Næstved BK	Næstved
+Denmark	OB	Odense
+Denmark	Silkeborg IF	Silkeborg
+Denmark	Skive IK	Skive
+Denmark	Sønderjyske	Haderslev
+Denmark	VSK Aarhus	Aarhus
+Denmark	Vejle BK	Vejle
 Denmark	Vendsyssel FF	Hjørring
 Denmark	Viborg FF	Viborg
 Dominican Republic	Atlántico FC	Puerto Plata
-Dominican Republic	Atlético SF	San Francisco de Macorís
+Dominican Republic	Atlético San Francisco	San Francisco de Macorís
 Dominican Republic	Atlético Vega Real	La Vega
-Dominican Republic	Cibao Fútbol Club	Santiago de los Caballeros
-Dominican Republic	Club Atlético Pantoja	Santo Domingo
+Dominican Republic	Cibao FC	Santiago de los Caballeros
+Dominican Republic	Atlético Pantoja	Santo Domingo
 Dominican Republic	Delfines del Este	Santo Domingo Este
 Dominican Republic	Jarabacoa FC	Jarabacoa
-Dominican Republic	Moca Fútbol Club	Moca
-Dominican Republic	Salcedo Fútbol Club	Salcedo
+Dominican Republic	Moca FC	Moca
+Dominican Republic	Salcedo FC	Salcedo
 Dominican Republic	San Cristóbal FC	San Cristóbal
 Dominican Republic	Universidad O&M	Santo Domingo
-Ecuador	22 de Julio Fútbol Club	Esmeraldas
-Ecuador	9 de Octubre Fútbol Club	La Troncal
-Ecuador	Atlético Fútbol Club (Guayaquil)	Guayaquil
-Ecuador	Barcelona Sporting Club	Guayaquil
-Ecuador	Club Deportivo Cuenca	Cuenca
-Ecuador	Club Deportivo Universidad Católica del Ecuador	Quito
-Ecuador	Club Sport Emelec	Guayaquil
+Ecuador	22 de Julio	Esmeraldas
+Ecuador	9 de Octubre	La Troncal
+Ecuador	Atlético FC Guayaquil	Guayaquil
+Ecuador	Barcelona SC	Guayaquil
+Ecuador	Deportivo Cuenca	Cuenca
+Ecuador	Universidad Católica del Ecuador	Quito
+Ecuador	Emelec	Guayaquil
 Ecuador	Cuenca Juniors	Cuenca
-Ecuador	Cumbayá Fútbol Club	Quito
-Ecuador	Delfín Sporting Club	Manta
+Ecuador	Cumbayá	Quito
+Ecuador	Delfín	Manta
 Ecuador	El Nacional	Quito
-Ecuador	Gualaceo Sporting Club	Gualaceo
+Ecuador	Gualaceo	Gualaceo
 Ecuador	Guayaquil City	Guayaquil
-Ecuador	Imbabura Sporting Club	Ibarra
-Ecuador	Independiente Jrs.	Sangolquí
+Ecuador	Imbabura	Ibarra
+Ecuador	Independiente Juniors	Sangolquí
 Ecuador	Independiente del Valle	Sangolquí
-Ecuador	Leones Fútbol Club	Atuntaqui
-Ecuador	Libertad Fútbol Club de Loja	Loja
-Ecuador	Liga Deportiva Universitaria de Portoviejo	Portoviejo
+Ecuador	Leones FC	Atuntaqui
+Ecuador	Libertad FC	Loja
+Ecuador	LDU Portoviejo	Portoviejo
 Ecuador	Liga de Quito	Quito
 Ecuador	Macará	Ambato
-Ecuador	Manta Fútbol Club	Manta
+Ecuador	Manta	Manta
 Ecuador	Mushuc Runa	Ambato
-Ecuador	Orense Sporting Club	Machala
-Ecuador	San Antonio Fútbol Club	Ibarra
-Ecuador	Sociedad Deportiva Aucas	Quito
-Ecuador	Sociedad Deportivo Santo Domingo	Santo Domingo
+Ecuador	Orense	Machala
+Ecuador	San Antonio FC Ibarra	Ibarra
+Ecuador	Aucas	Quito
+Ecuador	Santo Domingo	Santo Domingo
 Ecuador	Técnico Universitario	Ambato
-Ecuador	Vinotinto F.C.	Quito
-Egypt	Abu Qir Fertilizers Club	Alexandria
+Ecuador	Vinotinto	Quito
+Egypt	Abu Qir Fertilizers	Alexandria
 Egypt	Al Nasr Cairo	Cairo
-Egypt	Al-Ahly Sporting Club	Cairo
+Egypt	Al-Ahly	Cairo
 Egypt	Al-Ittihad Alexandria	Alexandria
-Egypt	Al-Masry Sporting Club	Port Said
+Egypt	Al-Masry	Port Said
 Egypt	Arab Contractors	Cairo
-Egypt	Assiut Petroleum	Asyut
-Egypt	Aswan Sporting Club	Aswan
+Egypt	Petrol Asyut	Asyut
+Egypt	Aswan	Aswan
 Egypt	Baladeyet El-Mahalla	El Mahalla El Kubra
 Egypt	Ceramica Cleopatra	Giza
-Egypt	Dayrout Sporting Club	Dairut
-Egypt	ENPPI Club	Cairo
+Egypt	Dayrout	Dairut
+Egypt	ENPPI	Cairo
 Egypt	El Dakhleya	Cairo
-Egypt	El Gouna Football Club	El Gouna
+Egypt	El Gouna	El Gouna
 Egypt	El Mansoura	Mansoura
 Egypt	El Qanah	Ismailia
 Egypt	El Sekka	Cairo
@@ -850,38 +850,38 @@ Egypt	FC Masar	Cairo
 Egypt	Ghazl El-Mahalla	El Mahalla El Kubra
 Egypt	Haras El Hodoud	Alexandria
 Egypt	Ismailia Electricity	Ismailia
-Egypt	Ismaily Sporting Club	Ismailia
-Egypt	La Viena Football Club	Beni Suef
+Egypt	Ismaily	Ismailia
+Egypt	La Viena	Beni Suef
 Egypt	Maleyat Kafr El Zayat	Kafr El Zayat
 Egypt	Military Production	Cairo
 Egypt	Modern Sport	Cairo
 Egypt	National Bank of Egypt	Cairo
-Egypt	Petrojet Football Club	Suez
-Egypt	Pharco Football Club	Alexandria
-Egypt	Proxy Sporting Club	Abu El Matamir
-Egypt	Pyramids Football Club	Cairo
-Egypt	Raya Sporting Club	Kafr El Dawar
-Egypt	Smouha Sporting Club	Alexandria
-Egypt	Tala'ea Al-Gaish	Cairo
-Egypt	Tanta Sporting Club	Tanta
+Egypt	Petrojet	Suez
+Egypt	Pharco	Alexandria
+Egypt	Proxy	Abu El Matamir
+Egypt	Pyramids	Cairo
+Egypt	Raya	Kafr El Dawar
+Egypt	Smouha	Alexandria
+Egypt	Tala'ea El Gaish	Cairo
+Egypt	Tanta	Tanta
 Egypt	Telecom Egypt	Cairo
-Egypt	Tersana Sporting Club	Giza
-Egypt	Wadi Degla Football Club	Cairo
-Egypt	ZED Football Club	Giza
-Egypt	Zamalek Sporting Club	Cairo
-El Salvador	AD Isidro Metapán	Metapán
-El Salvador	Alianza FC San Salvador	San Salvador
+Egypt	Tersana	Giza
+Egypt	Wadi Degla	Cairo
+Egypt	ZED	Giza
+Egypt	Zamalek	Cairo
+El Salvador	Isidro Metapán	Metapán
+El Salvador	Alianza	San Salvador
 El Salvador	Atlético Balboa	La Unión
-El Salvador	CD Cacahuatique	Ciudad Barrios
-El Salvador	CD FAS Santa Ana	Santa Ana
-El Salvador	CD Fuerte San Francisco	San Francisco Gotera
-El Salvador	CD Hércules San Salvador	San Salvador
-El Salvador	CD Luis Angel Firpo	Usulután
-El Salvador	CD Municipal Limeño	Santa Rosa de Lima
-El Salvador	CD Platense Zacatecoluca	Zacatecoluca
-El Salvador	CD Águila	San Miguel
+El Salvador	Cacahuatique	Ciudad Barrios
+El Salvador	FAS	Santa Ana
+El Salvador	Fuerte San Francisco	San Francisco Gotera
+El Salvador	Hércules	San Salvador
+El Salvador	Luis Ángel Firpo	Usulután
+El Salvador	Municipal Limeño	Santa Rosa de Lima
+El Salvador	Platense Zacatecoluca	Zacatecoluca
+El Salvador	Águila	San Miguel
 El Salvador	INCA-Aruba	Colón
-El Salvador	Inter F.A.	Santa Tecla
+El Salvador	Inter FA	Santa Tecla
 England	AFC Fylde	Wesham
 England	Arsenal	London
 England	Aston Villa	Birmingham
@@ -915,22 +915,22 @@ England	Tonbridge Angels	Tonbridge
 England	Tranmere Rovers	Birkenhead
 England	West Ham United	London
 England	Wycombe Wanderers	High Wycombe
-Estonia	FC Flora Tallinn	Tallinn
+Estonia	Flora Tallinn	Tallinn
 Estonia	FC Kuressaare	Kuressaare
-Estonia	FC Nõmme United	Tallinn
-Estonia	FCI Levadia Tallinn	Tallinn
+Estonia	Nõmme United	Tallinn
+Estonia	Levadia Tallinn	Tallinn
 Estonia	Harju JK Laagri	Laagri
-Estonia	JK Narva Trans	Narva
-Estonia	JK Tammeka Tartu	Tartu
-Estonia	Nõmme Kalju FC	Tallinn
+Estonia	Narva Trans	Narva
+Estonia	Tammeka Tartu	Tartu
+Estonia	Nõmme Kalju	Tallinn
 Estonia	Paide Linnameeskond	Paide
-Estonia	Pärnu JK Vaprus	Pärnu
-Ethiopia	Adama Ketema FC	Adama
+Estonia	Pärnu Vaprus	Pärnu
+Ethiopia	Adama Ketema	Adama
 Ethiopia	Arba Minch Ketema	Arba Minch
 Ethiopia	Bahir Dar Kenema	Bahir Dar
 Ethiopia	Dire Dawa Ketema	Dire Dawa
 Ethiopia	Ethio Electric	Addis Ababa
-Ethiopia	Ethiopia Medin SC	Addis Ababa
+Ethiopia	Ethiopia Medin	Addis Ababa
 Ethiopia	Ethiopia Nigd Bank	Addis Ababa
 Ethiopia	Ethiopian Coffee	Addis Ababa
 Ethiopia	Fasil Kenema	Gondar
@@ -939,89 +939,89 @@ Ethiopia	Hawassa Ketema	Hawassa
 Ethiopia	Mechal SC	Addis Ababa
 Ethiopia	Mekelle 70 Enderta	Mekelle
 Ethiopia	Negele Arsi	Arsi Negele
-Ethiopia	Saint George Sports Club	Addis Ababa
+Ethiopia	Saint George	Addis Ababa
 Ethiopia	Shire Midregenet	Shire
 Ethiopia	Sidama Coffee	Hawassa
-Ethiopia	Welwalo Adigrat Uni	Adigrat
+Ethiopia	Welwalo Adigrat University	Adigrat
 Ethiopia	Wolaita Dicha	Sodo
 Faroe Islands	07 Vestur	Sørvágur
-Faroe Islands	Argja Bóltfelag	Argir
-Faroe Islands	B68	Toftir
-Faroe Islands	Bóltfelagið 1936	Tórshavn
+Faroe Islands	AB Argir	Argir
+Faroe Islands	B68 Toftir	Toftir
+Faroe Islands	B36 Tórshavn	Tórshavn
 Faroe Islands	EB/Streymur	Streymnes
-Faroe Islands	Football Club Suðuroy	Vágur
-Faroe Islands	Havnar Bóltfelag	Tórshavn
-Faroe Islands	Klaksvíkar Ítróttarfelag	Klaksvík
-Faroe Islands	Nes Sóknar Ítróttarfelag	Runavík
-Faroe Islands	Skála ÍF	Skála
-Faroe Islands	Tvøroyrar Bóltfelag	Trongisvágur
+Faroe Islands	FC Suðuroy	Vágur
+Faroe Islands	HB Tórshavn	Tórshavn
+Faroe Islands	KÍ Klaksvík	Klaksvík
+Faroe Islands	NSÍ Runavík	Runavík
+Faroe Islands	Skála	Skála
+Faroe Islands	TB Tvøroyri	Trongisvágur
 Faroe Islands	Víkingur Gøta	Norðragøta
 Finland	AC Oulu	Oulu
 Finland	Ekenäs IF	Ekenäs
-Finland	FC Inter Turku	Turku
-Finland	FC KTP	Kotka
+Finland	Inter Turku	Turku
+Finland	KTP	Kotka
 Finland	FC Lahti	Lahti
 Finland	FF Jaro	Jakobstad
 Finland	HJK	Helsinki
-Finland	IF Gnistan	Helsinki
+Finland	Gnistan	Helsinki
 Finland	IFK Mariehamn	Mariehamn
 Finland	Ilves	Tampere
-Finland	JIPPO Joensuu	Joensuu
-Finland	Järvenpään Palloseura	Järvenpää
-Finland	Kuopion Palloseura	Kuopio
-Finland	Käpylän Pallo	Helsinki
-Finland	Mikkelin Palloilijat	Mikkeli
-Finland	Pallokerho-35	Helsinki
+Finland	JIPPO	Joensuu
+Finland	JäPS	Järvenpää
+Finland	KuPS	Kuopio
+Finland	KäPa	Helsinki
+Finland	MP	Mikkeli
+Finland	PK-35	Helsinki
 Finland	SJK	Seinäjoki
-Finland	Salon Palloilijat	Salo
-Finland	Turun Palloseura	Turku
-Finland	Vaasan Palloseura	Vaasa
-Finland	Valkeakosken Haka	Valkeakoski
-France	AS Furiani-Agliani	Furiani
-France	AS Monaco	Monaco
-France	AS Saint-Priest	Saint-Priest
-France	Andrézieux-Bouthéon FC	Andrézieux-Bouthéon
-France	Canet Roussillon FC	Canet-en-Roussillon
+Finland	SalPa	Salo
+Finland	TPS	Turku
+Finland	VPS	Vaasa
+Finland	Haka	Valkeakoski
+France	Furiani-Agliani	Furiani
+France	Monaco	Monaco
+France	Saint-Priest	Saint-Priest
+France	Andrézieux	Andrézieux-Bouthéon
+France	Canet Roussillon	Canet-en-Roussillon
 France	Châteauroux	Châteauroux
-France	ESTAC Troyes	Troyes
-France	Entente Feignies Aulnoye	Feignies
-France	FC Annecy	Annecy
-France	FC Girondins de Bordeaux	Bordeaux
-France	FC Metz	Metz
-France	FC Sochaux-Montbéliard	Montbéliard
-France	FC Versailles	Versailles
-France	Football Club Borgo	Borgo
-France	Football Club Rouen 1899	Rouen
-France	Football Club de Chauray	Chauray
+France	Troyes	Troyes
+France	Feignies-Aulnoye	Feignies
+France	Annecy	Annecy
+France	Bordeaux	Bordeaux
+France	Metz	Metz
+France	Sochaux	Montbéliard
+France	Versailles	Versailles
+France	Borgo	Borgo
+France	Rouen	Rouen
+France	Chauray	Chauray
 France	GOAL FC	Chasselay
-France	Havre AC	Le Havre
-France	Le Poiré-sur-Vie VF	Le Poiré-sur-Vie
+France	Le Havre	Le Havre
+France	Le Poiré-sur-Vie	Le Poiré-sur-Vie
 France	Limonest Dardilly	Limonest
-France	Nîmes Olympique	Nîmes
+France	Nîmes	Nîmes
 France	Paris 13 Atlético	Paris
 France	Paris Saint-Germain	Paris
-France	RC Strasbourg Alsace	Strasbourg
+France	Strasbourg	Strasbourg
 France	Racing CFF	Colombes
-France	Red Star FC	Saint-Ouen-sur-Seine
-France	St-Pryvé St-Hilaire FC	Saint-Pryvé-Saint-Mesmin
-France	Stade Brestois 29	Brest
+France	Red Star	Saint-Ouen-sur-Seine
+France	Saint-Pryvé Saint-Hilaire	Saint-Pryvé-Saint-Mesmin
+France	Brest	Brest
 France	Stade Briochin	Saint-Brieuc
-France	US Créteil-Lusitanos	Créteil
-France	US Thionville Lusitanos	Thionville
+France	Créteil	Créteil
+France	Thionville Lusitanos	Thionville
 France	Union Foot de Touraine	Tours
-France	Vendée FC La Roche	La Roche-sur-Yon
-France	Vendée Herbiers Football	Les Herbiers
+France	La Roche VF	La Roche-sur-Yon
+France	Les Herbiers	Les Herbiers
 Georgia	Aragvi Dusheti	Dusheti
 Georgia	Dila Gori	Gori
 Georgia	Dinamo Batumi	Batumi
 Georgia	Dinamo Tbilisi	Tbilisi
 Georgia	Gareji Sagarejo	Sagarejo
 Georgia	Iberia 1999 Tbilisi	Tbilisi
-Georgia	Kolkheti-1913 Poti	Poti
+Georgia	Kolkheti Poti	Poti
 Georgia	Lokomotivi Tbilisi	Tbilisi
 Georgia	Merani Martvili	Martvili
 Georgia	Meshakhte Tkibuli	Tkibuli
-Georgia	Odishi-1919 Zugdidi	Zugdidi
+Georgia	Odishi Zugdidi	Zugdidi
 Georgia	PK Gori	Gori
 Georgia	SK Gagra	Tbilisi
 Georgia	SK Gonio	Batumi
@@ -1033,117 +1033,117 @@ Georgia	Shturmi Sartichala	Sartichala
 Georgia	Sioni Bolnisi	Bolnisi
 Georgia	Spaeri Tbilisi	Tbilisi
 Georgia	Torpedo Kutaisi	Kutaisi
-Germany	1. FC Heidenheim 1846	Heidenheim
-Germany	BSG Chemie Leipzig	Leipzig
+Germany	1. FC Heidenheim	Heidenheim
+Germany	Chemie Leipzig	Leipzig
 Germany	Barockstadt	Fulda
-Germany	Berliner FC Dynamo	Berlin
-Germany	Berliner FC Preussen	Berlin
+Germany	BFC Dynamo	Berlin
+Germany	BFC Preussen	Berlin
 Germany	Borussia Dortmund	Dortmund
 Germany	Bremer SV	Bremen
 Germany	Chemnitzer FC	Chemnitz
-Germany	DSC Arminia Bielefeld	Bielefeld
+Germany	Arminia Bielefeld	Bielefeld
 Germany	Eimsbütteler TV	Hamburg
 Germany	Eintracht Braunschweig	Braunschweig
 Germany	Eintracht Frankfurt	Frankfurt
 Germany	FC 08 Homburg	Homburg
 Germany	FC Augsburg	Augsburg
-Germany	FC Erzgebirge Aue	Aue-Bad Schlema
+Germany	Erzgebirge Aue	Aue-Bad Schlema
 Germany	FC Ingolstadt 04	Ingolstadt
-Germany	FC Schalke 04	Gelsenkirchen
+Germany	Schalke 04	Gelsenkirchen
 Germany	FC St. Pauli	Hamburg
-Germany	Hannoverscher SC	Hannover
+Germany	HSC Hannover	Hannover
 Germany	Hertha BSC	Berlin
 Germany	MSV Duisburg	Duisburg
 Germany	RSV Eintracht Stahnsdorf	Stahnsdorf
-Germany	SG Wattenscheid 09	Bochum
+Germany	Wattenscheid 09	Bochum
 Germany	SV Elversberg	Spiesen-Elversberg
-Germany	SV Waldhof Mannheim 07	Mannheim
-Germany	SV Westfalia Rhynern	Hamm
+Germany	Waldhof Mannheim	Mannheim
+Germany	Westfalia Rhynern	Hamm
 Germany	Sportfreunde Lotte	Lotte
-Germany	TSV 1860 München	München
-Germany	TuS Blau-Weiß Lohne	Lohne
+Germany	1860 München	München
+Germany	Blau-Weiß Lohne	Lohne
 Germany	VSG Altglienicke	Berlin
 Germany	VfR Mannheim	Mannheim
-Ghana	Aduana Football Club	Dormaa
-Ghana	Asante Kotoko SC	Kumasi
-Ghana	Ashanti Gold SC 04	Obuasi
-Ghana	Basake Holy Stars FC	Ainyinase
+Ghana	Aduana FC	Dormaa
+Ghana	Asante Kotoko	Kumasi
+Ghana	Ashanti Gold	Obuasi
+Ghana	Basake Holy Stars	Ainyinase
 Ghana	Bechem United	Bechem
 Ghana	Berekum Chelsea	Berekum
-Ghana	Bibiani Gold Stars FC	Bibiani
+Ghana	Bibiani Gold Stars	Bibiani
 Ghana	Debibi United	Obuasi
-Ghana	Dreams FC (GHA)	Dawu
-Ghana	FC Samartex 1996	Samreboi
-Ghana	Heart of Lions FC	Kpando
-Ghana	Hearts of Oak SC	Accra
-Ghana	Hohoe United FC	Hohoe
-Ghana	Karela United FC	Nalerigu
-Ghana	Medeama Sporting Club	Tarkwa
-Ghana	Nations Football Club	Kumasi
+Ghana	Dreams FC	Dawu
+Ghana	Samartex	Samreboi
+Ghana	Heart of Lions	Kpando
+Ghana	Hearts of Oak	Accra
+Ghana	Hohoe United	Hohoe
+Ghana	Karela United	Nalerigu
+Ghana	Medeama	Tarkwa
+Ghana	Nations FC	Kumasi
 Ghana	Swedru All Blacks United	Swedru
 Ghana	Techiman Eleven Wonders	Techiman
 Ghana	Vision FC	Tema
-Ghana	Young Apostles FC	Wenchi
+Ghana	Young Apostles	Wenchi
 Gibraltar	College 1975	Gibraltar
 Gibraltar	Europa FC	Gibraltar
-Gibraltar	Europa Point FC	Gibraltar
-Gibraltar	FC Hound Dogs	Gibraltar
-Gibraltar	Glacis United FC	Gibraltar
-Gibraltar	Lincoln Red Imps FC	Gibraltar
-Gibraltar	Lions Gibraltar FC	Gibraltar
-Gibraltar	Lynx FC	Gibraltar
-Gibraltar	Magpies FCB	Gibraltar
-Gibraltar	Manchester 62 FC	Gibraltar
-Gibraltar	Mons Calpe SC	Gibraltar
-Gibraltar	St Joseph's FC	Gibraltar
-Greece	AE Kifisias	Athens
-Greece	AE Larisas	Larissa
+Gibraltar	Europa Point	Gibraltar
+Gibraltar	Hound Dogs	Gibraltar
+Gibraltar	Glacis United	Gibraltar
+Gibraltar	Lincoln Red Imps	Gibraltar
+Gibraltar	Lions Gibraltar	Gibraltar
+Gibraltar	Lynx	Gibraltar
+Gibraltar	Magpies	Gibraltar
+Gibraltar	Manchester 62	Gibraltar
+Gibraltar	Mons Calpe	Gibraltar
+Gibraltar	St Joseph's	Gibraltar
+Greece	Kifisia	Athens
+Greece	Larissa	Larissa
 Greece	AEK Athens	Athens
-Greece	AGS Asteras Tripolis	Tripoli
+Greece	Asteras Tripolis	Tripoli
 Greece	APO Ellas Syrou	Ermoupoli
-Greece	APO Levadeiakos	Livadeia
-Greece	APS Atromitos Athens	Athens
-Greece	APS Zakynthos	Zakynthos
-Greece	AS Anagennisi Karditsas	Karditsa
-Greece	AS Aris Salonika	Thessaloniki
-Greece	AS Nestos Chrysoupolis	Chrysoupoli
-Greece	AS PAOK Salonika	Thessaloniki
-Greece	Athens Kallithea FC	Kallithea
-Greece	GFS Panetolikos	Agrinio
-Greece	GS Iraklis Salonika	Thessaloniki
-Greece	GS Marko	Markopoulo
-Greece	GS Niki Volou	Volos
-Greece	GSS Panionios	Nea Smyrni
-Greece	MGS Apollon Kalamarias	Kalamaria
-Greece	MGS Panserraikos	Serres
-Greece	NPS Volos	Volos
+Greece	Levadiakos	Livadeia
+Greece	Atromitos	Athens
+Greece	Zakynthos	Zakynthos
+Greece	Anagennisi Karditsa	Karditsa
+Greece	Aris Thessaloniki	Thessaloniki
+Greece	Nestos Chrysoupoli	Chrysoupoli
+Greece	PAOK	Thessaloniki
+Greece	Athens Kallithea	Kallithea
+Greece	Panetolikos	Agrinio
+Greece	Iraklis	Thessaloniki
+Greece	Marko	Markopoulo
+Greece	Niki Volos	Volos
+Greece	Panionios	Nea Smyrni
+Greece	Apollon Kalamarias	Kalamaria
+Greece	Panserraikos	Serres
+Greece	Volos	Volos
 Greece	OFI Crete	Heraklion
-Greece	Olympiacos SF Piraeus	Piraeus
+Greece	Olympiacos	Piraeus
 Greece	PAS Pyrgos 1968	Pyrgos
-Greece	PS Kalamata	Kalamata
-Greece	Panathinaikos AO	Athens
+Greece	Kalamata	Kalamata
+Greece	Panathinaikos	Athens
 Greece	Panthrakikos	Komotini
 Guatemala	AFF Guatemala	San Miguel Petapa
 Guatemala	Aguacatan FC	Aguacatán
 Guatemala	Antigua GFC	Antigua Guatemala
 Guatemala	Atlético Mictlán	Asunción Mita
 Guatemala	Aurora FC	Ciudad de Guatemala
-Guatemala	CD Achuapa	El Progreso
-Guatemala	CD Guastatoya	Guastatoya
-Guatemala	CD Iztapa	Iztapa
-Guatemala	CD Malacateco	Malacatán
-Guatemala	CD Marquense	San Marcos
-Guatemala	CD Nueva Concepción	Nueva Concepción
-Guatemala	CSD Carchá	San Pedro Carchá
-Guatemala	CSD Chiquimulilla	Chiquimulilla
-Guatemala	CSD Cobán Imperial	Cobán
-Guatemala	CSD Comunicaciones	Ciudad de Guatemala
-Guatemala	CSD Ipala	Ipala
-Guatemala	CSD Municipal Guatemala	Ciudad de Guatemala
-Guatemala	CSD Sacachispas	Chiquimula
-Guatemala	CSD Sayaxché	Sayaxché
-Guatemala	CSD Suchitepéquez	Mazatenango
-Guatemala	CSD Xelajú MC	Quetzaltenango
+Guatemala	Achuapa	El Progreso
+Guatemala	Guastatoya	Guastatoya
+Guatemala	Iztapa	Iztapa
+Guatemala	Malacateco	Malacatán
+Guatemala	Marquense	San Marcos
+Guatemala	Nueva Concepción	Nueva Concepción
+Guatemala	Carchá	San Pedro Carchá
+Guatemala	Chiquimulilla	Chiquimulilla
+Guatemala	Cobán Imperial	Cobán
+Guatemala	Comunicaciones FC	Ciudad de Guatemala
+Guatemala	Ipala	Ipala
+Guatemala	Municipal	Ciudad de Guatemala
+Guatemala	Sacachispas	Chiquimula
+Guatemala	Sayaxché	Sayaxché
+Guatemala	Suchitepéquez	Mazatenango
+Guatemala	Xelajú	Quetzaltenango
 Guatemala	Champ's Guatemala	Ciudad de Guatemala
 Guatemala	Chichicasteco FC	Chichicastenango
 Guatemala	Chimaltenango FC	Chimaltenango
@@ -1151,7 +1151,7 @@ Guatemala	Coatepeque FC	Coatepeque
 Guatemala	Deportivo Amatitlán	Amatitlán
 Guatemala	Deportivo Fraijanes	Fraijanes
 Guatemala	Deportivo Gomerano	La Gomera
-Guatemala	Deportivo Mixco	Mixco
+Guatemala	Mixco	Mixco
 Guatemala	Deportivo San Pedro	San Pedro Sacatepéquez
 Guatemala	FC Santa Lucia	Santa Lucía Cotzumalguapa
 Guatemala	Huehuetecos FC	Huehuetenango
@@ -1169,46 +1169,46 @@ Guinea	Horoya AC	Conakry
 Guinea	Kaloum FC	Conakry
 Guinea	Karfamoriah FC	Kankan
 Guinea	Loubha FC	Télimélé
-Guinea	Milo FC de Kankan	Kankan
+Guinea	Milo FC	Kankan
 Guinea	RCC Kamsar	Kamsar
 Guinea	Satellite FC	Conakry
 Guinea	Wakriya AC	Boké
 Honduras	AFFI Academia	Choluteca
 Honduras	Arsenal SAO	Cantarranas
 Honduras	Atlético Independiente	Siguatepeque
-Honduras	CA Boca Juniors de Tocoa	Tocoa
-Honduras	CD Atlético Junior	El Negrito
-Honduras	CD Brasilia	Río Lindo
-Honduras	CD Cedeño	Marcovia
-Honduras	CD Choloma	Choloma
-Honduras	CD FAS San Lorenzo	San Lorenzo
-Honduras	CD Gimnástico	Tegucigalpa
-Honduras	CD Hondupino	Trojes
-Honduras	CD Honduras Progreso	El Progreso
-Honduras	CD Marathón	San Pedro Sula
-Honduras	CD Olimpia Tegucigalpa	Tegucigalpa
-Honduras	CD Parrillas One	La Lima
-Honduras	CD Pirata	Nacaome
-Honduras	CD Real España	San Pedro Sula
-Honduras	CD Real Juventud	Santa Bárbara
-Honduras	CD Social Sol	Olanchito
-Honduras	CD Suyapa	Villanueva
-Honduras	CD Victoria La Ceiba	La Ceiba
-Honduras	CDS Vida	La Ceiba
+Honduras	Boca Juniors de Tocoa	Tocoa
+Honduras	Atlético Junior	El Negrito
+Honduras	Brasilia	Río Lindo
+Honduras	Cedeño	Marcovia
+Honduras	Choloma	Choloma
+Honduras	FAS San Lorenzo	San Lorenzo
+Honduras	Gimnástico	Tegucigalpa
+Honduras	Hondupino	Trojes
+Honduras	Honduras Progreso	El Progreso
+Honduras	Marathón	San Pedro Sula
+Honduras	Olimpia Tegucigalpa	Tegucigalpa
+Honduras	Parrillas One	La Lima
+Honduras	Pirata	Nacaome
+Honduras	Real España	San Pedro Sula
+Honduras	Real Juventud	Santa Bárbara
+Honduras	Social Sol	Olanchito
+Honduras	Suyapa	Villanueva
+Honduras	Victoria	La Ceiba
+Honduras	Vida	La Ceiba
 Honduras	Cruz Azul Opoa	San Juan de Opoa
 Honduras	Cuervos FC	San Luis
-Honduras	Deportes Savio FC	Santa Rosa de Copán
+Honduras	Deportes Savio	Santa Rosa de Copán
 Honduras	Eagles Sport	Taulabé
 Honduras	Espartano FC	San José de Colinas
 Honduras	Estrella FC	José Santos Guardiola
 Honduras	Estrella Roja Araulí	Danlí
-Honduras	FC Juventus de Roatán	Roatán
-Honduras	FC Motagua	Tegucigalpa
-Honduras	Genesis Policía Nacional	La Paz
+Honduras	Juventus de Roatán	Roatán
+Honduras	Motagua	Tegucigalpa
+Honduras	Génesis	La Paz
 Honduras	INFOP	Tegucigalpa
-Honduras	Juticalpa FC	Juticalpa
+Honduras	Juticalpa	Juticalpa
 Honduras	Juventud Yoreña	Yoro
-Honduras	Lobos UPNFM FC	Tegucigalpa
+Honduras	Lobos UPNFM	Tegucigalpa
 Honduras	Meluca Campamento FC	Campamento
 Honduras	Municipal San Esteban	San Esteban
 Honduras	Olancho FC	Juticalpa
@@ -1223,56 +1223,56 @@ Honduras	San Rafael	El Pedernal
 Honduras	Santa Rosa FC	La Masica
 Honduras	Tela FC	Tela
 Hong Kong	Eastern District	Hong Kong
-Hong Kong	Eastern Sports Club	Hong Kong
-Hong Kong	Hong Kong Football Club	Hong Kong
-Hong Kong	Hong Kong Rangers Football Club	Hong Kong
-Hong Kong	Kitchee Sports Club	Hong Kong
+Hong Kong	Eastern	Hong Kong
+Hong Kong	Hong Kong FC	Hong Kong
+Hong Kong	Hong Kong Rangers	Hong Kong
+Hong Kong	Kitchee	Hong Kong
 Hong Kong	Kowloon City	Hong Kong
-Hong Kong	Lee Man Football Club	Hong Kong
+Hong Kong	Lee Man	Hong Kong
 Hong Kong	North District	Hong Kong
 Hong Kong	Sha Tin	Hong Kong
 Hong Kong	Southern District	Hong Kong
-Hong Kong	Tai Po Football Club	Hong Kong
+Hong Kong	Tai Po	Hong Kong
 Hungary	BVSC-Zugló	Budapest
 Hungary	Debrecen	Debrecen
 Hungary	Diósgyőr	Miskolc
-Hungary	ETO FC Győr	Győr
-Hungary	FC Csákvár	Csákvár
-Hungary	FC Nagykanizsa	Nagykanizsa
-Hungary	Ferencvárosi Torna Club	Budapest
-Hungary	Futball Club Ajka	Ajka
+Hungary	Győri ETO	Győr
+Hungary	Csákvár	Csákvár
+Hungary	Nagykanizsa	Nagykanizsa
+Hungary	Ferencváros	Budapest
+Hungary	Ajka	Ajka
 Hungary	Gyirmót	Győr
 Hungary	Honvéd	Budapest
-Hungary	Karcagi Sportegyesület	Karcag
-Hungary	Kazincbarcika Sport Club	Kazincbarcika
+Hungary	Karcag	Karcag
+Hungary	Kazincbarcika	Kazincbarcika
 Hungary	Kecskeméti TE	Kecskemét
-Hungary	Kisvárda FC	Kisvárda
-Hungary	Kozármisleny FC	Kozármisleny
-Hungary	MTK Budapest FC	Budapest
-Hungary	Mezőkövesd FC	Mezőkövesd
+Hungary	Kisvárda	Kisvárda
+Hungary	Kozármisleny	Kozármisleny
+Hungary	MTK	Budapest
+Hungary	Mezőkövesd	Mezőkövesd
 Hungary	Nyíregyháza	Nyíregyháza
-Hungary	Paksi Futball Club	Paks
+Hungary	Paks	Paks
 Hungary	Puskás Akadémia	Felcsút
-Hungary	Soroksár SC	Budapest
+Hungary	Soroksár	Budapest
 Hungary	Szeged-GA	Szeged
-Hungary	Szentlőrinc SE	Szentlőrinc
-Hungary	Tiszakécskei LC	Tiszakécske
-Hungary	Vasas Futball Club	Budapest
-Hungary	Videoton FC Fehérvár	Székesfehérvár
-Hungary	ZTE Football Club	Zalaegerszeg
-Hungary	Újpest Football Club	Budapest
+Hungary	Szentlőrinc	Szentlőrinc
+Hungary	Tiszakécske	Tiszakécske
+Hungary	Vasas	Budapest
+Hungary	Fehérvár	Székesfehérvár
+Hungary	ZTE	Zalaegerszeg
+Hungary	Újpest	Budapest
 Iceland	Afturelding	Mosfellsbær
-Iceland	Akranes	Akranes
+Iceland	ÍA	Akranes
 Iceland	Breiðablik	Kópavogur
-Iceland	FH Hafnarfjörður	Hafnarfjörður
+Iceland	FH	Hafnarfjörður
 Iceland	Fjölnir	Reykjavík
 Iceland	Fram	Reykjavík
 Iceland	Fylkir	Reykjavík
 Iceland	Grindavík	Grindavík
 Iceland	Grótta	Seltjarnarnes
-Iceland	HK Kópavogur	Kópavogur
-Iceland	KA Akureyri	Akureyri
-Iceland	KR Reykjavík	Reykjavík
+Iceland	HK	Kópavogur
+Iceland	KA	Akureyri
+Iceland	KR	Reykjavík
 Iceland	Keflavík	Keflavík
 Iceland	Leiknir Reykjavík	Reykjavík
 Iceland	Njarðvík	Njarðvík
@@ -1284,37 +1284,37 @@ Iceland	Víkingur Reykjavík	Reykjavík
 Iceland	Völsungur	Húsavík
 Iceland	Ægir	Þorlákshöfn
 Iceland	ÍBV	Vestmannaeyjar
-Iceland	ÍR Reykjavík	Reykjavík
+Iceland	ÍR	Reykjavík
 Iceland	Þróttur Reykjavík	Reykjavík
 Iceland	Þór Akureyri	Akureyri
-India	Bengal	Kolkata
-India	Bengaluru	Bengaluru
-India	Chennai	Chennai
+India	East Bengal	Kolkata
+India	Bengaluru FC	Bengaluru
+India	Chennaiyin FC	Chennai
 India	Churchill Brothers	Margao
-India	Goa	Margao
-India	Guwahati	Guwahati
+India	FC Goa	Margao
+India	NorthEast United	Guwahati
 India	Inter Kashi	Varanasi
-India	Jamshedpur	Jamshedpur
-India	Kerala	Kochi
-India	Kolkata	Kolkata
-India	MHDN FC	Kolkata
-India	Mumbai	Mumbai
-India	Odisha	Bhubaneswar
+India	Jamshedpur FC	Jamshedpur
+India	Kerala Blasters	Kochi
+India	Mohun Bagan Super Giant	Kolkata
+India	Mohammedan SC	Kolkata
+India	Mumbai City	Mumbai
+India	Odisha FC	Bhubaneswar
 India	Punjab FC	Mohali
 India	Shillong Lajong	Shillong
 India	Sporting Club Delhi	New Delhi
 Indonesia	Adhyaksa	Serang
 Indonesia	Arema FC	Malang
-Indonesia	Bali United FC	Gianyar
+Indonesia	Bali United	Gianyar
 Indonesia	Bhayangkara	Bandar Lampung
 Indonesia	Borneo FC Samarinda	Samarinda
 Indonesia	De Red FC	Surabaya
-Indonesia	Dewa United Banten FC	Serang
+Indonesia	Dewa United	Serang
 Indonesia	FC Bekasi City	Bekasi
-Indonesia	Kendal Tornado FC	Kendal
-Indonesia	Madura United FC	Pamekasan
-Indonesia	Maluku Utara United FC	Ternate
-Indonesia	PS Barito Putera	Banjarmasin
+Indonesia	Kendal Tornado	Kendal
+Indonesia	Madura United	Pamekasan
+Indonesia	Malut United	Ternate
+Indonesia	Barito Putera	Banjarmasin
 Indonesia	PSBS Biak	Biak
 Indonesia	PSGC Ciamis	Ciamis
 Indonesia	PSIM Yogyakarta	Yogyakarta
@@ -1327,264 +1327,264 @@ Indonesia	Persib Bandung	Bandung
 Indonesia	Persiba Balikpapan	Balikpapan
 Indonesia	Persija Jakarta	Jakarta
 Indonesia	Persik Kediri	Kediri
-Indonesia	Persikad Kota Depok	Depok
+Indonesia	Persikad Depok	Depok
 Indonesia	Persiku Kudus	Kudus
 Indonesia	Persipal Palu	Palu
 Indonesia	Persiraja Banda Aceh	Banda Aceh
 Indonesia	Persis Solo	Surakarta
 Indonesia	Persita Tangerang	Tangerang
-Indonesia	Semen Padang FC	Padang
+Indonesia	Semen Padang	Padang
 Indonesia	Sriwijaya FC	Palembang
-Indonesia	Sumsel Utd	Palembang
+Indonesia	Sumsel United	Palembang
 Iran	Aluminium Arak	Arak
 Iran	Ario Eslamshahr	Eslamshahr
 Iran	Be'sat Kermanshah	Kermanshah
 Iran	Chadormalu	Ardakan
 Iran	Damash Gilan	Rasht
-Iran	Esteghlal Football Club	Tehran
+Iran	Esteghlal	Tehran
 Iran	Esteghlal Khuzestan	Ahvaz
-Iran	Fajr Sepasi Shiraz	Shiraz
+Iran	Fajr Sepasi	Shiraz
 Iran	Fard Alborz	Karaj
 Iran	Foolad	Ahvaz
 Iran	Foolad Novin Khuzestan	Ahvaz
-Iran	Gol Gohar Sirjan	Sirjan
-Iran	Havadar Sport Club	Tehran
+Iran	Gol Gohar	Sirjan
+Iran	Havadar	Tehran
 Iran	Kheybar Khorramabad	Khorramabad
-Iran	Malavan Bandar-e Anzali	Bandar-e Anzali
+Iran	Malavan	Bandar-e Anzali
 Iran	Mes Rafsanjan	Rafsanjan
-Iran	Mes Shahr-e Babak Kerman	Shahr-e Babak
+Iran	Mes Shahr-e Babak	Shahr-e Babak
 Iran	Mes Soungoun Varzaghan	Varzaqan
 Iran	Naft Masjed Soleyman	Masjed Soleyman
 Iran	Naft va Gaz Gachsaran	Dogonbadan
 Iran	Nassaji	Qaem Shahr
 Iran	Navad Urmia	Urmia
 Iran	Niroye Zamini Tehran	Tehran
-Iran	Palayesh Naft BA	Bandar Abbas
+Iran	Palayesh Naft Bandar Abbas	Bandar Abbas
 Iran	Pars Jonoubi Jam Bushehr	Jam
-Iran	Paykan Tehran	Tehran
-Iran	Persepolis Football Club	Tehran
+Iran	Paykan	Tehran
+Iran	Persepolis	Tehran
 Iran	Saipa Karaj	Tehran
-Iran	Sanat Mes Kerman	Kerman
-Iran	Sanat Naft Abadan	Abadan
-Iran	Sepahan FC	Isfahan
+Iran	Mes Kerman	Kerman
+Iran	Sanat Naft	Abadan
+Iran	Sepahan	Isfahan
 Iran	Shahrdari Noshahr	Nowshahr
 Iran	Shams Azar	Qazvin
 Iran	Shenavar Sazi Qeshm	Qeshm
 Iran	Tractor	Tabriz
-Iran	Zob Ahan Isfahan	Fooladshahr
-Iraq	Al-Gharraf Sport Club	Al-Gharraf
+Iran	Zob Ahan	Fooladshahr
+Iraq	Al-Gharraf	Al-Gharraf
 Iraq	Al-Kahrabaa	Baghdad
 Iraq	Al-Karkh	Baghdad
-Iraq	Al-Karma Sports Club	Al-Karma
-Iraq	Al-Mina'a Sports Club	Basra
-Iraq	Al-Naft Sports Club	Baghdad
+Iraq	Al-Karma	Al-Karma
+Iraq	Al-Mina'a	Basra
+Iraq	Al-Naft	Baghdad
 Iraq	Al-Quwa Al-Jawiya	Baghdad
-Iraq	Al-Shorta Sports Club	Baghdad
-Iraq	Al-Talaba Sports Club	Baghdad
-Iraq	Al-Zawra'a Sports Club	Baghdad
-Iraq	Diyala Sports Club	Baqubah
-Iraq	Duhok Sport Club	Duhok
-Iraq	Erbil Sport Club	Erbil
-Iraq	Gaz Al-Shamal SC	Kirkuk
-Iraq	Golan SC	Fallujah
-Iraq	Karbala Sports Club	Karbala
-Iraq	Mosul Sport Club	Mosul
-Iraq	Naft Missan Sports Club	Amarah
-Iraq	Newroz Sports Club	Sulaymaniyah
-Iraq	Zakho Sport Club	Zakho
-Italy	A.S. Cittadella S.R.L.	Cittadella
-Italy	A.V.C. Vogherese 1919	Voghera
-Italy	AC Reggiana 1919	Reggio Emilia
-Italy	ACF Fiorentina	Firenze
-Italy	ACR Messina	Messina
-Italy	AZ Picerno	Picerno
+Iraq	Al-Shorta	Baghdad
+Iraq	Al-Talaba	Baghdad
+Iraq	Al-Zawra'a	Baghdad
+Iraq	Diyala	Baqubah
+Iraq	Duhok	Duhok
+Iraq	Erbil	Erbil
+Iraq	Gaz Al-Shamal	Kirkuk
+Iraq	Golan	Fallujah
+Iraq	Karbala	Karbala
+Iraq	Mosul	Mosul
+Iraq	Naft Missan	Amarah
+Iraq	Newroz	Sulaymaniyah
+Iraq	Zakho	Zakho
+Italy	Cittadella	Cittadella
+Italy	Vogherese	Voghera
+Italy	Reggiana	Reggio Emilia
+Italy	Fiorentina	Firenze
+Italy	Messina	Messina
+Italy	Picerno	Picerno
 Italy	Afragolese	Afragola
 Italy	Albalonga	Albano Laziale
 Italy	AlbinoLeffe	Zanica
 Italy	Ancona	Ancona
-Italy	Angelana 1930	Assisi
+Italy	Angelana	Assisi
 Italy	Aranova	Fiumicino
-Italy	Arconatese 1926	Arconate
+Italy	Arconatese	Arconate
 Italy	Atalanta	Bergamo
-Italy	Atalanta Under 23	Caravaggio
+Italy	Atalanta U23	Caravaggio
 Italy	Athletic Club Palermo	Palermo
 Italy	Atletico Lodigiani	Roma
-Italy	Aurora Pro Patria 1919	Busto Arsizio
-Italy	Biellese 1902	Biella
+Italy	Pro Patria	Busto Arsizio
+Italy	Biellese	Biella
 Italy	Breno	Breno
-Italy	Brian Lignano Calcio	Lignano Sabbiadoro
-Italy	Calcio Brusaporto	Brusaporto
-Italy	Calcio Pavonese	Pavone del Mella
-Italy	Campobasso Football Club	Campobasso
+Italy	Brian Lignano	Lignano Sabbiadoro
+Italy	Brusaporto	Brusaporto
+Italy	Pavonese	Pavone del Mella
+Italy	Campobasso	Campobasso
 Italy	Carpi	Carpi
-Italy	Carrarese Calcio 1908	Carrara
+Italy	Carrarese	Carrara
 Italy	Casertana	Caserta
 Italy	Castelfidardo	Castelfidardo
-Italy	Castellanzese 1921	Castellanza
+Italy	Castellanzese	Castellanza
 Italy	CastrumFavara	Favara
-Italy	Cavese 1919	Cava de' Tirreni
-Italy	Chieti F.C. 1922	Chieti
+Italy	Cavese	Cava de' Tirreni
+Italy	Chieti	Chieti
 Italy	ChievoVerona	Verona
-Italy	Chisola Calcio	Vinovo
-Italy	Città di Acireale 1946	Acireale
-Italy	Città di Fasano	Fasano
+Italy	Chisola	Vinovo
+Italy	Acireale	Acireale
+Italy	Fasano	Fasano
 Italy	Cjarlins Muzane	Palazzolo dello Stella
-Italy	Conegliano 1907	Conegliano
-Italy	Correggese Calcio 1948	Correggio
+Italy	Conegliano	Conegliano
+Italy	Correggese	Correggio
 Italy	Cosenza	Cosenza
 Italy	Costa Orientale Sarda	Tertenia
-Italy	Derthona FBC 1908	Tortona
+Italy	Derthona	Tortona
 Italy	Digiesse PraiaTortora	Praia a Mare
 Italy	Dolomiti Bellunesi	Feltre
-Italy	Ebolitana Calcio 1925	Eboli
-Italy	FBC Gravina	Gravina in Puglia
-Italy	FC Pompei	Pompei
-Italy	FC Südtirol	Bolzano
-Italy	Ferrandina 17890	Ferrandina
+Italy	Ebolitana	Eboli
+Italy	Gravina	Gravina in Puglia
+Italy	Pompei	Pompei
+Italy	Südtirol	Bolzano
+Italy	Ferrandina	Ferrandina
 Italy	Fezzanese	Porto Venere
 Italy	Flaminia	Civita Castellana
-Italy	Flegrea Puteolana	Pozzuoli
+Italy	Turris	Pozzuoli
 Italy	Folgore Caratese	Carate Brianza
 Italy	Forlì	Forlì
-Italy	Forsempronese 1949	Fossombrone
+Italy	Fossombrone	Fossombrone
 Italy	Francavilla in Sinni	Francavilla in Sinni
 Italy	Gelbison	Vallo della Lucania
 Italy	Genoa	Genova
-Italy	GhiviBorgo VDS	Coreglia Antelminelli
+Italy	Ghiviborgo	Coreglia Antelminelli
 Italy	Giana Erminio	Gorgonzola
-Italy	Gladiator 1924	Santa Maria Capua Vetere
+Italy	Gladiator	Santa Maria Capua Vetere
 Italy	Grassina	Bagno a Ripoli
-Italy	Heraclea Calcio	Candela
-Italy	Imolese Calcio 1919	Imola
+Italy	Heraclea	Candela
+Italy	Imolese	Imola
 Italy	Inter SM Sammaurese	San Mauro Pascoli
-Italy	Inter Under 23	Sesto San Giovanni
+Italy	Inter U23	Sesto San Giovanni
 Italy	Juventus	Torino
 Italy	Lascaris	Pianezza
-Italy	Latina Calcio 1932	Latina
+Italy	Latina	Latina
 Italy	Latte Dolce	Sassari
 Italy	Lavarian Mortean Esperia	Mortegliano
-Italy	Lecco 1912	Lecco
-Italy	Ligorna 1922	Genova
-Italy	Lucchese Calcio	Lucca
-Italy	Luparense Football Club	San Martino di Lupari
-Italy	Maceratese 1922	Macerata
+Italy	Lecco	Lecco
+Italy	Ligorna	Genova
+Italy	Lucchese	Lucca
+Italy	Luparense	San Martino di Lupari
+Italy	Maceratese	Macerata
 Italy	Maia Alta Obermais	Merano
-Italy	Martina Calcio 1947	Martina Franca
+Italy	Martina	Martina Franca
 Italy	Mestre	Venezia
 Italy	Mezzolara	Budrio
 Italy	Milazzo	Milazzo
-Italy	Millesimo Calcio	Millesimo
-Italy	Nissa F.C.	Caltanissetta
-Italy	Nocerina Calcio 1910	Nocera Inferiore
-Italy	Notaresco Calcio 1924	Notaresco
+Italy	Millesimo	Millesimo
+Italy	Nissa	Caltanissetta
+Italy	Nocerina	Nocera Inferiore
+Italy	Notaresco	Notaresco
 Italy	Nuova Igea Virtus	Barcellona Pozzo di Gotto
-Italy	Nuova Sondrio Calcio	Sondrio
-Italy	Oltrepò FBC Broni	Broni
-Italy	Ostiamare Lido Calcio	Roma
+Italy	Nuova Sondrio	Sondrio
+Italy	Oltrepò	Broni
+Italy	Ostiamare	Roma
 Italy	Paganese	Pagani
-Italy	Palmese (NA)	Palma Campania
-Italy	Parthenope	Napoli
-Italy	Paternò Calcio	Paternò
-Italy	Pavia Calcio 1911	Pavia
-Italy	Pergolettese 1932	Crema
+Italy	Palmese	Palma Campania
+Italy	Napoli	Napoli
+Italy	Paternò	Paternò
+Italy	Pavia	Pavia
+Italy	Pergolettese	Crema
 Italy	Pianese	Piancastagnaio
 Italy	Pietralunghese	Pietralunga
-Italy	Pistoiese Football Club	Pistoia
-Italy	Polisportiva Ossese	Ossi
+Italy	Pistoiese	Pistoia
+Italy	Ossese	Ossi
 Italy	Pro Sesto	Sesto San Giovanni
 Italy	Progresso	Castel Maggiore
 Italy	Real Calepina	Grumello del Monte
 Italy	Recanatese	Recanati
-Italy	Reggina 1914	Reggio Calabria
+Italy	Reggina	Reggio Calabria
 Italy	Rondinella Marzocco	Firenze
-Italy	S.S. Juve Stabia 1907	Castellammare di Stabia
-Italy	S.S. Lazio	Roma
+Italy	Juve Stabia	Castellammare di Stabia
+Italy	Lazio	Roma
 Italy	Sambenedettese	San Benedetto del Tronto
-Italy	Sambiase Calcio 1923	Lamezia Terme
-Italy	Sancataldese Calcio	San Cataldo
+Italy	Sambiase	Lamezia Terme
+Italy	Sancataldese	San Cataldo
 Italy	Sangiuliano City	San Giuliano Milanese
-Italy	Sanremese Calcio	Sanremo
-Italy	Santegidiese 1948	Sant'Egidio alla Vibrata
-Italy	Sant’Angelo 1907	Sant'Angelo Lodigiano
-Italy	Sarnese 1926	Sarno
+Italy	Sanremese	Sanremo
+Italy	Santegidiese	Sant'Egidio alla Vibrata
+Italy	Sant'Angelo	Sant'Angelo Lodigiano
+Italy	Sarnese	Sarno
 Italy	Sasso Marconi	Sasso Marconi
-Italy	Savoia 1908	Torre Annunziata
-Italy	Scafatese Calcio 1922	Scafati
-Italy	Scanzorosciate Calcio	Scanzorosciate
-Italy	Solbiatese Calcio 1911	Solbiate Arno
-Italy	Sora Calcio 1907	Sora
-Italy	Sporting Club Trestina	Città di Castello
-Italy	Taurus Acerrana 1926	Acerra
-Italy	Ternana Calcio	Terni
+Italy	Savoia	Torre Annunziata
+Italy	Scafatese	Scafati
+Italy	Scanzorosciate	Scanzorosciate
+Italy	Solbiatese	Solbiate Arno
+Italy	Sora	Sora
+Italy	Trestina	Città di Castello
+Italy	Acerrana	Acerra
+Italy	Ternana	Terni
 Italy	Torres	Sassari
-Italy	Trastevere Calcio	Roma
+Italy	Trastevere	Roma
 Italy	Trevigliese	Treviglio
-Italy	Triestina Calcio 1918	Trieste
-Italy	Tritium Calcio 1908	Trezzo sull'Adda
-Italy	Tuttocuoio 1957	San Miniato
-Italy	U.S. Cremonese	Cremona
-Italy	U.S. Salernitana 1919	Salerno
-Italy	Udinese Calcio	Udine
-Italy	Unione Calcio Sampdoria	Genova
-Italy	Unipomezia 1938	Pomezia
+Italy	Triestina	Trieste
+Italy	Tritium	Trezzo sull'Adda
+Italy	Tuttocuoio	San Miniato
+Italy	Cremonese	Cremona
+Italy	Salernitana	Salerno
+Italy	Udinese	Udine
+Italy	Sampdoria	Genova
+Italy	Unipomezia	Pomezia
 Italy	Valenzana Mado	Valenza
-Italy	Varesina Sport C.V.	Venegono Superiore
+Italy	Varesina	Venegono Superiore
 Italy	Venafro	Venafro
-Italy	Vibonese Calcio	Vibo Valentia
+Italy	Vibonese	Vibo Valentia
 Italy	Villa Valle	Villa d'Almè
 Italy	Virtus Ciserano	Ciserano
 Italy	Virtus Entella	Chiavari
 Italy	Virtus Francavilla	Francavilla Fontana
-Italy	Viterbese 1908	Viterbo
-Italy	Zebre Under 23	Alessandria
-Jamaica	Arnett Gardens FC	Kingston
-Jamaica	Cavalier FC	Kingston
-Jamaica	Chapelton Maroons FC	Chapelton
-Jamaica	Dunbeholden FC	Portmore
-Jamaica	Harbour View FC	Kingston
-Jamaica	Humble Lions FC	May Pen
+Italy	Viterbese	Viterbo
+Italy	Juventus Next Gen	Alessandria
+Jamaica	Arnett Gardens	Kingston
+Jamaica	Cavalier	Kingston
+Jamaica	Chapelton Maroons	Chapelton
+Jamaica	Dunbeholden	Portmore
+Jamaica	Harbour View	Kingston
+Jamaica	Humble Lions	May Pen
 Jamaica	Molynes United	Kingston
 Jamaica	Montego Bay United	Montego Bay
-Jamaica	Mount Pleasant FC	Runaway Bay
+Jamaica	Mount Pleasant	Runaway Bay
 Jamaica	Portmore United	Portmore
-Jamaica	Racing United Football Club	Portmore
-Jamaica	Spanish Town Police FC	Spanish Town
-Jamaica	Tivoli Gardens FC	Kingston
-Jamaica	Treasure Beach FC	Treasure Beach
-Jamaica	Waterhouse FC	Kingston
-Jordan	Al-Ahli Sport Club	Amman
-Jordan	Al-Arabi SC (Irbid)	Irbid
-Jordan	Al-Baqa'a Club	Ain Al-Basha
-Jordan	Al-Faisaly Sports Club	Amman
-Jordan	Al-Hussein Sport Club	Irbid
-Jordan	Al-Jazeera Club of Amman	Amman
-Jordan	Al-Ramtha Sports Club	Ar-Ramtha
-Jordan	Al-Salt Sports Club	As-Salt
-Jordan	Al-Wehdat Sports Club	Amman
-Jordan	Doqara SC	Duwaqarah
-Jordan	Sama Al-Sarhan SC	Mafraq
-Jordan	Shabab Al-Ordon Club	Amman
+Jamaica	Racing United	Portmore
+Jamaica	Spanish Town Police	Spanish Town
+Jamaica	Tivoli Gardens	Kingston
+Jamaica	Treasure Beach	Treasure Beach
+Jamaica	Waterhouse	Kingston
+Jordan	Al-Ahli Amman	Amman
+Jordan	Al-Arabi Irbid	Irbid
+Jordan	Al-Baqa'a	Ain Al-Basha
+Jordan	Al-Faisaly	Amman
+Jordan	Al-Hussein	Irbid
+Jordan	Al-Jazeera	Amman
+Jordan	Al-Ramtha	Ar-Ramtha
+Jordan	Al-Salt	As-Salt
+Jordan	Al-Wehdat	Amman
+Jordan	Doqara	Duwaqarah
+Jordan	Sama Al-Sarhan	Mafraq
+Jordan	Shabab Al-Ordon	Amman
 Kenya	3K FC	Embu
-Kenya	AFC Leopards SC	Nairobi
+Kenya	AFC Leopards	Nairobi
 Kenya	APS Bomet	Bomet
 Kenya	Bandari FC	Mombasa
-Kenya	Bidco United FC	Thika
-Kenya	FC Kariobangi Sharks	Nairobi
-Kenya	Gor Mahia FC	Nairobi
-Kenya	Kakamega Homeboyz FC	Kakamega
-Kenya	Kenya Commercial Bank SC	Nairobi
+Kenya	Bidco United	Thika
+Kenya	Kariobangi Sharks	Nairobi
+Kenya	Gor Mahia	Nairobi
+Kenya	Kakamega Homeboyz	Kakamega
+Kenya	KCB	Nairobi
 Kenya	Kenya Police FC	Nairobi
 Kenya	Mara Sugar FC	Sare-Awendo
-Kenya	Mathare United FC	Nairobi
+Kenya	Mathare United	Nairobi
 Kenya	Migori Youth FC	Migori
-Kenya	Mombasa United FC	Mombasa
-Kenya	Murang'a Seal FC	Murang'a
+Kenya	Mombasa United	Mombasa
+Kenya	Murang'a SEAL	Murang'a
 Kenya	Nairobi United	Nairobi
-Kenya	Posta Rangers FC	Nairobi
+Kenya	Posta Rangers	Nairobi
 Kenya	Shabana FC	Kisii
-Kenya	Sofapaka FC	Nairobi
+Kenya	Sofapaka	Nairobi
 Kenya	Tusker FC	Nairobi
-Kenya	Ulinzi Stars FC	Nairobi
+Kenya	Ulinzi Stars	Nairobi
 Korea DPR	Amrokkang Sports Group	Pyongyang
 Korea DPR	April 25 Sports Group	Pyongyang
 Korea DPR	Kigwancha Sports Group	Sinuiju
@@ -1594,308 +1594,308 @@ Korea DPR	Ryomyong Sports Group	Pyongyang
 Korea DPR	Sobaeksu Sports Group	Pyongyang
 Korea DPR	Sonbong Sports Group	Rason
 Korea DPR	Wolmido Sports Group	Kimchaek
-Korea Republic	Ansan Greeners FC	Ansan
-Korea Republic	Bucheon FC 1995	Bucheon
-Korea Republic	Busan IPARK FC	Busan
-Korea Republic	Cheonan City FC	Cheonan
+Korea Republic	Ansan Greeners	Ansan
+Korea Republic	Bucheon FC	Bucheon
+Korea Republic	Busan IPark	Busan
+Korea Republic	Cheonan City	Cheonan
 Korea Republic	Chungbuk Cheongju FC	Cheongju
 Korea Republic	Chungnam Asan FC	Asan
 Korea Republic	Daegu FC	Daegu
-Korea Republic	Daejeon Hana Citizen FC	Daejeon
+Korea Republic	Daejeon Hana Citizen	Daejeon
 Korea Republic	FC Anyang	Anyang
-Korea Republic	FC Pohang Steelers	Pohang
+Korea Republic	Pohang Steelers	Pohang
 Korea Republic	FC Seoul	Seoul
 Korea Republic	Gangwon FC	Gangneung
-Korea Republic	Gimcheon Sangmu FC	Gimcheon
-Korea Republic	Gimhae FC 2008	Gimhae
-Korea Republic	Gimpo Citizen FC	Gimpo
+Korea Republic	Gimcheon Sangmu	Gimcheon
+Korea Republic	Gimhae FC	Gimhae
+Korea Republic	Gimpo FC	Gimpo
 Korea Republic	Gwangju FC	Gwangju
 Korea Republic	Gyeongnam FC	Changwon
 Korea Republic	Hwaseong FC	Hwaseong
-Korea Republic	Incheon United FC	Incheon
-Korea Republic	Jeju United FC	Seogwipo
-Korea Republic	Jeonbuk	Jeonju
-Korea Republic	Jeonnam Dragons FC	Gwangyang
-Korea Republic	Paju Frontier FC	Paju
+Korea Republic	Incheon United	Incheon
+Korea Republic	Jeju SK	Seogwipo
+Korea Republic	Jeonbuk Hyundai Motors	Jeonju
+Korea Republic	Jeonnam Dragons	Gwangyang
+Korea Republic	Paju Frontier	Paju
 Korea Republic	Seongnam FC	Seongnam
-Korea Republic	Seoul E-Land FC	Seoul
+Korea Republic	Seoul E-Land	Seoul
 Korea Republic	Suwon FC	Suwon
 Korea Republic	Suwon Samsung Bluewings	Suwon
-Korea Republic	Ulsan HD FC	Ulsan
-Korea Republic	Yongin Football Club	Yongin
-Kosovo	FC Ballkani	Suharekë
-Kosovo	FC Drenica	Skenderaj
-Kosovo	FC Drita Gjilan	Gjilan
-Kosovo	FC Feronikeli 74	Drenas
-Kosovo	FC Malisheva	Malishevë
-Kosovo	FC Prishtina	Prishtinë
-Kosovo	FC Vushtrria	Vushtrri
-Kosovo	KF Dukagjini Klinë	Klinë
-Kosovo	KF Llapi Podujevë	Podujevë
-Kosovo	SC Gjilani	Gjilan
-Kuwait	Al-Arabi Sporting Club	Kuwait City
-Kuwait	Al-Jahra Sporting Club	Al Jahra
-Kuwait	Al-Naser Sporting Club	Farwaniya
-Kuwait	Al-Qadsia Sporting Club	Kuwait City
-Kuwait	Al-Sahel Sporting Club	Abu Halifa
-Kuwait	Al-Salmiya Sporting Club	Salmiya
-Kuwait	Al-Shabab Sporting Club	Al Ahmadi
-Kuwait	Al-Tadamun Sporting Club	Farwaniya
+Korea Republic	Ulsan HD	Ulsan
+Korea Republic	Yongin FC	Yongin
+Kosovo	Ballkani	Suharekë
+Kosovo	Drenica	Skenderaj
+Kosovo	Drita	Gjilan
+Kosovo	Feronikeli 74	Drenas
+Kosovo	Malisheva	Malishevë
+Kosovo	Prishtina	Prishtinë
+Kosovo	Vushtrria	Vushtrri
+Kosovo	Dukagjini	Klinë
+Kosovo	Llapi	Podujevë
+Kosovo	Gjilani	Gjilan
+Kuwait	Al-Arabi Kuwait	Kuwait City
+Kuwait	Al-Jahra	Al Jahra
+Kuwait	Al-Naser	Farwaniya
+Kuwait	Al-Qadsia	Kuwait City
+Kuwait	Al-Sahel	Abu Halifa
+Kuwait	Al-Salmiya	Salmiya
+Kuwait	Al-Shabab Kuwait	Al Ahmadi
+Kuwait	Al-Tadamun	Farwaniya
 Kuwait	Fahaheel	Fahaheel
-Kuwait	Kazma Sporting Club	Kuwait City
-Kuwait	Kuwait Sporting Club	Kuwait City
+Kuwait	Kazma	Kuwait City
+Kuwait	Kuwait SC	Kuwait City
 Kuwait	Sulaibikhat	Sulaibikhat
 Kyrgyzstan	Abdysh-Ata Kant	Kant
 Kyrgyzstan	Alay Osh	Osh
 Kyrgyzstan	Alga Bishkek	Bishkek
 Kyrgyzstan	Dordoy Bishkek	Bishkek
-Kyrgyzstan	FK Asia Talas	Talas
-Kyrgyzstan	FK AsiaGoal Bishkek	Bishkek
-Kyrgyzstan	FK Bars Karakol	Karakol
-Kyrgyzstan	FK Bishkek City	Bishkek
-Kyrgyzstan	FK KyrgyzAltyn	Kara-Balta
-Kyrgyzstan	FK Özgön	Uzgen
+Kyrgyzstan	Asia Talas	Talas
+Kyrgyzstan	AsiaGoal Bishkek	Bishkek
+Kyrgyzstan	Bars Karakol	Karakol
+Kyrgyzstan	Bishkek City	Bishkek
+Kyrgyzstan	KyrgyzAltyn	Kara-Balta
+Kyrgyzstan	Özgön	Uzgen
 Kyrgyzstan	Ilbirs Kant	Bishkek
 Kyrgyzstan	Muras United	Manas
 Kyrgyzstan	Neftchi Kochkor-Ata	Kochkor-Ata
 Kyrgyzstan	OShMU Aldier	Osh
 Kyrgyzstan	Talant Besh-Künggöy	Besh-Kungoy
 Latvia	BFC Daugavpils	Daugavpils
-Latvia	FC RFS	Rīga
-Latvia	FK Auda	Rīga
+Latvia	RFS	Rīga
+Latvia	Auda	Rīga
 Latvia	FK Grobiņa	Grobiņa
 Latvia	FK Liepāja	Liepāja
-Latvia	FK Ogre United	Ogre
-Latvia	FK Tukums 2000	Tukums
+Latvia	Ogre United	Ogre
+Latvia	Tukums 2000	Tukums
 Latvia	FS Jelgava	Jelgava
 Latvia	Riga FC	Rīga
-Latvia	SK Super Nova	Rīga
+Latvia	Super Nova	Rīga
 Lebanon	Al Ijtimaii	Tripoli
-Lebanon	Al-Ahed Football Club	Beirut
+Lebanon	Al-Ahed	Beirut
 Lebanon	Al-Ahli Nabatieh	Nabatieh
-Lebanon	Al-Ansar Football Club	Beirut
+Lebanon	Al-Ansar	Beirut
 Lebanon	Al-Irshad Shheem	Shheem
 Lebanon	Al-Ittihad SC Haret	Haret Naameh
 Lebanon	Al-Kharayeb	Kharayeb
-Lebanon	Al-Mabarra Club	Beirut
+Lebanon	Al-Mabarra	Beirut
 Lebanon	Al-Risala Toura	Toura
 Lebanon	Al-Riyadi Al-Aabbasiah	Abbassiyeh
 Lebanon	BFA Sporting	Beirut
-Lebanon	Bourj Football Club	Beirut
+Lebanon	Bourj	Beirut
 Lebanon	Chabab Ghazieh	Ghaziyeh
-Lebanon	Club Sportif La Sagesse	Beirut
+Lebanon	Sagesse	Beirut
 Lebanon	Hilal Al-Nasser	Ras el-Matn
-Lebanon	Ikhaa Ahli	Aley
+Lebanon	Ikhaa Ahli Aley	Aley
 Lebanon	Jwaya Club	Jwaya
-Lebanon	Nejmeh Sporting Club	Beirut
+Lebanon	Nejmeh	Beirut
 Lebanon	Racing Beirut	Beirut
-Lebanon	Safa Sporting Club	Beirut
+Lebanon	Safa	Beirut
 Lebanon	Salam Zgharta	Zgharta
 Lebanon	Shabab Baalbek	Baalbek
 Lebanon	Shabab Sahel	Beirut
 Lebanon	Tadamoun	Tyre
-Lebanon	Tripoli Sporting Club	Tripoli
-Libya	Abu Salim Sports Club	Tripoli
-Libya	Ahli Tripoli	Tripoli
-Libya	Ahly Benghazi	Benghazi
-Libya	Al-Afreeki Sports Club	Derna
-Libya	Al-Akhdar Sports Club	Bayda
-Libya	Al-Bashaer Sports Club	Misrata
+Lebanon	Tripoli SC	Tripoli
+Libya	Abu Salim	Tripoli
+Libya	Al-Ahli Tripoli	Tripoli
+Libya	Al-Ahly Benghazi	Benghazi
+Libya	Al-Afreeki	Derna
+Libya	Al-Akhdar	Bayda
+Libya	Al-Bashaer	Misrata
 Libya	Al-Hilal Benghazi	Benghazi
-Libya	Al-Ittihad Misurata SC	Misrata
+Libya	Al-Ittihad Misurata	Misrata
 Libya	Al-Ittihad Tripoli	Tripoli
-Libya	Al-Khums SC	Al Khums
-Libya	Al-Madina Tripoli SC	Tripoli
-Libya	Al-Majd Sports Club	Tripoli
-Libya	Al-Murooj SC	Marj
+Libya	Al-Khums	Al Khums
+Libya	Al-Madina Tripoli	Tripoli
+Libya	Al-Majd	Tripoli
+Libya	Al-Murooj	Marj
 Libya	Al-Nasr Benghazi	Benghazi
-Libya	Al-Olympic SC	Zawiya
-Libya	Al-Sabah SC	Misrata
-Libya	Al-Sadaqa SC	Shahhat
-Libya	Al-Sharara Sports Club	Sabha
-Libya	Al-Shomooa Sports Club	Misrata
-Libya	Al-Sweehly Sports Club	Misrata
-Libya	Al-Taawon Ajdabiya SC	Ajdabiya
-Libya	Al-Tahaddy SC	Benghazi
-Libya	Al-Watan Sports Club	Zawiya
-Libya	Benghazi Al-Jadida SC	Benghazi
-Libya	Darnes SC	Derna
-Libya	Khaleej Sirte SC	Sirte
-Libya	Libyan Stadium SC	Tripoli
-Libya	Union Military SC	Tripoli
-Libya	Wifaq Ajdabiya SC	Ajdabiya
+Libya	Al-Olympic	Zawiya
+Libya	Al-Sabah	Misrata
+Libya	Al-Sadaqa	Shahhat
+Libya	Al-Sharara	Sabha
+Libya	Al-Shomooa	Misrata
+Libya	Al-Sweehly	Misrata
+Libya	Al-Taawon Ajdabiya	Ajdabiya
+Libya	Al-Tahaddy	Benghazi
+Libya	Al-Watan	Zawiya
+Libya	Benghazi Al-Jadida	Benghazi
+Libya	Darnes	Derna
+Libya	Khaleej Sirte	Sirte
+Libya	Libyan Stadium	Tripoli
+Libya	Al-Ittihad Al-Askary	Tripoli
+Libya	Wifaq Ajdabiya	Ajdabiya
 Lithuania	BFA	Vilnius
-Lithuania	DFK Dainava	Alytus
+Lithuania	Dainava	Alytus
 Lithuania	FA Šiauliai	Šiauliai
-Lithuania	FC Be1	Jonava
-Lithuania	FC Džiugas	Telšiai
-Lithuania	FC Hegelmann	Kaunas
-Lithuania	FC Neptūnas	Klaipėda
-Lithuania	FK Atmosfera	Mažeikiai
-Lithuania	FK Babrungas	Plungė
-Lithuania	FK Banga	Gargždai
-Lithuania	FK Ekranas	Panevėžys
+Lithuania	Be1	Jonava
+Lithuania	Džiugas	Telšiai
+Lithuania	Hegelmann	Kaunas
+Lithuania	Neptūnas	Klaipėda
+Lithuania	Atmosfera	Mažeikiai
+Lithuania	Babrungas	Plungė
+Lithuania	Banga	Gargždai
+Lithuania	Ekranas	Panevėžys
 Lithuania	FK Garliava	Garliava
 Lithuania	FK Jonava	Jonava
-Lithuania	FK Kauno Žalgiris	Kaunas
-Lithuania	FK Minija	Kretinga
-Lithuania	FK Nevėžis	Kėdainiai
+Lithuania	Kauno Žalgiris	Kaunas
+Lithuania	Minija	Kretinga
+Lithuania	Nevėžis	Kėdainiai
 Lithuania	FK Panevėžys	Panevėžys
-Lithuania	FK Riteriai	Vilnius
-Lithuania	FK Sūduva	Marijampolė
-Lithuania	FK Tauras	Tauragė
-Lithuania	FK TransINVEST	Galinė
-Lithuania	FK Žalgiris	Vilnius
+Lithuania	Riteriai	Vilnius
+Lithuania	Sūduva	Marijampolė
+Lithuania	Tauras	Tauragė
+Lithuania	TransINVEST	Galinė
+Lithuania	Žalgiris	Vilnius
 Malaysia	DPMM	Bandar Seri Begawan
 Malaysia	Imigresen FC	Kangar
-Malaysia	Johor Darul Ta'zim FC	Iskandar Puteri
-Malaysia	Kelantan Red Warrior FC	Kota Bharu
-Malaysia	Kuala Lumpur City FC	Kuala Lumpur
-Malaysia	Kuching City FC	Kuching
+Malaysia	Johor Darul Ta'zim	Iskandar Puteri
+Malaysia	Kelantan Red Warrior	Kota Bharu
+Malaysia	Kuala Lumpur City	Kuala Lumpur
+Malaysia	Kuching City	Kuching
 Malaysia	Melaka FC	Krubong
 Malaysia	Negeri Sembilan FC	Seremban
 Malaysia	Penang FC	George Town
 Malaysia	Sabah FC	Kota Kinabalu
 Malaysia	Selangor FC	Petaling Jaya
 Malaysia	Terengganu FC	Kuala Nerus
-Malta	Balzan FC	Balzan
-Malta	Birkirkara FC	Birkirkara
-Malta	Birżebbuġa St. Peter's FC	Birżebbuġa
-Malta	Floriana FC	Floriana
-Malta	Gżira United FC	Gżira
-Malta	Hibernians FC	Paola
-Malta	Marsaxlokk FC	Marsaxlokk
-Malta	Mosta FC	Mosta
-Malta	Naxxar Lions FC	Naxxar
-Malta	Sliema Wanderers FC	Sliema
-Malta	Tarxien Rainbows FC	Tarxien
-Malta	Valletta FC	Valletta
-Malta	Ħamrun Spartans FC	Ħamrun
-Malta	Żabbar St. Patrick FC	Żabbar
+Malta	Balzan	Balzan
+Malta	Birkirkara	Birkirkara
+Malta	Birżebbuġa St. Peter's	Birżebbuġa
+Malta	Floriana	Floriana
+Malta	Gżira United	Gżira
+Malta	Hibernians	Paola
+Malta	Marsaxlokk	Marsaxlokk
+Malta	Mosta	Mosta
+Malta	Naxxar Lions	Naxxar
+Malta	Sliema Wanderers	Sliema
+Malta	Tarxien Rainbows	Tarxien
+Malta	Valletta	Valletta
+Malta	Ħamrun Spartans	Ħamrun
+Malta	Żabbar St. Patrick	Żabbar
 Mexico	Alacranes de Durango	Durango
 Mexico	Alebrijes de Oaxaca	Oaxaca
 Mexico	Atlético Hidalgo	Atitalaquia
-Mexico	CD Atlas	Guadalajara
-Mexico	CD Cruz Azul	Ciudad de México
-Mexico	CD Guadalajara	Guadalajara
-Mexico	CD Irapuato	Irapuato
-Mexico	CD Necaxa	Aguascalientes
-Mexico	CD Santos Laguna	Torreón
-Mexico	CF Atlante	Ciudad de México
-Mexico	CF Monterrey	Monterrey
-Mexico	CF Puebla de la Franja	Puebla
-Mexico	Cancún Fútbol Club	Cancún
-Mexico	Club América	Ciudad de México
-Mexico	Club Atlético La Paz	La Paz
-Mexico	Club Atlético Morelia	Morelia
-Mexico	Club Atlético San Luis	San Luis Potosí
-Mexico	Club Deportivo Tapatío	Guadalajara
-Mexico	Club León	León
-Mexico	Correcaminos de la UAT	Ciudad Victoria
-Mexico	Coyotes de Tlaxcala FC	Tlaxcala
-Mexico	Deportivo Toluca	Toluca
-Mexico	Dorados de Sinaloa	Mazatlán
-Mexico	Fútbol Club Juárez	Ciudad Juárez
-Mexico	Mazatlán Fútbol Club	Mazatlán
+Mexico	Atlas	Guadalajara
+Mexico	Cruz Azul	Ciudad de México
+Mexico	Chivas	Guadalajara
+Mexico	Irapuato	Irapuato
+Mexico	Necaxa	Aguascalientes
+Mexico	Santos Laguna	Torreón
+Mexico	Atlante	Ciudad de México
+Mexico	Monterrey	Monterrey
+Mexico	Puebla	Puebla
+Mexico	Cancún FC	Cancún
+Mexico	América	Ciudad de México
+Mexico	Atlético La Paz	La Paz
+Mexico	Atlético Morelia	Morelia
+Mexico	Atlético San Luis	San Luis Potosí
+Mexico	Tapatío	Guadalajara
+Mexico	León	León
+Mexico	Correcaminos UAT	Ciudad Victoria
+Mexico	Tlaxcala FC	Tlaxcala
+Mexico	Toluca	Toluca
+Mexico	Dorados	Mazatlán
+Mexico	FC Juárez	Ciudad Juárez
+Mexico	Mazatlán	Mazatlán
 Mexico	Mineros de Zacatecas	Zacatecas
-Mexico	Pachuca CF	Pachuca
+Mexico	Pachuca	Pachuca
 Mexico	Piratas FC	Boca del Río
-Mexico	Pumas de la UNAM	Ciudad de México
-Mexico	Querétaro FC	Querétaro
-Mexico	Tepatitlán Fútbol Club	Tepatitlán de Morelos
-Mexico	Tigres de la UANL	Monterrey
+Mexico	Pumas UNAM	Ciudad de México
+Mexico	Querétaro	Querétaro
+Mexico	Tepatitlán FC	Tepatitlán de Morelos
+Mexico	Tigres UANL	Monterrey
 Mexico	Tijuana	Tijuana
-Mexico	UdeG	Guadalajara
-Mexico	Venados Fútbol Club	Mérida
-Moldova	CF Olimp Comrat	Comrat
-Moldova	CF Univer Comrat	Comrat
+Mexico	Leones Negros	Guadalajara
+Mexico	Venados FC	Mérida
+Moldova	Olimp Comrat	Comrat
+Moldova	Univer Comrat	Comrat
 Moldova	CMF Cahul	Cahul
-Moldova	CS Atletic Strășeni	Strășeni
-Moldova	CSCT Dacia-Buiucani	Chișinău
+Moldova	Atletic Strășeni	Strășeni
+Moldova	Dacia Buiucani	Chișinău
 Moldova	CSF Bălţi	Bălți
-Moldova	CSF Spartanii-Sportul	Selemet
+Moldova	Spartanii-Sportul	Selemet
 Moldova	EFA Visoca	Visoca
-Moldova	FC Atletico Bălți	Bălți
+Moldova	Atletico Bălți	Bălți
 Moldova	FC Congaz	Congaz
 Moldova	FC Floreşti	Florești
 Moldova	FC Făleşti	Fălești
-Moldova	FC Iskra 2013 Rîbniţa	Rîbnița
-Moldova	FC Milsami Orhei	Orhei
-Moldova	FC Național Ialoveni	Ialoveni
+Moldova	Iskra Rîbniţa	Rîbnița
+Moldova	Milsami Orhei	Orhei
+Moldova	Național Ialoveni	Ialoveni
 Moldova	FC Oguz	Comrat
-Moldova	FC Politehnica UTM	Chișinău
-Moldova	FC Real Sireţi	Sireți
-Moldova	FC Sheriff Tiraspol	Tiraspol
-Moldova	FC Speranța Drochia	Drochia
-Moldova	FC Steaua Nordului	Criuleni
+Moldova	Politehnica UTM	Chișinău
+Moldova	Real Sireţi	Sireți
+Moldova	Sheriff Tiraspol	Tiraspol
+Moldova	Speranța Drochia	Drochia
+Moldova	Steaua Nordului	Criuleni
 Moldova	FC Stăuceni	Stăuceni
-Moldova	FC Victoria Chişinău	Ialoveni
-Moldova	FC Vulturii Cutezători	Sîngerei
-Moldova	FC Zimbru Chişinău	Chișinău
+Moldova	Victoria Chişinău	Ialoveni
+Moldova	Vulturii Cutezători	Sîngerei
+Moldova	Zimbru Chişinău	Chișinău
 Moldova	FC Țarigrad	Țarigrad
 Moldova	FCM Ungheni	Ungheni
-Montenegro	FK Arsenal Tivat	Tivat
-Montenegro	FK Berane 1920	Berane
-Montenegro	FK Bokelj Kotor	Kotor
-Montenegro	FK Budućnost Podgorica	Podgorica
-Montenegro	FK Budva	Budva
-Montenegro	FK Dečić Tuzi	Tuzi
-Montenegro	FK Igalo 1929	Igalo
-Montenegro	FK Internacional Podgorica	Podgorica
-Montenegro	FK Iskra Danilovgrad	Danilovgrad
-Montenegro	FK Jedinstvo Bijelo Polje	Bijelo Polje
-Montenegro	FK Jezero Plav	Plav
-Montenegro	FK Kom Podgorica	Podgorica
-Montenegro	FK Lovćen Cetinje	Cetinje
-Montenegro	FK Mornar Bar	Bar
-Montenegro	FK Podgorica	Podgorica
-Montenegro	FK Rudar Pljevlja	Pljevlja
-Montenegro	FK Sutjeska Nikšić	Nikšić
-Montenegro	FK Zeta	Golubovci
-Montenegro	OFK Grbalj Radanovići	Radanovići
-Montenegro	OFK Mladost Donja Gorica	Podgorica
-Montenegro	OFK Petrovac	Petrovac
+Montenegro	Arsenal Tivat	Tivat
+Montenegro	Berane	Berane
+Montenegro	Bokelj	Kotor
+Montenegro	Budućnost Podgorica	Podgorica
+Montenegro	Budva	Budva
+Montenegro	Dečić	Tuzi
+Montenegro	Igalo	Igalo
+Montenegro	Internacional Podgorica	Podgorica
+Montenegro	Iskra	Danilovgrad
+Montenegro	Jedinstvo Bijelo Polje	Bijelo Polje
+Montenegro	Jezero	Plav
+Montenegro	Kom	Podgorica
+Montenegro	Lovćen	Cetinje
+Montenegro	Mornar	Bar
+Montenegro	Podgorica	Podgorica
+Montenegro	Rudar Pljevlja	Pljevlja
+Montenegro	Sutjeska Nikšić	Nikšić
+Montenegro	Zeta	Golubovci
+Montenegro	Grbalj	Radanovići
+Montenegro	Mladost Donja Gorica	Podgorica
+Montenegro	Petrovac	Petrovac
 Montenegro	Otrant	Ulcinj
-Morocco	AS Forces Armées Royales	Rabat
+Morocco	AS FAR	Rabat
 Morocco	Amal Tiznit	Tiznit
 Morocco	Chabab Atlas Khénifra	Khenifra
 Morocco	Club Jeunesse Ben Guerir	Ben Guerir
-Morocco	Club Omnisport de Meknès	Meknes
-Morocco	Difaa Hassani Jadidi	El Jadida
-Morocco	Fath Union Sport Rabat	Rabat
+Morocco	CODM Meknès	Meknes
+Morocco	Difaâ Hassani El Jadidi	El Jadida
+Morocco	FUS Rabat	Rabat
 Morocco	HUS Agadir	Agadir
-Morocco	Ittihad Riadi de Tanger	Tangier
-Morocco	Ittihad Zemmouri de Khémisset	Khemisset
+Morocco	Ittihad Tanger	Tangier
+Morocco	Ittihad Khémisset	Khemisset
 Morocco	JS Massira	Laayoune
 Morocco	JS Soualem	Soualem
 Morocco	KAC Marrakech	Marrakesh
-Morocco	Kénitra Athletic Club	Kenitra
-Morocco	MA Tétouan	Tetouan
+Morocco	KAC Kénitra	Kenitra
+Morocco	Moghreb Tétouan	Tetouan
 Morocco	MAS Fès	Fez
-Morocco	Mouloudia Club d'Oujda	Oujda
-Morocco	Olympique Club de Khouribga	Khouribga
-Morocco	Olympique Club de Safi	Safi
+Morocco	MC Oujda	Oujda
+Morocco	OC Khouribga	Khouribga
+Morocco	OC Safi	Safi
 Morocco	Olympique Dcheira	Dcheira El Jihadia
-Morocco	RAC Casablanca	Casablanca
+Morocco	Racing Casablanca	Casablanca
 Morocco	RS Berkane	Berkane
-Morocco	Raja Club Athletic	Casablanca
-Morocco	Raja Club de Béni Mellal	Beni Mellal
+Morocco	Raja Casablanca	Casablanca
+Morocco	Raja Béni Mellal	Beni Mellal
 Morocco	Renaissance Zemamra	Zemamra
-Morocco	SC Chabab Mohammedia	Mohammedia
+Morocco	Chabab Mohammédia	Mohammedia
 Morocco	Stade Marocain	Rabat
 Morocco	US Touarga	Rabat
 Morocco	USM Oujda	Oujda
-Morocco	Union Sportive de Bejaad	Bejaad
-Morocco	Widad Sportive Témara	Temara
-Morocco	Wydad Athletic Club	Casablanca
+Morocco	US Bejaad	Bejaad
+Morocco	Widad Témara	Temara
+Morocco	Wydad Casablanca	Casablanca
 Morocco	Wydad Fès	Fez
-Morocco	Yacoub Mansour	Rabat
+Morocco	Union Yacoub El Mansour	Rabat
 Mozambique	AD Vilankulo	Vilanculos
-Mozambique	Associação Black Bulls	Matola
+Mozambique	Black Bulls	Matola
 Mozambique	Associação Desportiva de Pemba	Pemba
 Mozambique	Baía de Pemba	Pemba
 Mozambique	Chingale de Tete	Tete
-Mozambique	Clube de Desportos do Maxaquene	Maputo
+Mozambique	Maxaquene	Maputo
 Mozambique	Costa do Sol	Maputo
 Mozambique	Desportivo Matola	Matola
 Mozambique	Desportivo Nacala	Nacala
@@ -1911,42 +1911,42 @@ Netherlands	ACV	Assen
 Netherlands	ADO '20	Heemskerk
 Netherlands	ADO Den Haag	Den Haag
 Netherlands	AFC	Amsterdam
-Netherlands	AFC Ajax	Amsterdam
+Netherlands	Ajax	Amsterdam
 Netherlands	ASWH	Hendrik-Ido-Ambacht
 Netherlands	Achilles Veen	Veen
-Netherlands	Almere City FC	Almere
+Netherlands	Almere City	Almere
 Netherlands	Blauw Geel '38	Veghel
-Netherlands	DVS '33 Ermelo	Ermelo
+Netherlands	DVS '33	Ermelo
 Netherlands	De Graafschap	Doetinchem
 Netherlands	De Treffers	Groesbeek
-Netherlands	EVV Echt	Echt
+Netherlands	EVV	Echt
 Netherlands	Excelsior '31	Rijssen
 Netherlands	FC Emmen	Emmen
 Netherlands	FC Rijnvogels	Katwijk
 Netherlands	FC Twente	Enschede
 Netherlands	FC Volendam	Volendam
-Netherlands	Feyenoord Rotterdam	Rotterdam
+Netherlands	Feyenoord	Rotterdam
 Netherlands	GVVV	Veenendaal
 Netherlands	Go Ahead Eagles	Deventer
 Netherlands	HHC Hardenberg	Hardenberg
 Netherlands	HSC '21	Haaksbergen
-Netherlands	HVV Hollandia	Hoorn
+Netherlands	Hollandia	Hoorn
 Netherlands	Harkemase Boys	Harkema
-Netherlands	KVV Quick Boys	Katwijk
+Netherlands	Quick Boys	Katwijk
 Netherlands	Koninklijke HFC	Haarlem
-Netherlands	MVV Maastricht	Maastricht
+Netherlands	MVV	Maastricht
 Netherlands	NAC Breda	Breda
 Netherlands	PEC Zwolle	Zwolle
 Netherlands	PSV	Eindhoven
 Netherlands	RBC	Roosendaal
-Netherlands	RKSV Groene Ster	Heerlen
+Netherlands	Groene Ster	Heerlen
 Netherlands	ROHDA Raalte	Raalte
 Netherlands	SC Cambuur	Leeuwarden
-Netherlands	SV Huizen	Huizen
-Netherlands	SV Kozakken Boys	Werkendam
-Netherlands	SV Meerssen	Meerssen
-Netherlands	SV TEC	Tiel
-Netherlands	SV Urk	Urk
+Netherlands	Huizen	Huizen
+Netherlands	Kozakken Boys	Werkendam
+Netherlands	Meerssen	Meerssen
+Netherlands	TEC	Tiel
+Netherlands	Urk	Urk
 Netherlands	SVV Scheveningen	Den Haag
 Netherlands	SVZW Wierden	Wierden
 Netherlands	Sportlust '46	Woerden
@@ -1956,118 +1956,118 @@ Netherlands	Telstar	Velsen
 Netherlands	UDI '19	Uden
 Netherlands	USV Hercules	Utrecht
 Netherlands	VPV Purmersteijn	Purmerend
-Netherlands	VV DOVO	Veenendaal
-Netherlands	VV Dongen	Dongen
-Netherlands	VV Hoogeveen	Hoogeveen
-Netherlands	VV IJsselmeervogels	Spakenburg
-Netherlands	VV Kloetinge	Kloetinge
-Netherlands	VV Staphorst	Staphorst
-Netherlands	VV UNA	Veldhoven
-Netherlands	VV Zwaluwen	Vlaardingen
+Netherlands	DOVO	Veenendaal
+Netherlands	Dongen	Dongen
+Netherlands	Hoogeveen	Hoogeveen
+Netherlands	IJsselmeervogels	Spakenburg
+Netherlands	Kloetinge	Kloetinge
+Netherlands	Staphorst	Staphorst
+Netherlands	UNA	Veldhoven
+Netherlands	Zwaluwen	Vlaardingen
 Netherlands	VVSB	Noordwijkerhout
 Netherlands	VVV-Venlo	Venlo
 Netherlands	Willem II	Tilburg
 Netherlands	sc Heerenveen	Heerenveen
-New Zealand	Auckland City FC	Sandringham
-New Zealand	Auckland United FC	Mount Roskill
+New Zealand	Auckland City	Sandringham
+New Zealand	Auckland United	Mount Roskill
 New Zealand	Bay Olympic	New Lynn
-New Zealand	Birkenhead United AFC	Beach Haven
-New Zealand	East Coast Bays AFC	Northcross
-New Zealand	Eastern Suburbs AFC	Kohimarama
+New Zealand	Birkenhead United	Beach Haven
+New Zealand	East Coast Bays	Northcross
+New Zealand	Eastern Suburbs	Kohimarama
 New Zealand	FC Western	New Plymouth
-New Zealand	Fencibles United AFC	Pakuranga
-New Zealand	Island Bay United AFC	Island Bay
+New Zealand	Fencibles United	Pakuranga
+New Zealand	Island Bay United	Island Bay
 New Zealand	Manukau United	Māngere
-New Zealand	Manurewa AFC	Manurewa
-New Zealand	Melville United AFC	Hamilton
-New Zealand	Miramar Rangers AFC	Miramar
-New Zealand	Napier City Rovers AFC	Napier
-New Zealand	North Wellington AFC	Johnsonville
+New Zealand	Manurewa	Manurewa
+New Zealand	Melville United	Hamilton
+New Zealand	Miramar Rangers	Miramar
+New Zealand	Napier City Rovers	Napier
+New Zealand	North Wellington	Johnsonville
 New Zealand	Petone FC	Petone
-New Zealand	Tauranga City AFC	Mount Maunganui
-New Zealand	Upper Hutt City Football	Upper Hutt
-New Zealand	Waterside Karori AFC	Karori
-New Zealand	Wellington Olympic AFC	Island Bay
-New Zealand	West Coast Rangers FC	Whenuapai
-New Zealand	Western Springs AFC	Westmere
-New Zealand	Western Suburbs FC	Whitby
-Nicaragua	ART Municipal Jalapa	Jalapa
-Nicaragua	CD Walter Ferretti	Managua
-Nicaragua	Club Sport Sébaco	Sébaco
-Nicaragua	Diriangén FC	Diriamba
+New Zealand	Tauranga City	Mount Maunganui
+New Zealand	Upper Hutt City	Upper Hutt
+New Zealand	Waterside Karori	Karori
+New Zealand	Wellington Olympic	Island Bay
+New Zealand	West Coast Rangers	Whenuapai
+New Zealand	Western Springs	Westmere
+New Zealand	Western Suburbs	Whitby
+Nicaragua	Municipal Jalapa	Jalapa
+Nicaragua	Walter Ferretti	Managua
+Nicaragua	Sport Sébaco	Sébaco
+Nicaragua	Diriangén	Diriamba
 Nicaragua	Managua FC	Managua
 Nicaragua	Matagalpa FC	Matagalpa
-Nicaragua	Rancho Santana FC	Tola
-Nicaragua	Real Estelí FC	Estelí
-Nicaragua	Real Madriz FC	Somoto
-Nicaragua	UNAN Managua FC	Managua
-Nigeria	Abakaliki F.C.	Abakaliki
-Nigeria	Abeokuta Stormers S.C.	Abeokuta
-Nigeria	Abia Comets F.C.	Umuahia
-Nigeria	Abia Warriors F.C.	Umuahia
-Nigeria	Akwa United F.C.	Uyo
-Nigeria	Barau F.C.	Kano
-Nigeria	Bayelsa United F.C.	Yenagoa
-Nigeria	Bendel Insurance F.C.	Benin City
+Nicaragua	Rancho Santana	Tola
+Nicaragua	Real Estelí	Estelí
+Nicaragua	Real Madriz	Somoto
+Nicaragua	UNAN Managua	Managua
+Nigeria	Abakaliki FC	Abakaliki
+Nigeria	Abeokuta Stormers	Abeokuta
+Nigeria	Abia Comets	Umuahia
+Nigeria	Abia Warriors	Umuahia
+Nigeria	Akwa United	Uyo
+Nigeria	Barau FC	Kano
+Nigeria	Bayelsa United	Yenagoa
+Nigeria	Bendel Insurance	Benin City
 Nigeria	Beyond Limits FA	Ikenne
-Nigeria	Crown F.C. Ogbomosho	Ogbomosho
-Nigeria	Doma United F.C.	Gombe
-Nigeria	Edel F.C. of Oba	Awka
-Nigeria	El-Kanemi Warriors F.C.	Maiduguri
+Nigeria	Crown FC	Ogbomosho
+Nigeria	Doma United	Gombe
+Nigeria	Edel FC	Awka
+Nigeria	El-Kanemi Warriors	Maiduguri
 Nigeria	Enugu Rangers	Enugu
-Nigeria	Enyimba Aba F.C.	Aba
-Nigeria	First Bank F.C.	Lagos
-Nigeria	Gateway United F.C.	Abeokuta
+Nigeria	Enyimba	Aba
+Nigeria	First Bank	Lagos
+Nigeria	Gateway United	Abeokuta
 Nigeria	Godswill Akpabio FC	Uyo
-Nigeria	Heartland F.C.	Owerri
-Nigeria	Ikorodu City F.C.	Ikorodu
-Nigeria	Inter Lagos F.C.	Lagos
-Nigeria	Kano Pillars F.C.	Kano
-Nigeria	Katsina United F.C.	Katsina
-Nigeria	Kun Khalifat F.C.	Owerri
-Nigeria	Kwara United F.C.	Ilorin
-Nigeria	Nasarawa United F.C.	Lafia
-Nigeria	Niger Tornadoes F.C.	Minna
-Nigeria	Osun United F.C., Osogbo	Osogbo
-Nigeria	Plateau United F.C.	Jos
+Nigeria	Heartland	Owerri
+Nigeria	Ikorodu City	Ikorodu
+Nigeria	Inter Lagos	Lagos
+Nigeria	Kano Pillars	Kano
+Nigeria	Katsina United	Katsina
+Nigeria	Kun Khalifat	Owerri
+Nigeria	Kwara United	Ilorin
+Nigeria	Nasarawa United	Lafia
+Nigeria	Niger Tornadoes	Minna
+Nigeria	Osun United	Osogbo
+Nigeria	Plateau United	Jos
 Nigeria	Ranchers Bees	Kaduna
-Nigeria	Remo Stars F.C.	Ikenne
-Nigeria	Rivers United F.C.	Port Harcourt
-Nigeria	Rovers F.C. of Calabar	Calabar
-Nigeria	Shooting Stars S.C.	Ibadan
-Nigeria	Smart City F.C. of Lagos	Lagos
-Nigeria	Solution F.C. of Anambra	Awka
-Nigeria	Sporting Lagos F.C.	Lagos
-Nigeria	Sunshine Stars F.C.	Akure
-Nigeria	Warri Wolves F.C.	Warri
+Nigeria	Remo Stars	Ikenne
+Nigeria	Rivers United	Port Harcourt
+Nigeria	Calabar Rovers	Calabar
+Nigeria	Shooting Stars	Ibadan
+Nigeria	Smart City FC	Lagos
+Nigeria	Solution FC	Awka
+Nigeria	Sporting Lagos	Lagos
+Nigeria	Sunshine Stars	Akure
+Nigeria	Warri Wolves	Warri
 Nigeria	Wikki Tourists	Bauchi
-North Macedonia	Bashkimi 1947	Kumanovo
+North Macedonia	Bashkimi	Kumanovo
 North Macedonia	Detonit Plačkovica	Radoviš
-North Macedonia	FC Belasica Strumica	Strumica
-North Macedonia	FC Shkupi 1927	Skopje
-North Macedonia	FC Struga Trim-Lum	Struga
-North Macedonia	FK AP Brera Strumica	Strumica
-North Macedonia	FK Bregalnica 2008 Štip	Štip
-North Macedonia	FK Euromilk Gorno Lisiče	Skopje
-North Macedonia	FK Golemo Konjari	Golemo Konjari
-North Macedonia	FK Kamenica Sasa	Makedonska Kamenica
-North Macedonia	FK Kožuf Gevgelija	Gevgelija
-North Macedonia	FK Novaci 2005	Novaci
-North Macedonia	FK Pelister Bitola	Bitola
-North Macedonia	FK Prespa Resen	Resen
-North Macedonia	FK Rabotnički Skopje	Skopje
-North Macedonia	FK Sileks Kratovo	Kratovo
-North Macedonia	FK Skopje	Skopje
-North Macedonia	FK Sloga 1934 Vinica	Vinica
-North Macedonia	FK Teteks 1953 Tetovo	Tetovo
-North Macedonia	FK Vardar Skopje	Skopje
-North Macedonia	GFK Ohrid Lychnidos	Ohrid
-North Macedonia	GFK Osogovo Kočani	Kočani
-North Macedonia	GFK Vardar Negotino	Negotino
-North Macedonia	KF Arsimi-1973 Čegrane	Gostivar
-North Macedonia	KF Kamjani	Kamenjane
-North Macedonia	KF Shkëndija Tetovo	Tetovo
-North Macedonia	Makedonija GjP	Skopje
+North Macedonia	Belasica	Strumica
+North Macedonia	Shkupi	Skopje
+North Macedonia	Struga	Struga
+North Macedonia	AP Brera	Strumica
+North Macedonia	Bregalnica Štip	Štip
+North Macedonia	Gorno Lisiče	Skopje
+North Macedonia	Golemo Konjari	Golemo Konjari
+North Macedonia	Kamenica Sasa	Makedonska Kamenica
+North Macedonia	Kožuf	Gevgelija
+North Macedonia	Novaci	Novaci
+North Macedonia	Pelister	Bitola
+North Macedonia	Prespa	Resen
+North Macedonia	Rabotnički	Skopje
+North Macedonia	Sileks	Kratovo
+North Macedonia	Skopje	Skopje
+North Macedonia	Sloga Vinica	Vinica
+North Macedonia	Teteks	Tetovo
+North Macedonia	Vardar	Skopje
+North Macedonia	Ohrid	Ohrid
+North Macedonia	Osogovo	Kočani
+North Macedonia	Vardar Negotino	Negotino
+North Macedonia	Arsimi	Gostivar
+North Macedonia	Kamjani	Kamenjane
+North Macedonia	Shkëndija	Tetovo
+North Macedonia	Makedonija Gjorče Petrov	Skopje
 North Macedonia	Shkëndija 77	Aračinovo
 North Macedonia	Tikveš	Kavadarci
 Northern Ireland	Ballymena United	Ballymena
@@ -2083,151 +2083,151 @@ Northern Ireland	Larne	Larne
 Northern Ireland	Limavady United	Limavady
 Northern Ireland	Linfield	Belfast
 Northern Ireland	Portadown	Portadown
-Norway	Aalesunds FK	Ålesund
-Norway	Bjarg IL	Bergen
-Norway	Brattvåg IL	Brattvåg
-Norway	Bryne FK	Bryne
-Norway	Egersunds IK Fotball	Egersund
-Norway	Eidsvold Turnforening	Eidsvoll
-Norway	FK Jerv	Grimstad
-Norway	FK Vidar	Stavanger
-Norway	Follo FK	Ski
-Norway	Hamarkameratene	Hamar
-Norway	Hønefoss BK	Hønefoss
-Norway	IK Junkeren	Bodø
-Norway	IK Start	Kristiansand
-Norway	IL Hødd	Ulsteinvik
-Norway	KFUM-Kameratene Oslo	Oslo
-Norway	Kjelsås IL	Oslo
+Norway	Aalesund	Ålesund
+Norway	Bjarg	Bergen
+Norway	Brattvåg	Brattvåg
+Norway	Bryne	Bryne
+Norway	Egersund	Egersund
+Norway	Eidsvold Turn	Eidsvoll
+Norway	Jerv	Grimstad
+Norway	Vidar	Stavanger
+Norway	Follo	Ski
+Norway	HamKam	Hamar
+Norway	Hønefoss	Hønefoss
+Norway	Junkeren	Bodø
+Norway	Start	Kristiansand
+Norway	Hødd	Ulsteinvik
+Norway	KFUM Oslo	Oslo
+Norway	Kjelsås	Oslo
 Norway	Kongsvinger	Kongsvinger
-Norway	Kvik Halden FK	Halden
-Norway	Lyn 1896 FK	Oslo
-Norway	Lørenskog IF	Lørenskog
-Norway	Molde FK	Molde
-Norway	Moss FK	Moss
-Norway	Odds BK	Skien
-Norway	Pors Fotball	Porsgrunn
-Norway	Raufoss Fotball	Raufoss
-Norway	Rosenborg BK	Trondheim
-Norway	SK Brann	Bergen
-Norway	SK Trygg/Lade	Trondheim
-Norway	SK Træff	Molde
-Norway	Sandefjord Fotball	Sandefjord
+Norway	Kvik Halden	Halden
+Norway	Lyn	Oslo
+Norway	Lørenskog	Lørenskog
+Norway	Molde	Molde
+Norway	Moss	Moss
+Norway	Odd	Skien
+Norway	Pors	Porsgrunn
+Norway	Raufoss	Raufoss
+Norway	Rosenborg	Trondheim
+Norway	Brann	Bergen
+Norway	Trygg/Lade	Trondheim
+Norway	Træff	Molde
+Norway	Sandefjord	Sandefjord
 Norway	Sandnes Ulf	Sandnes
-Norway	Sandviken IL	Bergen
-Norway	Sarpsborg 08 FF	Sarpsborg
-Norway	Skeid Fotball	Oslo
-Norway	Stabæk Fotball	Bærum
-Norway	Strømmen IF	Strømmen
-Norway	Strømsgodset Toppfotball	Drammen
-Norway	Ullensaker/Kisa IL	Jessheim
-Norway	Viking FK	Stavanger
-Norway	Vålerenga Fotball	Oslo
-Oman	Al-Khabourah Sports Club	Al-Khaburah
-Oman	Al-Mussanah Club	Al-Musannah
-Oman	Al-Nahda Club Al-Buraimi	Al-Buraimi
-Oman	Al-Nasr	Salalah
-Oman	Al-Rustaq Sports Club	Rustaq
-Oman	Al-Seeb Club	Seeb
-Oman	Al-Shabab Club Barka	Barka
-Oman	Bahla Club	Bahla
+Norway	Sandviken	Bergen
+Norway	Sarpsborg 08	Sarpsborg
+Norway	Skeid	Oslo
+Norway	Stabæk	Bærum
+Norway	Strømmen	Strømmen
+Norway	Strømsgodset	Drammen
+Norway	Ull/Kisa	Jessheim
+Norway	Viking	Stavanger
+Norway	Vålerenga	Oslo
+Oman	Al-Khabourah	Al-Khaburah
+Oman	Al-Mussanah	Al-Musannah
+Oman	Al-Nahda	Al-Buraimi
+Oman	Al-Nasr Salalah	Salalah
+Oman	Al-Rustaq	Rustaq
+Oman	Al-Seeb	Seeb
+Oman	Al-Shabab Barka	Barka
+Oman	Bahla	Bahla
 Oman	Dhofar	Salalah
-Oman	Fanja SC	Fanja
-Oman	Ibri Club	Ibri
+Oman	Fanja	Fanja
+Oman	Ibri	Ibri
 Oman	Oman Club	Muscat
-Oman	Saham Club	Saham
-Oman	Samail Sports Club	Samail
-Oman	Sohar Sports Club	Sohar
-Oman	Sur Sports Club	Sur
-Panama	ACS Deportiva Alianza FC	Panamá
+Oman	Saham	Saham
+Oman	Samail	Samail
+Oman	Sohar	Sohar
+Oman	Sur	Sur
+Panama	Alianza FC	Panamá
 Panama	CA Independiente	La Chorrera
-Panama	CD Plaza Amador	Panamá
-Panama	CD Árabe Unido	Colón
-Panama	Club Deportivo Universitario	Penonomé
-Panama	Herrera Fútbol Club	Chitré
+Panama	Plaza Amador	Panamá
+Panama	Árabe Unido	Colón
+Panama	CD Universitario	Penonomé
+Panama	Herrera FC	Chitré
 Panama	San Francisco FC	La Chorrera
 Panama	Sporting San Miguelito	San Miguelito
 Panama	Tauro FC	Panamá
 Panama	UMECIT FC	Atalaya
-Panama	Union Cocle Futbol Club	Penonomé
+Panama	Unión Coclé	Penonomé
 Panama	Veraguas United	Atalaya
-Paraguay	12 de Octubre FC	Itauguá
+Paraguay	12 de Octubre	Itauguá
 Paraguay	24 de Setiembre	Areguá
 Paraguay	3 de Febrero RB	Asunción
-Paraguay	Club 12 de Junio	Villa Hayes
-Paraguay	Club 12 de Octubre de Santo Domingo	Asunción
-Paraguay	Club 1° de Marzo	Fernando de la Mora
-Paraguay	Club 29 de Setiembre de Barrio Molino - Luque	Luque
-Paraguay	Club 3 de Noviembre	Asunción
-Paraguay	Club Atlético Colegiales	Lambaré
-Paraguay	Club Atlético Tembetary	Villa Elisa
-Paraguay	Club Benjamín Aceval	Villa Hayes
-Paraguay	Club Cerro Porteño	Asunción
-Paraguay	Club Deportivo Capiatá	Capiatá
-Paraguay	Club Deportivo Recoleta	Asunción
-Paraguay	Club Deportivo Santaní	San Estanislao
-Paraguay	Club Fernando de la Mora	Asunción
-Paraguay	Club Fulgencio Yegros	Ñemby
-Paraguay	Club General Caballero de Juan León Mallorquín	Juan León Mallorquín
-Paraguay	Club General Díaz	Luque
-Paraguay	Club Guaraní	Asunción
-Paraguay	Club Guaraní de Fram	Fram
-Paraguay	Club Libertad	Asunción
-Paraguay	Club Nacional	Asunción
-Paraguay	Club Olimpia	Asunción
-Paraguay	Club Olimpia de Itá	Itá
-Paraguay	Club Presidente Hayes	Asunción
-Paraguay	Club River Plate	Asunción
-Paraguay	Club Rubio Ñu	Asunción
-Paraguay	Club Silvio Pettirossi (Asunción)	Asunción
-Paraguay	Club Sol de América	Villa Elisa
-Paraguay	Club Sport Colombia	Fernando de la Mora
-Paraguay	Club Sportivo 2 de Mayo (PJC)	Pedro Juan Caballero
-Paraguay	Club Sportivo Ameliano	Villeta
-Paraguay	Club Sportivo Carapeguá	Carapeguá
-Paraguay	Club Sportivo Iteño	Itá
-Paraguay	Club Sportivo Limpeño	Limpio
-Paraguay	Club Sportivo Luqueño	Luque
-Paraguay	Club Sportivo San Lorenzo	San Lorenzo
-Paraguay	Club Sportivo Trinidense	Asunción
-Paraguay	Cristóbal Colón FBC de J. A. Saldívar	Julián Augusto Saldívar
-Paraguay	Encarnación Fútbol Club	Encarnación
-Paraguay	Guaireña Fútbol Club	Villarrica
+Paraguay	12 de Junio	Villa Hayes
+Paraguay	12 de Octubre de Santo Domingo	Asunción
+Paraguay	1° de Marzo	Fernando de la Mora
+Paraguay	29 de Setiembre	Luque
+Paraguay	3 de Noviembre	Asunción
+Paraguay	Colegiales Lambaré	Lambaré
+Paraguay	Tembetary	Villa Elisa
+Paraguay	Benjamín Aceval	Villa Hayes
+Paraguay	Cerro Porteño	Asunción
+Paraguay	Deportivo Capiatá	Capiatá
+Paraguay	Recoleta	Asunción
+Paraguay	Deportivo Santaní	San Estanislao
+Paraguay	Fernando de la Mora	Asunción
+Paraguay	Fulgencio Yegros	Ñemby
+Paraguay	General Caballero JLM	Juan León Mallorquín
+Paraguay	General Díaz	Luque
+Paraguay	Guaraní	Asunción
+Paraguay	Guaraní de Fram	Fram
+Paraguay	Libertad	Asunción
+Paraguay	Nacional Asunción	Asunción
+Paraguay	Olimpia	Asunción
+Paraguay	Olimpia de Itá	Itá
+Paraguay	Presidente Hayes	Asunción
+Paraguay	River Plate Asunción	Asunción
+Paraguay	Rubio Ñu	Asunción
+Paraguay	Silvio Pettirossi	Asunción
+Paraguay	Sol de América	Villa Elisa
+Paraguay	Sport Colombia	Fernando de la Mora
+Paraguay	2 de Mayo	Pedro Juan Caballero
+Paraguay	Sportivo Ameliano	Villeta
+Paraguay	Sportivo Carapeguá	Carapeguá
+Paraguay	Sportivo Iteño	Itá
+Paraguay	Sportivo Limpeño	Limpio
+Paraguay	Sportivo Luqueño	Luque
+Paraguay	Sportivo San Lorenzo	San Lorenzo
+Paraguay	Sportivo Trinidense	Asunción
+Paraguay	Cristóbal Colón JAS	Julián Augusto Saldívar
+Paraguay	Encarnación FC	Encarnación
+Paraguay	Guaireña	Villarrica
 Paraguay	Independiente FBC	Asunción
 Paraguay	Martín Ledesma	Capiatá
 Paraguay	Paraguarí Atlético Club	Paraguarí
-Paraguay	Pastoreo Fútbol Club	Juan Manuel Frutos
-Paraguay	Resistencia Sport Club	Asunción
-Paraguay	Tacuary FBC	Asunción
-Peru	AD Comerciantes	Iquitos
+Paraguay	Pastoreo	Juan Manuel Frutos
+Paraguay	Resistencia	Asunción
+Paraguay	Tacuary	Asunción
+Peru	Comerciantes FC	Iquitos
 Peru	ADT	Tarma
 Peru	Alianza Atlético	Sullana
 Peru	Alianza Universidad	Huánuco
-Peru	Asociación Deportiva Agropecuaria	Jaén
-Peru	Ayacucho Fútbol Club	Ayacucho
+Peru	ADA Jaén	Jaén
+Peru	Ayacucho FC	Ayacucho
 Peru	Binacional	Juliaca
 Peru	Cantolao	Lima
 Peru	Cienciano	Cusco
-Peru	Club Alianza Lima	Lima
-Peru	Club Atlético Grau	Piura
-Peru	Club Deportivo Garcilaso	Cusco
-Peru	Club Deportivo Moquegua	Moquegua
-Peru	Club Deportivo Santos FC	Nazca
-Peru	Club Sport Huancayo	Huancayo
-Peru	Comerciantes	Cutervo
-Peru	Cristal	Lima
-Peru	Cusco Fútbol Club S.A.	Cusco
+Peru	Alianza Lima	Lima
+Peru	Atlético Grau	Piura
+Peru	Deportivo Garcilaso	Cusco
+Peru	Deportivo Moquegua	Moquegua
+Peru	Santos FC	Nazca
+Peru	Sport Huancayo	Huancayo
+Peru	Comerciantes Unidos	Cutervo
+Peru	Sporting Cristal	Lima
+Peru	Cusco FC	Cusco
 Peru	César Vallejo	Trujillo
-Peru	EGB Tacna	Tacna
+Peru	Bentín Tacna Heroica	Tacna
 Peru	Estudiantil CNI	Iquitos
-Peru	Football Club Melgar	Arequipa
-Peru	Fútbol Club Cajamarca	Cajamarca
-Peru	Fútbol Club San Marcos	Huaraz
-Peru	Juan Pablo II	Chongoyape
-Peru	Llacuabamba	Huamachuco
+Peru	Melgar	Arequipa
+Peru	FC Cajamarca	Cajamarca
+Peru	FC San Marcos	Huaraz
+Peru	Juan Pablo II College	Chongoyape
+Peru	Deportivo Llacuabamba	Huamachuco
 Peru	Los Chankas	Andahuaylas
-Peru	Mannucci	Trujillo
-Peru	Pirata Fútbol Club	Chiclayo
+Peru	Carlos A. Mannucci	Trujillo
+Peru	Pirata FC	Chiclayo
 Peru	Sport Boys	Callao
 Peru	UTC	Cajamarca
 Peru	Universidad San Martín	Lima
@@ -2235,57 +2235,57 @@ Peru	Universitario	Lima
 Peru	Unión Comercio	Tarapoto
 Peru	Unión Minas	Cerro de Pasco
 Portugal	1º Dezembro	Sintra
-Portugal	AD Castro Daire	Castro Daire
-Portugal	AD Fazendense	Fazendas de Almeirim
-Portugal	AD Nogueirense	Oliveira do Hospital
-Portugal	AD Ovarense	Ovar
-Portugal	AD Ponte da Barca	Ponte da Barca
-Portugal	AD Sanjoanense	São João da Madeira
-Portugal	AVS Futebol SAD	Vila das Aves
-Portugal	Ac. Viseu	Viseu
+Portugal	Castro Daire	Castro Daire
+Portugal	Fazendense	Fazendas de Almeirim
+Portugal	Nogueirense	Oliveira do Hospital
+Portugal	Ovarense	Ovar
+Portugal	Ponte da Barca	Ponte da Barca
+Portugal	Sanjoanense	São João da Madeira
+Portugal	AVS	Vila das Aves
+Portugal	Académico de Viseu	Viseu
 Portugal	Académica	Coimbra
 Portugal	Alcochetense	Alcochete
-Portugal	Alverca SAD	Alverca do Ribatejo
-Portugal	Amarante Futebol Clube	Amarante
-Portugal	Anadia Futebol Clube	Anadia
-Portugal	Aparecida Futebol Clube	Lousada
-Portugal	Associação Naval 1893	Figueira da Foz
+Portugal	Alverca	Alverca do Ribatejo
+Portugal	Amarante	Amarante
+Portugal	Anadia	Anadia
+Portugal	Aparecida	Lousada
+Portugal	Naval	Figueira da Foz
 Portugal	Atlético CP	Lisboa
 Portugal	Belenenses	Lisboa
-Portugal	Benfica CB	Castelo Branco
-Portugal	Brito Sport Clube	Guimarães
-Portugal	CDC Montalegre	Montalegre
-Portugal	Caldas Sport Clube	Caldas da Rainha
-Portugal	Casa Pia Atlético Clube	Lisboa
+Portugal	Benfica e Castelo Branco	Castelo Branco
+Portugal	Brito	Guimarães
+Portugal	Montalegre	Montalegre
+Portugal	Caldas	Caldas da Rainha
+Portugal	Casa Pia	Lisboa
 Portugal	Celoricense	Celorico de Basto
 Portugal	Chaves	Chaves
 Portugal	Cinfães	Cinfães
-Portugal	Clube Oriental de Lisboa	Lisboa
-Portugal	Comércio Indústria	Setúbal
+Portugal	Oriental de Lisboa	Lisboa
+Portugal	Comércio e Indústria	Setúbal
 Portugal	Desportivo de Monção	Monção
-Portugal	Eléctrico Futebol Clube	Ponte de Sor
-Portugal	Estrela da Amadora SAD	Amadora
+Portugal	Eléctrico	Ponte de Sor
+Portugal	Estrela da Amadora	Amadora
 Portugal	Fafe	Fafe
 Portugal	Feirense	Santa Maria da Feira
 Portugal	Felgueiras	Felgueiras
-Portugal	Florgrade Football Club	Ovar
-Portugal	Futebol Clube Tirsense	Santo Tirso
-Portugal	Futebol Clube de Serpa	Serpa
-Portugal	GD Os Nazarenos	Nazaré
+Portugal	Florgrade	Ovar
+Portugal	Tirsense	Santo Tirso
+Portugal	Serpa	Serpa
+Portugal	Os Nazarenos	Nazaré
 Portugal	Gil Vicente	Barcelos
 Portugal	Gouveia	Gouveia
-Portugal	Grupo Desportivo Peniche	Peniche
-Portugal	Grupo Desportivo Resende	Resende
-Portugal	Imortal DC	Albufeira
+Portugal	Peniche	Peniche
+Portugal	Resende	Resende
+Portugal	Imortal	Albufeira
 Portugal	Juventude Lajense	Lajes
-Portugal	Juventude Sport Clube	Évora
+Portugal	Juventude de Évora	Évora
 Portugal	Leixões	Matosinhos
-Portugal	Leça Futebol Clube	Leça da Palmeira
+Portugal	Leça	Leça da Palmeira
 Portugal	Limianos	Ponte de Lima
 Portugal	Louletano	Loulé
-Portugal	Lusitano Ginásio Clube	Évora
+Portugal	Lusitano de Évora	Évora
 Portugal	Lusitânia Açores	Angra do Heroísmo
-Portugal	MRT	Funchal
+Portugal	Marítimo	Funchal
 Portugal	Machico	Machico
 Portugal	Mafra	Mafra
 Portugal	Malveira	Malveira
@@ -2293,142 +2293,142 @@ Portugal	Marco 09	Marco de Canaveses
 Portugal	Marialvas	Cantanhede
 Portugal	Marinhense	Marinha Grande
 Portugal	Moncarapachense	Moncarapacho
-Portugal	Moreirense Futebol Clube	Guimarães
-Portugal	Mortágua Futebol Clube	Mortágua
+Portugal	Moreirense	Guimarães
+Portugal	Mortágua	Mortágua
 Portugal	Nacional da Madeira	Funchal
 Portugal	Oliveira do Hospital	Oliveira do Hospital
 Portugal	Oliveirense	Oliveira de Azeméis
-Portugal	P. Ferreira	Paços de Ferreira
-Portugal	PTM	Portimão
+Portugal	Paços de Ferreira	Paços de Ferreira
+Portugal	Portimonense	Portimão
 Portugal	Paredes	Paredes
 Portugal	Penafiel	Penafiel
 Portugal	Portimonense Clube	Portimão
 Portugal	Real SC	Queluz
 Portugal	Ribeira Brava	Ribeira Brava
-Portugal	Rio Ave Futebol Clube	Vila do Conde
-Portugal	S. João Ver	Santa Maria da Feira
-Portugal	SC Maria da Fonte	Póvoa de Lanhoso
-Portugal	SC Mineiro Aljustrelense	Aljustrel
+Portugal	Rio Ave	Vila do Conde
+Portugal	São João de Ver	Santa Maria da Feira
+Portugal	Maria da Fonte	Póvoa de Lanhoso
+Portugal	Mineiro Aljustrelense	Aljustrel
 Portugal	Salgueiros	Porto
 Portugal	Samora Correia	Samora Correia
 Portugal	Santa Clara	Ponta Delgada
-Portugal	Sertanense FC	Sertã
-Portugal	Sport Clube Beira-Mar	Aveiro
-Portugal	Sport Clube Vianense	Viana do Castelo
-Portugal	Sport Clube Vila Real	Vila Real
-Portugal	Sport Clube de Mirandela	Mirandela
-Portugal	Sport União Sintrense	Sintra
+Portugal	Sertanense	Sertã
+Portugal	Beira-Mar	Aveiro
+Portugal	Vianense	Viana do Castelo
+Portugal	Vila Real	Vila Real
+Portugal	Mirandela	Mirandela
+Portugal	Sintrense	Sintra
 Portugal	Sporting CP	Lisboa
-Portugal	Sporting Clube Farense	Faro
-Portugal	Sporting Clube de Braga	Braga
+Portugal	Farense	Faro
+Portugal	SC Braga	Braga
 Portugal	São Martinho	São Martinho do Campo
-Portugal	TND	Tondela
+Portugal	Tondela	Tondela
 Portugal	Torreense	Torres Vedras
 Portugal	Trofense	Trofa
-Portugal	UD Sousense	Gondomar
+Portugal	Sousense	Gondomar
 Portugal	União Lamas	Santa Maria de Lamas
 Portugal	União da Serra	Santa Catarina da Serra
-Portugal	Varzim Sport Clube	Póvoa de Varzim
-Portugal	Vasco Gama Vidigueira	Vidigueira
+Portugal	Varzim	Póvoa de Varzim
+Portugal	Vasco da Gama Vidigueira	Vidigueira
 Portugal	Vila Meã	Vila Meã
 Portugal	Vilaverdense	Vila Verde
-Portugal	Vit. Sernache	Cernache do Bonjardim
-Portugal	Vitória FC	Setúbal
-Portugal	Vitória Sport Clube	Guimarães
-Qatar	Al-Ahli Sports Club	Doha
-Qatar	Al-Arabi Sports Club	Doha
-Qatar	Al-Bidda Sports Club	Doha
-Qatar	Al-Duhail Sports Club	Doha
-Qatar	Al-Gharafa Sports Club	Doha
+Portugal	Vitória de Sernache	Cernache do Bonjardim
+Portugal	Vitória de Setúbal	Setúbal
+Portugal	Vitória de Guimarães	Guimarães
+Qatar	Al-Ahli Doha	Doha
+Qatar	Al-Arabi	Doha
+Qatar	Al-Bidda	Doha
+Qatar	Al-Duhail	Doha
+Qatar	Al-Gharafa	Doha
 Qatar	Al-Kharaitiyat	Al Kharaitiyat
-Qatar	Al-Khor Sports Club	Al Khor
-Qatar	Al-Markhiya Sports Club	Doha
-Qatar	Al-Mesaimeer Sports Club	Al Rayyan
+Qatar	Al-Khor	Al Khor
+Qatar	Al-Markhiya	Doha
+Qatar	Al-Mesaimeer	Al Rayyan
 Qatar	Al-Rayyan NextGen	Al Rayyan
-Qatar	Al-Rayyan Sports Club	Al Rayyan
-Qatar	Al-Sadd Sports Club	Doha
-Qatar	Al-Sailiya Sports Club	Doha
-Qatar	Al-Shahaniya Sports Club	Al-Shahaniya
-Qatar	Al-Shamal Sports Club	Madinat ash Shamal
-Qatar	Al-Waab Sports Club	Doha
-Qatar	Al-Wakrah Sport Club	Al Wakrah
-Qatar	Lusail Sport Club	Lusail
-Qatar	Muaither Sports Club	Muaither
-Qatar	Qatar Sports Club	Doha
-Qatar	Umm Salal Sport Club	Umm Salal
+Qatar	Al-Rayyan	Al Rayyan
+Qatar	Al-Sadd	Doha
+Qatar	Al-Sailiya	Doha
+Qatar	Al-Shahaniya	Al-Shahaniya
+Qatar	Al-Shamal	Madinat ash Shamal
+Qatar	Al-Waab	Doha
+Qatar	Al-Wakrah	Al Wakrah
+Qatar	Lusail	Lusail
+Qatar	Muaither	Muaither
+Qatar	Qatar SC	Doha
+Qatar	Umm Salal	Umm Salal
 Republic of Ireland	Athlone Town	Athlone
-Republic of Ireland	Bohemian F.C.	Dublin
-Republic of Ireland	Bray Wanderers FC	Bray
+Republic of Ireland	Bohemians	Dublin
+Republic of Ireland	Bray Wanderers	Bray
 Republic of Ireland	Cobh Ramblers	Cobh
 Republic of Ireland	Cork City	Cork
 Republic of Ireland	Derry City	Derry
 Republic of Ireland	Drogheda United	Drogheda
-Republic of Ireland	Dundalk F.C.	Dundalk
+Republic of Ireland	Dundalk	Dundalk
 Republic of Ireland	Finn Harps	Ballybofey
 Republic of Ireland	Galway United	Galway
-Republic of Ireland	Kerry F.C.	Tralee
+Republic of Ireland	Kerry FC	Tralee
 Republic of Ireland	Longford Town	Longford
 Republic of Ireland	Shamrock Rovers	Dublin
-Republic of Ireland	Shelbourne F.C.	Dublin
+Republic of Ireland	Shelbourne	Dublin
 Republic of Ireland	Sligo Rovers	Sligo
-Republic of Ireland	St. Patrick's Athletic	Dublin
+Republic of Ireland	St Patrick's Athletic	Dublin
 Republic of Ireland	Treaty United	Limerick
-Republic of Ireland	U.C.D.	Dublin
-Republic of Ireland	Waterford F.C.	Waterford
-Republic of Ireland	Wexford F.C.	Crossabeg
-Romania	ACS Academica Balş	Balș
-Romania	ACS CIL Blaj	Blaj
-Romania	ACS KSE Târgu Secuiesc	Târgu Secuiesc
-Romania	ACS Petrolul 52	Ploiești
-Romania	ACS Sticla Arieşul Turda	Turda
-Romania	ACS USV Iaşi	Iași
-Romania	ACS Unirea Bascov	Bascov
-Romania	ACS Viitorul Dăeşti	Dăești
+Republic of Ireland	UCD	Dublin
+Republic of Ireland	Waterford	Waterford
+Republic of Ireland	Wexford	Crossabeg
+Romania	Academica Balş	Balș
+Romania	CIL Blaj	Blaj
+Romania	KSE Târgu Secuiesc	Târgu Secuiesc
+Romania	Petrolul Ploiești	Ploiești
+Romania	Sticla Arieşul Turda	Turda
+Romania	USV Iaşi	Iași
+Romania	Unirea Bascov	Bascov
+Romania	Viitorul Dăeşti	Dăești
 Romania	ACS Ştiinţa Politehnica Timişoara II	Timișoara
-Romania	ACSM Ceahlăul	Piatra Neamț
-Romania	ACSM Reşiţa	Reșița
-Romania	AFC ASA Tg-Mureş	Târgu Mureș
-Romania	AFC Hermannstadt	Sibiu
-Romania	AFC Metalul Buzău	Buzău
-Romania	AS FC Agricola Borcea	Borcea
-Romania	AS FC Păuşeşti Otăsău	Păușești-Otăsău
-Romania	CS Aerostar	Bacău
-Romania	CS Bradul Putna	Putna
+Romania	Ceahlăul Piatra Neamț	Piatra Neamț
+Romania	CSM Reşiţa	Reșița
+Romania	ASA Târgu Mureş	Târgu Mureș
+Romania	Hermannstadt	Sibiu
+Romania	Metalul Buzău	Buzău
+Romania	Agricola Borcea	Borcea
+Romania	FC Păuşeşti Otăsău	Păușești-Otăsău
+Romania	Aerostar Bacău	Bacău
+Romania	Bradul Putna	Putna
 Romania	CS Dinamo Bucureşti	București
-Romania	CS Lotus Băile Felix	Băile Felix
-Romania	CS Timişul Şag	Șag
-Romania	CS Victoria Traian	Traian
-Romania	CS Ştiinţa Miroslava	Miroslava
+Romania	Lotus Băile Felix	Băile Felix
+Romania	Timişul Şag	Șag
+Romania	Victoria Traian	Traian
+Romania	Ştiinţa Miroslava	Miroslava
 Romania	CSC Dumbrăviţa	Dumbrăvița
 Romania	CSC Ghiroda	Ghiroda
 Romania	CSL Nanov	Nanov
-Romania	CSM Bucovina Rădăuţi	Rădăuți
-Romania	CSM Flacăra Moreni	Moreni
-Romania	CSM Jiul Petroşani	Petroșani
+Romania	Bucovina Rădăuţi	Rădăuți
+Romania	Flacăra Moreni	Moreni
+Romania	Jiul Petroşani	Petroșani
 Romania	CSM Paşcani	Pașcani
-Romania	CSM Unirea Alba Iulia	Alba Iulia
-Romania	CSO Teleajenul	Vălenii de Munte
-Romania	Campionii FC Argeş	Pitești
+Romania	Unirea Alba Iulia	Alba Iulia
+Romania	Teleajenul Vălenii de Munte	Vălenii de Munte
+Romania	FC Argeş	Pitești
 Romania	Dacia Unirea Brăila	Brăila
-Romania	Dinamo 1948 SA	București
-Romania	FC CFR 1907 Cluj	Cluj-Napoca
-Romania	FC Metaloglobus	București
+Romania	Dinamo București	București
+Romania	CFR Cluj	Cluj-Napoca
+Romania	Metaloglobus București	București
 Romania	FK Csikszereda	Miercurea Ciuc
-Romania	Fotbal Club FCSB	București
-Romania	Fotbal Club Rapid	București
-Romania	Gilortul Tg. Cărbuneşti	Târgu Cărbunești
+Romania	FCSB	București
+Romania	Rapid București	București
+Romania	Gilortul Târgu Cărbuneşti	Târgu Cărbunești
 Romania	Gura Humorului	Gura Humorului
 Romania	Hidro Mecanica Şugag	Șugag
 Romania	Progresul Spartac	București
 Romania	Recolta Gheorghe Doja	Gheorghe Doja
-Romania	SCM Dunărea 2020 Giurgiu	Giurgiu
+Romania	Dunărea Giurgiu	Giurgiu
 Romania	Sepsi OSK	Sfântu Gheorghe
 Russia	Chayka-M Peschanokopskoye	Peschanokopskoye
 Russia	Chernomorets Novorossiysk	Novorossiysk
-Russia	Dinamo Bryansk	Bryansk
-Russia	Dinamo Kirov	Kirov
-Russia	Dinamo Stavropol	Stavropol
-Russia	Energia Luki	Velikiye Luki
+Russia	Dynamo Bryansk	Bryansk
+Russia	Dynamo Kirov	Kirov
+Russia	Dynamo Stavropol	Stavropol
+Russia	Energiya Velikiye Luki	Velikiye Luki
 Russia	FC Astrakhan	Astrakhan
 Russia	FC Kolomna	Kolomna
 Russia	FC Krasnodar	Krasnodar
@@ -2440,16 +2440,16 @@ Russia	KamAZ Naberezhnye Chelny	Naberezhnye Chelny
 Russia	Kuban Holding	Pavlovskaya
 Russia	Leningradets	Roshchino
 Russia	Lokomotiv Moscow	Moscow
-Russia	Pari Nizhniy Novgorod	Nizhny Novgorod
+Russia	Pari Nizhny Novgorod	Nizhny Novgorod
 Russia	Rodina Moscow	Moscow
 Russia	Rubin Yalta	Yalta
 Russia	Salyut Belgorod	Belgorod
 Russia	Sibir Novosibirsk	Novosibirsk
 Russia	Spartak Kostroma	Kostroma
 Russia	Strogino Moscow	Moscow
-Russia	Uralets-TS Nizhniy Tagil	Nizhny Tagil
+Russia	Uralets-TS Nizhny Tagil	Nizhny Tagil
 Russia	Volgar Astrakhan	Astrakhan
-Russia	Volna NN	Zavolzhye
+Russia	Volna Nizhny Novgorod	Zavolzhye
 Russia	Zarya Lugansk	Luhansk
 Russia	Znamya Truda	Orekhovo-Zuyevo
 Rwanda	APR FC	Kigali
@@ -2466,7 +2466,7 @@ Rwanda	Marine FC	Gisenyi
 Rwanda	Mukura Victory Sport	Butare
 Rwanda	Musanze FC	Ruhengeri
 Rwanda	Police FC (RWA)	Kigali
-Rwanda	Rayon Sports FC	Kigali
+Rwanda	Rayon Sports	Kigali
 Rwanda	Sunrise FC	Nyagatare
 San Marino	Cailungo	Cailungo
 San Marino	Cosmos	Serravalle
@@ -2484,41 +2484,41 @@ San Marino	San Marino Academy	San Marino
 San Marino	Tre Fiori	Fiorentino
 San Marino	Tre Penne	San Marino
 San Marino	Virtus Acquaviva	Acquaviva
-Saudi Arabia	Abha Club	Abha
+Saudi Arabia	Abha	Abha
 Saudi Arabia	Al-Ahli	Jeddah
-Saudi Arabia	Al-Anwar Club	Hotat Bani Tamim
-Saudi Arabia	Al-Bukiryah FC	Al-Bukiryah
-Saudi Arabia	Al-Ettifaq Club	Dammam
-Saudi Arabia	Al-Faisaly KSA FC	Harmah
-Saudi Arabia	Al-Fateh Sports Club	Al-Mubarraz
-Saudi Arabia	Al-Fayha Club	Majmaah
-Saudi Arabia	Al-Hazem Saudi Club	Ar Rass
+Saudi Arabia	Al-Anwar	Hotat Bani Tamim
+Saudi Arabia	Al-Bukiryah	Al-Bukiryah
+Saudi Arabia	Al-Ettifaq	Dammam
+Saudi Arabia	Al-Faisaly Harmah	Harmah
+Saudi Arabia	Al-Fateh	Al-Mubarraz
+Saudi Arabia	Al-Fayha	Majmaah
+Saudi Arabia	Al-Hazem	Ar Rass
 Saudi Arabia	Al-Hilal	Riyadh
-Saudi Arabia	Al-Ittihad Club	Jeddah
-Saudi Arabia	Al-Jabalain Club	Hail
-Saudi Arabia	Al-Jandal Sport Club	Dumat al-Jandal
-Saudi Arabia	Al-Jeel Club Al-Hasa	Hofuf
-Saudi Arabia	Al-Khaleej FC	Saihat
-Saudi Arabia	Al-Kholood Club	Ar Rass
-Saudi Arabia	Al-Najmah Saudi Club	Unaizah
-Saudi Arabia	Al-Nassr Football Club	Riyadh
-Saudi Arabia	Al-Okhdood Club	Najran
-Saudi Arabia	Al-Orobah FC	Sakakah
-Saudi Arabia	Al-Qadsiah Football Club	Khobar
+Saudi Arabia	Al-Ittihad	Jeddah
+Saudi Arabia	Al-Jabalain	Hail
+Saudi Arabia	Al-Jandal	Dumat al-Jandal
+Saudi Arabia	Al-Jeel	Hofuf
+Saudi Arabia	Al-Khaleej	Saihat
+Saudi Arabia	Al-Kholood	Ar Rass
+Saudi Arabia	Al-Najmah	Unaizah
+Saudi Arabia	Al-Nassr	Riyadh
+Saudi Arabia	Al-Okhdood	Najran
+Saudi Arabia	Al-Orobah	Sakakah
+Saudi Arabia	Al-Qadsiah	Khobar
 Saudi Arabia	Al-Raed	Buraidah
-Saudi Arabia	Al-Riyadh Saudi Club	Riyadh
-Saudi Arabia	Al-Saqer Football Club	Buraidah
-Saudi Arabia	Al-Shabab Football Club	Riyadh
-Saudi Arabia	Al-Taawoun Football Club	Buraidah
-Saudi Arabia	Al-Tai Football Club	Hail
-Saudi Arabia	Al-Ula Football Club	Al-Ula
-Saudi Arabia	Al-Wehda Football Club	Mecca
-Saudi Arabia	Al-Zulfi FC	Al-Zulfi
-Saudi Arabia	Damac Club	Khamis Mushait
-Saudi Arabia	Diriyah Sport Club	Diriyah
-Saudi Arabia	Hajer Football Club	Hofuf
-Saudi Arabia	Jeddah Club	Jeddah
-Saudi Arabia	Neom Sports Club	Tabuk
+Saudi Arabia	Al-Riyadh	Riyadh
+Saudi Arabia	Al-Saqer	Buraidah
+Saudi Arabia	Al-Shabab	Riyadh
+Saudi Arabia	Al-Taawoun	Buraidah
+Saudi Arabia	Al-Tai	Hail
+Saudi Arabia	Al-Ula	Al-Ula
+Saudi Arabia	Al-Wehda	Mecca
+Saudi Arabia	Al-Zulfi	Al-Zulfi
+Saudi Arabia	Damac	Khamis Mushait
+Saudi Arabia	Diriyah	Diriyah
+Saudi Arabia	Hajer	Hofuf
+Saudi Arabia	Jeddah	Jeddah
+Saudi Arabia	Neom	Tabuk
 Scotland	Aberdeen	Aberdeen
 Scotland	Airdrieonians	Airdrie
 Scotland	Alloa Athletic	Alloa
@@ -2534,7 +2534,7 @@ Scotland	East Kilbride	East Kilbride
 Scotland	Falkirk	Falkirk
 Scotland	Greenock Morton	Greenock
 Scotland	Hamilton Academical	Hamilton
-Scotland	Heart Of Midlothian	Edinburgh
+Scotland	Heart of Midlothian	Edinburgh
 Scotland	Hibernian	Edinburgh
 Scotland	Inverness CT	Inverness
 Scotland	Kilmarnock	Kilmarnock
@@ -2543,7 +2543,7 @@ Scotland	Montrose	Montrose
 Scotland	Motherwell	Motherwell
 Scotland	Partick Thistle	Glasgow
 Scotland	Peterhead	Peterhead
-Scotland	Queen Of The South	Dumfries
+Scotland	Queen of the South	Dumfries
 Scotland	Queen's Park	Glasgow
 Scotland	Raith Rovers	Kirkcaldy
 Scotland	Rangers	Glasgow
@@ -2558,47 +2558,47 @@ Senegal	ASC HLM	Dakar
 Senegal	ASC Jaraaf	Dakar
 Senegal	ASCE Linguère	Saint-Louis
 Senegal	Casa Sports	Ziguinchor
-Senegal	Diambars Football Club	Saly
+Senegal	Diambars	Saly
 Senegal	Essamaye FC	Ziguinchor
-Senegal	Guédiawaye Football Club	Guédiawaye
+Senegal	Guédiawaye FC	Guédiawaye
 Senegal	Génération Foot	Dakar
 Senegal	Stade de Mbour	Mbour
-Senegal	Teungueth Football Club	Rufisque
-Senegal	Union Sportive Goréenne	Dakar
-Senegal	Union Sportive de Ouakam	Dakar
-Senegal	Wally Daan de Thiès	Thiès
-Serbia	FK Bor 1919	Bor
-Serbia	FK IMT Novi Beograd	Belgrade
-Serbia	FK Javor Matis Ivanjica	Ivanjica
-Serbia	FK Jedinstvo Ub	Ub
-Serbia	FK Mačva Šabac	Šabac
-Serbia	FK Mladost Lučani	Lučani
-Serbia	FK Naftagas Elemir	Elemir
-Serbia	FK Napredak Kruševac	Kruševac
-Serbia	FK Novi Pazar	Novi Pazar
-Serbia	FK Partizan Beograd	Belgrade
-Serbia	FK Proleter 023 Zrenjanin	Zrenjanin
-Serbia	FK Smederevo 1924	Smederevo
-Serbia	FK TSC Bačka Topola	Bačka Topola
-Serbia	FK Teleoptik Zemun	Belgrade
-Serbia	FK Vojvodina Novi Sad	Novi Sad
-Serbia	FK Zemun	Belgrade
-Serbia	FK Čukarički Beograd	Belgrade
-Serbia	FK Železničar Pančevo	Pančevo
-Serbia	GFK Dubočica Leskovac	Leskovac
+Senegal	Teungueth FC	Rufisque
+Senegal	US Gorée	Dakar
+Senegal	US Ouakam	Dakar
+Senegal	Wally Daan	Thiès
+Serbia	Bor 1919	Bor
+Serbia	IMT	Belgrade
+Serbia	Javor Ivanjica	Ivanjica
+Serbia	Jedinstvo Ub	Ub
+Serbia	Mačva	Šabac
+Serbia	Mladost Lučani	Lučani
+Serbia	Naftagas	Elemir
+Serbia	Napredak	Kruševac
+Serbia	Novi Pazar	Novi Pazar
+Serbia	Partizan	Belgrade
+Serbia	Proleter Zrenjanin	Zrenjanin
+Serbia	Smederevo 1924	Smederevo
+Serbia	TSC	Bačka Topola
+Serbia	Teleoptik	Belgrade
+Serbia	Vojvodina	Novi Sad
+Serbia	Zemun	Belgrade
+Serbia	Čukarički	Belgrade
+Serbia	Železničar Pančevo	Pančevo
+Serbia	Dubočica	Leskovac
 Serbia	Metalac	Gornji Milanovac
 Serbia	OFK Beograd	Belgrade
 Serbia	OFK Vršac	Vršac
-Serbia	RFK Grafičar Beograd	Belgrade
+Serbia	Grafičar	Belgrade
 Serbia	Radnički 1923	Kragujevac
-Serbia	Spartak	Subotica
-Singapore	Albirex Niigata (Singapore) FC	Singapore
-Singapore	Balestier Khalsa FC	Singapore
-Singapore	Geylang International FC	Singapore
-Singapore	Hougang United FC	Singapore
-Singapore	Lion City Sailors FC	Singapore
-Singapore	Tampines Rovers FC	Singapore
-Singapore	Tanjong Pagar United FC	Singapore
+Serbia	Spartak Subotica	Subotica
+Singapore	Albirex Niigata (S)	Singapore
+Singapore	Balestier Khalsa	Singapore
+Singapore	Geylang International	Singapore
+Singapore	Hougang United	Singapore
+Singapore	Lion City Sailors	Singapore
+Singapore	Tampines Rovers	Singapore
+Singapore	Tanjong Pagar United	Singapore
 Singapore	Young Lions	Singapore
 Somalia	Dekedaha	Mogadishu
 Somalia	Elman SC	Mogadishu
@@ -2611,154 +2611,154 @@ Somalia	Jeenyo United	Mogadishu
 Somalia	KIGS SC	Mogadishu
 Somalia	Mogadishu City Club	Mogadishu
 Somalia	Raadsan SC	Mogadishu
-South Africa	AmaZulu Football Club	Durban
-South Africa	Baroka Football Club	Ga-Mphahlele
+South Africa	AmaZulu	Durban
+South Africa	Baroka	Ga-Mphahlele
 South Africa	Black Leopards	Thohoyandou
 South Africa	Cape Town City	Cape Town
 South Africa	Casric Stars	KwaMhlanga
-South Africa	Chippa Utd	East London
+South Africa	Chippa United	East London
 South Africa	Durban City	Durban
 South Africa	Golden Arrows	Durban
 South Africa	Gomora United	Alexandra
 South Africa	Hope FC	Belhar
-South Africa	Hungry Lions FC	Postmasburg
+South Africa	Hungry Lions	Postmasburg
 South Africa	Kaizer Chiefs	Johannesburg
-South Africa	Kruger Utd	Bushbuckridge
+South Africa	Kruger United	Bushbuckridge
 South Africa	Lerumo Lions	Bethanie
-South Africa	Magesi Football Club	Seshego
+South Africa	Magesi	Seshego
 South Africa	Midlands Wanderers	Pietermaritzburg
-South Africa	Milford Football Club	Richards Bay
+South Africa	Milford	Richards Bay
 South Africa	Orbit College	Rustenburg
 South Africa	Orlando Pirates	Johannesburg
 South Africa	Polokwane City	Polokwane
 South Africa	Richards Bay	Richards Bay
-South Africa	Sekhukhune Utd	Polokwane
-South Africa	Siwelele Football Club	Bloemfontein
+South Africa	Sekhukhune United	Polokwane
+South Africa	Siwelele	Bloemfontein
 South Africa	Stellenbosch FC	Stellenbosch
-South Africa	Sundowns	Pretoria
-South Africa	TS Galaxy Football Club	Mbombela
-South Africa	The Bees Football Club	Nkomati
+South Africa	Mamelodi Sundowns	Pretoria
+South Africa	TS Galaxy	Mbombela
+South Africa	The Bees	Nkomati
 South Africa	University of Pretoria	Pretoria
 South Africa	Upington City	Upington
-South Africa	Venda Football Club	Thohoyandou
-Spain	A. Baleares	Palma
+South Africa	Venda	Thohoyandou
+Spain	Atlético Baleares	Palma
 Spain	Alavés	Vitoria-Gasteiz
 Spain	Alcoyano	Alcoy
 Spain	Almería	Almería
 Spain	Arnedo	Arnedo
-Spain	Arosa S.C.	Vilagarcía de Arousa
-Spain	At. Tordesillas	Tordesillas
+Spain	Arosa	Vilagarcía de Arousa
+Spain	Atlético Tordesillas	Tordesillas
 Spain	Atlético Antoniano	Lebrija
 Spain	Badajoz	Badajoz
 Spain	Barcelona	Barcelona
-Spain	Bergantiños C.F.	Carballo
+Spain	Bergantiños	Carballo
 Spain	Betis Deportivo	Sevilla
-Spain	C. Leonesa	León
-Spain	C.D. At. Paso	El Paso
-Spain	C.D. Extremadura 1924	Almendralejo
-Spain	C.D. Minera	Llano del Beal
+Spain	Cultural Leonesa	León
+Spain	Atlético Paso	El Paso
+Spain	Extremadura	Almendralejo
+Spain	Minera	Llano del Beal
 Spain	C.D. Promesas E.D.F.	Logroño
-Spain	C.D. Unión Malacitano	Málaga
-Spain	C.E. Europa	Barcelona
-Spain	C.F. Calamocha	Calamocha
-Spain	C.F. Intercity	Alicante
+Spain	Unión Malacitano	Málaga
+Spain	CE Europa	Barcelona
+Spain	Calamocha	Calamocha
+Spain	Intercity	Alicante
 Spain	Cacereño	Cáceres
 Spain	Celta Fortuna	Vigo
-Spain	Club Atlético Central (Sev)	Sevilla
+Spain	Atlético Central	Sevilla
 Spain	Conquense	Cuenca
 Spain	Coruxo	Vigo
-Spain	Coruña	A Coruña
+Spain	Deportivo	A Coruña
 Spain	Córdoba	Córdoba
 Spain	Don Benito	Don Benito
 Spain	Ebro	Zaragoza
 Spain	Eibar	Eibar
 Spain	Eldense	Elda
 Spain	Espanyol	Cornellà de Llobregat
-Spain	F.C. Andorra	Encamp
+Spain	FC Andorra	Encamp
 Spain	Ferrol	Ferrol
-Spain	G. Segoviana	Segovia
+Spain	Gimnástica Segoviana	Segovia
 Spain	La Nucía	La Nucía
 Spain	Levante	Valencia
-Spain	Logroñés	Logroño
-Spain	Lorca D.	Lorca
+Spain	UD Logroñés	Logroño
+Spain	Lorca Deportiva	Lorca
 Spain	Lugo	Lugo
 Spain	Mirandés	Miranda de Ebro
-Spain	Numantia	Soria
+Spain	Numancia	Soria
 Spain	Náxara	Nájera
 Spain	Poblense	Sa Pobla
-Spain	Puente Genil F.C.	Puente Genil
+Spain	Puente Genil	Puente Genil
 Spain	Rayo Cantabria	Santander
-Spain	Real Hispalis	Sevilla
-Spain	Real San Sebastián	San Sebastián
-Spain	Real Ávila C.F.	Ávila
-Spain	S. Gijón	Gijón
-Spain	S.D. Logroñés	Logroño
+Spain	Real Betis	Sevilla
+Spain	Real Sociedad	San Sebastián
+Spain	Real Ávila	Ávila
+Spain	Sporting Gijón	Gijón
+Spain	SD Logroñés	Logroño
 Spain	Sanluqueño	Sanlúcar de Barrameda
 Spain	Sanse	San Sebastián de los Reyes
-Spain	Sta. Eulalia	Santa Eulària des Riu
+Spain	Peña Deportiva	Santa Eulària des Riu
 Spain	Talavera de la Reina	Talavera de la Reina
 Spain	Tamaraceite	Las Palmas de Gran Canaria
 Spain	Torremolinos	Torremolinos
 Spain	Tudelano	Tudela
-Spain	U.D. Castellonense	Villanueva de Castellón
-Spain	U.D. Llanera	Llanera
-Spain	U.E. Sant Andreu	Barcelona
+Spain	Castellonense	Villanueva de Castellón
+Spain	Llanera	Llanera
+Spain	Sant Andreu	Barcelona
 Spain	Unionistas	Salamanca
-Spain	Vallecano	Madrid
-Spain	Vigo	Vigo
+Spain	Rayo Vallecano	Madrid
+Spain	Celta	Vigo
 Spain	Xerez	Jerez de la Frontera
 Spain	Yeclano	Yecla
 Spain	Zamora	Zamora
 Sweden	AFC Malmö	Malmö
 Sweden	AIK	Solna
-Sweden	Assyriska FF	Södertälje
+Sweden	Assyriska	Södertälje
 Sweden	Athletic FC Eskilstuna	Eskilstuna
-Sweden	BK Häcken	Göteborg
+Sweden	Häcken	Göteborg
 Sweden	BK Olympic	Malmö
-Sweden	Degerfors IF	Degerfors
-Sweden	Djurgårdens IF	Stockholm
-Sweden	Enköpings SK FK	Enköping
+Sweden	Degerfors	Degerfors
+Sweden	Djurgården	Stockholm
+Sweden	Enköpings SK	Enköping
 Sweden	Eskilsminne IF	Helsingborg
 Sweden	FC Arlanda	Märsta
 Sweden	FC Rosengård 1917	Malmö
-Sweden	Falkenbergs FF	Falkenberg
+Sweden	Falkenberg	Falkenberg
 Sweden	GAIS	Göteborg
 Sweden	GIF Sundsvall	Sundsvall
-Sweden	Gefle IF FF	Gävle
-Sweden	Hammarby IF	Stockholm
+Sweden	Gefle IF	Gävle
+Sweden	Hammarby	Stockholm
 Sweden	Hammarby TFF	Stockholm
-Sweden	Helsingborgs IF	Helsingborg
-Sweden	IF Brommapojkarna	Stockholm
-Sweden	IF Elfsborg	Borås
-Sweden	IF Karlstad Fotboll	Karlstad
+Sweden	Helsingborg	Helsingborg
+Sweden	Brommapojkarna	Stockholm
+Sweden	Elfsborg	Borås
+Sweden	IF Karlstad	Karlstad
 Sweden	IFK Göteborg	Göteborg
 Sweden	IFK Haninge	Handen
-Sweden	IFK Norrköping FK	Norrköping
-Sweden	IK Brage	Borlänge
-Sweden	IK Oddevold	Uddevalla
-Sweden	IK Sirius FK	Uppsala
+Sweden	IFK Norrköping	Norrköping
+Sweden	Brage	Borlänge
+Sweden	Oddevold	Uddevalla
+Sweden	Sirius	Uppsala
 Sweden	Kalmar FF	Kalmar
 Sweden	Karlbergs BK	Stockholm
 Sweden	Malmö FF	Malmö
-Sweden	Mjällby AIF	Hällevik
-Sweden	Nordic United FC	Södertälje
-Sweden	Norrby IF	Borås
+Sweden	Mjällby	Hällevik
+Sweden	Nordic United	Södertälje
+Sweden	Norrby	Borås
 Sweden	Piteå IF	Piteå
-Sweden	Sollentuna FK	Sollentuna
+Sweden	Sollentuna	Sollentuna
 Sweden	Tvååkers IF	Tvååker
 Sweden	Umeå FC	Umeå
 Sweden	Utsiktens BK	Göteborg
-Sweden	Varbergs BoIS FC	Varberg
-Sweden	Vasalund IF	Solna
+Sweden	Varbergs BoIS	Varberg
+Sweden	Vasalund	Solna
 Sweden	Örebro SK	Örebro
-Sweden	Örgryte IS	Göteborg
-Sweden	Östers IF	Växjö
-Sweden	Östersunds FK	Östersund
+Sweden	Örgryte	Göteborg
+Sweden	Öster	Växjö
+Sweden	Östersund	Östersund
 Switzerland	AC Bellinzona	Bellinzona
 Switzerland	BSC Old Boys	Basel
-Switzerland	BSC Young Boys	Bern
+Switzerland	Young Boys	Bern
 Switzerland	CS Chênois	Thônex
-Switzerland	Etoile Carouge FC	Carouge
+Switzerland	Étoile Carouge	Carouge
 Switzerland	FC Amical Saint-Prex	Saint-Prex
 Switzerland	FC Black Stars	Basel
 Switzerland	FC Breitenrain	Bern
@@ -2776,10 +2776,10 @@ Switzerland	FC Muri-Gümligen	Muri bei Bern
 Switzerland	FC Portalban/Gletterens	Delley-Portalban
 Switzerland	FC Rapperswil-Jona	Rapperswil-Jona
 Switzerland	FC Solothurn	Solothurn
-Switzerland	FC St. Gallen 1879	St. Gallen
+Switzerland	FC St. Gallen	St. Gallen
 Switzerland	FC Wettswil-Bonstetten	Wettswil am Albis
 Switzerland	Grasshopper Club Zürich	Zürich
-Switzerland	SC YF Juventus	Zürich
+Switzerland	YF Juventus	Zürich
 Switzerland	SR Delémont	Delémont
 Switzerland	SV Höngg	Zürich
 Switzerland	SV Schaffhausen	Schaffhausen
@@ -2787,54 +2787,54 @@ Switzerland	Servette FC	Genève
 Switzerland	USI Azzurri	Genève
 Switzerland	Vevey-Sports	Vevey
 Switzerland	Zug 94	Zug
-Syria	Al-Ahli SC	Aleppo
-Syria	Al-Fotuwa Sport Club	Deir ez-Zor
-Syria	Al-Hurriya Sporting Club	Aleppo
-Syria	Al-Jaish Sports Club	Damascus
-Syria	Al-Karamah Sporting Club	Homs
-Syria	Al-Nawair SC	Hama
-Syria	Al-Shorta SC	Damascus
-Syria	Al-Shouleh Sports Club	Daraa
-Syria	Al-Taliyah Sports Club	Hama
-Syria	Al-Wahda Sports Club	Damascus
-Syria	Damascus Al-Ahli SC	Damascus
-Syria	Homs Al-Fidaa SC	Homs
-Syria	Hutteen Sporting Club	Latakia
-Syria	Jableh Sporting Club	Jableh
-Syria	Khan Shaykhun SC	Khan Shaykhun
-Syria	Omayyah Sports Club	Idlib
+Syria	Al-Ittihad Aleppo	Aleppo
+Syria	Al-Fotuwa	Deir ez-Zor
+Syria	Al-Hurriya	Aleppo
+Syria	Al-Jaish	Damascus
+Syria	Al-Karamah	Homs
+Syria	Al-Nawair	Hama
+Syria	Al-Shorta Damascus	Damascus
+Syria	Al-Shouleh	Daraa
+Syria	Al-Taliyah	Hama
+Syria	Al-Wahda Damascus	Damascus
+Syria	Al-Ahli Damascus	Damascus
+Syria	Homs Al-Fidaa	Homs
+Syria	Hutteen	Latakia
+Syria	Jableh	Jableh
+Syria	Khan Shaykhun	Khan Shaykhun
+Syria	Omayyah	Idlib
 Syria	Qamishli Sport	Qamishli
-Syria	Tishreen Sporting Club	Latakia
+Syria	Tishreen	Latakia
 Tajikistan	Barqchi Hisor	Hisor
 Tajikistan	Eskhata Khujand	Khujand
-Tajikistan	FK Istaravshan	Istaravshan
-Tajikistan	FK Khosilot Farkhor	Farkhor
-Tajikistan	FK Khujand	Khujand
+Tajikistan	Istaravshan	Istaravshan
+Tajikistan	Khosilot Farkhor	Farkhor
+Tajikistan	Khujand	Khujand
 Tajikistan	Hulbuk Vose	Hulbuk
 Tajikistan	Istiqlol Dushanbe	Dushanbe
 Tajikistan	Panjsher	Balkh
 Tajikistan	Ravshan Kulob	Kulob
 Tajikistan	Regar-TadAZ Tursunzoda	Tursunzoda
 Tajikistan	Vakhsh Bokhtar	Bokhtar
-Tanzania	Azam Football Club	Dar es Salaam
-Tanzania	Coastal Union FC	Tanga
+Tanzania	Azam FC	Dar es Salaam
+Tanzania	Coastal Union	Tanga
 Tanzania	Dodoma Jiji FC	Dodoma
 Tanzania	Fountain Gate FC	Babati
-Tanzania	Geita Gold FC	Geita
-Tanzania	JKT Tanzania Sports Club	Dar es Salaam
+Tanzania	Geita Gold	Geita
+Tanzania	JKT Tanzania	Dar es Salaam
 Tanzania	KMC	Dar es Salaam
-Tanzania	Kagera Sugar FC	Bukoba
+Tanzania	Kagera Sugar	Bukoba
 Tanzania	Mashujaa FC	Kigoma
-Tanzania	Mbeya City Council FC	Mbeya
-Tanzania	Mtibwa Sugar Sports Club	Turiani
+Tanzania	Mbeya City	Mbeya
+Tanzania	Mtibwa Sugar	Turiani
 Tanzania	Namungo FC	Lindi
-Tanzania	Pamba Jiji Football Club	Mwanza
-Tanzania	Polisi Tanzania FC	Moshi
-Tanzania	Prisons SC	Mbeya
-Tanzania	Simba Sports Club	Dar es Salaam
+Tanzania	Pamba Jiji	Mwanza
+Tanzania	Polisi Tanzania	Moshi
+Tanzania	Tanzania Prisons	Mbeya
+Tanzania	Simba SC	Dar es Salaam
 Tanzania	Singida Black Stars	Singida
-Tanzania	Tabora United FC	Tabora
-Tanzania	Young Africans SC	Dar es Salaam
+Tanzania	Tabora United	Tabora
+Tanzania	Young Africans	Dar es Salaam
 Thailand	Ayutthaya United	Ayutthaya
 Thailand	BG Pathum United	Thanyaburi
 Thailand	Bangkok United	Thanyaburi
@@ -2857,30 +2857,30 @@ Togo	AS Gbohloé-su des Lacs	Aného
 Togo	AS OTR	Lomé
 Togo	AS Tambo	Lomé
 Togo	ASC Kara	Kara
-Togo	ASKO de Kara	Kara
+Togo	ASKO Kara	Kara
 Togo	Athlétic Club Barracuda	Lomé
 Togo	Dynamic Togolais FC	Lomé
 Togo	Entente II de Lomé	Lomé
-Togo	Gomido FC de Kpalimé	Kpalimé
+Togo	Gomido FC	Kpalimé
 Togo	JCA Agoè-Nyivé	Lomé
 Togo	SARA FC de Bafilo	Bafilo
 Togo	Unisport FC de Sokodé	Sokodé
 Togo	Étoile Filante de Lomé	Lomé
-Trinidad and Tobago	AC PoS	Port of Spain
-Trinidad and Tobago	Central FC (TRI)	California
+Trinidad and Tobago	AC Port of Spain	Port of Spain
+Trinidad and Tobago	Central FC	California
 Trinidad and Tobago	Cunupia Eagles FC	Cunupia
-Trinidad and Tobago	Defence Force Elite	Chaguaramas
-Trinidad and Tobago	Jabloteh	San Juan
+Trinidad and Tobago	Defence Force	Chaguaramas
+Trinidad and Tobago	San Juan Jabloteh	San Juan
 Trinidad and Tobago	La Horquetta Rangers	La Horquetta
-Trinidad and Tobago	Point Fortin	Point Fortin
-Trinidad and Tobago	Police FC (TRI)	Saint James
-Trinidad and Tobago	Trinidad and Tobago Prison Service FC	Arouca
+Trinidad and Tobago	Point Fortin Civic	Point Fortin
+Trinidad and Tobago	Police FC	Saint James
+Trinidad and Tobago	Prisons FC	Arouca
 Tunisia	AS Ariana	Ariana
 Tunisia	AS Marsa	Tunis
 Tunisia	Aigle Sportif de Djelma	Jilma
-Tunisia	Astre Sportif d'Agareb	Agareb
+Tunisia	AS Agareb	Agareb
 Tunisia	Avenir Soliman	Soliman
-Tunisia	Avenir Sportif de Gabès	Gabès
+Tunisia	AS Gabès	Gabès
 Tunisia	BS Bou Hajla	Bou Hajla
 Tunisia	Ben Guerdane	Ben Gardane
 Tunisia	CO Médenine	Médenine
@@ -2888,7 +2888,7 @@ Tunisia	CS Hammam-Lif	Hammam Lif
 Tunisia	CS Msaken	M'saken
 Tunisia	CS Redeyef	Redeyef
 Tunisia	Club Africain	Tunis
-Tunisia	Club Sportif Sfaxien	Sfax
+Tunisia	CS Sfaxien	Sfax
 Tunisia	EGS Gafsa	Gafsa
 Tunisia	ES Béni Khalled	Béni Khalled
 Tunisia	ES Hammam-Sousse	Hammam Sousse
@@ -2899,112 +2899,112 @@ Tunisia	Jeunesse Omrane	Tunis
 Tunisia	Kalaa Sport	Kalâa Seghira
 Tunisia	Kasserine	Kasserine
 Tunisia	Menzel Bourguiba	Menzel Bourguiba
-Tunisia	O. Sidi Bouzid	Sidi Bouzid
+Tunisia	Olympique Sidi Bouzid	Sidi Bouzid
 Tunisia	Olympique du Kef	Le Kef
 Tunisia	PS Sakiet Eddaier	Sakiet Eddaïer
 Tunisia	SC Ben Arous	Ben Arous
-Tunisia	Sporting Club de Moknine	Moknine
+Tunisia	SC Moknine	Moknine
 Tunisia	Stade Soussien	Sousse
 Tunisia	Stade Tunisien	Tunis
 Tunisia	US Boussalem	Bou Salem
 Tunisia	US Ksour Essef	Ksour Essef
 Tunisia	US Monastir	Monastir
 Tunisia	Étoile Métlaoui	Métlaoui
-Tunisia	Étoile Sportive du Sahel	Sousse
-Turkmenistan	Altyn Asyr FK Aşgabat	Aşgabat
-Turkmenistan	Aşgabat FK	Aşgabat
-Turkmenistan	FK Ahal Änew	Änew
-Turkmenistan	FK Arkadag	Arkadag
-Turkmenistan	Köpetdag Aşgabat FK	Aşgabat
-Turkmenistan	Merw FK Mary	Mary
+Tunisia	Étoile du Sahel	Sousse
+Turkmenistan	Altyn Asyr	Aşgabat
+Turkmenistan	Aşgabat	Aşgabat
+Turkmenistan	Ahal	Änew
+Turkmenistan	Arkadag	Arkadag
+Turkmenistan	Köpetdag	Aşgabat
+Turkmenistan	Merw	Mary
 Turkmenistan	Nebitçi Balkanabat	Balkanabat
-Turkmenistan	Şagadam FK Türkmenbaşy	Türkmenbaşy
-Türkiye	68 Aksaray Belediye Spor	Aksaray
-Türkiye	Adana Demirspor A.Ş.	Adana
+Turkmenistan	Şagadam	Türkmenbaşy
+Türkiye	68 Aksaray Belediyespor	Aksaray
+Türkiye	Adana Demirspor	Adana
 Türkiye	Altınordu	İzmir
-Türkiye	Amed Sportif Faaliyetler	Diyarbakır
+Türkiye	Amedspor	Diyarbakır
 Türkiye	Ankara Demirspor	Ankara
 Türkiye	Antalyaspor	Antalya
-Türkiye	Arnavutköy Bld.	İstanbul
-Türkiye	Başakşehir Futbol Kulübü	İstanbul
+Türkiye	Arnavutköy Belediyespor	İstanbul
+Türkiye	Başakşehir	İstanbul
 Türkiye	Beyoğlu Yeni Çarşı	İstanbul
-Türkiye	Beşiktaş A.Ş.	İstanbul
-Türkiye	Bodrum Futbol Kulübü	Bodrum
+Türkiye	Beşiktaş	İstanbul
+Türkiye	Bodrum	Bodrum
 Türkiye	Boluspor	Bolu
 Türkiye	Elazığspor	Elazığ
 Türkiye	Erbaaspor	Erbaa
 Türkiye	Esenler Erokspor	İstanbul
 Türkiye	Eskişehirspor	Eskişehir
 Türkiye	Eyüpspor	İstanbul
-Türkiye	Fatih Karagümrük A.Ş.	İstanbul
-Türkiye	Fenerbahçe A.Ş.	İstanbul
-Türkiye	Galatasaray A.Ş.	İstanbul
+Türkiye	Fatih Karagümrük	İstanbul
+Türkiye	Fenerbahçe	İstanbul
+Türkiye	Galatasaray	İstanbul
 Türkiye	Gençlerbirliği	Ankara
-Türkiye	Göztepe A.Ş.	İzmir
-Türkiye	Isparta 32 Spor Kulübü	Isparta
-Türkiye	Iğdır Futbol Kulübü	Iğdır
+Türkiye	Göztepe	İzmir
+Türkiye	Isparta 32 Spor	Isparta
+Türkiye	Iğdır	Iğdır
 Türkiye	Kastamonuspor	Kastamonu
-Türkiye	Kasımpaşa A.Ş.	İstanbul
+Türkiye	Kasımpaşa	İstanbul
 Türkiye	Kayserispor	Kayseri
 Türkiye	Kocaelispor	İzmit
-Türkiye	Kütahyaspor Futbol	Kütahya
+Türkiye	Kütahyaspor	Kütahya
 Türkiye	Mardin 1969 Spor	Mardin
-Türkiye	Muş Spor Kulübü	Muş
-Türkiye	Samsunspor A.Ş.	Samsun
+Türkiye	Muşspor	Muş
+Türkiye	Samsunspor	Samsun
 Türkiye	Sarıyer	İstanbul
-Türkiye	Sebat Gençlik Spor	Akçaabat
-Türkiye	Sincan Bld. Ankaraspor	Ankara
+Türkiye	Sebat Gençlikspor	Akçaabat
+Türkiye	Ankaraspor	Ankara
 Uganda	BUL FC	Jinja
 Uganda	Blacks Power FC	Lira
-Uganda	Buhimba United Saints FC	Kagadi
+Uganda	Buhimba United Saints	Kagadi
 Uganda	Calvary FC	Yumbe
 Uganda	Entebbe UPPC FC	Entebbe
 Uganda	Express FC	Kampala
-Uganda	KCCA	Kampala
+Uganda	KCCA FC	Kampala
 Uganda	Kataka FC	Mbale
-Uganda	Kigezi Homeboyz FC	Kabale
+Uganda	Kigezi Homeboyz	Kabale
 Uganda	Kitara FC	Hoima
 Uganda	Lugazi FC	Lugazi
 Uganda	Maroons FC	Kampala
-Uganda	Mbarara City FC	Mbarara
+Uganda	Mbarara City	Mbarara
 Uganda	NEC FC	Kampala
 Uganda	Police FC (UGA)	Jinja
-Uganda	Sports Club Villa	Kampala
-Uganda	UPDF	Bombo
-Uganda	URA	Kampala
-Uganda	Vipers Sports Club	Wakiso
-United Arab Emirates	Ajman Club	Ajman
-United Arab Emirates	Al-Ain FC	Al Ain
-United Arab Emirates	Al-Arabi	Umm Al Quwain
+Uganda	SC Villa	Kampala
+Uganda	UPDF FC	Bombo
+Uganda	URA FC	Kampala
+Uganda	Vipers SC	Wakiso
+United Arab Emirates	Ajman	Ajman
+United Arab Emirates	Al-Ain	Al Ain
+United Arab Emirates	Al-Arabi Umm Al Quwain	Umm Al Quwain
 United Arab Emirates	Al-Bataeh	Al Bataeh
 United Arab Emirates	Al-Dhafra	Madinat Zayed
 United Arab Emirates	Al-Dhaid	Dhaid
 United Arab Emirates	Al-Hamriya	Al Hamriyah
-United Arab Emirates	Al-Ittifaq Football Club	Dubai
+United Arab Emirates	Al-Ittifaq	Dubai
 United Arab Emirates	Al-Jazeerah Al-Hamra	Al Jazirah Al Hamra
 United Arab Emirates	Al-Jazira	Abu Dhabi
 United Arab Emirates	Al-Nasr	Dubai
 United Arab Emirates	Al-Wahda	Abu Dhabi
 United Arab Emirates	Al-Wasl	Dubai
 United Arab Emirates	Baniyas	Abu Dhabi
-United Arab Emirates	Dibba Al-Fujairah Club	Dibba Al-Fujairah
+United Arab Emirates	Dibba Al-Fujairah	Dibba Al-Fujairah
 United Arab Emirates	Dibba Al-Hisn	Dibba Al-Hisn
-United Arab Emirates	Dubai City Football Club	Dubai
+United Arab Emirates	Dubai City	Dubai
 United Arab Emirates	Dubai United	Dubai
 United Arab Emirates	Emirates	Ras Al Khaimah
 United Arab Emirates	FC Palm City	Dubai
 United Arab Emirates	Forte Virtus	Dubai
-United Arab Emirates	Fujairah Football Club	Fujairah
+United Arab Emirates	Fujairah	Fujairah
 United Arab Emirates	Gulf United	Dubai
-United Arab Emirates	Hatta Sports Club	Hatta
-United Arab Emirates	Kalba	Kalba
+United Arab Emirates	Hatta	Hatta
+United Arab Emirates	Ittihad Kalba	Kalba
 United Arab Emirates	Khorfakkan	Khor Fakkan
-United Arab Emirates	Shabab Al-Ahli Dubai FC	Dubai
-United Arab Emirates	Sharjah FC	Sharjah
+United Arab Emirates	Shabab Al-Ahli	Dubai
+United Arab Emirates	Sharjah	Sharjah
 United States	Charleston Battery	Mount Pleasant
-United States	Chicago Fire FC	Chicago
+United States	Chicago Fire	Chicago
 United States	Colorado Rapids	Commerce City
-United States	Colorado Springs	Colorado Springs
+United States	Colorado Springs Switchbacks	Colorado Springs
 United States	D.C. United	Washington
 United States	El Paso Locomotive	El Paso
 United States	FC Cincinnati	Cincinnati
@@ -3013,103 +3013,103 @@ United States	FC Tulsa	Tulsa
 United States	Indy Eleven	Indianapolis
 United States	LA Galaxy	Carson
 United States	LAFC	Los Angeles
-United States	Loudoun United FC	Leesburg
-United States	Louisville City FC	Louisville
-United States	Minnesota United FC	Saint Paul
-United States	Monterey Bay FC	Seaside
+United States	Loudoun United	Leesburg
+United States	Louisville City	Louisville
+United States	Minnesota United	Saint Paul
+United States	Monterey Bay	Seaside
 United States	Nashville SC	Nashville
 United States	New England Revolution	Foxborough
 United States	New Mexico United	Albuquerque
 United States	New York City FC	New York
 United States	Orange County SC	Irvine
-United States	Orlando City SC	Orlando
+United States	Orlando City	Orlando
 United States	Philadelphia Union	Chester
 United States	Pittsburgh Riverhounds	Pittsburgh
 United States	Portland Timbers	Portland
 United States	Rhode Island FC	Pawtucket
-United States	Sacramento Republic FC	Sacramento
+United States	Sacramento Republic	Sacramento
 United States	Sporting JAX	Jacksonville
 United States	Sporting Kansas City	Kansas City
-United States	St. Louis CITY SC	St. Louis
+United States	St. Louis City	St. Louis
 United States	Tampa Bay Rowdies	St. Petersburg
 United States	Toronto FC	Toronto
-United States	Vancouver Whitecaps FC	Vancouver
-Uruguay	Albion Football Club	Montevideo
+United States	Vancouver Whitecaps	Vancouver
+Uruguay	Albion	Montevideo
 Uruguay	Boston River	Montevideo
 Uruguay	Central Español	Montevideo
-Uruguay	Centro Atlético Fénix	Montevideo
-Uruguay	Cerro Largo Fútbol Club	Melo
-Uruguay	Club Atlético Atenas	San Carlos
-Uruguay	Club Atlético Cerro	Montevideo
-Uruguay	Club Atlético Peñarol	Montevideo
-Uruguay	Club Atlético Progreso	Montevideo
-Uruguay	Club Atlético Rentistas	Montevideo
-Uruguay	Club Deportivo Maldonado	Maldonado
-Uruguay	Club Plaza Colonia	Colonia del Sacramento
-Uruguay	Club Sportivo Cerrito	Montevideo
-Uruguay	Colón Fútbol Club	Montevideo
-Uruguay	Danubio Fútbol Club	Montevideo
-Uruguay	Defensor Sporting Club	Montevideo
-Uruguay	Huracán Fútbol Club	Montevideo
-Uruguay	Juventud	Las Piedras
-Uruguay	La Luz Fútbol Club	Montevideo
-Uruguay	Liverpool Fútbol Club	Montevideo
+Uruguay	Fénix	Montevideo
+Uruguay	Cerro Largo	Melo
+Uruguay	Atenas	San Carlos
+Uruguay	Cerro	Montevideo
+Uruguay	Peñarol	Montevideo
+Uruguay	Progreso	Montevideo
+Uruguay	Rentistas	Montevideo
+Uruguay	Deportivo Maldonado	Maldonado
+Uruguay	Plaza Colonia	Colonia del Sacramento
+Uruguay	Cerrito	Montevideo
+Uruguay	Colón FC	Montevideo
+Uruguay	Danubio	Montevideo
+Uruguay	Defensor Sporting	Montevideo
+Uruguay	Huracán FC	Montevideo
+Uruguay	Juventud de Las Piedras	Las Piedras
+Uruguay	La Luz	Montevideo
+Uruguay	Liverpool Montevideo	Montevideo
 Uruguay	Miramar Misiones	Montevideo
 Uruguay	Montevideo City Torque	Montevideo
 Uruguay	Nacional	Montevideo
 Uruguay	Oriental	La Paz
-Uruguay	Paysandú Fútbol Club	Paysandú
+Uruguay	Paysandú FC	Paysandú
 Uruguay	Racing	Montevideo
-Uruguay	River Plate	Montevideo
-Uruguay	Tacuarembó Fútbol Club	Tacuarembó
+Uruguay	River Plate Montevideo	Montevideo
+Uruguay	Tacuarembó	Tacuarembó
 Uruguay	Uruguay Montevideo	Montevideo
-Uruguay	Wanderers	Montevideo
-Uzbekistan	Bunyodkor Toshkent	Toshkent
+Uruguay	Montevideo Wanderers	Montevideo
+Uzbekistan	Bunyodkor	Toshkent
 Uzbekistan	Dinamo Samarqand	Samarqand
-Uzbekistan	FJ Andijon	Andijon
-Uzbekistan	FJ Buxoro	Buxoro
-Uzbekistan	FJ Qo'qon 1912	Qo'qon
+Uzbekistan	Andijon	Andijon
+Uzbekistan	Buxoro	Buxoro
+Uzbekistan	Qo'qon 1912	Qo'qon
 Uzbekistan	Lokomotiv Toshkent	Toshkent
 Uzbekistan	Mash'al Muborak	Muborak
-Uzbekistan	Nasaf Qarshi	Qarshi
-Uzbekistan	Navbahor Namangan	Namangan
+Uzbekistan	Nasaf	Qarshi
+Uzbekistan	Navbahor	Namangan
 Uzbekistan	Neftchi Farg'ona	Farg'ona
 Uzbekistan	OKMK Olmaliq	Olmaliq
-Uzbekistan	Paxtakor Toshkent	Toshkent
+Uzbekistan	Paxtakor	Toshkent
 Uzbekistan	Qizilqum Zarafshon	Navoiy
 Uzbekistan	So'g'diyona Jizzax	Jizzax
 Uzbekistan	Surxon Termiz	Termiz
 Uzbekistan	Xorazm Urganch	Urganch
-Venezuela	A.C Club Deportivo Atletico Barinas	Barinas
+Venezuela	Atlético Barinas	Barinas
 Venezuela	Academia Puerto Cabello	Puerto Cabello
-Venezuela	Angostura Fútbol Club	Ciudad Bolívar
-Venezuela	Anzoátegui Fútbol Club	Puerto La Cruz
-Venezuela	Aragua Fútbol Club	Maracay
+Venezuela	Angostura FC	Ciudad Bolívar
+Venezuela	Anzoátegui FC	Puerto La Cruz
+Venezuela	Aragua FC	Maracay
 Venezuela	Atlético El Vigía	El Vigía
 Venezuela	Barquisimeto Sport Club	Barquisimeto
 Venezuela	Bolívar Sports Club	Ciudad Guayana
 Venezuela	Carabobo	Valencia
-Venezuela	Caracas Fútbol Club	Caracas
+Venezuela	Caracas FC	Caracas
 Venezuela	Deportivo La Guaira	Caracas
 Venezuela	Deportivo Lara	Barquisimeto
 Venezuela	Deportivo Miranda	Los Teques
-Venezuela	Deportivo Rayo Zuliano	Maracaibo
-Venezuela	Deportivo Táchira F.C.	San Cristóbal
+Venezuela	Rayo Zuliano	Maracaibo
+Venezuela	Deportivo Táchira	San Cristóbal
 Venezuela	Dynamo Puerto	Puerto La Cruz
 Venezuela	Estudiantes de Mérida	Mérida
 Venezuela	Héroes de Falcón	Coro
 Venezuela	Marítimo La Guaira	La Guaira
 Venezuela	Metropolitanos	Caracas
 Venezuela	Mineros de Guayana	Ciudad Guayana
-Venezuela	Monagas Sport Club	Maturín
-Venezuela	Portuguesa Fútbol Club	Araure
-Venezuela	Real Frontera S.C.	San Cristóbal
-Venezuela	Trujillanos Fútbol Club	Valera
+Venezuela	Monagas SC	Maturín
+Venezuela	Portuguesa FC	Araure
+Venezuela	Real Frontera	San Cristóbal
+Venezuela	Trujillanos	Valera
 Venezuela	UCV	Caracas
-Venezuela	Ureña Sport Club	Ureña
-Venezuela	Yaracuyanos F.C.	San Felipe
-Venezuela	Zamora Fútbol Club	Barinas
-Vietnam	CA TPHCM	Ho Chi Minh City
+Venezuela	Ureña SC	Ureña
+Venezuela	Yaracuyanos	San Felipe
+Venezuela	Zamora FC	Barinas
+Vietnam	Cong An Ho Chi Minh City	Ho Chi Minh City
 Vietnam	Cong An Ha Noi	Hanoi
 Vietnam	Da Nang	Da Nang
 Vietnam	Ha Noi FC	Hanoi
@@ -3122,62 +3122,62 @@ Vietnam	Song Lam Nghe An	Vinh
 Vietnam	Thanh Hoa	Thanh Hoa
 Vietnam	The Cong-Viettel FC	Hanoi
 Wales	Airbus UK Broughton	Broughton
-Wales	Ammanford AFC	Ammanford
+Wales	Ammanford	Ammanford
 Wales	Bala Town	Bala
 Wales	Barry Town United	Barry
 Wales	Briton Ferry Llansawel	Briton Ferry
 Wales	Caernarfon Town	Caernarfon
 Wales	Cambrian United	Clydach Vale
-Wales	Cardiff Met University	Cardiff
+Wales	Cardiff Met	Cardiff
 Wales	Colwyn Bay	Old Colwyn
 Wales	Connah's Quay Nomads	Connah's Quay
 Wales	Flint Town United	Flint
 Wales	Haverfordwest County	Haverfordwest
 Wales	Holywell Town	Holywell
-Wales	Llandudno FC	Llandudno
+Wales	Llandudno	Llandudno
 Wales	Llanelli Town	Llanelli
 Wales	Penybont	Bridgend
 Wales	The New Saints	Oswestry
 Wales	Trefelin BGC	Port Talbot
 Zambia	FC Leopards	Kabwe
-Zambia	Green Buffaloes FC	Lusaka
-Zambia	Green Eagles FC	Choma
-Zambia	Kabwe Warriors FC	Kabwe
-Zambia	Kansanshi Dynamos FC	Solwezi
-Zambia	Konkola Blades FC	Chililabombwe
-Zambia	Maestro United Zambia FC	Mazabuka
-Zambia	Makeni All Stars FC	Lusaka
+Zambia	Green Buffaloes	Lusaka
+Zambia	Green Eagles	Choma
+Zambia	Kabwe Warriors	Kabwe
+Zambia	Kansanshi Dynamos	Solwezi
+Zambia	Konkola Blades	Chililabombwe
+Zambia	Maestro United	Mazabuka
+Zambia	Makeni All Stars	Lusaka
 Zambia	Mines United	Kabwe
-Zambia	Mufulira Wanderers FC	Mufulira
-Zambia	Mutondo Stars FC	Kitwe
-Zambia	NAPSA Stars FC	Lusaka
-Zambia	Nchanga Rangers FC	Chingola
-Zambia	Nkana FC	Kitwe
-Zambia	Nkwazi FC	Lusaka
-Zambia	Power Dynamos FC	Kitwe
-Zambia	Red Arrows FC	Lusaka
-Zambia	Roan United FC	Luanshya
+Zambia	Mufulira Wanderers	Mufulira
+Zambia	Mutondo Stars	Kitwe
+Zambia	NAPSA Stars	Lusaka
+Zambia	Nchanga Rangers	Chingola
+Zambia	Nkana	Kitwe
+Zambia	Nkwazi	Lusaka
+Zambia	Power Dynamos	Kitwe
+Zambia	Red Arrows	Lusaka
+Zambia	Roan United	Luanshya
 Zambia	Trident FC	Kalumbila
-Zambia	Zanaco FC	Lusaka
-Zambia	Zesco United FC	Ndola
+Zambia	Zanaco	Lusaka
+Zambia	ZESCO United	Ndola
 Zimbabwe	Agama FC	Mount Darwin
-Zimbabwe	Bulawayo Chiefs FC	Bulawayo
-Zimbabwe	CAPS United FC	Harare
-Zimbabwe	Chicken Inn FC	Bulawayo
-Zimbabwe	Dynamos Harare FC	Harare
+Zimbabwe	Bulawayo Chiefs	Bulawayo
+Zimbabwe	CAPS United	Harare
+Zimbabwe	Chicken Inn	Bulawayo
+Zimbabwe	Dynamos	Harare
 Zimbabwe	FC Hunters	Marondera
 Zimbabwe	FC Platinum	Zvishavane
-Zimbabwe	GreenFuel FC	Chisumbanje
+Zimbabwe	GreenFuel	Chisumbanje
 Zimbabwe	Hardrock FC	Kwekwe
-Zimbabwe	Herentals College FC	Harare
-Zimbabwe	Highlanders FC	Bulawayo
-Zimbabwe	Kwekwe United FC	Kwekwe
+Zimbabwe	Herentals	Harare
+Zimbabwe	Highlanders	Bulawayo
+Zimbabwe	Kwekwe United	Kwekwe
 Zimbabwe	MWOS FC	Norton
-Zimbabwe	Manica Diamonds FC	Mutare
-Zimbabwe	Ngezi Platinum Stars FC	Ngezi
+Zimbabwe	Manica Diamonds	Mutare
+Zimbabwe	Ngezi Platinum Stars	Ngezi
 Zimbabwe	Scottland FC	Harare
-Zimbabwe	Simba Bhora FC	Shamva
+Zimbabwe	Simba Bhora	Shamva
 Zimbabwe	TelOne FC	Gweru
-Zimbabwe	Triangle United FC	Triangle
+Zimbabwe	Triangle United	Triangle
 Zimbabwe	Yadah FC	Harare
-Zimbabwe	ZPC Kariba FC	Kariba
+Zimbabwe	ZPC Kariba	Kariba

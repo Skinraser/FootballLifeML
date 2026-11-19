@@ -30,7 +30,7 @@
           "db_id": 10888
         },
         {
-          "club": "Cibao Fútbol Club",
+          "club": "Cibao FC",
           "db_id": 10887
         },
         {
@@ -42,11 +42,11 @@
           "db_id": 10894
         },
         {
-          "club": "Moca Fútbol Club",
+          "club": "Moca FC",
           "db_id": 10882
         },
         {
-          "club": "Salcedo Fútbol Club",
+          "club": "Salcedo FC",
           "db_id": 10896
         },
         {
@@ -62,13 +62,13 @@
           "why": "Atlético San Cristóbal: expelled in 2025-26 (FIFA sanction / match manipulation) and relegated to the LDF Expansión (not in the database)"
         },
         {
-          "club": "Club Atlético Pantoja",
+          "club": "Atlético Pantoja",
           "db_id": 10634,
           "to_league": null,
           "why": "asked for a one-season break (receso) for 2026-27"
         },
         {
-          "club": "Atlético SF",
+          "club": "Atlético San Francisco",
           "db_id": 10892,
           "to_league": null,
           "why": "Atlético San Francisco: not in the LDF in recent seasons"

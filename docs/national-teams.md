@@ -17,7 +17,7 @@ them.
 - `BodyStructure` knows a competition can be `kind: "national_team"`, and a ranking can be
   `of: "national_team"` with the `fifa_sum` method. `WorldCalendar` already classes such a
   competition as `national_team`, and the world page already has a label for it.
-- `data/structures/confederations/fifa.json` already holds the **2030 World Cup**: the access list
+- `data/structures/confederations/fifa/wc.json` already holds the **2030 World Cup**: the access list
   per confederation (16 UEFA, 9 CAF, 8 AFC, 6 CONMEBOL, 6 CONCACAF, 1 OFC, 6 in the play-off
   tournament) and all eight stages, with pots, tiebreakers and flows.
 - `nation` carries a confederation (1 UEFA 55, 2 CONMEBOL 10, 3 CONCACAF 35, 4 CAF 54, 5 AFC 46,

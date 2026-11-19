@@ -36,7 +36,18 @@
             "rounds": 1,
             "dates": {
               "first": "2027-01-29",
-              "last": "2027-06-13"
+              "last": "2027-04-26"
+            },
+            "playoff": {
+              "name": "Apertura final stage",
+              "from": "table",
+              "places": [
+                1,
+                8
+              ],
+              "annual": 0,
+              "format": "legs2",
+              "final": "2027-06-13"
             }
           },
           {
@@ -44,7 +55,18 @@
             "rounds": 1,
             "dates": {
               "first": "2027-07-17",
-              "last": "2027-11-07"
+              "last": "2027-10-04"
+            },
+            "playoff": {
+              "name": "Clausura final stage",
+              "from": "table",
+              "places": [
+                1,
+                8
+              ],
+              "annual": 0,
+              "format": "legs2",
+              "final": "2027-11-28"
             }
           }
         ],
@@ -80,17 +102,18 @@
       ],
       "bottom": false,
       "verify": [
-        "one club goes down, the last of the aggregate table combining both tournaments' regular stages",
-        "match days approximate",
-        "APPROXIMATED: the top eight of the year really play two groups of four whose winners meet in the Serie Final; the same eight are played here as a two-legged knockout"
+        "Liga FUTVE 2026: 14 clubs, an Apertura and a Clausura, each one round of 13 matchdays",
+        "each tournament's best 8 go on to its final stage, and its winner is that tournament's champion",
+        "APPROXIMATED: the real final stage is two cuadrangulares of four (home and away) whose winners meet in the tournament's final; a tournament's play-off cannot be groups here, so the same 8 play a two-legged knockout (the league has announced knockouts from the quarter-finals for the next season anyway)",
+        "the Apertura and Clausura champions meet in a two-legged Gran Final for the season's title; a club that wins both is champion outright",
+        "one club goes down, the last of the aggregate table combining both tournaments",
+        "match days approximate"
       ],
       "champion": {
-        "name": "Final stage",
-        "places": [
-          1,
-          8
-        ],
-        "format": "legs2",
+        "name": "Gran Final",
+        "from": "winners",
+        "annual": 0,
+        "format": "final2",
         "final": "2027-12-12"
       }
     },
@@ -163,6 +186,75 @@
     }
   ],
   "groups": [],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "champion"
+          },
+          "note": "the winner of the Gran Final"
+        },
+        {
+          "slots": [
+            "2",
+            "3",
+            "4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the aggregate table's 1st, the runner-up and the best not yet in"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": champion, aggregate-table 1st, runner-up, the best not yet in",
+        "verify: the runner-up is the Gran Final's loser; modelled as the aggregate table's next club not yet in"
+      ]
+    }
+  },
   "excluded": [],
   "cups": [
     {

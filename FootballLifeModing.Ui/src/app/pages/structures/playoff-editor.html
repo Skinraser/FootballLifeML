@@ -1,6 +1,16 @@
 @let po = playoff();
 
 <div class="line po-top">
+  <mat-form-field class="medium"><mat-label>Played for</mat-label>
+    <mat-select [value]="po.for" (selectionChange)="setFor($event.value)">
+      <mat-option value="promotion">Promotion</mat-option>
+      <mat-option value="relegation">Keeping a place</mat-option>
+      <mat-option value="continental">A continental place</mat-option>
+    </mat-select></mat-form-field>
+  @if (po.for === 'continental') {
+    <mat-form-field class="medium"><mat-label>Id</mat-label>
+      <input matInput [ngModel]="po.id ?? ''" (ngModelChange)="po.id = $event.trim() || null; changed.emit()" /></mat-form-field>
+  }
   <mat-form-field class="medium"><mat-label>Who meets whom</mat-label>
     <mat-select [value]="po.seeding ?? 'seeded'" (selectionChange)="setSeeding($event.value)">
       <mat-option value="seeded">Seeded by where they finished</mat-option>
@@ -47,6 +57,10 @@
                     <mat-option value="winners">Winners</mat-option>
                     <mat-option value="losers">Losers</mat-option>
                   </mat-select></mat-form-field>
+              } @else if (f.best) {
+                <span class="grow">The best clubs of the final table with no continental place yet</span>
+                <mat-form-field class="small"><mat-label>How many</mat-label>
+                  <input matInput type="number" min="1" [ngModel]="f.best" (ngModelChange)="f.best = +$event || 1; changed.emit()" /></mat-form-field>
               } @else {
                 <mat-form-field class="grow"><mat-label>From the table</mat-label>
                   <mat-select [value]="keyOf(f)" (selectionChange)="setSource(f, $event.value)">
@@ -65,6 +79,9 @@
           <div class="line">
             <button matButton="tonal" (click)="addPool(s)">Clubs from a table</button>
             <button matButton="tonal" (click)="addFromRound(s)" [disabled]="i === 0">Clubs from an earlier round</button>
+            @if (po.for === 'continental') {
+              <button matButton="tonal" (click)="addBest(s)">The best clubs not yet in</button>
+            }
           </div>
 
           <h3>And afterwards</h3>

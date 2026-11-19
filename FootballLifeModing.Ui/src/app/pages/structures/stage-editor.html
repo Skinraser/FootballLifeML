@@ -93,6 +93,20 @@
         <mat-checkbox [checked]="s.drawRules.includes(r.key)" (change)="toggleRule(r.key, $event.checked)">
           {{ r.label }} <span class="muted">· {{ r.description }}</span></mat-checkbox>
       }
+      @if (s.kind === 'groups') {
+        <h3>Smaller groups</h3>
+        <div class="flow">
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Teams of competition</mat-label>
+            <input matInput [ngModel]="s.smallGroups?.competition ?? ''" (ngModelChange)="setSmall('competition', $event)" placeholder="none" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Stage</mat-label>
+            <input matInput [ngModel]="s.smallGroups?.stage ?? ''" (ngModelChange)="setSmall('stage', $event)" /></mat-form-field>
+          @if (s.smallGroups) {
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Years before</mat-label>
+              <input matInput type="number" min="0" [ngModel]="s.smallGroups.yearsBefore ?? null" (ngModelChange)="setSmallYears(num($event, 0, true))" placeholder="by the files" /></mat-form-field>
+          }
+        </div>
+        <p class="muted described">When the groups aren't all one size, the teams in that stage of another competition of this body go in the smaller ones, which play only the last match days (Euro qualifying's four-team groups and the Nations League quarter-finalists).</p>
+      }
 
       @if (isTable()) {
         <h3>Tiebreakers</h3>
@@ -142,6 +156,8 @@
               <input matInput type="number" min="1" [ngModel]="f.places[1]" (ngModelChange)="set(f, 'places', [f.places[0], num($event, 1)!])" /></mat-form-field>
             <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Best</mat-label>
               <input matInput type="number" min="1" [ngModel]="f.best" (ngModelChange)="set(f, 'best', num($event, 1, true))" placeholder="all" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Worst</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.worst ?? null" (ngModelChange)="set(f, 'worst', num($event, 1, true))" placeholder="all" /></mat-form-field>
           }
           <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Go to stage</mat-label>
             <input matInput list="stage-targets" [ngModel]="f.to" (ngModelChange)="set(f, 'to', $event.trim())" /></mat-form-field>
@@ -156,7 +172,7 @@
           <button matButton="tonal" (click)="addFlow('losers')">Add losers</button>
         }
       </div>
-      <p class="muted described">"Best" keeps only the best clubs in those places across all groups (best runners-up, best third-placed). Stages of other confederations are named like uefa/ucl-q1.</p>
+      <p class="muted described">"Best" keeps only the best clubs in those places across all groups (best runners-up, best third-placed), "Worst" only the worst (the runners-up left after the best ones); they're ranked by points, goal difference and goals. Stages of other confederations are named like uefa/ucl-q1.</p>
     </div>
   </mat-tab>
 

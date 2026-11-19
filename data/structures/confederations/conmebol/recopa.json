@@ -1,0 +1,58 @@
+{
+ "id": "recopa",
+ "name": "Recopa Sudamericana",
+ "short": "Recopa",
+ "kind": "super_cup",
+ "edition": "2027",
+ "entry": {
+  "rows": [],
+  "holders": [
+   {
+    "of": "lib",
+    "place": "winner",
+    "stage": "recopa-final",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   },
+   {
+    "of": "sud",
+    "place": "winner",
+    "stage": "recopa-final",
+    "by_region": false,
+    "adds": true,
+    "note": ""
+   }
+  ],
+  "extra": [],
+  "members": [],
+  "notes": []
+ },
+ "stages": [
+  {
+   "id": "recopa-final",
+   "name": "Recopa",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-02-17",
+    "2027-02-24"
+   ],
+   "notes": [
+    "The Libertadores champion hosts the second leg; no ranking points"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

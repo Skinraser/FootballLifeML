@@ -28,32 +28,40 @@
       ],
       "level": 1,
       "clubs": 16,
-      "rounds": 1,
+      "rounds": 2,
       "phases": {
-        "kind": "tournaments",
-        "tournaments": [
+        "kind": "split",
+        "groups": [
           {
-            "name": "Etapa 1",
-            "rounds": 1,
-            "dates": {
-              "first": "2027-02-12",
-              "last": "2027-06-27"
-            }
+            "name": "Championship hexagonal",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 2
           },
           {
-            "name": "Etapa 2",
-            "rounds": 1,
-            "dates": {
-              "first": "2027-07-17",
-              "last": "2027-11-28"
-            }
+            "name": "Sudamericana cuadrangular",
+            "places": [
+              7,
+              10
+            ],
+            "rounds": 2
+          },
+          {
+            "name": "Relegation hexagonal",
+            "places": [
+              11,
+              16
+            ],
+            "rounds": 2
           }
         ],
-        "table": "aggregate"
+        "carry": "full"
       },
       "dates": {
-        "first": "2027-02-12",
-        "last": "2027-11-28"
+        "first": "2027-02-20",
+        "last": "2027-12-13"
       },
       "points": {
         "win": 3,
@@ -82,16 +90,12 @@
       ],
       "bottom": false,
       "verify": [
-        "the bottom two are relegated",
-        "match days are approximate (the season normally runs from mid-February to the start of December)",
-        "the winners of the two stages meet in a two-legged final; a club that wins both stages is champion outright (Wikipedia, Ecuadorian Serie A)"
-      ],
-      "champion": {
-        "name": "Championship final",
-        "from": "winners",
-        "format": "final2",
-        "final": "2027-12-19"
-      }
+        "LigaPro 2026: 16 clubs, 30 matchdays (every club meets every other home and away), then the clubs split three ways with every point carried",
+        "the best 6 play a hexagonal for the title (home and away); the hexagonal's leader is champion, with no final",
+        "7th to 10th play a cuadrangular for a Copa Sudamericana place; the bottom 6 play a relegation hexagonal whose last two go down to Serie B",
+        "the final phase of 2026 ran from 20 September to 13 December",
+        "match days are approximate"
+      ]
     },
     {
       "id": "ecu-2",
@@ -274,5 +278,94 @@
       }
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "champion"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "ecu-cup"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "table",
+            "table": "Sudamericana cuadrangular",
+            "place": 1
+          },
+          "note": "the cuadrangular's winner"
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": champion, runner-up, the best not yet in, the Copa Ecuador winner",
+        "verify: the Sudamericana cuadrangular's winner takes Sudamericana Ecuador 1; the other three go to the best not yet in"
+      ]
+    }
+  },
   "excluded": []
 }

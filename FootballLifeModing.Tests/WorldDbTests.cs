@@ -154,6 +154,20 @@ public class WorldDbTests
     }
 
     [Fact]
+    public void A_save_stamped_with_todays_version_but_missing_a_career_table_gets_it_on_open()
+    {
+        using var tmp = new TempDir();
+        var path = Path.Combine(tmp.Path, "save.fl26db");
+        using (var db = WorldDb.Open(path))
+            db.Connection.Execute("DROP TABLE career_world_request");
+
+        using var reopened = WorldDb.Open(path);
+        Assert.Equal(WorldDb.SchemaVersion.ToString(), reopened.GetMeta("schema_version"));
+        Assert.Equal(1L, reopened.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'career_world_request'"));
+    }
+
+    [Fact]
     public void Snapshots_copy_the_whole_database()
     {
         var (tmp, db) = Imported();

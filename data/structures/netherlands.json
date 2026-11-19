@@ -47,7 +47,21 @@
         "playoff"
       ],
       "promotion": [],
-      "playoffs": [],
+      "playoffs": [
+        {
+          "for": "continental",
+          "id": "net-europe",
+          "best": 4,
+          "takes": "last",
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "semis1-final1",
+          "final": "2027-06-06",
+          "stages": [],
+          "seeding": "seeded"
+        }
+      ],
       "relegation": [
         {
           "to": "net-2",
@@ -60,8 +74,9 @@
       "bottom": false,
       "verify": [
         "17th and 18th go down directly; 16th plays the nacompetitie, modelled as the Keuken Kampioen Divisie play-off's 'against' club",
-        "the European play-offs for the Conference League spot are not modelled",
-        "tiebreakers: the KNVB uses goal difference then goals scored; a title or European place level on all of them is decided by a play-off"
+        "tiebreakers: the KNVB uses goal difference then goals scored; a title or European place level on all of them is decided by a play-off",
+        "the European play-offs (the best four clubs with no continental place yet, one-match semi-finals and final) are for the last place UEFA's ranking gives off the table: the Conference League 4th at 7th in the ranking",
+        "verify: the dates of the European play-offs (late May and early June)"
       ]
     },
     {
@@ -420,5 +435,85 @@
       ]
     }
   ],
-  "excluded": []
+  "excluded": [],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "net-beker"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

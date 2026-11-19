@@ -25,35 +25,35 @@
       ],
       "line_up": [
         {
-          "club": "CD Choloma",
+          "club": "Choloma",
           "db_id": 10935
         },
         {
-          "club": "CD Marathón",
+          "club": "Marathón",
           "db_id": 10656
         },
         {
-          "club": "CD Olimpia Tegucigalpa",
+          "club": "Olimpia Tegucigalpa",
           "db_id": 10334
         },
         {
-          "club": "CD Real España",
+          "club": "Real España",
           "db_id": 10337
         },
         {
-          "club": "FC Motagua",
+          "club": "Motagua",
           "db_id": 10657
         },
         {
-          "club": "Genesis Policía Nacional",
+          "club": "Génesis",
           "db_id": 10540
         },
         {
-          "club": "Juticalpa FC",
+          "club": "Juticalpa",
           "db_id": 10928
         },
         {
-          "club": "Lobos UPNFM FC",
+          "club": "Lobos UPNFM",
           "db_id": 10941
         },
         {
@@ -77,7 +77,7 @@
       ],
       "leaving": [
         {
-          "club": "CD Victoria La Ceiba",
+          "club": "Victoria",
           "db_id": 10659,
           "to_league": "Liga de Ascenso de Honduras",
           "why": "relegated (10th in 2025-26)"
@@ -359,11 +359,11 @@
       ],
       "line_up": [
         {
-          "club": "CD Hondupino",
+          "club": "Hondupino",
           "db_id": 10541
         },
         {
-          "club": "CD Gimnástico",
+          "club": "Gimnástico",
           "db_id": 10947
         },
         {
@@ -375,19 +375,19 @@
           "db_id": 10469
         },
         {
-          "club": "CD Pirata",
+          "club": "Pirata",
           "db_id": 10500
         },
         {
-          "club": "CD Honduras Progreso",
+          "club": "Honduras Progreso",
           "db_id": 10940
         },
         {
-          "club": "Deportes Savio FC",
+          "club": "Deportes Savio",
           "db_id": 10723
         },
         {
-          "club": "CD Parrillas One",
+          "club": "Parrillas One",
           "db_id": 10937
         },
         {
@@ -395,12 +395,12 @@
           "db_id": 10538
         },
         {
-          "club": "CD Victoria La Ceiba",
+          "club": "Victoria",
           "db_id": 10659,
           "from": "Liga Nacional de Honduras (relegated 2025-26)"
         },
         {
-          "club": "CDS Vida",
+          "club": "Vida",
           "db_id": 10660
         },
         {
@@ -408,15 +408,15 @@
           "db_id": 10907
         },
         {
-          "club": "CA Boca Juniors de Tocoa",
+          "club": "Boca Juniors de Tocoa",
           "db_id": 10946
         },
         {
-          "club": "FC Juventus de Roatán",
+          "club": "Juventus de Roatán",
           "db_id": 10536
         },
         {
-          "club": "CD Social Sol",
+          "club": "Social Sol",
           "db_id": 10925
         },
         {
@@ -439,12 +439,12 @@
           "from": "group A, Choluteca (not in the database)"
         },
         {
-          "club": "CD FAS San Lorenzo",
+          "club": "FAS San Lorenzo",
           "db_id": null,
           "from": "group A, San Lorenzo (not in the database)"
         },
         {
-          "club": "CD Cedeño",
+          "club": "Cedeño",
           "db_id": null,
           "from": "group A, Marcovia (not in the database)"
         },
@@ -459,7 +459,7 @@
           "from": "group A, Tegucigalpa (not in the database)"
         },
         {
-          "club": "CD Brasilia",
+          "club": "Brasilia",
           "db_id": null,
           "from": "group B, Río Lindo (not in the database)"
         },
@@ -489,7 +489,7 @@
           "from": "group B, Yoro (not in the database)"
         },
         {
-          "club": "CD Suyapa",
+          "club": "Suyapa",
           "db_id": null,
           "from": "group B, Villanueva (not in the database)"
         },
@@ -528,19 +528,19 @@
           "why": "promoted"
         },
         {
-          "club": "CD Atlético Junior",
+          "club": "Atlético Junior",
           "db_id": 10927,
           "to_league": null,
           "why": "relegated to the Liga Mayor (not in the database)"
         },
         {
-          "club": "CD Real Juventud",
+          "club": "Real Juventud",
           "db_id": 10921,
           "to_league": null,
           "why": "relegated to the Liga Mayor (listed as CD Real, Santa Bárbara)"
         },
         {
-          "club": "CD San Juan Huracán",
+          "club": "San Juan Huracán",
           "db_id": 10499,
           "to_league": null,
           "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
@@ -558,7 +558,7 @@
           "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
         },
         {
-          "club": "Oro Verde FC",
+          "club": "Oro Verde",
           "db_id": 10467,
           "to_league": null,
           "why": "not in the 2026-27 groups (relegated or category sold; unconfirmed)"
@@ -1121,8 +1121,8 @@
           ]
         },
         {
-          "name": "CD FAS San Lorenzo",
-          "short_name": "CD FAS San Lorenzo",
+          "name": "FAS San Lorenzo",
+          "short_name": "FAS San Lorenzo",
           "sources": [
             "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
           ],
@@ -1306,8 +1306,8 @@
           ]
         },
         {
-          "name": "CD Cedeño",
-          "short_name": "CD Cedeño",
+          "name": "Cedeño",
+          "short_name": "Cedeño",
           "sources": [
             "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
           ],
@@ -1861,8 +1861,8 @@
           ]
         },
         {
-          "name": "CD Brasilia",
-          "short_name": "CD Brasilia",
+          "name": "Brasilia",
+          "short_name": "Brasilia",
           "sources": [
             "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
           ],
@@ -2971,8 +2971,8 @@
           ]
         },
         {
-          "name": "CD Suyapa",
-          "short_name": "CD Suyapa",
+          "name": "Suyapa",
+          "short_name": "Suyapa",
           "sources": [
             "https://es.wikipedia.org/wiki/Liga_de_Ascenso_de_Honduras"
           ],
@@ -3898,7 +3898,7 @@
       ],
       "squad_additions": [
         {
-          "club": "CD Hondupino",
+          "club": "Hondupino",
           "sources": [],
           "players": [
             {
@@ -3944,7 +3944,7 @@
           ]
         },
         {
-          "club": "CD Gimnástico",
+          "club": "Gimnástico",
           "sources": [],
           "players": [
             {
@@ -4226,7 +4226,7 @@
           ]
         },
         {
-          "club": "CD Pirata",
+          "club": "Pirata",
           "sources": [],
           "players": [
             {
@@ -4336,7 +4336,7 @@
           ]
         },
         {
-          "club": "Deportes Savio FC",
+          "club": "Deportes Savio",
           "sources": [],
           "players": [
             {
@@ -4422,7 +4422,7 @@
           ]
         },
         {
-          "club": "CD Parrillas One",
+          "club": "Parrillas One",
           "sources": [],
           "players": [
             {
@@ -4570,7 +4570,7 @@
           ]
         },
         {
-          "club": "CA Boca Juniors de Tocoa",
+          "club": "Boca Juniors de Tocoa",
           "sources": [],
           "players": [
             {
@@ -4672,7 +4672,7 @@
           ]
         },
         {
-          "club": "FC Juventus de Roatán",
+          "club": "Juventus de Roatán",
           "sources": [],
           "players": [
             {
@@ -4790,7 +4790,7 @@
           ]
         },
         {
-          "club": "CD Social Sol",
+          "club": "Social Sol",
           "sources": [],
           "players": [
             {

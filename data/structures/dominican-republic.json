@@ -146,5 +146,35 @@
         "all dates other than the season's start and end are approximate"
       ]
     }
-  ]
+  ],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "LC"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "#2"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

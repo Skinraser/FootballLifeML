@@ -27,7 +27,7 @@
       ],
       "line_up": [
         {
-          "club": "Adama Ketema FC",
+          "club": "Adama Ketema",
           "db_id": 8643
         },
         {
@@ -39,7 +39,7 @@
           "db_id": 8647
         },
         {
-          "club": "Ethiopia Medin SC",
+          "club": "Ethiopia Medin",
           "db_id": 8642
         },
         {
@@ -71,7 +71,7 @@
           "db_id": 8383
         },
         {
-          "club": "Saint George Sports Club",
+          "club": "Saint George",
           "db_id": 8641
         },
         {
@@ -83,7 +83,7 @@
           "db_id": 7960
         },
         {
-          "club": "Welwalo Adigrat Uni",
+          "club": "Welwalo Adigrat University",
           "db_id": 8204
         },
         {
@@ -91,11 +91,11 @@
           "db_id": 8071
         },
         {
-          "club": "Halaba Ketema FC",
+          "club": "Halaba Ketema",
           "db_id": null
         },
         {
-          "club": "Gamo Chencha FC",
+          "club": "Gamo Chencha",
           "db_id": null
         }
       ],
@@ -127,7 +127,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Halaba Ketema FC",
+          "name": "Halaba Ketema",
           "short_name": "Halaba Ketema",
           "sources": [
             "https://globalsportsarchive.com/en/soccer/team/halaba-ketema-fc/24726/squad"
@@ -379,7 +379,7 @@
           ]
         },
         {
-          "name": "Gamo Chencha FC",
+          "name": "Gamo Chencha",
           "short_name": "Gamo Chencha",
           "sources": [
             "https://globalsportsarchive.com/en/soccer/team/gamo-chencha-fc/52611/squad"

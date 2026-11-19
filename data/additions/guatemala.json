@@ -30,35 +30,35 @@
           "db_id": 10338
         },
         {
-          "club": "CD Guastatoya",
+          "club": "Guastatoya",
           "db_id": 10915
         },
         {
-          "club": "CD Malacateco",
+          "club": "Malacateco",
           "db_id": 10911
         },
         {
-          "club": "CD Marquense",
+          "club": "Marquense",
           "db_id": 10722
         },
         {
-          "club": "CSD Cobán Imperial",
+          "club": "Cobán Imperial",
           "db_id": 10646
         },
         {
-          "club": "CSD Comunicaciones",
+          "club": "Comunicaciones FC",
           "db_id": 10330
         },
         {
-          "club": "CSD Municipal Guatemala",
+          "club": "Municipal",
           "db_id": 10331
         },
         {
-          "club": "CSD Xelajú MC",
+          "club": "Xelajú",
           "db_id": 10713
         },
         {
-          "club": "Deportivo Mixco",
+          "club": "Mixco",
           "db_id": 10914
         },
         {
@@ -67,14 +67,14 @@
           "from": "Primera División de Ascenso Guatemala (promoted 2025-26)"
         },
         {
-          "club": "CSD Suchitepéquez",
+          "club": "Suchitepéquez",
           "db_id": 10719,
           "from": "Primera División de Ascenso Guatemala (promoted 2025-26)"
         }
       ],
       "leaving": [
         {
-          "club": "CD Achuapa",
+          "club": "Achuapa",
           "db_id": 10720,
           "to_league": "Primera División de Ascenso Guatemala",
           "why": "relegated (Clausura 2026)"
@@ -121,7 +121,7 @@
           "db_id": 10938
         },
         {
-          "club": "CD Iztapa",
+          "club": "Iztapa",
           "db_id": 10926
         },
         {
@@ -137,7 +137,7 @@
           "db_id": 10721
         },
         {
-          "club": "CD Achuapa",
+          "club": "Achuapa",
           "db_id": 10720,
           "from": "Liga Nacional de Guatemala (relegated)"
         },
@@ -151,7 +151,7 @@
           "db_id": 10535
         },
         {
-          "club": "CSD Chiquimulilla",
+          "club": "Chiquimulilla",
           "db_id": 10534
         },
         {
@@ -159,7 +159,7 @@
           "db_id": 10583
         },
         {
-          "club": "CSD Sacachispas",
+          "club": "Sacachispas",
           "db_id": 10718
         },
         {
@@ -182,7 +182,7 @@
           "from": "group B, promoted from the Segunda División (not in the database)"
         },
         {
-          "club": "CSD Sayaxché",
+          "club": "Sayaxché",
           "db_id": null,
           "from": "group B, promoted from the Segunda División (not in the database)"
         }
@@ -195,7 +195,7 @@
           "why": "promoted"
         },
         {
-          "club": "CSD Suchitepéquez",
+          "club": "Suchitepéquez",
           "db_id": 10719,
           "to_league": "Liga Nacional de Guatemala",
           "why": "promoted"
@@ -207,19 +207,19 @@
           "why": "relegated to the Segunda División (not in the database)"
         },
         {
-          "club": "CD Nueva Concepción",
+          "club": "Nueva Concepción",
           "db_id": 10916,
           "to_league": null,
           "why": "relegated to the Segunda División (not in the database)"
         },
         {
-          "club": "CSD Carchá",
+          "club": "Carchá",
           "db_id": 10715,
           "to_league": null,
           "why": "relegated to the Segunda División (not in the database)"
         },
         {
-          "club": "CSD Ipala",
+          "club": "Ipala",
           "db_id": 10584,
           "to_league": null,
           "why": "place taken over by Champ's Guatemala for 2026-27"
@@ -782,7 +782,7 @@
           ]
         },
         {
-          "name": "CSD Sayaxché",
+          "name": "Sayaxché",
           "short_name": "Sayaxché",
           "sources": [
             "https://es.wikipedia.org/wiki/Torneo_Apertura_2026_Primera_Divisi%C3%B3n_(Guatemala)"

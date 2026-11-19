@@ -37,6 +37,12 @@ export interface BracketRound {
   name: string;
   date: string | null;
   ties: BracketTie[];
+  /**
+   * Whether this round is the round before it, folded in half: its ties are that round's winners
+   * two by two, in its order. Only such rounds belong on one board — where a round is drawn afresh
+   * the winner of the first tie can meet the winner of the last, and no line joins them.
+   */
+  bracketed: boolean;
 }
 
 /** A cup's rounds as the bracket wants them, with your own club's ties picked out. */
@@ -47,6 +53,7 @@ export function cupBracket(rounds: CupRound[], clubId: number | null): BracketRo
     name: r.name,
     date: r.date,
     ties: r.ties.map(t => cupTie(t, clubId)),
+    bracketed: r.bracketed,
   }));
 }
 
@@ -306,14 +313,33 @@ export class Bracket {
   private readonly boardRounds = computed(() => {
     const rounds = this.rounds();
     if (rounds.length === 0) return [];
-    // the last four rounds a cup has are its board: the sixteen, the quarters, the semis and the
-    // final. They are drawn whole from the start — a round nobody has reached yet stands there
-    // with its ties waiting, so the way to the final is on screen from the first day
-    const board = rounds.slice(-4);
-    return board.map((round, i) => {
-      const expected = Math.max(2 ** (board.length - 1 - i), round.ties.length);
+    // the board is the run of rounds at the end that really do fold into one another: from the
+    // final back, a round is taken while the one after it is that round halved — its ties the
+    // round's winners, two by two, in its order. That is what lets a club be followed down one
+    // side of the board. A round clubs enter at is drawn among them all, so the sides mean
+    // nothing across it and the board stops there; it is read as a round of its own instead.
+    // Four columns at most, which is the sixteen, the quarters, the semis and the final.
+    const last = rounds.length - 1;
+    let first = last;
+    while (first > 0 && rounds[first].bracketed && last - first + 1 < 4) first--;
+    const board = rounds.slice(first);
+    // how wide the board is at its first column. Taken from whichever of its rounds has been
+    // drawn, each one standing for twice the next — not from the number of columns, which would
+    // make the sixteen eight ties whatever the competition actually plays. A board padded to a
+    // size the round does not have puts the empty slots at the end, where the ties they stand in
+    // for are not: the winners of the third and fourth ties would then feed a slot on the far
+    // side of the board, and a club would cross it on its way through.
+    const drawn = Math.max(0, ...board.map((r, i) => r.ties.length * 2 ** i));
+    const widest = drawn > 0 ? drawn : 2 ** (board.length - 1);
+    const filled = board.map((round, i) => {
+      const expected = Math.max(Math.ceil(widest / 2 ** i), round.ties.length);
       return { ...round, ties: this.fillOut(round, expected) };
     });
+    // a round of one tie is the end of the board, whatever the competition calls it and whatever
+    // stands behind it in the file. Both halves meet in it, so there is nothing left for a column
+    // after it to be fed by, and drawing one would put a club on a line it never travelled.
+    const one = filled.findIndex(r => r.ties.length === 1);
+    return one < 0 ? filled : filled.slice(0, one + 1);
   });
 
   /** A round's ties, with the ones nobody has reached yet standing as empty slots. */

@@ -192,6 +192,80 @@
   ],
   "groups": [],
   "cups": [],
+  "continental": {
+    "concacaf": {
+      "places": [
+        {
+          "slots": [
+            "LMX1"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Clausura"
+          },
+          "note": "the Clausura champion, into the round of 16"
+        },
+        {
+          "slots": [
+            "LMX2"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Apertura"
+          },
+          "note": "the Apertura champion"
+        },
+        {
+          "slots": [
+            "LMX3"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "runner_up"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "LMX4"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "runner_up"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "LMX5",
+            "LMX6"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the best two on the aggregate table not yet in"
+        },
+        {
+          "slots": [
+            "Liga MX clubs"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 2,
+      "feeds": [],
+      "verify": [
+        "the Apertura and the Clausura of the season before feed the Champions Cup: the Apertura 2025 and the Clausura 2026 the 2027 edition",
+        "verify: which champion enters the round of 16, and that the runners-up are the finals' losers (modelled as each tournament's 2nd)"
+      ]
+    }
+  },
   "excluded": [
     {
       "source": "Copa MX",

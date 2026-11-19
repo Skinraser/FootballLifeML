@@ -121,6 +121,19 @@ export class CompetitionEditor {
     this.edit(c => c.entry.extra.push({ name: 'Extra places', count: 1, stage: '', rule: '' }));
   }
 
+  protected setFrom(x: CompetitionDef['entry']['extra'][number], from: string) {
+    this.edit(() => {
+      x.from = from.trim() || null;
+      if (x.from) {
+        x.stages ??= [];
+        x.places = x.places?.length === 2 ? x.places : [1, 1];
+        x.fallback ??= [];
+      }
+    });
+  }
+
+  protected list(text: string) { return text.split(',').map(t => t.trim()).filter(t => t.length > 0); }
+
   protected addMember() {
     this.edit(c => c.entry.members.push({ code: '', only: [], note: '' }));
   }

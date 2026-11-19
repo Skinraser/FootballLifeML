@@ -29,45 +29,45 @@
           "db_id": 4230
         },
         {
-          "club": "Europa Point FC",
+          "club": "Europa Point",
           "db_id": 4235
         },
         {
-          "club": "FC Hound Dogs",
+          "club": "Hound Dogs",
           "db_id": 4232
         },
         {
-          "club": "Glacis United FC",
+          "club": "Glacis United",
           "db_id": 4227
         },
         {
-          "club": "Lincoln Red Imps FC",
+          "club": "Lincoln Red Imps",
           "db_id": 4228
         },
         {
-          "club": "Lions Gibraltar FC",
+          "club": "Lions Gibraltar",
           "db_id": 4229
         },
         {
-          "club": "Lynx FC",
+          "club": "Lynx",
           "db_id": 4231
         },
         {
-          "club": "Magpies FCB",
+          "club": "Magpies",
           "db_id": 4234
         },
         {
-          "club": "Mons Calpe SC",
+          "club": "Mons Calpe",
           "db_id": 4233
         },
         {
-          "club": "St Joseph's FC",
+          "club": "St Joseph's",
           "db_id": 4226
         }
       ],
       "leaving": [
         {
-          "club": "Manchester 62 FC",
+          "club": "Manchester 62",
           "db_id": 4225,
           "to_league": null,
           "why": "refused a 2026-27 licence and folded (May 2026)"

@@ -1,0 +1,334 @@
+{
+ "id": "sud",
+ "name": "Copa Sudamericana",
+ "short": "Sudamericana",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "BRA",
+     "ARG"
+    ],
+    "places": [
+     {
+      "slot": "S1",
+      "stage": "sud-gs",
+      "count": 1
+     },
+     {
+      "slot": "S2",
+      "stage": "sud-gs",
+      "count": 1
+     },
+     {
+      "slot": "S3",
+      "stage": "sud-gs",
+      "count": 1
+     },
+     {
+      "slot": "S4",
+      "stage": "sud-gs",
+      "count": 1
+     },
+     {
+      "slot": "S5",
+      "stage": "sud-gs",
+      "count": 1
+     },
+     {
+      "slot": "S6",
+      "stage": "sud-gs",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CHI",
+     "COL",
+     "BOL",
+     "ECU",
+     "PAR",
+     "PER",
+     "URU",
+     "VEN"
+    ],
+    "places": [
+     {
+      "slot": "S1",
+      "stage": "sud-s1",
+      "count": 1
+     },
+     {
+      "slot": "S2",
+      "stage": "sud-s1",
+      "count": 1
+     },
+     {
+      "slot": "S3",
+      "stage": "sud-s1",
+      "count": 1
+     },
+     {
+      "slot": "S4",
+      "stage": "sud-s1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "The champion gets a Libertadores place, not a Sudamericana one"
+  ]
+ },
+ "stages": [
+  {
+   "id": "sud-s1",
+   "name": "First stage",
+   "kind": "knockout",
+   "clubs": 32,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "pots",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "sud-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-03-03"
+   ],
+   "notes": [
+    "Each country's 4 clubs play each other; from 2027 over two legs"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 32,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 8,
+   "meetings": 2,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "red_cards",
+    "yellow_cards",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "sud-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "to": "sud-kpo",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-04-07",
+    "2026-04-14",
+    "2026-04-28",
+    "2026-05-05",
+    "2026-05-19",
+    "2026-05-26"
+   ],
+   "notes": [
+    "The Libertadores third-stage losers are in pot 4"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-kpo",
+   "name": "Knockout round play-offs",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "sud-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-21",
+    "2026-07-28"
+   ],
+   "notes": [
+    "Sudamericana runners-up (seeds 9–16) against Libertadores thirds (17–24): 9v24, 10v23 …"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "sud-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-11",
+    "2026-08-18"
+   ],
+   "notes": [
+    "Seeds by group-stage record; the higher seed hosts the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "sud-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-08",
+    "2026-09-15"
+   ],
+   "notes": [
+    "S1 = A v H, S2 = B v G, S3 = C v F, S4 = D v E"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "sud-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-10-13",
+    "2026-10-20"
+   ],
+   "notes": [
+    "S1 v S4, S2 v S3"
+   ],
+   "verify": []
+  },
+  {
+   "id": "sud-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2026-11-21"
+   ],
+   "venue": "Estadio Metropolitano, Barranquilla",
+   "notes": [
+    "One match at a venue picked in advance"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

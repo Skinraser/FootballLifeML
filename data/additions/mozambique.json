@@ -28,7 +28,7 @@
           "db_id": 8146
         },
         {
-          "club": "Associação Black Bulls",
+          "club": "Black Bulls",
           "db_id": 8974
         },
         {
@@ -78,7 +78,7 @@
           "from": "promoted from the second division"
         },
         {
-          "club": "Clube de Desportos do Maxaquene",
+          "club": "Maxaquene",
           "db_id": null,
           "from": "promoted from the second division"
         }
@@ -561,7 +561,7 @@
           ]
         },
         {
-          "name": "Clube de Desportos do Maxaquene",
+          "name": "Maxaquene",
           "short_name": "Maxaquene",
           "sources": [
             "https://www.rsssf.org/tablesm/moz2026.html",

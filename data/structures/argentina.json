@@ -892,70 +892,177 @@
       ]
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Apertura"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Clausura"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "arg-copa"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4",
+            "5",
+            "6"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the best three not yet in on the season's aggregate table"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S5"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S6"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "2026 editions, docs/continental/conmebol.md, \"How each country fills its places\": Apertura champion, Clausura champion, Copa Argentina winner, then the best 3 not yet in on the aggregate; Sudamericana the next 6 on the aggregate (the body's S1-S6)"
+      ]
+    }
+  },
   "excluded": [],
   "regions": [
     {
       "id": "metro",
       "name": "Buenos Aires and its suburbs",
       "clubs": [
-        "Argentinos Jrs.",
-        "Arsenal Fútbol Club de Sarandí",
+        "Acassuso",
+        "All Boys",
+        "Almagro",
+        "Almirante Brown",
+        "Argentino de Merlo",
+        "Argentino de Quilmes",
+        "Argentinos Juniors",
+        "Arsenal de Sarandí",
+        "Atlanta",
+        "Banfield",
         "Barracas Central",
-        "Boca",
-        "Camioneros",
-        "Chacarita Jrs.",
-        "Club Almagro",
-        "Club Almirante Brown",
-        "Club Atlético Acassuso",
-        "Club Atlético All Boys",
-        "Club Atlético Argentino de Merlo",
-        "Club Atlético Argentino de Quilmes",
-        "Club Atlético Atlanta",
-        "Club Atlético Banfield",
-        "Club Atlético Brown de Adrogué",
-        "Club Atlético Colegiales",
-        "Club Atlético Estudiantes de Buenos Aires",
-        "Club Atlético Huracán",
-        "Club Atlético Ituzaingó",
-        "Club Atlético Lanús",
-        "Club Atlético Los Andes",
-        "Club Atlético Platense",
-        "Club Atlético San Miguel",
-        "Club Atlético San Telmo",
-        "Club Atlético Talleres de Remedios de Escalada",
-        "Club Atlético Temperley",
-        "Club Atlético Tigre",
-        "Club Comunicaciones",
-        "Club Deportivo Armenio",
-        "Club Deportivo Morón",
-        "Club Deportivo Riestra",
-        "Club Estudiantes de La Plata",
-        "Club Ferro Carril Oeste",
-        "Club Social y Deportivo San Martín de Burzaco",
-        "Club Sportivo Dock Sud",
-        "Club Sportivo Italiano",
-        "Club Villa Dálmine",
-        "Club de Gimnasia y Esgrima La Plata",
-        "Def. de Belgrano",
+        "Boca Juniors",
+        "Brown de Adrogué",
+        "Chacarita Juniors",
+        "Colegiales",
+        "Comunicaciones",
         "Defensa y Justicia",
+        "Defensores de Belgrano",
         "Defensores Unidos",
-        "Dep. Laferrere",
-        "Dep. Merlo",
+        "Deportivo Armenio",
+        "Deportivo Camioneros",
+        "Deportivo Laferrere",
+        "Deportivo Merlo",
+        "Deportivo Morón",
+        "Deportivo Riestra",
+        "Dock Sud",
+        "Estudiantes de Buenos Aires",
+        "Estudiantes de La Plata",
         "Excursionistas",
+        "Ferro Carril Oeste",
+        "Ferrocarril Midland",
         "Flandria",
+        "Gimnasia y Esgrima La Plata",
+        "Huracán",
         "Independiente",
+        "Ituzaingó",
+        "Lanús",
         "Liniers",
-        "Midland",
+        "Los Andes",
         "Nueva Chicago",
-        "Quilmes Atlético Club",
+        "Platense",
+        "Quilmes",
         "Racing Club",
-        "Real Pilar Fútbol Club",
+        "Real Pilar",
         "River Plate",
         "San Lorenzo",
+        "San Martín de Burzaco",
+        "San Miguel",
+        "San Telmo",
+        "Sportivo Italiano",
+        "Talleres de Remedios de Escalada",
+        "Temperley",
+        "Tigre",
         "Tristán Suárez",
         "UAI Urquiza",
+        "Villa Dálmine",
         "Villa San Carlos",
-        "Vélez"
+        "Vélez Sarsfield"
       ],
       "verify": [
         "the third level is two competitions, not two halves of one: the Primera B Metropolitana is for the clubs of Buenos Aires and the Torneo Federal A for the rest of the country, and a club belongs to one of them by where it is"
@@ -965,72 +1072,72 @@
       "id": "interior",
       "name": "The interior",
       "clubs": [
-        "Agropecuario Argentino",
+        "9 de Julio de Rafaela",
+        "Agropecuario",
+        "Aldosivi",
         "Alvarado",
-        "Asociación Atlética Estudiantes de Río Cuarto",
-        "Atl. Rafaela",
-        "Atlético Club San Martín de Mendoza",
-        "Atlético Escobar",
+        "Argentino de Monte Maíz",
+        "Atenas de Río Cuarto",
+        "Atlético de Rafaela",
+        "Atlético Tucumán",
+        "Bartolomé Mitre",
+        "Belgrano",
         "Boca Unidos",
+        "Central Córdoba",
+        "Central Norte",
         "Chaco For Ever",
-        "Club Atlético 9 de Julio de Rafaela",
-        "Club Atlético Aldosivi",
-        "Club Atlético Bartolomé Mitre de Posadas",
-        "Club Atlético Belgrano",
-        "Club Atlético Central Norte de Salta",
-        "Club Atlético Costa Brava de General Pico",
-        "Club Atlético Defensores de Vilelas",
-        "Club Atlético Germinal de Rawson",
-        "Club Atlético Gimnasia y Esgrima de Jujuy",
-        "Club Atlético Gimnasia y Esgrima de Mendoza",
-        "Club Atlético Güemes de Santiago del Estero",
-        "Club Atlético Huracán de Las Heras",
-        "Club Atlético Independiente de Chivilcoy",
-        "Club Atlético Kimberley",
-        "Club Atlético Mitre de Santiago del Estero",
-        "Club Atlético Racing de Córdoba",
-        "Club Atlético San Martín de San Juan",
-        "Club Atlético San Martín de Tucumán",
-        "Club Atlético Sarmiento de Junín",
-        "Club Atlético Sarmiento de La Banda",
-        "Club Atlético Sarmiento de Resistencia",
-        "Club Atlético Tucumán",
-        "Club Atlético Unión de Santa Fe",
-        "Club Central Córdoba de Santiago del Estero",
-        "Club Cipolletti",
-        "Club Ciudad de Bolívar",
-        "Club Defensores de Belgrano de Villa Ramallo",
-        "Club Deportivo Argentino de Monte Maíz",
-        "Club Deportivo Maipú",
-        "Club Deportivo Rincón",
-        "Club Gimnasia y Esgrima de Concepción del Uruguay",
-        "Club Guillermo Brown de Puerto Madryn",
-        "Club S.C. y D. Gimnasia y Esgrima de Chivilcoy",
-        "Club Social y Deportivo Sol de Mayo de Viedma",
-        "Club Sol de América de Formosa",
-        "Club Sportivo General San Martín de Formosa",
-        "Club Sportivo y Biblioteca Atenas de Río Cuarto",
+        "Cipolletti",
+        "Ciudad de Bolívar",
         "Colón",
+        "Costa Brava",
         "Círculo Deportivo",
-        "Dep. Madryn",
+        "Defensores de Belgrano de Villa Ramallo",
+        "Defensores de Vilelas",
+        "Deportivo Madryn",
+        "Deportivo Maipú",
+        "Deportivo Rincón",
         "Douglas Haig",
         "El Linqueño",
-        "Fundación Amigos por el Deporte",
+        "Escobar FC",
+        "Estudiantes de Río Cuarto",
+        "FADEP",
+        "Germinal",
+        "Gimnasia y Esgrima de Chivilcoy",
+        "Gimnasia y Esgrima de Concepción del Uruguay",
+        "Gimnasia y Esgrima de Jujuy",
+        "Gimnasia y Esgrima de Mendoza",
         "Gimnasia y Tiro",
         "Godoy Cruz",
+        "Guillermo Brown",
+        "Güemes",
+        "Huracán Las Heras",
+        "Independiente de Chivilcoy",
         "Independiente Rivadavia",
         "Instituto",
-        "Juv. Antoniana",
-        "Juv. Unida Universitario",
-        "Newell's",
+        "Juventud Antoniana",
+        "Juventud Unida Universitario",
+        "Kimberley",
+        "Mitre",
+        "Newell's Old Boys",
         "Olimpo",
         "Patronato",
+        "Racing de Córdoba",
         "Rosario Central",
+        "San Martín de Formosa",
+        "San Martín de Mendoza",
+        "San Martín de San Juan",
+        "San Martín de Tucumán",
         "Santamarina",
-        "Sp. Belgrano",
-        "Sp. Las Parejas",
-        "Talleres",
+        "Sarmiento",
+        "Sarmiento de La Banda",
+        "Sarmiento de Resistencia",
+        "Sol de América de Formosa",
+        "Sol de Mayo",
+        "Sportivo Belgrano",
+        "Sportivo Las Parejas",
+        "Talleres de Córdoba",
         "Tucumán Central",
+        "Unión de Santa Fe",
         "Villa Mitre"
       ],
       "verify": []

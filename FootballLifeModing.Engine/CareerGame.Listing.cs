@@ -238,24 +238,31 @@ public sealed partial class CareerGame
                 WHERE c.kind = 0 AND c.parent_club_id IS NULL AND c.competition_id IS NOT NULL AND s.club_id <> @yours
                 """, new { yours })
             .Select(x => new Suitor(x.Club, x.Strength, x.Room, x.Budget)).OrderByDescending(x => x.Strength).ToList();
+        if (clubs.Count == 0) return;
         foreach (var x in listed)
         {
             var rng = Seeded.Rng(c.Seed, 27, x.Player * 100_000 + d.DayNumber);
             if (rng.NextDouble() >= WorldListedBidChance) continue;
             var age = Domain.Model.PlayerItem.AgeAt(x.Birth, d);
             var below = 3 + SquadAges.Allowance(age);
-            // the clubs whose eleven puts him in their band — a younger man further below it — with the fee
+            var value = Economy.Value((int)x.Level, age);
+            string StatusAt(Suitor s) => x.Level >= s.Strength ? SquadStatus.Regular : age <= 20 ? SquadStatus.Youth : SquadStatus.Rotation;
+            // the clubs whose eleven puts him in their band — a younger man further below it — with the
+            // fee and the room for what he would be paid there. A man better than every side in the
+            // world is in the band of the best of them: being better than all of them does not leave
+            // him without a buyer
+            var lowest = Math.Min(x.Level - 5, clubs[Math.Min(StarBuyers, clubs.Count) - 1].Strength);
             var suitors = new List<Suitor>();
-            for (var i = FirstAtOrBelow(clubs, x.Level + below); i < clubs.Count && clubs[i].Strength >= x.Level - 5 && suitors.Count < Suitors; i++)
-                if (clubs[i].Club != x.Club && clubs[i].Budget >= x.Asking) suitors.Add(clubs[i]);
+            for (var i = FirstAtOrBelow(clubs, x.Level + below); i < clubs.Count && clubs[i].Strength >= lowest && suitors.Count < Suitors; i++)
+                if (clubs[i].Club != x.Club && clubs[i].Budget >= x.Asking
+                    && WageOffered(value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0) <= clubs[i].Room)
+                    suitors.Add(clubs[i]);
             if (suitors.Count == 0) continue;
             var buyer = suitors[rng.Next(suitors.Count)];
-            var value = Economy.Value((int)x.Level, age);
-            var status = x.Level >= buyer.Strength ? SquadStatus.Regular : age <= 20 ? SquadStatus.Youth : SquadStatus.Rotation;
+            var status = StatusAt(buyer);
             // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
-            var wage = WageOffered(value, status, x.Wage, buyer.Room);
-            if (wage > buyer.Room) continue;
-            if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club).Goes) continue;
+            var wage = WageOffered(value, status, x.Wage, buyer.Room, age, 0);
+            if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club, buyer.Club).Goes) continue;
             // a club that sold him itself lately wants a reason to have him back (BuyBackReason)
             var sold = _conn.Rows<(long Id, long? Level)>("""
                 SELECT id, level FROM transfer WHERE from_club_id = @buyer AND player_id = @player AND date >= @since
@@ -269,6 +276,9 @@ public sealed partial class CareerGame
             buyer.Room -= wage;
         }
     }
+
+    /// <summary>How many of the world's strongest sides are always in the band of a man better than all of them.</summary>
+    const int StarBuyers = 10;
 
     /// <summary>A club that could buy a listed man this week, with what it has left to spend.</summary>
     sealed class Suitor(long club, double strength, long room, long budget)

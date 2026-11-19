@@ -28,51 +28,51 @@
       ],
       "line_up": [
         {
-          "club": "Club Cerro Porteño",
+          "club": "Cerro Porteño",
           "db_id": 11053
         },
         {
-          "club": "Club Deportivo Recoleta",
+          "club": "Recoleta",
           "db_id": 11936
         },
         {
-          "club": "Club Guaraní",
+          "club": "Guaraní",
           "db_id": 11162
         },
         {
-          "club": "Club Libertad",
+          "club": "Libertad",
           "db_id": 11072
         },
         {
-          "club": "Club Nacional",
+          "club": "Nacional Asunción",
           "db_id": 11938
         },
         {
-          "club": "Club Olimpia",
+          "club": "Olimpia",
           "db_id": 11054
         },
         {
-          "club": "Club Rubio Ñu",
+          "club": "Rubio Ñu",
           "db_id": 11937
         },
         {
-          "club": "Club Sportivo 2 de Mayo (PJC)",
+          "club": "2 de Mayo",
           "db_id": 11933
         },
         {
-          "club": "Club Sportivo Ameliano",
+          "club": "Sportivo Ameliano",
           "db_id": 11941
         },
         {
-          "club": "Club Sportivo Luqueño",
+          "club": "Sportivo Luqueño",
           "db_id": 11163
         },
         {
-          "club": "Club Sportivo San Lorenzo",
+          "club": "Sportivo San Lorenzo",
           "db_id": 11931
         },
         {
-          "club": "Club Sportivo Trinidense",
+          "club": "Sportivo Trinidense",
           "db_id": 11935
         }
       ],
@@ -91,43 +91,43 @@
       ],
       "line_up": [
         {
-          "club": "Club 12 de Junio",
+          "club": "12 de Junio",
           "db_id": 11669
         },
         {
-          "club": "Club Atlético Tembetary",
+          "club": "Tembetary",
           "db_id": 11934
         },
         {
-          "club": "Club Deportivo Capiatá",
+          "club": "Deportivo Capiatá",
           "db_id": 12030
         },
         {
-          "club": "Club Deportivo Santaní",
+          "club": "Deportivo Santaní",
           "db_id": 12031
         },
         {
-          "club": "Club Fernando de la Mora",
+          "club": "Fernando de la Mora",
           "db_id": 11942
         },
         {
-          "club": "Club General Caballero de Juan León Mallorquín",
+          "club": "General Caballero JLM",
           "db_id": 12034
         },
         {
-          "club": "Club Sol de América",
+          "club": "Sol de América",
           "db_id": 11201
         },
         {
-          "club": "Club Sportivo Carapeguá",
+          "club": "Sportivo Carapeguá",
           "db_id": 12032
         },
         {
-          "club": "Encarnación Fútbol Club",
+          "club": "Encarnación FC",
           "db_id": 11670
         },
         {
-          "club": "Guaireña Fútbol Club",
+          "club": "Guaireña",
           "db_id": 12033
         },
         {
@@ -135,20 +135,20 @@
           "db_id": 11940
         },
         {
-          "club": "Resistencia Sport Club",
+          "club": "Resistencia",
           "db_id": 11932
         },
         {
-          "club": "Tacuary FBC",
+          "club": "Tacuary",
           "db_id": 11939
         },
         {
-          "club": "Club 3 de Noviembre",
+          "club": "3 de Noviembre",
           "db_id": 12859,
           "from": "Paraguay Primera B Metropolitana"
         },
         {
-          "club": "Club Benjamín Aceval",
+          "club": "Benjamín Aceval",
           "db_id": 12902,
           "from": "Paraguay Primera B Metropolitana"
         },
@@ -160,19 +160,19 @@
       ],
       "leaving": [
         {
-          "club": "Club River Plate",
+          "club": "River Plate Asunción",
           "db_id": 11943,
           "to_league": "Paraguay Primera B Metropolitana",
           "why": "relegated after 2025"
         },
         {
-          "club": "Club Guaraní de Fram",
+          "club": "Guaraní de Fram",
           "db_id": 11749,
           "to_league": null,
           "why": "relegated to the Primera B Nacional (not in the database)"
         },
         {
-          "club": "Pastoreo Fútbol Club",
+          "club": "Pastoreo",
           "db_id": 11455,
           "to_league": null,
           "why": "relegated to the Primera B Nacional (not in the database)"
@@ -503,7 +503,7 @@
       ],
       "line_up": [
         {
-          "club": "12 de Octubre FC",
+          "club": "12 de Octubre",
           "db_id": 12845
         },
         {
@@ -519,39 +519,39 @@
           "db_id": 12853
         },
         {
-          "club": "Club 29 de Setiembre de Barrio Molino - Luque",
+          "club": "29 de Setiembre",
           "db_id": 12858
         },
         {
-          "club": "Club Atlético Colegiales",
+          "club": "Colegiales Lambaré",
           "db_id": 12128
         },
         {
-          "club": "Club Olimpia de Itá",
+          "club": "Olimpia de Itá",
           "db_id": 12864
         },
         {
-          "club": "Club Presidente Hayes",
+          "club": "Presidente Hayes",
           "db_id": 12846
         },
         {
-          "club": "Club Silvio Pettirossi (Asunción)",
+          "club": "Silvio Pettirossi",
           "db_id": 12857
         },
         {
-          "club": "Club Sport Colombia",
+          "club": "Sport Colombia",
           "db_id": 12851
         },
         {
-          "club": "Club Sportivo Iteño",
+          "club": "Sportivo Iteño",
           "db_id": 12847
         },
         {
-          "club": "Club Sportivo Limpeño",
+          "club": "Sportivo Limpeño",
           "db_id": 12906
         },
         {
-          "club": "Cristóbal Colón FBC de J. A. Saldívar",
+          "club": "Cristóbal Colón JAS",
           "db_id": 12907
         },
         {
@@ -559,42 +559,42 @@
           "db_id": 12901
         },
         {
-          "club": "Club River Plate",
+          "club": "River Plate Asunción",
           "db_id": 11943,
           "from": "Paraguay Second Division Intermedia"
         },
         {
-          "club": "Club 1° de Marzo",
+          "club": "1° de Marzo",
           "db_id": null,
           "from": "Primera C 2025 champion"
         },
         {
-          "club": "Club 12 de Octubre de Santo Domingo",
+          "club": "12 de Octubre de Santo Domingo",
           "db_id": null,
           "from": "Primera C 2025 runner-up"
         }
       ],
       "leaving": [
         {
-          "club": "Club 3 de Noviembre",
+          "club": "3 de Noviembre",
           "db_id": 12859,
           "to_league": "Paraguay Second Division Intermedia",
           "why": "promoted (runner-up, won play-off vs 15 de Mayo)"
         },
         {
-          "club": "Club Benjamín Aceval",
+          "club": "Benjamín Aceval",
           "db_id": 12902,
           "to_league": "Paraguay Second Division Intermedia",
           "why": "promoted as 2025 champion"
         },
         {
-          "club": "Club Fulgencio Yegros",
+          "club": "Fulgencio Yegros",
           "db_id": 12904,
           "to_league": null,
           "why": "relegated to the Primera C (not in the database)"
         },
         {
-          "club": "Club General Díaz",
+          "club": "General Díaz",
           "db_id": 12855,
           "to_league": null,
           "why": "relegated to the Primera C (not in the database)"
@@ -602,7 +602,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Club 1° de Marzo",
+          "name": "1° de Marzo",
           "short_name": "1° de Marzo",
           "sources": [
             "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_B_2026_(Paraguay)",
@@ -902,7 +902,7 @@
           ]
         },
         {
-          "name": "Club 12 de Octubre de Santo Domingo",
+          "name": "12 de Octubre de Santo Domingo",
           "short_name": "12 de Octubre SD",
           "sources": [
             "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_B_2026_(Paraguay)",
@@ -1122,7 +1122,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Club Olimpia de Itá",
+          "club": "Olimpia de Itá",
           "sources": [
             "https://es.besoccer.com/equipo/plantilla/olimpia-ita"
           ],
@@ -1292,7 +1292,7 @@
           ]
         },
         {
-          "club": "Club Presidente Hayes",
+          "club": "Presidente Hayes",
           "sources": [
             "https://es.besoccer.com/equipo/plantilla/presidente-hayes"
           ],
@@ -1456,7 +1456,7 @@
           ]
         },
         {
-          "club": "Club Sportivo Iteño",
+          "club": "Sportivo Iteño",
           "sources": [
             "https://es.besoccer.com/equipo/plantilla/sportivo-iteno"
           ],

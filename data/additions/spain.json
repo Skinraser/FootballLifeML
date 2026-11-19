@@ -338,8 +338,8 @@
           ]
         },
         {
-          "name": "Valladolid B",
-          "short_name": "Valladolid B",
+          "name": "Valladolid Promesas",
+          "short_name": "Valladolid Promesas",
           "sources": [
             "https://en.wikipedia.org/wiki/Real_Valladolid_Promesas",
             "https://www.realvalladolid.es/noticias/cronica-j8-guadalajara-real-valladolid-promesas"
@@ -620,7 +620,7 @@
       ],
       "squad_additions": [
         {
-          "club": "R. Madrid C",
+          "club": "Real Madrid C",
           "sources": [
             "https://en.wikipedia.org/wiki/Real_Madrid_C",
             "https://www.sofascore.com/football/team/real-madrid-c/490780"
@@ -935,7 +935,7 @@
           ]
         },
         {
-          "club": "A. Madrid C",
+          "club": "Atlético Madrid C",
           "sources": [
             "https://www.atleticodemadrid.com/equipos/atletico-de-madrid-c-2026-2027",
             "https://en.wikipedia.org/wiki/Atl%C3%A9tico_Madrid_C"
@@ -1213,7 +1213,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "A. Bilbao C",
+          "club": "Basconia",
           "sources": [
             "https://en.wikipedia.org/wiki/CD_Basconia",
             "https://www.besoccer.com/team/squad/basconia"

@@ -14,19 +14,19 @@
       ],
       "line_up": [
         {
-          "club": "FK Žalgiris",
+          "club": "Žalgiris",
           "db_id": 526
         },
         {
-          "club": "FK Kauno Žalgiris",
+          "club": "Kauno Žalgiris",
           "db_id": 4523
         },
         {
-          "club": "FC Hegelmann",
+          "club": "Hegelmann",
           "db_id": 2745
         },
         {
-          "club": "FK Sūduva",
+          "club": "Sūduva",
           "db_id": 4583
         },
         {
@@ -34,11 +34,11 @@
           "db_id": 4527
         },
         {
-          "club": "FK Banga",
+          "club": "Banga",
           "db_id": 713
         },
         {
-          "club": "FC Džiugas",
+          "club": "Džiugas",
           "db_id": 714
         },
         {
@@ -46,11 +46,11 @@
           "db_id": 4533
         },
         {
-          "club": "FK TransINVEST",
+          "club": "TransINVEST",
           "db_id": 2749
         },
         {
-          "club": "FK Riteriai",
+          "club": "Riteriai",
           "db_id": 4543,
           "from": "no league in the database; started the 2026 season, withdrew mid-season"
         }
@@ -75,7 +75,7 @@
           "db_id": 4538
         },
         {
-          "club": "DFK Dainava",
+          "club": "Dainava",
           "db_id": 4529
         },
         {
@@ -83,27 +83,27 @@
           "db_id": 2440
         },
         {
-          "club": "FC Be1",
+          "club": "Be1",
           "db_id": 3171
         },
         {
-          "club": "FC Hegelmannn B",
+          "club": "Hegelmann B",
           "db_id": 2746
         },
         {
-          "club": "FC Neptūnas",
+          "club": "Neptūnas",
           "db_id": 2441
         },
         {
-          "club": "FK Atmosfera",
+          "club": "Atmosfera",
           "db_id": 4534
         },
         {
-          "club": "FK Babrungas",
+          "club": "Babrungas",
           "db_id": 4582
         },
         {
-          "club": "FK Ekranas",
+          "club": "Ekranas",
           "db_id": 503
         },
         {
@@ -111,23 +111,23 @@
           "db_id": 4535
         },
         {
-          "club": "FK Kauno Žalgiris B",
+          "club": "Kauno Žalgiris B",
           "db_id": 4532
         },
         {
-          "club": "FK Minija",
+          "club": "Minija",
           "db_id": 4544
         },
         {
-          "club": "FK Tauras",
+          "club": "Tauras",
           "db_id": 715
         },
         {
-          "club": "FK Žalgiris B",
+          "club": "Žalgiris B",
           "db_id": 527
         },
         {
-          "club": "FK TransINVEST B",
+          "club": "TransINVEST B",
           "db_id": null
         },
         {
@@ -138,7 +138,7 @@
       ],
       "leaving": [
         {
-          "club": "FK Nevėžis",
+          "club": "Nevėžis",
           "db_id": 4581,
           "to_league": null,
           "why": "plays the 2026 II Lyga A divizionas (not in the database)"
@@ -152,7 +152,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FK TransINVEST B",
+          "name": "TransINVEST B",
           "short_name": "TransINVEST B",
           "sources": [
             "https://1lyga.lt/klubas/fk-transinvest-b/",
@@ -656,7 +656,7 @@
       ],
       "squad_additions": [
         {
-          "club": "DFK Dainava",
+          "club": "Dainava",
           "sources": [
             "https://1lyga.lt/klubas/dfk-dainava/",
             "https://www.soccerway.com/team/dainava-alytus/OnVA3S0I/squad/"
@@ -905,7 +905,7 @@
           ]
         },
         {
-          "club": "FC Hegelmannn B",
+          "club": "Hegelmann B",
           "sources": [
             "https://1lyga.lt/klubas/fc-hegelmann-b/",
             "https://fchegelmann.com/b-komanda/"
@@ -1253,7 +1253,7 @@
           ]
         },
         {
-          "club": "FK Kauno Žalgiris B",
+          "club": "Kauno Žalgiris B",
           "sources": [
             "https://1lyga.lt/klubas/fk-kauno-zalgiris-b/"
           ],
@@ -1368,7 +1368,7 @@
           ]
         },
         {
-          "club": "FK Žalgiris B",
+          "club": "Žalgiris B",
           "sources": [
             "https://1lyga.lt/klubas/fk-zalgiris-b/"
           ],

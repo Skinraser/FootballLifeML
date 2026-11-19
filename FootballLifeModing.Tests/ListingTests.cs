@@ -43,11 +43,23 @@ public class ListingTests
     [Fact]
     public void A_man_leaving_in_the_summer_goes_for_whatever_anybody_will_give()
     {
-        // after a long time on the list the price rests on what his deal leaves to hold out for
-        var years = Listing.Asking(10_000_000, 60, need: 0, wageWeight: 0.02, monthsLeft: 30);
-        var summer = Listing.Asking(10_000_000, 60, need: 0, wageWeight: 0.02, monthsLeft: 4);
-        Assert.Equal(6_000_000, years);
-        Assert.True(summer <= 2_500_000);
+        // the price comes down to what his deal leaves to hold out for: a fair price with years left
+        Assert.Equal(6_000_000, Listing.Asking(10_000_000, 16, need: 0, wageWeight: 0.02, monthsLeft: 30));
+        // and a man leaving in the summer is worth whatever anybody will give
+        Assert.True(Listing.Asking(10_000_000, 60, need: 0, wageWeight: 0.02, monthsLeft: 4) <= 1_000_000);
+    }
+
+    [Fact]
+    public void A_man_nobody_wants_even_at_a_fair_price_goes_cheaper_still()
+    {
+        var fair = Listing.Asking(10_000_000, 16, need: 0, wageWeight: 0.02, monthsLeft: 30);
+        var later = Listing.Asking(10_000_000, 30, need: 0, wageWeight: 0.02, monthsLeft: 30);
+        var last = Listing.Asking(10_000_000, 200, need: 0, wageWeight: 0.02, monthsLeft: 30);
+        // past the floor it keeps coming down, more slowly than it came to it
+        Assert.True(later < fair);
+        Assert.True(fair - later < 10_000_000 * 0.025 * 14);
+        // to a last price, under which the club would rather keep him
+        Assert.Equal((long)(fair * Listing.LastPrice), last);
     }
 
     [Fact]

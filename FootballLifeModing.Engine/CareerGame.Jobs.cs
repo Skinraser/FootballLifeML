@@ -113,7 +113,15 @@ public sealed partial class CareerGame
     // ---- the state ----
 
     /// <summary>Whether you are in a job. A career between jobs still names the club it was last at.</summary>
-    internal bool Managing(Row c) => c.UnemployedSince == null;
+    internal bool Managing(Row c) => c.UnemployedSince == null && !_beforeYouArrived;
+
+    /// <summary>
+    /// Set while a new career plays through the football of its season that came before its first
+    /// day. A league played over the calendar year is half way through on 1 July — Georgia's
+    /// opens in February — and those matches, your club's and its cup ties among them, were
+    /// played before you were appointed: by the world, like anybody else's, not left for you.
+    /// </summary>
+    bool _beforeYouArrived;
 
     /// <summary>The club whose matches are yours to play: none while you are between jobs.</summary>
     internal long? MyClub(Row c) => Managing(c) ? c.ClubId : null;

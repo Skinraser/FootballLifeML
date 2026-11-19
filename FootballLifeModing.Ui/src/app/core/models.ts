@@ -136,6 +136,8 @@ export interface PlayoffOpponent { league: string; place: number; /** A group of
 export interface StageSource {
   league: string | null; group: string | null; places: number[];
   stage: string | null; of: string | null;
+  /** A continental play-off's clubs: the best of the table with no continental place yet. */
+  best?: number | null;
 }
 
 export interface PlayoffStage {
@@ -144,7 +146,14 @@ export interface PlayoffStage {
 }
 
 export interface Playoff {
+  /** promotion, relegation or continental. */
   for: string; to: string; places: number[]; format: string;
+  /** The name a continental place points at it by. */
+  id?: string | null;
+  /** A continental play-off played by the best clubs with no place yet, rather than fixed places. */
+  best?: number | null;
+  /** "last": the last place a ranked body gives off the table; none when a country's rule names it. */
+  takes?: string | null;
   /** The rounds written out, each saying where its winners and its losers go. */
   stages?: PlayoffStage[];
   /** seeded or drawn. */
@@ -251,7 +260,8 @@ export interface CupRound {
   draw: string;
 }
 
-export interface CupEntry { round: string; league: string; selection: string; count?: number | null; }
+/** A league's clubs entering at a round, or (league empty) clubs named one by one from any league: Liechtenstein's. */
+export interface CupEntry { round: string; league: string; selection: string; count?: number | null; clubs?: string[]; }
 export interface CupSlot { kind: 'league_place' | 'cup_winner'; league?: string | null; place?: number | null; cup?: string | null; }
 
 export interface CupStructure {
@@ -276,7 +286,68 @@ export interface CountryStructure {
   /** The regions the lower leagues are split along, and the clubs of each. */
   regions: ClubRegion[];
   cups: CupStructure[];
+  /** Which club takes each continental place, by body id (docs/continental-places.md). */
+  continental?: Record<string, CountryContinental>;
   excluded: { source: string; reason: string }[];
+}
+
+// ---- continental places (FootballLifeModing.Domain/Structures/ContinentalPlaces.cs) ----
+
+/** Where the club of a continental place comes from. */
+export interface PlaceSource {
+  /** table, champion, tournament, cup, playoff, best or competition. */
+  kind: string;
+  league?: string | null;
+  table?: string | null;
+  place?: number | null;
+  tournament?: string | null;
+  result?: string | null;
+  cup?: string | null;
+  playoff?: string | null;
+  competition?: string | null;
+}
+
+export interface PlaceRule {
+  slots: string[];
+  source: PlaceSource;
+  ifTaken?: PlaceSource | null;
+  ifIneligible?: PlaceSource | null;
+  note: string;
+}
+
+export interface PlaceOverride { competition: string; slot: string; stage: string; count: number; }
+
+export interface CountryContinental {
+  places: PlaceRule[];
+  passDown?: PlaceSource | null;
+  override: PlaceOverride[];
+  seasonsBefore: number;
+  feeds: { edition: number; season: number }[];
+  verify: string[];
+}
+
+export interface SlotDef { id: string; label: string; source?: PlaceSource | null; ifTaken?: PlaceSource | null; ifIneligible?: PlaceSource | null; }
+export interface CapRule { competitions: string[]; max: number; holders: boolean; note: string; }
+
+/** A place a body can give the country, from its access rows: which competition, which name, which stage. */
+export interface ContinentalSeat {
+  competition: string; competitionName: string; slot: string; stage: string; stageName: string; count: number;
+  /** "ranks 1–4", "member": the rows that give it. */
+  when: string;
+  /** Whether the country gets it at its rank in the body's file. */
+  now: boolean;
+}
+
+/** What a body says about the places it gives a country, for the country's continental editor. */
+export interface ContinentalBody {
+  id: string; name: string; rank: number | null;
+  /** Places given by the body's ranking (UEFA, AFC, CAF): what they mean is the body's, not the country's. */
+  byRank: boolean;
+  seats: ContinentalSeat[];
+  slots: SlotDef[];
+  passDown: PlaceSource | null;
+  exclude: string[];
+  competitions: { id: string; name: string; stages: { id: string; name: string }[] }[];
 }
 
 /** A region of a country and its clubs: which league of a split level a club belongs to. */
@@ -290,8 +361,12 @@ export interface CountryData {
   sources: { name: string; clubs: number; strength: number; clubList: { name: string; strength: number }[] }[];
   problems: StructureProblem[];
   cupPreviews: Record<string, CupRoundPreview[]>;
+  /** The confederations the country has places in, and the places each can give it. */
+  continental?: ContinentalBody[];
   leaguePreviews: Record<string, LeagueGroupPreview[]>;
   playoffPreviews: Record<string, PlayoffStagePreview[]>;
+  /** Each club a cup entry names: the league the data has it in, or null where the data lacks it. */
+  namedClubs?: Record<string, string | null>;
 }
 
 /** One round of one play-off, as its file will play it. */
@@ -385,18 +460,19 @@ export interface RankingRow {
 
 export interface SlotPlace { slot: string; stage: string; count: number; }
 export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; }
-export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; note: string; }
+export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; passesDown?: boolean; note: string; }
 
 export interface EntryRules {
   ranking: string | null;
   rows: AccessRow[];
   holders: HolderEntry[];
-  extra: { name: string; count: number; stage: string; rule: string }[];
+  /** from: another competition of the body whose results fill them when the stage is drawn (the Euro play-offs' Nations League group winners). */
+  extra: { name: string; count: number; stage: string; rule: string; from?: string | null; stages?: string[]; places?: number[]; fallback?: string[]; yearsBefore?: number | null }[];
   members: { code: string; only: string[]; note: string }[];
   notes: string[];
 }
 
-export interface Flow { who: string; places: number[]; best: number | null; to: string; next: boolean; }
+export interface Flow { who: string; places: number[]; best: number | null; worst?: number | null; to: string; next: boolean; }
 
 export interface StageDef {
   id: string;
@@ -419,6 +495,8 @@ export interface StageDef {
   tiebreakers: string[];
   draw: string;
   drawRules: string[];
+  /** Groups of two sizes: the teams of this stage of another competition go in the smaller ones. */
+  smallGroups?: { competition: string; stage: string; yearsBefore?: number | null } | null;
   out: Flow[];
   dates: string[];
   venue: string | null;
@@ -432,6 +510,8 @@ export interface CompetitionDef {
   short: string;
   kind: string;
   edition: string;
+  /** Years between editions of a competition for countries; null: every year. */
+  every?: number | null;
   entry: EntryRules;
   stages: StageDef[];
   verify: string[];
@@ -446,6 +526,13 @@ export interface BodyStructure {
   regions: { id: string; name: string; members: string[] }[];
   rankings: RankingDef[];
   competitions: CompetitionDef[];
+  /** The names its access lists give places, each with what it means where a country does not say. */
+  slots?: SlotDef[];
+  /** Where a place goes whose club is in already; null leaves it to the next club down the table. */
+  passDown?: PlaceSource | null;
+  /** Clubs that may not take a place: relegated. */
+  exclude?: string[];
+  caps?: CapRule[];
   verify: string[];
 }
 

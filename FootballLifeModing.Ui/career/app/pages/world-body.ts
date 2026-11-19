@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Crest } from '@ui/shared/crest';
 import { day } from '../core/format';
-import { ContMatch, ContStage, CupRound, NationRankingView, WorldCompetition } from '../core/models';
+import { ContMatch, ContStage, CupRound, WorldCompetition } from '../core/models';
 import { Bracket, BracketRound, cupBracket } from '../shared/bracket';
 import { CupTable } from '../shared/cup-table';
 import { CareerPage } from '../shared/career-page';
@@ -11,8 +11,8 @@ import { CareerPage } from '../shared/career-page';
 /**
  * A confederation's football, read the way a country's is: everything it runs down the left —
  * the cups its clubs play for and the competitions its countries play in — whichever one you
- * pick in the middle, drawn as its own tables and bracket, and its ranking of associations
- * beside it. FIFA's own competitions are read here too; it is a body like any other.
+ * pick drawn beside them as its own tables, bracket and results, for whichever edition of it
+ * the save holds. FIFA's own competitions are read here too; it is a body like any other.
  */
 @Component({
   selector: 'fl-world-body',
@@ -73,23 +73,29 @@ import { CareerPage } from '../shared/career-page';
               <button class="seg" role="tab" [class.on]="viewOf() === v" [attr.aria-selected]="viewOf() === v" (click)="view.set(v)">{{ v }}</button>
             }
           </div>
-          @if (editions().length > 1) {
-            <select class="filter" [value]="year() ?? ''" (change)="pickYear($any($event.target).value)"
-                    aria-label="Which edition">
-              @for (e of editions(); track e.year) {
-                <option [value]="e.year" [selected]="e.year === year()">{{ e.label }}</option>
-              }
-            </select>
-          }
-          @if (countries().length > 1) {
-            <select class="filter" [value]="country() ?? ''" (change)="pickCountry($any($event.target).value)"
-                    aria-label="Clubs from one country">
-              <option value="">every country</option>
-              @for (c of countries(); track c.nationId) {
-                <option [value]="c.nationId" [selected]="c.nationId === country()">{{ c.name }} ({{ c.clubs.length }})</option>
-              }
-            </select>
-          }
+          <div class="picks">
+            @if (editions().length) {
+              <label class="pick">Edition
+                <select class="filter" [value]="year() ?? ''" (change)="pickYear($any($event.target).value)"
+                        [disabled]="editions().length === 1" aria-label="Which edition">
+                  @for (e of editions(); track e.year) {
+                    <option [value]="e.year" [selected]="e.year === year()">{{ e.label }}</option>
+                  }
+                </select>
+              </label>
+            }
+            @if (countries().length > 1) {
+              <label class="pick">Country
+                <select class="filter" [value]="country() ?? ''" (change)="pickCountry($any($event.target).value)"
+                        aria-label="Clubs from one country">
+                  <option value="">every country</option>
+                  @for (c of countries(); track c.nationId) {
+                    <option [value]="c.nationId" [selected]="c.nationId === country()">{{ c.name }} ({{ c.clubs.length }})</option>
+                  }
+                </select>
+              </label>
+            }
+          </div>
         </div>
 
         @switch (viewOf()) {
@@ -127,51 +133,10 @@ import { CareerPage } from '../shared/career-page';
         }
       </section>
 
-      <!-- how it stands, and who it ranks -->
-      <div class="col">
-        <section class="panel season-card">
-          <div class="head-row"><span class="k">This edition</span><span class="muted">{{ current()?.state ?? '' }}</span></div>
-          <div class="facts">
-            <div class="box"><span class="k tiny">Stage</span><b>{{ current()?.stage ?? current()?.nextStage ?? 'not under way' }}</b></div>
-            <div class="box"><span class="k tiny">Matches played</span><b class="n">{{ played() }}</b></div>
-            <div class="box"><span class="k tiny">{{ winner() ? 'Winner' : 'Clubs left' }}</span><b class="n">{{ winner() ?? left() }}</b></div>
-          </div>
-          @if (countries().length) {
-            <span class="k tiny gap">Countries in it</span>
-            <div class="flags">
-              @for (c of countries().slice(0, 16); track c.nationId) {
-                <span class="flag" [title]="c.name + ' · ' + c.clubs.length + ' clubs'">
-                  @if (c.nationId) { <fl-crest kind="nations" [id]="c.nationId" [name]="c.name" style="--crest-size: 18px" /> }
-                  <small>{{ c.name }} {{ c.clubs.length }}</small>
-                </span>
-              }
-            </div>
-          }
-        </section>
-
-        <section class="panel rank-card">
-          <div class="head-row"><span class="k">Its ranking of associations</span>
-            @if (ranking(); as r) { <span class="muted">{{ r.name }}</span> }</div>
-          @if (ranking(); as r) {
-            <div class="ranks">
-              @for (row of r.rows.slice(0, 12); track row.nation) {
-                <div class="rank-row" [class.mine]="row.yours">
-                  <span class="n i">{{ row.rank }}</span>
-                  @if (row.nationId) { <fl-crest kind="nations" [id]="row.nationId" [name]="row.nation" style="--crest-size: 16px" /> }
-                  <span class="nm">{{ row.nation }}</span>
-                  <span class="n v">{{ row.total.toFixed(2) }}</span>
-                </div>
-              }
-            </div>
-          } @else {
-            <p class="empty-state">No ranking of its own in the structure files.</p>
-          }
-        </section>
-      </div>
     </div>
   `,
   styles: `
-    .body-screen { display: grid; grid-template-columns: 380px minmax(0, 1fr) 360px; gap: 18px; height: 100%; min-height: 0; }
+    .body-screen { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 18px; height: 100%; min-height: 0; }
     .col { display: flex; flex-direction: column; gap: 18px; min-height: 0; }
     .k { font: 600 11px var(--body-font); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
     .k.tiny { font-size: 9px; } .k.gap { display: block; margin-top: 14px; }
@@ -191,9 +156,8 @@ import { CareerPage } from '../shared/career-page';
     .badge .rank { text-align: right; }
     .badge .rank .val { font: 700 34px var(--heading); color: var(--accent); }
 
-    .runs { flex: 1; min-height: 0; }
-    .tiers { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; min-height: 0;
-      overflow-y: auto; padding-right: 2px; }
+    .runs { flex: 1; min-height: 0; overflow-y: auto; }
+    .tiers { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
     .tier { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; cursor: pointer;
       background: rgba(255, 255, 255, .03); border: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; }
     .tier:hover { background: var(--hover); }
@@ -214,8 +178,12 @@ import { CareerPage } from '../shared/career-page';
     .cup .go { display: block; font-size: 11px; color: var(--accent); margin-top: 6px; }
 
     .middle { min-width: 0; min-height: 0; }
-    .middle .who { min-width: 0; flex: 1; }
-    .middle .head-row { flex-wrap: nowrap; }
+    .middle .who { min-width: 0; flex: 1 1 220px; }
+    .middle .head-row { flex-wrap: wrap; row-gap: 8px; }
+    .picks { display: flex; align-items: center; gap: 10px; flex: none; }
+    .pick { display: inline-flex; align-items: center; gap: 6px; font: 600 9.5px var(--body-font);
+      letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
+    .pick select:disabled { opacity: 1; color: var(--muted); }
     .middle .muted { font-size: 12px; margin-top: 3px; }
     .segs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
     .seg { font: 600 12px var(--body-font); padding: 7px 13px; border: 0; border-radius: 9px; cursor: pointer;
@@ -238,21 +206,8 @@ import { CareerPage } from '../shared/career-page';
     .res .a-side { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .res .mid-score { text-align: center; padding: 3px 0; border-radius: 6px; background: rgba(255, 255, 255, .05); }
 
-    .season-card { flex: none; }
-    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .flags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .flag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px;
-      background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
-    .flag small { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .rank-card { flex: 1; min-height: 0; }
-    .ranks { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-    .rank-row { display: grid; grid-template-columns: 24px 16px minmax(0, 1fr) 56px; gap: 10px; align-items: center; font-size: 13px; }
-    .rank-row .i { color: var(--faint); }
-    .rank-row .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .rank-row .v { text-align: right; }
-    .rank-row.mine { color: var(--accent); font-weight: 700; }
 
-    @media (max-width: 1500px) { .body-screen { grid-template-columns: 330px minmax(0, 1fr) 320px; } }
+    @media (max-width: 1500px) { .body-screen { grid-template-columns: 330px minmax(0, 1fr); } }
   `,
 })
 export class WorldBodyPage extends CareerPage {
@@ -296,7 +251,6 @@ export class WorldBodyPage extends CareerPage {
   /** Every edition this save holds, newest first, and the one being read. */
   protected readonly editions = signal<{ year: number; label: string }[]>([]);
   protected readonly year = signal<number | null>(null);
-  protected readonly ranking = signal<NationRankingView | null>(null);
   private readonly rounds = signal<CupRound[]>([]);
 
   protected readonly bodyName = computed(() => this.comps()[0]?.body || this.comps()[0]?.scope || 'Confederation');
@@ -319,7 +273,14 @@ export class WorldBodyPage extends CareerPage {
     if (this.edition()) said.push(this.edition());
     if (c.stage) said.push(c.stage);
     else if (c.nextStage) said.push(`next: ${c.nextStage}`);
-    said.push(c.state === 'underway' ? 'being played' : c.state === 'upcoming' ? 'to come' : 'finished');
+    // the competition's state is this season's; an earlier edition is read as what it left behind
+    const now = this.editions().length === 0 || this.year() === this.editions()[0].year;
+    said.push(this.winner() !== null ? 'finished'
+      : !now ? 'an earlier edition'
+      : c.state === 'underway' ? 'being played' : c.state === 'upcoming' ? 'to come' : 'finished');
+    if (this.played()) said.push(`${this.played()} played`);
+    if (this.winner()) said.push(`won by ${this.winner()}`);
+    else if (this.left()) said.push(`${this.left()} clubs left`);
     return said.filter(x => x).join(' · ');
   });
 
@@ -461,7 +422,6 @@ export class WorldBodyPage extends CareerPage {
     const world = await this.api.world();
     // a body's own competitions are the ones whose scope is the body itself
     this.comps.set(world.competitions.filter(c => c.bodyId === id && c.scopeId === c.bodyId));
-    void this.api.worldRankings().then(all => this.ranking.set(all.find(r => r.bodyId === id) ?? null)).catch(() => undefined);
     const asked = this.competition() || this.picked();
     const open = this.comps().find(c => c.id === asked) ?? this.clubComps()[0] ?? this.comps()[0];
     if (open) await this.pick(open.id);

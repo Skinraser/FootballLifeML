@@ -48,6 +48,8 @@ static class WorldCalendarEndpoints
         g.MapGet("/table", (World w, string id, string? phase, int? season, bool? regularOnly, long? competitionId) => w.Run(db =>
         {
             var game = Game(w, db);
+            // a league opens on the season it is playing, which need not be the career's
+            season ??= game.WorldSeasonNow(id);
             // the places come with every table: a group's own are marked with its name, so the
             // screen shows the ones of the table it has open
             if (competitionId is { } only)
@@ -56,8 +58,13 @@ static class WorldCalendarEndpoints
             // the places that lead into Europe, Asia or Africa, so the table can colour them in.
             // A season already played keeps them too — promotion and relegation are the league's
             // own rules, and where it led in Europe is read from the clubs that really went.
-            return new WorldTableView(game.WorldLeagueOf(id, season), game.WorldTable(id, phase, season, regularOnly ?? false),
-                game.TablePlaces(id, season));
+            // a tournament played in zones is shown as its zones' tables, the way it is decided
+            // and each table is marked with what it decides: a tournament its knockout, the season
+            // the continental places and relegation once it has been decided (CareerGame.TableMarks)
+            var marks = game.TableMarks(id, phase, season);
+            if (phase != null && !(regularOnly ?? false) && game.WorldZoneTables(id, phase, season) is { } zones)
+                return new WorldTableView(game.WorldLeagueOf(id, season), zones, marks);
+            return new WorldTableView(game.WorldLeagueOf(id, season), game.WorldTable(id, phase, season, regularOnly ?? false), marks);
         }));
 
         // how a season ended for a league: champions, who went up and down, who is in Europe
@@ -76,6 +83,7 @@ static class WorldCalendarEndpoints
         g.MapGet("/outcome", (World w, string id, int? season) => w.Run(db =>
         {
             var game = Game(w, db);
+            season ??= game.WorldSeasonNow(id);
             return game.WorldLeagueOf(id, season) is { } league
                 ? game.SeasonOutcome(league.CompetitionId, season)
                 : new CareerGame.SeasonOutcomeView(false, []);
@@ -85,6 +93,7 @@ static class WorldCalendarEndpoints
         g.MapGet("/phases", (World w, string id, int? season) => w.Run(db =>
         {
             var game = Game(w, db);
+            season ??= game.WorldSeasonNow(id);
             return game.WorldLeagueOf(id, season) is { } league ? game.LeaguePhases(league.CompetitionId, season) : [];
         }));
 
@@ -103,6 +112,7 @@ static class WorldCalendarEndpoints
         g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Run(db =>
         {
             var game = Game(w, db);
+            season ??= game.WorldSeasonNow(id);
             var league = game.WorldLeagueOf(id, season);
             return new WorldFixturesView(league, game.WorldFixtures(id, round, season));
         }));
@@ -156,10 +166,34 @@ static class WorldCalendarEndpoints
     {
         var countries = w.Structures.LoadAllShared().Select(f => f.Structure).ToList();
         var bodies = new BodyStore(Path.Combine(w.Structures.Dir, "confederations")).LoadAllShared().Select(f => f.Structure).ToList();
-        // the season a date belongs to, and the one the files were written for
+        // the career's season a date belongs to
         var season = on.Month >= 7 ? on.Year : on.Year - 1;
-        var files = countries.Select(WorldCalendar.BaseSeason).FirstOrDefault(y => y != null) ?? season;
-        return WorldCalendar.All(countries, bodies).Select(c => c.Shift(season - files)).Select(c => OnTheDay(c, cupDays)).ToList();
+        // Each file is moved by its own years. The files do not all describe the same year —
+        // England's season starts in July 2026, Argentina's in January 2027, and both are the
+        // football of the same moment — so one shift for the lot, read off whichever file came
+        // first, placed every calendar-year country a year late (CareerGame.WorldSeason, ShiftFor).
+        var all = countries
+            .SelectMany(country => WorldCalendar.Of(country)
+                .Select(c => Edition(c, season - (WorldCalendar.BaseSeason(country) ?? season), on)))
+            .Concat(bodies.SelectMany(body => WorldCalendar.Of(body))
+                .Select(c => Edition(c, season - c.Starts.Year, on)));
+        return all.Select(c => OnTheDay(c, cupDays))
+            .OrderBy(c => c.Starts).ThenBy(c => c.Name, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    /// <summary>
+    /// The edition of a competition to show on a date: the one of the career's season, unless the
+    /// next has already begun. A calendar-year competition opens its next edition while the career
+    /// is still in its year — Argentina's 2027 league in January, the Libertadores in February —
+    /// and that is the one being played, not the finished one before it.
+    /// </summary>
+    static CalendarCompetition Edition(CalendarCompetition c, int shift, DateOnly on)
+    {
+        // a national-team tournament comes round every few years, not every year: its next
+        // edition is not this one a year on, and it keeps the place it always had
+        if (c.Kind == WorldCalendar.NationalTeam) return c.Shift(shift);
+        var next = c.Shift(shift + 1);
+        return next.Starts <= on ? next : c.Shift(shift);
     }
 
     /// <summary>
@@ -170,10 +204,14 @@ static class WorldCalendarEndpoints
     static CalendarCompetition OnTheDay(CalendarCompetition c, IReadOnlyDictionary<string, string>? days)
     {
         if (days == null || days.Count == 0 || c.Kind is not (WorldCalendar.Cup or WorldCalendar.SuperCup)) return c;
+        // a round is moved by days, never by a season: a day further off than that is another
+        // edition's — the cup the career is in and the one shown here can be a year apart for a
+        // few weeks of a calendar-year country's winter — and the file's own day is kept
+        static bool Near(DateOnly day, DateOnly written) => Math.Abs(day.DayNumber - written.DayNumber) <= 31;
         var stages = c.Stages.Select(s =>
         {
-            var from = days.TryGetValue($"{c.Id}/{s.Id}", out var one) && Parse(one) is { } d ? d : s.From;
-            var to = days.TryGetValue($"{c.Id}/{s.Id}/2", out var two) && Parse(two) is { } e ? e : s.To == s.From ? from : s.To;
+            var from = days.TryGetValue($"{c.Id}/{s.Id}", out var one) && Parse(one) is { } d && Near(d, s.From) ? d : s.From;
+            var to = days.TryGetValue($"{c.Id}/{s.Id}/2", out var two) && Parse(two) is { } e && Near(e, s.To) ? e : s.To == s.From ? from : s.To;
             return s with { From = from, To = to < from ? from : to };
         }).OrderBy(s => s.From).ToList();
         return stages.Count == 0 ? c : c with { Stages = stages, Starts = stages[0].From, Ends = stages[^1].To };

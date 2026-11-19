@@ -26,11 +26,11 @@
       ],
       "line_up": [
         {
-          "club": "Ahli Tripoli",
+          "club": "Al-Ahli Tripoli",
           "db_id": 8684
         },
         {
-          "club": "Al-Sweehly Sports Club",
+          "club": "Al-Sweehly",
           "db_id": 8719
         },
         {
@@ -38,52 +38,52 @@
           "db_id": 8718
         },
         {
-          "club": "Al-Madina Tripoli SC",
+          "club": "Al-Madina Tripoli",
           "db_id": 8720
         },
         {
-          "club": "Al-Olympic SC",
+          "club": "Al-Olympic",
           "db_id": 8941
         },
         {
-          "club": "Al-Ittihad Misurata SC",
+          "club": "Al-Ittihad Misurata",
           "db_id": 8200
         },
         {
-          "club": "Al-Watan Sports Club",
+          "club": "Al-Watan",
           "db_id": 8524
         },
         {
-          "club": "Al-Sabah SC",
+          "club": "Al-Sabah",
           "db_id": 8559
         },
         {
-          "club": "Libyan Stadium SC",
+          "club": "Libyan Stadium",
           "db_id": 8407
         },
         {
-          "club": "Al-Khums SC",
+          "club": "Al-Khums",
           "db_id": 8198
         },
         {
-          "club": "Al-Majd Sports Club",
+          "club": "Al-Majd",
           "db_id": 8285
         },
         {
-          "club": "Al-Shomooa Sports Club",
+          "club": "Al-Shomooa",
           "db_id": 8406
         },
         {
-          "club": "Shabab Al-Ghar SC",
+          "club": "Shabab Al-Ghar",
           "db_id": 8408
         },
         {
-          "club": "Al-Bashaer Sports Club",
+          "club": "Al-Bashaer",
           "db_id": 8403,
           "from": "Libyan First Division (promoted)"
         },
         {
-          "club": "Ahly Benghazi",
+          "club": "Al-Ahly Benghazi",
           "db_id": 7807
         },
         {
@@ -91,7 +91,7 @@
           "db_id": 8721
         },
         {
-          "club": "Al-Akhdar Sports Club",
+          "club": "Al-Akhdar",
           "db_id": 8722
         },
         {
@@ -99,65 +99,65 @@
           "db_id": 8724
         },
         {
-          "club": "Union Military SC",
+          "club": "Al-Ittihad Al-Askary",
           "db_id": 8560
         },
         {
-          "club": "Al-Afreeki Sports Club",
+          "club": "Al-Afreeki",
           "db_id": 8328
         },
         {
-          "club": "Al-Taawon Ajdabiya SC",
+          "club": "Al-Taawon Ajdabiya",
           "db_id": 8140
         },
         {
-          "club": "Darnes SC",
+          "club": "Darnes",
           "db_id": 7846
         },
         {
-          "club": "Al-Sadaqa SC",
+          "club": "Al-Sadaqa",
           "db_id": 8259
         },
         {
-          "club": "Al-Tahaddy SC",
+          "club": "Al-Tahaddy",
           "db_id": 8725
         },
         {
-          "club": "Al-Sharara Sports Club",
+          "club": "Al-Sharara",
           "db_id": 8723,
           "from": "Libyan First Division (promoted)"
         },
         {
-          "club": "Benghazi Al-Jadida SC",
+          "club": "Benghazi Al-Jadida",
           "db_id": 9068,
           "from": "Libyan First Division (promoted)"
         },
         {
-          "club": "Khaleej Sirte SC",
+          "club": "Khaleej Sirte",
           "db_id": null,
           "from": "stayed up after the 2025-26 Group 4 dispute (CAS ruling)"
         },
         {
-          "club": "Al-Butnan FC",
+          "club": "Al-Butnan",
           "db_id": null,
           "from": "Libyan First Division (promoted)"
         }
       ],
       "leaving": [
         {
-          "club": "Abu Salim Sports Club",
+          "club": "Abu Salim",
           "db_id": 8258,
           "to_league": null,
           "why": "relegated to the First Division after 2025-26 (10th of Group 1)"
         },
         {
-          "club": "Al-Murooj SC",
+          "club": "Al-Murooj",
           "db_id": 8726,
           "to_league": null,
           "why": "relegated to the First Division after 2025-26 (7th of Group 4)"
         },
         {
-          "club": "Wifaq Ajdabiya SC",
+          "club": "Wifaq Ajdabiya",
           "db_id": 8402,
           "to_league": null,
           "why": "relegated to the First Division after 2025-26 (Group 4, after the CAS ruling)"
@@ -165,7 +165,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Khaleej Sirte SC",
+          "name": "Khaleej Sirte",
           "short_name": "Khaleej Sirte",
           "sources": [
             "https://www.sofascore.com/football/team/khaleej-sirte-sc/375024"
@@ -507,7 +507,7 @@
           ]
         },
         {
-          "name": "Al-Butnan FC",
+          "name": "Al-Butnan",
           "short_name": "Al-Butnan",
           "sources": [
             "https://www.sofascore.com/football/team/al-butnan-fc/475155"
@@ -711,7 +711,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Al-Sharara Sports Club",
+          "club": "Al-Sharara",
           "sources": [
             "https://www.sofascore.com/football/team/al-sharara-sabha/404529"
           ],
@@ -1070,7 +1070,7 @@
           ]
         },
         {
-          "club": "Benghazi Al-Jadida SC",
+          "club": "Benghazi Al-Jadida",
           "sources": [
             "https://www.sofascore.com/football/team/new-benghazi-fc/404511"
           ],

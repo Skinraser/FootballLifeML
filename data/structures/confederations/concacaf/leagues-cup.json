@@ -1,0 +1,227 @@
+{
+ "id": "leagues-cup",
+ "name": "Leagues Cup",
+ "short": "Leagues Cup",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "MEX"
+    ],
+    "places": [
+     {
+      "slot": "Liga MX clubs",
+      "stage": "lc-p1",
+      "count": 18
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "MLS Cup play-off clubs",
+      "stage": "lc-p1",
+      "count": 18
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "MLS's 18 are the clubs that reached the previous MLS Cup play-offs; from 2028, 9 per conference from the 2027 sprint season"
+  ]
+ },
+ "stages": [
+  {
+   "id": "lc-p1",
+   "name": "Phase one",
+   "kind": "league_phase",
+   "clubs": 36,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 2,
+   "matches": 3,
+   "points": {
+    "win": 3,
+    "shootout_win": 2,
+    "shootout_loss": 1,
+    "loss": 0
+   },
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "regulation_wins",
+    "goals_for",
+    "goals_against",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "fixed",
+   "draw_rules": [
+    "cross_league"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      4
+     ],
+     "to": "lc-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-04",
+    "2026-08-13"
+   ],
+   "notes": [
+    "Two tables, one per league; every match is against the other league; a draw goes straight to penalties"
+   ],
+   "verify": [
+    "how the opponents are chosen"
+   ]
+  },
+  {
+   "id": "lc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lc-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-25"
+   ],
+   "notes": [
+    "MX1–MLS4, MX2–MLS3, MX3–MLS2, MX4–MLS1"
+   ],
+   "verify": []
+  },
+  {
+   "id": "lc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "lc-final",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "lc-third",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-01"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "lc-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-09-06"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "lc-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r16",
+     "next": true
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "ccc-r1",
+     "next": true
+    }
+   ],
+   "dates": [
+    "2026-09-06"
+   ],
+   "notes": [
+    "If the winner also won the MLS Cup or a Liga MX title, that route's place passes down its table"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

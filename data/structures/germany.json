@@ -713,30 +713,30 @@
       "id": "nord",
       "name": "Nord (Hamburg, Bremen, Lower Saxony, Schleswig-Holstein)",
       "clubs": [
-        "1. FC Phönix Lübeck",
-        "BSV Kickers Emden",
+        "Phönix Lübeck",
+        "Kickers Emden",
         "Bremer SV",
         "Eimsbütteler TV",
         "Eintracht Braunschweig",
-        "FC Eintracht Norderstedt",
+        "Eintracht Norderstedt",
         "FC St. Pauli",
         "FC St. Pauli II",
         "FSV Schöningen",
-        "Hamburger Sport-Verein",
-        "Hamburger Sport-Verein II",
+        "Hamburger SV",
+        "Hamburger SV II",
         "Hannover 96",
         "Hannover 96 II",
-        "Hannoverscher SC",
+        "HSC Hannover",
         "Holstein Kiel",
-        "SC Weiche Flensburg 08",
+        "Weiche Flensburg",
         "SSV Jeddeloh II",
-        "SV Atlas Delmenhorst",
+        "Atlas Delmenhorst",
         "SV Drochtersen/Assel",
         "SV Meppen",
         "SV Todesfelde",
-        "SV Werder Bremen",
-        "SV Werder Bremen II",
-        "TSV Havelse 1912",
+        "Werder Bremen",
+        "Werder Bremen II",
+        "TSV Havelse",
         "VfB Lübeck",
         "VfB Oldenburg",
         "VfL Osnabrück",
@@ -750,19 +750,19 @@
       "id": "nordost",
       "name": "Nordost (Berlin, Brandenburg, Mecklenburg, Saxony, Saxony-Anhalt, Thuringia)",
       "clubs": [
-        "1. FC Lokomotive Leipzig",
+        "Lok Leipzig",
         "1. FC Magdeburg",
         "1. FC Magdeburg II",
-        "1. FC Union Berlin",
-        "BSG Chemie Leipzig",
-        "Berliner FC Dynamo",
-        "Berliner FC Preussen",
+        "Union Berlin",
+        "Chemie Leipzig",
+        "BFC Dynamo",
+        "BFC Preussen",
         "Chemnitzer FC",
-        "F.C. Hansa Rostock",
-        "FC Carl Zeiss Jena",
-        "FC Energie Cottbus",
-        "FC Erzgebirge Aue",
-        "FC Rot-Weiß Erfurt",
+        "Hansa Rostock",
+        "Carl Zeiss Jena",
+        "Energie Cottbus",
+        "Erzgebirge Aue",
+        "Rot-Weiß Erfurt",
         "FSV Luckenwalde",
         "FSV Zwickau",
         "Greifswalder FC",
@@ -771,9 +771,9 @@
         "Hertha BSC II",
         "RB Leipzig",
         "RSV Eintracht Stahnsdorf",
-        "SG Dynamo Dresden",
-        "SV Babelsberg 03",
-        "SV Tasmania Berlin",
+        "Dynamo Dresden",
+        "Babelsberg 03",
+        "Tasmania Berlin",
         "VSG Altglienicke"
       ],
       "verify": []
@@ -785,37 +785,37 @@
         "1. FC Bocholt",
         "1. FC Köln",
         "1. FC Köln II",
-        "Bayer 04 Leverkusen",
+        "Bayer Leverkusen",
         "Bonner SC",
         "Borussia Dortmund",
         "Borussia Dortmund II",
         "Borussia Mönchengladbach",
         "Borussia Mönchengladbach II",
-        "DSC Arminia Bielefeld",
+        "Arminia Bielefeld",
         "FC Gütersloh",
-        "FC Schalke 04",
-        "FC Schalke 04 II",
-        "FC Viktoria Köln 1904",
-        "Fortuna Düsseldorf 1895",
+        "Schalke 04",
+        "Schalke 04 II",
+        "Viktoria Köln",
+        "Fortuna Düsseldorf",
         "MSV Duisburg",
         "Rot-Weiss Essen",
         "Rot-Weiß Oberhausen",
-        "SC Fortuna Köln",
-        "SC Paderborn 07",
-        "SC Paderborn 07 II",
-        "SC Preußen Münster",
+        "Fortuna Köln",
+        "SC Paderborn",
+        "SC Paderborn II",
+        "Preußen Münster",
         "SC Wiedenbrück",
-        "SG Wattenscheid 09",
+        "Wattenscheid 09",
         "SV Bergisch Gladbach 09",
         "SV Rödinghausen",
-        "SV Westfalia Rhynern",
-        "Sportclub Verl",
+        "Westfalia Rhynern",
+        "SC Verl",
         "Sportfreunde Lotte",
         "Sportfreunde Siegen",
-        "TSV Alemannia Aachen",
-        "VfB 03 Hilden",
-        "VfL Bochum 1848",
-        "VfL Bochum 1848 II"
+        "Alemannia Aachen",
+        "VfB Hilden",
+        "VfL Bochum",
+        "VfL Bochum II"
       ],
       "verify": []
     },
@@ -823,34 +823,34 @@
       "id": "suedwest",
       "name": "Südwest (Hesse, Rhineland-Palatinate, Saarland, Baden-Württemberg)",
       "clubs": [
-        "1. FC Heidenheim 1846",
+        "1. FC Heidenheim",
         "1. FC Kaiserslautern",
         "1. FC Kaiserslautern II",
         "1. FC Saarbrücken",
-        "1. FSV Mainz 05",
-        "1. FSV Mainz 05 II",
+        "Mainz 05",
+        "Mainz 05 II",
         "Barockstadt",
         "Eintracht Frankfurt",
         "Eintracht Frankfurt II",
         "FC 08 Homburg",
-        "FC Astoria Walldorf",
+        "Astoria Walldorf",
         "FSV Frankfurt",
         "KSV Hessen Kassel",
         "Karlsruher SC",
         "Kickers Offenbach",
-        "SG Sonnenhof Großaspach",
+        "Sonnenhof Großaspach",
         "SGV Freiberg",
-        "SSV Ulm 1846 Fussball",
-        "SV Darmstadt 98",
-        "SV Eintracht Trier 05",
+        "SSV Ulm 1846",
+        "Darmstadt 98",
+        "Eintracht Trier",
         "SV Elversberg",
         "SV Sandhausen",
-        "SV Stuttgarter Kickers",
-        "SV Waldhof Mannheim 07",
+        "Stuttgarter Kickers",
+        "Waldhof Mannheim",
         "SV Wehen Wiesbaden",
-        "Sport-Club Freiburg",
-        "Sport-Club Freiburg II",
-        "TSG 1899 Hoffenheim",
+        "SC Freiburg",
+        "SC Freiburg II",
+        "TSG Hoffenheim",
         "TSG Hoffenheim II",
         "TSV Steinbach Haiger",
         "VfB Stuttgart",
@@ -866,25 +866,25 @@
       "clubs": [
         "1. FC Nürnberg",
         "1. FC Nürnberg II",
-        "1. FC Schweinfurt 1905",
+        "1. FC Schweinfurt 05",
         "DJK Vilzing",
         "FC Augsburg",
         "FC Augsburg II",
-        "FC Bayern München",
-        "FC Bayern München II",
+        "Bayern München",
+        "Bayern München II",
         "FC Ingolstadt 04",
         "FC Memmingen",
-        "FC Würzburger Kickers",
+        "Würzburger Kickers",
         "FV Illertissen",
         "SC Eltersdorf",
-        "SSV Jahn Regensburg",
-        "SV Wacker Burghausen",
+        "Jahn Regensburg",
+        "Wacker Burghausen",
         "SpVgg Ansbach",
         "SpVgg Bayreuth",
-        "SpVgg Greuther Fürth",
-        "SpVgg Greuther Fürth II",
+        "Greuther Fürth",
+        "Greuther Fürth II",
         "SpVgg Unterhaching",
-        "TSV 1860 München",
+        "1860 München",
         "TSV Aubstadt",
         "TSV Buchbach",
         "TSV Landsberg",
@@ -893,5 +893,85 @@
       ],
       "verify": []
     }
-  ]
+  ],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "ger-pokal"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

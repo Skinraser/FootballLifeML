@@ -24,11 +24,11 @@
       ],
       "line_up": [
         {
-          "club": "Abu Qir Fertilizers Club",
+          "club": "Abu Qir Fertilizers",
           "db_id": 7856
         },
         {
-          "club": "Al-Ahly Sporting Club",
+          "club": "Al-Ahly",
           "db_id": 7752
         },
         {
@@ -36,7 +36,7 @@
           "db_id": 8605
         },
         {
-          "club": "Al-Masry Sporting Club",
+          "club": "Al-Masry",
           "db_id": 8756
         },
         {
@@ -44,7 +44,7 @@
           "db_id": 8753
         },
         {
-          "club": "Assiut Petroleum",
+          "club": "Petrol Asyut",
           "db_id": 7773
         },
         {
@@ -52,11 +52,11 @@
           "db_id": 8123
         },
         {
-          "club": "ENPPI Club",
+          "club": "ENPPI",
           "db_id": 8923
         },
         {
-          "club": "El Gouna Football Club",
+          "club": "El Gouna",
           "db_id": 7792
         },
         {
@@ -76,31 +76,31 @@
           "db_id": 8095
         },
         {
-          "club": "Petrojet Football Club",
+          "club": "Petrojet",
           "db_id": 7772
         },
         {
-          "club": "Pyramids Football Club",
+          "club": "Pyramids",
           "db_id": 8230
         },
         {
-          "club": "Smouha Sporting Club",
+          "club": "Smouha",
           "db_id": 7844
         },
         {
-          "club": "Tala'ea Al-Gaish",
+          "club": "Tala'ea El Gaish",
           "db_id": 8954
         },
         {
-          "club": "Wadi Degla Football Club",
+          "club": "Wadi Degla",
           "db_id": 8294
         },
         {
-          "club": "ZED Football Club",
+          "club": "ZED",
           "db_id": 8310
         },
         {
-          "club": "Zamalek Sporting Club",
+          "club": "Zamalek",
           "db_id": 7760
         }
       ],
@@ -124,7 +124,7 @@
           "db_id": 8765
         },
         {
-          "club": "Dayrout Sporting Club",
+          "club": "Dayrout",
           "db_id": 8094
         },
         {
@@ -154,12 +154,12 @@
           "from": "Egyptian Premier Division (relegated 2025-26)"
         },
         {
-          "club": "Ismaily Sporting Club",
+          "club": "Ismaily",
           "db_id": 7761,
           "from": "Egyptian Premier Division (relegated 2025-26)"
         },
         {
-          "club": "La Viena Football Club",
+          "club": "La Viena",
           "db_id": 8324
         },
         {
@@ -171,16 +171,16 @@
           "db_id": 7843
         },
         {
-          "club": "Pharco Football Club",
+          "club": "Pharco",
           "db_id": 8045,
           "from": "Egyptian Premier Division (relegated 2025-26)"
         },
         {
-          "club": "Proxy Sporting Club",
+          "club": "Proxy",
           "db_id": 8360
         },
         {
-          "club": "Tanta Sporting Club",
+          "club": "Tanta",
           "db_id": 7774
         },
         {
@@ -188,7 +188,7 @@
           "db_id": 7790
         },
         {
-          "club": "Tersana Sporting Club",
+          "club": "Tersana",
           "db_id": 8759
         },
         {
@@ -197,7 +197,7 @@
           "from": "Egyptian Second Division B (promoted)"
         },
         {
-          "club": "Delta United Club",
+          "club": "Delta United",
           "db_id": null,
           "from": "Egyptian Second Division B (promoted)"
         },
@@ -209,13 +209,13 @@
       ],
       "leaving": [
         {
-          "club": "Aswan Sporting Club",
+          "club": "Aswan",
           "db_id": 8760,
           "to_league": null,
           "why": "relegated to Second Division B after 2025-26 (not in the database)"
         },
         {
-          "club": "Raya Sporting Club",
+          "club": "Raya",
           "db_id": 8040,
           "to_league": null,
           "why": "relegated to Second Division B after 2025-26 (not in the database)"
@@ -425,7 +425,7 @@
           ]
         },
         {
-          "name": "Delta United Club",
+          "name": "Delta United",
           "short_name": "Delta United",
           "sources": [
             "https://soccer365.ru/clubs/35290/&tab=players",
@@ -815,7 +815,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Dayrout Sporting Club",
+          "club": "Dayrout",
           "sources": [
             "https://www.sofascore.com/football/team/dayrout-sc/216501",
             "https://soccer365.ru/clubs/23167/&tab=players"
@@ -1023,7 +1023,7 @@
           ]
         },
         {
-          "club": "La Viena Football Club",
+          "club": "La Viena",
           "sources": [
             "https://www.sofascore.com/football/team/la-viena-fc/375762",
             "https://soccer365.ru/clubs/20108/&tab=players"

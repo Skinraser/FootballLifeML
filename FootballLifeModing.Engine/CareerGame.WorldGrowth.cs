@@ -36,7 +36,7 @@ public sealed partial class CareerGame
         var playing = WorldPlayingTime(d, seniors);
         WarmStaff();
         var rows = new List<object>();
-        var changes = new List<(long Id, int Change)>();
+        var changes = new List<(long Id, int Change, int Age, double Ageing)>();
         foreach (var (p, academy) in seniors.Select(p => (p, false)).Concat(boys.Select(p => (p, true))))
         {
             var g = growth.TryGetValue(p.Id, out var known) ? known : (PotentialOf(p.Id, p.Level, p.Age, p.ClubId), 0);
@@ -54,7 +54,12 @@ public sealed partial class CareerGame
                 change = Math.Max(0, (int)g.Potential - p.Level);
                 fraction = 0;
             }
-            if (change != 0) changes.Add((p.Id, change));
+            // and from 28 his abilities age, each on its own clock, as fast as his minutes, his
+            // professionalism and his coaching let them (Sim/Ageing.cs)
+            var ageing = p.Age >= 28
+                ? Ageing.Pace(minutes, Personality.Of(c.Seed, p.Id).ProfessionalismShare) / factor
+                : 0;
+            if (change != 0 || ageing > 0) changes.Add((p.Id, change, p.Age, ageing));
             rows.Add(new { id = p.Id, potential = g.Potential, fraction, level = p.Level });
         }
         using var tx = _conn.BeginTransaction();
@@ -62,22 +67,36 @@ public sealed partial class CareerGame
             INSERT INTO player_growth (player_id, potential, fraction, season_start_level) VALUES (@id, @potential, @fraction, @level)
             ON CONFLICT(player_id) DO UPDATE SET potential = excluded.potential, fraction = excluded.fraction
             """, rows, tx);
-        ChangeAbilitiesInBulk(changes, tx);
+        ChangeAbilitiesInBulk(changes, Seeded.Rng(c.Seed, 9, d.DayNumber), tx);
+        NotePeaks(tx);
         tx.Commit();
     }
 
     /// <summary>
-    /// Moves many players' levels at once, by the same rule as <see cref="ChangeAbilities"/>: every
-    /// ability he is judged by, and on the way down his pace and stamina a little more. The level is
-    /// worked out again from the abilities, as an edit through the database would.
+    /// The best each player at a club has been while the career has watched him (player_peak): a
+    /// man well below it who no longer plays is thinking about stopping (Ageing.Retires).
     /// </summary>
-    void ChangeAbilitiesInBulk(IReadOnlyList<(long Id, int Change)> changes, Microsoft.Data.Sqlite.SqliteTransaction tx)
+    void NotePeaks(Microsoft.Data.Sqlite.SqliteTransaction tx) =>
+        _conn.Execute("""
+            INSERT INTO player_peak (player_id, peak) SELECT id, level FROM player WHERE club_id IS NOT NULL
+            ON CONFLICT(player_id) DO UPDATE SET peak = max(peak, excluded.peak)
+            """, transaction: tx);
+
+    /// <summary>
+    /// Moves many players' levels at once, by the same rule as <see cref="ChangeAbilities"/>: every
+    /// ability he is judged by up by what he has climbed, and from 28 each ability down by what its
+    /// own clock takes (<see cref="Ageing.Loss"/>). The level is worked out again from the
+    /// abilities, as an edit through the database would.
+    /// </summary>
+    /// <param name="rolls">Where the part of a point each ability loses is decided.</param>
+    void ChangeAbilitiesInBulk(IReadOnlyList<(long Id, int Change, int Age, double Ageing)> changes, Random rolls,
+                               Microsoft.Data.Sqlite.SqliteTransaction tx)
     {
         var columns = string.Join(", ", GrowthColumns);
         var sets = string.Join(", ", GrowthColumns.Select(col => $"{col} = @{col}"));
         foreach (var batch in changes.Chunk(WorldGrowthBatch))
         {
-            var by = batch.ToDictionary(x => x.Id, x => x.Change);
+            var by = batch.ToDictionary(x => x.Id);
             var updates = new List<DynamicParameters>();
             using (var r = _conn.ExecuteReader($"SELECT id, registered_position, {columns} FROM player WHERE id IN @ids",
                        new { ids = by.Keys.ToList() }, tx))
@@ -85,7 +104,7 @@ public sealed partial class CareerGame
                 while (r.Read())
                 {
                     var id = r.GetInt64(0);
-                    var change = by[id];
+                    var (_, change, age, ageing) = by[id];
                     var keeper = r.GetInt64(1) == Positions.GK;
                     var moved = keeper ? KeeperColumns : OutfieldColumns;
                     var values = new Dictionary<string, long> { ["registered_position"] = r.GetInt64(1) };
@@ -93,8 +112,9 @@ public sealed partial class CareerGame
                     {
                         var col = GrowthColumns[i];
                         var now = r.IsDBNull(i + 2) ? 40 : r.GetInt64(i + 2);
-                        if (moved.Contains(col))
-                            now = Math.Clamp(now + change + (change < 0 && Physical.Contains(col) ? -1 : 0), 40, 99);
+                        var lost = ageing > 0 ? Ageing.Loss(col, age, ageing, rolls.NextDouble()) : 0;
+                        if (moved.Contains(col) || lost > 0)
+                            now = Math.Clamp(now + (moved.Contains(col) ? change : 0) - lost, 40, 99);
                         values[col] = now;
                     }
                     var args = new DynamicParameters();
@@ -148,23 +168,9 @@ public sealed partial class CareerGame
     void WorldRetirements(DateOnly d)
     {
         var c = Require();
-        var old = Players("p.club_id IS NOT NULL AND (c.competition_id IS NULL OR c.competition_id <> @mine)",
-            new { mine = c.CompetitionId }, d).Where(p => p.Age >= 34).ToList();
-        var gone = new List<(string Name, long Club, int Level)>();
-        using (var tx = _conn.BeginTransaction())
-        {
-            foreach (var p in old)
-            {
-                if (!Growth.Retires(p.Age, p.Level, Seeded.Rng(c.Seed, 6, p.Id * 10_000 + d.Year))) continue;
-                LeaveClub(p.Id, p.ClubId, d, tx);
-                _conn.Execute("""
-                    INSERT INTO player_growth (player_id, potential, season_start_level, retired) VALUES (@id, @level, @level, 1)
-                    ON CONFLICT(player_id) DO UPDATE SET retired = 1
-                    """, new { id = p.Id, level = p.Level }, tx);
-                gone.Add((p.Name, p.ClubId, p.Level));
-            }
-            tx.Commit();
-        }
+        var men = Players("p.club_id IS NOT NULL AND (c.competition_id IS NULL OR c.competition_id <> @mine)",
+            new { mine = c.CompetitionId }, d);
+        var gone = RetireAmong(men, WorldPlayingTime(d, men), d);
         // the famous ones make the news; a world of them would not fit in a message
         var known = gone.Where(g => g.Level >= 78).OrderByDescending(g => g.Level).Take(10)
             .Select(g => $"{g.Name} ({ClubName(g.Club)})").ToList();

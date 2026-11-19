@@ -61,6 +61,17 @@ export class StageEditor {
 
   protected num = num;
 
+  protected setSmallYears(years: number | null) {
+    this.edit(s => { if (s.smallGroups) s.smallGroups.yearsBefore = years; });
+  }
+
+  protected setSmall(key: 'competition' | 'stage', value: string) {
+    this.edit(s => {
+      const next = { competition: s.smallGroups?.competition ?? '', stage: s.smallGroups?.stage ?? '', yearsBefore: s.smallGroups?.yearsBefore ?? null, [key]: value.trim() };
+      s.smallGroups = next.competition || next.stage ? next : null;
+    });
+  }
+
   /** Sets one field of the stage or of one of its parts. */
   protected set<T extends object, K extends keyof T>(target: T, key: K, value: T[K]) {
     target[key] = value;

@@ -69,20 +69,20 @@
           "from": "NRFL Championship (2025 champion)"
         },
         {
-          "club": "Melville United AFC",
+          "club": "Melville United",
           "db_id": null,
           "from": "NRFL Championship (2025 runner-up)"
         }
       ],
       "leaving": [
         {
-          "club": "Manurewa AFC",
+          "club": "Manurewa",
           "db_id": 11019,
           "to_league": null,
           "why": "11th in 2025, relegated to the NRFL Championship (not in the database)"
         },
         {
-          "club": "West Coast Rangers FC",
+          "club": "West Coast Rangers",
           "db_id": 10998,
           "to_league": null,
           "why": "12th in 2025, relegated to the NRFL Championship (not in the database)"
@@ -286,7 +286,7 @@
           ]
         },
         {
-          "name": "Melville United AFC",
+          "name": "Melville United",
           "short_name": "Melville",
           "sources": [
             "https://en.wikipedia.org/wiki/2026_New_Zealand_National_League",
@@ -542,7 +542,7 @@
       ],
       "leaving": [
         {
-          "club": "North Wellington AFC",
+          "club": "North Wellington",
           "db_id": 11013,
           "to_league": null,
           "why": "10th in 2025, relegated to Central League 2 (not in the database)"
@@ -814,7 +814,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Upper Hutt City Football",
+          "club": "Upper Hutt City",
           "sources": [
             "https://theniche-cache.com/football/2026/8/24/aotearoa-domestic-football-roundup-august-24"
           ],

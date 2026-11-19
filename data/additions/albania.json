@@ -25,45 +25,45 @@
    "squad_additions": [],
    "line_up": [
     {
-     "club": "AF Elbasani",
+     "club": "Elbasani",
      "db_id": 2664
     },
     {
-     "club": "FC Dinamo City",
+     "club": "Dinamo City",
      "db_id": 2966
     },
     {
-     "club": "FK Partizani",
+     "club": "Partizani",
      "db_id": 6145
     },
     {
-     "club": "KF Egnatia",
+     "club": "Egnatia",
      "db_id": 6808
     },
     {
-     "club": "KF Skënderbeu",
+     "club": "Skënderbeu",
      "db_id": 675,
      "from": "Albanian First Category"
     },
     {
-     "club": "KF Teuta",
+     "club": "Teuta",
      "db_id": 6288
     },
     {
-     "club": "KF Vllaznia",
+     "club": "Vllaznia",
      "db_id": 6330
     },
     {
-     "club": "Klubi i Futbollit Laçi",
+     "club": "Laçi",
      "db_id": 6092,
      "from": "Albanian First Category"
     },
     {
-     "club": "Klubi i Futbollit Tirana",
+     "club": "Tirana",
      "db_id": 5547
     },
     {
-     "club": "Klubi i Futbollit Vora",
+     "club": "Vora",
      "db_id": 461
     }
    ],
@@ -81,7 +81,7 @@
    ],
    "missing_clubs": [
     {
-     "name": "KF Besëlidhja Lezhë",
+     "name": "Besëlidhja",
      "short_name": "Besëlidhja",
      "sources": [
       "https://en.wikipedia.org/wiki/KF_Besëlidhja_Lezhë",
@@ -364,7 +364,7 @@
      ]
     },
     {
-     "name": "KF Oriku",
+     "name": "Oriku",
      "short_name": "Oriku",
      "sources": [
       "https://en.wikipedia.org/wiki/KF_Oriku",
@@ -602,7 +602,7 @@
      ]
     },
     {
-     "name": "KF Sopoti Librazhd",
+     "name": "Sopoti",
      "short_name": "Sopoti",
      "sources": [
       "https://fshf.org/garat/?query=players&search_by=club&club_name=Sopoti&submit=1",
@@ -852,74 +852,74 @@
    "squad_additions": [],
    "line_up": [
     {
-     "club": "KS Besa",
+     "club": "Besa",
      "db_id": 5454
     },
     {
-     "club": "Klubi Sportiv Burreli",
+     "club": "Burreli",
      "db_id": 6809
     },
     {
-     "club": "Klubi i Futbollit Bylis",
+     "club": "Bylis",
      "db_id": 676,
      "from": "Albanian Superleague"
     },
     {
-     "club": "Flamurtari Football Club",
+     "club": "Flamurtari",
      "db_id": 5619,
      "from": "Albanian Superleague"
     },
     {
-     "club": "KF Iliria",
+     "club": "Iliria",
      "db_id": 5664
     },
     {
-     "club": "Klubi Sportiv Kastrioti",
+     "club": "Kastrioti",
      "db_id": 674
     },
     {
-     "club": "KF Korabi",
+     "club": "Korabi",
      "db_id": 460
     },
     {
-     "club": "Futboll Klub Kukësi",
+     "club": "Kukësi",
      "db_id": 452
     },
     {
-     "club": "Klubi Sportiv Pogradeci",
+     "club": "Pogradeci",
      "db_id": 6810
     },
     {
-     "club": "KF Besëlidhja Lezhë",
+     "club": "Besëlidhja",
      "db_id": null,
      "from": "Kategoria e Dytë"
     },
     {
-     "club": "KF Oriku",
+     "club": "Oriku",
      "db_id": null,
      "from": "Kategoria e Dytë"
     },
     {
-     "club": "KF Sopoti Librazhd",
+     "club": "Sopoti",
      "db_id": null,
      "from": "Kategoria e Dytë"
     }
    ],
    "leaving": [
     {
-     "club": "AS Luftëtari",
+     "club": "Luftëtari",
      "db_id": 3141,
      "to_league": null,
      "why": "9th in 2025-26, lost the relegation play-off; Kategoria e Dytë (not in the database)"
     },
     {
-     "club": "KF Apolonia",
+     "club": "Apolonia",
      "db_id": 5428,
      "to_league": null,
      "why": "11th in 2025-26, relegated to Kategoria e Dytë"
     },
     {
-     "club": "Klubi Futbollit Lushnja",
+     "club": "Lushnja",
      "db_id": 677,
      "to_league": null,
      "why": "12th in 2025-26, relegated to Kategoria e Dytë"

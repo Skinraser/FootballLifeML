@@ -20,11 +20,11 @@
       ],
       "line_up": [
         {
-          "club": "Bucheon FC 1995",
+          "club": "Bucheon FC",
           "db_id": 10141
         },
         {
-          "club": "Daejeon Hana Citizen FC",
+          "club": "Daejeon Hana Citizen",
           "db_id": 9118
         },
         {
@@ -32,7 +32,7 @@
           "db_id": 10146
         },
         {
-          "club": "FC Pohang Steelers",
+          "club": "Pohang Steelers",
           "db_id": 9131
         },
         {
@@ -44,7 +44,7 @@
           "db_id": 10139
         },
         {
-          "club": "Gimcheon Sangmu FC",
+          "club": "Gimcheon Sangmu",
           "db_id": 10256
         },
         {
@@ -52,19 +52,19 @@
           "db_id": 9157
         },
         {
-          "club": "Incheon United FC",
+          "club": "Incheon United",
           "db_id": 10118
         },
         {
-          "club": "Jeju United FC",
+          "club": "Jeju SK",
           "db_id": 9225
         },
         {
-          "club": "Jeonbuk",
+          "club": "Jeonbuk Hyundai Motors",
           "db_id": 9130
         },
         {
-          "club": "Ulsan HD FC",
+          "club": "Ulsan HD",
           "db_id": 9144
         }
       ],
@@ -83,15 +83,15 @@
       ],
       "line_up": [
         {
-          "club": "Ansan Greeners FC",
+          "club": "Ansan Greeners",
           "db_id": 10152
         },
         {
-          "club": "Busan IPARK FC",
+          "club": "Busan IPark",
           "db_id": 9275
         },
         {
-          "club": "Cheonan City FC",
+          "club": "Cheonan City",
           "db_id": 10138
         },
         {
@@ -107,11 +107,11 @@
           "db_id": 10116
         },
         {
-          "club": "Gimhae FC 2008",
+          "club": "Gimhae FC",
           "db_id": 10137
         },
         {
-          "club": "Gimpo Citizen FC",
+          "club": "Gimpo FC",
           "db_id": 10147
         },
         {
@@ -123,11 +123,11 @@
           "db_id": 10148
         },
         {
-          "club": "Jeonnam Dragons FC",
+          "club": "Jeonnam Dragons",
           "db_id": 9223
         },
         {
-          "club": "Paju Frontier FC",
+          "club": "Paju Frontier",
           "db_id": 10145
         },
         {
@@ -135,7 +135,7 @@
           "db_id": 9797
         },
         {
-          "club": "Seoul E-Land FC",
+          "club": "Seoul E-Land",
           "db_id": 10149
         },
         {
@@ -147,7 +147,7 @@
           "db_id": 9224
         },
         {
-          "club": "Yongin Football Club",
+          "club": "Yongin FC",
           "db_id": 10263
         }
       ],

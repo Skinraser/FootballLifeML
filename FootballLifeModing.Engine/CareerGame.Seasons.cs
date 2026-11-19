@@ -139,7 +139,8 @@ public sealed partial class CareerGame
         if (states.Count == 0 || states.Any(x => x != SeasonSettled)) return;
         // a country's last league finishing is not the end of it: the play-offs that decide the
         // places the tables leave open are played afterwards, and nobody moves until they are won
-        var playoffs = Playoffs().Where(po => po.League.CountryCode == country).ToList();
+        // (a continental play-off moves nobody, so the country does not wait for it)
+        var playoffs = Playoffs().Where(po => po.League.CountryCode == country && po.Rules.For != PlayoffPurposes.Continental).ToList();
         if (playoffs.Any(po => PlayoffWinner(po, season) == null && !PlayoffOver(po, season, day))) return;
         ApplyMoves(season, country);
         // leagues played side by side at one level are halves of a competition, not leagues a
@@ -150,6 +151,8 @@ public sealed partial class CareerGame
         // its leagues start again on their own dates, with no world-wide turn of the year
         foreach (var league in WorldLeagues().Where(l => l.CountryCode == country))
             BeginLeagueSeason(league, season + 1);
+        // and its cups, where the next one opens before the career's year turns
+        BeginCupsAhead(country, season + 1);
         _conn.Execute(
             """
             INSERT OR IGNORE INTO career_country_season (season, country, settled_on) VALUES (@season, @country, @day)

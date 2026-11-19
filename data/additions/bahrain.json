@@ -22,15 +22,15 @@
       ],
       "line_up": [
         {
-          "club": "A'ali Club",
+          "club": "A'ali",
           "db_id": 9860
         },
         {
-          "club": "Al-Ahli Club Manama",
+          "club": "Al-Ahli Manama",
           "db_id": 10022
         },
         {
-          "club": "Al-Hidd Sports Club",
+          "club": "Al-Hidd",
           "db_id": 9851
         },
         {
@@ -38,56 +38,56 @@
           "db_id": 9562
         },
         {
-          "club": "Al-Muharraq Club",
+          "club": "Al-Muharraq",
           "db_id": 9190
         },
         {
-          "club": "Al-Najma Sports Club",
+          "club": "Al-Najma",
           "db_id": 10072
         },
         {
-          "club": "Al-Riffa Sports Club",
+          "club": "Al-Riffa",
           "db_id": 10067
         },
         {
-          "club": "Malkiya Club",
+          "club": "Malkiya",
           "db_id": 10024
         },
         {
-          "club": "Sitra Club",
+          "club": "Sitra",
           "db_id": 10071
         },
         {
-          "club": "Al-Manama Club",
+          "club": "Al-Manama",
           "db_id": 10073,
           "from": "Bahrain First Division (won the 2025-26 promotion/relegation play-off)"
         },
         {
-          "club": "East Riffa Club",
+          "club": "East Riffa",
           "db_id": 10026,
           "from": "Bahrain First Division (runners-up 2025-26)"
         },
         {
-          "club": "Al-Ittifaq Club Maqaba",
+          "club": "Al-Ittifaq Maqaba",
           "db_id": 10074,
           "from": "Bahrain First Division (champions 2025-26)"
         }
       ],
       "leaving": [
         {
-          "club": "Al-Bahrain Sports Club",
+          "club": "Al-Bahrain",
           "db_id": 10029,
           "to_league": "Bahrain First Division",
           "why": "relegated (12th in 2025-26)"
         },
         {
-          "club": "Al-Shabab Club",
+          "club": "Al-Shabab Manama",
           "db_id": 10068,
           "to_league": "Bahrain First Division",
           "why": "relegated (11th in 2025-26)"
         },
         {
-          "club": "Budaiya Club",
+          "club": "Budaiya",
           "db_id": 10027,
           "to_league": "Bahrain First Division",
           "why": "relegated via the 2025-26 promotion/relegation play-off"
@@ -107,15 +107,15 @@
       ],
       "line_up": [
         {
-          "club": "Al-Hala Sports Club",
+          "club": "Al-Hala",
           "db_id": 10030
         },
         {
-          "club": "Al-Ittihad",
+          "club": "Al-Ittihad Bahrain",
           "db_id": 10070
         },
         {
-          "club": "Al-Tadamun Buri Club",
+          "club": "Al-Tadamun Buri",
           "db_id": 10069
         },
         {
@@ -123,11 +123,11 @@
           "db_id": 9693
         },
         {
-          "club": "Busaiteen Sports Club",
+          "club": "Busaiteen",
           "db_id": 10028
         },
         {
-          "club": "Essa Town Club",
+          "club": "Isa Town",
           "db_id": 10025
         },
         {
@@ -135,7 +135,7 @@
           "db_id": 9692
         },
         {
-          "club": "Qalali Club",
+          "club": "Qalali",
           "db_id": 10023
         },
         {
@@ -143,36 +143,36 @@
           "db_id": 9694
         },
         {
-          "club": "Budaiya Club",
+          "club": "Budaiya",
           "db_id": 10027,
           "from": "Bahrain Premier League (relegated)"
         },
         {
-          "club": "Al-Shabab Club",
+          "club": "Al-Shabab Manama",
           "db_id": 10068,
           "from": "Bahrain Premier League (relegated)"
         },
         {
-          "club": "Al-Bahrain Sports Club",
+          "club": "Al-Bahrain",
           "db_id": 10029,
           "from": "Bahrain Premier League (relegated)"
         }
       ],
       "leaving": [
         {
-          "club": "Al-Manama Club",
+          "club": "Al-Manama",
           "db_id": 10073,
           "to_league": "Bahrain Premier League",
           "why": "promoted via the 2025-26 play-off"
         },
         {
-          "club": "East Riffa Club",
+          "club": "East Riffa",
           "db_id": 10026,
           "to_league": "Bahrain Premier League",
           "why": "promoted (runners-up 2025-26)"
         },
         {
-          "club": "Al-Ittifaq Club Maqaba",
+          "club": "Al-Ittifaq Maqaba",
           "db_id": 10074,
           "to_league": "Bahrain Premier League",
           "why": "promoted (champions 2025-26)"
@@ -181,7 +181,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Al-Ittihad",
+          "club": "Al-Ittihad Bahrain",
           "sources": [],
           "players": [
             {
@@ -243,7 +243,7 @@
           ]
         },
         {
-          "club": "Al-Tadamun Buri Club",
+          "club": "Al-Tadamun Buri",
           "sources": [],
           "players": [
             {
@@ -455,7 +455,7 @@
           ]
         },
         {
-          "club": "Busaiteen Sports Club",
+          "club": "Busaiteen",
           "sources": [],
           "players": [
             {
@@ -541,7 +541,7 @@
           ]
         },
         {
-          "club": "Essa Town Club",
+          "club": "Isa Town",
           "sources": [],
           "players": [
             {
@@ -713,7 +713,7 @@
           ]
         },
         {
-          "club": "Qalali Club",
+          "club": "Qalali",
           "sources": [],
           "players": [
             {

@@ -54,7 +54,7 @@ Over 94 you are told a number instead of a range: close enough is close enough.
 
 ## Sending somebody
 
-A **scout** is a member of staff like any other, hired on Board & club → Staff, with a quality and
+A **scout** is a member of staff like any other, hired on Team → Staff, with a quality and
 a **country he knows** — simply where he is from. He is quicker there and sees more, so hiring one
 is a decision about *where* you want to look as much as how good he is, and the market offers men
 from all over the world rather than only your own country.

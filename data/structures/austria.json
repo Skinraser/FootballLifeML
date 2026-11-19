@@ -69,7 +69,32 @@
         "playoff"
       ],
       "promotion": [],
-      "playoffs": [],
+      "playoffs": [
+        {
+          "for": "continental",
+          "id": "aut-europe",
+          "takes": "last",
+          "to": "",
+          "places": [
+            5,
+            5
+          ],
+          "group": "Championship group",
+          "join": [
+            {
+              "group": "Relegation group",
+              "places": [
+                1,
+                1
+              ]
+            }
+          ],
+          "format": "final2",
+          "final": "2027-06-06",
+          "stages": [],
+          "seeding": "seeded"
+        }
+      ],
       "relegation": [
         {
           "to": "aut-2",
@@ -83,7 +108,9 @@
       "verify": [
         "12th is relegated; the 2. Liga champion comes up if it holds a licence and is not a reserve team",
         "match days and cup round dates are approximate",
-        "22 regular rounds, then a championship group and a relegation group of 6 playing 10 matches each, with the points halved at the split (32 in all)"
+        "22 regular rounds, then a championship group and a relegation group of 6 playing 10 matches each, with the points halved at the split (32 in all)",
+        "the Europa League play-off (the Championship group's 5th against the Relegation group's winner) is for the last place UEFA's ranking gives off the table: the Conference League 3rd at 17th in the ranking",
+        "verify: the qualifying group's winner plays a semi-final first; modelled as one two-legged tie"
       ]
     },
     {
@@ -408,13 +435,13 @@
       "id": "ost",
       "name": "Ost (Vienna, Lower Austria, Burgenland)",
       "clubs": [
-        "Admira/Wacker",
-        "FAC Wien",
+        "Admira Wacker",
+        "Floridsdorfer AC",
         "FC Marchfeld Donauauen",
         "FCM Traiskirchen",
-        "FK Austria Vienna",
-        "Favoritner Athletik Club",
-        "First Vienna FC",
+        "Austria Wien",
+        "Favoritner AC",
+        "First Vienna",
         "Kremser SC",
         "Mattersburger SV 2020",
         "SC Wiener Viktoria",
@@ -424,12 +451,12 @@
         "SR Donaufeld",
         "SV Gloggnitz",
         "SV Oberwart",
-        "SV Wienerberg 1921",
-        "Sportklub Rapid",
-        "Sportklub Rapid II",
-        "Sportverein Horn",
-        "Sportverein Leobendorf",
-        "Sportvereinigung Donau",
+        "SV Wienerberg",
+        "Rapid Wien",
+        "Rapid Wien II",
+        "SV Horn",
+        "SV Leobendorf",
+        "SV Donau",
         "USV Scheiblingkirchen",
         "Wiener Sport-Club",
         "Young Violets Austria"
@@ -446,20 +473,20 @@
         "ATSV Wolfsberg",
         "ATUS Velden",
         "Deutschlandsberger SC",
-        "Fußballclub Gleisdorf 09",
-        "Grazer AK 1902",
-        "SK Austria Klagenfurt",
+        "FC Gleisdorf 09",
+        "Grazer AK",
+        "Austria Klagenfurt",
         "SV Allerheiligen",
         "SV Donau Klagenfurt",
-        "SV Kapfenberg",
+        "Kapfenberger SV",
         "SVG Bleiburg",
-        "Sportclub Kalsdorf",
-        "Sportclub Weiz",
-        "Sportklub Sturm Graz",
-        "Sportklub Sturm Graz II",
-        "Sportklub Treibach",
-        "Sportverein Lafnitz",
-        "Sportverein Tillmitsch",
+        "SC Kalsdorf",
+        "SC Weiz",
+        "Sturm Graz",
+        "Sturm Graz II",
+        "SK Treibach",
+        "SV Lafnitz",
+        "SV Tillmitsch",
         "TSV Hartberg",
         "TSV Hartberg Amateure",
         "VST Völkermarkt",
@@ -472,43 +499,43 @@
       "id": "west",
       "name": "West (Upper Austria, Salzburg, Tyrol, Vorarlberg)",
       "clubs": [
-        "FC Blau-Weiß Linz",
+        "Blau-Weiß Linz",
         "FC Dornbirn",
-        "FC Hertha Wels",
+        "Hertha Wels",
         "FC Liefering",
         "FC Lustenau",
         "FC Pinzgau Saalfelden",
-        "FC Wacker Innsbruck",
-        "Fussballclub Kitzbühel",
-        "Fussballclub Kufstein",
-        "Fussballclub Lauterach",
-        "Fussballclub RB Salzburg",
-        "Fussballclub Wolfurt",
+        "Wacker Innsbruck",
+        "FC Kitzbühel",
+        "FC Kufstein",
+        "FC Lauterach",
+        "Red Bull Salzburg",
+        "FC Wolfurt",
         "LASK",
         "LASK Amateure OÖ",
-        "SC Austria Lustenau",
+        "Austria Lustenau",
         "SCR Altach",
         "SCR Altach Juniors",
         "SK St. Johann",
-        "SPG Wallern/St.Marienkir.",
+        "SPG Wallern/St. Marienkirchen",
         "SU Bad Leonfelden",
-        "SV Austria Salzburg",
+        "Austria Salzburg",
         "SV Bad Schallerbach",
         "SV Bürmoos",
         "SV Ried II",
         "SV Seekirchen",
         "SVG Reichenau",
         "Schwarz Weiß Bregenz",
-        "Sportclub Imst",
-        "Sportclub Röthis",
-        "Sportclub Schwaz",
-        "Sportklub Vorwärts Steyr",
-        "Sportverein Fügen",
-        "Sportverein Grödig",
-        "Sportverein Kuchl",
-        "Sportverein Lochau",
-        "Sportverein Wals-Grünau",
-        "Sportvereinigung Ried",
+        "SC Imst",
+        "SC Röthis",
+        "SC Schwaz",
+        "Vorwärts Steyr",
+        "SV Fügen",
+        "SV Grödig",
+        "SV Kuchl",
+        "SV Lochau",
+        "SV Wals-Grünau",
+        "SV Ried",
         "TSV St. Johann",
         "UFC Hallein",
         "Union Dietach",
@@ -519,5 +546,85 @@
       ],
       "verify": []
     }
-  ]
+  ],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "aut-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

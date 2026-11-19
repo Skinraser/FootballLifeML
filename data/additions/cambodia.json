@@ -22,11 +22,11 @@
       ],
       "line_up": [
         {
-          "club": "Angkor Tiger FC",
+          "club": "Angkor Tiger",
           "db_id": 9929
         },
         {
-          "club": "Boeung Ket Angkor FC",
+          "club": "Boeung Ket",
           "db_id": 9890
         },
         {
@@ -46,7 +46,7 @@
           "db_id": 9781
         },
         {
-          "club": "Nagaworld FC",
+          "club": "Nagaworld",
           "db_id": 9906
         },
         {
@@ -58,11 +58,11 @@
           "db_id": 9850
         },
         {
-          "club": "Tiffy Army FC",
+          "club": "Tiffy Army",
           "db_id": 9848
         },
         {
-          "club": "Visakha FC",
+          "club": "Visakha",
           "db_id": 9928
         }
       ],
@@ -70,7 +70,7 @@
       "missing_clubs": [],
       "squad_additions": [
         {
-          "club": "Angkor Tiger FC",
+          "club": "Angkor Tiger",
           "sources": [
             "https://cpl-cambodia.com/club/angkor-tiger-fc",
             "https://en.wikipedia.org/wiki/Angkor_Tiger_FC"
@@ -988,7 +988,7 @@
           ]
         },
         {
-          "club": "Tiffy Army FC",
+          "club": "Tiffy Army",
           "sources": [
             "https://cpl-cambodia.com/club/tiffy-army-fc",
             "https://en.wikipedia.org/wiki/National_Defense_Ministry_FC"

@@ -28,19 +28,19 @@
           "db_id": 8502
         },
         {
-          "club": "Ngezi Platinum Stars FC",
+          "club": "Ngezi Platinum Stars",
           "db_id": 8121
         },
         {
-          "club": "Dynamos Harare FC",
+          "club": "Dynamos",
           "db_id": 7767
         },
         {
-          "club": "CAPS United FC",
+          "club": "CAPS United",
           "db_id": 8669
         },
         {
-          "club": "Herentals College FC",
+          "club": "Herentals",
           "db_id": 8180
         },
         {
@@ -48,7 +48,7 @@
           "db_id": 8493
         },
         {
-          "club": "Highlanders FC",
+          "club": "Highlanders",
           "db_id": 8668
         },
         {
@@ -56,19 +56,19 @@
           "db_id": 7978
         },
         {
-          "club": "Chicken Inn FC",
+          "club": "Chicken Inn",
           "db_id": 7979
         },
         {
-          "club": "Simba Bhora FC",
+          "club": "Simba Bhora",
           "db_id": 8981
         },
         {
-          "club": "ZPC Kariba FC",
+          "club": "ZPC Kariba",
           "db_id": 8031
         },
         {
-          "club": "Triangle United FC",
+          "club": "Triangle United",
           "db_id": 8053
         },
         {
@@ -76,7 +76,7 @@
           "db_id": 8977
         },
         {
-          "club": "Manica Diamonds FC",
+          "club": "Manica Diamonds",
           "db_id": 8976
         },
         {
@@ -90,7 +90,7 @@
           "from": "Division One Northern Region (champions 2025)"
         },
         {
-          "club": "Bulawayo Chiefs FC",
+          "club": "Bulawayo Chiefs",
           "db_id": null,
           "from": "Division One Southern Region (champions 2025)"
         },
@@ -102,19 +102,19 @@
       ],
       "leaving": [
         {
-          "club": "Bikita Minerals FC",
+          "club": "Bikita Minerals",
           "db_id": 8473,
           "to_league": null,
           "why": "relegated to Division One after 2025 (not in the database)"
         },
         {
-          "club": "GreenFuel FC",
+          "club": "GreenFuel",
           "db_id": 8979,
           "to_league": null,
           "why": "relegated to Division One after 2025 (not in the database)"
         },
         {
-          "club": "Kwekwe United FC",
+          "club": "Kwekwe United",
           "db_id": 8496,
           "to_league": null,
           "why": "relegated to Division One after 2025 (not in the database)"
@@ -593,7 +593,7 @@
           ]
         },
         {
-          "name": "Bulawayo Chiefs FC",
+          "name": "Bulawayo Chiefs",
           "short_name": "Bulawayo Chiefs",
           "sources": [
             "https://en.wikipedia.org/wiki/2026_Zimbabwe_Premier_Soccer_League",

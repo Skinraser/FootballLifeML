@@ -97,15 +97,23 @@ public class PlayoffCalendarTests
         Assert.True(rows.Min(r => r.Ends) < rows.Max(r => r.Starts), "the two liguillas overlap");
     }
 
+    /// <summary>
+    /// Ecuador's Serie A as LigaPro plays it since 2026: thirty rounds, then a split three ways
+    /// with every point carried. The title is the hexagonal's to decide, so there is no final and
+    /// no title play-off on the calendar.
+    /// </summary>
     [Fact]
-    public void A_final_between_the_tournaments_winners_is_one_tie()
+    public void Ecuadors_title_is_decided_by_a_hexagonal_not_a_final()
     {
         if (Load("Ecuador") is not { } ecuador) return;
-        var row = Assert.Single(WorldCalendar.Of(ecuador).Where(r => r.Id == "ecu-1-ch"));
-        // the two stage winners meet: nothing to play before the final, and no tournament to name
-        Assert.Single(row.Stages);
-        Assert.Equal("Final", row.Stages[0].Name);
-        Assert.DoesNotContain("(", row.Name);
+        Assert.DoesNotContain(WorldCalendar.Of(ecuador), r => r.Id == "ecu-1-ch");
+        var top = ecuador.Leagues.Single(l => l.Id == "ecu-1");
+        Assert.Equal(16, top.Clubs);
+        Assert.Equal(2, top.Rounds);
+        Assert.Equal(PhaseKinds.Split, top.Phases!.Kind);
+        Assert.Equal(PhaseCarry.Full, top.Phases.Carry);
+        Assert.Equal([[1, 6], [7, 10], [11, 16]], top.Phases.Groups.Select(g => g.Places));
+        Assert.All(top.Phases.Groups, g => Assert.Equal(2, g.Rounds));
     }
 
     [Fact]

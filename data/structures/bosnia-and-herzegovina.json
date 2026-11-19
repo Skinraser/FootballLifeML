@@ -270,28 +270,28 @@
       "id": "fbih",
       "name": "Federation of Bosnia and Herzegovina",
       "clubs": [
-        "FK Budućnost Banovići",
-        "FK Igman Konjic",
-        "FK Radnik Hadžići",
-        "FK Rudar Kakanj",
-        "FK Sarajevo",
-        "FK Sloboda Tuzla",
-        "FK Velež Mostar",
-        "FK Željezničar Sarajevo",
-        "HNK Tomislav",
-        "HNK Čapljina",
-        "HŠK Posušje",
-        "HŠK Zrinjski Mostar",
-        "NK Bratstvo Gračanica",
-        "NK GOŠK Gabela",
-        "NK Jedinstvo Bihać",
-        "NK Stupčanica Olovo",
-        "NK TOŠK Tešanj",
-        "NK Travnik",
-        "NK Vitez",
-        "NK Zvijezda Gradačac",
-        "NK Čelik Zenica",
-        "NK Široki Brijeg"
+        "Budućnost Banovići",
+        "Igman Konjic",
+        "Radnik Hadžići",
+        "Rudar Kakanj",
+        "Sarajevo",
+        "Sloboda Tuzla",
+        "Velež Mostar",
+        "Željezničar",
+        "Tomislav",
+        "Čapljina",
+        "Posušje",
+        "Zrinjski Mostar",
+        "Bratstvo Gračanica",
+        "GOŠK Gabela",
+        "Jedinstvo Bihać",
+        "Stupčanica Olovo",
+        "TOŠK Tešanj",
+        "Travnik",
+        "Vitez",
+        "Zvijezda Gradačac",
+        "Čelik Zenica",
+        "Široki Brijeg"
       ],
       "verify": [
         "the entity a club plays in is fixed: its first league is the Federation's, and a club of the Premier League returns to the entity it is from"
@@ -301,26 +301,106 @@
       "id": "rs",
       "name": "Republika Srpska",
       "clubs": [
-        "FK BSK Banja Luka",
-        "FK Borac Banja Luka",
-        "FK Drina Zvornik",
-        "FK Famos Vojkovići",
-        "FK Kozara Gradiška",
-        "FK Laktaši",
-        "FK Leotar Trebinje",
-        "FK Majevica",
-        "FK Omarska",
-        "FK Potkozarje",
-        "FK Radnik Bijeljina",
-        "FK Romanija Pale",
-        "FK Rudar Prijedor",
-        "FK Sloga Meridian Doboj",
-        "FK Sutjeska Foča",
-        "FK Velež Nevesinje",
-        "FK Zvijezda 09",
+        "BSK Banja Luka",
+        "Borac Banja Luka",
+        "Drina Zvornik",
+        "Famos Vojkovići",
+        "Kozara Gradiška",
+        "Laktaši",
+        "Leotar",
+        "Majevica",
+        "Omarska",
+        "Potkozarje",
+        "Radnik Bijeljina",
+        "Romanija Pale",
+        "Rudar Prijedor",
+        "Sloga Doboj",
+        "Sutjeska Foča",
+        "Velež Nevesinje",
+        "Zvijezda 09",
         "Slavija"
       ],
       "verify": []
     }
-  ]
+  ],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "bos-kup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  }
 }

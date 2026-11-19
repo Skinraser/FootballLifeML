@@ -32,7 +32,7 @@
           "db_id": 6504
         },
         {
-          "club": "Hapoel Be'er-Sheva",
+          "club": "Hapoel Be'er Sheva",
           "db_id": 412
         },
         {
@@ -44,15 +44,15 @@
           "db_id": 712
         },
         {
-          "club": "Hapoel Petach-Tikva",
+          "club": "Hapoel Petah Tikva",
           "db_id": 415
         },
         {
-          "club": "Hapoel Ramat-Gan",
+          "club": "Hapoel Ramat Gan",
           "db_id": 6506
         },
         {
-          "club": "Hapoel Tel-Aviv",
+          "club": "Hapoel Tel Aviv",
           "db_id": 422
         },
         {
@@ -60,7 +60,7 @@
           "db_id": 6520
         },
         {
-          "club": "Kiryat-Shmona",
+          "club": "Ironi Kiryat Shmona",
           "db_id": 6510
         },
         {
@@ -72,11 +72,11 @@
           "db_id": 449
         },
         {
-          "club": "Maccabi Petach-Tikva",
+          "club": "Maccabi Petah Tikva",
           "db_id": 450
         },
         {
-          "club": "Maccabi Tel-Aviv",
+          "club": "Maccabi Tel Aviv",
           "db_id": 451
         }
       ],
@@ -96,7 +96,7 @@
       ],
       "line_up": [
         {
-          "club": "Bnei Yehuda Tel-Aviv",
+          "club": "Bnei Yehuda",
           "db_id": 410
         },
         {
@@ -112,7 +112,7 @@
           "db_id": 6519
         },
         {
-          "club": "Hapoel Kfar-Saba",
+          "club": "Hapoel Kfar Saba",
           "db_id": 711
         },
         {
@@ -144,19 +144,19 @@
           "db_id": 4291
         },
         {
-          "club": "Maccabi Kiryat-Gat",
+          "club": "Maccabi Kiryat Gat",
           "db_id": 2766
         },
         {
-          "club": "S.C. Kfar Kasem",
+          "club": "Kafr Qasim",
           "db_id": 6518
         },
         {
-          "club": "Sport Club Ironi Ashdod",
+          "club": "MS Ashdod",
           "db_id": 437
         },
         {
-          "club": "Sport Club Kiryat-Yam",
+          "club": "Kiryat Yam",
           "db_id": 4311
         }
       ],

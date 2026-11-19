@@ -13,7 +13,7 @@ namespace FootballLifeModing.Data;
 /// </summary>
 public sealed class WorldDb : IDisposable
 {
-    public const int SchemaVersion = 57;
+    public const int SchemaVersion = 58;
     public string Path { get; }
     readonly SqliteConnection _conn;
 
@@ -789,6 +789,22 @@ public sealed class WorldDb : IDisposable
             using var tx = _conn.BeginTransaction();
             foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             SetMeta("schema_version", "57", tx);
+            tx.Commit();
+        }
+        if (version < 58)
+        {
+            // 58: which club took each continental place of a country (docs/continental-places.md)
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
+            SetMeta("schema_version", "58", tx);
+            tx.Commit();
+        }
+        {
+            // the career's own tables are all "if not exists", so every open makes sure they are
+            // there: a save stamped with a version by a build that did not yet have one of them
+            // (made while that version was being written) gets it now instead of failing on it
+            using var tx = _conn.BeginTransaction();
+            foreach (var sql in SchemaSql.Career()) _conn.Execute(sql, transaction: tx);
             tx.Commit();
         }
     }

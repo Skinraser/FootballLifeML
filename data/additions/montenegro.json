@@ -22,39 +22,39 @@
       ],
       "line_up": [
         {
-          "club": "FK Arsenal Tivat",
+          "club": "Arsenal Tivat",
           "db_id": 5399
         },
         {
-          "club": "FK Bokelj Kotor",
+          "club": "Bokelj",
           "db_id": 903
         },
         {
-          "club": "FK Budućnost Podgorica",
+          "club": "Budućnost Podgorica",
           "db_id": 459
         },
         {
-          "club": "FK Dečić Tuzi",
+          "club": "Dečić",
           "db_id": 5420
         },
         {
-          "club": "FK Jezero Plav",
+          "club": "Jezero",
           "db_id": 5381
         },
         {
-          "club": "FK Mornar Bar",
+          "club": "Mornar",
           "db_id": 5373
         },
         {
-          "club": "FK Sutjeska Nikšić",
+          "club": "Sutjeska Nikšić",
           "db_id": 4277
         },
         {
-          "club": "OFK Mladost Donja Gorica",
+          "club": "Mladost Donja Gorica",
           "db_id": 2467
         },
         {
-          "club": "OFK Petrovac",
+          "club": "Petrovac",
           "db_id": 5375
         },
         {
@@ -78,57 +78,57 @@
       ],
       "line_up": [
         {
-          "club": "FK Zeta",
+          "club": "Zeta",
           "db_id": null,
           "from": "Montenegrin First League (relegated 2025-26)"
         },
         {
-          "club": "FK Budva",
+          "club": "Budva",
           "db_id": null,
           "from": "Third League (promoted 2025-26)"
         },
         {
-          "club": "OFK Grbalj Radanovići",
+          "club": "Grbalj",
           "db_id": 5364
         },
         {
-          "club": "FK Jedinstvo Bijelo Polje",
+          "club": "Jedinstvo Bijelo Polje",
           "db_id": 5361
         },
         {
-          "club": "FK Kom Podgorica",
+          "club": "Kom",
           "db_id": 5407
         },
         {
-          "club": "FK Podgorica",
+          "club": "Podgorica",
           "db_id": 5609
         },
         {
-          "club": "FK Berane 1920",
+          "club": "Berane",
           "db_id": 5365
         },
         {
-          "club": "FK Rudar Pljevlja",
+          "club": "Rudar Pljevlja",
           "db_id": 904
         },
         {
-          "club": "FK Lovćen Cetinje",
+          "club": "Lovćen",
           "db_id": 5354
         },
         {
-          "club": "FK Iskra Danilovgrad",
+          "club": "Iskra",
           "db_id": 905
         }
       ],
       "leaving": [
         {
-          "club": "FK Igalo 1929",
+          "club": "Igalo",
           "db_id": 5394,
           "to_league": null,
           "why": "relegated to the Third League after 2025-26 (not in the database); not in the 2026-27 2. CFL"
         },
         {
-          "club": "FK Internacional Podgorica",
+          "club": "Internacional Podgorica",
           "db_id": 2896,
           "to_league": null,
           "why": "relegated to the Third League after 2025-26 (not in the database); not in the 2026-27 2. CFL"
@@ -136,7 +136,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FK Zeta",
+          "name": "Zeta",
           "short_name": "Zeta",
           "sources": [
             "https://fscg.me/klubovi/zeta-40067/?cid=9279699",
@@ -474,7 +474,7 @@
           ]
         },
         {
-          "name": "FK Budva",
+          "name": "Budva",
           "short_name": "Budva",
           "sources": [
             "https://fscg.me/klubovi/budva-49399/?cid=9279699",
@@ -774,7 +774,7 @@
       ],
       "squad_additions": [
         {
-          "club": "OFK Grbalj Radanovići",
+          "club": "Grbalj",
           "sources": [
             "https://fscg.me/klubovi/grbalj-40055/?cid=9279699"
           ],
@@ -1052,7 +1052,7 @@
           ]
         },
         {
-          "club": "FK Jedinstvo Bijelo Polje",
+          "club": "Jedinstvo Bijelo Polje",
           "sources": [
             "https://fscg.me/klubovi/jedinstvo-franca-40053/?cid=9279699"
           ],
@@ -1216,7 +1216,7 @@
           ]
         },
         {
-          "club": "FK Kom Podgorica",
+          "club": "Kom",
           "sources": [
             "https://fscg.me/klubovi/kom-40212/?cid=9279699"
           ],
@@ -1417,7 +1417,7 @@
           ]
         },
         {
-          "club": "FK Podgorica",
+          "club": "Podgorica",
           "sources": [
             "https://fscg.me/klubovi/podgorica-49939/?cid=9279699"
           ],
@@ -1701,7 +1701,7 @@
           ]
         },
         {
-          "club": "FK Berane 1920",
+          "club": "Berane",
           "sources": [
             "https://fscg.me/klubovi/berane-40069/?cid=9279699"
           ],
@@ -1971,7 +1971,7 @@
           ]
         },
         {
-          "club": "FK Rudar Pljevlja",
+          "club": "Rudar Pljevlja",
           "sources": [
             "https://fscg.me/klubovi/rudar-40065/?cid=9279699"
           ],
@@ -2195,7 +2195,7 @@
           ]
         },
         {
-          "club": "FK Lovćen Cetinje",
+          "club": "Lovćen",
           "sources": [
             "https://fscg.me/klubovi/lovcen-40051/?cid=9279699"
           ],
@@ -2449,7 +2449,7 @@
           ]
         },
         {
-          "club": "FK Iskra Danilovgrad",
+          "club": "Iskra",
           "sources": [
             "https://fscg.me/klubovi/iskra-40062/?cid=9279699"
           ],

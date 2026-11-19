@@ -26,27 +26,27 @@
           "db_id": 5468
         },
         {
-          "club": "Kəpəz PFK",
+          "club": "Kəpəz",
           "db_id": 5467
         },
         {
-          "club": "Neftçi PFK",
+          "club": "Neftçi",
           "db_id": 2241
         },
         {
-          "club": "Qarabağ FK",
+          "club": "Qarabağ",
           "db_id": 280
         },
         {
-          "club": "Qəbələ Futbol Klubu",
+          "club": "Qəbələ",
           "db_id": 5457
         },
         {
-          "club": "Sabah Futbol Klubu",
+          "club": "Sabah",
           "db_id": 5509
         },
         {
-          "club": "Sumqayıt Futbol Klubu",
+          "club": "Sumqayıt",
           "db_id": 5469
         },
         {
@@ -54,19 +54,19 @@
           "db_id": 2174
         },
         {
-          "club": "Zirə Futbol Klubu",
+          "club": "Zirə",
           "db_id": 5491
         },
         {
-          "club": "İmişli PFK",
+          "club": "İmişli",
           "db_id": 2804
         },
         {
-          "club": "Şamaxı Futbol Klubu",
+          "club": "Şamaxı",
           "db_id": 2753
         },
         {
-          "club": "Şəfa Futbol Klubu",
+          "club": "Şəfa",
           "db_id": 809
         }
       ],
@@ -88,7 +88,7 @@
       ],
       "line_up": [
         {
-          "club": "Karvan FK",
+          "club": "Karvan",
           "db_id": 5090
         },
         {
@@ -96,7 +96,7 @@
           "db_id": 4584
         },
         {
-          "club": "Mingəçevir Futbol Klubu",
+          "club": "Mingəçevir",
           "db_id": 2805
         },
         {
@@ -104,39 +104,39 @@
           "db_id": 2960
         },
         {
-          "club": "Səbail Futbol Klubu",
+          "club": "Səbail",
           "db_id": 5470
         },
         {
-          "club": "Zaqatala PFK",
+          "club": "Zaqatala",
           "db_id": 5496
         },
         {
-          "club": "Şahdağ Qusar FK",
+          "club": "Şahdağ Qusar",
           "db_id": 810
         },
         {
-          "club": "Şimal FK",
+          "club": "Şimal",
           "db_id": 3002
         },
         {
-          "club": "Gəncəbasar FK",
+          "club": "Gəncəbasar",
           "db_id": null
         },
         {
-          "club": "Xankəndi FK",
+          "club": "Xankəndi",
           "db_id": null
         }
       ],
       "leaving": [
         {
-          "club": "Cəbrayıl Futbol Klubu",
+          "club": "Cəbrayıl",
           "db_id": 2891,
           "to_league": null,
           "why": "not in the 2026-27 First League (soccer365, pfl.az); not in the 2025-26 one either"
         },
         {
-          "club": "DİFAİ Futbol Klubu",
+          "club": "DİFAİ Ağsu",
           "db_id": 2959,
           "to_league": null,
           "why": "in the 2025-26 First League but not in 2026-27 (soccer365, pfl.az); level 3 isn't in the database"
@@ -150,7 +150,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Gəncəbasar FK",
+          "name": "Gəncəbasar",
           "short_name": "Gəncəbasar",
           "sources": [
             "https://soccer365.ru/clubs/25926/",
@@ -407,7 +407,7 @@
           ]
         },
         {
-          "name": "Xankəndi FK",
+          "name": "Xankəndi",
           "short_name": "Xankəndi",
           "sources": [
             "https://soccer365.ru/clubs/33275/",

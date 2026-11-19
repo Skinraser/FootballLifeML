@@ -384,6 +384,12 @@ public sealed partial class CareerGame
             return $"{p.Name} walked away from these talks and will not sit down again for "
                  + $"{days} day{(days == 1 ? "" : "s")}.";
         }
+        // a man whose move you turned down will not sign again with you (CareerGame.Suitors)
+        if (staying && MyClub(c) is { } mine && SuitorOf(playerId, mine) is { } wanted)
+        {
+            answer = Haggle.Rejected;
+            return $"{p.Name} wanted the move to {ClubName(wanted.Suitor)} that you turned down, and will not sign a new contract with you.";
+        }
         var (keen, why) = WageKeenness(playerId, p.Age, p.Level, staying, c.Date);
         // a man other clubs would take knows it, and holds his figure. He cannot be signed from
         // under you mid-contract the way a transfer target can, so the rival only hardens him —
@@ -476,7 +482,7 @@ public sealed partial class CareerGame
         if (squad.Count(q => q.Level >= xi - FirstTeamBelow) >= FullSquad) return null;
         var rng = Seeded.Rng(c.Seed, 31, t.Id);
         var status = StatusIn(squad, t.PlayerId, level, age);
-        var wage = Contracts.Demand(Economy.Value(level, age), status, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false);
+        var wage = Contracts.Demand(Economy.Value(level, age), status, ContractOf(t.PlayerId)?.Wage ?? 0, staying: false, age);
         var name = PlayerName(t.PlayerId);
         Move(t.PlayerId, seller, rival, fee, wage, Contracts.Years(age, rng), status,
             Contracts.ReleaseClause(Economy.Value(level, age), rng), d);

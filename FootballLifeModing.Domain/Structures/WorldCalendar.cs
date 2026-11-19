@@ -117,7 +117,7 @@ public static class WorldCalendar
 
     /// <summary>What a league's play-off is called, as the career names its knockout.</summary>
     static string PlayoffName(LeagueStructure l, Playoff po) =>
-        $"{l.Name} {(po.For == "relegation" ? "relegation" : "promotion")} play-off";
+        $"{l.Name} {(po.For == PlayoffPurposes.Relegation ? "relegation" : po.For == PlayoffPurposes.Continental ? "continental" : "promotion")} play-off";
 
     /// <summary>
     /// A play-off's rounds, counted back from its final a week apart. The career works the real

@@ -1,7 +1,7 @@
 # Who pays to be here
 
 Status: 2026-11-12 (three slots, offers at the start of a season or a career, a monthly review). Code: `FootballLifeModing.Engine/Sim/Sponsorship.cs`,
-`FootballLifeModing.Engine/CareerGame.Sponsors.cs`. Schema 30. Screen: **Board & club**.
+`FootballLifeModing.Engine/CareerGame.Sponsors.cs`. Schema 30. Screen: **Club → Finances**.
 Part of the club's money ([economy.md](economy.md)).
 
 ## What this replaced
@@ -104,7 +104,7 @@ Neither is written into the deal when it fires. Both are read off where the club
 stands, so a club that falls away and comes back is paid what it was promised rather than what it
 was cut to.
 
-The reading taken on the 1st is kept (`meta.sponsor_review`), not taken live, so what Board & club
+The reading taken on the 1st is kept (`meta.sponsor_review`), not taken live, so what Club → Finances
 says a deal is worth is exactly what it pays that month.
 
 **After the season** the deals are looked at once more, against where the club **finished**, and
@@ -140,7 +140,7 @@ payable = annual × (down% / 100) ^ divisions dropped
 
 A move is not something you find out from a smaller commercial line: the clause is quoted back to
 you in the inbox the day the division changes — *"Vela Airways now pay €3.5m for the shirt, against
-€6.6m before"* — and the Board & club screen shows what each deal says on the page beside what it
+€6.6m before"* — and the Finances screen shows what each deal says on the page beside what it
 is actually paying.
 
 ## Who is asked, and who just signs
@@ -148,7 +148,7 @@ is actually paying.
 **Your club is asked, at the start.** A deal that runs out is torn up on 30 June with the season it
 was paying for. The three proposals for the empty slot arrive on **1 July, the first day of the new
 season**, because a sponsor signs up for the season coming rather than the one being written up.
-They wait on the Board & club screen until **the 1st of next month**, and the slot pays nothing
+They wait on the Finances screen until **the 1st of next month**, and the slot pays nothing
 until one is signed.
 
 **An empty slot is offered again every month.** The board never signs for you. If a slot is still

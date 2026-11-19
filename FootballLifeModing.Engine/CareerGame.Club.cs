@@ -200,7 +200,9 @@ public sealed partial class CareerGame
             // the place he would have with you; between jobs there is no squad to place him in
             List<SquadPlayer> with = mine is { } at ? Squad(at, c.Date) : [];
             var status = yours ? k?.Status ?? StatusIn(with, id, level, age) : StatusIn(with, id, level, age);
-            terms = new TermsView(Contracts.Demand(value, status, k?.Wage ?? 0, staying: yours), Contracts.MaxYears(age), status, yours);
+            terms = new TermsView(Contracts.Demand(value, status, k?.Wage ?? 0, staying: yours, age, clubId == null ? MonthsFree(id, c.Date) : 0,
+                    star: age > 30 && level >= Contracts.StarStill && Contracts.Star(level, Peaks().GetValueOrDefault(id), age)),
+                Contracts.MaxYears(age), status, yours);
         }
         return new PlayerCard(id, (string)row["name"]!, Schemas.Positions[Convert.ToInt32(row["registered_position"])], age, (string)row["birth_date"]!, level,
             clubId, db.NameOf("club", clubId), db.NameOf("nation", row["nation_id"] as long?), value, k?.Wage ?? Economy.Wage(value),
@@ -361,13 +363,17 @@ public sealed partial class CareerGame
                     Haggle.Rejected => "rejected", Haggle.Countered => "counter-offer", _ => "talks off",
                 };
                 Send(c.Date, "transfer", $"{p.Club} on {p.Name}: {headline}", text, "player", playerId);
+                // a club that will not sell at all has said no to a move he may have wanted, and
+                // then he waits for you (CareerGame.Suitors)
+                if (answer == Haggle.BrokenOff && Turned(playerId, seller, c.ClubId, w, c.Date))
+                    text += $" {p.Name} wanted the move, though: he will not sign again there, and joins you when his contract runs out.";
                 return new OfferResult(answer == Haggle.BrokenOff ? "broken" : answer.ToString().ToLowerInvariant(), wants, text, terms, talk);
             }
         }
         // and whether he wants to come at all: not down to a club far below him, nor, if he is loyal,
         // away from a club that still wants him (Sim/Wishes.cs). The money is argued over next, so it
         // is not held against you here
-        var (goes, unwilling) = Goes(playerId, p.Level, p.Age, ClubStrength(c.ClubId), Math.Max(w, ContractOf(playerId)?.Wage ?? 0), p.ClubId);
+        var (goes, unwilling) = Goes(playerId, p.Level, p.Age, ClubStrength(c.ClubId), Math.Max(w, ContractOf(playerId)?.Wage ?? 0), p.ClubId, c.ClubId);
         if (!goes)
         {
             CloseTalk(TalkKinds.Transfer, playerId);

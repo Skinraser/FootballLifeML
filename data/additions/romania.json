@@ -149,7 +149,7 @@
           "db_id": 2705
         },
         {
-          "club": "CSC 1599 Şelimbăr",
+          "club": "CSC Şelimbăr",
           "db_id": 2654
         },
         {
@@ -195,7 +195,7 @@
       ],
       "leaving": [
         {
-          "club": "AFC Hermannstadt",
+          "club": "Hermannstadt",
           "db_id": 5296,
           "to_league": null,
           "why": "relegated from Liga I 2025/26, then withdrew for financial reasons before 2026/27; its place went to Dinamo Bucureşti and Olimpia Satu Mare, spared relegation"
@@ -219,7 +219,7 @@
           "db_id": 5311
         },
         {
-          "club": "CSM Adjud 1946",
+          "club": "CSM Adjud",
           "db_id": 2675
         },
         {
@@ -228,11 +228,11 @@
           "from": "Romanian Third League Group 2"
         },
         {
-          "club": "ACS USV Iaşi",
+          "club": "USV Iaşi",
           "db_id": 2820
         },
         {
-          "club": "CS Bradul Putna",
+          "club": "Bradul Putna",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -268,13 +268,13 @@
       ],
       "leaving": [
         {
-          "club": "CS Ştiinţa Miroslava",
+          "club": "Ştiinţa Miroslava",
           "db_id": 5263,
           "to_league": null,
           "why": "excluded by the FRF before 2026/27 for failing the registration criteria"
         },
         {
-          "club": "CSM Bucovina Rădăuţi",
+          "club": "Bucovina Rădăuţi",
           "db_id": 5238,
           "to_league": null,
           "why": "withdrew before 2026/27 and was excluded by the FRF"
@@ -288,7 +288,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "CS Bradul Putna",
+          "name": "Bradul Putna",
           "short_name": "Bradul Putna",
           "sources": [
             "https://www.crainou.ro/2026/10/08/cs-bradul-putna-victorie-cu-fc-viitorul-onesti/",
@@ -791,12 +791,12 @@
       ],
       "line_up": [
         {
-          "club": "CSM Corona Braşov",
+          "club": "Corona Braşov",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
         {
-          "club": "ACS Mediaş 2022",
+          "club": "ACS Mediaş",
           "db_id": 2806,
           "from": "Romanian Third League Group 6"
         },
@@ -836,7 +836,7 @@
           "db_id": 5285
         },
         {
-          "club": "CS Carpaţi Covasna",
+          "club": "Carpaţi Covasna",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -847,31 +847,31 @@
       ],
       "leaving": [
         {
-          "club": "ACS Progresul Mogoşoaia",
+          "club": "Progresul Mogoşoaia",
           "db_id": 3109,
           "to_league": "Romanian Third League Group 5",
           "why": "drawn into Seria V"
         },
         {
-          "club": "ACS Urban Titu",
+          "club": "Urban Titu",
           "db_id": 5270,
           "to_league": "Romanian Third League Group 2",
           "why": "drawn into Seria III"
         },
         {
-          "club": "ACS Voinţa 2024 Crevedia",
+          "club": "Voinţa Crevedia",
           "db_id": 3138,
           "to_league": "Romanian Third League Group 2",
           "why": "drawn into Seria III"
         },
         {
-          "club": "AS FC Pucioasa",
+          "club": "FC Pucioasa",
           "db_id": 5267,
           "to_league": "Romanian Third League Group 2",
           "why": "drawn into Seria III"
         },
         {
-          "club": "CSM Flacăra Moreni",
+          "club": "Flacăra Moreni",
           "db_id": 6455,
           "to_league": "Romanian Third League Group 2",
           "why": "drawn into Seria III"
@@ -879,7 +879,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "CSM Corona Braşov",
+          "name": "Corona Braşov",
           "short_name": "Corona",
           "sources": [
             "https://coronabrasov.ro/2026/08/28/csm-corona-brasov-incepe-sezonul-in-superscore-liga-3/",
@@ -1165,7 +1165,7 @@
           ]
         },
         {
-          "name": "CS Carpaţi Covasna",
+          "name": "Carpaţi Covasna",
           "short_name": "Carpaţi",
           "sources": [
             "https://www.sofascore.com/football/team/cs-carpati-covasna/830380",
@@ -1464,7 +1464,7 @@
       ],
       "line_up": [
         {
-          "club": "CSM Flacăra Moreni",
+          "club": "Flacăra Moreni",
           "db_id": 6455,
           "from": "Romanian Third League Group 4"
         },
@@ -1478,7 +1478,7 @@
           "db_id": 5268
         },
         {
-          "club": "FC Petrolul Berca",
+          "club": "Petrolul Berca",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -1488,7 +1488,7 @@
           "from": "Romanian Third League Group 4"
         },
         {
-          "club": "ACS Progresul Drăgăneşti",
+          "club": "Progresul Drăgăneşti",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -1502,7 +1502,7 @@
           "db_id": 5233
         },
         {
-          "club": "AS FC Pucioasa",
+          "club": "FC Pucioasa",
           "db_id": 5267,
           "from": "Romanian Third League Group 4"
         },
@@ -1511,7 +1511,7 @@
           "db_id": 6453
         },
         {
-          "club": "ACS Viitorul Corbeanca",
+          "club": "Viitorul Corbeanca",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -1522,31 +1522,31 @@
       ],
       "leaving": [
         {
-          "club": "ACS KSE Târgu Secuiesc",
+          "club": "KSE Târgu Secuiesc",
           "db_id": 5295,
           "to_league": "Romanian Third League Group 1",
           "why": "drawn into Seria I"
         },
         {
-          "club": "ACS Petrolul 52 II",
+          "club": "Petrolul Ploiești II",
           "db_id": 2982,
           "to_league": null,
           "why": "withdrew before 2026/27 and was excluded by the FRF"
         },
         {
-          "club": "ACS Unirea Braniştea",
+          "club": "Unirea Braniştea",
           "db_id": 5244,
           "to_league": "Romanian Third League Group 3",
           "why": "drawn into Seria IV"
         },
         {
-          "club": "CS Sporting Lieşti",
+          "club": "Sporting Lieşti",
           "db_id": 5261,
           "to_league": "Romanian Third League Group 3",
           "why": "drawn into Seria IV"
         },
         {
-          "club": "CS Victoria Traian",
+          "club": "Victoria Traian",
           "db_id": 5243,
           "to_league": null,
           "why": "withdrew before 2026/27 and was excluded by the FRF"
@@ -1572,7 +1572,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FC Petrolul Berca",
+          "name": "Petrolul Berca",
           "short_name": "Berca",
           "sources": [
             "https://www.sofascore.com/football/team/fc-petrolul-berca/446894",
@@ -1790,7 +1790,7 @@
           ]
         },
         {
-          "name": "ACS Progresul Drăgăneşti",
+          "name": "Progresul Drăgăneşti",
           "short_name": "Drăgăneşti",
           "sources": [
             "https://www.sofascore.com/football/team/acs-progresul-draganesti/458714",
@@ -2014,7 +2014,7 @@
           ]
         },
         {
-          "name": "ACS Viitorul Corbeanca",
+          "name": "Viitorul Corbeanca",
           "short_name": "Corbeanca",
           "sources": [
             "https://www.sofascore.com/football/team/acs-viitorul-corbeanca/488369",
@@ -2227,19 +2227,19 @@
       ],
       "line_up": [
         {
-          "club": "AS FC Agricola Borcea",
+          "club": "Agricola Borcea",
           "db_id": 5266
         },
         {
-          "club": "ACS Progresul Fundulea",
+          "club": "Progresul Fundulea",
           "db_id": 5246
         },
         {
-          "club": "ACS Înainte Modelu",
+          "club": "Înainte Modelu",
           "db_id": 5265
         },
         {
-          "club": "CS Sporting Lieşti",
+          "club": "Sporting Lieşti",
           "db_id": 5261,
           "from": "Romanian Third League Group 2"
         },
@@ -2252,12 +2252,12 @@
           "db_id": 5262
         },
         {
-          "club": "ACS Unirea Braniştea",
+          "club": "Unirea Braniştea",
           "db_id": 5244,
           "from": "Romanian Third League Group 2"
         },
         {
-          "club": "CS Axiopolis Cernavodă",
+          "club": "Axiopolis Cernavodă",
           "db_id": 5250
         },
         {
@@ -2265,7 +2265,7 @@
           "db_id": 5225
         },
         {
-          "club": "CS Gloria Băneasa",
+          "club": "Gloria Băneasa",
           "db_id": 5249
         },
         {
@@ -2274,7 +2274,7 @@
           "from": "Romanian Third League Group 2"
         },
         {
-          "club": "ACS Portul Constanţa",
+          "club": "Portul Constanţa",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         }
@@ -2287,7 +2287,7 @@
           "why": "drawn into Seria III"
         },
         {
-          "club": "Dinamo 1948 SA II",
+          "club": "Dinamo București II",
           "db_id": 6446,
           "to_league": "Romanian Third League Group 5",
           "why": "drawn into Seria V"
@@ -2307,7 +2307,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "ACS Portul Constanţa",
+          "name": "Portul Constanţa",
           "short_name": "Portul",
           "sources": [
             "https://www.sofascore.com/football/team/acs-portul-constanta/423776",
@@ -2546,7 +2546,7 @@
       ],
       "line_up": [
         {
-          "club": "ACS Omega Sport Bucureşti",
+          "club": "Omega Sport Bucureşti",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -2563,7 +2563,7 @@
           "db_id": 5322
         },
         {
-          "club": "Dinamo 1948 SA II",
+          "club": "Dinamo București II",
           "db_id": 6446,
           "from": "Romanian Third League Group 3"
         },
@@ -2581,7 +2581,7 @@
           "db_id": 5227
         },
         {
-          "club": "CS Oxigen Bucureşti",
+          "club": "Oxigen Bucureşti",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         },
@@ -2602,13 +2602,13 @@
       ],
       "leaving": [
         {
-          "club": "ACS Academica Balş",
+          "club": "Academica Balş",
           "db_id": 5316,
           "to_league": "Romanian Third League Group 6",
           "why": "drawn into Seria VI"
         },
         {
-          "club": "ACS Oltul Curtişoara",
+          "club": "Oltul Curtişoara",
           "db_id": 5281,
           "to_league": "Romanian Third League Group 6",
           "why": "drawn into Seria VI"
@@ -2626,13 +2626,13 @@
           "why": "not in any 2026/27 Liga III series"
         },
         {
-          "club": "FCU 1948 Craiova",
+          "club": "FC U Craiova 1948",
           "db_id": 5302,
           "to_league": null,
           "why": "not in any 2026/27 Liga III series"
         },
         {
-          "club": "U Craiova 1948 CS II",
+          "club": "Universitatea Craiova II",
           "db_id": 5282,
           "to_league": "Romanian Third League Group 6",
           "why": "drawn into Seria VI"
@@ -2640,7 +2640,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "ACS Omega Sport Bucureşti",
+          "name": "Omega Sport Bucureşti",
           "short_name": "Omega Sport",
           "sources": [
             "https://www.sofascore.com/football/team/acs-omega-sport-bucuresti/831451",
@@ -2858,7 +2858,7 @@
           ]
         },
         {
-          "name": "CS Oxigen Bucureşti",
+          "name": "Oxigen Bucureşti",
           "short_name": "Oxigen",
           "sources": [
             "https://www.sofascore.com/football/team/cs-oxigen-bucuresti/1263688",
@@ -3103,7 +3103,7 @@
           "from": "Romanian Third League Group 5"
         },
         {
-          "club": "CSM Jiul Petroşani",
+          "club": "Jiul Petroşani",
           "db_id": 726
         },
         {
@@ -3134,20 +3134,20 @@
           "from": "Romanian Third League Group 5"
         },
         {
-          "club": "ACS Petrolul Hârtieşti",
+          "club": "Petrolul Hârtieşti",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         }
       ],
       "leaving": [
         {
-          "club": "ACS Mediaş 2022",
+          "club": "ACS Mediaş",
           "db_id": 2806,
           "to_league": "Romanian Third League Group 4",
           "why": "drawn into Seria II"
         },
         {
-          "club": "ACS Viitorul Dăeşti",
+          "club": "Viitorul Dăeşti",
           "db_id": 5287,
           "to_league": null,
           "why": "not in any 2026/27 Liga III series"
@@ -3419,7 +3419,7 @@
           ]
         },
         {
-          "name": "ACS Petrolul Hârtieşti",
+          "name": "Petrolul Hârtieşti",
           "short_name": "Hârtieşti",
           "sources": [
             "https://evenimentulmuscelean.ro/2026/09/19/petrolul-hartiesti-aproape-de-revenire-la-caracal-argesenii-au-marcat-primele-goluri-in-liga-3/",
@@ -3650,19 +3650,19 @@
       ],
       "line_up": [
         {
-          "club": "CSM Unirea Alba Iulia",
+          "club": "Unirea Alba Iulia",
           "db_id": 5293
         },
         {
-          "club": "ACS CIL Blaj",
+          "club": "CIL Blaj",
           "db_id": 5232
         },
         {
-          "club": "CS Timişul Şag",
+          "club": "Timişul Şag",
           "db_id": 5240
         },
         {
-          "club": "CS Unirea Sântana",
+          "club": "Unirea Sântana",
           "db_id": 5234
         },
         {
@@ -3674,15 +3674,15 @@
           "db_id": 5274
         },
         {
-          "club": "ACS Viitorul Arad",
+          "club": "Viitorul Arad",
           "db_id": 2526
         },
         {
-          "club": "ACS Progresul Pecica",
+          "club": "Progresul Pecica",
           "db_id": 5235
         },
         {
-          "club": "CS Metalurgistul Cugir",
+          "club": "Metalurgistul Cugir",
           "db_id": 2704
         },
         {
@@ -3695,14 +3695,14 @@
           "db_id": 5314
         },
         {
-          "club": "AFC Nera Bogodinţ",
+          "club": "Nera Bogodinţ",
           "db_id": null,
           "from": "promoted from Liga IV / newly admitted"
         }
       ],
       "leaving": [
         {
-          "club": "ACS Unirea DMO",
+          "club": "Unirea DMO",
           "db_id": 3120,
           "to_league": null,
           "why": "not in any 2026/27 Liga III series"
@@ -3934,7 +3934,7 @@
           ]
         },
         {
-          "name": "AFC Nera Bogodinţ",
+          "name": "Nera Bogodinţ",
           "short_name": "Nera",
           "sources": [
             "https://www.sofascore.com/football/team/fc-nera-bogodint/421595",
@@ -4332,7 +4332,7 @@
       ],
       "line_up": [
         {
-          "club": "CS Minaur Baia Mare",
+          "club": "Minaur Baia Mare",
           "db_id": 5309
         },
         {
@@ -4340,7 +4340,7 @@
           "db_id": 5228
         },
         {
-          "club": "ACSC Crişul Sântandrei",
+          "club": "Crişul Sântandrei",
           "db_id": 5269
         },
         {
@@ -4357,7 +4357,7 @@
           "db_id": 5284
         },
         {
-          "club": "CS Lotus Băile Felix",
+          "club": "Lotus Băile Felix",
           "db_id": 2681
         },
         {
@@ -4365,15 +4365,15 @@
           "db_id": 5321
         },
         {
-          "club": "CS Bihorul Beiuş",
+          "club": "Bihorul Beiuş",
           "db_id": 5222
         },
         {
-          "club": "AFC Unirea Tăşnad",
+          "club": "Unirea Tăşnad",
           "db_id": 5256
         },
         {
-          "club": "FC Unirea Dej",
+          "club": "Unirea Dej",
           "db_id": 6452
         },
         {
@@ -4384,7 +4384,7 @@
       ],
       "leaving": [
         {
-          "club": "ACS Sticla Arieşul Turda",
+          "club": "Sticla Arieşul Turda",
           "db_id": 5229,
           "to_league": null,
           "why": "not in any 2026/27 Liga III series"

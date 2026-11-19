@@ -27,27 +27,27 @@
           "db_id": 528
         },
         {
-          "club": "FC Atert Bissen",
+          "club": "Atert Bissen",
           "db_id": 5045
         },
         {
-          "club": "FC Differdange 03",
+          "club": "Differdange 03",
           "db_id": 532
         },
         {
-          "club": "FC Progrès Niederkorn",
+          "club": "Progrès Niederkorn",
           "db_id": 531
         },
         {
-          "club": "FC Swift Hesperange",
+          "club": "Swift Hesperange",
           "db_id": 533
         },
         {
-          "club": "FC UNA Strassen",
+          "club": "UNA Strassen",
           "db_id": 5101
         },
         {
-          "club": "FC Victoria Rosport",
+          "club": "Victoria Rosport",
           "db_id": 5096
         },
         {
@@ -55,7 +55,7 @@
           "db_id": 530
         },
         {
-          "club": "Racing FC Luxembourg",
+          "club": "Racing Luxembourg",
           "db_id": 534
         },
         {
@@ -63,30 +63,30 @@
           "db_id": 5094
         },
         {
-          "club": "US Mondorf-Les-Bains",
+          "club": "Mondorf-les-Bains",
           "db_id": 5042
         },
         {
-          "club": "Union Sportive Hostert",
+          "club": "US Hostert",
           "db_id": 2313
         },
         {
-          "club": "FC Etzella Ettelbruck",
+          "club": "Etzella Ettelbruck",
           "db_id": 5100,
           "from": "Luxembourg Division of Honour"
         },
         {
-          "club": "Union Sportive Rumelange",
+          "club": "US Rumelange",
           "db_id": 716,
           "from": "Luxembourg Division of Honour"
         },
         {
-          "club": "FC Wiltz 71",
+          "club": "Wiltz 71",
           "db_id": 529,
           "from": "Luxembourg Division of Honour"
         },
         {
-          "club": "FC Résidence Walferdange",
+          "club": "Résidence Walferdange",
           "db_id": 7072,
           "from": "Luxembourg Division of Honour"
         }
@@ -99,19 +99,19 @@
           "why": "relegated (15th in 2025/26)"
         },
         {
-          "club": "FC Rodange 91",
+          "club": "Rodange 91",
           "db_id": 717,
           "to_league": "Luxembourg Division of Honour",
           "why": "relegated (16th)"
         },
         {
-          "club": "FC Jeunesse Canach",
+          "club": "Jeunesse Canach",
           "db_id": 6993,
           "to_league": "Luxembourg Division of Honour",
           "why": "relegated (13th, lost play-off)"
         },
         {
-          "club": "FC Mamer 32",
+          "club": "Mamer 32",
           "db_id": 5095,
           "to_league": "Luxembourg Division of Honour",
           "why": "relegated (14th, lost play-off)"
@@ -139,7 +139,7 @@
           "db_id": 5099
         },
         {
-          "club": "CS Fola Esch-Alzette",
+          "club": "Fola Esch",
           "db_id": 5098
         },
         {
@@ -147,7 +147,7 @@
           "db_id": 3034
         },
         {
-          "club": "FC Lorentzweiler",
+          "club": "Lorentzweiler",
           "db_id": 2317
         },
         {
@@ -155,19 +155,19 @@
           "db_id": 2770
         },
         {
-          "club": "FC Marisca Mersch",
+          "club": "Marisca Mersch",
           "db_id": 5043
         },
         {
-          "club": "FC Mondercange",
+          "club": "Mondercange",
           "db_id": 5093
         },
         {
-          "club": "FC The Belval Belvaux",
+          "club": "Belval Belvaux",
           "db_id": 7374
         },
         {
-          "club": "Union Sportive Feulen",
+          "club": "US Feulen",
           "db_id": 7373
         },
         {
@@ -176,22 +176,22 @@
           "from": "Luxembourg National Division"
         },
         {
-          "club": "FC Rodange 91",
+          "club": "Rodange 91",
           "db_id": 717,
           "from": "Luxembourg National Division"
         },
         {
-          "club": "FC Jeunesse Canach",
+          "club": "Jeunesse Canach",
           "db_id": 6993,
           "from": "Luxembourg National Division"
         },
         {
-          "club": "FC Mamer 32",
+          "club": "Mamer 32",
           "db_id": 5095,
           "from": "Luxembourg National Division"
         },
         {
-          "club": "FC Avenir Beggen",
+          "club": "Avenir Beggen",
           "db_id": null,
           "from": "1. Division (series 1 champions)"
         },
@@ -203,37 +203,37 @@
       ],
       "leaving": [
         {
-          "club": "FC Etzella Ettelbruck",
+          "club": "Etzella Ettelbruck",
           "db_id": 5100,
           "to_league": "Luxembourg National Division",
           "why": "promoted"
         },
         {
-          "club": "Union Sportive Rumelange",
+          "club": "US Rumelange",
           "db_id": 716,
           "to_league": "Luxembourg National Division",
           "why": "promoted"
         },
         {
-          "club": "FC Wiltz 71",
+          "club": "Wiltz 71",
           "db_id": 529,
           "to_league": "Luxembourg National Division",
           "why": "promoted"
         },
         {
-          "club": "FC Résidence Walferdange",
+          "club": "Résidence Walferdange",
           "db_id": 7072,
           "to_league": "Luxembourg National Division",
           "why": "promoted"
         },
         {
-          "club": "FC Alisontia Steinsel",
+          "club": "Alisontia Steinsel",
           "db_id": 7372,
           "to_league": null,
           "why": "relegated to the 1. Division (16th in 2025/26; not in the database)"
         },
         {
-          "club": "FC Schifflange '95",
+          "club": "Schifflange 95",
           "db_id": 5097,
           "to_league": null,
           "why": "relegated to the 1. Division (15th in 2025/26; not in the database)"
@@ -241,7 +241,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "FC Avenir Beggen",
+          "name": "Avenir Beggen",
           "short_name": "Avenir Beggen",
           "sources": [
             "https://en.wikipedia.org/wiki/FC_Avenir_Beggen",

@@ -20,11 +20,11 @@
       ],
       "line_up": [
         {
-          "club": "Alianza Fútbol Club S.A.",
+          "club": "Alianza Valledupar",
           "db_id": 11124
         },
         {
-          "club": "América de Cali S.A.",
+          "club": "América de Cali",
           "db_id": 11051
         },
         {
@@ -32,15 +32,15 @@
           "db_id": 11125
         },
         {
-          "club": "Atlético Nacional S.A.",
+          "club": "Atlético Nacional",
           "db_id": 11070
         },
         {
-          "club": "Boyacá Chicó F.C.",
+          "club": "Boyacá Chicó",
           "db_id": 11071
         },
         {
-          "club": "Club Llaneros S.A.",
+          "club": "Llaneros",
           "db_id": 11129
         },
         {
@@ -65,11 +65,11 @@
           "db_id": 11127
         },
         {
-          "club": "Fortaleza F.C.",
+          "club": "Fortaleza CEIF",
           "db_id": 11128
         },
         {
-          "club": "IDBDC Albinegro S.A.",
+          "club": "Internacional de Bogotá",
           "db_id": 11105
         },
         {
@@ -90,15 +90,15 @@
           "db_id": 11081
         },
         {
-          "club": "Millonarios F.C.",
+          "club": "Millonarios",
           "db_id": 11052
         },
         {
-          "club": "Once Caldas S.A.",
+          "club": "Once Caldas",
           "db_id": 11080
         },
         {
-          "club": "Talento Dorado S.A.",
+          "club": "Águilas Doradas",
           "db_id": 11104
         }
       ],
@@ -116,27 +116,27 @@
       ],
       "line_up": [
         {
-          "club": "Atlético de Cali F.C.",
+          "club": "Atlético FC",
           "db_id": 11817
         },
         {
-          "club": "Barranquilla F.C.",
+          "club": "Barranquilla FC",
           "db_id": 11919
         },
         {
-          "club": "Boca Juniors de Cali F.C.",
+          "club": "Boca Juniors de Cali",
           "db_id": 11916
         },
         {
-          "club": "Bogotá Fútbol Club S.A.",
+          "club": "Bogotá FC",
           "db_id": 11859
         },
         {
-          "club": "Deportes Quindío S.A.",
+          "club": "Deportes Quindío",
           "db_id": 11220
         },
         {
-          "club": "Envigado F.C.",
+          "club": "Envigado",
           "db_id": 11103,
           "from": "Colombian First Division"
         },
@@ -149,15 +149,15 @@
           "db_id": 11673
         },
         {
-          "club": "Leones F.C.",
+          "club": "Leones",
           "db_id": 11858
         },
         {
-          "club": "Orsomarso S.C.",
+          "club": "Orsomarso",
           "db_id": 11995
         },
         {
-          "club": "Patriotas Boyacá S.A.",
+          "club": "Patriotas Boyacá",
           "db_id": 11920
         },
         {
@@ -165,7 +165,7 @@
           "db_id": 11219
         },
         {
-          "club": "Real Cundinamarca F.C.",
+          "club": "Real Cundinamarca",
           "db_id": 11649
         },
         {
@@ -173,11 +173,11 @@
           "db_id": 11986
         },
         {
-          "club": "Tigres Fútbol Club S.A.",
+          "club": "Tigres FC",
           "db_id": 11918
         },
         {
-          "club": "Unión Magdalena S.A.",
+          "club": "Unión Magdalena",
           "db_id": 11130,
           "from": "Colombian First Division"
         }

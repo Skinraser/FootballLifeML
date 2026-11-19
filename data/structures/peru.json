@@ -28,7 +28,29 @@
       ],
       "level": 1,
       "clubs": 18,
-      "rounds": 2,
+      "rounds": 1,
+      "phases": {
+        "kind": "tournaments",
+        "tournaments": [
+          {
+            "name": "Apertura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-02-05",
+              "last": "2027-05-30"
+            }
+          },
+          {
+            "name": "Clausura",
+            "rounds": 1,
+            "dates": {
+              "first": "2027-07-10",
+              "last": "2027-11-21"
+            }
+          }
+        ],
+        "table": "aggregate"
+      },
       "dates": {
         "first": "2027-02-05",
         "last": "2027-11-21"
@@ -59,10 +81,19 @@
       ],
       "bottom": false,
       "verify": [
-        "the season is a calendar year: Torneo Apertura and Torneo Clausura of 17 rounds each (every pair twice overall), then title play-offs between the two tournament winners and the best of the cumulative table; the play-off for the title is not part of this model",
-        "relegation is decided on the cumulative (acumulada) table: the bottom three go down",
+        "Liga 1 2026: 18 clubs, a Torneo Apertura and a Torneo Clausura, each one round of 17 matchdays; the acumulado (both together) is the season's table",
+        "a club that wins both tournaments is champion outright; otherwise the title goes to play-offs",
+        "APPROXIMATED: the real play-offs are semi-finals between the Apertura and Clausura winners (when they finish in the acumulado's top seven) and the best two of the acumulado, then a final; the engine plays the two winners against each other and the acumulado's leader waits at the final, every round two legs",
+        "relegation is decided on the acumulado; the file keeps three down to balance Liga 2's two promoted and its play-off winner (one 2026 report gives two down)",
         "match days are approximate; the 2026 regular season ended on 22 November"
-      ]
+      ],
+      "champion": {
+        "name": "Play-offs",
+        "from": "winners",
+        "annual": 1,
+        "format": "legs2",
+        "final": "2027-12-12"
+      }
     },
     {
       "id": "per-2",
@@ -201,6 +232,94 @@
       ]
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": Liga 1 1st-4th, which are the body's defaults for places 1 to 4"
+      ]
+    }
+  },
   "excluded": [
     {
       "source": "Supercopa Peruana",

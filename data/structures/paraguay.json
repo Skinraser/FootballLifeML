@@ -197,6 +197,98 @@
     }
   ],
   "groups": [],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Apertura"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "tournament",
+            "tournament": "Clausura"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": "the best on the aggregate table not yet in"
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "par-cp"
+          },
+          "if_ineligible": {
+            "kind": "cup",
+            "result": "runner_up",
+            "cup": "par-cp"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "docs/continental/conmebol.md, \"How each country fills its places\": Apertura and Clausura champions, the best on the aggregate, the Copa Paraguay winner (2026: the runner-up, because the winner was relegated)"
+      ]
+    }
+  },
   "excluded": [],
   "cups": [
     {

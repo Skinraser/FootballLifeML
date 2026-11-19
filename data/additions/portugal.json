@@ -36,15 +36,15 @@
       ],
       "line_up": [
         {
-          "club": "Ac. Viseu",
+          "club": "Académico de Viseu",
           "db_id": 3395
         },
         {
-          "club": "Alverca SAD",
+          "club": "Alverca",
           "db_id": 332
         },
         {
-          "club": "Casa Pia Atlético Clube",
+          "club": "Casa Pia",
           "db_id": 325
         },
         {
@@ -52,7 +52,7 @@
           "db_id": 226
         },
         {
-          "club": "Estrela da Amadora SAD",
+          "club": "Estrela da Amadora",
           "db_id": 331
         },
         {
@@ -60,11 +60,11 @@
           "db_id": 293
         },
         {
-          "club": "Futebol Clube de Arouca",
+          "club": "Arouca",
           "db_id": 225
         },
         {
-          "club": "Futebol Clube do Porto",
+          "club": "FC Porto",
           "db_id": 51
         },
         {
@@ -72,11 +72,11 @@
           "db_id": 227
         },
         {
-          "club": "MRT",
+          "club": "Marítimo",
           "db_id": 1016
         },
         {
-          "club": "Moreirense Futebol Clube",
+          "club": "Moreirense",
           "db_id": 228
         },
         {
@@ -84,7 +84,7 @@
           "db_id": 192
         },
         {
-          "club": "Rio Ave Futebol Clube",
+          "club": "Rio Ave",
           "db_id": 197
         },
         {
@@ -92,7 +92,7 @@
           "db_id": 229
         },
         {
-          "club": "Sport Lisboa e Benfica",
+          "club": "Benfica",
           "db_id": 50
         },
         {
@@ -100,11 +100,11 @@
           "db_id": 52
         },
         {
-          "club": "Sporting Clube de Braga",
+          "club": "SC Braga",
           "db_id": 196
         },
         {
-          "club": "Vitória Sport Clube",
+          "club": "Vitória de Guimarães",
           "db_id": 187
         }
       ],
@@ -122,7 +122,7 @@
       ],
       "line_up": [
         {
-          "club": "AVS Futebol SAD",
+          "club": "AVS",
           "db_id": 334
         },
         {
@@ -130,7 +130,7 @@
           "db_id": 3398
         },
         {
-          "club": "Amarante Futebol Clube",
+          "club": "Amarante",
           "db_id": 436
         },
         {
@@ -150,11 +150,11 @@
           "db_id": 3392
         },
         {
-          "club": "Futebol Clube de Vizela",
+          "club": "Vizela",
           "db_id": 3469
         },
         {
-          "club": "Leiria",
+          "club": "União de Leiria",
           "db_id": 1028
         },
         {
@@ -166,7 +166,7 @@
           "db_id": 3471
         },
         {
-          "club": "PTM",
+          "club": "Portimonense",
           "db_id": 3564
         },
         {
@@ -174,7 +174,7 @@
           "db_id": 1017
         },
         {
-          "club": "Sport Lisboa e Benfica B",
+          "club": "Benfica B",
           "db_id": 5127
         },
         {
@@ -182,11 +182,11 @@
           "db_id": 5138
         },
         {
-          "club": "Sporting Clube Farense",
+          "club": "Farense",
           "db_id": 1022
         },
         {
-          "club": "TND",
+          "club": "Tondela",
           "db_id": 235
         },
         {
@@ -217,7 +217,7 @@
           "db_id": 1015
         },
         {
-          "club": "Caldas Sport Clube",
+          "club": "Caldas",
           "db_id": 3557
         },
         {
@@ -225,7 +225,7 @@
           "db_id": 3555
         },
         {
-          "club": "Leça Futebol Clube",
+          "club": "Leça",
           "db_id": 1020
         },
         {
@@ -233,7 +233,7 @@
           "db_id": 3568
         },
         {
-          "club": "Lusitano Ginásio Clube",
+          "club": "Lusitano de Évora",
           "db_id": 6165
         },
         {
@@ -249,7 +249,7 @@
           "db_id": 3556
         },
         {
-          "club": "P. Ferreira",
+          "club": "Paços de Ferreira",
           "db_id": 3393
         },
         {
@@ -257,15 +257,15 @@
           "db_id": 4279
         },
         {
-          "club": "S. João Ver",
+          "club": "São João de Ver",
           "db_id": 435
         },
         {
-          "club": "Sp. Covilhã",
+          "club": "Sporting da Covilhã",
           "db_id": 3400
         },
         {
-          "club": "Sport Clube Vianense",
+          "club": "Vianense",
           "db_id": 3547
         },
         {
@@ -277,15 +277,15 @@
           "db_id": 3576
         },
         {
-          "club": "Varzim Sport Clube",
+          "club": "Varzim",
           "db_id": 3399
         },
         {
-          "club": "Vit. Sernache",
+          "club": "Vitória de Sernache",
           "db_id": 6346
         },
         {
-          "club": "Vitória SC B",
+          "club": "Vitória de Guimarães B",
           "db_id": null,
           "from": "2025/26 Liga 3 (club not in the database)"
         }
@@ -293,7 +293,7 @@
       "leaving": [],
       "missing_clubs": [
         {
-          "name": "Vitória SC B",
+          "name": "Vitória de Guimarães B",
           "short_name": "Vitória B",
           "sources": [
             "https://www.sofascore.com/football/team/vitoria-sc-b/74475",
@@ -623,7 +623,7 @@
           "db_id": 6335
         },
         {
-          "club": "Brito Sport Clube",
+          "club": "Brito",
           "db_id": 5130
         },
         {
@@ -631,7 +631,7 @@
           "db_id": 6834
         },
         {
-          "club": "Futebol Clube Tirsense",
+          "club": "Tirsense",
           "db_id": 1018
         },
         {
@@ -639,7 +639,7 @@
           "db_id": 6341
         },
         {
-          "club": "Rebordosa Atlético Clube",
+          "club": "Rebordosa",
           "db_id": 6347,
           "from": "Portugal Championship - Group B"
         },
@@ -654,32 +654,32 @@
           "from": "Liga 3 (relegated in 2025/26)"
         },
         {
-          "club": "GD Chaves B",
+          "club": "Chaves B",
           "db_id": null,
           "from": "2025/26 Campeonato de Portugal (club not in the database)"
         },
         {
-          "club": "CDC Montalegre",
+          "club": "Montalegre",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "AD Ponte da Barca",
+          "club": "Ponte da Barca",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "FC Maia Lidador",
+          "club": "Maia Lidador",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "SC Maria da Fonte",
+          "club": "Maria da Fonte",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "FC Vinhais",
+          "club": "Vinhais",
           "db_id": null,
           "from": "district championships (promoted)"
         }
@@ -710,7 +710,7 @@
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Sport Clube de Mirandela",
+          "club": "Mirandela",
           "db_id": 3570,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
@@ -937,7 +937,7 @@
           ]
         },
         {
-          "name": "GD Chaves B",
+          "name": "Chaves B",
           "short_name": "Chaves B",
           "sources": [
             "https://www.sofascore.com/football/team/chaves-b/291625",
@@ -1139,7 +1139,7 @@
           ]
         },
         {
-          "name": "CDC Montalegre",
+          "name": "Montalegre",
           "short_name": "Montalegre",
           "sources": [
             "https://www.sofascore.com/football/team/cdc-montalegre/174992",
@@ -1429,7 +1429,7 @@
           ]
         },
         {
-          "name": "AD Ponte da Barca",
+          "name": "Ponte da Barca",
           "short_name": "Ponte da Barca",
           "sources": [
             "https://www.sofascore.com/football/team/associacao-desportiva-ponte-da-barca/81821"
@@ -1646,7 +1646,7 @@
           ]
         },
         {
-          "name": "FC Maia Lidador",
+          "name": "Maia Lidador",
           "short_name": "Maia Lidador",
           "sources": [
             "https://www.sofascore.com/football/team/fc-maia-lidador/294489"
@@ -1943,7 +1943,7 @@
           ]
         },
         {
-          "name": "SC Maria da Fonte",
+          "name": "Maria da Fonte",
           "short_name": "Maria da Fonte",
           "sources": [
             "https://www.sofascore.com/football/team/sc-maria-da-fonte/207146",
@@ -2187,7 +2187,7 @@
           ]
         },
         {
-          "name": "FC Vinhais",
+          "name": "Vinhais",
           "short_name": "Vinhais",
           "sources": [
             "https://www.sofascore.com/football/team/fc-vinhais/370971"
@@ -2423,7 +2423,7 @@
       ],
       "squad_additions": [
         {
-          "club": "Brito Sport Clube",
+          "club": "Brito",
           "sources": [
             "https://www.sofascore.com/football/team/brito-sc/362214",
             "https://globalsportsarchive.com/en/soccer/team/brito-sc/48036/squad"
@@ -2493,7 +2493,7 @@
       ],
       "line_up": [
         {
-          "club": "AD Sanjoanense",
+          "club": "Sanjoanense",
           "db_id": 3560
         },
         {
@@ -2505,7 +2505,7 @@
           "db_id": 6339
         },
         {
-          "club": "Florgrade Football Club",
+          "club": "Florgrade",
           "db_id": 6804
         },
         {
@@ -2513,7 +2513,7 @@
           "db_id": 1023
         },
         {
-          "club": "Sport Clube Beira-Mar",
+          "club": "Beira-Mar",
           "db_id": 1021
         },
         {
@@ -2531,40 +2531,40 @@
           "from": "Portugal Championship - Group A"
         },
         {
-          "club": "AD Ovarense",
+          "club": "Ovarense",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "AD Castro Daire",
+          "club": "Castro Daire",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "Estrela da Calheta FC",
+          "club": "Estrela da Calheta",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "UD Sousense",
+          "club": "Sousense",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "Guarda FC",
+          "club": "Guarda",
           "db_id": null,
           "from": "district championships (promoted)"
         }
       ],
       "leaving": [
         {
-          "club": "Anadia Futebol Clube",
+          "club": "Anadia",
           "db_id": 3572,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Aparecida Futebol Clube",
+          "club": "Aparecida",
           "db_id": 6776,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
@@ -2576,19 +2576,19 @@
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Grupo Desportivo Resende",
+          "club": "Resende",
           "db_id": 6837,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Sport Clube Vila Real",
+          "club": "Vila Real",
           "db_id": 3408,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Rebordosa Atlético Clube",
+          "club": "Rebordosa",
           "db_id": 6347,
           "to_league": "Portugal Championship - Group A",
           "why": "drawn into Série A for 2026/27"
@@ -2602,7 +2602,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "AD Ovarense",
+          "name": "Ovarense",
           "short_name": "Ovarense",
           "sources": [
             "https://www.sofascore.com/football/team/ad-ovarense/190324"
@@ -2856,7 +2856,7 @@
           ]
         },
         {
-          "name": "AD Castro Daire",
+          "name": "Castro Daire",
           "short_name": "Castro Daire",
           "sources": [
             "https://www.sofascore.com/football/team/ad-castro-daire/324374",
@@ -3204,7 +3204,7 @@
           ]
         },
         {
-          "name": "Estrela da Calheta FC",
+          "name": "Estrela da Calheta",
           "short_name": "Estrela Calheta",
           "sources": [
             "https://www.sofascore.com/football/team/estrela-calheta-fc/1116506"
@@ -3593,7 +3593,7 @@
           ]
         },
         {
-          "name": "UD Sousense",
+          "name": "Sousense",
           "short_name": "Sousense",
           "sources": [
             "https://www.sofascore.com/football/team/ud-sousense/57847"
@@ -3873,7 +3873,7 @@
           ]
         },
         {
-          "name": "Guarda FC",
+          "name": "Guarda",
           "short_name": "Guarda",
           "sources": [
             "https://www.sofascore.com/football/team/guarda-desportiva-fc/391590",
@@ -4173,7 +4173,7 @@
           "db_id": 3573
         },
         {
-          "club": "Mortágua Futebol Clube",
+          "club": "Mortágua",
           "db_id": 7225
         },
         {
@@ -4185,11 +4185,11 @@
           "db_id": 6355
         },
         {
-          "club": "Benfica CB",
+          "club": "Benfica e Castelo Branco",
           "db_id": 3559
         },
         {
-          "club": "Associação Naval 1893",
+          "club": "Naval",
           "db_id": 6787
         },
         {
@@ -4207,27 +4207,27 @@
           "from": "Portugal Championship - Group D"
         },
         {
-          "club": "AD Nogueirense",
+          "club": "Nogueirense",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "FC Alverca B",
+          "club": "Alverca B",
           "db_id": null,
           "from": "2025/26 Campeonato de Portugal (club not in the database)"
         },
         {
-          "club": "Sertanense FC",
+          "club": "Sertanense",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "AD Fazendense",
+          "club": "Fazendense",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "GD Os Nazarenos",
+          "club": "Os Nazarenos",
           "db_id": null,
           "from": "district championships (promoted)"
         }
@@ -4246,13 +4246,13 @@
           "why": "drawn into Série D for 2026/27"
         },
         {
-          "club": "Eléctrico Futebol Clube",
+          "club": "Eléctrico",
           "db_id": 5131,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Grupo Desportivo Peniche",
+          "club": "Peniche",
           "db_id": 3577,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
@@ -4278,7 +4278,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "AD Nogueirense",
+          "name": "Nogueirense",
           "short_name": "Nogueirense",
           "sources": [
             "https://www.sofascore.com/football/team/ad-nogueirense/81819"
@@ -4570,7 +4570,7 @@
           ]
         },
         {
-          "name": "FC Alverca B",
+          "name": "Alverca B",
           "short_name": "Alverca B",
           "sources": [
             "https://www.sofascore.com/football/team/fc-alverca-b/370445"
@@ -4782,7 +4782,7 @@
           ]
         },
         {
-          "name": "Sertanense FC",
+          "name": "Sertanense",
           "short_name": "Sertanense",
           "sources": [
             "https://www.sofascore.com/football/team/sertanense/21832"
@@ -5200,7 +5200,7 @@
           ]
         },
         {
-          "name": "AD Fazendense",
+          "name": "Fazendense",
           "short_name": "Fazendense",
           "sources": [
             "https://www.sofascore.com/football/team/ad-fazendense/370846"
@@ -5505,7 +5505,7 @@
           ]
         },
         {
-          "name": "GD Os Nazarenos",
+          "name": "Os Nazarenos",
           "short_name": "Nazarenos",
           "sources": [
             "https://www.sofascore.com/football/team/gd-nazarenos/1116499"
@@ -5704,19 +5704,19 @@
       ],
       "line_up": [
         {
-          "club": "Sport União Sintrense",
+          "club": "Sintrense",
           "db_id": 3578
         },
         {
-          "club": "Futebol Clube de Serpa",
+          "club": "Serpa",
           "db_id": 5137
         },
         {
-          "club": "Juventude Sport Clube",
+          "club": "Juventude de Évora",
           "db_id": 3569
         },
         {
-          "club": "Amora Futebol Clube",
+          "club": "Amora",
           "db_id": 3581
         },
         {
@@ -5738,7 +5738,7 @@
           "from": "Portugal Championship - Group C"
         },
         {
-          "club": "Imortal DC",
+          "club": "Imortal",
           "db_id": null,
           "from": "district championships (promoted)"
         },
@@ -5753,30 +5753,30 @@
           "from": "district championships (promoted)"
         },
         {
-          "club": "GD Portel",
+          "club": "Portel",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "Vitória FC",
+          "club": "Vitória de Setúbal",
           "db_id": null,
           "from": "district championships (promoted)"
         },
         {
-          "club": "SC Mineiro Aljustrelense",
+          "club": "Mineiro Aljustrelense",
           "db_id": null,
           "from": "district championships (promoted)"
         }
       ],
       "leaving": [
         {
-          "club": "Clube Oriental de Lisboa",
+          "club": "Oriental de Lisboa",
           "db_id": 3567,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
         },
         {
-          "club": "Comércio Indústria",
+          "club": "Comércio e Indústria",
           "db_id": 5135,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
@@ -5794,7 +5794,7 @@
           "why": "Portimonense B, relegated to the district championships (13th of 2025/26 Série D)"
         },
         {
-          "club": "Vasco Gama Vidigueira",
+          "club": "Vasco da Gama Vidigueira",
           "db_id": 6836,
           "to_league": null,
           "why": "relegated to the district championships (finished 10th-14th of its 2025/26 Campeonato de Portugal series; not in the database's leagues)"
@@ -5814,7 +5814,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Imortal DC",
+          "name": "Imortal",
           "short_name": "Imortal",
           "sources": [
             "https://www.sofascore.com/football/team/imortal-dc/370756",
@@ -6551,7 +6551,7 @@
           ]
         },
         {
-          "name": "GD Portel",
+          "name": "Portel",
           "short_name": "Portel",
           "sources": [],
           "players": [
@@ -6734,7 +6734,7 @@
           ]
         },
         {
-          "name": "Vitória FC",
+          "name": "Vitória de Setúbal",
           "short_name": "Vitória Setúbal",
           "sources": [
             "https://www.sofascore.com/football/team/vitoria-de-setubal/3008"
@@ -7037,7 +7037,7 @@
           ]
         },
         {
-          "name": "SC Mineiro Aljustrelense",
+          "name": "Mineiro Aljustrelense",
           "short_name": "Mineiro",
           "sources": [
             "https://www.sofascore.com/football/team/sc-mineiro-aljustrelense/38393"

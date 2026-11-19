@@ -36,6 +36,24 @@ import { CareerPage } from '../shared/career-page';
             <p class="note small">A boy costs nothing until you promote him. From that day he is on a
               {{ s.years }}-year contract and on this bill like anybody else.</p>
           </div>
+          <div class="plan">
+            <div class="line"><span>Academy</span><b class="n">{{ s.rating }}</b></div>
+            <p class="note small">{{ trend(s) }}</p>
+            <div class="k sub">A season's spending</div>
+            <div class="chips">
+              @for (o of spends(s); track o.label) {
+                <button class="chip" [class.on]="o.amount === s.spend" [disabled]="busy()" (click)="plan(o.amount, s.focus)"
+                        [title]="money(o.amount) + ' a season'">{{ o.label }}</button>
+              }
+            </div>
+            <div class="k sub">Your head of youth looks for</div>
+            <div class="chips">
+              <button class="chip" [class.on]="!s.focus" [disabled]="busy()" (click)="plan(s.spend, null)">What the squad needs</button>
+              @for (f of s.focuses; track f) {
+                <button class="chip" [class.on]="f === s.focus" [disabled]="busy()" (click)="plan(s.spend, f)">{{ f === 'Abroad' ? 'Boys from abroad' : f }}</button>
+              }
+            </div>
+          </div>
         </section>
 
         <section class="panel list-panel">
@@ -81,6 +99,16 @@ import { CareerPage } from '../shared/career-page';
     .budget .meter i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #3DD9C1, #5AA9FF); }
     .budget .meter i.over { background: #FF6B7A; }
     .budget .note { margin: 10px 0 0; color: var(--faint); line-height: 1.45; }
+    .plan { flex: 0 0 320px; }
+    .plan .line { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+    .plan .line b { font-size: 22px; }
+    .plan .note { margin: 6px 0 0; color: var(--faint); line-height: 1.45; }
+    .plan .sub { margin-top: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip { height: 28px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+      color: var(--text); font: 600 11px var(--body-font); cursor: pointer; }
+    .chip.on { color: #6FE6D3; border-color: rgba(111, 230, 211, .45); background: rgba(111, 230, 211, .08); }
+    .chip:disabled { opacity: .5; cursor: default; }
 
     .list-panel { flex: 1; min-height: 0; padding: 16px 12px 12px; }
     .head-row, .row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 130px 120px 190px; gap: 12px; align-items: center; }
@@ -137,6 +165,33 @@ export class AcademyPage extends CareerPage {
   protected initials(name: string): string {
     const words = name.split(' ').filter(w => w.length > 1);
     return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : name.slice(0, 2)).toUpperCase();
+  }
+
+  /** What you can put into the academy a season, against what a club like yours ordinarily does. */
+  protected spends(s: AcademyScreen) {
+    return [
+      { label: 'Nothing', amount: 0 },
+      { label: 'Ordinary', amount: s.ordinary },
+      { label: 'Generous', amount: s.ordinary * 2 },
+      { label: 'Lavish', amount: s.ordinary * 4 },
+    ];
+  }
+
+  /** Where the academy is heading: it drifts a few points a season, and never far above the club. */
+  protected trend(s: AcademyScreen) {
+    if (s.spend === 0) return `With nothing put in it slides below the club's standing (${s.standing}), a few points a season.`;
+    if (s.spend < s.ordinary) return `Less than a club like yours usually spends: it slips towards ${s.standing} and below.`;
+    if (s.spend === s.ordinary) return `An ordinary year's spending keeps it near the club's standing (${s.standing}).`;
+    return `More than usual lifts it a little above the club's standing (${s.standing}), a few points a season at most. Paid each summer.`;
+  }
+
+  protected async plan(spend: number, focus: string | null) {
+    this.busy.set(true);
+    await this.notify.guard(async () => {
+      this.screen.set(await this.api.academyPlan(spend, focus));
+      await this.state.changed();
+    });
+    this.busy.set(false);
   }
 
   protected async load() {

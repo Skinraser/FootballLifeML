@@ -20,19 +20,19 @@
       ],
       "line_up": [
         {
-          "club": "ART Municipal Jalapa",
+          "club": "Municipal Jalapa",
           "db_id": 10698
         },
         {
-          "club": "CD Walter Ferretti",
+          "club": "Walter Ferretti",
           "db_id": 10696
         },
         {
-          "club": "Club Sport Sébaco",
+          "club": "Sport Sébaco",
           "db_id": 10419
         },
         {
-          "club": "Diriangén FC",
+          "club": "Diriangén",
           "db_id": 10697
         },
         {
@@ -44,15 +44,15 @@
           "db_id": 10782
         },
         {
-          "club": "Rancho Santana FC",
+          "club": "Rancho Santana",
           "db_id": 10421
         },
         {
-          "club": "Real Estelí FC",
+          "club": "Real Estelí",
           "db_id": 10694
         },
         {
-          "club": "UNAN Managua FC",
+          "club": "UNAN Managua",
           "db_id": 10775
         },
         {
@@ -63,7 +63,7 @@
       ],
       "leaving": [
         {
-          "club": "Real Madriz FC",
+          "club": "Real Madriz",
           "db_id": 10699,
           "to_league": null,
           "why": "relegated to the Segunda División (not in the database)"

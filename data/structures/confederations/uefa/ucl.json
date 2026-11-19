@@ -1,0 +1,724 @@
+{
+ "id": "ucl",
+ "name": "UEFA Champions League",
+ "short": "UCL",
+ "kind": "club",
+ "edition": "2026/27",
+ "entry": {
+  "ranking": "uefa-association",
+  "rows": [
+   {
+    "ranks": [
+     1,
+     4
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N4",
+      "stage": "ucl-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     5,
+     5
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N4",
+      "stage": "ucl-q3-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     6,
+     6
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N3",
+      "stage": "ucl-q3-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     7,
+     9
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-q3-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     10,
+     10
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-lp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-q2-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     11,
+     14
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-po-cp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-q2-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     15,
+     15
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-q2-cp",
+      "count": 1
+     },
+     {
+      "slot": "N2",
+      "stage": "ucl-q2-lp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     16,
+     22
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-q2-cp",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     23,
+     55
+    ],
+    "members": [],
+    "places": [
+     {
+      "slot": "CH",
+      "stage": "ucl-q1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [
+   {
+    "of": "ucl",
+    "place": "winner",
+    "stage": "ucl-lp",
+    "by_region": false,
+    "adds": true,
+    "note": "If it also qualified through its league, its place goes to the Champions Path club with the best club coefficient"
+   },
+   {
+    "of": "uel",
+    "place": "winner",
+    "stage": "ucl-lp",
+    "by_region": false,
+    "adds": true,
+    "note": "If it also qualified through its league, its place goes to the best club coefficient of both paths, as the next club of its league"
+   }
+  ],
+  "extra": [
+   {
+    "name": "European Performance Spots",
+    "count": 2,
+    "stage": "ucl-lp",
+    "rule": "The two associations with the best coefficient of the previous season alone each get one more place, for the best-placed league club not already in the league phase"
+   }
+  ],
+  "members": [
+   {
+    "code": "LIE",
+    "only": [
+     "CW"
+    ],
+    "note": "No league of its own (its clubs play in Switzerland), so only its cup winner"
+   }
+  ],
+  "notes": [
+   "Vacated places go to the best club of the highest-ranked association in the round before, in the same path"
+  ]
+ },
+ "stages": [
+  {
+   "id": "ucl-q1",
+   "name": "First qualifying round",
+   "kind": "knockout",
+   "path": "champions",
+   "clubs": 32,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-q2-cp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uecl-q2-cp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-07",
+    "2026-07-14"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-q2-cp",
+   "name": "Second qualifying round",
+   "kind": "knockout",
+   "path": "champions",
+   "clubs": 24,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-q3-cp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-q3-cp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-21",
+    "2026-07-28"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-q2-lp",
+   "name": "Second qualifying round",
+   "kind": "knockout",
+   "path": "league",
+   "clubs": 6,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-q3-lp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-q3-mp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-07-21",
+    "2026-07-28"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-q3-cp",
+   "name": "Third qualifying round",
+   "kind": "knockout",
+   "path": "champions",
+   "clubs": 12,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-po-cp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-po",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-04",
+    "2026-08-11"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-q3-lp",
+   "name": "Third qualifying round",
+   "kind": "knockout",
+   "path": "league",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-po-lp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-lp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-04",
+    "2026-08-11"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-po-cp",
+   "name": "Play-off round",
+   "kind": "knockout",
+   "path": "champions",
+   "clubs": 10,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-lp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-lp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-18",
+    "2026-08-25"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-po-lp",
+   "name": "Play-off round",
+   "kind": "knockout",
+   "path": "league",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [
+    "same_association_apart",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-lp",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "uel-lp",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-08-18",
+    "2026-08-25"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-lp",
+   "name": "League phase",
+   "kind": "league_phase",
+   "clubs": 36,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "matches": 8,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "goal_difference",
+    "goals_for",
+    "away_goals_for",
+    "wins",
+    "away_wins",
+    "opponents_points",
+    "opponents_goal_difference",
+    "opponents_goals_for",
+    "fair_play",
+    "club_ranking"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart",
+    "max_two_per_association",
+    "holder_pot_one",
+    "banned_pairs"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      8
+     ],
+     "to": "ucl-r16",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      9,
+      24
+     ],
+     "to": "ucl-kpo",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-09-08",
+    "2026-10-13",
+    "2026-10-20",
+    "2026-11-03",
+    "2026-11-24",
+    "2026-12-08",
+    "2027-01-19",
+    "2027-01-27"
+   ],
+   "notes": [
+    "Pots of 9 by club coefficient, the holder in pot 1; two opponents from each pot, one at home and one away",
+    "An association with 4 or more clubs may get one match between its own clubs if the draw can't be made otherwise",
+    "Places 25–36 are out of Europe"
+   ],
+   "verify": [
+    "the matchday dates from Wikipedia"
+   ]
+  },
+  {
+   "id": "ucl-kpo",
+   "name": "Knockout phase play-offs",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-02-16",
+    "2027-02-23"
+   ],
+   "notes": [
+    "9th/10th v 23rd/24th, 11th/12th v 21st/22nd, 13th/14th v 19th/20th, 15th/16th v 17th/18th; the seeded club plays the second leg at home"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ucl-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-03-09",
+    "2027-03-16"
+   ],
+   "notes": [
+    "1st/2nd, 3rd/4th, 5th/6th and 7th/8th are each drawn into one of two bracket positions against the play-off winners of their branch"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ucl-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-04-06",
+    "2027-04-13"
+   ],
+   "notes": [
+    "The bracket is fixed to the final; a winner keeps the seed of the club it beat; ranks 1–4 host the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ucl-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ucl-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-04-27",
+    "2027-05-04"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ucl-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-06-05"
+   ],
+   "venue": "Metropolitano, Madrid",
+   "notes": [],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

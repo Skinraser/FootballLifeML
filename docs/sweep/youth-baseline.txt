@@ -1,0 +1,584 @@
+England, Spain, Germany, Italy, France: 10 seasons from 2026-07-01, seed 7
+
+talent ledger, at the start, 2026-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              167984    32   1262  12302  27326  127062   24,5
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          5253    29    719   1252    578    2675   22,2
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15      63      63   55,5   55,5     0      0    0      0
+                              16    1800    1800   57,9   57,9     2      2    0      0
+                              17    7562    7562   59,1   59,1     3      3    0      0
+                              18   12897   12897   60,1   60,1    13     13    1      1
+                              19   15274   15274   61,2   61,2    52     52    5      5
+                              20   15243   15243   62,5   62,5   127    127    3      3
+                              21   13670   13670   63,7   63,7   260    260   15     15
+                              22   12119   12119   64,8   64,8   439    439   26     26
+                              23   11031   11031   65,6   65,6   626    626   44     44
+                              24   10446   10446   66,3   66,3   811    811   61     61
+                              25    9964    9964   67,1   67,1  1012   1012   87     87
+                              26    8689    8689   67,9   67,9  1143   1143  115    115
+                              27    8023    8023   67,9   67,9  1121   1121  112    112
+                              28    7385    7385   68,5   68,5  1192   1192  126    126
+                              29    6490    6490   69,0   69,0  1195   1195  136    136
+                              30    5438    5438   69,3   69,3  1017   1017  121    121
+                              31    4982    4982   69,4   69,4  1029   1029   91     91
+                              32    4512    4512   69,3   69,3   887    887   86     86
+                              33    3565    3565   69,9   69,9   814    814   76     76
+                              34    2681    2681   69,9   69,9   639    639   59     59
+                              35    2001    2001   69,9   69,9   452    452   46     46
+                              36    1506    1506   69,7   69,7   318    318   31     31
+                              37     980     980   69,4   69,4   184    184   17     17
+                              38     681     681   68,4   68,4   118    118   18     18
+                              39     437     437   68,7   68,7    82     82    8      8
+                              40     241     241   67,2   67,2    32     32    6      6
+
+  80+ since the last reading: in 0 (grew 0, new or back at a club 0), out 0 (declined 0, retired 0, left clubs unsigned 0)
+  75+ since the last reading: in 0 (grew 0, new or back at a club 0), out 0 (declined 0, retired 0, left clubs unsigned 0)
+
+  retired since the last reading: 0, by age: ; at 80+: 0, at 75+: 0
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 14, of whom 85+: 0; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 159, Brazil 118, England 91, France 87, Argentina 79, Germany 72, Italy 62, Portugal 50, Netherlands 45, Japan 27, Uruguay 23, Morocco 22
+  80+ in the top leagues: 748 of 1294 (start 748 of 1294); 80+ aged 23 or under: 94 (start 94)
+  made-up players at clubs: 2263 (made since the last reading: 0), 75+: 0, 80+: 0
+  squads: now 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     15243        0        0        62,5       62,5
+                                24  10446     10446        0        0        66,3       66,3
+                                28   7385      7385        0        0        68,5       68,5
+                                31   4982      4982        0        0        69,4       69,4
+                                34   2681      2681        0        0        69,9       69,9
+
+talent ledger, at the end of 2026/27, 2027-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              162016    21    932   9869  25210  125984   24,9
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          3371    21    587   1274    514     975   24,7
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       3      63   58,7   55,5     0      0    0      0
+                              16     134    1800   59,1   57,9     2      2    1      0
+                              17    1841    7562   58,7   59,1     3      3    0      0
+                              18    7636   12897   59,8   60,1     8     13    0      1
+                              19   12956   15274   60,8   61,2    33     52    3      5
+                              20   15607   15243   61,6   62,5    78    127    5      3
+                              21   14974   13670   62,9   63,7   157    260    3     15
+                              22   13710   12119   63,8   64,8   283    439   16     26
+                              23   12158   11031   64,9   65,6   466    626   28     44
+                              24   11503   10446   65,6   66,3   647    811   44     61
+                              25   10004    9964   66,4   67,1   823   1012   61     87
+                              26   10007    8689   67,1   67,9  1020   1143   87    115
+                              27    8759    8023   67,9   67,9  1148   1121  115    112
+                              28    8465    7385   67,8   68,5  1125   1192  112    126
+                              29    7138    6490   68,6   69,0  1195   1195  125    136
+                              30    6642    5438   68,9   69,3  1206   1017  137    121
+                              31    5597    4982   68,6   69,4   878   1029   88     91
+                              32    5372    4512   68,1   69,3   770    887   62     86
+                              33    4515    3565   67,4   69,9   480    814   36     76
+                              34    2777    2681   68,0   69,9   321    639   17     59
+                              35    1394    2001   67,4   69,9   111    452    8     46
+                              36     641    1506   67,5   69,7    57    318    5     31
+                              37     181     980   69,5   69,4    11    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 10 (grew 6, new or back at a club 4), out 351 (declined 210, retired 136, left clubs unsigned 5)
+  75+ since the last reading: in 261 (grew 166, new or back at a club 95), out 3035 (declined 1608, retired 1404, left clubs unsigned 23)
+
+  retired since the last reading: 7535, by age: 34:942 35:1278 36:1367 37:1311 38:980 39:681 40+:976; at 80+: 137, at 75+: 1408
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 52 points over 30; 21 or under who could reach 80: 327, of whom 85+: 22; ceilings fallen below 80: 4
+  80+ by confederation: now UEFA 615 CONMEBOL 186 CAF 96 CONCACAF 32 AFC 24 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 116, Brazil 88, England 73, France 68, Germany 56, Argentina 51, Italy 48, Portugal 39, Netherlands 35, Uruguay 17, Morocco 17, Japan 17
+  80+ in the top leagues: 608 of 953 (start 748 of 1294); 80+ aged 23 or under: 56 (start 94)
+  made-up players at clubs: 2494 (made since the last reading: 237), 75+: 14, 80+: 2
+  squads: now 4619 clubs, 33,9 names, 33,9 seniors, 0,0 in the academy, 252620 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     15243        0        0        62,5       62,8
+                                24  10446     10383        0       63        66,3       66,3
+                                28   7385      7360        0       25        68,5       68,5
+                                31   4982      4957        0       25        69,4       68,3
+                                34   2681      1394     1278        9        69,9       67,4
+
+talent ledger, at the end of 2027/28, 2028-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              157653    20    741   8542  24301  124049   25,6
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          3130    20    526   1318    556     710   25,8
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16      28    1800   61,6   57,9     1      2    0      0
+                              17     142    7562   60,1   59,1     5      3    1      0
+                              18    1832   12897   59,5   60,1     7     13    0      1
+                              19    7597   15274   60,5   61,2    21     52    1      5
+                              20   13084   15243   61,4   62,5    69    127    4      3
+                              21   15292   13670   62,0   63,7   124    260    6     15
+                              22   14991   12119   63,1   64,8   204    439    9     26
+                              23   13662   11031   64,0   65,6   347    626   17     44
+                              24   12463   10446   65,1   66,3   550    811   29     61
+                              25   10939    9964   65,8   67,1   702   1012   45     87
+                              26    9942    8689   66,5   67,9   868   1143   61    115
+                              27    9790    8023   67,3   67,9  1054   1121   90    112
+                              28    9497    7385   67,5   68,5  1158   1192  114    126
+                              29    8159    6490   67,8   69,0  1103   1195  111    136
+                              30    7281    5438   68,5   69,3  1172   1017  124    121
+                              31    6753    4982   68,0   69,4   970   1029   98     91
+                              32    5878    4512   66,9   69,3   517    887   35     86
+                              33    5217    3565   65,8   69,9   284    814   12     76
+                              34    3201    2681   65,3   69,9   106    639    3     59
+                              35    1435    2001   64,8   69,9    33    452    1     46
+                              36     403    1506   64,8   69,7     7    318    0     31
+                              37      65     980   68,0   69,4     1    184    0     17
+                              38       1     681   70,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 16 (grew 16, new or back at a club 0), out 208 (declined 178, retired 29, left clubs unsigned 1)
+  75+ since the last reading: in 486 (grew 447, new or back at a club 39), out 2005 (declined 1622, retired 360, left clubs unsigned 23)
+
+  retired since the last reading: 4533, by age: 34:1343 35:1441 36:996 37:570 38:183; at 80+: 29, at 75+: 363
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 7 points over 5; 21 or under who could reach 80: 273, of whom 85+: 14; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 508 CONMEBOL 133 CAF 71 CONCACAF 32 AFC 17 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 97, Brazil 66, France 63, England 62, Germany 41, Italy 37, Argentina 36, Netherlands 34, Portugal 30, Belgium 14, Norway 13, Japan 13
+  80+ in the top leagues: 546 of 761 (start 748 of 1294); 80+ aged 23 or under: 38 (start 94)
+  made-up players at clubs: 2535 (made since the last reading: 113), 75+: 25, 80+: 2
+  squads: now 4619 clubs, 33,0 names, 33,0 seniors, 0,0 in the academy, 249684 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     15237        0        6        62,5       63,1
+                                24  10446     10316        0      130        66,3       66,4
+                                28   7385      7333        0       52        68,5       68,3
+                                31   4982      4880        0      102        69,4       65,8
+                                34   2681       395     2265       21        69,9       64,9
+
+talent ledger, at the end of 2028/29, 2029-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              151856    18    611   7625  23671  119931   26,3
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2962    17    467   1318    646     514   26,5
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16      32    1800   60,5   57,9     1      2    0      0
+                              17      69    7562   62,8   59,1     1      3    0      0
+                              18     191   12897   61,8   60,1    10     13    1      1
+                              19    1869   15274   60,1   61,2    12     52    0      5
+                              20    7722   15243   61,1   62,5    51    127    2      3
+                              21   12945   13670   61,8   63,7   116    260   11     15
+                              22   15275   12119   62,3   64,8   172    439   12     26
+                              23   14973   11031   63,3   65,6   247    626   14     44
+                              24   13932   10446   64,2   66,3   416    811   21     61
+                              25   11855    9964   65,4   67,1   621   1012   31     87
+                              26   10823    8689   66,0   67,9   753   1143   45    115
+                              27    9883    8023   66,6   67,9   901   1121   62    112
+                              28   10471    7385   67,0   68,5  1082   1192   92    126
+                              29    8789    6490   67,8   69,0  1136   1195  110    136
+                              30    8162    5438   67,7   69,3  1055   1017  107    121
+                              31    7280    4982   67,5   69,4   893   1029   72     91
+                              32    6918    4512   66,3   69,3   545    887   40     86
+                              33    5521    3565   64,7   69,9   182    814    7     76
+                              34    3360    2681   63,9   69,9    52    639    1     59
+                              35    1393    2001   62,8   69,9     7    452    1     46
+                              36     365    1506   62,2   69,7     0    318    0     31
+                              37      27     980   66,7   69,4     1    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 29 (grew 29, new or back at a club 0), out 161 (declined 155, retired 5, left clubs unsigned 1)
+  75+ since the last reading: in 473 (grew 450, new or back at a club 23), out 1522 (declined 1377, retired 124, left clubs unsigned 21)
+
+  retired since the last reading: 4727, by age: 34:1620 35:1636 36:1037 37:368 38:65 39:1; at 80+: 5, at 75+: 124
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 218, of whom 85+: 12; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 429 CONMEBOL 110 CAF 54 CONCACAF 24 AFC 11 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 80, Brazil 56, France 54, England 53, Italy 33, Argentina 33, Germany 32, Netherlands 30, Portugal 26, Belgium 16, Türkiye 13, Norway 11
+  80+ in the top leagues: 484 of 629 (start 748 of 1294); 80+ aged 23 or under: 40 (start 94)
+  made-up players at clubs: 2546 (made since the last reading: 160), 75+: 40, 80+: 2
+  squads: now 4619 clubs, 31,8 names, 31,8 seniors, 0,0 in the academy, 247200 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     15209        0       34        62,5       63,4
+                                24  10446     10209        0      237        66,3       66,5
+                                28   7385      7259        0      126        68,5       67,4
+                                31   4982      3110     1514      358        69,4       64,0
+                                34   2681        27     2633       21        69,9       66,7
+
+talent ledger, at the end of 2029/30, 2030-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              144182    17    533   6978  22445  114209   27,0
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2747    15    398   1290    686     358   27,3
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16      56    1800   60,5   57,9     0      2    0      0
+                              17      94    7562   61,8   59,1     3      3    0      0
+                              18     113   12897   63,1   60,1     2     13    0      1
+                              19     239   15274   62,7   61,2    13     52    3      5
+                              20    1920   15243   60,6   62,5    34    127    0      3
+                              21    7657   13670   61,4   63,7   115    260    6     15
+                              22   12907   12119   62,0   64,8   205    439   20     26
+                              23   15202   11031   62,6   65,6   250    626   20     44
+                              24   15034   10446   63,6   66,3   308    811   24     61
+                              25   13108    9964   64,5   67,1   490   1012   26     87
+                              26   11615    8689   65,6   67,9   678   1143   42    115
+                              27   10655    8023   66,1   67,9   802   1121   47    112
+                              28   10227    7385   66,5   68,5   917   1192   62    126
+                              29    9891    6490   67,1   69,0  1061   1195   88    136
+                              30    8741    5438   67,7   69,3  1104   1017  106    121
+                              31    8043    4982   66,7   69,4   813   1029   72     91
+                              32    7407    4512   65,8   69,3   501    887   27     86
+                              33    6302    3565   64,2   69,9   196    814    6     76
+                              34    3272    2681   62,9   69,9    33    639    1     59
+                              35    1389    2001   61,4   69,9     3    452    0     46
+                              36     300    1506   60,2   69,7     0    318    0     31
+                              37       9     980   66,4   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 52 (grew 51, new or back at a club 1), out 131 (declined 126, retired 4, left clubs unsigned 1)
+  75+ since the last reading: in 551 (grew 538, new or back at a club 13), out 1277 (declined 1192, retired 62, left clubs unsigned 23)
+
+  retired since the last reading: 4958, by age: 34:1822 35:1725 36:1074 37:310 38:27; at 80+: 4, at 75+: 62
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 89, of whom 85+: 5; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 381 CONMEBOL 96 CAF 44 CONCACAF 18 AFC 10 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 68, France 50, Brazil 45, England 45, Italy 32, Germany 30, Argentina 30, Netherlands 29, Portugal 25, Belgium 11, Türkiye 10, United States 9
+  80+ in the top leagues: 413 of 550 (start 748 of 1294); 80+ aged 23 or under: 49 (start 94)
+  made-up players at clubs: 2595 (made since the last reading: 210), 75+: 55, 80+: 7
+  squads: now 4619 clubs, 30,1 names, 30,1 seniors, 0,0 in the academy, 245323 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     14956        0      287        62,5       63,6
+                                24  10446     10030        0      416        66,3       66,5
+                                28   7385      7037        0      348        68,5       65,9
+                                31   4982      1330     3105      547        69,4       61,5
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2030/31, 2031-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              135814    16    463   6310  20939  108086   27,6
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2673    13    350   1369    694     247   28,0
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16      96    1800   59,1   57,9     0      2    0      0
+                              17     151    7562   60,5   59,1     1      3    0      0
+                              18     186   12897   62,0   60,1     4     13    1      1
+                              19     221   15274   63,3   61,2     5     52    0      5
+                              20     259   15243   63,1   62,5    18    127    3      3
+                              21    1895   13670   60,8   63,7    50    260    1     15
+                              22    7597   12119   61,7   64,8   196    439   12     26
+                              23   12803   11031   62,3   65,6   305    626   29     44
+                              24   15314   10446   62,7   66,3   315    811   22     61
+                              25   14001    9964   64,0   67,1   380   1012   26     87
+                              26   12666    8689   64,7   67,9   548   1143   29    115
+                              27   11389    8023   65,8   67,9   753   1121   49    112
+                              28   10915    7385   66,1   68,5   819   1192   47    126
+                              29    9680    6490   66,6   69,0   895   1195   63    136
+                              30    9832    5438   67,0   69,3  1023   1017   88    121
+                              31    8640    4982   66,8   69,4   834   1029   81     91
+                              32    8159    4512   65,1   69,3   442    887   26     86
+                              33    6723    3565   63,6   69,9   154    814    2     76
+                              34    3715    2681   62,4   69,9    43    639    0     59
+                              35    1261    2001   60,3   69,9     4    452    0     46
+                              36     307    1506   57,4   69,7     0    318    0     31
+                              37       3     980   65,3   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 40 (grew 37, new or back at a club 3), out 111 (declined 108, retired 1, left clubs unsigned 2)
+  75+ since the last reading: in 533 (grew 512, new or back at a club 21), out 1272 (declined 1185, retired 63, left clubs unsigned 24)
+
+  retired since the last reading: 5283, by age: 34:2128 35:1809 36:1079 37:258 38:9; at 80+: 1, at 75+: 65
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 24, of whom 85+: 2; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 340 CONMEBOL 77 CAF 37 CONCACAF 15 AFC 9 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 54, France 46, England 42, Brazil 33, Germany 28, Netherlands 28, Italy 26, Argentina 25, Portugal 23, Türkiye 11, Belgium 10, Norway 9
+  80+ in the top leagues: 363 of 479 (start 748 of 1294); 80+ aged 23 or under: 46 (start 94)
+  made-up players at clubs: 2834 (made since the last reading: 391), 75+: 70, 80+: 9
+  squads: now 4619 clubs, 28,4 names, 28,4 seniors, 0,0 in the academy, 242878 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     14226        0     1017        62,5       63,9
+                                24  10446      9861        0      585        66,3       66,5
+                                28   7385      6635        0      750        68,5       63,5
+                                31   4982       297     4106      579        69,4       57,6
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2031/32, 2032-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              126392    14    401   5693  19148  101136   28,3
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2480     8    297   1262    717     196   28,7
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       1      63   61,0   55,5     0      0    0      0
+                              16     167    1800   57,9   57,9     0      2    0      0
+                              17     237    7562   59,9   59,1     2      3    0      0
+                              18     281   12897   61,0   60,1     3     13    0      1
+                              19     342   15274   62,5   61,2    10     52    1      5
+                              20     222   15243   63,8   62,5     8    127    1      3
+                              21     239   13670   63,5   63,7    27    260    5     15
+                              22    1846   12119   61,0   64,8    65    439    2     26
+                              23    7487   11031   61,9   65,6   285    626   17     44
+                              24   12661   10446   62,5   66,3   423    811   37     61
+                              25   14028    9964   63,0   67,1   388   1012   26     87
+                              26   13450    8689   64,2   67,9   458   1143   36    115
+                              27   12231    8023   64,9   67,9   614   1121   30    112
+                              28   11475    7385   65,8   68,5   778   1192   51    126
+                              29   10374    6490   66,2   69,0   802   1195   45    136
+                              30    9520    5438   66,5   69,3   863   1017   58    121
+                              31    9482    4982   66,3   69,4   766   1029   68     91
+                              32    8985    4512   65,0   69,3   446    887   34     86
+                              33    7489    3565   62,9   69,9   139    814    4     76
+                              34    4016    2681   61,7   69,9    28    639    0     59
+                              35    1557    2001   59,4   69,9     3    452    0     46
+                              36     291    1506   55,9   69,7     0    318    0     31
+                              37      11     980   49,5   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 36 (grew 36, new or back at a club 0), out 100 (declined 98, retired 0, left clubs unsigned 2)
+  75+ since the last reading: in 518 (grew 499, new or back at a club 19), out 1199 (declined 1115, retired 45, left clubs unsigned 39)
+
+  retired since the last reading: 5485, by age: 34:2182 35:1994 36:1021 37:279 38:9; at 80+: 0, at 75+: 46
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 14, of whom 85+: 2; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 292 CONMEBOL 67 CAF 31 AFC 12 CONCACAF 12 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 46, France 42, England 32, Brazil 28, Germany 27, Italy 23, Netherlands 23, Argentina 23, Portugal 19, Türkiye 10, Belgium 9, United States 8
+  80+ in the top leagues: 305 of 415 (start 748 of 1294); 80+ aged 23 or under: 26 (start 94)
+  made-up players at clubs: 3255 (made since the last reading: 595), 75+: 95, 80+: 14
+  squads: now 4619 clubs, 26,4 names, 26,4 seniors, 0,0 in the academy, 240518 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     13632        0     1611        62,5       64,2
+                                24  10446      9657        0      789        66,3       66,4
+                                28   7385      3926     2130     1329        68,5       61,6
+                                31   4982        10     4382      590        69,4       48,6
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2032/33, 2033-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              116593    17    346   5113  17157   93960   28,9
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2334    10    249   1257    659     159   29,1
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16     237    1800   58,2   57,9     1      2    0      0
+                              17     365    7562   59,7   59,1     5      3    0      0
+                              18     426   12897   60,7   60,1     4     13    0      1
+                              19     483   15274   61,9   61,2    10     52    0      5
+                              20     343   15243   63,0   62,5    15    127    1      3
+                              21     221   13670   64,1   63,7    14    260    1     15
+                              22     239   12119   63,7   64,8    32    439    6     26
+                              23    1827   11031   61,2   65,6    88    626    4     44
+                              24    7415   10446   62,0   66,3   383    811   30     61
+                              25   11563    9964   62,8   67,1   515   1012   47     87
+                              26   13228    8689   63,3   67,9   487   1143   32    115
+                              27   12947    8023   64,4   67,9   537   1121   42    112
+                              28   12292    7385   65,0   68,5   643   1192   32    126
+                              29   11035    6490   65,8   69,0   778   1195   49    136
+                              30   10283    5438   66,1   69,3   774   1017   44    121
+                              31    9371    4982   65,7   69,4   633   1029   45     91
+                              32    9744    4512   64,5   69,3   376    887   24     86
+                              33    8045    3565   62,8   69,9   159    814    5     76
+                              34    4592    2681   60,7   69,9    21    639    1     59
+                              35    1608    2001   58,6   69,9     1    452    0     46
+                              36     326    1506   55,2   69,7     0    318    0     31
+                              37       3     980   67,3   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 42 (grew 40, new or back at a club 2), out 94 (declined 89, retired 2, left clubs unsigned 3)
+  75+ since the last reading: in 478 (grew 460, new or back at a club 18), out 1110 (declined 1048, retired 37, left clubs unsigned 25)
+
+  retired since the last reading: 6031, by age: 34:2376 35:2178 36:1215 37:251 38:11; at 80+: 2, at 75+: 38
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 9, of whom 85+: 2; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 260 CONMEBOL 61 CAF 17 AFC 13 CONCACAF 11 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Spain 37, France 36, England 27, Germany 25, Argentina 24, Italy 22, Netherlands 19, Brazil 18, Portugal 16, Belgium 9, Türkiye 9, United States 7
+  80+ in the top leagues: 259 of 363 (start 748 of 1294); 80+ aged 23 or under: 12 (start 94)
+  made-up players at clubs: 3938 (made since the last reading: 825), 75+: 129, 80+: 17
+  squads: now 4619 clubs, 24,3 names, 24,3 seniors, 0,0 in the academy, 237390 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     13114        0     2129        62,5       64,4
+                                24  10446      9436        0     1010        66,3       65,6
+                                28   7385      1582     4280     1523        68,5       58,4
+                                31   4982         0     4392      590        69,4        0,0
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2033/34, 2034-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              107739    15    303   4598  14947   87876   29,4
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2166     8    194   1123    691     150   29,6
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16     324    1800   58,1   57,9     0      2    0      0
+                              17     552    7562   59,0   59,1     3      3    1      0
+                              18     660   12897   60,4   60,1     9     13    1      1
+                              19     723   15274   61,4   61,2    14     52    0      5
+                              20     483   15243   62,4   62,5    15    127    1      3
+                              21     343   13670   63,4   63,7    17    260    1     15
+                              22     221   12119   64,4   64,8    19    439    1     26
+                              23     239   11031   63,9   65,6    34    626    6     44
+                              24    1823   10446   61,3   66,3   104    811    4     61
+                              25    6818    9964   62,3   67,1   446   1012   38     87
+                              26   11005    8689   63,0   67,9   646   1143   56    115
+                              27   12794    8023   63,5   67,9   594   1121   32    112
+                              28   13017    7385   64,5   68,5   593   1192   44    126
+                              29   11917    6490   64,9   69,0   638   1195   32    136
+                              30   10989    5438   65,7   69,3   755   1017   47    121
+                              31   10207    4982   65,2   69,4   594   1029   36     91
+                              32    9573    4512   63,9   69,3   283    887   13     86
+                              33    8989    3565   62,1   69,9   121    814    5     76
+                              34    4817    2681   60,7   69,9    31    639    0     59
+                              35    1870    2001   57,4   69,9     0    452    0     46
+                              36     372    1506   53,9   69,7     0    318    0     31
+                              37       3     980   65,0   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 27 (grew 27, new or back at a club 0), out 72 (declined 63, retired 2, left clubs unsigned 7)
+  75+ since the last reading: in 422 (grew 411, new or back at a club 11), out 982 (declined 907, retired 42, left clubs unsigned 33)
+
+  retired since the last reading: 6767, by age: 34:2773 35:2484 36:1225 37:282 38:3; at 80+: 2, at 75+: 44
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 27, of whom 85+: 7; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 223 CONMEBOL 59 AFC 14 CAF 14 CONCACAF 7 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: France 32, Spain 29, Argentina 24, Germany 21, Italy 21, England 19, Brazil 15, Netherlands 14, Portugal 13, Türkiye 9, Belgium 7, Greece 6
+  80+ in the top leagues: 202 of 318 (start 748 of 1294); 80+ aged 23 or under: 11 (start 94)
+  made-up players at clubs: 5054 (made since the last reading: 1231), 75+: 164, 80+: 20
+  squads: now 4619 clubs, 22,5 names, 22,5 seniors, 0,0 in the academy, 232073 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     12871        0     2372        62,5       64,5
+                                24  10446      9145        0     1301        66,3       64,0
+                                28   7385       356     5463     1566        68,5       54,0
+                                31   4982         0     4392      590        69,4        0,0
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2034/35, 2035-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now              100401    16    277   4055  12859   83194   29,7
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          2047     9    161   1021    686     170   29,8
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16     517    1800   57,4   57,9     2      2    0      0
+                              17     848    7562   58,2   59,1     5      3    0      0
+                              18    1052   12897   59,6   60,1     8     13    1      1
+                              19    1148   15274   60,7   61,2    23     52    4      5
+                              20     723   15243   61,9   62,5    24    127    0      3
+                              21     483   13670   62,7   63,7    21    260    1     15
+                              22     343   12119   63,6   64,8    23    439    1     26
+                              23     221   11031   64,5   65,6    19    626    1     44
+                              24     259   10446   64,0   66,3    40    811    7     61
+                              25    1705    9964   61,5   67,1   121   1012    4     87
+                              26    6611    8689   62,5   67,9   511   1143   46    115
+                              27   10780    8023   63,2   67,9   747   1121   65    112
+                              28   12928    7385   63,5   68,5   638   1192   35    126
+                              29   12735    6490   64,5   69,0   592   1195   42    136
+                              30   11926    5438   64,8   69,3   615   1017   31    121
+                              31   10931    4982   64,7   69,4   565   1029   35     91
+                              32   10485    4512   63,4   69,3   285    887   18     86
+                              33    9029    3565   61,4   69,9    88    814    2     76
+                              34    5345    2681   59,8   69,9    19    639    0     59
+                              35    1838    2001   57,8   69,9     2    452    0     46
+                              36     494    1506   53,0   69,7     0    318    0     31
+                              37       0     980    0,0   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 28 (grew 24, new or back at a club 4), out 53 (declined 40, retired 3, left clubs unsigned 10)
+  75+ since the last reading: in 303 (grew 283, new or back at a club 20), out 871 (declined 789, retired 37, left clubs unsigned 45)
+
+  retired since the last reading: 7647, by age: 34:3183 35:2748 36:1407 37:306 38:3; at 80+: 3, at 75+: 37
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 45, of whom 85+: 11; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 202 CONMEBOL 55 CAF 15 AFC 13 CONCACAF 7 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: France 26, Spain 24, Argentina 24, Italy 23, Germany 21, England 16, Brazil 14, Netherlands 13, Portugal 9, Türkiye 8, Belgium 7, United States 6
+  80+ in the top leagues: 170 of 293 (start 748 of 1294); 80+ aged 23 or under: 8 (start 94)
+  made-up players at clubs: 6939 (made since the last reading: 2029), 75+: 221, 80+: 24
+  squads: now 4619 clubs, 21,0 names, 21,0 seniors, 0,0 in the academy, 224263 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     12830        0     2413        62,5       64,4
+                                24  10446      8825        0     1621        66,3       61,5
+                                28   7385        12     5805     1568        68,5       46,4
+                                31   4982         0     4392      590        69,4        0,0
+                                34   2681         0     2660       21        69,9        0,0
+
+talent ledger, at the end of 2035/36, 2036-07-01
+  club players               all   85+  80-84  75-79  70-74     <70    age
+  world, now               94260    19    257   3532  10856   79596   29,9
+  world, at the start     167984    32   1262  12302  27326  127062   24,5
+  top leagues, now          1969    10    141    930    700     188   30,1
+  top leagues, start        5253    29    719   1252    578    2675   22,2
+
+  age pyramid (club players): age     now   start  level  start   75+  start  80+  start
+                              15       0      63    0,0   55,5     0      0    0      0
+                              16     740    1800   57,0   57,9     6      2    1      0
+                              17    1217    7562   58,1   59,1     8      3    0      0
+                              18    1522   12897   58,9   60,1    22     13    2      1
+                              19    1739   15274   60,3   61,2    32     52    5      5
+                              20    1148   15243   61,2   62,5    41    127    8      3
+                              21     723   13670   62,2   63,7    32    260    1     15
+                              22     482   12119   63,0   64,8    33    439    3     26
+                              23     342   11031   63,8   65,6    27    626    1     44
+                              24     222   10446   64,7   66,3    19    811    1     61
+                              25     238    9964   64,1   67,1    40   1012    7     87
+                              26    1626    8689   61,7   67,9   133   1143    3    115
+                              27    6438    8023   62,6   67,9   568   1121   48    112
+                              28   10855    7385   63,2   68,5   796   1192   78    126
+                              29   12695    6490   63,5   69,0   643   1195   34    136
+                              30   12842    5438   64,2   69,3   587   1017   43    121
+                              31   11910    4982   63,9   69,4   452   1029   25     91
+                              32   11282    4512   63,1   69,3   282    887   13     86
+                              33   10041    3565   61,0   69,9    73    814    2     76
+                              34    5610    2681   59,3   69,9    14    639    1     59
+                              35    2104    2001   56,5   69,9     0    452    0     46
+                              36     463    1506   52,7   69,7     0    318    0     31
+                              37      21     980   47,7   69,4     0    184    0     17
+                              38       0     681    0,0   68,4     0    118    0     18
+                              39       0     437    0,0   68,7     0     82    0      8
+                              40       0     241    0,0   67,2     0     32    0      6
+
+  80+ since the last reading: in 38 (grew 29, new or back at a club 9), out 55 (declined 45, retired 0, left clubs unsigned 10)
+  75+ since the last reading: in 257 (grew 211, new or back at a club 46), out 797 (declined 734, retired 29, left clubs unsigned 34)
+
+  retired since the last reading: 8171, by age: 34:3052 35:3058 36:1590 37:459 38:12; at 80+: 0, at 75+: 29
+  ceilings lost (23 or under): academy 0 points over 0 boys, squad players 0 points over 0; 21 or under who could reach 80: 67, of whom 85+: 13; ceilings fallen below 80: 0
+  80+ by confederation: now UEFA 191 CONMEBOL 50 AFC 15 CAF 12 CONCACAF 7 OFC 1 | start UEFA 812 CONMEBOL 266 CAF 129 CONCACAF 48 AFC 38 OFC 1
+  80+ by nation, now: Italy 25, Spain 22, Germany 21, Argentina 19, France 17, Netherlands 14, England 13, Brazil 13, Belgium 10, Colombia 8, Portugal 7, Türkiye 6
+  80+ in the top leagues: 151 of 276 (start 748 of 1294); 80+ aged 23 or under: 21 (start 94)
+  made-up players at clubs: 9602 (made since the last reading: 2801), 75+: 321, 80+: 38
+  squads: now 4619 clubs, 19,7 names, 19,7 seniors, 0,0 in the academy, 214022 free agents | start 4619 clubs, 35,1 names, 35,1 seniors, 0,0 in the academy, 256075 free agents
+
+  followed from the start: age then    men  at clubs  retired  no club  level then  level now
+                                20  15243     12880        0     2363        62,5       64,3
+                                24  10446      5383     2945     2118        66,3       59,2
+                                28   7385         0     5817     1568        68,5        0,0
+                                31   4982         0     4392      590        69,4        0,0
+                                34   2681         0     2660       21        69,9        0,0

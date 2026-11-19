@@ -93,10 +93,14 @@ public sealed partial class CareerGame
     List<CupPlaces> AssociationPlaces(BodyStructure body, List<CompetitionDef> cups, string code)
     {
         var all = new List<CupPlaces>();
+        // the league places handed out so far, so a place that goes to the next club not in yet
+        // is named by the position it really falls to (QualificationPlaces does the same)
+        var lowest = 0;
         foreach (var competition in cups)
         {
             var seat = competition.Entry.Members.FirstOrDefault(m => m.Code == code);
             if (seat is { Only.Count: 0 }) continue;
+            var own = TopLeagueOf(code) is { } top ? OwnRules(top.Country, body.Id) : null;
             var entries = new List<ContinentalEntry>();
             foreach (var row in competition.Entry.Rows)
             {
@@ -105,15 +109,18 @@ public sealed partial class CareerGame
                 {
                     if (seat?.Only is { Count: > 0 } only && !only.Contains(place.Slot)) continue;
                     var stage = competition.Stages.FirstOrDefault(s => s.Id == place.Stage)?.Name ?? place.Stage;
-                    var first = LeaguePlace(place.Slot);
+                    var (first, next) = Meaning(body, own, place.Slot);
                     for (var n = 0; n < Math.Max(1, place.Count); n++)
-                        entries.Add(new ContinentalEntry(place.Slot,
-                            first is { } at ? SlotLabel(place.Slot, at + n) : SlotLabel(place.Slot, 0), stage));
+                    {
+                        var at = first is { } f ? f + n : next ? lowest + 1 : 0;
+                        if (at > 0) lowest = Math.Max(lowest, at);
+                        entries.Add(new ContinentalEntry(place.Slot, SlotLabel(body, own, place.Slot, at), stage));
+                    }
                 }
             }
             // and the places a body hands out by a rule rather than by rank — UEFA's European
             // Performance Spots, which go to the best associations of the season just gone
-            foreach (var extra in competition.Entry.Extra.Where(e => e.Count >= 1))
+            foreach (var extra in competition.Entry.Extra.Where(e => e.Count >= 1 && e.From is not { Length: > 0 }))
             {
                 var rank = LiveOrder(body, competition.Entry.Ranking).FindIndex(
                     c => string.Equals(c, code, StringComparison.OrdinalIgnoreCase)) + 1;
@@ -129,14 +136,59 @@ public sealed partial class CareerGame
 
     internal static string ShortName(CompetitionDef c) => c.Short.Length > 0 ? c.Short : c.Name;
 
-    /// <summary>A slot in words: "Champions", "Cup winners", "4th".</summary>
-    static string SlotLabel(string slot, int place) => slot switch
+    /// <summary>
+    /// A slot in words: what the country's own rule makes of it ("Apertura champions"), else the
+    /// body's name for it ("Champions", "Cup winners"), else the place it falls to ("4th").
+    /// </summary>
+    static string SlotLabel(BodyStructure body, CountryContinental? own, string slot, int place)
     {
-        "CH" => "Champions",
-        "CW" => "Cup winners",
+        if (own?.Places.FirstOrDefault(r => r.Slots.Contains(slot)) is { } rule)
+            return Describe(rule.Source, place);
+        if (body.Slots.FirstOrDefault(s => s.Id == slot) is { Label.Length: > 0 } named
+            && !(place > 0 && named.Source is { Kind: SourceKinds.Best }))
+            return named.Label;
+        return slot switch
+        {
+            "CH" => "Champions",
+            "CW" => "Cup winners",
+            _ when place > 0 => Ordinal(place),
+            _ => slot,
+        };
+    }
+
+    /// <summary>A source in words, for a place: "Apertura champions", "Cup winners", "5th".</summary>
+    static string Describe(PlaceSource s, int place) => s.Kind switch
+    {
+        SourceKinds.Champion => "Champions",
+        SourceKinds.Tournament => $"{s.Tournament} {(s.Result == PlaceResults.RunnerUp ? "runners-up" : "champions")}",
+        SourceKinds.Cup => s.Result is PlaceResults.RunnerUp or PlaceResults.Loser ? "Cup runners-up" : "Cup winners",
+        SourceKinds.Playoff => s.Result is PlaceResults.Loser or PlaceResults.RunnerUp ? "Play-off losers" : "Play-off winners",
+        SourceKinds.Competition => $"{s.Competition} winners",
         _ when place > 0 => Ordinal(place),
-        _ => slot,
+        SourceKinds.Table => Ordinal(s.Place ?? 1),
+        _ => "Best not yet in",
     };
+
+    /// <summary>
+    /// The position on the top league's final table a place name stands for, by the country's rule
+    /// or the body's, or whether it goes to the best club not in yet, which falls just below every
+    /// place already handed out. A cup's, a tournament's or a play-off's place has no position.
+    /// </summary>
+    static (int? At, bool Next) Meaning(BodyStructure body, CountryContinental? own, string slot)
+    {
+        var (source, _, _, _) = SourceOf(body, own, slot);
+        var plain = source.League == null && source.Table is null or "final" or "aggregate";
+        if (!plain) return (null, false);
+        return source.Kind switch
+        {
+            SourceKinds.Table => (source.Place ?? 1, false),
+            SourceKinds.Champion => (1, false),
+            // only a run of the league's places by another name has a row to mark: S1 to S6,
+            // LMX1, MLS3. "Liga MX clubs" or "ranking" are places of another kind
+            SourceKinds.Best => (null, own?.Places.Any(r => r.Slots.Contains(slot)) == true || TakesNextFree(slot)),
+            _ => (null, false),
+        };
+    }
 
     /// <summary>Your club's association code, so its country can be picked out of a ranking.</summary>
     string? YourNationCode()
@@ -160,23 +212,38 @@ public sealed partial class CareerGame
         foreach (var (body, competition) in ContinentalCompetitions().Where(x => x.Competition.Kind == "club"))
         {
             if (competition.Entry.Members.FirstOrDefault(m => m.Code == code) is { Only.Count: 0 }) continue;
+            var own = OwnRules(league.Country, body.Id);
             foreach (var row in competition.Entry.Rows)
             {
                 if (!Covers(body, competition, row, code)) continue;
                 var only = competition.Entry.Members.FirstOrDefault(m => m.Code == code)?.Only;
+                var free = new List<SlotPlace>();
                 foreach (var place in row.Places)
                 {
                     if (only != null && !only.Contains(place.Slot)) continue;
-                    if (LeaguePlace(place.Slot) is not { } first) continue;
-                    var stage = competition.Stages.FirstOrDefault(s => s.Id == place.Stage);
-                    for (var n = 0; n < Math.Max(1, place.Count); n++)
+                    var (at0, next) = Meaning(body, own, place.Slot);
+                    if (at0 is not { } first)
                     {
-                        var at = first + n;
-                        var short0 = competition.Short.Length > 0 ? competition.Short : competition.Name;
-                        var stageName = stage?.Name ?? place.Stage;
-                        marks.TryAdd(at, new PlaceMark(at, competition.Name, short0, stageName,
-                            $"{competition.Name} {stageName.ToLowerInvariant()}", competition.Id));
+                        if (next) free.Add(place);
+                        continue;
                     }
+                    for (var n = 0; n < Math.Max(1, place.Count); n++) Mark(first + n, place);
+                }
+                // a place that goes to the best club not in yet — the Sudamericana's S1 to S6 —
+                // falls just below every place already handed out: the body's senior competition
+                // is entered first (CareerGame.Continental, BeginEdition), so Argentina's 7th to
+                // 12th go to the Sudamericana once the Libertadores has its first six
+                foreach (var place in free)
+                    for (var n = 0; n < Math.Max(1, place.Count); n++)
+                        Mark(marks.Keys.DefaultIfEmpty(0).Max() + 1, place);
+
+                void Mark(int at, SlotPlace place)
+                {
+                    var stage = competition.Stages.FirstOrDefault(s => s.Id == place.Stage);
+                    var short0 = competition.Short.Length > 0 ? competition.Short : competition.Name;
+                    var stageName = stage?.Name ?? place.Stage;
+                    marks.TryAdd(at, new PlaceMark(at, competition.Name, short0, stageName,
+                        $"{competition.Name} {stageName.ToLowerInvariant()}", competition.Id));
                 }
             }
             // the places a body hands out by a rule rather than by rank — UEFA's European
@@ -186,7 +253,7 @@ public sealed partial class CareerGame
             // BeginEdition, which hands them out the same way).
             foreach (var extra in competition.Entry.Extra)
             {
-                if (extra.Count < 1) continue;
+                if (extra.Count < 1 || extra.From is { Length: > 0 }) continue;
                 var rank = LiveOrder(body, competition.Entry.Ranking).FindIndex(
                     c => string.Equals(c, code, StringComparison.OrdinalIgnoreCase)) + 1;
                 if (rank == 0 || rank > extra.Count) continue;
@@ -223,6 +290,18 @@ public sealed partial class CareerGame
         var to = row.Ranks.Count > 1 ? row.Ranks[^1] : from;
         return rank >= from && rank <= to;
     }
+
+    /// <summary>
+    /// Whether a slot goes to the best club of the league not in yet, which is how the draw reads
+    /// any slot that is neither a league place nor a cup winner's (CareerGame.Continental, ClubForSlot).
+    /// </summary>
+    /// <remarks>
+    /// Only a slot that is a run of the league's places by another name — S1 to S6, LMX1, MLS3,
+    /// CPL2 — has a position on the table. "Host club", "ranking" or "Liga MX clubs" are places
+    /// of another kind, and a table has no row to mark them on.
+    /// </remarks>
+    static bool TakesNextFree(string slot) =>
+        LeaguePlace(slot) == null && System.Text.RegularExpressions.Regex.IsMatch(slot, "^[A-Z]{1,4}[0-9]+$");
 
     /// <summary>The league place a slot stands for, or null when it isn't one (a cup winner).</summary>
     static int? LeaguePlace(string slot) => slot switch

@@ -1,0 +1,398 @@
+{
+ "id": "acgl",
+ "name": "AFC Challenge League",
+ "short": "ACGL",
+ "kind": "club",
+ "edition": "2026/27",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [
+     11,
+     12
+    ],
+    "region": "west",
+    "members": [],
+    "places": [
+     {
+      "slot": "2",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     13,
+     13
+    ],
+    "region": "west",
+    "members": [],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "acgl-gs-west",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     14,
+     25
+    ],
+    "region": "west",
+    "members": [],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "acgl-ps-west",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     11,
+     12
+    ],
+    "region": "east",
+    "members": [],
+    "places": [
+     {
+      "slot": "2",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [
+     13,
+     22
+    ],
+    "region": "east",
+    "members": [],
+    "places": [
+     {
+      "slot": "1",
+      "stage": "acgl-ps-east",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Slots are the association's own order of its clubs: its top seed must be its league champion"
+  ]
+ },
+ "stages": [
+  {
+   "id": "acgl-ps-west",
+   "name": "Preliminary stage, West",
+   "kind": "knockout",
+   "region": "west",
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [
+    "same_association_apart_if_possible"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-gs-west",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-ps-east",
+   "name": "Preliminary stage, East",
+   "kind": "knockout",
+   "region": "east",
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [
+    "same_association_apart_if_possible"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-gs-east",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-gs-west",
+   "name": "Group stage, West",
+   "kind": "groups",
+   "region": "west",
+   "clubs": 12,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 3,
+   "meetings": 1,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "h2h_reapply",
+    "goal_difference",
+    "goals_for",
+    "shootout",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart_if_possible",
+    "region_only"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "acgl-qf-west",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "best": 1,
+     "to": "acgl-qf-west",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "Centralised: single round robin at one venue"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-gs-east",
+   "name": "Group stage, East",
+   "kind": "groups",
+   "region": "east",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "groups": 2,
+   "meetings": 1,
+   "pots": 4,
+   "points": {},
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "h2h_reapply",
+    "goal_difference",
+    "goals_for",
+    "shootout",
+    "fair_play",
+    "draw_lots"
+   ],
+   "draw": "pots",
+   "draw_rules": [
+    "same_association_apart_if_possible",
+    "region_only"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "acgl-qf-east",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "Centralised: single round robin at one venue"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-qf-west",
+   "name": "Quarter-finals, West",
+   "kind": "knockout",
+   "region": "west",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-sf-west",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "The pairings depend on which group's runner-up goes through"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-qf-east",
+   "name": "Quarter-finals, East",
+   "kind": "knockout",
+   "region": "east",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-sf-east",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [
+    "1D v 2E and 1E v 2D"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acgl-sf-west",
+   "name": "Semi-final, West",
+   "kind": "knockout",
+   "region": "west",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-final",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "acgl-sf-east",
+   "name": "Semi-final, East",
+   "kind": "knockout",
+   "region": "east",
+   "clubs": 2,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acgl-final",
+     "next": false
+    }
+   ],
+   "dates": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "acgl-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-05-08"
+   ],
+   "notes": [
+    "The venue is chosen by bidding"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": []
+}

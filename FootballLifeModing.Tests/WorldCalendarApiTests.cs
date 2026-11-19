@@ -106,6 +106,30 @@ public sealed class WorldCalendarApiTests : IAsyncLifetime
         Assert.NotEmpty(ucl.GetProperty("stages").EnumerateArray());
     }
 
+    /// <summary>
+    /// A calendar-year country on the calendar: Argentina's file describes its 2027, England's its
+    /// 2026/27, and both are the football of the same moment. Shifted by one year for every file,
+    /// read off whichever came first, Argentina's October was the Clausura of the year after.
+    /// </summary>
+    [Fact]
+    public async Task A_calendar_year_league_is_the_edition_it_is_playing()
+    {
+        var season = DateOnly.FromDateTime(DateTime.Today).Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        async Task<List<JsonElement>> Stages(string date) =>
+            (await Get($"/api/career/world/competition?id=arg-1&date={date}")).GetProperty("stages").EnumerateArray().ToList();
+
+        // October: the Clausura of the year the career began in, with that year's Apertura behind it
+        var october = await Stages($"{season}-10-17");
+        Assert.StartsWith($"{season}-01", october[0].GetProperty("date").GetString());
+        Assert.Contains(october, s => s.GetProperty("state").GetString() == "upcoming");
+
+        // March, with the career still in its year: the next one has begun, and it is that one
+        var march = await Stages($"{season + 1}-03-10");
+        Assert.StartsWith($"{season + 1}-01", march[0].GetProperty("date").GetString());
+        Assert.Contains(march, s => s.GetProperty("state").GetString() == "finished");
+        Assert.Contains(march, s => s.GetProperty("state").GetString() == "upcoming");
+    }
+
     [Fact]
     public async Task The_states_and_kinds_can_be_filtered()
     {

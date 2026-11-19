@@ -16,7 +16,6 @@ import {
   FansView,
   PressView,
   ScoutingView,
-  SquadDetailRow,
   SellingView,
   SponsorsView,
   ContinentalView,
@@ -81,9 +80,23 @@ export class CareerApi {
     try {
       return await firstValueFrom(request());
     } catch (e) {
-      if (e instanceof HttpErrorResponse) throw new Error(e.error?.error ?? `${e.status} ${e.statusText}`);
+      if (e instanceof HttpErrorResponse) throw new Error(this.said(e));
       throw e;
     }
+  }
+
+  /**
+   * What went wrong, in words worth reading. A status of 0 is not a status at all: the request
+   * never reached an answer — the window gave up on it, or the connection went — and the old
+   * message for it, "0 Unknown Error", named neither the call that failed nor anything you could
+   * do about it. The game's own refusals carry a sentence of their own and are shown as they are.
+   */
+  private said(e: HttpErrorResponse) {
+    if (e.error?.error) return e.error.error as string;
+    const where = e.url ? ` (${new URL(e.url, location.origin).pathname})` : '';
+    return e.status === 0
+      ? `The game didn't answer${where}. It may still be working — give it a moment and try again.`
+      : `${e.status} ${e.statusText}${where}`;
   }
 
   private get<T>(url: string, params: Params = {}): Promise<T> {
@@ -134,7 +147,6 @@ export class CareerApi {
 
   squad = (clubId?: number) => this.get<SquadRow[]>('/squad', { clubId });
   /** What your squad has been doing on the ball; your own club only (docs/match-detail.md). */
-  squadDetail = () => this.get<SquadDetailRow[]>('/squad/detail');
   player = (id: number) => this.get<PlayerCard>(`/players/${id}`);
   release = (id: number) => this.post<boolean>(`/players/${id}/release`);
   renew = (id: number, wage: number, years: number) => this.post<PlayerCard>(`/players/${id}/renew`, { wage, years });
@@ -257,6 +269,7 @@ export class CareerApi {
   academy = () => this.get<AcademyScreen | null>('/academy');
   promoteYouth = (id: number) => this.post<AcademyScreen>(`/academy/${id}/promote`, {});
   releaseYouth = (id: number) => this.post<AcademyScreen>(`/academy/${id}/release`, {});
+  academyPlan = (spend: number, focus: string | null) => this.post<AcademyScreen>('/academy/plan', { spend, focus });
   staff = () => this.get<StaffScreen | null>('/staff');
   hireStaff = (id: number) => this.post<StaffScreen>(`/staff/${id}/hire`, {});
   sackStaff = (id: number) => this.post<StaffScreen>(`/staff/${id}/sack`, {});

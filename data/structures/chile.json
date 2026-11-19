@@ -48,7 +48,20 @@
         "playoff"
       ],
       "promotion": [],
-      "playoffs": [],
+      "playoffs": [
+        {
+          "for": "continental",
+          "id": "chi-libertadores",
+          "best": 2,
+          "to": "",
+          "places": [],
+          "join": [],
+          "format": "final1",
+          "final": "2027-12-12",
+          "stages": [],
+          "seeding": "seeded"
+        }
+      ],
       "relegation": [
         {
           "to": "chi-2",
@@ -302,5 +315,97 @@
       ]
     }
   ],
+  "continental": {
+    "conmebol": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": "the Copa de la Liga winner from 2027; that cup is not in the data, so the 3rd stands in for it"
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "playoff",
+            "playoff": "chi-libertadores"
+          },
+          "note": "the winner of the Libertadores play-off"
+        },
+        {
+          "slots": [
+            "S1"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S2"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S3"
+          ],
+          "source": {
+            "kind": "best"
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "S4"
+          ],
+          "source": {
+            "kind": "playoff",
+            "result": "loser",
+            "playoff": "chi-libertadores"
+          },
+          "note": "the loser of the Libertadores play-off"
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "2027, docs/continental/conmebol.md, \"How each country fills its places\": league 1st and 2nd, the Copa de la Liga winner, the winner of a Libertadores play-off whose loser is Sudamericana Chile 4",
+        "verify: who plays the Libertadores play-off; modelled as the best two clubs not yet in",
+        "verify: where the Copa Chile winner goes from 2027 (in 2026 it took Libertadores Chile 4)"
+      ]
+    }
+  },
   "excluded": []
 }

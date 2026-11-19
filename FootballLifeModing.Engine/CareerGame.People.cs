@@ -15,8 +15,6 @@ public sealed partial class CareerGame
 
     static readonly string[] OutfieldColumns = Schemas.OutfieldAbilities.Select(Schemas.ColumnOf).ToArray();
     static readonly string[] KeeperColumns = Schemas.Abilities.Skip(20).Select(Schemas.ColumnOf).ToArray();
-    /// <summary>What goes first with age.</summary>
-    static readonly HashSet<string> Physical = ["speed", "acceleration", "stamina"];
 
     /// <summary>His contract, if it's with the club he's at now (a move made in the database leaves the old one behind until the next season).</summary>
     /// <summary>
@@ -263,6 +261,12 @@ public sealed partial class CareerGame
         // every loan runs to the end of the season, so they all end here and the players go back
         // to the clubs that own them before anything counts a squad
         ReturnLoans(d);
+        // every club's academy: the boys of seventeen and over decided on, and a new year taken in
+        // behind them (docs/youth.md)
+        AcademySummer(d);
+        // and men nobody has signed since they were let go stop: at 30 after a window and more, younger
+        // after two years (docs/youth.md, part 8)
+        UnsignedRetirements(d);
         // whoever retired or ran out of contract leaves a gap; a club too thin to field a side
         // brings youth through to fill it — the boys it already has before any that are invented,
         // which is how the world renews itself now that an academy is a squad of its own
@@ -370,10 +374,22 @@ public sealed partial class CareerGame
                     change = Math.Max(0, (int)g.Potential - p.Level);
                     fraction = 0;
                 }
-                if (change != 0) ChangeAbilities(p, change, tx, BiasFor(p.Id, club, myClub, emphasis, focuses));
+                // and from 28 his abilities age, each on its own clock (Sim/Ageing.cs)
+                var ageing = p.Age >= 28
+                    ? Ageing.Pace(minutes, Personality.Of(c.Seed, p.Id).ProfessionalismShare) / factor
+                    : 0;
+                if (change != 0 || ageing > 0)
+                    ChangeAbilities(p, change, tx, BiasFor(p.Id, club, myClub, emphasis, focuses), ageing,
+                        Seeded.Rng(c.Seed, 9, p.Id * 100_000 + d.DayNumber));
                 _conn.Execute("UPDATE player_growth SET fraction = @fraction WHERE player_id = @id", new { fraction, id = p.Id }, tx);
-                if (club == c.ClubId && change != 0) report.Add((p.Name, change));
+                // what your report shows is what happened to his level, climb and age together
+                if (club == c.ClubId && (change != 0 || ageing > 0))
+                {
+                    var moved = (int)_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id = p.Id }, tx) - p.Level;
+                    if (moved != 0) report.Add((p.Name, moved));
+                }
             }
+            NotePeaks(tx);
             tx.Commit();
         }
         if (report.Count == 0) return;
@@ -413,40 +429,36 @@ public sealed partial class CareerGame
     /// <param name="bias">
     /// Abilities his training puts an extra point into when he improves (CareerGame.Training).
     /// </param>
-    void ChangeAbilities(SquadPlayer p, int change, SqliteTransaction tx, IReadOnlyList<string>? bias = null)
+    /// <param name="ageing">
+    /// How fast his abilities age, against an ordinary man's (Ageing.Pace, over his coaching); 0
+    /// before 28. Each ability then loses what its own clock takes (Ageing.Loss).
+    /// </param>
+    /// <param name="rolls">Where the part of a point each ability loses is decided.</param>
+    void ChangeAbilities(SquadPlayer p, int change, SqliteTransaction tx, IReadOnlyList<string>? bias = null,
+                         double ageing = 0, Random? rolls = null)
     {
         var row = db.Row(Schemas.Player, p.Id, tx);
         var columns = p.Position == Positions.GK ? KeeperColumns : OutfieldColumns;
         var changes = new Dictionary<string, object?>();
-        foreach (var col in columns)
+        foreach (var col in GrowthColumns)
         {
-            var extra = change < 0 && Physical.Contains(col) ? -1 : 0;
-            if (change > 0 && bias != null && bias.Contains(col)) extra += 1;
-            changes[col] = (long)Math.Clamp(Convert.ToInt32(row[col]) + change + extra, 40, 99);
+            var extra = change > 0 && bias != null && bias.Contains(col) ? 1 : 0;
+            var lost = ageing > 0 && rolls != null ? Ageing.Loss(col, p.Age, ageing, rolls.NextDouble()) : 0;
+            var climbs = columns.Contains(col);
+            if (!climbs && lost == 0) continue;
+            changes[col] = (long)Math.Clamp(Convert.ToInt32(row[col]) + (climbs ? change + extra : 0) - lost, 40, 99);
         }
-        db.Update(Schemas.Player, p.Id, changes, "career", tx);
+        if (changes.Count > 0) db.Update(Schemas.Player, p.Id, changes, "career", tx);
     }
 
     void Retirements(DateOnly d)
     {
         var c = Require();
-        var gone = new List<(string Name, long Club, int Level)>();
         var squads = Squads(c.CompetitionId, d);
-        using (var tx = _conn.BeginTransaction())
-        {
-            foreach (var (club, squad) in squads)
-            foreach (var p in squad.Where(p => p.Age >= 34))
-            {
-                if (!Growth.Retires(p.Age, p.Level, Seeded.Rng(c.Seed, 6, p.Id * 10_000 + d.Year))) continue;
-                LeaveClub(p.Id, club, d, tx);
-                _conn.Execute("""
-                    INSERT INTO player_growth (player_id, potential, season_start_level, retired) VALUES (@id, @level, @level, 1)
-                    ON CONFLICT(player_id) DO UPDATE SET retired = 1
-                    """, new { id = p.Id, level = p.Level }, tx);
-                gone.Add((p.Name, club, p.Level));
-            }
-            tx.Commit();
-        }
+        var statuses = _conn.Rows<(long Id, string Status)>("SELECT player_id, status FROM contract").ToDictionary(x => x.Id, x => x.Status);
+        var played = PlayingTime(d);
+        var gone = RetireAmong(squads.SelectMany(s => s.Value).ToList(),
+            p => played(p, statuses.GetValueOrDefault(p.Id, SquadStatus.Rotation)), d);
         var yours = gone.Where(g => g.Club == c.ClubId).Select(g => g.Name).ToList();
         if (yours.Count > 0)
             Send(d, "development", "Retirements", $"Retiring from your squad: {string.Join(", ", yours)}.", importance: Importance.Stop);
@@ -480,6 +492,8 @@ public sealed partial class CareerGame
             }
             tx.Commit();
         }
+        // and a man whose club turned down the move he wanted goes to the club that wanted him
+        JoinSuitors(ending.Select(e => (e.Player, e.Club)), d);
         if (left.Count > 0)
             Send(d, "contract", "Contracts ended", $"These players have left on a free: {string.Join(", ", left)}.", importance: Importance.Stop);
         if (known.Count > 0)

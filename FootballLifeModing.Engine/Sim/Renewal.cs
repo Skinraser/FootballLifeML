@@ -83,21 +83,39 @@ public static class Renewal
     /// haggle over your own players' wages (docs/negotiation.md), at about half the weight, because
     /// here nobody is haggling: it is his first word.
     /// </summary>
-    public static long Demand(Personality who, long value, string status, long currentWage) =>
-        Economy.Round(Contracts.Demand(value, status, currentWage, staying: true)
+    public static long Demand(Personality who, long value, string status, long currentWage, int age, bool star = false) =>
+        Economy.Round(Contracts.Demand(value, status, currentWage, staying: true, age, star: star)
                       * (1 + 0.08 * (who.Ambition - 10.5) / 9.5 - 0.12 * (who.Loyalty - 10.5) / 9.5));
 
     /// <summary>
     /// What a club offers a man it wants to keep: from what it would pay a man in his place, as far
     /// towards what he asks as it needs him — all the way for a man in its eleven, halfway for its
     /// cover, nothing for a prospect, who is offered the going rate and can take it or leave it.
-    /// Never more than he asked.
+    /// Past his prime it goes less of the way, whatever his level: he may still be good, but the
+    /// club is paying for the years he has left, not the ones he has had — unless he is still a
+    /// star, who is paid as one. Never more than he asked.
     /// </summary>
-    public static long Offer(long going, long demand, SquadRole role)
+    public static long Offer(long going, long demand, SquadRole role, int age, bool star = false)
     {
         if (demand <= going) return going;
-        var share = role switch { SquadRole.Starter => 1.0, SquadRole.Cover => 0.5, _ => 0.0 };
+        var share = role switch { SquadRole.Starter => 1.0, SquadRole.Cover => 0.5, _ => 0.0 } * (star ? 1.0 : PastPrime(age));
         return Economy.Round(going + (demand - going) * share);
+    }
+
+    /// <summary>How much of a rise a club still gives a man for his age: all of it to 30, half at 31 and 32, none after.</summary>
+    public static double PastPrime(int age) => age switch { <= 30 => 1.0, <= 32 => 0.5, _ => 0.0 };
+
+    /// <summary>
+    /// The least a club offers a man it wants to keep: what he earns now while he is in his prime —
+    /// a club does not open by cutting the pay of a man at his best — and past it somewhere in the
+    /// range a man of his age keeps (Contracts.PastPrime): the top of it for a man in its eleven,
+    /// the middle for its cover, the bottom for anyone else. A star keeps it all.
+    /// </summary>
+    public static long Keeps(long currentWage, int age, SquadRole role = SquadRole.Starter, bool star = false)
+    {
+        var (floor, top) = Contracts.PastPrime(age, star);
+        var at = role switch { SquadRole.Starter => 1.0, SquadRole.Cover => 0.5, _ => 0.0 };
+        return Economy.Round(currentWage * (floor + (top - floor) * at));
     }
 
     /// <summary>The share of a club's minutes a man in each role of its plan plays (Sim/SquadPlan.cs).</summary>

@@ -86,7 +86,7 @@
           "db_id": 5486
         },
         {
-          "club": "Kolkheti-1913 Poti",
+          "club": "Kolkheti Poti",
           "db_id": 5497
         },
         {
@@ -111,7 +111,7 @@
           "from": "Georgian Liga 3 (no longer in the database)"
         },
         {
-          "club": "Odishi-1919 Zugdidi",
+          "club": "Odishi Zugdidi",
           "db_id": null,
           "from": "Georgian Liga 3 (no longer in the database)"
         },
@@ -435,7 +435,7 @@
           ]
         },
         {
-          "name": "Odishi-1919 Zugdidi",
+          "name": "Odishi Zugdidi",
           "short_name": "Odishi 1919",
           "sources": [
             "http://erovnuliliga.ge/en/club/odishi-1919/squad",

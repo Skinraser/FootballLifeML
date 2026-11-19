@@ -72,13 +72,12 @@ public sealed partial class CareerGame
     /// Settles a competition's field for one edition, from the body's ranking of its associations
     /// and the places those associations' leagues and cups gave out last season.
     /// </summary>
-    void BeginEdition(BodyStructure body, CompetitionDef competition, int edition, int season)
+    void BeginEdition(BodyStructure body, CompetitionDef competition, int edition)
     {
         var rows = new List<object>();
-        // A club takes the first place that selects it; the ones after move down the league. The
-        // clubs already in another of the body's competitions this edition count as taken too: a
-        // club plays in one of them, so a place it would have had passes down, as it really does.
-        // The senior competition is seeded first, since its first round comes round first.
+        // The clubs already in another of the body's competitions this edition count as taken: a
+        // club plays in one of them. The senior competition is seeded first, since its first round
+        // comes round first.
         var alsoIn = body.Competitions.Select(c => c.Id).ToList();
         var taken = new HashSet<long>(_conn.Rows<long>(
             "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition IN @alsoIn",
@@ -86,9 +85,10 @@ public sealed partial class CareerGame
         // the associations as the career ranks them now, best first (CareerGame.Coefficients)
         var order = LiveOrder(body, competition.Entry.Ranking);
 
-        // the best club of an association that is not in the competition yet
+        // the best club of an association that is not in the competition yet, by the season that
+        // feeds this edition (FinalOrder reads the one before the year it is given)
         long? BestOf(string? code) =>
-            code != null && TopLeagueOf(code) is { } league && NextFree(league.CompetitionId, season, taken) is { } club
+            code != null && TopLeagueOf(code) is { } league && NextFree(league.CompetitionId, edition, taken) is { } club
             && taken.Add(club) ? club : null;
 
         // a place nobody could fill is not lost: it goes to the best club of the best-ranked
@@ -111,23 +111,21 @@ public sealed partial class CareerGame
             return;
         }
 
-        foreach (var row in competition.Entry.Rows)
-        {
-            foreach (var code in AssociationsOf(body, competition, row))
-            {
-                var only = competition.Entry.Members.FirstOrDefault(m => m.Code == code)?.Only;
-                foreach (var place in row.Places)
-                {
-                    if (only != null && !only.Contains(place.Slot)) continue;
-                    for (var n = 0; n < Math.Max(1, place.Count); n++)
-                        if (ClubForSlot(code, place.Slot, n, season, taken) is { } club && taken.Add(club))
-                            rows.Add(new { edition, competition = competition.Id, stage = place.Stage, club });
-                }
-            }
-        }
+        // every country's places in the body's edition, settled once for all its competitions
+        // together (CareerGame.Places): which club each name the access list gives means
+        SettleEdition(body, edition);
+        foreach (var (stage, club) in _conn.Rows<(string Stage, long? Club)>("""
+                     SELECT stage, club_id FROM career_cont_place
+                     WHERE edition = @edition AND body = @body AND competition = @competition
+                     ORDER BY rowid
+                     """, new { edition, body = body.Id, competition = competition.Id }))
+            if (club is { } c && taken.Add(c))
+                rows.Add(new { edition, competition = competition.Id, stage, club = c });
+
         // the holders: the clubs that won this body's competitions in the edition before. A holder
         // that got in through its league anyway — or that doesn't exist yet, in a career's first
-        // edition — leaves its place behind, and the place is still played for (see Spare).
+        // edition — leaves its place behind, and the place is still played for (see Spare). One
+        // whose league place passes down (CONMEBOL) was kept out of its country's places above.
         foreach (var holder in competition.Entry.Holders)
         {
             var club = HolderOf(holder.Of, edition);
@@ -141,7 +139,7 @@ public sealed partial class CareerGame
 
         // the places a body hands out by a rule of its own rather than by an association's rank:
         // UEFA's European Performance Spots, which the best associations of last season get
-        foreach (var extra in competition.Entry.Extra)
+        foreach (var extra in competition.Entry.Extra.Where(x => x.From is not { Length: > 0 }))
             for (var n = 0; n < Math.Max(0, extra.Count); n++)
                 if (BestOf(order.Skip(n).FirstOrDefault()) is { } club)
                     rows.Add(new { edition, competition = competition.Id, stage = extra.Stage, club });
@@ -203,44 +201,12 @@ public sealed partial class CareerGame
         return order.Skip(from - 1).Take(Math.Max(0, to - from + 1));
     }
 
-    /// <summary>
-    /// The club of an association that takes a place: its champion, its runner-up and so on down
-    /// its top league, or the winner of its cup. A place whose club is already in passes to the
-    /// next club down, as it really does.
-    /// </summary>
-    long? ClubForSlot(string code, string slot, int extra, int season, HashSet<long> taken)
-    {
-        var top = TopLeagueOf(code);
-        if (top == null) return null;
-        if (slot is "CW" or "LC")
-        {
-            var cups = top.Country.Cups.Where(c => c.Kind == CupKinds.Knockout).ToList();
-            var cup = slot == "CW" ? cups.FirstOrDefault() : cups.Skip(1).FirstOrDefault();
-            // no cup, or nobody has won it yet: the place goes to the next club in the league
-            if (cup != null && CupWinner(cup.Id, season) is { } won && !taken.Contains(won)) return won;
-            return NextFree(top.CompetitionId, season, taken);
-        }
-        var place = slot switch
-        {
-            "CH" => 1,
-            _ when slot.StartsWith('N') && int.TryParse(slot[1..], out var n) => n,
-            _ when int.TryParse(slot, out var n) => n,
-            _ => 0,
-        };
-        // a berth named after a league of its own (CONCACAF's LMX1, MLS3, CPL2) or earned some
-        // other way: the next club of the association that isn't in yet stands for it, so the
-        // competition has the field it should rather than an empty one
-        if (place == 0) return NextFree(top.CompetitionId, season, taken);
-        var order = FinalOrder(top.CompetitionId, season);
-        // the place passes down past the clubs already in
-        for (var i = place - 1 + extra; i < order.Count; i++)
-            if (!taken.Contains(order[i])) return order[i];
-        return null;
-    }
-
     long? NextFree(long competitionId, int season, HashSet<long> taken)
     {
-        var club = FinalOrder(competitionId, season).FirstOrDefault(c => !taken.Contains(c));
+        // a club of another association playing in this league is not this league's to send (Vaduz)
+        var country = WorldLeagues().FirstOrDefault(l => l.CompetitionId == competitionId)?.CountryCode;
+        var club = FinalOrder(competitionId, season)
+            .FirstOrDefault(c => !taken.Contains(c) && !(country is { } k && GuestOfAnother(c, k)));
         return club == 0 ? null : club;
     }
 
@@ -267,7 +233,6 @@ public sealed partial class CareerGame
     internal int PlayContinentalDay(DateOnly day)
     {
         if (Bodies().Count == 0 || WorldLeagues().Count == 0) return 0;
-        var season = Require().SeasonYear;
         foreach (var (body, competition) in ContinentalCompetitions())
         {
             if (FirstYear(competition) is not { } fileYear) continue;
@@ -280,7 +245,7 @@ public sealed partial class CareerGame
                 {
                     if (!schedule.TryGetValue(stage.Id, out var dates) || dates[0] != day || StageDrawn(edition, competition.Id, stage.Id)) continue;
                     // the first stage to come round settles the whole edition's field
-                    if (!EditionStarted(edition, competition.Id)) BeginEdition(body, competition, edition, season);
+                    if (!EditionStarted(edition, competition.Id)) BeginEdition(body, competition, edition);
                     Draw(body, competition, stage, dates, edition);
                 }
             }
@@ -383,6 +348,7 @@ public sealed partial class CareerGame
 
     void Draw(BodyStructure body, CompetitionDef competition, StageDef stage, List<DateOnly> dates, int edition)
     {
+        FillExtraPlaces(body, competition, stage, edition);
         var pool = _conn.Rows<long>("""
             SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition AND stage = @stage
             """, new { edition, competition = competition.Id, stage = stage.Id });
@@ -397,7 +363,7 @@ public sealed partial class CareerGame
             var strengths = Strengths(pool);
             var matches = stage.Kind switch
             {
-                "groups" => GroupMatches(pool, stage, dates, rng),
+                "groups" => GroupMatches(pool, stage, dates, rng, SmallGroupTeams(body, competition, stage, edition)),
                 "league_phase" or "column_league" => LeaguePhaseMatches(pool, stage, dates, rng),
                 _ => KnockoutMatches(pool, stage, dates, rng, strengths, BracketOrder(body, competition, stage, edition, pool)),
             };
@@ -506,23 +472,138 @@ public sealed partial class CareerGame
     }
 
     /// <summary>Groups: the clubs are spread over the groups, and each group plays itself home and away.</summary>
-    static List<ContMatch> GroupMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng)
+    /// <summary>A group stage's draw, for tests: <paramref name="small"/> are the teams for the smaller groups.</summary>
+    public static List<ContMatch> GroupDraw(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng, IReadOnlySet<long>? small = null) =>
+        GroupMatches(pool, stage, dates, rng, small);
+
+    static List<ContMatch> GroupMatches(List<long> pool, StageDef stage, List<DateOnly> dates, Random rng,
+                                        IReadOnlySet<long>? small = null)
     {
         var groups = Math.Max(1, Math.Min(stage.Groups ?? 1, pool.Count / 2));
         var shuffled = pool.OrderBy(_ => rng.Next()).ToList();
         var buckets = Enumerable.Range(0, groups).Select(_ => new List<long>()).ToList();
-        for (var i = 0; i < shuffled.Count; i++) buckets[i % groups].Add(shuffled[i]);
+        var big = pool.Count % groups;
+        var meetings = Math.Max(1, stage.Meetings ?? 2);
+        if (small is { Count: > 0 } && big > 0)
+        {
+            // groups of two sizes, the bigger ones first: the teams the file names go in the
+            // smaller ones, spread one at a time, and the rest fill what is left
+            var size = pool.Count / groups;
+            int Room(int g) => size + (g < big ? 1 : 0);
+            var smallGroups = groups - big;
+            var next = 0;
+            foreach (var team in shuffled.Where(small.Contains))
+            {
+                var g = Enumerable.Range(0, smallGroups).Select(k => big + (next + k) % smallGroups)
+                    .Where(k => buckets[k].Count < Room(k)).DefaultIfEmpty(-1).First();
+                if (g < 0) break;
+                buckets[g].Add(team);
+                next = g - big + 1;
+            }
+            var placed = buckets.SelectMany(b => b).ToHashSet();
+            var rest = shuffled.Where(t => !placed.Contains(t)).ToList();
+            var r = 0;
+            for (var g = 0; g < groups; g++)
+                while (buckets[g].Count < Room(g) && r < rest.Count) buckets[g].Add(rest[r++]);
+        }
+        else
+            for (var i = 0; i < shuffled.Count; i++) buckets[i % groups].Add(shuffled[i]);
+        var most = buckets.Max(b => b.Count);
         var list = new List<ContMatch>();
         foreach (var (clubs, g) in buckets.Select((b, i) => (b, i)))
         {
+            // a smaller group plays the last match days only, leaving the first free for what its
+            // teams are busy with (Euro qualifying's four-team groups and the Nations League)
+            IReadOnlyList<DateOnly> days = dates;
+            if (small != null && clubs.Count < most)
+            {
+                var rounds = (clubs.Count % 2 == 0 ? clubs.Count - 1 : clubs.Count) * meetings;
+                days = dates.Skip(Math.Max(0, dates.Count - rounds)).ToList();
+            }
             // a round robin, so every club of the group plays once on each match day — counting a
             // match at a time would put several of a club's matches on the same day and leave it
             // with nothing on another
-            var meetings = Math.Max(1, stage.Meetings ?? 2);
-            foreach (var f in RoundRobin(clubs, meetings, rng, dates))
+            foreach (var f in RoundRobin(clubs, meetings, rng, days))
                 list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
         }
         return list;
+    }
+
+    /// <summary>
+    /// The teams a group stage puts in its smaller groups (<see cref="StageDef.SmallGroups"/>):
+    /// those entered in a stage of another competition of the body, in the edition that goes with
+    /// this one. Null when the stage names none.
+    /// </summary>
+    IReadOnlySet<long>? SmallGroupTeams(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    {
+        if (stage.SmallGroups is not { } small) return null;
+        var other = body.Competitions.FirstOrDefault(c => c.Id == small.Competition);
+        if (other == null) return null;
+        var at = small.YearsBefore is { } back ? edition - back : edition + (YearOf(other) - YearOf(competition) ?? 0);
+        return _conn.Rows<long>("SELECT club_id FROM career_cont_entry WHERE edition = @at AND competition = @c AND stage = @s",
+            new { at, c = other.Id, s = small.Stage }).ToHashSet();
+    }
+
+    /// <summary>
+    /// A competition named by id, of this body, or "body/competition" for another body's (the Copa
+    /// América's guests come from CONCACAF's Nations League).
+    /// </summary>
+    (BodyStructure Body, CompetitionDef Competition)? CompetitionOf(BodyStructure body, string reference)
+    {
+        var slash = reference.IndexOf('/');
+        var owner = slash < 0 ? body : Bodies().FirstOrDefault(b => string.Equals(b.Id, reference[..slash], StringComparison.OrdinalIgnoreCase));
+        var id = slash < 0 ? reference : reference[(slash + 1)..];
+        return owner?.Competitions.FirstOrDefault(c => c.Id == id) is { } found ? (owner, found) : null;
+    }
+
+    /// <summary>
+    /// Fills the places of a stage another competition's results give out (<see cref="ExtraPlaces.From"/>),
+    /// when the stage is drawn: the best of its named stages, in the order given and then by points,
+    /// goal difference and goals, who are not in the stage yet nor already through to where it
+    /// leads; then its fallback stages; then the body's ranking. The Euro play-offs take the
+    /// Nations League group winners who did not qualify, best-ranked first.
+    /// </summary>
+    void FillExtraPlaces(BodyStructure body, CompetitionDef competition, StageDef stage, int edition)
+    {
+        var extras = competition.Entry.Extra.Where(x => x.Stage == stage.Id && x.From is { Length: > 0 } && x.Count > 0).ToList();
+        if (extras.Count == 0) return;
+        var through = AlreadyThrough(body, competition, stage, edition);
+        // and those in the stages of this competition it leads to
+        var ahead = stage.Out.Select(f => f.To).Where(to => competition.Stages.Any(st => st.Id == to)).ToList();
+        if (ahead.Count > 0)
+            through.UnionWith(_conn.Rows<long>(
+                "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition AND stage IN @ahead",
+                new { edition, competition = competition.Id, ahead }));
+        var inStage = _conn.Rows<long>(
+            "SELECT club_id FROM career_cont_entry WHERE edition = @edition AND competition = @competition AND stage = @stage",
+            new { edition, competition = competition.Id, stage = stage.Id }).ToHashSet();
+        var rows = new List<object>();
+        foreach (var x in extras)
+        {
+            if (CompetitionOf(body, x.From!) is not { } source) continue;
+            var (fromBody, from) = source;
+            var at = x.YearsBefore is { } back ? edition - back : edition + (YearOf(from) - YearOf(competition) ?? 0);
+            var first = x.Places.Count > 0 ? x.Places[0] : 1;
+            var last = x.Places.Count > 1 ? x.Places[^1] : first;
+            IEnumerable<long> Ranked(IEnumerable<string> stages) => stages.SelectMany(st => ContinentalStandings(at, from.Id, st)
+                .Where(r => r.Position >= first && r.Position <= last)
+                .OrderByDescending(r => r.Points).ThenByDescending(r => r.GoalsFor - r.GoalsAgainst).ThenByDescending(r => r.GoalsFor)
+                .Select(r => r.ClubId));
+            var taken = 0;
+            // the last resort is the ranking of the body the places come from: the Copa América's
+            // guests are CONCACAF's best when no Nations League has been played yet
+            foreach (var team in Ranked(x.Stages).Concat(Ranked(x.Fallback)).Concat(NationalTeamsOf(fromBody)))
+            {
+                if (taken >= x.Count) break;
+                if (through.Contains(team) || !inStage.Add(team)) continue;
+                rows.Add(new { edition, competition = competition.Id, stage = stage.Id, club = team });
+                taken++;
+            }
+        }
+        if (rows.Count == 0) return;
+        _conn.Execute(
+            "INSERT OR IGNORE INTO career_cont_entry (edition, competition, stage, club_id) VALUES (@edition, @competition, @stage, @club)",
+            rows);
     }
 
     /// <summary>
@@ -860,11 +941,16 @@ public sealed partial class CareerGame
         // places: of each group, or of the one table a league phase makes
         var from = flow.Places.Count > 0 ? flow.Places[0] : 1;
         var to = flow.Places.Count > 1 ? flow.Places[^1] : from;
-        var tables = StandingsOf(edition, competition, stage.Id);
-        var picked = tables.SelectMany(g => g.Value.Skip(from - 1).Take(Math.Max(0, to - from + 1))
-            .Select((club, i) => (Club: club, Place: from + i)));
-        if (flow.Best is { } best) picked = picked.OrderBy(p => p.Place).Take(best);
-        return picked.Select(p => p.Club).ToList();
+        // the best or worst of those are ranked against each other across the groups: higher place,
+        // then points, goal difference and goals, not by which group they happen to be in
+        var picked = ContinentalStandings(edition, competition, stage.Id)
+            .Where(r => r.Position >= from && r.Position <= to)
+            .OrderBy(r => r.Position).ThenByDescending(r => r.Points)
+            .ThenByDescending(r => r.GoalsFor - r.GoalsAgainst).ThenByDescending(r => r.GoalsFor)
+            .ToList();
+        if (flow.Best is { } best) picked = picked.Take(best).ToList();
+        else if (flow.Worst is { } worst) picked = picked.TakeLast(worst).ToList();
+        return picked.Select(p => p.ClubId).ToList();
     }
 
     /// <summary>A stage's table (or one per group): points, goal difference, goals scored.</summary>
@@ -979,7 +1065,7 @@ public sealed partial class CareerGame
         if (c == null || (national ? TournamentYear(found.Competition) : FirstYear(found.Competition)) is not { } fileYear) return null;
         var edition = of ?? (_conn.ExecuteScalar<long?>(
                                  "SELECT max(edition) FROM career_cont_entry WHERE competition = @competition", new { competition = wanted })
-                             is { } e ? (int)e : c.Date.Year);
+                             is { } e ? (int)e : national ? Cycle.NextFrom(found.Competition, c.Date.Year) : c.Date.Year);
         var shift = edition - fileYear;
         var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club").ToDictionary(x => x.Id, x => x.Name);
 

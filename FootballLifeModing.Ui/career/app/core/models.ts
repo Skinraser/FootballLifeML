@@ -383,32 +383,6 @@ export interface Listed {
   interest: boolean;
 }
 
-/**
- * What one of your players has been doing on the ball (docs/match-detail.md). Kept for your own
- * club alone, because the engine counts it for the whole world and storing that would be the
- * largest thing in the save by the second season.
- */
-export interface SquadDetailRow {
-  playerId: number;
-  name: string;
-  position: string;
-  matches: number;
-  minutes: number;
-  shots: number;
-  shotsPer90: number;
-  passes: number;
-  passesPer90: number;
-  /** The share of his passes that found a team-mate. */
-  passAccuracy: number;
-  keyPasses: number;
-  dribbles: number;
-  dribbleSuccess: number;
-  tackles: number;
-  /** Tackles won against times he was beaten. */
-  duelsWon: number;
-  saves: number;
-}
-
 // ---- the people who pay to be there (docs/fans.md) ----
 
 /** One home match: who came, what they paid, what it took. */
@@ -709,6 +683,12 @@ export interface AcademyScreen {
   wageBill: number; wageBudget: number;
   /** How long a first professional contract runs. */
   years: number;
+  /** How good the academy is, 0-100, and the club's standing it drifts back to without money (docs/youth.md). */
+  rating: number; standing: number;
+  /** What you put in a season, and what an ordinary season's spending for a club like yours is. */
+  spend: number; ordinary: number;
+  /** What your head of youth looks for first, and what he can be told to. */
+  focus: string | null; focuses: string[];
 }
 
 export interface TrainingPlayer {

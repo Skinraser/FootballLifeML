@@ -35,7 +35,9 @@ public static class LeagueRules
         {
             var stages = PlayoffStages.Of(po);
             var byId = stages.ToDictionary(st => st.Id, StringComparer.OrdinalIgnoreCase);
-            var name = po.For == "relegation" ? $"Relegation play-off {i + 1}" : $"Promotion play-off {i + 1}";
+            var name = po.For == PlayoffPurposes.Relegation ? $"Relegation play-off {i + 1}"
+                     : po.For == PlayoffPurposes.Continental ? $"Continental play-off {po.Id ?? (i + 1).ToString()}"
+                     : $"Promotion play-off {i + 1}";
             foreach (var stage in stages)
             {
                 var clubs = PlayoffStages.Size(stage, byId, stages);
@@ -45,9 +47,13 @@ public static class LeagueRules
                     note = $"{clubs} clubs: one of them has nobody to play";
                 foreach (var from in stage.From.Where(f => f.Stage != null))
                     if (!byId.ContainsKey(from.Stage!)) note ??= $"no round of this play-off called {from.Stage}";
+                // a continental play-off's last round is won for the place its country points at it
+                var winners = po.For == PlayoffPurposes.Continental && stage == stages[^1] && stage.WinnersTo == null
+                    ? "take the continental place it is played for"
+                    : Went(s, league, stage.WinnersTo, byId);
                 rows.Add(new PlayoffStagePreview(name, stage.Name.Length > 0 ? stage.Name : stage.Id,
                     Sources(s, league, stage, byId), clubs, Math.Max(1, stage.Legs), Blank(stage.Date),
-                    Went(s, league, stage.WinnersTo, byId), Went(s, league, stage.LosersTo, byId), note));
+                    winners, Went(s, league, stage.LosersTo, byId), note));
             }
         }
         return rows;
@@ -57,8 +63,10 @@ public static class LeagueRules
     static string Sources(CountryStructure s, LeagueStructure league, PlayoffStage stage,
                           Dictionary<string, PlayoffStage> byId)
     {
-        var parts = stage.From.Select(f => f.Stage != null
+        // a run of no places is the empty one a best-clubs play-off is written with; it says nothing
+        var parts = stage.From.Where(f => f.Stage != null || f.Best is > 0 || f.Places.Count > 0).Select(f => f.Stage != null
             ? $"{(f.Of == StageOutcome.Losers ? "losers" : "winners")} of {(byId.TryGetValue(f.Stage, out var st) ? st.Name : f.Stage)}"
+            : f.Best is > 0 ? $"the best {f.Best} of {Where(s, league, f.League, f.Group)} with no continental place yet"
             : $"{Places(f.Places)} of {Where(s, league, f.League, f.Group)}");
         return string.Join(" + ", parts);
     }

@@ -1,0 +1,272 @@
+{
+ "id": "ccc",
+ "name": "Concacaf Champions Cup",
+ "short": "CCC",
+ "kind": "club",
+ "edition": "2026",
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "MEX"
+    ],
+    "places": [
+     {
+      "slot": "LMX1",
+      "stage": "ccc-r16",
+      "count": 1
+     },
+     {
+      "slot": "LMX2",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "LMX3",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "LMX4",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "LMX5",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "LMX6",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "USA"
+    ],
+    "places": [
+     {
+      "slot": "MLS1",
+      "stage": "ccc-r16",
+      "count": 1
+     },
+     {
+      "slot": "MLS2",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "MLS3",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "MLS4",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "MLS5",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "USOC",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [
+     "CAN"
+    ],
+    "places": [
+     {
+      "slot": "CC",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "CPL1",
+      "stage": "ccc-r1",
+      "count": 1
+     },
+     {
+      "slot": "CPL2",
+      "stage": "ccc-r1",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "Liga MX: of the Apertura and Clausura champions, the one with more regular-season points gets the bye; then both runners-up and the best two non-finalists on the combined table",
+   "MLS (its US and Canadian clubs): MLS Cup winner gets the bye; then the Supporters' Shield winner, the other conference's winner and the best two clubs not yet qualified",
+   "USOC: U.S. Open Cup winner; CC: Canadian Championship winner; CPL: the CPL champion and the CPL Shield winner",
+   "A club qualified twice passes the place down that route's table",
+   "The Leagues Cup, Central American Cup and Caribbean Cup places come from those competitions, the year before"
+  ]
+ },
+ "stages": [
+  {
+   "id": "ccc-r1",
+   "name": "Round one",
+   "kind": "knockout",
+   "clubs": 22,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-r16",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-02-03",
+    "2026-02-10",
+    "2026-02-17",
+    "2026-02-24"
+   ],
+   "notes": [
+    "The 11 best-ranked clubs host the second leg; no country protection"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ccc-r16",
+   "name": "Round of 16",
+   "kind": "knockout",
+   "clubs": 16,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-qf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-03-10",
+    "2026-03-17"
+   ],
+   "notes": [
+    "The 5 bye clubs, and the winners of the ties of the 3 best-ranked round-one clubs, host the second leg"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ccc-qf",
+   "name": "Quarter-finals",
+   "kind": "knockout",
+   "clubs": 8,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-sf",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-04-07",
+    "2026-04-14"
+   ],
+   "notes": [
+    "Hosting from here on follows a performance table of the round of 16 onward (90-minute results)"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ccc-sf",
+   "name": "Semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": true,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ccc-final",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2026-04-28",
+    "2026-05-05"
+   ],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ccc-final",
+   "name": "Final",
+   "kind": "final",
+   "clubs": 2,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2026-05-30"
+   ],
+   "notes": [
+    "At the best club of the performance table, unless Concacaf picks a neutral venue"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "the 2027 dates (these are 2026's)"
+ ]
+}

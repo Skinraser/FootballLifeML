@@ -29,15 +29,15 @@
           "from": "Keuken Kampioen Divisie (promoted 2025/26)"
         },
         {
-          "club": "AFC Ajax",
+          "club": "Ajax",
           "db_id": 16
         },
         {
-          "club": "AZ Alkmaar",
+          "club": "AZ",
           "db_id": 84
         },
         {
-          "club": "Excelsior Rotterdam",
+          "club": "Excelsior",
           "db_id": 115
         },
         {
@@ -53,7 +53,7 @@
           "db_id": 90
         },
         {
-          "club": "Feyenoord Rotterdam",
+          "club": "Feyenoord",
           "db_id": 17
         },
         {
@@ -65,7 +65,7 @@
           "db_id": 117
         },
         {
-          "club": "N.E.C. Nijmegen",
+          "club": "NEC",
           "db_id": 88
         },
         {
@@ -113,7 +113,7 @@
       ],
       "line_up": [
         {
-          "club": "Almere City FC",
+          "club": "Almere City",
           "db_id": 6882
         },
         {
@@ -167,7 +167,7 @@
           "db_id": 7618
         },
         {
-          "club": "MVV Maastricht",
+          "club": "MVV",
           "db_id": 361
         },
         {
@@ -180,7 +180,7 @@
           "db_id": 366
         },
         {
-          "club": "Roda JC Kerkrade",
+          "club": "Roda JC",
           "db_id": 370
         },
         {
@@ -192,7 +192,7 @@
           "db_id": 373
         },
         {
-          "club": "Vitesse Arnhem",
+          "club": "Vitesse",
           "db_id": 374
         }
       ],
@@ -215,7 +215,7 @@
           "db_id": 7450
         },
         {
-          "club": "BVV Barendrecht",
+          "club": "Barendrecht",
           "db_id": 3373
         },
         {
@@ -231,11 +231,11 @@
           "db_id": 7096
         },
         {
-          "club": "HSV Hoek",
+          "club": "Hoek",
           "db_id": 3383
         },
         {
-          "club": "KVV Quick Boys",
+          "club": "Quick Boys",
           "db_id": 364
         },
         {
@@ -251,23 +251,23 @@
           "db_id": 3387
         },
         {
-          "club": "SV Kozakken Boys",
+          "club": "Kozakken Boys",
           "db_id": 3386
         },
         {
-          "club": "SV Spakenburg",
+          "club": "Spakenburg",
           "db_id": 3389
         },
         {
-          "club": "VV IJsselmeervogels",
+          "club": "IJsselmeervogels",
           "db_id": 357
         },
         {
-          "club": "VV Katwijk",
+          "club": "Katwijk",
           "db_id": 360
         },
         {
-          "club": "VV Kloetinge",
+          "club": "Kloetinge",
           "db_id": 3385,
           "from": "Dutch Derde Divisie B (champions 2025/26)"
         },
@@ -277,7 +277,7 @@
           "from": "Dutch Derde Divisie A (champions 2025/26)"
         },
         {
-          "club": "Jong Almere City FC",
+          "club": "Jong Almere City",
           "db_id": null,
           "from": "new reserve side"
         },
@@ -303,7 +303,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Jong Almere City FC",
+          "name": "Jong Almere City",
           "short_name": "Jong Almere",
           "sources": [
             "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
@@ -913,7 +913,7 @@
           "db_id": 7088
         },
         {
-          "club": "DVS '33 Ermelo",
+          "club": "DVS '33",
           "db_id": 4242
         },
         {
@@ -929,7 +929,7 @@
           "db_id": 3388
         },
         {
-          "club": "SV TEC",
+          "club": "TEC",
           "db_id": 4247
         },
         {
@@ -941,31 +941,31 @@
           "db_id": 4237
         },
         {
-          "club": "VV DOVO",
+          "club": "DOVO",
           "db_id": 3375
         },
         {
-          "club": "VV Eemdijk",
+          "club": "Eemdijk",
           "db_id": 4246
         },
         {
-          "club": "VV Hoogeveen",
+          "club": "Hoogeveen",
           "db_id": 7091
         },
         {
-          "club": "VV Scherpenzeel",
+          "club": "Scherpenzeel",
           "db_id": 4249
         },
         {
-          "club": "VV Sparta Nijkerk",
+          "club": "Sparta Nijkerk",
           "db_id": 7086
         },
         {
-          "club": "VV Staphorst",
+          "club": "Staphorst",
           "db_id": 4240
         },
         {
-          "club": "HVV Hollandia",
+          "club": "Hollandia",
           "db_id": null,
           "from": "Vierde Divisie A (promoted via play-offs)"
         },
@@ -994,13 +994,13 @@
           "why": "relegated to the Vierde Divisie D (not in the database)"
         },
         {
-          "club": "SV Huizen",
+          "club": "Huizen",
           "db_id": 355,
           "to_league": null,
           "why": "relegated to the Vierde Divisie A (not in the database)"
         },
         {
-          "club": "SV Urk",
+          "club": "Urk",
           "db_id": 3391,
           "to_league": null,
           "why": "relegated to the Vierde Divisie D (not in the database)"
@@ -1008,7 +1008,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "HVV Hollandia",
+          "name": "Hollandia",
           "short_name": "Hollandia",
           "sources": [
             "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
@@ -1832,7 +1832,7 @@
           "db_id": 365
         },
         {
-          "club": "RKSV Groene Ster",
+          "club": "Groene Ster",
           "db_id": 7095
         },
         {
@@ -1844,23 +1844,23 @@
           "db_id": 7089
         },
         {
-          "club": "VV GOES",
+          "club": "Goes",
           "db_id": 4245
         },
         {
-          "club": "VV Gemert",
+          "club": "Gemert",
           "db_id": 3381
         },
         {
-          "club": "VV Noordwijk",
+          "club": "Noordwijk",
           "db_id": 362
         },
         {
-          "club": "VV UNA",
+          "club": "UNA",
           "db_id": 7090
         },
         {
-          "club": "VV Zwaluwen",
+          "club": "Zwaluwen",
           "db_id": 4248
         },
         {
@@ -1878,24 +1878,24 @@
           "from": "Vierde Divisie"
         },
         {
-          "club": "VV Dongen",
+          "club": "Dongen",
           "db_id": null,
           "from": "Vierde Divisie"
         },
         {
-          "club": "EVV Echt",
+          "club": "EVV",
           "db_id": null,
           "from": "Vierde Divisie"
         },
         {
-          "club": "SV Poortugaal",
+          "club": "Poortugaal",
           "db_id": null,
           "from": "Vierde Divisie"
         }
       ],
       "leaving": [
         {
-          "club": "VV Kloetinge",
+          "club": "Kloetinge",
           "db_id": 3385,
           "to_league": "Dutch Tweede Divisie",
           "why": "promoted"
@@ -1907,7 +1907,7 @@
           "why": "relegated to the Vierde Divisie B (not in the database)"
         },
         {
-          "club": "SV Meerssen",
+          "club": "Meerssen",
           "db_id": 3390,
           "to_league": null,
           "why": "relegated to the Vierde Divisie C (not in the database)"
@@ -2208,7 +2208,7 @@
           ]
         },
         {
-          "name": "VV Dongen",
+          "name": "Dongen",
           "short_name": "Dongen",
           "sources": [
             "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
@@ -2476,7 +2476,7 @@
           ]
         },
         {
-          "name": "EVV Echt",
+          "name": "EVV",
           "short_name": "EVV",
           "sources": [
             "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
@@ -2731,7 +2731,7 @@
           ]
         },
         {
-          "name": "SV Poortugaal",
+          "name": "Poortugaal",
           "short_name": "Poortugaal",
           "sources": [
             "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
@@ -2986,7 +2986,7 @@
       ],
       "squad_additions": [
         {
-          "club": "VV GOES",
+          "club": "Goes",
           "sources": [
             "https://www.espn.com/soccer/team/squad/_/id/20177"
           ],
@@ -3143,7 +3143,7 @@
           ]
         },
         {
-          "club": "VV Zwaluwen",
+          "club": "Zwaluwen",
           "sources": [
             "https://www.voetbal.com/teams/te42901/vv-zwaluwen/squad/"
           ],

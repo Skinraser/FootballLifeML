@@ -111,19 +111,22 @@ public sealed partial class CareerGame
         // Until the edition is drawn there are no entries to read — a European season is settled
         // when its first qualifying round comes round, weeks after the league that earned the
         // places has ended. Saying nothing in the meantime reads as nobody having qualified, so
-        // what the rules give out is shown instead, and the entries replace it once they exist.
-        if (rows.Count == 0 && league != null)
+        // the country's places are settled as they stand (CareerGame.Places) — the cup winner,
+        // the play-off winner, whoever a place passed down to — and the entries replace them once
+        // they exist.
+        if (rows.Count == 0 && league != null && NationCodeOf(league.NationId) is { } code
+            && TopLeagueOf(code)?.CompetitionId == league.CompetitionId)
         {
-            var at = final.ToDictionary(x => x.Value, x => x.Key);
-            rows = QualificationPlaces(league.League.Id)
-                .Where(m => at.ContainsKey(m.Position))
-                // the one cup that place leads to, not every cup it could fall into later
-                .GroupBy(m => m.Position)
-                .Select(g => g.First())
-                .Select(m => new SeasonOutcomeRow(at[m.Position], names.GetValueOrDefault(at[m.Position], "?"),
-                    m.Position, OutcomeKinds.Continental, m.Competition,
-                    m.Stage is { Length: > 0 } st ? $"{st} — not drawn yet" : "not drawn yet"))
-                .ToList();
+            foreach (var (body, competitions) in known.GroupBy(x => x.Body).Select(g => (g.Key, g.Select(x => x.Competition).ToList())))
+            foreach (var place in ProjectedPlaces(body, code, season + 1))
+            {
+                if (place.ClubId is not { } club || !final.ContainsKey(club) || rows.Any(r => r.ClubId == club)) continue;
+                var def = competitions.FirstOrDefault(c => c.Id == place.Competition);
+                if (def == null) continue;
+                var stage = def.Stages.FirstOrDefault(s => s.Id == place.Stage)?.Name;
+                rows.Add(new SeasonOutcomeRow(club, names.GetValueOrDefault(club, "?"), final[club], OutcomeKinds.Continental,
+                    def.Name, stage is { Length: > 0 } st ? $"{st} — {place.How.ToLowerInvariant()}, not drawn yet" : "not drawn yet"));
+            }
         }
         return rows.OrderBy(r => r.Position ?? 99).ThenBy(r => r.Label, StringComparer.Ordinal).ToList();
     }

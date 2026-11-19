@@ -1,0 +1,105 @@
+{
+ "id": "conmebol-wcq",
+ "name": "FIFA World Cup qualification",
+ "short": "World Cup qualifying",
+ "kind": "national_team",
+ "edition": "2027",
+ "every": 4,
+ "entry": {
+  "rows": [
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "all",
+      "stage": "conmebol-wcq-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "All ten countries in one table, as CONMEBOL always plays it"
+  ]
+ },
+ "stages": [
+  {
+   "id": "conmebol-wcq-gs",
+   "name": "Group stage",
+   "kind": "groups",
+   "clubs": 10,
+   "groups": 1,
+   "meetings": 2,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2027-09-22",
+    "2027-09-26",
+    "2027-09-30",
+    "2027-10-04",
+    "2027-11-10",
+    "2027-11-14",
+    "2028-09-20",
+    "2028-09-24",
+    "2028-09-28",
+    "2028-10-02",
+    "2028-11-14",
+    "2028-11-18",
+    "2029-09-26",
+    "2029-09-30",
+    "2029-10-04",
+    "2029-10-08",
+    "2029-11-14",
+    "2029-11-18"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      6
+     ],
+     "to": "fifa/wc-gs",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      7,
+      7
+     ],
+     "to": "fifa/wc-ipo",
+     "next": false
+    }
+   ],
+   "notes": [
+    "Home and away, eighteen rounds: two matches in each of September, October and November over three years, 2027 to 2029",
+    "The top six go to the World Cup; seventh goes to the intercontinental play-off"
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "The 2030 allocation (six places and one play-off place) is assumed to be 2026's"
+ ]
+}

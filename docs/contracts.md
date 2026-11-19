@@ -173,6 +173,24 @@ signings. He starts out willing and three things hold him back:
 For your own signings the money is argued over afterwards (`WageTalk`), so only a step down and a
 club at home count; a man who will not come says why, and the talks end (`declined`).
 
+**A move his club turned down** (`CareerGame.Suitors`, `career_suitor`). A club that bids for a man
+offers him a wage with the fee. If his club keeps him — rejects the bid in the world's market or your
+league's, or asks more than the buyer can pay, breaks off your talks for him, or you reject or leave unanswered a bid for one of yours —
+and the move was one he wanted (`Wishes.WantsMove`: a bigger club for an ambitious man, or a good
+deal more money, the more so past thirty, against what the club he is at means to a loyal man), he
+does not forget it, so long as his deal has two years or less to run. He will not sign a new
+contract there (part 2, or your own talks), so his club can sell him or lose him; and when his deal
+ends he joins the club that wanted him on the wage it offered, as a free agent, if it can still pay
+it. Your players and your bids follow the same rule both ways.
+
+**Past his prime** (`Contracts.PastPrime`, `Renewal.Keeps`). From 31 a man's pay comes down a range
+at a time — 95–100% of what he earns at 31 and 32, 85–90% at 33 and 34, 75–80% at 35 and 36, less
+after — he asks the top of the range and his club opens where its need of him puts it. A star (83 or
+more at his best, still 80 or more) takes no cut. Clubs whose owners bankroll them
+(`ClubFinance.OwnerMoney`: Saudi Arabia, Qatar, the Emirates, the USA, Brazil, Mexico, Türkiye) and
+the top division of his own country, or the club he started at, can reach above their usual band for
+a man past thirty, and he weighs the money and home more than he did at 25 (`Wishes.AcceptsMove`).
+
 ### 6. Measuring it
 `TopLeaguesRunTests` reports, per season and league: renewals agreed and refused, players listed,
 sold off the list and at what share of their value, and every player of 78+ who left on a free with

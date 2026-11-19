@@ -26,77 +26,77 @@
       ],
       "line_up": [
         {
-          "club": "Power Dynamos FC",
+          "club": "Power Dynamos",
           "db_id": 8595
         },
         {
-          "club": "Maestro United Zambia FC",
+          "club": "Maestro United",
           "db_id": 8273,
           "note": "plays as FC MUZA"
         },
         {
-          "club": "Nchanga Rangers FC",
+          "club": "Nchanga Rangers",
           "db_id": 8745
         },
         {
-          "club": "Zanaco FC",
+          "club": "Zanaco",
           "db_id": 8749
         },
         {
-          "club": "Konkola Blades FC",
+          "club": "Konkola Blades",
           "db_id": 8748
         },
         {
-          "club": "Kansanshi Dynamos FC",
+          "club": "Kansanshi Dynamos",
           "db_id": 8176
         },
         {
-          "club": "Nkana FC",
+          "club": "Nkana",
           "db_id": 8746
         },
         {
-          "club": "NAPSA Stars FC",
+          "club": "NAPSA Stars",
           "db_id": 8003
         },
         {
-          "club": "Red Arrows FC",
+          "club": "Red Arrows",
           "db_id": 8744
         },
         {
-          "club": "Kabwe Warriors FC",
+          "club": "Kabwe Warriors",
           "db_id": 8741
         },
         {
-          "club": "Green Eagles FC",
+          "club": "Green Eagles",
           "db_id": 7962
         },
         {
-          "club": "Mufulira Wanderers FC",
+          "club": "Mufulira Wanderers",
           "db_id": 7965
         },
         {
-          "club": "Zesco United FC",
+          "club": "ZESCO United",
           "db_id": 8837
         },
         {
-          "club": "Green Buffaloes FC",
+          "club": "Green Buffaloes",
           "db_id": 8747
         },
         {
-          "club": "Nkwazi FC",
+          "club": "Nkwazi",
           "db_id": 8835
         },
         {
-          "club": "Mutondo Stars FC",
+          "club": "Mutondo Stars",
           "db_id": 8422
         },
         {
-          "club": "Makeni All Stars FC",
+          "club": "Makeni All Stars",
           "db_id": null,
           "from": "National Division One 2025/26 (promoted, top four)"
         },
         {
-          "club": "Chirundu United FC",
+          "club": "Chirundu United",
           "db_id": null,
           "from": "National Division One 2025/26 (promoted, top four)"
         },
@@ -106,7 +106,7 @@
           "from": "National Division One 2025/26 (promoted, top four)"
         },
         {
-          "club": "Roan United FC",
+          "club": "Roan United",
           "db_id": null,
           "from": "National Division One 2025/26 (promoted, top four)"
         }
@@ -127,7 +127,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Makeni All Stars FC",
+          "name": "Makeni All Stars",
           "short_name": "Makeni All Stars",
           "sources": [
             "https://www.rsssf.org/tablesz/zamb2027.html",
@@ -320,7 +320,7 @@
           ]
         },
         {
-          "name": "Chirundu United FC",
+          "name": "Chirundu United",
           "short_name": "Chirundu United",
           "sources": [
             "https://www.rsssf.org/tablesz/zamb2027.html",
@@ -725,7 +725,7 @@
           ]
         },
         {
-          "name": "Roan United FC",
+          "name": "Roan United",
           "short_name": "Roan United",
           "sources": [
             "https://www.rsssf.org/tablesz/zamb2027.html",

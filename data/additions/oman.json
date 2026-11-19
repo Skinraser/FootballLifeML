@@ -23,23 +23,23 @@
       ],
       "line_up": [
         {
-          "club": "Al-Nahda Club Al-Buraimi",
+          "club": "Al-Nahda",
           "db_id": 9164
         },
         {
-          "club": "Al-Nasr",
+          "club": "Al-Nasr Salalah",
           "db_id": 9311
         },
         {
-          "club": "Al-Seeb Club",
+          "club": "Al-Seeb",
           "db_id": 9306
         },
         {
-          "club": "Al-Shabab Club Barka",
+          "club": "Al-Shabab Barka",
           "db_id": 9844
         },
         {
-          "club": "Bahla Club",
+          "club": "Bahla",
           "db_id": 9829
         },
         {
@@ -47,7 +47,7 @@
           "db_id": 9310
         },
         {
-          "club": "Ibri Club",
+          "club": "Ibri",
           "db_id": 9878
         },
         {
@@ -55,41 +55,41 @@
           "db_id": 9188
         },
         {
-          "club": "Saham Club",
+          "club": "Saham",
           "db_id": 9165
         },
         {
-          "club": "Samail Sports Club",
+          "club": "Samail",
           "db_id": 9857
         },
         {
-          "club": "Sohar Sports Club",
+          "club": "Sohar",
           "db_id": 9307
         },
         {
-          "club": "Sur Sports Club",
+          "club": "Sur",
           "db_id": 9308
         },
         {
-          "club": "Al-Mussanah Club",
+          "club": "Al-Mussanah",
           "db_id": null,
           "from": "Omani First Division (2025-26 champion)"
         },
         {
-          "club": "Fanja SC",
+          "club": "Fanja",
           "db_id": null,
           "from": "Omani First Division (2025-26 runner-up)"
         }
       ],
       "leaving": [
         {
-          "club": "Al-Rustaq Sports Club",
+          "club": "Al-Rustaq",
           "db_id": 9856,
           "to_league": null,
           "why": "relegated (14th in 2025-26) to the First Division (not in the database)"
         },
         {
-          "club": "Al-Khabourah Sports Club",
+          "club": "Al-Khabourah",
           "db_id": 10065,
           "to_league": null,
           "why": "relegated (13th in 2025-26) to the First Division (not in the database)"
@@ -97,7 +97,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Al-Mussanah Club",
+          "name": "Al-Mussanah",
           "short_name": "Al-Musannah",
           "sources": [
             "https://www.ysscores.com/ar/team/281769/Al-Mussanah-Club-players",
@@ -289,7 +289,7 @@
           ]
         },
         {
-          "name": "Fanja SC",
+          "name": "Fanja",
           "short_name": "Fanja",
           "sources": [
             "https://www.omandaily.om/article/1209217",

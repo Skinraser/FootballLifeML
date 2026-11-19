@@ -176,7 +176,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         using var tx = _conn.BeginTransaction();
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
-                                       "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won",
+                                       "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
                                        "career_international", "career_shape", "career_style", "career" })
@@ -251,9 +251,19 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // and a league written out in stages never reaches the stage after its first.
         var opened = _conn.ExecuteScalar<string?>(
             "SELECT min(date) FROM fixture WHERE season = @season AND home_goals IS NULL", new { season });
-        if (opened is { Length: > 0 })
-            for (var d = DateOnly.Parse(opened); d < date; d = d.AddDays(1))
+        // a cup can open before the first league match of its country, and is caught up from there
+        var from = opened is { Length: > 0 } ? DateOnly.Parse(opened) : date;
+        if (EarliestCupDay(season) is { } cupDay && cupDay < from) from = cupDay;
+        // On a career's first day that includes your own league: a calendar-year league is half
+        // played by 1 July, your club's matches with the rest, and you take it over where it stands
+        // (CareerGame.MidSeason re-bases what the board asks of you from that table).
+        _beforeYouArrived = first;
+        try
+        {
+            for (var d = from; d < date; d = d.AddDays(1))
                 PlayWorldMatches(d, season);
+        }
+        finally { _beforeYouArrived = false; }
         PlayWorldMatches(date, season);
 
         var clubName = ClubName(c.ClubId);
@@ -266,7 +276,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         if (first)
             Send(date, "board", $"Welcome to {clubName}",
-                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {Iso(fixtures.Select(x => x.Fixture).Where(f => f.Home == c.ClubId || f.Away == c.ClubId).Min(f => f.Date))}.");
+                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {FirstLeagueMatchLeft(c, season)}.");
         // what the board wants of you, written down once rather than worked out again every time
         // a screen asks for it (docs/objectives.md)
         EnsureObjectives(Require(), date);
@@ -687,6 +697,13 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlayInternationalDay(d);
         return played;
     }
+
+    /// <summary>The first league match of the season still left for you to play.</summary>
+    string? FirstLeagueMatchLeft(Row c, int season) => _conn.ExecuteScalar<string?>("""
+        SELECT min(date) FROM fixture
+        WHERE season = @season AND competition_id = @id AND home_goals IS NULL
+          AND (home_club_id = @club OR away_club_id = @club)
+        """, new { season, id = c.CompetitionId, club = c.ClubId });
 
     /// <summary>A match of yours that the world has reached and you have not played.</summary>
     bool Due(Row c, DateOnly d) => InternationalDue(c, d) || _conn.ExecuteScalar<long>(

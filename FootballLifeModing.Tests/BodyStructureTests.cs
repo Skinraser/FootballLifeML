@@ -31,8 +31,9 @@ public class BodyStructureTests
         var inputs = BodyCheck.Inputs(fifa, all);
         Assert.Equal(48, inputs["wc-gs"].Known);
         Assert.Equal(6, inputs["wc-ipo"].Known);
-        // the six confederations each send their own, and the play-off tournament the rest
-        Assert.Equal(7, inputs["wc-gs"].Parts.Count);
+        // the six confederations each send their own (UEFA its group winners and, as for the Euro,
+        // its play-off winners), and the play-off tournament the rest
+        Assert.Equal(8, inputs["wc-gs"].Parts.Count);
         foreach (var body in all.Where(b => b.Kind == "confederation"))
             Assert.Contains(body.Competitions, c => c.Id == $"{body.Id}-wcq" && c.Kind == "national_team");
     }
@@ -74,7 +75,9 @@ public class BodyStructureTests
         // every league's movement is written down, play-offs included
         Assert.Equal(12, unl.Movements.Count);
         Assert.True(unl.Tiers);
-        Assert.Equal(55, unl.Entry.Rows.Sum(r => r.Places.Sum(p => p.Count)));
+        // each league names its countries: the real 2026-27 line-ups, Russia added to League D
+        Assert.Equal(55, unl.Entry.Rows.Sum(r => r.Members.Count * r.Places.Sum(p => p.Count)));
+        Assert.Equal([16, 16, 16, 7], unl.Entry.Rows.Select(r => r.Members.Count));
         var playOff = BodyCheck.Inputs(uefa, all)["euro-po-f"];
         Assert.Equal(8, playOff.Known);
         // half of them from qualifying's runners-up, half from the Nations League
@@ -96,11 +99,15 @@ public class BodyStructureTests
         var all = LoadAll();
         foreach (var b in all)
         {
-            var copy = Path.Combine(tmp.Path, $"{b.Id}.json");
+            var copy = Path.Combine(tmp.Path, b.Id);
             BodyStore.Save(copy, b);
             var again = BodyStore.Load(copy);
-            BodyStore.Save(Path.Combine(tmp.Path, "again.json"), again);
-            Assert.Equal(File.ReadAllText(copy), File.ReadAllText(Path.Combine(tmp.Path, "again.json")));
+            var second = Path.Combine(tmp.Path, b.Id + "-again");
+            BodyStore.Save(second, again);
+            var files = Directory.GetFiles(copy).Select(Path.GetFileName).Order().ToList();
+            Assert.Equal(files, Directory.GetFiles(second).Select(Path.GetFileName).Order().ToList());
+            foreach (var f in files)
+                Assert.Equal(File.ReadAllText(Path.Combine(copy, f!)), File.ReadAllText(Path.Combine(second, f!)));
             Assert.Empty(BodyCheck.Problems(again, all));
         }
     }

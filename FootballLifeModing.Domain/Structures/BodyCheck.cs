@@ -52,6 +52,7 @@ public static class BodyCheck
         {
             if (!BodyCatalog.Has(BodyCatalog.CompetitionKinds, c.Kind)) p.Add(new(c.Id, null, $"{c.Name}: unknown kind '{c.Kind}'"));
             if (c.Stages.Count == 0) p.Add(new(c.Id, null, $"{c.Name}: has no stages"));
+            CheckCycle(b, all, c, p);
             CheckEntry(b, all, c, p);
             for (var i = 0; i < c.Stages.Count; i++) CheckStage(b, all, c, c.Stages[i], last: i == c.Stages.Count - 1, p);
         }
@@ -70,7 +71,45 @@ public static class BodyCheck
             }
             else if (!input.Open && input.Known == 0) Add("nobody comes in");
         }
+        // the place names it gives out and what each means where a country does not say
+        p.AddRange(ContinentalCheck.OfBody(b));
         return p;
+    }
+
+    /// <summary>
+    /// How often it is played, and that the competitions it reads from or sends teams to are played
+    /// in the years it needs them: a Euro every four years can't send its play-offs to a stage of
+    /// a competition played in other years.
+    /// </summary>
+    static void CheckCycle(BodyStructure b, IReadOnlyList<BodyStructure> all, CompetitionDef c, List<BodyProblem> p)
+    {
+        void Add(string m) => p.Add(new(c.Id, null, $"{c.Name}: {m}"));
+        if (c.Every is { } every)
+        {
+            if (every < 1) Add("it can't be played less than a year apart");
+            if (c.Kind != "national_team") Add("only competitions for countries are played every few years");
+        }
+        if (c.Kind != "national_team") return;
+        foreach (var x in c.Entry.Extra.Where(x => x.From is { Length: > 0 }))
+            if (FindCompetition(b, all, x.From!) is { } from && Cycle.Mismatch(c, from, x.YearsBefore) is { } m)
+                Add($"{x.Name} come from {from.Name}, but {m}");
+        foreach (var s in c.Stages)
+        {
+            if (s.SmallGroups is { } small && b.Competitions.FirstOrDefault(o => o.Id == small.Competition) is { } other
+                && Cycle.Mismatch(c, other, small.YearsBefore) is { } m)
+                Add($"{s.Name}'s smaller groups come from {other.Name}, but {m}");
+            foreach (var f in s.Out)
+                if (CompetitionOfStage(b, all, f.To) is { } to && to.Id != c.Id && Cycle.Mismatch(c, to, null) is { } sent)
+                    Add($"{s.Name} sends its {f.Who} to {to.Name}, but {sent}");
+        }
+    }
+
+    /// <summary>The competition a stage reference belongs to: one of the body's own, or "body/stage" for another body's.</summary>
+    static CompetitionDef? CompetitionOfStage(BodyStructure b, IReadOnlyList<BodyStructure> all, string reference)
+    {
+        if (reference.Length == 0) return null;
+        var (owner, id) = reference.Contains('/') ? (all.FirstOrDefault(x => x.Id == Split(reference).Body), Split(reference).Id) : (b, reference);
+        return owner?.Competitions.FirstOrDefault(o => o.Stages.Any(st => st.Id == id));
     }
 
     static void CheckEntry(BodyStructure b, IReadOnlyList<BodyStructure> all, CompetitionDef c, List<BodyProblem> p)
@@ -110,6 +149,17 @@ public static class BodyCheck
             foreach (var t in targets.Where(t => Local(b, t) == null)) Add($"its holder enters '{t}', which isn't a stage of {b.Name}");
         }
         foreach (var x in e.Extra.Where(x => Local(b, x.Stage) == null)) Add($"{x.Name} enter '{x.Stage}', which isn't a stage of {b.Name}");
+        foreach (var x in e.Extra.Where(x => x.From is { Length: > 0 }))
+        {
+            var from = FindCompetition(b, all, x.From!);
+            if (from == null) { Add($"{x.Name} come from '{x.From}', which isn't a known competition"); continue; }
+            if (x.Stages.Count == 0) Add($"{x.Name} name no stage of {from.Name} to come from");
+            foreach (var st in x.Stages.Concat(x.Fallback).Where(st => from.Stages.All(o => o.Id != st)))
+                Add($"{x.Name} come from '{st}', which isn't a stage of {from.Name}");
+            if (x.YearsBefore is < 0) Add($"{x.Name}: years before can't be negative");
+            if (x.Places.Count != 2 || x.Places[0] < 1 || x.Places[0] > x.Places[1])
+                Add($"{x.Name}: places [{string.Join(", ", x.Places)}] should be [from, to]");
+        }
         var known = b.Rankings.SelectMany(r => r.Table.Select(x => x.Code)).ToHashSet();
         foreach (var m in e.Members.Where(m => !known.Contains(m.Code))) Add($"has a rule for {m.Code}, which no ranking lists");
         if (e.Ranking != null && b.Rankings.All(r => r.Id != e.Ranking)) Add($"uses the ranking '{e.Ranking}', which isn't defined");
@@ -125,6 +175,15 @@ public static class BodyCheck
         foreach (var r in s.DrawRules.Where(r => !BodyCatalog.Has(BodyCatalog.DrawRules, r))) Add($"unknown draw rule '{r}'");
         foreach (var t in s.Tiebreakers.Where(t => StructureCatalog.Tiebreakers.All(x => x.Key != t))) Add($"unknown tiebreaker '{t}'");
         if (s.Region != null && b.Regions.All(r => r.Id != s.Region)) Add($"is for region '{s.Region}', which isn't defined");
+        if (s.SmallGroups is { } small)
+        {
+            if (s.Kind != "groups") Add("only groups have smaller groups");
+            if (small.YearsBefore is < 0) Add("its smaller groups' years before can't be negative");
+            if (b.Competitions.FirstOrDefault(o => o.Id == small.Competition) is not { } other)
+                Add($"its smaller groups take the teams of '{small.Competition}', which isn't a competition of {b.Name}");
+            else if (other.Stages.All(o => o.Id != small.Stage))
+                Add($"its smaller groups take the teams of '{small.Stage}', which isn't a stage of {other.Name}");
+        }
 
         if (knockout)
         {
@@ -158,6 +217,7 @@ public static class BodyCheck
             if (f.Who is not ("winners" or "losers" or "places")) { Add($"unknown flow '{f.Who}': winners, losers or places"); continue; }
             if (f.Who == "places" && !table) Add("only groups and league stages send clubs by place");
             if (f.Who != "places" && !knockout) Add($"a {s.Kind} stage has no {f.Who}");
+            if (f.Best != null && f.Worst != null) Add("a flow keeps the best or the worst, not both");
             if (f.Who == "places")
             {
                 var size = s.Clubs / (s.Groups ?? 1);
@@ -243,7 +303,7 @@ public static class BodyCheck
         {
             "winners" => winners,
             "losers" => s.Clubs - winners,
-            "places" when f.Places.Count == 2 => f.Best ?? (f.Places[1] - f.Places[0] + 1) * (s.Groups ?? 1),
+            "places" when f.Places.Count == 2 => f.Best ?? f.Worst ?? (f.Places[1] - f.Places[0] + 1) * (s.Groups ?? 1),
             _ => 0,
         };
     }

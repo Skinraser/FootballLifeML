@@ -23,11 +23,11 @@
           "db_id": 698
         },
         {
-          "club": "B68",
+          "club": "B68 Toftir",
           "db_id": 6539
         },
         {
-          "club": "Bóltfelagið 1936",
+          "club": "B36 Tórshavn",
           "db_id": 696
         },
         {
@@ -35,15 +35,15 @@
           "db_id": 6525
         },
         {
-          "club": "Havnar Bóltfelag",
+          "club": "HB Tórshavn",
           "db_id": 6540
         },
         {
-          "club": "Klaksvíkar Ítróttarfelag",
+          "club": "KÍ Klaksvík",
           "db_id": 6544
         },
         {
-          "club": "Nes Sóknar Ítróttarfelag",
+          "club": "NSÍ Runavík",
           "db_id": 697
         },
         {
@@ -51,25 +51,25 @@
           "db_id": 3664
         },
         {
-          "club": "Skála ÍF",
+          "club": "Skála",
           "db_id": null,
           "from": "1. deild (promoted 2025)"
         },
         {
-          "club": "Argja Bóltfelag",
+          "club": "AB Argir",
           "db_id": null,
           "from": "1. deild (promoted 2025)"
         }
       ],
       "leaving": [
         {
-          "club": "Football Club Suðuroy",
+          "club": "FC Suðuroy",
           "db_id": 3663,
           "to_league": null,
           "why": "relegated to the 1. deild (level 2, not in the database)"
         },
         {
-          "club": "Tvøroyrar Bóltfelag",
+          "club": "TB Tvøroyri",
           "db_id": 6550,
           "to_league": null,
           "why": "relegated to the 1. deild (level 2, not in the database)"
@@ -77,7 +77,7 @@
       ],
       "missing_clubs": [
         {
-          "name": "Skála ÍF",
+          "name": "Skála",
           "short_name": "Skála",
           "sources": [
             "https://en.wikipedia.org/wiki/Sk%C3%A1la_%C3%8DF",
@@ -305,7 +305,7 @@
           ]
         },
         {
-          "name": "Argja Bóltfelag",
+          "name": "AB Argir",
           "short_name": "AB",
           "sources": [
             "https://en.wikipedia.org/wiki/Argja_B%C3%B3ltfelag",

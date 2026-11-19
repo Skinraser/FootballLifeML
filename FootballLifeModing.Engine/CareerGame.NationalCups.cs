@@ -132,7 +132,8 @@ public sealed partial class CareerGame
             }
         // places the file gives by a rule of its own (the Nations League's part in the Euro
         // play-offs): the best of the body who are not in yet stand in for them
-        foreach (var extra in competition.Entry.Extra)
+        // (those another competition's results fill are filled when their stage is drawn: FillExtraPlaces)
+        foreach (var extra in competition.Entry.Extra.Where(x => x.From is not { Length: > 0 }))
             foreach (var team in order.Where(t => !taken.Contains(t)).Take(Math.Max(0, extra.Count)))
             {
                 taken.Add(team);
@@ -273,8 +274,12 @@ public sealed partial class CareerGame
         foreach (var (body, competition) in competitions)
         {
             if (TournamentYear(competition) is not { } fileYear) continue;
-            foreach (var edition in new[] { day.Year, day.Year - 1 })
+            // an edition can run over several calendar years (South American qualifying: three),
+            // so every one still under way today is looked at
+            foreach (var edition in Enumerable.Range(day.Year - Math.Max(1, Cycle.Span(competition)), Math.Max(1, Cycle.Span(competition)) + 1).Reverse())
             {
+                // a Euro is played every four years, not every summer: the years between have none
+                if (!Cycle.Plays(competition, edition)) continue;
                 var shift = edition - fileYear;
                 var schedule = TournamentSchedule(competition, shift);
                 foreach (var stage in competition.Stages)

@@ -103,10 +103,10 @@ public class BelgiumStructureTests
         // the wings the two level-three leagues are already made of
         var ffa = belgium.Regions.Single(r => r.Id == "ffa").Clubs;
         var vv = belgium.Regions.Single(r => r.Id == "vv").Clubs;
-        Assert.Contains("RWDM Brussels", ffa);
-        Assert.Contains("KAS Eupen", ffa);          // German-speaking, but a Francophone licence
-        Assert.Contains("Jong KAA Gent", vv);       // the one the room rule used to send the wrong way
-        Assert.Contains("R Antwerp FC", vv);
+        Assert.Contains("RWDM", ffa);
+        Assert.Contains("Eupen", ffa);          // German-speaking, but a Francophone licence
+        Assert.Contains("Jong Gent", vv);       // the one the room rule used to send the wrong way
+        Assert.Contains("Antwerp", vv);
     }
 
     [Fact]

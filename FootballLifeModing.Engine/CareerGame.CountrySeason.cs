@@ -32,7 +32,9 @@ public sealed partial class CareerGame
     /// <param name="of">The season to read, or the one being played when none is given.</param>
     public CountrySeasonView CountrySeason(int country, int? of = null)
     {
-        var season = of ?? Current?.SeasonYear ?? 0;
+        // a country opens on the season it is playing, which need not be the career's (SeasonNow)
+        var now = CountrySeasonNow(country);
+        var season = of ?? now;
         var leagues = WorldLeagues()
             .Where(l => l.CountryCode == country)
             .OrderBy(l => l.League.Level)
@@ -51,7 +53,7 @@ public sealed partial class CareerGame
         }).ToList();
         var first = leagues.FirstOrDefault();
         // a country names its own seasons: Norway plays 2026, England 2026/27 (WorldCalendar)
-        var seasons = Seasons()
+        var seasons = CountrySeasons(country, now)
             .Select(y => new SeasonName(y, first == null ? $"{y}/{(y + 1) % 100:00}" : WorldCalendar.SeasonLabel(first.Country, y)))
             .ToList();
         return new CountrySeasonView(country, first?.Country.Name ?? "", first?.NationId, season, seasons, divisions);

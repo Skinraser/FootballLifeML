@@ -366,26 +366,26 @@
       "name": "Francophone (FFA, until April 2026 ACFF)",
       "clubs": [
         "Charleroi",
-        "R Standard de Liège",
-        "RAAL La Louvière",
-        "RSC Anderlecht",
+        "Standard de Liège",
+        "La Louvière",
+        "Anderlecht",
         "Union SG",
-        "KAS Eupen",
-        "R Excelsior Virton",
+        "Eupen",
+        "Virton",
         "RFC Liège",
-        "RFC Seraing",
-        "RSC Anderlecht Futures",
-        "Royal Francs Borains",
-        "Cercle Sportif Onhaye",
-        "FC Flénu",
-        "Olympic Club Charleroi",
-        "RAEC Mons",
-        "RFC Meux",
-        "RSC Habay-La-Neuve",
-        "RU Tubize-Braine",
-        "RWDM Brussels",
+        "Seraing",
+        "Anderlecht Futures",
+        "Francs Borains",
+        "Onhaye",
+        "Flénu",
+        "Olympic Charleroi",
+        "Mons",
+        "Meux",
+        "Habay-la-Neuve",
+        "Tubize-Braine",
+        "RWDM",
         "SL16 FC",
-        "Union Rochefortoise FC",
+        "Rochefort",
         "Union SG B",
         "Zébra Élites"
       ],
@@ -397,46 +397,128 @@
       "id": "vv",
       "name": "Flemish (VV)",
       "clubs": [
-        "Club Brugge KV",
-        "K Racing Club Genk",
-        "K Sint-Truidense VV",
-        "KAA Gent",
-        "KSV Cercle Brugge",
+        "Club Brugge",
+        "Genk",
+        "Sint-Truiden",
+        "Gent",
+        "Cercle Brugge",
         "KV Kortrijk",
-        "KVC Westerlo",
-        "Lommel SK",
+        "Westerlo",
+        "Lommel",
         "Oud-Heverlee Leuven",
-        "R Antwerp FC",
-        "SK Beveren",
-        "SV Zulte Waregem",
-        "Yellow Red KV Mechelen",
+        "Antwerp",
+        "Beveren",
+        "Zulte Waregem",
+        "KV Mechelen",
         "Beerschot",
         "Club NXT",
-        "FCV Dender EH",
+        "Dender",
         "Jong Genk",
-        "Jong KAA Gent",
-        "KSC Lokeren",
+        "Jong Gent",
+        "Lokeren",
         "Patro Eisden",
-        "SK Lierse",
+        "Lierse",
         "Sporting Hasselt",
-        "Hoogstraten VV",
+        "Hoogstraten",
         "Jong Cercle",
-        "K Lyra-Lierse",
-        "KFC Dessel Sport",
-        "KFC Houtvenne",
-        "KFC Merelbeke",
-        "KSK Heist",
-        "KVK Tienen",
-        "KVV Thes Sport",
-        "KVV Zelzate",
+        "Lyra-Lierse",
+        "Dessel Sport",
+        "Houtvenne",
+        "Merelbeke",
+        "Heist",
+        "Tienen",
+        "Thes Sport",
+        "Zelzate",
         "OH Leuven U23",
-        "R Knokke FC",
-        "Racing Club Harelbeke",
-        "Royal FC Mandel United",
-        "SK Roeselare",
-        "SV Belisia Bilzen"
+        "Knokke",
+        "Harelbeke",
+        "Mandel United",
+        "Roeselare",
+        "Belisia Bilzen"
       ],
       "verify": []
     }
-  ]
+  ],
+  "continental": {
+    "uefa": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "bel-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "no European play-off: from 2026/27 every European place comes straight off the table (the Europe play-offs ended with the play-off era)"
+      ]
+    }
+  }
 }

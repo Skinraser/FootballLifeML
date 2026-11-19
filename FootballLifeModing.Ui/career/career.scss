@@ -237,8 +237,13 @@ html, body {
   min-height: 0;
 
   > .panel { min-height: 0; overflow: hidden; }
-  > .panel.scroll { overflow: auto; }
 }
+
+// A panel that says it scrolls, scrolls — wherever it is. This used to hold only inside .split,
+// so a screen that laid its panels out itself (the job market) kept the class and lost the
+// behaviour: the panel grew past the window and the button at the foot of it, "Apply for this
+// job", could not be reached at all.
+.panel.scroll, .stage .panel.scroll { min-height: 0; overflow: auto; }
 
 .grid-3 {
   display: grid;
@@ -852,6 +857,12 @@ html, body {
 // ------------------------------------------------------- the long lists
 
 .stage app-data-list {
+  // the list takes the room the panel has, however little that is: the floor the database app
+  // puts under its viewport is more than a short window leaves here, and the panel then clips the
+  // foot of the list with nothing able to scroll to it. The rows scroll inside the viewport
+  // anyway, so a short one is a short list, not a broken one.
+  .viewport { min-height: 0; }
+
   // the long lists wear the same head as a plain table: small spaced capitals over a hairline,
   // which is how the artboards mark a column heading
   .head {

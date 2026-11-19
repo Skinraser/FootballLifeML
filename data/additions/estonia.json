@@ -18,7 +18,7 @@
       ],
       "line_up": [
         {
-          "club": "FC Flora Tallinn",
+          "club": "Flora Tallinn",
           "db_id": 6417
         },
         {
@@ -26,12 +26,12 @@
           "db_id": 4975
         },
         {
-          "club": "FC Nõmme United",
+          "club": "Nõmme United",
           "db_id": 7527,
           "from": "Esiliiga (2025 champions; not in the database)"
         },
         {
-          "club": "FCI Levadia Tallinn",
+          "club": "Levadia Tallinn",
           "db_id": 4537
         },
         {
@@ -39,15 +39,15 @@
           "db_id": 2618
         },
         {
-          "club": "JK Narva Trans",
+          "club": "Narva Trans",
           "db_id": 6432
         },
         {
-          "club": "JK Tammeka Tartu",
+          "club": "Tammeka Tartu",
           "db_id": 5062
         },
         {
-          "club": "Nõmme Kalju FC",
+          "club": "Nõmme Kalju",
           "db_id": 6494
         },
         {
@@ -55,7 +55,7 @@
           "db_id": 3661
         },
         {
-          "club": "Pärnu JK Vaprus",
+          "club": "Pärnu Vaprus",
           "db_id": 4530
         }
       ],

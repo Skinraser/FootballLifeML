@@ -48,6 +48,14 @@ public sealed class CupEntry
     public string Selection { get; set; } = CupSelections.All;
     /// <summary>How many clubs, for every selection but "all" (for in_continental, the number expected, used by the preview).</summary>
     public int? Count { get; set; }
+    /// <summary>
+    /// Clubs named one by one, by the name the data has for them, from whatever league they play
+    /// in, instead of a league's: Liechtenstein's cup is played by its clubs in the Swiss leagues.
+    /// A club named here belongs to this country's association, not its league's: it plays this
+    /// cup and not its league country's, and takes this country's continental places, not that
+    /// one's. <see cref="League"/> is left empty.
+    /// </summary>
+    public List<string> Clubs { get; set; } = [];
 }
 
 /// <summary>A place that qualifies for a super cup.</summary>
@@ -129,6 +137,11 @@ public static class CupRules
         var byRound = new Dictionary<string, int>();
         foreach (var e in cup.Entries)
         {
+            if (e.Clubs.Count > 0)
+            {
+                byRound[e.Round] = byRound.GetValueOrDefault(e.Round) + e.Clubs.Count;
+                continue;
+            }
             var members = Members(e.League);
             var available = members.Sum(id => left.GetValueOrDefault(id));
             var n = e.Selection == CupSelections.All ? available : Math.Min(available, e.Count ?? 0);

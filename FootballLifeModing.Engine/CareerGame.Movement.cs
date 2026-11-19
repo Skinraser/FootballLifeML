@@ -114,7 +114,8 @@ public sealed partial class CareerGame
         foreach (var po in Playoffs().Where(p => mine.Contains(p.League.CompetitionId)))
         {
             if (PlayoffWinner(po, season) is not { } winner || po.Rules.To == null) continue;
-            if (po.Rules.For == "relegation") continue;   // a place defended, not won: nobody moves
+            if (po.Rules.For == PlayoffPurposes.Relegation) continue;   // a place defended, not won: nobody moves
+            if (po.Rules.For == PlayoffPurposes.Continental) continue;  // a place in a confederation's cup, not a division
             // a club of the league above that wins keeps its place rather than going up again
             if (po.Rules.Against is { } against && byId.TryGetValue((po.League.CountryCode, against.League), out var above)
                 && TableOf(above).Contains(winner)) continue;
@@ -124,7 +125,7 @@ public sealed partial class CareerGame
         // What each stage of a play-off says becomes of the clubs that win and lose it. A stage
         // may send them to another stage, which moves nobody, or to a league, which moves them
         // all: one play-off can send some clubs up, some down, and the rest into its next round.
-        foreach (var po in Playoffs().Where(p => mine.Contains(p.League.CompetitionId)))
+        foreach (var po in Playoffs().Where(p => mine.Contains(p.League.CompetitionId) && p.Rules.For != PlayoffPurposes.Continental))
         {
             var stages = PlayoffStages.Of(po.Rules);
             var ids = stages.Select(st => st.Id).ToHashSet(StringComparer.OrdinalIgnoreCase);

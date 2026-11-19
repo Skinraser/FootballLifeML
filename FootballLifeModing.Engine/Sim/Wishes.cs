@@ -53,22 +53,72 @@ public static class Wishes
     /// and three things pull him back: a club well below him, which an ambitious man minds and an older
     /// one minds less; less money than he is paid now; and a club at home that still wants him, which
     /// a loyal man minds. A man his club has put up for sale, or who asked to leave, is keener to go.
+    ///
+    /// Two things draw him on, and both weigh most once he is past his best. Money: a man of thirty
+    /// knows this is his last big contract, and a club that pays him well over what he earns is how
+    /// Benzema, Kanté and Neymar came to play in Saudi Arabia. And home: the country he comes from,
+    /// and above all the club he started at — Suárez back at Nacional, Di María at Rosario Central,
+    /// Cavani at Boca — the more so for a loyal man.
     /// </summary>
     /// <param name="level">His level.</param>
     /// <param name="buyer">The level of the buying club's eleven.</param>
     /// <param name="offered">The wage the buying club offers.</param>
     /// <param name="paid">The wage he is paid now (0 for a free agent).</param>
     /// <param name="wantedHome">Whether his club still wants him (not listed, not let go).</param>
-    public static (bool Goes, string Why) AcceptsMove(Personality who, int level, double buyer, int age, long offered, long paid, bool wantedHome)
+    /// <param name="homecoming">Whether the buyer is home to him: <see cref="HisCountry"/> or <see cref="HisClub"/>.</param>
+    public static (bool Goes, string Why) AcceptsMove(Personality who, int level, double buyer, int age, long offered, long paid, bool wantedHome,
+                                                      int homecoming = 0)
     {
         var ambition = Trait(who.Ambition);
+        var loyalty = Trait(who.Loyalty);
         // a club well below him: a few levels is nothing, a different class of football is
         var drop = Math.Max(0, level - buyer - 3);
         var stepDown = -drop * 0.3 * Math.Max(0, ambition + 0.5) * (age >= 31 ? 0.5 : 1.0);
-        var money = paid > 0 && offered < paid ? -(1 - (double)offered / paid) * 6.0 : 0;
-        var home = wantedHome ? -Math.Max(0, Trait(who.Loyalty)) * 1.2 : 0.5;
+        var money = paid > 0 && offered < paid ? -(1 - (double)offered / paid) * 6.0
+            // well over what he earns is a pull, and a strong one past thirty
+            : paid > 0 ? Math.Min(MostRaise, (offered / (double)paid - 1) * 1.2) * (age >= VeteranAge ? 1.0 : 0.4) : 0;
+        var home = wantedHome ? -Math.Max(0, loyalty) * 1.2 : 0.5;
+        var returning = age < VeteranAge ? 0
+            : homecoming switch { HisClub => 0.9 + 0.6 * Math.Max(0, loyalty), HisCountry => 0.4 + 0.4 * Math.Max(0, loyalty), _ => 0 };
         var why = new[] { (StepDown, stepDown), (LessMoney, money), (Stays, home) }
             .Where(x => x.Item2 < 0).OrderBy(x => x.Item2).Select(x => x.Item1).FirstOrDefault() ?? "";
-        return (0.6 + stepDown + money + home >= 0, why);
+        return (0.6 + stepDown + money + home + returning >= 0, why);
     }
+
+    /// <summary>Why a man will not sign again at a club that turned down the move he wanted (<see cref="WantsMove"/>).</summary>
+    public const string Turned = "wants the move his club turned down";
+
+    /// <summary>
+    /// Whether a man wants a move badly enough to hold it against his club when it says no: a
+    /// bigger club, which matters to an ambitious man, or a good deal more money, which matters to
+    /// everybody and most past thirty — against what the club he is at means to him. Nothing
+    /// happening is the default: a man has to want the move to mind losing it.
+    /// </summary>
+    /// <param name="level">His level.</param>
+    /// <param name="own">The level of his own club's eleven.</param>
+    /// <param name="buyer">The level of the eleven of the club that bid.</param>
+    /// <param name="offered">The wage it offered him.</param>
+    /// <param name="paid">The wage he is paid now.</param>
+    public static bool WantsMove(Personality who, int level, double own, double buyer, int age, long offered, long paid)
+    {
+        var ambition = Trait(who.Ambition);
+        var bigger = Math.Max(0, buyer - own) * 0.25 * Math.Max(0, ambition + 0.5);
+        var money = paid <= 0 ? 0
+            : offered < paid ? -(1 - (double)offered / paid) * 6.0
+            : Math.Min(MostRaise, (offered / (double)paid - 1) * 1.2) * (age >= VeteranAge ? 1.0 : 0.6);
+        var attachment = Math.Max(0, Trait(who.Loyalty));
+        return bigger + money - attachment - Content >= 0;
+    }
+
+    /// <summary>How much a move has to offer before a man minds being kept from it.</summary>
+    const double Content = 0.3;
+
+    /// <summary>The age from which money and home weigh most with a man (<see cref="AcceptsMove"/>).</summary>
+    public const int VeteranAge = 30;
+
+    /// <summary>The most a rise can count for: past that, more money changes nothing.</summary>
+    const double MostRaise = 1.5;
+
+    /// <summary>What a buying club is to him: nothing in particular, his own country, or the club he started at.</summary>
+    public const int Elsewhere = 0, HisCountry = 1, HisClub = 2;
 }

@@ -64,6 +64,10 @@
         @if (problems().length) { <span class="chip bad">{{ problems().length }}</span> }
       </button>
       <button class="o-item" [class.on]="view() === 'pyramid'" (click)="showView('pyramid')"><span>Pyramid</span></button>
+      <button class="o-item" [class.on]="view() === 'continental'" (click)="showView('continental')">
+        <span>Continental places</span>
+        @if (continentalProblems()) { <span class="chip bad">{{ continentalProblems() }}</span> }
+      </button>
 
       <div class="o-label">Leagues</div>
       @for (row of pyramid(); track row.level) {
@@ -102,6 +106,8 @@
     @if (view() === 'overview') {
       <app-country-overview [structure]="s" [problems]="problems()" [leaguePreviews]="leaguePreviews()" [playoffPreviews]="playoffPreviews()"
                             [cupPreviews]="cupPreviews()" [version]="version()" (open)="openLeague($event)" (changed)="changed()" />
+    } @else if (view() === 'continental') {
+      <app-continental-editor [structure]="s" [bodies]="data()?.continental ?? []" [version]="version()" (changed)="changed()" />
     } @else if (view() === 'pyramid') {
       <app-pyramid-view [structure]="s" [problemsOf]="problemsByLeague()" [version]="version()" (pick)="openLeague($event)" />
     } @else if (league(); as l) {
@@ -110,7 +116,7 @@
                          [problems]="problemsByLeague()[l.id] ?? 0" [version]="version()" [(tab)]="tab"
                          (changed)="changed()" (open)="openLeague($event)" (remove)="removeLeague()" />
     } @else if (cup(); as c) {
-      <app-cup-editor [cup]="c" [structure]="s" [catalog]="catalog()!" [preview]="cupPreviews()[c.id]" [problems]="problemsByLeague()[c.id] ?? 0"
+      <app-cup-editor [cup]="c" [structure]="s" [catalog]="catalog()!" [preview]="cupPreviews()[c.id]" [problems]="problemsByLeague()[c.id] ?? 0" [namedClubs]="data()?.namedClubs ?? {}"
                       [version]="version()" [(tab)]="tab" (changed)="changed()" (open)="openLeague($event)" (remove)="removeCup()" />
     } @else {
       <p class="muted">Choose a league or cup in the outline, or add one.</p>
