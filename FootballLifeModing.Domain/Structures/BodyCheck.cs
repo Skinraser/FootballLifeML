@@ -157,6 +157,7 @@ public static class BodyCheck
             foreach (var st in x.Stages.Concat(x.Fallback).Where(st => from.Stages.All(o => o.Id != st)))
                 Add($"{x.Name} come from '{st}', which isn't a stage of {from.Name}");
             if (x.YearsBefore is < 0) Add($"{x.Name}: years before can't be negative");
+            if (x.FallbackBy is not ("points" or "ranking")) Add($"{x.Name}: the fallback is ordered by points or ranking, not '{x.FallbackBy}'");
             if (x.Places.Count != 2 || x.Places[0] < 1 || x.Places[0] > x.Places[1])
                 Add($"{x.Name}: places [{string.Join(", ", x.Places)}] should be [from, to]");
         }
@@ -175,6 +176,13 @@ public static class BodyCheck
         foreach (var r in s.DrawRules.Where(r => !BodyCatalog.Has(BodyCatalog.DrawRules, r))) Add($"unknown draw rule '{r}'");
         foreach (var t in s.Tiebreakers.Where(t => StructureCatalog.Tiebreakers.All(x => x.Key != t))) Add($"unknown tiebreaker '{t}'");
         if (s.Region != null && b.Regions.All(r => r.Id != s.Region)) Add($"is for region '{s.Region}', which isn't defined");
+        if (s.FirstGroups.Count > 0)
+        {
+            if (s.Kind != "groups") Add("only groups can have their first edition's groups set");
+            else if (s.Groups is { } g && s.FirstGroups.Count != g) Add($"its first edition has {s.FirstGroups.Count} groups, but it's set to {g}");
+            foreach (var dup in s.FirstGroups.SelectMany(x => x).GroupBy(x => x, StringComparer.OrdinalIgnoreCase).Where(x => x.Count() > 1))
+                Add($"{dup.Key} is in two of its first edition's groups");
+        }
         if (s.SmallGroups is { } small)
         {
             if (s.Kind != "groups") Add("only groups have smaller groups");

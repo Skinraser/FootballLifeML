@@ -61,6 +61,16 @@ export class StageEditor {
 
   protected num = num;
 
+  protected firstGroupsText() { return (this.stage().firstGroups ?? []).map(g => g.join(', ')).join('\n'); }
+
+  protected setFirstGroups(text: string) {
+    this.edit(s => {
+      s.firstGroups = text.split('\n')
+        .map(line => line.split(',').map(c => c.trim().toUpperCase()).filter(c => c.length > 0))
+        .filter(g => g.length > 0);
+    });
+  }
+
   protected setSmallYears(years: number | null) {
     this.edit(s => { if (s.smallGroups) s.smallGroups.yearsBefore = years; });
   }

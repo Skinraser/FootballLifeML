@@ -77,11 +77,18 @@ public static class ClubFinance
     /// <summary>How much of the money already in the bank may go on fees.</summary>
     public const double BalanceShare = 0.40;
     /// <summary>
-    /// The wage budget is never less than this much of the bill the club already pays. A club
-    /// whose budget fell under its own wages could never sign anyone again, not even a
-    /// replacement for a player who left, and the world's market would quietly stop.
+    /// When your club takes on staff it already had, the board covers their wages: its wage budget
+    /// is raised to at least this much of the new bill (CareerGame.Staff, CareerGame.Scouting).
+    /// It used to be the floor under every club's wage budget, which let a club losing money keep
+    /// adding wages it could not pay — see <see cref="WageBudget"/>.
     /// </summary>
     public const double WageFloor = 1.15;
+
+    /// <summary>How much of the money a club has saved it may put into wages over a season.</summary>
+    public const double SavingsToWages = 0.10;
+
+    /// <summary>How much of what a club owes it pays off out of its wage budget over a season.</summary>
+    public const double DebtFromWages = 0.25;
     /// <summary>The transfer budget is never less than this much of what the squad is worth.</summary>
     public const double TransferFloor = 0.05;
     /// <summary>How full a ground is on an ordinary day.</summary>
@@ -133,6 +140,22 @@ public static class ClubFinance
             Economy.Round(TvScale * Math.Pow(pull, TvExponent) * 1e6 / Math.Pow(tier, 3)),
             Economy.Round(Trading(squadValue) * CommercialOfTrading));
     }
+
+    /// <summary>
+    /// What winning a round of a national cup pays: the final pays a share of what a club of the
+    /// country's top division takes from television in a season, and every round before it half
+    /// the round after. A cup winner who played six rounds takes about twice the final's money in
+    /// all, and a club knocked out in the first round nothing — about what the FA Cup and the
+    /// DFB-Pokal pay, as a share of what their leagues earn.
+    /// </summary>
+    /// <param name="topTv">What a club of the country's top division takes from television a season, on average.</param>
+    /// <param name="round">The round won, from 0.</param>
+    /// <param name="rounds">How many rounds the cup has; the last is the final.</param>
+    public static long CupPrize(long topTv, int round, int rounds) =>
+        rounds <= 0 || topTv <= 0 ? 0 : Economy.Round(topTv * CupFinalShare / Math.Pow(2, Math.Max(0, rounds - 1 - round)));
+
+    /// <summary>What winning the final pays, as a share of a top-division club's season of television.</summary>
+    public const double CupFinalShare = 0.03;
 
     /// <summary>
     /// A club's share of its league's broadcasting money, against an equal split (1.0): half the
@@ -198,9 +221,21 @@ public static class ClubFinance
 
     public static long Running(long wageBill) => Economy.Round(wageBill * RunningOfWages);
 
-    /// <summary>What a club may pay in wages a week next season.</summary>
-    public static long WageBudget(long wageBill, long income) =>
-        Math.Max(Economy.Round(wageBill * WageFloor), Economy.Round(income * WageShare / 52.0));
+    /// <summary>
+    /// What a club may pay in wages a week next season: the share of what it earns that a club
+    /// can spend on wages and still pay its way, with a little of what it has saved on top, or,
+    /// if it owes money, less by a quarter of its debt a season. Nothing about it depends on what
+    /// it already pays. A club whose bill is over its budget signs nobody and offers its men no
+    /// more than they have, so those who want more leave when their deals run out and the bill
+    /// comes down to what it can afford, as a real club's does.
+    ///
+    /// It used to be never less than its bill and a sixth again, so that a club over its budget
+    /// could still sign a replacement. That let a club spending more than it earned go on adding
+    /// wages for ever: a third of the world's clubs were in debt after two seasons.
+    /// </summary>
+    public static long WageBudget(long income, long balance) =>
+        Math.Max(0, Economy.Round((income * WageShare + Math.Max(0, balance) * SavingsToWages
+                                   - Math.Max(0, -balance) * DebtFromWages) / 52.0));
 
     /// <summary>
     /// What a club may spend in fees next season. A club in debt pays the debt first: what it

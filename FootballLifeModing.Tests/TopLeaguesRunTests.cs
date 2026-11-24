@@ -59,29 +59,6 @@ public class TopLeaguesRunTests
         var clock = System.Diagnostics.Stopwatch.StartNew();
         var champions = new List<string>();
         var path = Environment.GetEnvironmentVariable("FL26_REPORT") is { Length: > 0 } rp ? rp : "/tmp/top-leagues.txt";
-        // TEMP-DIAG: every club's money, at the start and at the end of each season
-        void MoneyDump(string phase)
-        {
-            if (Environment.GetEnvironmentVariable("FL26_MONEY") is not { Length: > 0 } moneyPath) return;
-            var rows = db.Connection.Query("""
-                WITH ranked AS (SELECT club_id, level, row_number() OVER (PARTITION BY club_id ORDER BY level DESC) rn FROM player WHERE club_id IS NOT NULL),
-                     eleven AS (SELECT club_id, avg(level) e FROM ranked WHERE rn <= 11 GROUP BY club_id)
-                SELECT c.name club, coalesce(co.name, '') league, coalesce(n.code, '') nat, round(coalesce(e.e, 0), 1) eleven,
-                       k.balance, k.transfer_budget, k.wage_budget, k.wage_bill, k.tv_income, k.commercial_income, k.gate_match, k.stadium,
-                       k.running_cost, k.operating_cost,
-                       coalesce(f.gate, 0) f_gate, coalesce(f.tv, 0) f_tv, coalesce(f.commercial, 0) f_comm, coalesce(f.prize, 0) f_prize,
-                       coalesce(f.transfers_in, 0) f_tin, coalesce(f.wages, 0) f_wages, coalesce(f.running, 0) f_running,
-                       coalesce(f.transfers_out, 0) f_tout
-                FROM career_club k JOIN club c ON c.id = k.club_id LEFT JOIN competition co ON co.id = c.competition_id
-                LEFT JOIN nation n ON n.id = co.nation_id LEFT JOIN eleven e ON e.club_id = k.club_id
-                LEFT JOIN career_club_finance f ON f.club_id = k.club_id AND f.season = (SELECT max(season) FROM career_club_finance)
-                """).ToList();
-            var lines = rows.Select(r => string.Join("\t", ((IDictionary<string, object>)r).Values.Prepend(phase)));
-            if (!File.Exists(moneyPath))
-                File.AppendAllText(moneyPath, "phase\t" + string.Join("\t", ((IDictionary<string, object>)rows[0]).Keys) + "\n");
-            File.AppendAllLines(moneyPath, lines);
-        }
-        MoneyDump("start");
 
         // each top league's competition, and how strong every club in it is on the day: the level
         // of its best eleven, how many seniors it has, and how old that eleven is
@@ -364,7 +341,6 @@ public class TopLeaguesRunTests
                          """, new { from, until, ids = leagues.Select(l => l.Id).ToArray() }))
                 report.Append($"    {a.Name} {a.Level}, {a.Club}: {a.Reason} — {(a.Granted == 1 ? "let go" : "refused")}\n");
 
-            MoneyDump($"end{year}");
             // the year's contract talks, and who of any note left a top-league club on a free, and why
             var talks = db.Connection.Query<(string Answer, long Count)>(
                 "SELECT answer, count(*) FROM career_renewal WHERE talked_on >= @from AND talked_on < @until GROUP BY answer",

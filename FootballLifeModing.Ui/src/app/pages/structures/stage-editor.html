@@ -94,6 +94,10 @@
           {{ r.label }} <span class="muted">· {{ r.description }}</span></mat-checkbox>
       }
       @if (s.kind === 'groups') {
+        <h3>First edition's groups</h3>
+        <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>One group per line, association codes</mat-label>
+          <textarea matInput rows="4" [ngModel]="firstGroupsText()" (ngModelChange)="setFirstGroups($event)" placeholder="FRA, BEL, ITA, TUR"></textarea></mat-form-field>
+        <p class="muted described">The groups of the edition the file is written for, as the real draw made them. Later editions are drawn. Leave empty to draw every edition.</p>
         <h3>Smaller groups</h3>
         <div class="flow">
           <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Teams of competition</mat-label>
@@ -158,6 +162,9 @@
               <input matInput type="number" min="1" [ngModel]="f.best" (ngModelChange)="set(f, 'best', num($event, 1, true))" placeholder="all" /></mat-form-field>
             <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Worst</mat-label>
               <input matInput type="number" min="1" [ngModel]="f.worst ?? null" (ngModelChange)="set(f, 'worst', num($event, 1, true))" placeholder="all" /></mat-form-field>
+            @if (f.best != null || f.worst != null) {
+              <mat-checkbox [checked]="!!f.sameMatches" (change)="set(f, 'sameMatches', $event.checked)">Equal matches</mat-checkbox>
+            }
           }
           <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Go to stage</mat-label>
             <input matInput list="stage-targets" [ngModel]="f.to" (ngModelChange)="set(f, 'to', $event.trim())" /></mat-form-field>
@@ -172,7 +179,7 @@
           <button matButton="tonal" (click)="addFlow('losers')">Add losers</button>
         }
       </div>
-      <p class="muted described">"Best" keeps only the best clubs in those places across all groups (best runners-up, best third-placed), "Worst" only the worst (the runners-up left after the best ones); they're ranked by points, goal difference and goals. Stages of other confederations are named like uefa/ucl-q1.</p>
+      <p class="muted described">"Best" keeps only the best clubs in those places across all groups (best runners-up, best third-placed), "Worst" only the worst (the runners-up left after the best ones); they're ranked by points, goal difference and goals. "Equal matches" leaves out the results against a bigger group's teams placed below the smallest group's size, as UEFA does with a five-team group's last team. Stages of other confederations are named like uefa/ucl-q1.</p>
     </div>
   </mat-tab>
 

@@ -177,6 +177,32 @@
    "draw_rules": [],
    "notes": [
     "First and second go through; third plays off against League B's runners-up; fourth is relegated"
+   ],
+   "first_groups": [
+    [
+     "FRA",
+     "BEL",
+     "ITA",
+     "TUR"
+    ],
+    [
+     "GER",
+     "NED",
+     "GRE",
+     "SRB"
+    ],
+    [
+     "ENG",
+     "ESP",
+     "CRO",
+     "CZE"
+    ],
+    [
+     "POR",
+     "NOR",
+     "DEN",
+     "WAL"
+    ]
    ]
   },
   {
@@ -235,6 +261,32 @@
    "draw_rules": [],
    "notes": [
     "Winners are promoted; runners-up play off against League A's third; third plays off against League C's runners-up; fourth is relegated"
+   ],
+   "first_groups": [
+    [
+     "SUI",
+     "SVN",
+     "SCO",
+     "MKD"
+    ],
+    [
+     "NIR",
+     "HUN",
+     "UKR",
+     "GEO"
+    ],
+    [
+     "AUT",
+     "IRL",
+     "KVX",
+     "ISR"
+    ],
+    [
+     "SWE",
+     "BIH",
+     "POL",
+     "ROU"
+    ]
    ]
   },
   {
@@ -294,6 +346,32 @@
    "draw_rules": [],
    "notes": [
     "Winners are promoted; runners-up play off against League B's third; the two best-ranked fourth-placed teams play off against League D's runners-up, the two lowest-ranked are relegated"
+   ],
+   "first_groups": [
+    [
+     "ALB",
+     "BLR",
+     "FIN",
+     "SMR"
+    ],
+    [
+     "MNE",
+     "CYP",
+     "ARM",
+     "LVA"
+    ],
+    [
+     "SVK",
+     "FRO",
+     "MDA",
+     "KAZ"
+    ],
+    [
+     "ISL",
+     "EST",
+     "BUL",
+     "LUX"
+    ]
    ]
   },
   {
@@ -343,6 +421,19 @@
    "draw_rules": [],
    "notes": [
     "Winners are promoted; runners-up play off against League C's two best fourth-placed teams"
+   ],
+   "first_groups": [
+    [
+     "MLT",
+     "AND",
+     "GIB",
+     "RUS"
+    ],
+    [
+     "AZE",
+     "LTU",
+     "LIE"
+    ]
    ]
   },
   {
@@ -504,7 +595,7 @@
   }
  ],
  "verify": [
-  "The 2026-27 line-ups are UEFA's; the groups inside each league are drawn by the career, not UEFA's real draw (League D has Russia added, so it is a group of four and one of three)",
+  "The 2026-27 line-ups and groups are UEFA's real draw (League D has Russia added to D1, so it is a group of four and one of three); later editions are drawn by the career",
   "The ranking that picks the best and worst of a position is points, then goal difference, then goals scored; UEFA's own ranking also counts wins and away goals",
   "Played every two years (2026/27, 2028/29, ...): the league phase between 5 September and 19 November, the play-offs and quarter-finals from 20 March, the finals by 8 June; match days inside those spans are approximate"
  ],

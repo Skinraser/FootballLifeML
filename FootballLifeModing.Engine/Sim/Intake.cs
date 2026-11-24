@@ -12,15 +12,44 @@ namespace FootballLifeModing.Engine.Sim;
 public static class Intake
 {
     /// <summary>
-    /// How many boys a club takes in this year. A professional-track intake — the boys who may make
-    /// a living at it, not the whole under-16 side — so a few a year: two at a village club, five at
-    /// one of the best. Over the world's 4,600 clubs that is about the 15,000 a year the world file
-    /// holds at each age from 18 to 20.
+    /// How long a footballer's career at a club is, from the academy at fifteen or sixteen to
+    /// stopping at 35 to 38: about twenty years. The world's yearly intake is its size over this.
     /// </summary>
-    /// <param name="academy">How good the club's academy is, 0-100.</param>
-    /// <param name="u">A seeded number in 0-1 that decides the odd boy either side.</param>
-    public static int Count(int academy, double u) =>
-        (int)Math.Floor(2 + Math.Clamp(academy, 0, 100) / 30.0 + u);
+    public const double CareerYears = 20;
+
+    /// <summary>
+    /// How many boys the whole world takes in this year (docs/youth.md, parts 6 and 8): as many as
+    /// a world of its size loses in an ordinary year, its club players over <see cref="CareerYears"/>.
+    /// It was the men who stopped that year, but the world file has few men past 33, so the first
+    /// summers lost only 2,500 each and brought in year-groups a fifth the size of the file's. Ten
+    /// seasons on, those thin years were 22 to 24 just when they should have been at their best, and
+    /// the world's 80+ fell from 1,294 to 922. Sized from the world, every year-group is alike; the
+    /// world grows a little while the file's old men are few, and gives it back as they stop.
+    /// </summary>
+    /// <param name="clubPlayers">Every player at a club in the world, boys included.</param>
+    public static double WorldIntake(int clubPlayers) => Math.Max(0, clubPlayers) / CareerYears;
+
+    /// <summary>
+    /// A club's share of this year's intake (docs/youth.md, part 8). Half of it goes where the men
+    /// stopped — a club that lost three takes more than one that lost none — and half by how good
+    /// each academy is, so every club still brings somebody through now and then and the best bring
+    /// through the most. In a year nobody stopped, all of it goes by academy.
+    /// </summary>
+    /// <param name="ownRetired">The men who last played for this club and stopped this year.</param>
+    /// <param name="academy">How good its academy is, 0-100.</param>
+    /// <param name="worldRetired">The men the whole world lost this year.</param>
+    /// <param name="academies">Every club's academy rating added up.</param>
+    /// <param name="intake">The world's intake this year (<see cref="WorldIntake"/>).</param>
+    public static double Share(int ownRetired, int academy, int worldRetired, double academies, double intake)
+    {
+        var byAcademy = academies <= 0 ? 0 : Math.Clamp(academy, 0, 100) / academies;
+        var byStopped = worldRetired > 0 ? (double)ownRetired / worldRetired : byAcademy;
+        return intake * (0.5 * byStopped + 0.5 * byAcademy);
+    }
+
+    /// <summary>The boys a club takes in from its share: the whole of it, and the part of one decided by the roll.</summary>
+    /// <param name="u">A seeded number in 0-1.</param>
+    public static int Count(double share, double u) => (int)Math.Floor(Math.Max(0, share) + u);
 
     /// <summary>The age a boy joins at: fifteen or sixteen.</summary>
     public static int Age(double u) => u < 0.5 ? 15 : 16;

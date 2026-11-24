@@ -142,6 +142,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             VALUES (1, @name, @clubId, @competitionId, @year, @date, @s, @confidence, 40, @formation, @date)
             """, new { name = managerName.Trim(), clubId, competitionId, year, date = Iso(start), s, confidence = Board.StartConfidence, formation = Formations.Default }, tx);
         tx.Commit();
+        // the boys of 15 and 16 the world file leaves out of every academy (docs/youth.md)
+        StartingAcademies(start);
         // every other club gets the manager its squad suits, and plays his shape until it stops
         // working (docs/managers.md)
         _conn.Execute("DELETE FROM career_shape");
@@ -693,6 +695,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlayPlayoffDay(d);
         played += PlayTitleDay(d);
         played += PlayContinentalDay(d);
+        // and what the cup ties settled today pay (CareerGame.CupMoney)
+        PayCupMoney();
         played += PlayNationalCupDay(d);
         played += PlayInternationalDay(d);
         return played;

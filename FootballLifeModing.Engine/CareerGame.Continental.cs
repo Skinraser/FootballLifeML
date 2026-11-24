@@ -363,7 +363,9 @@ public sealed partial class CareerGame
             var strengths = Strengths(pool);
             var matches = stage.Kind switch
             {
-                "groups" => GroupMatches(pool, stage, dates, rng, SmallGroupTeams(body, competition, stage, edition)),
+                "groups" => FirstGroupsOf(competition, stage, edition, pool) is { } fixedGroups
+                    ? FixedGroupMatches(fixedGroups, stage, dates, rng)
+                    : GroupMatches(pool, stage, dates, rng, SmallGroupTeams(body, competition, stage, edition)),
                 "league_phase" or "column_league" => LeaguePhaseMatches(pool, stage, dates, rng),
                 _ => KnockoutMatches(pool, stage, dates, rng, strengths, BracketOrder(body, competition, stage, edition, pool)),
             };
@@ -530,6 +532,38 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
+    /// The groups the file sets for its own edition (<see cref="StageDef.FirstGroups"/>), as teams
+    /// of the pool; a team of the pool the file names nowhere joins the smallest group. Null when
+    /// the stage sets none or this is a later edition, which is drawn.
+    /// </summary>
+    List<List<long>>? FirstGroupsOf(CompetitionDef competition, StageDef stage, int edition, List<long> pool)
+    {
+        if (stage.FirstGroups.Count == 0 || YearOf(competition) != edition) return null;
+        var byCode = _conn.Rows<(long Team, string Code)>("""
+                SELECT c.id, n.code FROM club c JOIN nation n ON n.id = c.nation_id WHERE c.kind = @kind AND n.code IS NOT NULL
+                """, new { kind = FootballLifeModing.Domain.Schema.Schemas.ClubKindNation })
+            .ToDictionary(x => x.Code, x => x.Team, StringComparer.OrdinalIgnoreCase);
+        var inPool = pool.ToHashSet();
+        var groups = stage.FirstGroups
+            .Select(g => g.Select(code => byCode.TryGetValue(code, out var t) ? t : 0).Where(inPool.Contains).Distinct().ToList())
+            .ToList();
+        var named = groups.SelectMany(g => g).ToHashSet();
+        foreach (var team in pool.Where(t => !named.Contains(t)))
+            groups.OrderBy(g => g.Count).First().Add(team);
+        return groups;
+    }
+
+    static List<ContMatch> FixedGroupMatches(List<List<long>> groups, StageDef stage, List<DateOnly> dates, Random rng)
+    {
+        var meetings = Math.Max(1, stage.Meetings ?? 2);
+        var list = new List<ContMatch>();
+        foreach (var (clubs, g) in groups.Select((b, i) => (b, i)))
+            foreach (var f in RoundRobin(clubs, meetings, rng, dates))
+                list.Add(new ContMatch(g + 1, f.Round, 0, 1, f.Date, f.Home, f.Away));
+        return list;
+    }
+
+    /// <summary>
     /// The teams a group stage puts in its smaller groups (<see cref="StageDef.SmallGroups"/>):
     /// those entered in a stage of another competition of the body, in the edition that goes with
     /// this one. Null when the stage names none.
@@ -585,14 +619,22 @@ public sealed partial class CareerGame
             var at = x.YearsBefore is { } back ? edition - back : edition + (YearOf(from) - YearOf(competition) ?? 0);
             var first = x.Places.Count > 0 ? x.Places[0] : 1;
             var last = x.Places.Count > 1 ? x.Places[^1] : first;
-            IEnumerable<long> Ranked(IEnumerable<string> stages) => stages.SelectMany(st => ContinentalStandings(at, from.Id, st)
-                .Where(r => r.Position >= first && r.Position <= last)
-                .OrderByDescending(r => r.Points).ThenByDescending(r => r.GoalsFor - r.GoalsAgainst).ThenByDescending(r => r.GoalsFor)
-                .Select(r => r.ClubId));
-            var taken = 0;
             // the last resort is the ranking of the body the places come from: the Copa América's
             // guests are CONCACAF's best when no Nations League has been played yet
-            foreach (var team in Ranked(x.Stages).Concat(Ranked(x.Fallback)).Concat(NationalTeamsOf(fromBody)))
+            var order = NationalTeamsOf(fromBody);
+            var rank = order.Select((t, i) => (t, i)).ToDictionary(p => p.t, p => p.i);
+            // the named stages in the order given, each by points; the fallback stages by points
+            // or, where the file says so, by the national-team ranking (UEFA's League D winners)
+            IEnumerable<long> Ranked(IEnumerable<string> stages, bool byRanking) => stages.SelectMany(st =>
+            {
+                var rows = ContinentalStandings(at, from.Id, st).Where(r => r.Position >= first && r.Position <= last);
+                return byRanking
+                    ? rows.OrderBy(r => rank.GetValueOrDefault(r.ClubId, int.MaxValue)).Select(r => r.ClubId)
+                    : rows.OrderByDescending(r => r.Points).ThenByDescending(r => r.GoalsFor - r.GoalsAgainst)
+                        .ThenByDescending(r => r.GoalsFor).Select(r => r.ClubId);
+            });
+            var taken = 0;
+            foreach (var team in Ranked(x.Stages, false).Concat(Ranked(x.Fallback, x.FallbackBy == "ranking")).Concat(order))
             {
                 if (taken >= x.Count) break;
                 if (through.Contains(team) || !inStage.Add(team)) continue;
@@ -926,7 +968,7 @@ public sealed partial class CareerGame
         Enter(rows);
     }
 
-    List<long> ClubsLeaving(int edition, string competition, StageDef stage, Flow flow)
+    internal List<long> ClubsLeaving(int edition, string competition, StageDef stage, Flow flow)
     {
         if (flow.Who is "winners" or "losers")
         {
@@ -943,14 +985,51 @@ public sealed partial class CareerGame
         var to = flow.Places.Count > 1 ? flow.Places[^1] : from;
         // the best or worst of those are ranked against each other across the groups: higher place,
         // then points, goal difference and goals, not by which group they happen to be in
-        var picked = ContinentalStandings(edition, competition, stage.Id)
-            .Where(r => r.Position >= from && r.Position <= to)
+        var standings = ContinentalStandings(edition, competition, stage.Id);
+        var candidates = standings.Where(r => r.Position >= from && r.Position <= to).ToList();
+        if (flow.SameMatches && (flow.Best != null || flow.Worst != null))
+            candidates = OnSameMatches(edition, competition, stage.Id, standings, candidates);
+        var picked = candidates
             .OrderBy(r => r.Position).ThenByDescending(r => r.Points)
             .ThenByDescending(r => r.GoalsFor - r.GoalsAgainst).ThenByDescending(r => r.GoalsFor)
             .ToList();
         if (flow.Best is { } best) picked = picked.Take(best).ToList();
         else if (flow.Worst is { } worst) picked = picked.TakeLast(worst).ToList();
         return picked.Select(p => p.ClubId).ToList();
+    }
+
+    /// <summary>
+    /// The candidates' points, goal difference and goals counted only against the teams placed
+    /// within the smallest group's size, so a team of a five-team group is ranked on the same six
+    /// matches as one of a four-team group (<see cref="Flow.SameMatches"/>).
+    /// </summary>
+    List<ContStandingRow> OnSameMatches(int edition, string competition, string stage,
+                                        List<ContStandingRow> standings, List<ContStandingRow> candidates)
+    {
+        var sizes = standings.GroupBy(r => r.Group).Select(g => g.Count()).ToList();
+        if (sizes.Count == 0 || sizes.Min() == sizes.Max()) return candidates;
+        var smallest = sizes.Min();
+        // the teams whose results are left out: those placed below the smallest group's size
+        var dropped = standings.Where(r => r.Position > smallest).Select(r => r.ClubId).ToHashSet();
+        var matches = _conn.Rows<(long Home, long Away, long? Hg, long? Ag)>("""
+            SELECT home_club_id, away_club_id, home_goals, away_goals FROM career_cont_match
+            WHERE edition = @edition AND competition = @competition AND stage = @stage AND home_goals IS NOT NULL
+            """, new { edition, competition, stage });
+        return candidates.Select(r =>
+        {
+            int points = 0, scored = 0, conceded = 0;
+            foreach (var m in matches)
+            {
+                if (m.Home != r.ClubId && m.Away != r.ClubId) continue;
+                var other = m.Home == r.ClubId ? m.Away : m.Home;
+                if (dropped.Contains(other)) continue;
+                var (f, a) = m.Home == r.ClubId ? ((int)m.Hg!.Value, (int)m.Ag!.Value) : ((int)m.Ag!.Value, (int)m.Hg!.Value);
+                scored += f;
+                conceded += a;
+                points += f > a ? 3 : f == a ? 1 : 0;
+            }
+            return r with { Points = points, GoalsFor = scored, GoalsAgainst = conceded };
+        }).ToList();
     }
 
     /// <summary>A stage's table (or one per group): points, goal difference, goals scored.</summary>

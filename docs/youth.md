@@ -322,6 +322,154 @@ And the climb is steadier: 15% of the room left a half-season to 23, 13% to 27, 
 half a point over four years from any age 16 to 26; the potential tests still hold (a good academy's
 boys mostly ordinary, 80+ ten times rarer from a poor one, a 29-year-old with at most a point or two).
 
+*Second pass* (2026-11-19, after one season of the refitted run, kept as
+`docs/sweep/youth-growth-1season.txt`). Ordinary men now followed the curve (the men of 20 gained
+1.1 in a season, the curve says 1.2), but 80+ still fell 20%. Following each age a year on against
+the world file showed two holes: too few young men climbing into 80 at 21 to 25 (of 61 at 24, 67
+were 80+ a year later where the file has 87), and the 80s of 32 to 35 falling out twice as fast as
+the file's ages say. Three changes:
+
+- **A bug in the ceiling.** The squeeze that makes every point above 76 rarer was applied from 76
+  to everybody, so a man already at 79 to 81 was handed a ceiling under his own level about half the
+  time, and never grew again. It now squeezes only what is above both 76 and where he already is.
+- **Growth follows the man.** The climb is now multiplied by his drive, professionalism and
+  determination together: up to a third faster for a driven man, a third slower for one who coasts
+  (0.7 + 0.6 × drive). With playing time and coaching, which already counted, that is the three
+  factors: some men follow the ordinary curve, some beat it.
+- **Good men hold on longer.** Ageing at 31 to 36 is about a quarter slower (pace 1.3 at 31–32 and
+  1.9 at 33–34, strength 0.9 and touch 0.7 at 33–34), on top of what playing and professionalism
+  already slow it by.
+
+That run (kept as `docs/sweep/youth-growth-5seasons.txt`) held the top five
+leagues: every best eleven and median within about ±1 of the start, England's best 1.6 above. But
+the world swung the other way: 80+ 1,294 → 1,343 and still rising, 85+ 32 → 60, and 22% more club
+players (35.1 names a club → 43.4), because the intake was a fixed two to five boys a club, sixteen
+thousand a year, against about seven thousand men retiring.
+
+*Third pass* (2026-11-19):
+
+- **The intake replaces what the world lost** (part 8). Every retirement is recorded with its date
+  and last club (`player_retired`), and each summer the world takes in exactly as many boys as men
+  stopped over the year: half shared by where they stopped, half by academy rating
+  (`Intake.Share`), so every club still brings boys through now and then. Unsigned retirements now
+  run before the intake, so they are counted the same summer.
+- **85+ a little rarer.** The squeeze above a man's own level is steeper the higher he already is
+  (shape 1.6 + 0.12 a point above 76: 2.3 for an 82), so an 83 has less room above him than a 77.
+
+A 5-season run (seed 7, [sweep/youth-balance-5seasons.txt](sweep/youth-balance-5seasons.txt))
+measures it, against the start and the run with the fixed intake before it:
+
+| | start | fixed intake, S5 | balanced, S1 | S2 | S3 | S4 | S5 |
+|---|---|---|---|---|---|---|---|
+| club players | 167,984 | 212,518 | 168,918 | 168,598 | 167,875 | 167,094 | 166,251 |
+| retired / made that year | | | 10,450 / 10,192 | 4,634 / 4,533 | 5,967 / 5,821 | 6,881 / 6,719 | 7,713 / 7,541 |
+| 85+ | 32 | 72 | 29 | 27 | 40 | 51 | 65 |
+| 80–84 | 1,262 | 1,314 | 1,067 | 1,112 | 1,170 | 1,236 | 1,284 |
+| 75–79 | 12,302 | | 11,728 | 12,734 | 13,676 | 14,452 | 15,180 |
+
+The world holds its size (names a club 35.1 → 35.0), and the boys made match the men who stopped
+each year. 80+ is back to the start's 1,294 by S4 and a little over it by S5. 85+ is down from 72
+to 65 but still double the start, and still rising. Every league's best elevens stay within about
+±1 of the start; Spain's top club rises to 86.4.
+
+Two things the run shows that this pass did not fix:
+
+- **A thin cohort rolls through.** The source data has few boys of 15 to 17 (63, 1,793 and 7,576 at
+  the start, against 15,000 at 19 and 20). Those years are now 20 and 21 (4,955 and 1,797 men, against
+  15,000 at the start). That is why 80+ aged 23 or under fell from 94 to 36. The intake fills the
+  years below them, so it passes as they age.
+- **The oldest retire sooner than in the data.** At the start 3,845 men were 36 or older; by S5
+  there are 764. Most retirements fall at 32 to 36.
+
+*Fourth pass* (2026-11-23), after the user's answers on the run above:
+
+- **85+ about 50 for good**, a little more some seasons and a little less others, never near 100.
+  A second squeeze above 84 and above where a man already is (`EliteFrom` 84, `EliteShape` 2): a
+  ceiling one point past 84 survives it about three times in ten, two points past it half the time.
+- **Retirement mostly at 35 to 38, nearer 38; some past 40, mostly goalkeepers.** `Ageing.Retires`
+  now has the body's pull reach half on its own at 38, three years later for a goalkeeper. Drive
+  moves that from 35 (none) to 41 (full). Still being good keeps a man up to two years more. Only
+  falling off without playing, or a long injury, stops a man at 32 to 34. The oldest an outfielder
+  plays is 42, a goalkeeper 45. A free agent nobody signs stops after 7 months at 34 or over, and
+  after a year at 30 to 33.
+
+A 10-season run (seed 7) measured it, cut short at season 8. Retirements peaked at 36 to 38 as
+meant. 85+ stayed at about 30 with `EliteShape` 1 (24 with 2), so it is now 0.5. 80+ held at the
+start's 1,300, and the world's size held (165,000). But the average age went 24.5 → 26.9 and was
+still rising. Almost none of the intake's boys were released: the 18-year-olds of season 4 add up to
+the intake's boys from the first two summers. The cause was the size of the intake and the hole
+below 17.
+
+The user's rule for the squad stays as built: a senior stronger than a boy is not released for him,
+and a boy whose ceiling reaches about the side's level gets a contract and waits in the squad to
+reach it (`SquadPlan` Prospect, to 23).
+
+- **Academies at the start** (`StartingAcademies`). On the career's first day the years of 15 and
+  16 are made up to the size of the file's own year of 17 (7,516), shared out by academy rating, the
+  boys made exactly as an intake makes them: about 13,200 boys, some 2.9 a club.
+- A loan now counts a club's senior squad only, not its academy boys, when deciding whether the
+  club has room for a loaned player.
+
+A 10-season run with the starting academies (seed 7; ledger in
+[sweep/youth-academy-10seasons.txt](sweep/youth-academy-10seasons.txt)). Its start counts the
+academy boys, so the average there is 23.8:
+
+| | start | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| average age | 23.8 | 24.5 | 25.2 | 25.7 | 26.1 | 26.3 | 26.4 | 26.5 | 26.5 | 26.5 | 26.5 |
+| 85+ | 32 | 26 | 26 | 34 | 40 | 48 | 54 | 53 | 53 | 47 | 33 |
+| 80–84 | 1,262 | 1,092 | 1,128 | 1,173 | 1,258 | 1,298 | 1,319 | 1,248 | 1,167 | 1,042 | 889 |
+| club players | 181,206 | 182,262 | 181,215 | 179,703 | 177,347 | 176,858 | 176,190 | 175,095 | 174,656 | 174,783 | 174,667 |
+| retired | – | 2,520 | 2,582 | 4,277 | 5,975 | 7,827 | 8,972 | 9,022 | 9,655 | 10,362 | 10,659 |
+
+The average age levels at 26.5 from season 7. To season 6 the leagues' best elevens stay within
+about ±1 of the start, but from season 8 talent falls: 80+ ends at 922 against 1,294, 80+ aged 23
+or under at 18 against 94, and the top leagues' 80+ at 413 against 748. At season 10 England's 3rd,
+6th and median elevens are 2.3, 2.6 and 3.1 below the start, Germany's median 1.6.
+
+**Cause: a wave in the pyramid.** The intake follows the year's retirements, and those were small
+in the first summers (2,520 and 2,582), as the file has few men past 33. So the boys taken in during
+seasons 1 to 3 are thin year-groups. At season 10 they are 22 to 24 (4,602, 3,050 and 2,195 men,
+against 10,000 to 12,000 at the start), just when they should be reaching their best, while the
+file's big year-groups are 29 to 33 and declining. The wave would deepen until those thin years pass
+their peak, about season 15, then recover.
+
+**Decided: the average age settles at about 26.5 to 27.** With a world of stable size, careers to
+35–38 and seniors kept while they are stronger than the boys, the average cannot stay at the file's
+24.5. That figure comes from many weaker men leaving professional football in their 20s, which the
+user chose not to bring back. So "young men who don't make it leave football" below is not
+built, and the average age is not a target to tune against.
+
+**The thin age group: causes and possible fixes.** The world file has almost no club players under
+18: 3 at 14, 63 at 15, 1,731 at 16, 7,516 at 17, then 12,854 at 18 and 15,000 a year at 19 to 21.
+Its free agents thin out the same way (276 at 16, 2,013 at 17, 9,743 at 19).
+
+Probable causes:
+
+1. **The game file lists first-team squads, not academies.** Real clubs have boys of 15 to 17, but
+   the file barely holds any. That gap is the hole now rolling up the pyramid.
+2. **The intake is the size of the year's retirements, about 5,000 to 8,000.** The file's
+   year-groups at 19 to 22 are twice that. Once the hole has passed, every new year-group is still
+   about half the size of the ones in the file. The world gets older (24.5 → 25.6 in five seasons),
+   and later retirement makes the intake smaller still.
+3. **Young men hardly ever drop out.** In the real world many players of 19 to 24 are released and
+   leave professional football. That is why the file is wide at 19 to 21 and narrows after. Here a
+   young man stops only after two years unsigned, so few leave, and the intake that replaces them
+   stays small.
+
+Possible fixes, which go together:
+
+- **An academy at the career's start** (fixes 1). On the first day every club gets the boys of 15
+  to 18 the file lacks, made the same way as an intake: from the club's academy rating and its
+  country's talent. Each club gets enough to bring its year-groups up to the size of the file's own
+  at 18 and 19. This was already listed as open.
+- **Young men who don't make it leave football** (fixes 2 and 3). A man of 19 to 24 who doesn't
+  play, has stalled well below his ceiling and is not wanted stops, from those factors as
+  retirement does. The balanced intake already counts every man who stops, so it grows to match,
+  and the pyramid keeps the file's shape: wide young, thinning later.
+- Smaller alternatives: let the intake include some 17-year-olds, or have clubs sign young free
+  agents into thin year-groups first. These smooth the hole but leave the year-groups half-size.
+
 **Measured by:** the tracked cohorts and the age pyramid. After 10 seasons the average level at each
 age from 28 to 36 is within 1 of the start, the counts within 15%, and retirements spread over 33 to
 40 as the start's ages suggest. There are still a few 80+ men past 33. Tests: a professional who plays

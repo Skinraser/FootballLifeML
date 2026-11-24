@@ -75,7 +75,8 @@
      ],
      "best": 8,
      "to": "uefa-wcq-po",
-     "next": false
+     "next": false,
+     "same_matches": true
     }
    ],
    "notes": [
@@ -125,7 +126,6 @@
  ],
  "verify": [
   "The real 2030 format is not final (UEFA's May 2026 plan has a 36-team League 1 in three groups of 12); here 12 group winners and 4 play-off winners make UEFA's 16 places",
-  "Spain and Portugal, as 2030 co-hosts, really qualify automatically; here they qualify like anyone else",
-  "Runners-up are ranked by points, goal difference and goals"
+  "Spain and Portugal, as 2030 co-hosts, really qualify automatically; here they qualify like anyone else"
  ]
 }

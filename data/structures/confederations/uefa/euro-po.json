@@ -13,7 +13,7 @@
     "name": "Nations League group winners",
     "count": 4,
     "stage": "euro-po-f",
-    "rule": "the best-ranked 2026-27 Nations League group winners of Leagues A, B and C not already qualified, then League D's, then the best of the ranking",
+    "rule": "the best-ranked 2026-27 Nations League group winners of Leagues A, B and C not already qualified (by league, then points), then League D's by the national-team ranking, then the best of the ranking",
     "from": "unl",
     "stages": [
      "unl-a",
@@ -26,7 +26,8 @@
     ],
     "fallback": [
      "unl-d"
-    ]
+    ],
+    "fallback_by": "ranking"
    }
   ],
   "members": [],
@@ -71,6 +72,6 @@
  ],
  "verify": [
   "UEFA keeps two places for the best-ranked hosts that don't qualify, and the play-off shrinks to two or three paths when they're used; here the hosts qualify like anyone else, which is UEFA's own case when no host place is used",
-  "Nations League group winners are ranked by points, goal difference and goals within each league, not by UEFA's overall Nations League ranking"
+  "Nations League group winners are ranked by league, then points, goal difference and goals; League D's by the national-team ranking"
  ]
 }

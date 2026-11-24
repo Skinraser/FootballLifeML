@@ -101,7 +101,9 @@ public sealed partial class CareerGame
                     var wants = expects >= 0.6 ? (best.Contains(p.Id) ? SquadStatus.Key : SquadStatus.Regular)
                         : expects >= 0.35 ? SquadStatus.Rotation : p.Age <= 20 ? SquadStatus.Youth : SquadStatus.Backup;
                     var star = Contracts.Star(p.Level, peaks.GetValueOrDefault(p.Id), p.Age);
-                    var demand = Renewal.Demand(who, value, wants, deal.Wage, p.Age, star);
+                    // what his league pays a man like him, not what the world's richest would (PayScale)
+                    var scale = PayScale(club.Key);
+                    var demand = Renewal.Demand(who, value, wants, deal.Wage, p.Age, star, scale);
                     // what the club would pay a man in his place, and in his prime never less than he
                     // earns now: a club that wants to keep a man at his best does not open by cutting
                     // his pay; past it, it does (Renewal.Keeps). How far it goes towards what he asks
@@ -110,9 +112,9 @@ public sealed partial class CareerGame
                     // wage budget — a club with none offers him what it would keep him on, and if that
                     // is not enough, that is its own doing
                     var keeps = Renewal.Keeps(deal.Wage, p.Age, role, star);
-                    var offer = Renewal.Offer(Math.Max(Contracts.Wage(value, status), keeps), demand, role, p.Age, star);
+                    var offer = Renewal.Offer(Math.Max(Contracts.Wage(value, status, scale), keeps), demand, role, p.Age, star);
                     var room = budget - (bill - deal.Wage);
-                    if (budget > 0 && offer > room) offer = Math.Max(keeps, Math.Max(Economy.WageFloor, room));
+                    if (budget > 0 && offer > room) offer = Math.Max(keeps, room);
                     // the next window is no chance to decide if he is gone, or as good as gone, by the
                     // time it is open long enough to sell him in: a deal ending in June is decided in
                     // January, not in a summer window that opens four weeks before he walks

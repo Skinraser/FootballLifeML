@@ -268,6 +268,57 @@ public class NationalCupTests
     }
 
     /// <summary>
+    /// Runners-up of groups of different sizes compared on the same matches: the results against a
+    /// bigger group's last team are left out, as UEFA does in Euro qualifying.
+    /// </summary>
+    [Fact]
+    public void Runners_up_of_unequal_groups_are_compared_on_the_same_matches()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        var (a, b, c, d, e) = (clubs[1], clubs[2], clubs[3], clubs[4], clubs[5]);
+        // group 1 of three: A beats B 3-0, A beats C, B beats C 5-0; group 2 of two: D beats E 1-0
+        foreach (var (g, home, away, hg, ag) in new[] { (1, a, b, 3, 0), (1, a, c, 1, 0), (1, b, c, 5, 0), (2, d, e, 1, 0) })
+            db.Connection.Execute("""
+                INSERT INTO career_cont_match (edition, competition, stage, grp, date, home_club_id, away_club_id, home_goals, away_goals)
+                VALUES (2099, 'x', 's', @g, '2099-01-01', @home, @away, @hg, @ag)
+                """, new { g, home, away, hg, ag });
+        var stage = new StageDef { Id = "s", Kind = "groups", Groups = 2 };
+        // on every match B (3 points) is the better runner-up; without its win over C it has none
+        // and a worse goal difference than E
+        Assert.Equal([b], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "places", Places = [2, 2], Best = 1 }));
+        Assert.Equal([e], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "places", Places = [2, 2], Best = 1, SameMatches = true }));
+    }
+
+    /// <summary>The file can set its own edition's groups as the real draw made them, instead of drawing them.</summary>
+    [Fact]
+    public void The_first_edition_plays_the_groups_the_file_sets()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        // the strongest and weakest apart would never come out of a draw by pots this way
+        body.Competitions[0].Stages[0].FirstGroups = [["N0", "N2", "N4", "N6"], ["N1", "N3", "N5", "N7"]];
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 8));
+
+        var groups = db.Connection.Query<(long Group, string Code)>("""
+            SELECT DISTINCT m.grp, n.code FROM career_cont_match m
+            JOIN club c ON c.id IN (m.home_club_id, m.away_club_id) JOIN nation n ON n.id = c.nation_id
+            WHERE m.competition = 'little-cup' AND m.stage = 'lc-gs'
+            """).GroupBy(x => x.Group).OrderBy(g => g.Key).Select(g => g.Select(x => x.Code).Order().ToList()).ToList();
+        Assert.Equal([["N0", "N2", "N4", "N6"], ["N1", "N3", "N5", "N7"]], groups);
+    }
+
+    /// <summary>
     /// A play-off whose places another competition's results fill when it is drawn, as the Euro
     /// play-offs take the Nations League group winners who have not qualified: League A's teams
     /// are all through, so the place falls to League B's winner, and then to the ranking.

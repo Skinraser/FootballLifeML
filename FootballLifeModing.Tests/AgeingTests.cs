@@ -45,8 +45,8 @@ public class AgeingTests
     {
         // still one of the better players, playing every week, and wants it
         Assert.False(Ageing.Retires(36, 80, 84, 1.0, 0.8, 0).Retires);
-        // the same man at 33 with no drive left and nothing much to play for stops while still decent
-        var (stops, why) = Ageing.Retires(33, 66, 68, 0.6, 0.1, 0);
+        // the same man at 35 with no drive left and nothing much to play for stops while still decent
+        var (stops, why) = Ageing.Retires(35, 66, 68, 0.6, 0.0, 0);
         Assert.True(stops);
         Assert.Equal("he has had enough", why);
     }
@@ -64,10 +64,25 @@ public class AgeingTests
     }
 
     [Fact]
+    public void An_ordinary_man_stops_at_thirty_eight_and_a_keeper_later()
+    {
+        Assert.False(Ageing.Retires(37, 68, 68, 0.6, 0.5, 0).Retires);
+        Assert.True(Ageing.Retires(38, 68, 68, 0.6, 0.5, 0).Retires);
+        Assert.False(Ageing.Retires(40, 68, 68, 0.6, 0.5, 0, keeper: true).Retires);
+        Assert.True(Ageing.Retires(41, 68, 68, 0.6, 0.5, 0, keeper: true).Retires);
+        // an ordinary man at 33 to 34 plays on, however little drive he has
+        Assert.False(Ageing.Retires(34, 68, 68, 0.6, 0.0, 0).Retires);
+        // a driven, good keeper plays past 42
+        Assert.False(Ageing.Retires(43, 78, 80, 1.0, 0.9, 0, keeper: true).Retires);
+    }
+
+    [Fact]
     public void A_man_nobody_signs_stops()
     {
         Assert.False(Ageing.UnsignedRetires(31, 3));
-        Assert.True(Ageing.UnsignedRetires(31, 8));
+        Assert.False(Ageing.UnsignedRetires(31, 8));
+        Assert.True(Ageing.UnsignedRetires(31, 13));
+        Assert.True(Ageing.UnsignedRetires(35, 8));
         Assert.False(Ageing.UnsignedRetires(24, 12));
         Assert.True(Ageing.UnsignedRetires(24, 25));
     }

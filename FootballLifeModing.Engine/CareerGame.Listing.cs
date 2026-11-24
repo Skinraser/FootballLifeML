@@ -237,6 +237,8 @@ public sealed partial class CareerGame
                 JOIN career_club k ON k.club_id = s.club_id JOIN club c ON c.id = s.club_id
                 WHERE c.kind = 0 AND c.parent_club_id IS NULL AND c.competition_id IS NOT NULL AND s.club_id <> @yours
                 """, new { yours })
+            // a club with no wage room can pay nobody, and is no suitor (ClubFinance.WageBudget)
+            .Where(x => x.Room > 0)
             .Select(x => new Suitor(x.Club, x.Strength, x.Room, x.Budget)).OrderByDescending(x => x.Strength).ToList();
         if (clubs.Count == 0) return;
         foreach (var x in listed)
@@ -255,13 +257,13 @@ public sealed partial class CareerGame
             var suitors = new List<Suitor>();
             for (var i = FirstAtOrBelow(clubs, x.Level + below); i < clubs.Count && clubs[i].Strength >= lowest && suitors.Count < Suitors; i++)
                 if (clubs[i].Club != x.Club && clubs[i].Budget >= x.Asking
-                    && WageOffered(value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0) <= clubs[i].Room)
+                    && WageOffered(value, StatusAt(clubs[i]), x.Wage, clubs[i].Room, age, 0, PayScale(clubs[i].Club)) <= clubs[i].Room)
                     suitors.Add(clubs[i]);
             if (suitors.Count == 0) continue;
             var buyer = suitors[rng.Next(suitors.Count)];
             var status = StatusAt(buyer);
             // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
-            var wage = WageOffered(value, status, x.Wage, buyer.Room, age, 0);
+            var wage = WageOffered(value, status, x.Wage, buyer.Room, age, 0, PayScale(buyer.Club));
             if (!Goes(x.Player, (int)x.Level, age, buyer.Strength, wage, x.Club, buyer.Club).Goes) continue;
             // a club that sold him itself lately wants a reason to have him back (BuyBackReason)
             var sold = _conn.Rows<(long Id, long? Level)>("""

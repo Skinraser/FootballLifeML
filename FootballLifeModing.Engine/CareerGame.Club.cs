@@ -201,7 +201,9 @@ public sealed partial class CareerGame
             List<SquadPlayer> with = mine is { } at ? Squad(at, c.Date) : [];
             var status = yours ? k?.Status ?? StatusIn(with, id, level, age) : StatusIn(with, id, level, age);
             terms = new TermsView(Contracts.Demand(value, status, k?.Wage ?? 0, staying: yours, age, clubId == null ? MonthsFree(id, c.Date) : 0,
-                    star: age > 30 && level >= Contracts.StarStill && Contracts.Star(level, Peaks().GetValueOrDefault(id), age)),
+                    star: age > 30 && level >= Contracts.StarStill && Contracts.Star(level, Peaks().GetValueOrDefault(id), age),
+                    // what your league pays, to stay or to come
+                    scale: mine is { } paying ? PayScale(paying) : 1.0),
                 Contracts.MaxYears(age), status, yours);
         }
         return new PlayerCard(id, (string)row["name"]!, Schemas.Positions[Convert.ToInt32(row["registered_position"])], age, (string)row["birth_date"]!, level,

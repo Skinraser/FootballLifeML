@@ -62,13 +62,16 @@ public class FinanceTests
     }
 
     [Fact]
-    public void A_wage_budget_never_falls_under_the_bill_a_club_already_pays()
+    public void A_wage_budget_is_what_a_club_earns_and_has_saved_and_not_what_it_already_pays()
     {
-        // a club whose budget fell under its own wages could never sign anyone again
-        var poor = ClubFinance.WageBudget(wageBill: 50_000, income: 100_000);
-        Assert.True(poor >= 50_000);
-        var rich = ClubFinance.WageBudget(wageBill: 1_000_000, income: 200_000_000);
-        Assert.True(rich > 1_000_000 * ClubFinance.WageFloor);
+        // €52m a season of income: a club may spend a little over half of it a week on wages
+        var plain = ClubFinance.WageBudget(income: 52_000_000, balance: 0);
+        Assert.Equal(550_000, plain);
+        // money in the bank lets it pay a little more, and debt makes it pay less
+        Assert.True(ClubFinance.WageBudget(income: 52_000_000, balance: 100_000_000) > plain);
+        Assert.True(ClubFinance.WageBudget(income: 52_000_000, balance: -20_000_000) < plain);
+        // and a club deep in the red has nothing to pay new wages with at all
+        Assert.Equal(0, ClubFinance.WageBudget(income: 1_000_000, balance: -10_000_000));
     }
 
     [Fact]
@@ -226,5 +229,19 @@ public class FinanceTests
         Assert.InRange(shares[0] / shares[^1], 1.5, 3.0);
         // and between them they share exactly the pool an equal split would have
         Assert.Equal(1.0, shares.Average(), 6);
+    }
+
+    [Fact]
+    public void A_cup_pays_more_the_further_a_club_goes_and_the_final_most()
+    {
+        const long tv = 100_000_000;
+        var rounds = Enumerable.Range(0, 6).Select(r => ClubFinance.CupPrize(tv, r, 6)).ToList();
+        Assert.Equal(rounds.OrderBy(x => x), rounds);
+        Assert.Equal(3_000_000, rounds[^1]);
+        // each round pays half the one after, so the winner's whole run is about twice the final
+        Assert.Equal(1_500_000, rounds[^2]);
+        Assert.InRange(rounds.Sum(), 5_500_000, 6_000_000);
+        // and a country whose league earns nothing pays nothing
+        Assert.Equal(0, ClubFinance.CupPrize(0, 5, 6));
     }
 }

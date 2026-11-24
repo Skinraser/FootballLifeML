@@ -75,7 +75,8 @@
      ],
      "best": 8,
      "to": "euro-gs",
-     "next": false
+     "next": false,
+     "same_matches": true
     },
     {
      "who": "places",
@@ -85,7 +86,8 @@
      ],
      "to": "euro-po-f",
      "next": false,
-     "worst": 4
+     "worst": 4,
+     "same_matches": true
     }
    ],
    "notes": [
@@ -107,7 +109,6 @@
   }
  ],
  "verify": [
-  "Hosts get no reserved place: they qualify like anyone else (UEFA's case when neither reserved place is used)",
-  "Runners-up are ranked by points, goal difference and goals; UEFA leaves out the matches against a five-team group's last team"
+  "Hosts get no reserved place: they qualify like anyone else (UEFA's case when neither reserved place is used)"
  ]
 }

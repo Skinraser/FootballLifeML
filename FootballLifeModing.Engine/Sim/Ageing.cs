@@ -37,15 +37,16 @@ public static class Ageing
     /// <summary>
     /// Points a season an ordinary man loses from an ability of this kind at this age — playing
     /// half the time, as professional as most. The best ten of an outfielder's abilities, which his
-    /// level is, come out about −0.3 a season at 29–30, −0.8 at 31–32, −1.5 at 33–34 and −2.5 at
+    /// level is, come out about −0.3 a season at 29–30, −0.6 at 31–32, −1.1 at 33–34 and −2.2 at
     /// 35–36: the world file's own men hold their level into their middle thirties far better than
-    /// the flat rule let them.
+    /// the flat rule let them, and the first ten-season run still lost its 80s of 32 to 35 at
+    /// twice the rate the world file's ages say (docs/youth.md).
     /// </summary>
     public static double PerSeason(Kind kind, int age) => kind switch
     {
-        Kind.Pace => age switch { <= 27 => 0, <= 30 => 0.8, <= 32 => 1.6, <= 34 => 2.4, <= 36 => 3.4, _ => 4.5 },
-        Kind.Strength => age switch { <= 29 => 0, <= 31 => 0.3, <= 32 => 0.6, <= 34 => 1.2, <= 36 => 2.2, _ => 3.2 },
-        Kind.Touch => age switch { <= 30 => 0, <= 32 => 0.4, <= 34 => 1.0, <= 36 => 2.0, _ => 3.0 },
+        Kind.Pace => age switch { <= 27 => 0, <= 30 => 0.8, <= 32 => 1.3, <= 34 => 1.9, <= 36 => 3.0, _ => 4.5 },
+        Kind.Strength => age switch { <= 29 => 0, <= 31 => 0.3, <= 32 => 0.5, <= 34 => 0.9, <= 36 => 2.0, _ => 3.2 },
+        Kind.Touch => age switch { <= 30 => 0, <= 32 => 0.3, <= 34 => 0.7, <= 36 => 1.7, _ => 3.0 },
         Kind.Reading => age switch { <= 32 => 0, <= 34 => 0.5, <= 36 => 1.4, _ => 2.4 },
         Kind.Goalkeeping => age switch { <= 31 => 0, <= 33 => 0.3, <= 35 => 0.9, <= 37 => 1.8, _ => 3.0 },
         _ => 0,
@@ -73,20 +74,26 @@ public static class Ageing
     /// <summary>The youngest a man thinks about stopping.</summary>
     public const int ThinksFrom = 32;
 
-    /// <summary>Nobody plays on past this, however good.</summary>
-    public const int Oldest = 42;
+    /// <summary>Nobody plays on past this, however good: an outfielder, and a goalkeeper.</summary>
+    public const int Oldest = 42, OldestKeeper = 45;
+
+    /// <summary>How many years longer a goalkeeper's body lasts than an outfielder's.</summary>
+    public const int KeeperYears = 3;
 
     /// <summary>
     /// Whether a man at a club hangs up his boots this summer, and why. No dice: the same man in
     /// the same place gives the same answer. Each of these pulls him towards stopping, and he stops
     /// when they come to half or more:
     /// <list type="bullet">
-    /// <item><b>His body.</b> Every year past 31 tells, more each year.</item>
+    /// <item><b>His body.</b> Every year past 32 tells; a goalkeeper's body lasts three years longer.</item>
     /// <item><b>Falling off.</b> Well below his own best, and hardly playing: the game is telling him.</item>
-    /// <item><b>His drive.</b> Determination and ambition keep a man going towards 40; a man without them stops at 33 while he is still good.</item>
+    /// <item><b>His drive.</b> Determination and ambition: a man without them stops at 35, one full of them plays to 41.</item>
     /// <item><b>Still being good.</b> A man who is still one of the better players anywhere is asked to stay, and mostly does.</item>
     /// <item><b>A long injury.</b> Months out at 33 or more is often the end of it.</item>
     /// </list>
+    /// An ordinary outfielder, fit and as driven as most, stops at 38; most stop between 35 and 39,
+    /// the driven and the good play past 40, goalkeepers most of all, and only a man who has fallen
+    /// off, lost his drive and his place, or been badly hurt stops at 32 to 34 (docs/youth.md).
     /// A man nobody wants is not decided here: he is out of contract, and stops when nobody signs
     /// him (<see cref="UnsignedRetires"/>).
     /// </summary>
@@ -94,33 +101,33 @@ public static class Ageing
     /// <param name="playing">His share of the minutes, 0.25 to 1.</param>
     /// <param name="drive">Determination and ambition together, 0 to 1.</param>
     /// <param name="monthsOut">How long the injury he has keeps him out from today, in months; 0 for a fit man.</param>
-    public static (bool Retires, string Why) Retires(int age, int level, int peak, double playing, double drive, double monthsOut)
+    /// <param name="keeper">Whether he is a goalkeeper.</param>
+    public static (bool Retires, string Why) Retires(int age, int level, int peak, double playing, double drive, double monthsOut,
+                                                     bool keeper = false)
     {
-        if (age >= Oldest) return (true, "his age");
+        if (age >= (keeper ? OldestKeeper : Oldest)) return (true, "his age");
         if (age < ThinksFrom) return (false, "");
-        // fitted to the world file: of its men of 32, about a fifth have stopped by 33, half by 35,
-        // four in five by 37 and all but a few by 40. Because nothing here is rolled, each man in
-        // effect has an age he stops at, set by his drive and how good he still is, and the weights
-        // spread those ages the way the world's own pyramid thins out.
-        var body = 0.32 + (age - 31) * 0.06;
-        var fallen = Math.Clamp((peak - level - 2) / 8.0, 0, 1) * Math.Clamp((0.75 - playing) / 0.5, 0, 1) * 0.45;
-        var will = (0.5 - Math.Clamp(drive, 0, 1)) * 0.9;
-        var good = Math.Clamp((level - 68) / 60.0, -0.3, 0.3);
-        var hurt = age >= 33 ? Math.Clamp(monthsOut / 6.0, 0, 1) * 0.35 : 0;
+        // the body's pull reaches half on its own at 38 (41 for a keeper); the rest moves that age
+        // a few years either way. Nothing here is rolled, so each man in effect has an age he stops
+        // at, set by his drive, how good he still is and what has happened to him.
+        var body = Math.Max(0, age - 32 - (keeper ? KeeperYears : 0)) * 0.09;
+        var fallen = Math.Clamp((peak - level - 2) / 8.0, 0, 1) * Math.Clamp((0.75 - playing) / 0.5, 0, 1) * 0.6;
+        var will = (0.5 - Math.Clamp(drive, 0, 1)) * 0.6;
+        var good = Math.Clamp((level - 68) / 80.0, -0.3, 0.15);
+        var hurt = age >= 33 ? Math.Clamp(monthsOut / 6.0, 0, 1) * 0.45 : 0;
         var pull = body + fallen + will - good + hurt;
         if (pull < 0.5) return (false, "");
-        // the reason given is whatever pushed him over most: his years past 31, not the part of the
-        // pull every man of 32 carries
-        var why = new[] { (body - 0.32, "his age"), (fallen, "he has fallen off and no longer plays"), (will, "he has had enough"), (hurt, "an injury") }
+        // the reason given is whatever pushed him over most
+        var why = new[] { (body, "his age"), (fallen, "he has fallen off and no longer plays"), (will, "he has had enough"), (hurt, "an injury") }
             .MaxBy(x => x.Item1).Item2;
         return (true, why);
     }
 
     /// <summary>
-    /// A free agent who has gone a whole window and more without a club, at 30 or over, stops: nobody
-    /// wants him at a level he would play at. A younger man drops out of football after two years of it.
+    /// A free agent nobody signs stops: at 34 or over after a whole window and more without a club,
+    /// at 30 to 33 after a year of it, and a younger man drops out of football after two years.
     /// </summary>
     /// <param name="monthsUnsigned">How long since he last had a club.</param>
     public static bool UnsignedRetires(int age, double monthsUnsigned) =>
-        age >= 30 ? monthsUnsigned >= 7 : monthsUnsigned >= 24;
+        age >= 34 ? monthsUnsigned >= 7 : age >= 30 ? monthsUnsigned >= 12 : monthsUnsigned >= 24;
 }

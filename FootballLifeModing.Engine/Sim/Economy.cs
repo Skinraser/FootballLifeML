@@ -115,7 +115,8 @@ public static class Economy
         // straight at the slope it has reached, which is where the handful of players worth more
         // than a hundred million sit
         if (worth > WageTop) wage += (WageB + 2 * WageC * WageTop) * (worth - WageTop);
-        return Math.Max(WageFloor, Round(Math.Pow(10, wage)));
+        // no floor: a man worth next to nothing is paid next to nothing, as part-timers are
+        return Round(Math.Pow(10, wage));
     }
 
     /// <summary>The curve of a week's wage against the log of a player's value.</summary>
@@ -125,9 +126,11 @@ public static class Economy
     const double WageTop = 8.0;
 
     /// <summary>
-    /// What the lowest full-time professional in the world earns a week. Nobody is paid less than
-    /// this, and at the bottom of the pyramid almost everybody is paid exactly it — which is what
-    /// really happens where a squad is part-time.
+    /// The least a member of a club's staff is paid a week (Sim/Training.cs). Players have no such
+    /// floor: it used to be theirs too, and it left every semi-professional club in the world paying
+    /// a full-time wage to thirty part-timers — the Australian state leagues and the Romanian third
+    /// division paid out more in wages than they earned. A player is paid what his worth, his place
+    /// and his league say (Contracts.Wage), however little that is.
     /// </summary>
     public const long WageFloor = 120;
 

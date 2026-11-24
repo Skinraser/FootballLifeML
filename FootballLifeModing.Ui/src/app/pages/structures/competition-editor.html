@@ -153,12 +153,17 @@
                 <input matInput type="number" min="1" [ngModel]="x.places?.[1] ?? 1" (ngModelChange)="set(x, 'places', [x.places?.[0] ?? 1, num($event, 1)!])" /></mat-form-field>
               <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Then, if short</mat-label>
                 <input matInput [ngModel]="(x.fallback ?? []).join(', ')" (ngModelChange)="set(x, 'fallback', list($event))" /></mat-form-field>
+              <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Fallback ordered by</mat-label>
+                <mat-select [value]="x.fallbackBy ?? 'points'" (selectionChange)="set(x, 'fallbackBy', $event.value)">
+                  <mat-option value="points">Points</mat-option>
+                  <mat-option value="ranking">National-team ranking</mat-option>
+                </mat-select></mat-form-field>
               <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Years before</mat-label>
                 <input matInput type="number" min="0" [ngModel]="x.yearsBefore ?? null" (ngModelChange)="set(x, 'yearsBefore', num($event, 0, true))" placeholder="by the files" /></mat-form-field>
             }
           </div>
           @if (x.from) {
-            <p class="muted described">Filled when the stage is drawn, with teams not already through to where it leads: the stages in the order given, each ranked by points, goal difference and goals; then the fallback stages; then the ranking of the body the competition belongs to. Another body's competition is written body/competition (concacaf/cnl).</p>
+            <p class="muted described">Filled when the stage is drawn, with teams not already through to where it leads: the stages in the order given, each ranked by points, goal difference and goals; then the fallback stages, by points or by the national-team ranking; then the ranking of the body the competition belongs to. Another body's competition is written body/competition (concacaf/cnl).</p>
           }
         </div>
       }

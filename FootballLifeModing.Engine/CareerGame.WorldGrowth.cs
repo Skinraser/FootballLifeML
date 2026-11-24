@@ -45,7 +45,9 @@ public sealed partial class CareerGame
             var lost = Growth.Wasted(p.Level, (int)g.Potential, p.Age, minutes);
             if (lost >= 0.5) g.Potential = Math.Max(p.Level, g.Potential - (long)Math.Round(lost));
             var factor = TrainingRules.GrowthFactor(StaffAt(p.ClubId), p.Position == Positions.GK, Emphasis.Balanced, Intensity.Normal, p.Position, p.Age);
-            var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber));
+            var who = Personality.Of(c.Seed, p.Id);
+            var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, Seeded.Rng(c.Seed, 4, p.Id * 100_000 + d.DayNumber),
+                (who.ProfessionalismShare + who.DeterminationShare) / 2);
             var total = g.Fraction + (step > 0 ? step * factor : step / factor);
             var change = (int)Math.Truncate(total);
             var fraction = total - change;
@@ -57,7 +59,7 @@ public sealed partial class CareerGame
             // and from 28 his abilities age, each on its own clock, as fast as his minutes, his
             // professionalism and his coaching let them (Sim/Ageing.cs)
             var ageing = p.Age >= 28
-                ? Ageing.Pace(minutes, Personality.Of(c.Seed, p.Id).ProfessionalismShare) / factor
+                ? Ageing.Pace(minutes, who.ProfessionalismShare) / factor
                 : 0;
             if (change != 0 || ageing > 0) changes.Add((p.Id, change, p.Age, ageing));
             rows.Add(new { id = p.Id, potential = g.Potential, fraction, level = p.Level });

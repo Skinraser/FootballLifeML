@@ -68,7 +68,8 @@ both clubs' bills as it happens; the drift that leaves is corrected each summer.
 On 30 June every club's budgets are set from what it is expected to earn:
 
 ```
-wage budget (a week)  = max(this bill × 1.15, expected income × 55% ÷ 52)
+wage budget (a week)  = (income × 55% + savings × 10% − debt × 25%) ÷ 52, never below zero
+                        (as a career begins, never below the contracts it starts with)
 transfer budget       = max(squad value × 5%, expected income × 15% + min(balance × 40%, income × 50%))
                         − any debt (never below zero)
 ```
@@ -83,13 +84,60 @@ That used to be a share of what its squad was worth, which stopped meaning anyth
 values down the pyramid became realistic: a reserve is measured against what a club pays out every
 week, not against what its players would fetch.
 
-The floor under the wage budget matters: a club whose budget fell under its own bill could never
-sign anyone again, not even a replacement, and the world's transfer market would quietly stop
-([career-mode-plan.md](career-mode-plan.md)). The floor lets a club in trouble stand
-still rather than die.
+There is no floor under the wage budget any more (see the 2026-11-19 rework below). A club whose
+bill is over its budget signs nobody and offers its men no more than they earn, so the ones who
+want more leave when their deals end, and the club lists men it cannot afford.
 
 A club that is relegated earns less next season, because its league's level is lower; one that is
 promoted earns more. That is the whole point: a club's fortunes now follow its results.
+
+## The 2026-11-19 rework: a league pays what it can, a club spends what it earns
+
+Two seasons of ten countries playing (the big five, the Netherlands, Portugal, Argentina,
+Australia, Romania) found a third of the world's clubs in debt, almost all of them in second
+divisions and small countries, and the number growing every season. Four causes, fixed where they
+start:
+
+- **A club without contracts was costed at every man's full going rate.** Only your own league's
+  players get contracts as a career begins; every other club's bill was each player's whole wage,
+  reserves and all, about half as much again as contracts for their places would pay. Now a man
+  without a contract is costed as a contract for his place in the squad would pay him (`Uncontracted`).
+- **A wage came from a player's ability alone.** A 70 cost the same in Romania's second division as
+  in Germany's. Each league now has a pay scale (`CareerGame.Pay`, `career_pay_scale`): what its
+  clubs earned last season (as a career begins, what they are reckoned to earn) against what their
+  men would cost at the world's going rate. A league that can pay the going rate within half its
+  income pays it in full; one that cannot pays less, however little. Every wage a club agrees —
+  a first contract, a renewal, a signing, what a man asks to come — is at its league's scale.
+- **There was a least wage.** €120 a week put thirty part-timers in an Australian state league on a
+  full-time wage. There is no floor on a player's wage now; staff keep theirs.
+- **The wage budget was never under the bill.** It was at least the bill and a sixth again, so a club
+  losing money could go on adding wages for ever. It now comes from what the club earns and has
+  saved, less a quarter of any debt a season (`ClubFinance.WageBudget`), and nothing else.
+
+And two things were missing from what a club earns:
+
+- **Television was split equally inside a league:** Lecce were paid what Inter were, Mainz what
+  Bayern were. Half of a league's pool is now shared equally and half by how big the club is, its
+  squad's worth under a square root (`ClubFinance.TvShare`): a giant takes about twice what the
+  smallest club does. The league's pool is unchanged, and merit money is paid on its average.
+- **National cups paid nothing.** Each round won pays half the next; the final pays 3% of a
+  top-division club's season of television (`ClubFinance.CupPrize`), and a tie the world plays with
+  no fixture pays the home gate (`CareerGame.CupMoney`).
+
+The same ten countries over three seasons, after all of it:
+
+| | after one season | two | three |
+|---|---|---|---|
+| clubs in debt, the whole world | 188 | 101 | 68 |
+| before the rework | 1,618 | 2,333 | — |
+
+Every playing country's typical club spends 73–89% of its income in all; the Premier League's is
+just over 100%, because its clubs now spend from their savings. The giants still bank more than
+they use — Real Madrid and PSG end three seasons with €840–880m — because the market seldom finds
+a man good enough to improve them; that is the market's problem, not the budget's.
+
+The countries a test run does not play earn no gate and no prize money, so their books in such a
+run are not real; a career plays all of them.
 
 ## The 2026-11-09 rebalance: what a club earns and pays
 

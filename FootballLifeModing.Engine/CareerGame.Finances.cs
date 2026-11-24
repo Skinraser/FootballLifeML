@@ -48,13 +48,37 @@ public sealed partial class CareerGame
         var wages = new Dictionary<long, long>();
         var league = new Dictionary<long, long>();
         var levels = new Dictionary<long, List<int>>();
-        foreach (var r in rows)
+        // and what each man would be paid on a contract for his place in the squad, at any club in
+        // the world: a reserve on a reserve's wage. It used to be his whole going rate, reserves and
+        // all, which put the wage bill of every club the career had not given contracts — most of the
+        // world — at half as much again as its contracts would have been, and sank its lower divisions
+        var natural = new Dictionary<long, List<(long Player, long Wage)>>();
+        foreach (var club in rows.GroupBy(r => r.Club))
         {
-            var value = Economy.Value((int)r.Level, PlayerItem.AgeAt(r.BirthDate, at));
-            worth[r.Club] = worth.GetValueOrDefault(r.Club) + value;
-            wages[r.Club] = wages.GetValueOrDefault(r.Club) + contracts.GetValueOrDefault(r.Player, Economy.Wage(value));
-            league[r.Club] = r.Competition;
-            (levels.TryGetValue(r.Club, out var had) ? had : levels[r.Club] = []).Add((int)r.Level);
+            var rank = 0;
+            foreach (var r in club.OrderByDescending(r => r.Level))
+            {
+                var age = PlayerItem.AgeAt(r.BirthDate, at);
+                var value = Economy.Value((int)r.Level, age);
+                worth[r.Club] = worth.GetValueOrDefault(r.Club) + value;
+                (natural.TryGetValue(r.Club, out var list) ? list : natural[r.Club] = []).Add((r.Player, Contracts.Wage(value, SquadStatus.Of(rank++, age))));
+                league[r.Club] = r.Competition;
+                (levels.TryGetValue(r.Club, out var had) ? had : levels[r.Club] = []).Add((int)r.Level);
+            }
+        }
+        var tiers = LeagueTiers();
+        var pulls = CountryPulls(worth, league, tiers);
+        var nations = _conn.Rows<(long Competition, long? Nation)>("SELECT id, nation_id FROM competition")
+            .ToDictionary(x => x.Competition, x => x.Nation);
+        var codes = NationCodes();
+        var topFlights = TopFlights(tiers);
+        // what each league can afford to pay, from what it earns against what its men would cost
+        // (PlanPayScales); a man without a contract is paid at that
+        PlanPayScales(worth, natural, league, tiers, pulls, nations, codes, topFlights, Earned());
+        foreach (var (club, men) in natural)
+        {
+            var scale = PayScale(club);
+            wages[club] = men.Sum(m => contracts.TryGetValue(m.Player, out var w) ? w : Economy.Round(m.Wage * scale));
         }
 
         // a player on loan is in his borrowing club's squad above, so his whole wage has landed
@@ -84,15 +108,9 @@ public sealed partial class CareerGame
         // just gone, which is the one before it — reading the year off the date alone would have
         // rolled the deals for the season that has just finished, so none of them ever expired.
         var beginning = season is { } gone ? gone + 1 : at.Month >= 7 ? at.Year : at.Year - 1;
-        var tiers = LeagueTiers();
         var clubTiers = league.ToDictionary(x => x.Key, x => tiers.GetValueOrDefault(x.Value, 1));
         var commercial = SignSponsorships(beginning, at, worth, standings, clubTiers);
 
-        var pulls = CountryPulls(worth, league, tiers);
-        var nations = _conn.Rows<(long Competition, long? Nation)>("SELECT id, nation_id FROM competition")
-            .ToDictionary(x => x.Competition, x => x.Nation);
-        var codes = NationCodes();
-        var topFlights = TopFlights(tiers);
         // how big each league's clubs are, for their share of its broadcasting money (ClubFinance.TvShare)
         var meanRoot = worth.GroupBy(w => league[w.Key]).ToDictionary(g => g.Key, g => g.Average(w => Math.Sqrt(w.Value)));
         var balances = _conn.Rows<(long Club, long Balance)>("SELECT club_id, balance FROM career_club")
@@ -103,9 +121,7 @@ public sealed partial class CareerGame
         // knew about the prize money or the European run, which is how a club could earn half as
         // much again as its budgets assumed and simply bank the difference (docs/economy.md).
         // Transfer fees are left out on purpose: selling a player is not turnover.
-        var earned = _conn.Rows<(long Club, long Income)>(
-                "SELECT club_id, in_gate + in_tv + in_commercial + in_prize FROM career_club")
-            .ToDictionary(e => e.Club, e => e.Income);
+        var earned = Earned();
 
         var plans = worth.Select(w =>
         {
@@ -136,7 +152,10 @@ public sealed partial class CareerGame
             {
                 club, balance,
                 transfer = ClubFinance.TransferBudget(w.Value, turnover, balance),
-                wage = ClubFinance.WageBudget(bill, turnover),
+                // as a career begins, a club can at least pay the contracts it starts with: nobody
+                // is handed a squad it cannot afford on day one. From then on, what it earns decides
+                wage = season == null ? Math.Max(ClubFinance.WageBudget(turnover, balance), bill)
+                                      : ClubFinance.WageBudget(turnover, balance),
                 stadium = (long)ClubFinance.Capacity(w.Value),
                 gate = ClubFinance.GatePerMatch(income.Gate),
                 tv = income.Tv, commercial = commercial.GetValueOrDefault(club, income.Commercial),
@@ -177,6 +196,11 @@ public sealed partial class CareerGame
             .Select(g => g.OrderBy(l => tiers.GetValueOrDefault(l.Competition, 1)).ThenByDescending(l => l.Level).First().Competition)
             .ToHashSet();
     }
+
+    /// <summary>What each club took from football over the season so far: gate, broadcasting, sponsors, prize money.</summary>
+    Dictionary<long, long> Earned() =>
+        _conn.Rows<(long Club, long Income)>("SELECT club_id, in_gate + in_tv + in_commercial + in_prize FROM career_club")
+            .ToDictionary(e => e.Club, e => e.Income);
 
     /// <summary>Each league's level in its country's pyramid; 1 for a league no structure file describes.</summary>
     Dictionary<long, int> LeagueTiers() =>

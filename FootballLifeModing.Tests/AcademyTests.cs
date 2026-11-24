@@ -107,7 +107,11 @@ public class AcademyTests
             db.Connection.Execute("UPDATE player SET youth = 1 WHERE id = @boy", new { boy });
             // the board's wage budget is the same wall a signing or a coach runs into, and a boy
             // coming up is a wage like any other: a club at its limit cannot promote its way past it
-            db.Connection.Execute($"UPDATE career_club SET wage_budget = wage_bill WHERE club_id = {club}");
+            // (the bill, that is, without the senior contract he had: he is in the academy now)
+            db.Connection.Execute($"""
+                UPDATE career_club SET wage_budget = wage_bill - coalesce((SELECT wage FROM contract WHERE player_id = {boy}), 0)
+                WHERE club_id = {club}
+                """);
             Assert.Throws<InvalidOperationException>(() => game.Promote(boy));
             Assert.Contains(game.Academy()!.Players, p => p.Id == boy);
         }

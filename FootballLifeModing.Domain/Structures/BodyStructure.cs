@@ -209,6 +209,11 @@ public sealed class ExtraPlaces
     /// <summary>From: the stages read only when <see cref="Stages"/> leave places empty (League D); then the body's ranking.</summary>
     public List<string> Fallback { get; set; } = [];
     /// <summary>
+    /// From: how the fallback stages' teams are ordered: "points" (as <see cref="Stages"/> are) or
+    /// "ranking", the body's national-team ranking (UEFA picks a League D group winner by it).
+    /// </summary>
+    public string FallbackBy { get; set; } = "points";
+    /// <summary>
     /// From: which of its editions, in years before this one's (World Cup qualifying from 2029
     /// takes the 2028 Nations League: 1). Null: the one the files' own years pair it with.
     /// </summary>
@@ -267,6 +272,12 @@ public sealed class StageDef
     /// busy on the first two). Null: the draw makes no difference.
     /// </summary>
     public SmallGroups? SmallGroups { get; set; }
+    /// <summary>
+    /// Groups: the groups of the file's own edition, by association code, one list per group, as
+    /// the real draw made them (the 2026-27 Nations League). Later editions are drawn. Empty: every
+    /// edition is drawn.
+    /// </summary>
+    public List<List<string>> FirstGroups { get; set; } = [];
 
     public List<Flow> Out { get; set; } = [];
     /// <summary>Match dates of this edition (each leg or matchday), as yyyy-MM-dd.</summary>
@@ -318,6 +329,12 @@ public sealed class Flow
     public int? Best { get; set; }
     /// <summary>Only the worst this many of them across the groups: the runners-up left after the best ones.</summary>
     public int? Worst { get; set; }
+    /// <summary>
+    /// Best or worst, where the groups are not all one size: each is ranked on the same number of
+    /// matches, leaving out its results against the teams of a bigger group placed below the
+    /// smallest group's size (UEFA drops the matches against a five-team group's last team).
+    /// </summary>
+    public bool SameMatches { get; set; }
     /// <summary>A stage id of this body, or "body/stage".</summary>
     public string To { get; set; } = "";
     /// <summary>The place is in the next edition (a regional cup that qualifies for the Champions Cup).</summary>

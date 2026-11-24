@@ -730,10 +730,25 @@ static class SchemaSql
             CREATE TABLE IF NOT EXISTS career_suitor (player_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL,
                                                       suitor_id INTEGER NOT NULL, wage INTEGER NOT NULL, since TEXT NOT NULL)
             """;
+        // the cup ties a club has been paid for winning, and what (docs/economy.md, cup money):
+        // paid once, the day after the tie is settled
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_cup_paid (tie_id INTEGER PRIMARY KEY, club_id INTEGER NOT NULL, prize INTEGER NOT NULL)
+            """;
+        // what each league can afford of the world's going wage (docs/economy.md, the pay scale),
+        // worked out with the season's money
+        yield return """
+            CREATE TABLE IF NOT EXISTS career_pay_scale (competition_id INTEGER PRIMARY KEY, scale REAL NOT NULL)
+            """;
         // the best a player has been while the career has watched him (docs/youth.md, part 6): a man
         // who has fallen well below it and no longer plays is one who thinks about stopping
         yield return """
             CREATE TABLE IF NOT EXISTS player_peak (player_id INTEGER PRIMARY KEY, peak INTEGER NOT NULL)
+            """;
+        // who stopped, when, and the club he last played for (docs/youth.md, part 8): the world
+        // takes in as many boys a year as it lost men, so it stays the size it is
+        yield return """
+            CREATE TABLE IF NOT EXISTS player_retired (player_id INTEGER PRIMARY KEY, club_id INTEGER, on_date TEXT NOT NULL)
             """;
         // every club's academy (docs/youth.md, part 3): how good it is, 0-100, which moves a little
         // each season with the club's standing and what is spent on it; and for your own club what

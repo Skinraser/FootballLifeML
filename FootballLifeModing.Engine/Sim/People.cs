@@ -42,15 +42,16 @@ public static class SquadStatus
 public static class Contracts
 {
     /// <summary>
-    /// What a club pays him a week: what his value earns, and then where he stands in the squad.
-    /// The floor is <see cref="Economy.WageFloor"/>, the one every wage in the world is held above;
-    /// this used to hold its own floor of €500 on top of it, which was the floor the economy had
-    /// before it was lowered and never followed here. Four of the five squad statuses came out
-    /// under €500 for every player below level 70, so they were all paid exactly €500 — a Moldovan
-    /// reserve the same as a Championship regular (docs/economy.md).
+    /// What a club pays him a week: what his value earns, then where he stands in the squad, then
+    /// what the club's league can afford. It used to have a floor — €500, then €120 — and every
+    /// player below it was paid exactly it: a Moldovan reserve the same as a Championship regular,
+    /// and a part-timer in an Australian state league what a full-time professional earns
+    /// (docs/economy.md).
     /// </summary>
-    public static long Wage(long value, string status) =>
-        Economy.Round(Math.Max(Economy.WageFloor, Economy.Wage(value) * SquadStatus.WageFactor(status)));
+    /// <param name="scale">What the paying club's league can afford against the rest of the world (CareerGame.PayScale): 1 where money is no object.</param>
+    /// There is no least wage: a part-timer in an Australian state league is paid a part-timer's money.
+    public static long Wage(long value, string status, double scale = 1.0) =>
+        Economy.Round(Economy.Wage(value) * SquadStatus.WageFactor(status) * scale);
 
     /// <summary>The longest contract he'll sign: older players only want short ones.</summary>
     public static int MaxYears(int age) => age >= 33 ? 1 : age >= 30 ? 3 : 5;
@@ -71,14 +72,16 @@ public static class Contracts
     /// </summary>
     /// <param name="months">For a free agent, how long he has been without a club (<see cref="Unsigned"/>).</param>
     /// <param name="star">A man still at the top past his prime (<see cref="Star"/>): he does not take less to stay.</param>
-    public static long Demand(long value, string status, long currentWage, bool staying, int age, int months = 0, bool star = false)
+    /// <param name="scale">What the club he would sign for can afford (CareerGame.PayScale): the going rate there, not in the Premier League.</param>
+    public static long Demand(long value, string status, long currentWage, bool staying, int age, int months = 0, bool star = false,
+                              double scale = 1.0)
     {
         // to stay, a man in his prime asks a rise on what he has; past it he knows he is not the
         // player he was and asks to keep the top of what a man of his age keeps (PastPrime). To
         // move, he wants something for the upheaval, a little less of it as he gets older
         var stay = age <= 30 ? 1.05 : age <= 32 ? 1.03 : PastPrime(age, star).Top;
         var move = age switch { <= 30 => 1.15, <= 32 => 1.08, _ => 1.03 };
-        var asks = Math.Max(Wage(value, status) * Prime(age), currentWage * (staying ? stay : move));
+        var asks = Math.Max(Wage(value, status, scale) * Prime(age), currentWage * (staying ? stay : move));
         return Economy.Round(asks * Unsigned(months));
     }
 
@@ -189,8 +192,20 @@ public static class Growth
         // it — the part that separates a very good player from one of the best in the world — is
         // not simply more of the same. Without it a boy who is already 78 walks into 85, and the
         // world ends up with ten times as many of them as it has.
-        if (reach > RarefiedFrom)
-            reach = RarefiedFrom + (int)Math.Round((reach - RarefiedFrom) * Math.Pow(rng.NextDouble(), RarefiedShape));
+        // It squeezes only what is above both 76 and where he already is: squeezing from 76 put
+        // half the young men already at 79 to 81 under their own level, so they never grew again
+        // and the world's 80s were not replaced (docs/youth.md).
+        var floor = Math.Max(RarefiedFrom, level);
+        if (reach > floor)
+            // and the higher he already is, the harder each further point: an 83 has less of the
+            // room above him than a 77 (the first run with the squeeze fixed doubled the world's 85s)
+            reach = floor + (int)Math.Round((reach - floor) * Math.Pow(rng.NextDouble(), RarefiedShape + (floor - RarefiedFrom) * 0.12));
+        // and 85 and better is the world's few dozen best. A second squeeze above 84 (and above
+        // where he already is, as before) keeps them that: with only the first, the 32 of the
+        // world file were 65 five seasons on and still rising (docs/youth.md).
+        var elite = Math.Max(EliteFrom, level);
+        if (reach > elite)
+            reach = elite + (int)Math.Round((reach - elite) * Math.Pow(rng.NextDouble(), EliteShape));
         return reach;
     }
 
@@ -229,13 +244,19 @@ public static class Growth
 
     const double RarefiedShape = 1.6;
 
+    const int EliteFrom = 84;
+
+    const double EliteShape = 0.5;
+
     /// <summary>
     /// Level points gained in half a season: a share of the room he has left below his ceiling,
     /// more the younger he is and the more he plays. It is only the climb. Growing old is the
     /// abilities' own business, each on its clock (<see cref="Ageing"/>), so from 28 to 32 a man can
     /// still be climbing what room he has while his legs go.
     /// </summary>
-    public static double Step(int level, int potential, int age, double playing, Random rng)
+    /// <param name="drive">His professionalism and determination together, 0 to 1 (Personality); an
+    /// ordinary man is a half. A driven one climbs up to a third faster, a man who coasts a third slower.</param>
+    public static double Step(int level, int potential, int age, double playing, Random rng, double drive = 0.5)
     {
         var room = Math.Max(0, potential - level);
         if (room == 0) return 0;
@@ -248,7 +269,7 @@ public static class Growth
             _ => 0,
         };
         if (rate == 0) return 0;
-        return room * rate * playing + (rng.NextDouble() - 0.5) * 0.8;
+        return room * rate * playing * (0.7 + 0.6 * Math.Clamp(drive, 0, 1)) + (rng.NextDouble() - 0.5) * 0.8;
     }
 
     /// <summary>

@@ -35,11 +35,9 @@ public sealed partial class CareerGame
         var c = Require();
         using var tx = _conn.BeginTransaction();
         // what he was on before he moved, which is what comes off his old club's wage bill
+        // (a man with no contract is on what his place in his squad would pay, as his club's bill has him: Uncontracted)
         var oldWage = _conn.ExecuteScalar<long?>("SELECT wage FROM contract WHERE player_id = @playerId", new { playerId }, tx)
-                      ?? _conn.Rows<(long Level, string BirthDate)>("SELECT level, birth_date FROM player WHERE id = @playerId",
-                              new { playerId }, tx)
-                          .Select(p => Economy.Wage(Economy.Value((int)p.Level, PlayerItem.AgeAt(p.BirthDate, d))))
-                          .FirstOrDefault();
+                      ?? (from is { } was ? Uncontracted(playerId, was, d, tx) : 0);
         db.Update(Schemas.Player, playerId, new Dictionary<string, object?> { ["club_id"] = to }, "career", tx);
         // sold is sold: he comes off the transfer list with the move (docs/selling.md), and
         // everything anybody was still arguing about him is over (docs/negotiation.md)
@@ -92,7 +90,21 @@ public sealed partial class CareerGame
             if (lines.Count == 0 && rng.NextDouble() >= BuyChance) continue;
             var strength = BestXi(club, squad).Strength;
             var firstTeam = squad.Where(p => p.Level >= strength - FirstTeamBelow).ToList();
-            if (lines.Count == 0 && firstTeam.Count >= FullSquad) continue;
+            // a full squad still plans ahead: for a man of its side who is going with nobody to take
+            // his place, and, now and then, for a boy who will one day start (as out in the world:
+            // CareerGame.WorldMarket, Successor and the young the market buys for what they will be)
+            if (lines.Count == 0 && firstTeam.Count >= FullSquad)
+            {
+                if (LeagueSuccessor(club, squad, d) is { } going)
+                {
+                    var replacing = TryBuy(club, squad, LineCover.PositionsOf(going.Line, Formations.ByName(ShapeOf(club))), d, rng, going.Level - SuccessorBelow);
+                    if (replacing != null) deals.Add(replacing);
+                }
+                else if (squad.Count(p => p.Age <= TalentAge && PotentialOf(p.Id, p.Level, p.Age, club) >= strength - TalentShort) < TalentsHeld
+                         && TryBuy(club, squad, StyleOf(club).Wants.Keys.ToArray(), d, rng, talent: true) is { } boy)
+                    deals.Add(boy);
+                continue;
+            }
             // what his shape is short of, worst first: a manager who plays five at the back is in
             // the market for defenders, one who plays wingers is in the market for wingers
             var needs = Needs(club, firstTeam).OrderByDescending(n => n.Value).Select(n => n.Key).ToArray();
@@ -211,7 +223,9 @@ public sealed partial class CareerGame
     }
 
     /// <summary>One club's go at a player of a line, around its own level and within its budget. Returns the news, if it signed one.</summary>
-    string? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng)
+    /// <param name="least">The least a man will do: a departing starter's level, less a little (League successor).</param>
+    /// <param name="talent">Buying for what he will be: a boy of 21 or under whose ceiling is the club's eleven.</param>
+    string? TryBuy(long buyer, List<SquadPlayer> squad, int[] positions, DateOnly d, Random rng, int? least = null, bool talent = false)
     {
         var c = Require();
         var strength = BestXi(buyer, squad).Strength;
@@ -221,7 +235,8 @@ public sealed partial class CareerGame
         // the lines it is short of starters in, which is a reason to have back a man it sold
         var short_ = LineCover.Short(squad.Select(x => (x.Position, x.Level)).ToList(), Formations.ByName(ShapeOf(buyer))).ToHashSet();
         var forShortLine = positions.Any(x => short_.Contains(LineCover.Of(x)));
-        var candidates = OnTheMarket(positions, (int)strength - 3, (int)strength + 5, buyer, rng.Next(100_000), d)
+        var candidates = OnTheMarket(positions, talent ? (int)strength - 12 : least ?? (int)strength - 3, (int)strength + 5, buyer, rng.Next(100_000), d)
+            .Where(p => !talent || p.Age <= TalentAge && PotentialOf(p.Id, p.Level, p.Age, p.Club) >= strength - TalentShort)
             // and a keeper only from a club that can spare him (CareerGame.Youth, MinKeepers)
             // and only a man his club can spare: not one whose line it would leave short of starters,
             // nor a keeper it has only two of (Sim/LineCover.cs)
@@ -248,7 +263,7 @@ public sealed partial class CareerGame
         var status = StatusIn(squad, p.Id, p.Level, p.Age);
         // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
         var wage = WageOffered(value, status, p.Club == null ? 0 : ContractOf(p.Id)?.Wage ?? 0, money.Wage - bill, p.Age,
-            p.Club == null ? MonthsFree(p.Id, d) : 0);
+            p.Club == null ? MonthsFree(p.Id, d) : 0, PayScale(buyer));
         if (bill + wage > money.Wage) return null;
         if (!Goes(p.Id, p.Level, p.Age, strength, wage, p.Club, buyer).Goes) return null;
         var years = Contracts.Years(p.Age, rng);
@@ -279,6 +294,34 @@ public sealed partial class CareerGame
         var from = ClubName(p.Club.Value);
         Move(p.Id, p.Club, buyer, fee, wage, years, status, clause, d);
         return $"{ClubName(buyer)} sign {p.Name} from {from} for €{Money(fee)}.";
+    }
+
+    /// <summary>
+    /// The man of a league club's side it is about to lose with nobody to replace him: going at the
+    /// end of a deal he has not renewed, let go when he asked, held from a move he wanted, or old
+    /// enough that he soon will be — as out in the world (Successor).
+    /// </summary>
+    Going? LeagueSuccessor(long club, List<SquadPlayer> squad, DateOnly d)
+    {
+        var shape = Formations.ByName(ShapeOf(club));
+        var starting = LineCover.StartingMen(squad.Select(p => (p.Id, p.Position, p.Level)), shape);
+        var going = _conn.Rows<long>("""
+            SELECT k.player_id FROM contract k
+            LEFT JOIN career_renewal r ON r.player_id = k.player_id AND r.club_id = k.club_id AND r.contract_ends = k.ends
+            WHERE k.club_id = @club AND k.ends <= @year AND coalesce(r.answer, '') <> @signed
+            UNION SELECT player_id FROM career_suitor WHERE club_id = @club
+            UNION SELECT player_id FROM career_world_request WHERE club_id = @club AND granted = 1
+            """, new { club, year = Iso(d.AddYears(1)), signed = RenewalAnswers.Signed }).ToHashSet();
+        foreach (var p in squad.Where(p => starting.Contains(p.Id)).OrderByDescending(p => p.Level))
+        {
+            if (!going.Contains(p.Id) && p.Age < (p.Position == Positions.GK ? KeeperGoing : OutfieldGoing)) continue;
+            var line = LineCover.Of(p.Position);
+            var covered = squad.Any(q => q.Id != p.Id && !starting.Contains(q.Id) && LineCover.Of(q.Position) == line
+                                         && (q.Level >= p.Level - SuccessorBelow
+                                             || q.Age <= TalentAge + 2 && PotentialOf(q.Id, q.Level, q.Age, club) >= p.Level));
+            if (!covered) return new Going(line, p.Level);
+        }
+        return null;
     }
 
     /// <summary>A player another club could sign, with what he is good at, so a manager can weigh him.</summary>
@@ -405,7 +448,7 @@ public sealed partial class CareerGame
         var p = Player(o.PlayerId);
         var status = StatusIn(buyerSquad, p.Id, p.Level, p.Age);
         var rng = Seeded.Rng(c.Seed, 9, offerId);
-        Move(p.Id, club, o.BuyerId, fee, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age),
+        Move(p.Id, club, o.BuyerId, fee, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age, scale: PayScale(o.BuyerId)),
             Contracts.Years(p.Age, rng), status, Contracts.ReleaseClause(p.Value, rng), c.Date);
         var text = $"{p.Name} has joined {o.Buyer} for €{Money(fee)}.";
         Send(c.Date, "transfer", $"{p.Name} sold", text, "player", p.Id);
@@ -429,7 +472,7 @@ public sealed partial class CareerGame
     {
         var p = Player(playerId);
         var status = StatusIn(Squad(buyer, d), p.Id, p.Level, p.Age);
-        Turned(playerId, club, buyer, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age), d);
+        Turned(playerId, club, buyer, Contracts.Demand(p.Value, status, p.Contract?.Wage ?? 0, staying: false, p.Age, scale: PayScale(buyer)), d);
     }
 
     /// <summary>The last day a bid made on this date can be answered: a week, or the window's

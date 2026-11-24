@@ -94,7 +94,7 @@ public class ThinSquadTests
     static List<(string Club, int Squad)> Squads(WorldDb db, string competition) =>
         db.Connection.Query<(string Club, int Squad)>("""
             SELECT c.name, count(p.id) FROM club c JOIN competition co ON co.id = c.competition_id
-            LEFT JOIN player p ON p.club_id = c.id
+            LEFT JOIN player p ON p.club_id = c.id AND coalesce(p.youth, 0) = 0
             WHERE co.source_name = @competition GROUP BY c.id ORDER BY c.name
             """, new { competition }).ToList();
 
@@ -116,7 +116,7 @@ public class ThinSquadTests
         var made = db.Connection.Query<(string Name, long Position, long Level, string Birth)>("""
             SELECT p.name, p.registered_position, p.level, p.birth_date FROM player p
             JOIN club c ON c.id = p.club_id JOIN competition co ON co.id = c.competition_id
-            WHERE p.generated = 1 AND co.source_name = 'Second Flight'
+            WHERE p.generated = 1 AND coalesce(p.youth, 0) = 0 AND co.source_name = 'Second Flight'
             """).ToList();
         Assert.Equal(44, made.Count);
         // young, and playing at about the level of the league he was brought through into

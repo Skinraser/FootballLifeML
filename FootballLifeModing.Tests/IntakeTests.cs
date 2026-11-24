@@ -19,13 +19,38 @@ public class IntakeTests
         return (tmp, db, clubs, game);
     }
 
-    [Fact]
-    public void A_bigger_academy_takes_more_boys_but_never_a_crowd()
+    /// <summary>
+    /// Four men stopped at every club over the season, so the intake has something to replace: a
+    /// career just started has lost nobody, and the world takes in what it lost.
+    /// </summary>
+    static void RetireFour(FootballLifeModing.Data.WorldDb db)
     {
-        Assert.Equal(2, Intake.Count(0, 0.0));
-        Assert.Equal(5, Intake.Count(100, 0.4));
-        Assert.True(Intake.Count(40, 0.5) is 3 or 4);
-        Assert.True(Intake.Count(100, 0.99) <= 6);
+        var clubs = db.Connection.Query<long>("SELECT id FROM club WHERE competition_id IS NOT NULL").ToList();
+        var rows = clubs.SelectMany((c, i) => Enumerable.Range(0, 4).Select(k => new { id = -(i * 10 + k + 1), club = c })).ToList();
+        db.Connection.Execute("INSERT OR IGNORE INTO player_retired (player_id, club_id, on_date) VALUES (@id, @club, '2027-05-01')", rows);
+    }
+
+    [Fact]
+    public void The_world_takes_in_what_a_world_its_size_loses_in_a_year()
+    {
+        // a world of 600 club players takes in 30 boys a year, however many stopped this year
+        Assert.Equal(30, Intake.WorldIntake(600), 6);
+        // three clubs, academies 20, 50 and 80; the world lost 30 men, 20 of them from the second
+        int[] academies = [20, 50, 80];
+        int[] own = [0, 20, 10];
+        var shares = academies.Select((a, i) => Intake.Share(own[i], a, 30, academies.Sum(), 30)).ToArray();
+        // half where the men stopped, half by academy, adding up to the world's intake
+        Assert.Equal(30, shares.Sum(), 6);
+        // a year nobody stopped still brings boys in, by academy
+        var quiet = academies.Select(a => Intake.Share(0, a, 0, academies.Sum(), 30)).ToArray();
+        Assert.Equal(30, quiet.Sum(), 6);
+        Assert.True(quiet[2] > quiet[1] && quiet[1] > quiet[0]);
+        Assert.True(shares[1] > shares[2] && shares[2] > shares[0]);
+        Assert.True(shares[0] > 0, "a club that lost nobody still has a share by its academy");
+        // a share becomes whole boys, the odd one by the roll
+        Assert.Equal(2, Intake.Count(2.4, 0.5));
+        Assert.Equal(3, Intake.Count(2.4, 0.7));
+        Assert.Equal(0, Intake.Count(0, 0.99));
     }
 
     [Fact]
@@ -70,20 +95,48 @@ public class IntakeTests
         using (db)
         {
             var day = new DateOnly(2027, 6, 30);
+            RetireFour(db);
+            // the boys the career started with are not this summer's
+            var before = db.Connection.Query<long>("SELECT id FROM player WHERE youth = 1").ToHashSet();
+            var world = (int)db.Connection.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id IS NOT NULL");
             var made = game.YearlyIntake(day);
-            Assert.True(made >= 2 * clubs.Count, $"{made} boys for {clubs.Count} clubs");
+            // the world's yearly intake, each club's share made whole by its own roll
+            Assert.InRange(made, Intake.WorldIntake(world) - clubs.Count, Intake.WorldIntake(world) + clubs.Count);
             var boys = db.Connection.Query<(long Club, long Level, string Birth, long? Potential)>("""
                 SELECT p.club_id, p.level, p.birth_date, g.potential FROM player p LEFT JOIN player_growth g ON g.player_id = p.id
-                WHERE p.youth = 1
-                """).ToList();
+                WHERE p.youth = 1 AND p.id NOT IN @before
+                """, new { before }).ToList();
             Assert.Equal(made, boys.Count);
-            Assert.All(clubs, c => Assert.Contains(boys, b => b.Club == c));
+            Assert.True(boys.Select(b => b.Club).Distinct().Count() >= clubs.Count / 2, "the boys are spread over the clubs");
             Assert.All(boys, b => Assert.True(b.Potential >= b.Level, "a ceiling is never below what he already is"));
             Assert.All(boys, b => Assert.InRange((day.DayNumber - DateOnly.Parse(b.Birth).DayNumber) / 365.25, 15, 17));
 
             // and the boys are in the academy, not the squad the club picks from
             var club = clubs[3];
-            Assert.Equal(boys.Count(b => b.Club == club), game.Academy(club, day).Count);
+            Assert.Equal(boys.Count(b => b.Club == club) + before.Count(id => db.Connection.ExecuteScalar<long>(
+                "SELECT club_id FROM player WHERE id = @id", new { id }) == club), game.Academy(club, day).Count);
+        }
+    }
+
+    [Fact]
+    public void A_career_starts_with_the_boys_the_world_file_leaves_out()
+    {
+        var (tmp, db, clubs, game) = Career();
+        using (tmp)
+        using (db)
+        {
+            // the test league has one man of 17 at each club and nobody younger: the years of 15 and
+            // 16 are made up to the year of 17, shared out by academy
+            var start = new DateOnly(2026, 7, 1);
+            var boys = db.Connection.Query<string>("SELECT birth_date FROM player WHERE youth = 1").ToList();
+            var ages = boys.Select(b => (int)((start.DayNumber - DateOnly.Parse(b).DayNumber) / 365.25)).ToList();
+            Assert.All(ages, a => Assert.InRange(a, 15, 16));
+            Assert.InRange(ages.Count(a => a == 15), clubs.Count - 4, clubs.Count + 4);
+            Assert.InRange(ages.Count(a => a == 16), clubs.Count - 4, clubs.Count + 4);
+            Assert.Empty(db.Connection.Query<long>("""
+                SELECT p.id FROM player p LEFT JOIN player_growth g ON g.player_id = p.id
+                WHERE p.youth = 1 AND (g.potential IS NULL OR g.potential < p.level)
+                """));
         }
     }
 
@@ -96,6 +149,7 @@ public class IntakeTests
             using (tmp)
             using (db)
             {
+                RetireFour(db);
                 game.YearlyIntake(new DateOnly(2027, 6, 30));
                 return db.Connection.Query<string>("""
                     SELECT p.name || ' ' || p.level || ' ' || g.potential FROM player p JOIN player_growth g ON g.player_id = p.id
@@ -114,6 +168,7 @@ public class IntakeTests
         using (db)
         {
             var day = new DateOnly(2027, 6, 30);
+            RetireFour(db);
             game.YearlyIntake(day);
             var other = clubs[5];
             // a club two deep everywhere and then some, so a boy has to earn a place to be kept
@@ -159,6 +214,7 @@ public class IntakeTests
         using (db)
         {
             var day = new DateOnly(2027, 6, 30);
+            RetireFour(db);
             game.YearlyIntake(day);
             var mine = clubs[3];
             var boy = game.Academy(mine, day)[0].Id;
@@ -166,7 +222,8 @@ public class IntakeTests
                 new { born = day.AddYears(-19).AddDays(-30).ToString("yyyy-MM-dd"), boy });
             game.AcademyDecisions(day);
             Assert.Equal(1L, db.Connection.ExecuteScalar<long>("SELECT youth FROM player WHERE id = @boy", new { boy }));
-            Assert.Equal(1L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM message WHERE subject LIKE '%join the academy'"));
+            // the intake's message, and the one the career started with
+            Assert.Equal(2L, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM message WHERE subject LIKE '%join the academy'"));
         }
     }
 
@@ -208,6 +265,7 @@ public class IntakeTests
             var day = new DateOnly(2027, 6, 30);
             game.MoveAcademies(day);
             Assert.Equal(before - 1_000_000, db.Connection.ExecuteScalar<long>("SELECT balance FROM career_club WHERE club_id = @mine", new { mine }));
+            RetireFour(db);
             game.YearlyIntake(day);
             var keepers = (double)game.Academy(mine, day).Count(p => p.Position == 0);
             var others = clubs.Where(c => c != mine).Average(c => game.Academy(c, day).Count(p => p.Position == 0));

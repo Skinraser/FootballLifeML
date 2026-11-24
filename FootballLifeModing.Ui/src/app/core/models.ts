@@ -467,12 +467,12 @@ export interface EntryRules {
   rows: AccessRow[];
   holders: HolderEntry[];
   /** from: another competition of the body whose results fill them when the stage is drawn (the Euro play-offs' Nations League group winners). */
-  extra: { name: string; count: number; stage: string; rule: string; from?: string | null; stages?: string[]; places?: number[]; fallback?: string[]; yearsBefore?: number | null }[];
+  extra: { name: string; count: number; stage: string; rule: string; from?: string | null; stages?: string[]; places?: number[]; fallback?: string[]; fallbackBy?: string; yearsBefore?: number | null }[];
   members: { code: string; only: string[]; note: string }[];
   notes: string[];
 }
 
-export interface Flow { who: string; places: number[]; best: number | null; worst?: number | null; to: string; next: boolean; }
+export interface Flow { who: string; places: number[]; best: number | null; worst?: number | null; sameMatches?: boolean; to: string; next: boolean; }
 
 export interface StageDef {
   id: string;
@@ -497,6 +497,8 @@ export interface StageDef {
   drawRules: string[];
   /** Groups of two sizes: the teams of this stage of another competition go in the smaller ones. */
   smallGroups?: { competition: string; stage: string; yearsBefore?: number | null } | null;
+  /** Groups: the file's own edition's groups as the real draw made them, by association code; later editions are drawn. */
+  firstGroups?: string[][];
   out: Flow[];
   dates: string[];
   venue: string | null;

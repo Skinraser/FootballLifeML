@@ -147,7 +147,43 @@ public sealed partial class CareerGame
     /// A reserve side takes none: its parent's academy feeds it.
     /// </summary>
     /// <returns>How many boys came in.</returns>
-    internal int YearlyIntake(DateOnly d)
+    internal int YearlyIntake(DateOnly d) => TakeIn(d, first: false);
+
+    /// <summary>
+    /// The academies the world file does not list, on a career's first day. The file holds whole
+    /// first-team squads but hardly any boys: 63 of 15 and 1,731 of 16 at clubs, against 7,516 of 17.
+    /// Without them the youngest years of the world were a hole that took a decade to grow out of,
+    /// and the world grew older every season (docs/youth.md). So the years of 15 and 16 are made up
+    /// to the size of the file's own year of 17, shared out by academy rating, the boys made exactly
+    /// as an intake makes them.
+    /// </summary>
+    /// <returns>How many boys came in.</returns>
+    internal int StartingAcademies(DateOnly d) => TakeIn(d, first: true);
+
+    /// <summary>How many boys of each age the world is short of on a career's first day (<see cref="StartingAcademies"/>).</summary>
+    Dictionary<int, int> MissingYearGroups(DateOnly d)
+    {
+        int Count(int age) => (int)_conn.ExecuteScalar<long>(
+            "SELECT count(*) FROM player WHERE club_id IS NOT NULL AND birth_date > @from AND birth_date <= @to",
+            new { from = Iso(d.AddYears(-age - 1)), to = Iso(d.AddYears(-age)) });
+        var year = Count(Intake.YoungestDecided);
+        return new[] { 15, 16 }.ToDictionary(age => age, age => Math.Max(0, year - Count(age)));
+    }
+
+    static IEnumerable<int> YearsBoys(double share, Random rng)
+    {
+        for (var i = Intake.Count(share, rng.NextDouble()); i > 0; i--)
+            yield return Intake.Age(rng.NextDouble());
+    }
+
+    static IEnumerable<int> StartingBoys(Dictionary<int, int> missing, int academy, double academySum, Random rng)
+    {
+        foreach (var (age, short_) in missing.OrderBy(x => x.Key))
+            for (var i = Intake.Count(academySum <= 0 ? 0 : short_ * Math.Clamp(academy, 0, 100) / academySum, rng.NextDouble()); i > 0; i--)
+                yield return age;
+    }
+
+    int TakeIn(DateOnly d, bool first)
     {
         var c = Require();
         var seed = c.Seed;
@@ -176,6 +212,17 @@ public sealed partial class CareerGame
             ? talent.Where(t => t.Value >= 60).OrderByDescending(t => t.Value).Select(t => t.Key).Take(20).ToList()
             : [];
         var heads = clubs.ToDictionary(x => x.Club, x => StaffAt(x.Club).With(StaffRole.Youth));
+        // as many boys as a world of this size loses in an ordinary year (Intake.WorldIntake),
+        // shared out half where men stopped this year and half by academy (Intake.Share)
+        var intake = Intake.WorldIntake((int)_conn.ExecuteScalar<long>("SELECT count(*) FROM player WHERE club_id IS NOT NULL"));
+        var retired = _conn.Rows<(long? Club, long Count)>(
+                "SELECT club_id, count(*) FROM player_retired WHERE on_date > @from AND on_date <= @to GROUP BY club_id",
+                new { from = Iso(d.AddYears(-1)), to = Iso(d) })
+            .ToList();
+        var worldRetired = (int)retired.Sum(r => r.Count);
+        var ownRetired = retired.Where(r => r.Club != null).ToDictionary(r => r.Club!.Value, r => (int)r.Count);
+        double academySum = academies.Values.Sum();
+        var missing = first ? MissingYearGroups(d) : [];
 
         var made = 0;
         var yours = new List<(string Name, int Position, int Age, int Level, int Potential)>();
@@ -185,13 +232,14 @@ public sealed partial class CareerGame
             var templates = new TemplatePool(_conn, db, tx);
             foreach (var (club, nation) in clubs)
             {
-                var rng = Seeded.Rng(seed, 31, club * 10_000 + d.Year);
+                var rng = Seeded.Rng(seed, first ? 32 : 31, club * 10_000 + d.Year);
                 var academy = academies[club];
                 var held = young.GetValueOrDefault(club) ?? [];
                 var odds = Intake.Odds(nation is { } n ? talent.GetValueOrDefault(n, 50) : 50, academy);
-                for (var i = Intake.Count(academy, rng.NextDouble()); i > 0; i--)
+                var boys = first ? StartingBoys(missing, academy, academySum, rng)
+                    : YearsBoys(Intake.Share(ownRetired.GetValueOrDefault(club), academy, worldRetired, academySum, intake), rng);
+                foreach (var age in boys)
                 {
-                    var age = Intake.Age(rng.NextDouble());
                     var position = Shortest(held, club == mine ? focus : null);
                     // boys from abroad, when that is what your head of youth looks for: half of
                     // them, from the countries with the most talent

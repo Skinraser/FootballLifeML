@@ -41,8 +41,11 @@ public sealed partial class CareerGame
     {
         var contracts = ContractsAt(clubId);
         var loans = LoanShares();
+        // a man without a contract is on what his place in the squad would pay him here (Uncontracted)
+        var rank = squad.OrderByDescending(p => p.Level).Select((p, i) => (p.Id, i)).ToDictionary(x => x.Id, x => x.i);
         long Wage(long id, int level, int age) =>
-            contracts.TryGetValue(id, out var k) ? k.Wage : Economy.Wage(Economy.Value(level, age));
+            contracts.TryGetValue(id, out var k) ? k.Wage
+                : Contracts.Wage(Economy.Value(level, age), SquadStatus.Of(rank.GetValueOrDefault(id), age), PayScale(clubId));
         // a player in on loan costs the club its share of his wages
         var bill = squad.Sum(p => loans.FirstOrDefault(l => l.PlayerId == p.Id) is { Club: var at } l && at == clubId
             ? Economy.Round(Wage(p.Id, p.Level, p.Age) * l.Share)
@@ -78,7 +81,7 @@ public sealed partial class CareerGame
                     var rng = Seeded.Rng(c.Seed, 3, p.Id);
                     var status = SquadStatus.Of(i, p.Age);
                     var value = Economy.Value(p.Level, p.Age);
-                    SignContract(p.Id, club, Contracts.Wage(value, status), Contracts.Years(p.Age, rng), status, season,
+                    SignContract(p.Id, club, Contracts.Wage(value, status, PayScale(club)), Contracts.Years(p.Age, rng), status, season,
                         at.AddYears(-rng.Next(0, 3)), Contracts.ReleaseClause(value, rng), tx);
                 }
                 if (growth.Contains(p.Id))
@@ -261,12 +264,12 @@ public sealed partial class CareerGame
         // every loan runs to the end of the season, so they all end here and the players go back
         // to the clubs that own them before anything counts a squad
         ReturnLoans(d);
-        // every club's academy: the boys of seventeen and over decided on, and a new year taken in
-        // behind them (docs/youth.md)
-        AcademySummer(d);
-        // and men nobody has signed since they were let go stop: at 30 after a window and more, younger
-        // after two years (docs/youth.md, part 8)
+        // men nobody has signed since they were let go stop: at 30 after a window and more, younger
+        // after two years (docs/youth.md, part 8). Before the intake, which replaces them.
         UnsignedRetirements(d);
+        // every club's academy: the boys of seventeen and over decided on, and a new year taken in
+        // behind them, as many as the world lost this year (docs/youth.md)
+        AcademySummer(d);
         // whoever retired or ran out of contract leaves a gap; a club too thin to field a side
         // brings youth through to fill it — the boys it already has before any that are invented,
         // which is how the world renews itself now that an academy is a squad of its own
@@ -363,7 +366,9 @@ public sealed partial class CareerGame
                     _conn.Execute("UPDATE player_growth SET potential = @potential WHERE player_id = @id",
                         new { potential = g.Potential, id = p.Id }, tx);
                 }
-                var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, rng);
+                var who = Personality.Of(c.Seed, p.Id);
+                var step = Growth.Step(p.Level, (int)g.Potential, p.Age, minutes, rng,
+                    (who.ProfessionalismShare + who.DeterminationShare) / 2);
                 // coaching brings a player on faster and lets him go more slowly; it never turns
                 // one into the other
                 var total = g.Fraction + (step > 0 ? step * factor : step / factor);
@@ -376,7 +381,7 @@ public sealed partial class CareerGame
                 }
                 // and from 28 his abilities age, each on its own clock (Sim/Ageing.cs)
                 var ageing = p.Age >= 28
-                    ? Ageing.Pace(minutes, Personality.Of(c.Seed, p.Id).ProfessionalismShare) / factor
+                    ? Ageing.Pace(minutes, who.ProfessionalismShare) / factor
                     : 0;
                 if (change != 0 || ageing > 0)
                     ChangeAbilities(p, change, tx, BiasFor(p.Id, club, myClub, emphasis, focuses), ageing,

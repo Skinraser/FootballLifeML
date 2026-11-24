@@ -202,13 +202,13 @@ public sealed partial class CareerGame
     {
         var share = Economy.Round(wage * wageShare / 100.0);
         // a club that would play him: short of players, with nobody better in his position, and
-        // able to pay its share of his wages. Clubs of the world, in his own country first.
+        // able to pay its share of his wages. Its academy boys are not its squad. Clubs of the world, in his own country first.
         return _conn.Rows<long>("""
             SELECT k.club_id FROM career_club k
             JOIN club c ON c.id = k.club_id
             JOIN (SELECT club_id, count(*) AS held,
                          sum(CASE WHEN registered_position = @position AND level >= @level THEN 1 ELSE 0 END) AS better
-                  FROM player WHERE club_id IS NOT NULL GROUP BY club_id) s ON s.club_id = c.id
+                  FROM player WHERE club_id IS NOT NULL AND coalesce(youth, 0) = 0 GROUP BY club_id) s ON s.club_id = c.id
             WHERE c.competition_id IS NOT NULL AND c.id <> @mine AND c.kind = 0
               AND s.held < @full AND s.better = 0
               AND k.wage_budget - k.wage_bill >= @share
@@ -260,7 +260,7 @@ public sealed partial class CareerGame
             var rng = Seeded.Rng(Require().Seed, 25, loan.PlayerId);
             var status = StatusIn(squad, loan.PlayerId, level, age);
             Move(loan.PlayerId, loan.OwnerClubId, loan.ClubId, fee,
-                Contracts.Demand(Economy.Value(level, age), status, wage, staying: false, age), Contracts.Years(age, rng), status,
+                Contracts.Demand(Economy.Value(level, age), status, wage, staying: false, age, scale: PayScale(loan.ClubId)), Contracts.Years(age, rng), status,
                 Contracts.ReleaseClause(Economy.Value(level, age), rng), d);
             return;
         }

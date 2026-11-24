@@ -71,6 +71,29 @@ public class PotentialTests
     }
 
     [Fact]
+    public void A_good_young_man_is_never_given_a_ceiling_below_himself()
+    {
+        // the squeeze on the very top used to start at 76 for everybody, so half the 80s of 22 were
+        // handed a ceiling under their own level and never grew again
+        foreach (var level in new[] { 77, 80, 83 })
+        {
+            var rolled = Roll(level, 22, academy: 70);
+            Assert.All(rolled, p => Assert.True(p >= level, $"a {level} of 22 was given {p}"));
+            Assert.True(rolled.Average() - level > 1, $"a {level} of 22 has {rolled.Average() - level:0.0} to come on average");
+        }
+    }
+
+    [Fact]
+    public void A_driven_young_man_climbs_faster_than_one_who_coasts()
+    {
+        double Mean(double drive) => Enumerable.Range(0, 400).Select(i => Growth.Step(70, 78, 21, 0.8, new Random(i), drive)).Average();
+        var driven = Mean(1.0);
+        var ordinary = Mean(0.5);
+        var coasting = Mean(0.0);
+        Assert.True(driven > ordinary * 1.2 && ordinary > coasting * 1.2, $"driven {driven:0.00}, ordinary {ordinary:0.00}, coasting {coasting:0.00}");
+    }
+
+    [Fact]
     public void A_boy_who_does_not_play_loses_what_he_could_have_been()
     {
         // same player, same ceiling, one of them in the side and one of them not

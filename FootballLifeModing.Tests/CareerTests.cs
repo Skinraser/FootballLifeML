@@ -234,6 +234,8 @@ public class CareerTests
         using (tmp)
         using (db)
         {
+            // the made-up league's oldest are 36, and most men play on to 38: make them old enough to stop
+            db.Connection.Execute("UPDATE player SET birth_date = '1985-03-01' WHERE birth_date LIKE '1990%'");
             var game = new CareerGame(db);
             game.Start("Test Manager", clubs[3], season: 2026, seed: 11);
             var before = db.Connection.Rows<(long Id, long Level, string Birth)>("SELECT id, level, birth_date FROM player")
@@ -394,7 +396,8 @@ public class CareerTests
         // a living wage against almost nothing, the man at the top a fraction of what he'd fetch
         Assert.True(Economy.Value(62, 27) / Economy.Wage(Economy.Value(62, 27))
                   < Economy.Value(82, 27) / Economy.Wage(Economy.Value(82, 27)));
-        Assert.Equal(Economy.WageFloor, Economy.Wage(Economy.Value(40, 27)));
+        // and there is no least wage: a man of 40 is paid next to nothing, not a professional's floor
+        Assert.InRange(Economy.Wage(Economy.Value(40, 27)), 1, Economy.WageFloor - 1);
         Assert.True(Contracts.Demand(1_000_000, SquadStatus.Key, 0, staying: false, 27) > Contracts.Demand(1_000_000, SquadStatus.Backup, 0, staying: false, 27));
     }
 

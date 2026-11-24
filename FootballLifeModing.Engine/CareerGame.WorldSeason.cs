@@ -735,6 +735,7 @@ public sealed partial class CareerGame
             PlayCupDay(d);
             PlayPlayoffDay(d);
             PlayContinentalDay(d);
+            PayCupMoney();
         }
     }
 

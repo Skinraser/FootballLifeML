@@ -155,6 +155,8 @@ public sealed partial class CareerGame
         // and the veterans a club can reach for above its usual band: who is bankrolled, and where
         // each man past thirty comes from (Veteran)
         ReadVeterans(d, known);
+        // and who at the world's clubs is on his way out, whom a club plans to replace (Successor)
+        ReadGoing(d);
         // and nobody signs the same man twice in a day, now that two countries can want him
         var taken = new HashSet<long>();
         foreach (var n in countries)
@@ -235,11 +237,14 @@ public sealed partial class CareerGame
             // can be, not one in four, and so is one with fewer than two keepers
             var needy = ShortLines(club).Count > 0 || Cover(club).Keepers < MinKeepers;
             var short_ = held.GetValueOrDefault(club.Club) < WorldShortSquad;
-            if (!needy && !short_ && rng.NextDouble() >= WorldBuyChance) continue;
+            // a club about to lose a man from its side with nobody to take his place is in the
+            // market every day for one, as a club short of a line is (Successor)
+            var going = needy ? null : Successor(club, shelf);
+            if (!needy && !short_ && going == null && rng.NextDouble() >= WorldBuyChance) continue;
             // a first team as big as a squad needs takes only a man who would walk into its eleven
             var eleven = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
             var full = club.Squad.Count(p => p.Level >= eleven - FirstTeamBelow) >= WorldFullSquad;
-            Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy);
+            Sign(club, shelf, at, byClub, held, sold, d, rng, upgradesOnly: full && !needy && going == null, replacing: going);
         }
         // and the ones with a youngster who is not getting a game send him out (CareerGame.Loans)
         LoansIn(traders, at, held, sold, d, seed);
@@ -354,6 +359,67 @@ public sealed partial class CareerGame
             reach, shared);
     }
 
+    // ---- planning ahead: the man who is going, and the boy who will come ----
+
+    /// <summary>A man of a club's side it is about to lose: his line, and how good he is.</summary>
+    internal sealed record Going(int Line, int Level);
+
+    /// <summary>The men at the world's clubs who are on their way out (<see cref="ReadGoing"/>), read once a day.</summary>
+    HashSet<long> _going = [];
+
+    /// <summary>How close to a departing man a successor has to be: three levels, or younger and on his way there.</summary>
+    const int SuccessorBelow = 3;
+
+    /// <summary>The age from which a club starts to plan for a man's going: past it he has a season or two left at its level.</summary>
+    const int OutfieldGoing = 33, KeeperGoing = 35;
+
+    /// <summary>How old a boy a club buys for what he will be may be.</summary>
+    const int TalentAge = 21;
+
+    /// <summary>How far short of the club's eleven a boy's reach may be and still be worth bringing on.</summary>
+    const double TalentShort = 1.0;
+
+    /// <summary>How many such boys a club holds at once: past that it plays them, lends them or sells them.</summary>
+    const int TalentsHeld = 3;
+
+    /// <summary>
+    /// Who is going: a man whose deal ends within a year and has not signed again, who has asked to
+    /// go and been let, or who wanted a move his club turned down (CareerGame.Suitors).
+    /// </summary>
+    void ReadGoing(DateOnly d) =>
+        _going = _conn.Rows<long>("""
+            SELECT k.player_id FROM contract k JOIN player p ON p.id = k.player_id AND p.club_id = k.club_id
+            LEFT JOIN career_renewal r ON r.player_id = k.player_id AND r.club_id = k.club_id AND r.contract_ends = k.ends
+            WHERE k.ends <= @year AND coalesce(r.answer, '') <> @signed
+            UNION SELECT player_id FROM career_suitor
+            UNION SELECT player_id FROM career_world_request WHERE granted = 1
+            """, new { year = Iso(d.AddYears(1)), signed = RenewalAnswers.Signed }).ToHashSet();
+
+    /// <summary>
+    /// The man of a club's side it is about to lose and has nobody to replace, if there is one: one
+    /// who is going (<see cref="ReadGoing"/>) or old enough that he soon will be, in a line where no
+    /// man outside the side is near his level or young enough to reach it. A top club does not
+    /// wait for its centre-back to leave on a free before it looks for the next one.
+    /// </summary>
+    Going? Successor(Trader club, Shelf shelf)
+    {
+        var starting = Best(club).Men;
+        foreach (var p in club.Squad.Where(p => starting.Contains(p.Id)).OrderByDescending(p => p.Level))
+        {
+            var leaving = _going.Contains(p.Id) || p.Age >= (p.Position == Positions.GK ? KeeperGoing : OutfieldGoing);
+            if (!leaving) continue;
+            var line = LineCover.Of(p.Position);
+            var covered = club.Squad.Any(q => q.Id != p.Id && !starting.Contains(q.Id) && LineCover.Of(q.Position) == line
+                                              && (q.Level >= p.Level - SuccessorBelow || q.Age <= TalentAge + 2 && shelf.Of(q) >= p.Level));
+            if (!covered) return new Going(line, p.Level);
+        }
+        return null;
+    }
+
+    /// <summary>How many boys a club already holds who may one day start for it.</summary>
+    static int Talents(Trader club, Shelf shelf, double strength) =>
+        club.Squad.Count(p => p.Age <= TalentAge && shelf.Of(p) >= strength - TalentShort);
+
     /// <summary>
     /// How far above its usual band a club reaches for a man past his best whom it can draw: a club
     /// whose owners bankroll it, or one that is home to him. It pays what a club five or more levels
@@ -418,8 +484,14 @@ public sealed partial class CareerGame
 
     /// <summary>One club's go at the line it is shortest of, within what it can pay.</summary>
     void Sign(Trader club, Shelf shelf, Dictionary<long, long> at, Dictionary<long, Trader> byClub,
-              Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng, bool upgradesOnly = false, bool lineFirst = true)
+              Dictionary<long, int> held, HashSet<long> sold, DateOnly d, Random rng, bool upgradesOnly = false, bool lineFirst = true,
+              Going? replacing = null, bool talent = false)
     {
+        // a club with no room left in its wage budget can pay nobody, so it does not go looking: a
+        // club over its budget is in the market every day for the line it is short of, and walking
+        // the whole day's shelf to find a man it could not pay was most of what a window cost
+        // once budgets came from income (ClubFinance.WageBudget)
+        if (club.Bill > 0 && club.Bill >= club.Wage) return;
         var strength = club.Squad.OrderByDescending(p => p.Level).Take(11).Average(p => (double)p.Level);
         // the same manager as picks the side picks the signing (CareerGame.Managers). Out here the
         // pool is a whole country read at once, so his abilities are not in it and the manager's
@@ -434,7 +506,9 @@ public sealed partial class CareerGame
         var shortLine = lineFirst && (lines.Count > 0 || Cover(club).Keepers < MinKeepers);
         var forLine = !lineFirst ? null
             : Cover(club).Keepers < MinKeepers ? LineCover.Keeper
-            : lines.Count > 0 ? lines[0] : (int?)null;
+            : lines.Count > 0 ? lines[0]
+            // the line of the man it is about to lose
+            : replacing?.Line;
         var shape = Formations.ByName(ShapeOf(club.Club));
         var squadLines = club.Squad.Select(x => (x.Position, x.Level)).ToList();
         // a club with a squad already shops for the weakest place in its eleven, not for a
@@ -448,7 +522,9 @@ public sealed partial class CareerGame
                 : [style.Wants.Keys.ElementAt(rng.Next(style.Wants.Count))];
         // what it really pays: the source data's whole lists of youth and reserves priced at a
         // first-team wage came to more than a big club's wage budget, so none of them could add a man
-        var bill = club.Bill > 0 ? club.Bill : club.Squad.Sum(p => Economy.Wage(Economy.Value(p.Level, p.Age)));
+        var bill = club.Bill > 0 ? club.Bill
+            : club.Squad.OrderByDescending(p => p.Level).Select((p, rank) => Contracts.Wage(Economy.Value(p.Level, p.Age),
+                SquadStatus.Of(rank, p.Age), PayScale(club.Club))).Sum();
 
         // what a club sees when it looks at a man: not only the player he is, but the one he is
         // going to be. A nineteen-year-old three levels below your eleven with another ten in him
@@ -492,7 +568,13 @@ public sealed partial class CareerGame
             // shape starts in his line, whatever the rest of the eleven is worth
             .Where(p => !upgradesOnly || LineCover.WouldStart(squadLines, shape, p.Position, p.Level))
             // bought to fill a line, he has to be good enough to play in it
-            .Where(p => forLine == null || p.Level >= strength - LineCover.StarterBelow)
+            .Where(p => forLine == null || (replacing is { } r && forLine == r.Line
+                // bought to take a departing man's place: as good as him, near enough, or young
+                // enough to become it
+                ? p.Level >= r.Level - SuccessorBelow || p.Age <= TalentAge + 2 && Reach(p) >= r.Level
+                : p.Level >= strength - LineCover.StarterBelow))
+            // bought for what he will be: young, and good enough one day to start here
+            .Where(p => !talent || p.Age <= TalentAge && Reach(p) >= strength - TalentShort)
             // nobody sells a man it cannot spare: one whose line would be left with fewer starters
             // than its shape needs, or a keeper it has only two of. Werder Bremen once sold two
             // keepers in a summer, lost the third at the end of his contract and played a
@@ -511,6 +593,10 @@ public sealed partial class CareerGame
             if (forLine != null && lineFirst)
                 Sign(club, shelf, at, byClub, held, sold, d, rng,
                     upgradesOnly: club.Squad.Count(x => x.Level >= strength - FirstTeamBelow) >= WorldFullSquad, lineFirst: false);
+            // nobody who would improve its eleven: a club with the money looks for a boy who will,
+            // so long as it is not already holding as many as it can bring on
+            else if (upgradesOnly && !talent && Talents(club, shelf, strength) < TalentsHeld)
+                Sign(club, shelf, at, byClub, held, sold, d, rng, lineFirst: false, talent: true);
             return;
         }
 
@@ -520,7 +606,7 @@ public sealed partial class CareerGame
         var seller = at.GetValueOrDefault(p.Id);
         // what it offers him a week, and whether he will come for it at all (CareerGame.Wishes)
         var paid = seller != 0 ? ContractOf(p.Id)?.Wage ?? 0 : 0;
-        var wage = WageOffered(value, status, paid, club.Wage - bill, p.Age, seller == 0 ? MonthsFree(p.Id, d) : 0);
+        var wage = WageOffered(value, status, paid, club.Wage - bill, p.Age, seller == 0 ? MonthsFree(p.Id, d) : 0, PayScale(club.Club));
         // a club reaching down to him makes up the step down in money, as far as its room allows:
         // a tenth more for every level he drops beyond the few nobody minds
         if (Veteran(club, p) && p.Level - strength > 3)
