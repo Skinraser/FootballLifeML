@@ -107,7 +107,7 @@ public class OppositionTests
                     """, new { club = mine }) >= matches
                 && game.NextToPlay(mine) != null) break;
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
         Assert.True(game.NextToPlay(mine) != null,

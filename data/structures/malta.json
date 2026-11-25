@@ -261,5 +261,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mal-1",
+        "clubs": [
+          "Floriana",
+          "Marsaxlokk",
+          "Ħamrun Spartans",
+          "Valletta",
+          "Sliema Wanderers",
+          "Gżira United",
+          "Hibernians",
+          "Birkirkara",
+          "Żabbar St. Patrick",
+          "Mosta",
+          "Naxxar Lions",
+          "Tarxien Rainbows"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mal-cup",
+        "winner": "Valletta",
+        "runner_up": "Gżira United"
+      }
+    ],
+    "verify": [
+      "Malta uses Opening and Closing rounds plus a Final Four; there is no official single table. Places 1-4 follow the Final Four (Floriana beat Marsaxlokk in the final; Ħamrun beat Valletta for 3rd). Places 5-8 are approximate (rough aggregate of the two rounds). Places 9-12 follow the relegation play-offs (Mosta and Żabbar stayed up; Naxxar and Tarxien relegated). Opening Round winner: Ħamrun; Closing Round winner: Floriana. FA Trophy final 23 May 2026: Valletta 2-1 Gżira."
+    ]
   }
 }

@@ -2,20 +2,20 @@
   "country": 144,
   "name": "Argentina",
   "season": {
-    "starts": "2027-01-22",
-    "ends": "2027-12-31",
+    "starts": "2026-01-22",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-04",
-        "closes": "2027-02-26"
+        "opens": "2026-01-04",
+        "closes": "2026-02-26"
       },
       {
-        "opens": "2027-07-05",
-        "closes": "2027-08-06"
+        "opens": "2026-07-05",
+        "closes": "2026-08-06"
       }
     ],
     "verify": [
-      "Argentine football runs in calendar years; the career's season is the 2027 one, and its dates are the real 2026 calendar carried on a year: the Liga Profesional ran 22 January to 12 December 2026",
+      "Argentine football runs in calendar years; the file describes the 2026 season, on the real 2026 calendar: the Liga Profesional ran 22 January to 12 December 2026 (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "AFA registration windows are approximate (a summer window around Jan-Feb and a mid-year one in Jul-Aug)",
       "the season ends on 31 December so the Primera Nacional's Reducido final (19 December) falls inside it"
     ]
@@ -37,8 +37,8 @@
             "name": "Apertura",
             "rounds": 1,
             "dates": {
-              "first": "2027-01-22",
-              "last": "2027-05-02"
+              "first": "2026-01-22",
+              "last": "2026-05-02"
             },
             "playoff": {
               "name": "Apertura knockout",
@@ -49,15 +49,15 @@
               ],
               "annual": 0,
               "format": "",
-              "final": "2027-05-24"
+              "final": "2026-05-24"
             }
           },
           {
             "name": "Clausura",
             "rounds": 1,
             "dates": {
-              "first": "2027-07-23",
-              "last": "2027-11-14"
+              "first": "2026-07-23",
+              "last": "2026-11-14"
             },
             "playoff": {
               "name": "Clausura knockout",
@@ -68,7 +68,7 @@
               ],
               "annual": 0,
               "format": "",
-              "final": "2027-12-12"
+              "final": "2026-12-12"
             }
           }
         ],
@@ -80,8 +80,8 @@
         "interzonal": 1
       },
       "dates": {
-        "first": "2027-01-22",
-        "last": "2027-12-12"
+        "first": "2026-01-22",
+        "last": "2026-12-12"
       },
       "points": {
         "win": 3,
@@ -127,8 +127,8 @@
       "clubs": 36,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-13",
-        "last": "2027-11-02"
+        "first": "2026-02-13",
+        "last": "2026-11-02"
       },
       "points": {
         "win": 3,
@@ -149,14 +149,14 @@
           "places": [],
           "join": [],
           "format": "knockout",
-          "final": "2027-12-19",
+          "final": "2026-12-19",
           "seeding": "seeded",
           "stages": [
             {
               "id": "pn-final",
               "name": "Promotion final",
               "legs": 1,
-              "date": "2027-11-14",
+              "date": "2026-11-14",
               "from": [
                 {
                   "group": "Zona A",
@@ -180,7 +180,7 @@
               "id": "red-r1",
               "name": "Reducido first round",
               "legs": 1,
-              "date": "2027-11-09",
+              "date": "2026-11-09",
               "from": [
                 {
                   "group": "Zona A",
@@ -203,7 +203,7 @@
               "id": "red-r2",
               "name": "Reducido quarter-finals",
               "legs": 2,
-              "date": "2027-11-25",
+              "date": "2026-11-25",
               "from": [
                 {
                   "places": [],
@@ -222,7 +222,7 @@
               "id": "red-sf",
               "name": "Reducido semi-finals",
               "legs": 2,
-              "date": "2027-12-09",
+              "date": "2026-12-09",
               "from": [
                 {
                   "places": [],
@@ -236,7 +236,7 @@
               "id": "red-f",
               "name": "Reducido final",
               "legs": 1,
-              "date": "2027-12-19",
+              "date": "2026-12-19",
               "from": [
                 {
                   "places": [],
@@ -299,8 +299,8 @@
               }
             ],
             "dates": {
-              "first": "2027-02-13",
-              "last": "2027-11-02"
+              "first": "2026-02-13",
+              "last": "2026-11-02"
             }
           }
         ]
@@ -316,8 +316,8 @@
       "clubs": 37,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-22",
-        "last": "2027-09-20"
+        "first": "2026-03-22",
+        "last": "2026-09-20"
       },
       "points": {
         "win": 3,
@@ -338,14 +338,14 @@
           "places": [],
           "join": [],
           "format": "knockout",
-          "final": "2027-12-06",
+          "final": "2026-12-06",
           "seeding": "seeded",
           "stages": [
             {
               "id": "fa-3",
               "name": "Third stage",
               "legs": 2,
-              "date": "2027-10-04",
+              "date": "2026-10-04",
               "from": [
                 {
                   "group": "Second stage Group 1",
@@ -369,7 +369,7 @@
               "id": "fa-4",
               "name": "Fourth stage",
               "legs": 2,
-              "date": "2027-10-18",
+              "date": "2026-10-18",
               "from": [
                 {
                   "places": [],
@@ -384,7 +384,7 @@
               "id": "fa-5",
               "name": "Final",
               "legs": 1,
-              "date": "2027-10-25",
+              "date": "2026-10-25",
               "from": [
                 {
                   "places": [],
@@ -399,7 +399,7 @@
               "id": "rv-2",
               "name": "Reválida second round",
               "legs": 2,
-              "date": "2027-10-11",
+              "date": "2026-10-11",
               "from": [
                 {
                   "places": [],
@@ -441,7 +441,7 @@
               "id": "rv-3",
               "name": "Reválida third round",
               "legs": 2,
-              "date": "2027-10-25",
+              "date": "2026-10-25",
               "from": [
                 {
                   "places": [],
@@ -460,7 +460,7 @@
               "id": "rv-4",
               "name": "Reválida quarter-finals",
               "legs": 2,
-              "date": "2027-11-08",
+              "date": "2026-11-08",
               "from": [
                 {
                   "places": [],
@@ -479,7 +479,7 @@
               "id": "rv-5",
               "name": "Reválida semi-finals",
               "legs": 2,
-              "date": "2027-11-22",
+              "date": "2026-11-22",
               "from": [
                 {
                   "places": [],
@@ -493,7 +493,7 @@
               "id": "rv-6",
               "name": "Reválida final",
               "legs": 1,
-              "date": "2027-12-06",
+              "date": "2026-12-06",
               "from": [
                 {
                   "places": [],
@@ -553,8 +553,8 @@
               }
             ],
             "dates": {
-              "first": "2027-03-22",
-              "last": "2027-07-26"
+              "first": "2026-03-22",
+              "last": "2026-07-26"
             }
           },
           {
@@ -651,8 +651,8 @@
               }
             ],
             "dates": {
-              "first": "2027-08-01",
-              "last": "2027-09-20"
+              "first": "2026-08-01",
+              "last": "2026-09-20"
             }
           }
         ]
@@ -668,8 +668,8 @@
       "clubs": 22,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-13",
-        "last": "2027-11-08"
+        "first": "2026-02-13",
+        "last": "2026-11-08"
       },
       "points": {
         "win": 3,
@@ -698,14 +698,14 @@
           "places": [],
           "join": [],
           "format": "knockout",
-          "final": "2027-12-19",
+          "final": "2026-12-19",
           "seeding": "seeded",
           "stages": [
             {
               "id": "b-qf",
               "name": "Reducido quarter-finals",
               "legs": 2,
-              "date": "2027-11-21",
+              "date": "2026-11-21",
               "from": [
                 {
                   "places": [
@@ -720,7 +720,7 @@
               "id": "b-sf",
               "name": "Reducido semi-finals",
               "legs": 2,
-              "date": "2027-12-05",
+              "date": "2026-12-05",
               "from": [
                 {
                   "places": [],
@@ -734,7 +734,7 @@
               "id": "b-f",
               "name": "Reducido final",
               "legs": 2,
-              "date": "2027-12-19",
+              "date": "2026-12-19",
               "from": [
                 {
                   "places": [],
@@ -769,7 +769,7 @@
         {
           "id": "r64",
           "name": "Round of 64",
-          "date": "2027-02-25",
+          "date": "2026-02-25",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -778,7 +778,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-05-13",
+          "date": "2026-05-13",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -787,7 +787,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-08-12",
+          "date": "2026-08-12",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -796,7 +796,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-09-16",
+          "date": "2026-09-16",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -805,7 +805,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-21",
+          "date": "2026-10-21",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -814,7 +814,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-25",
+          "date": "2026-11-25",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -863,7 +863,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-03-10",
+          "date": "2026-03-10",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -1142,5 +1142,56 @@
       ],
       "verify": []
     }
-  ]
+  ],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "arg-1",
+        "clubs": [
+          "Rosario Central",
+          "Boca Juniors",
+          "Argentinos Juniors",
+          "River Plate",
+          "Racing Club",
+          "Deportivo Riestra",
+          "San Lorenzo",
+          "Lanús",
+          "Tigre",
+          "Barracas Central",
+          "Independiente",
+          "Huracán",
+          "Independiente Rivadavia",
+          "Central Córdoba",
+          "Estudiantes de La Plata",
+          "Vélez Sarsfield",
+          "Unión de Santa Fe",
+          "Defensa y Justicia",
+          "Gimnasia y Esgrima La Plata",
+          "Belgrano",
+          "Banfield",
+          "Platense",
+          "Sarmiento",
+          "Talleres de Córdoba",
+          "Atlético Tucumán",
+          "Instituto",
+          "Newell's Old Boys",
+          "Aldosivi",
+          "Godoy Cruz",
+          "San Martín de San Juan"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "arg-copa",
+        "winner": "Independiente Rivadavia",
+        "runner_up": "Argentinos Juniors"
+      }
+    ],
+    "verify": [
+      "Titles: Apertura: Platense; Clausura: Estudiantes de La Plata; Campeón de Liga (aggregate table): Rosario Central",
+      "Table is the 2025 aggregate (Apertura + Clausura group stages, 32 games); Godoy Cruz and San Martín de San Juan were relegated after 2025."
+    ]
+  }
 }

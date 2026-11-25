@@ -93,5 +93,35 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "jam-1",
+        "clubs": [
+          "Portmore United",
+          "Mount Pleasant",
+          "Montego Bay United",
+          "Waterhouse",
+          "Cavalier",
+          "Racing United",
+          "Arnett Gardens",
+          "Chapelton Maroons",
+          "Dunbeholden",
+          "Tivoli Gardens",
+          "Treasure Beach",
+          "Molynes United",
+          "Harbour View",
+          "Spanish Town Police"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the 2025-26 JPL regular season (39 games). Playoff champions: Portmore United, who beat Cavalier 3-3 (5-3 pens) in the final on 24 May 2026. Mount Pleasant topped the regular season.",
+      "Harbour View and Spanish Town Police finished bottom two (relegation zone).",
+      "Portmore United moved to first: it won the play-off for the title, so it is the champion the places read"
+    ]
   }
 }

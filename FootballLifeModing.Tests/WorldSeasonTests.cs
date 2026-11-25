@@ -153,7 +153,7 @@ public class WorldSeasonTests
         {
             var r = game.Continue();
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(clubs[0])!.Value);
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
         }
 
         var played = db.Connection.ExecuteScalar<long>("""
@@ -248,7 +248,7 @@ public class WorldSeasonTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") return;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match")
                 game.Simulate(game.NextToPlay(club)!.Value);
         }
@@ -285,12 +285,15 @@ public class WorldSeasonTests
         var game = new CareerGame(db, structures);
         game.Start("Manager", clubs[0]);
 
-        // before its first round comes round, the cup is laid out but nothing is drawn
+        // before its first round comes round, the first round is drawn — who meets whom is known
+        // ahead of the day — but nothing is played, and the later rounds wait for it to be decided
         var early = game.Cup("test-cup");
         Assert.NotNull(early);
         Assert.Equal("Testland Cup", early.Name);
         Assert.Equal(3, early.Rounds.Count);
-        Assert.All(early.Rounds, r => Assert.Empty(r.Ties));
+        Assert.Equal(4, early.Rounds[0].Ties.Count);
+        Assert.All(early.Rounds[0].Ties, t => Assert.True(t.HomeGoals == null && t.WinnerId == null));
+        Assert.All(early.Rounds.Skip(1), r => Assert.Empty(r.Ties));
         Assert.Equal(8, early.Rounds[0].Entering);
         Assert.Null(early.Winner);
 
@@ -313,6 +316,40 @@ public class WorldSeasonTests
         // the final's winner is the cup's winner
         var final = cup.Rounds[^1].Ties[0];
         Assert.Equal(final.WinnerId == final.HomeId ? final.Home : final.Away, cup.Winner);
+    }
+
+    /// <summary>
+    /// A round is drawn as soon as the one before it is decided, not on the morning it is played:
+    /// the day after the quarter-finals the semi-finals are known, with their own day still ahead
+    /// and nothing of them played.
+    /// </summary>
+    [Fact]
+    public void The_next_round_is_drawn_once_the_last_is_decided()
+    {
+        var (tmp, db, structures, _, clubs) = World(Season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0], seed: 5);
+
+        var quarters = DateOnly.Parse(game.Cup("test-cup")!.Rounds[0].Date);
+        var after = quarters.AddDays(1).ToString("yyyy-MM-dd");
+        for (var i = 0; i < 200 && string.CompareOrdinal(game.Info().Date!, after) < 0; i++) game.SimulateTo(after);
+
+        var cup = game.Cup("test-cup")!;
+        Assert.All(cup.Rounds[0].Ties, t => Assert.NotNull(t.WinnerId));
+        var semis = cup.Rounds[1];
+        Assert.Equal(2, semis.Ties.Count);
+        Assert.All(semis.Ties, t =>
+        {
+            Assert.Null(t.HomeGoals);
+            Assert.True(string.CompareOrdinal(t.Date, after) > 0, $"the semi-final is dated {t.Date}, not ahead of {after}");
+        });
+        // and they are the quarter-finals' winners
+        Assert.Equal(cup.Rounds[0].Ties.Select(t => t.WinnerId!.Value).Order(),
+                     semis.Ties.SelectMany(t => new[] { t.HomeId, t.AwayId!.Value }).Order());
+        // the final waits for them
+        Assert.Empty(cup.Rounds[2].Ties);
     }
 
     [Fact]
@@ -585,7 +622,7 @@ public class WorldSeasonTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(clubs[0])!.Value);
         }
 

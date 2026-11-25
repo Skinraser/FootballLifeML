@@ -383,6 +383,10 @@ static class SchemaSql
             """;
         yield return "CREATE INDEX IF NOT EXISTS career_national_squad_player ON career_national_squad (player_id, window)";
 
+        // how many players each country keeps: its size when the career first saw it,
+        // never under the floor (CareerGame.NationIntake)
+        yield return "CREATE TABLE IF NOT EXISTS career_nation_size (nation_id INTEGER PRIMARY KEY, players INTEGER NOT NULL)";
+
         // a country's rating, the FIFA ranking's own: a running Elo that every international moves
         yield return """
             CREATE TABLE IF NOT EXISTS career_nation_rating (club_id INTEGER PRIMARY KEY REFERENCES club(id) ON DELETE CASCADE,

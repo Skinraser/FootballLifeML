@@ -20,7 +20,7 @@ public class CalendarStopsTests
         for (var i = 0; i < presses && !what(r); i++)
         {
             if (r.Stopped == "match" && game.NextToPlay(club) is { } f) game.Simulate(f);
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             r = game.Continue();
         }
         return r;

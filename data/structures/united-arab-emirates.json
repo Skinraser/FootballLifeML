@@ -342,5 +342,46 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "uni-1",
+        "clubs": [
+          "Al-Ain",
+          "Shabab Al-Ahli",
+          "Al-Wasl",
+          "Al-Jazira",
+          "Al-Wahda",
+          "Al-Nasr",
+          "Ajman",
+          "Sharjah",
+          "Khorfakkan",
+          "Baniyas",
+          "Ittihad Kalba",
+          "Al-Dhafra",
+          "Al-Bataeh",
+          "Dibba Al-Hisn"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "uni-pc",
+        "winner": "Al-Ain",
+        "runner_up": "Al-Jazira"
+      },
+      {
+        "cup": "uni-lc",
+        "winner": "Al-Wahda",
+        "runner_up": "Al-Ain"
+      }
+    ],
+    "verify": [
+      "Al-Ain unbeaten champions. Khorfakkan above Baniyas on head-to-head (both 27).",
+      "Relegated 'Dibba': most reports name Dibba Al-Hisn (one table says Dibba Al-Fujairah). Wikipedia/RSSSF have Dibba 14th, one Sharjah24 report has them 13th.",
+      "President's Cup final 22 May 2026: Al-Ain 4-1 Al-Jazira. ADIB Cup final 1 May 2026: Al-Wahda 0-0 Al-Ain, 4-2 pens."
+    ]
   }
 }

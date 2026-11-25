@@ -87,7 +87,8 @@ public static class BodyCheck
         if (c.Every is { } every)
         {
             if (every < 1) Add("it can't be played less than a year apart");
-            if (c.Kind != "national_team") Add("only competitions for countries are played every few years");
+            if (c.Kind != "national_team" && b.Kind != "world")
+                Add("only competitions for countries, and FIFA's (the Club World Cup), are played every few years");
         }
         if (c.Kind != "national_team") return;
         foreach (var x in c.Entry.Extra.Where(x => x.From is { Length: > 0 }))
@@ -99,7 +100,7 @@ public static class BodyCheck
                 && Cycle.Mismatch(c, other, small.YearsBefore) is { } m)
                 Add($"{s.Name}'s smaller groups come from {other.Name}, but {m}");
             foreach (var f in s.Out)
-                if (CompetitionOfStage(b, all, f.To) is { } to && to.Id != c.Id && Cycle.Mismatch(c, to, null) is { } sent)
+                if (CompetitionOfStage(b, all, f.To) is { } to && to.Id != c.Id && Cycle.Mismatch(c, to, -f.Years) is { } sent)
                     Add($"{s.Name} sends its {f.Who} to {to.Name}, but {sent}");
         }
     }
@@ -133,6 +134,7 @@ public static class BodyCheck
             // a competition for countries can say "the best of the ranking" and name nobody: the
             // field is the body's own members, in the order the ranking puts them
             else if (row.Members.Count == 0 && !ByRanking(c)) Add("a row has neither ranks nor members");
+            if (row.First && !ByRanking(c)) Add("only a competition for countries has rows for its first edition alone");
             foreach (var place in row.Places)
             {
                 if (string.IsNullOrWhiteSpace(place.Slot)) Add("a place has no slot (CH, CW, 1 …)");
@@ -144,6 +146,7 @@ public static class BodyCheck
         {
             if (FindCompetition(b, all, h.Of) == null) Add($"its holder comes from '{h.Of}', which isn't a known competition");
             if (h.Place is not ("winner" or "runner_up")) Add($"holder place '{h.Place}': winner or runner_up");
+            if (h.Years < 1) Add($"its holder from '{h.Of}' counts {h.Years} editions: at least 1");
             var targets = h.ByRegion ? b.Regions.Select(r => $"{h.Stage}-{r.Id}").ToList() : [h.Stage];
             if (h.ByRegion && b.Regions.Count == 0) Add("a holder enters by region, but there are no regions");
             foreach (var t in targets.Where(t => Local(b, t) == null)) Add($"its holder enters '{t}', which isn't a stage of {b.Name}");
@@ -161,6 +164,14 @@ public static class BodyCheck
             if (x.Places.Count != 2 || x.Places[0] < 1 || x.Places[0] > x.Places[1])
                 Add($"{x.Name}: places [{string.Join(", ", x.Places)}] should be [from, to]");
         }
+        // the file's own edition is filled by its rows alone, the first-edition ones included
+        if (e.Rows.Any(r => r.First))
+            foreach (var g in e.Rows.SelectMany(r => r.Places.Select(pl => (r, pl))).Where(x => x.pl.Slot != "all").GroupBy(x => x.pl.Stage))
+            {
+                var n = g.Sum(x => x.r.Members.Count > 0 ? x.r.Members.Count : x.pl.Count);
+                if (Local(b, g.Key) is { Clubs: { } size } && n != size)
+                    Add($"its first edition puts {n} into '{g.Key}', which is set to {size}");
+            }
         var known = b.Rankings.SelectMany(r => r.Table.Select(x => x.Code)).ToHashSet();
         foreach (var m in e.Members.Where(m => !known.Contains(m.Code))) Add($"has a rule for {m.Code}, which no ranking lists");
         if (e.Ranking != null && b.Rankings.All(r => r.Id != e.Ranking)) Add($"uses the ranking '{e.Ranking}', which isn't defined");
@@ -178,8 +189,14 @@ public static class BodyCheck
         if (s.Region != null && b.Regions.All(r => r.Id != s.Region)) Add($"is for region '{s.Region}', which isn't defined");
         if (s.FirstGroups.Count > 0)
         {
-            if (s.Kind != "groups") Add("only groups can have their first edition's groups set");
-            else if (s.Groups is { } g && s.FirstGroups.Count != g) Add($"its first edition has {s.FirstGroups.Count} groups, but it's set to {g}");
+            if (s.Kind is not ("groups" or "column_league")) Add("only groups and column leagues can have their first edition's draw set");
+            else if (s.Kind == "groups" && s.Groups is { } g && s.FirstGroups.Count != g) Add($"its first edition has {s.FirstGroups.Count} groups, but it's set to {g}");
+            // a column league's grid: one line per column, a club of each pot in it
+            else if (s.Kind == "column_league" && s.Pots is { } rows && s.Clubs is { } n)
+            {
+                if (s.FirstGroups.Count * rows != n) Add($"its first edition's grid has {s.FirstGroups.Count} columns of {rows}, but it's set to {n} clubs");
+                foreach (var col in s.FirstGroups.Where(col => col.Count != rows)) Add($"a column of its first edition's grid has {col.Count} clubs, not one per pot ({rows})");
+            }
             foreach (var dup in s.FirstGroups.SelectMany(x => x).GroupBy(x => x, StringComparer.OrdinalIgnoreCase).Where(x => x.Count() > 1))
                 Add($"{dup.Key} is in two of its first edition's groups");
         }
@@ -226,11 +243,20 @@ public static class BodyCheck
             if (f.Who == "places" && !table) Add("only groups and league stages send clubs by place");
             if (f.Who != "places" && !knockout) Add($"a {s.Kind} stage has no {f.Who}");
             if (f.Best != null && f.Worst != null) Add("a flow keeps the best or the worst, not both");
+            if (f.Years is < 0) Add($"sends its {f.Who} to an edition {-f.Years} year(s) back");
+            if (f.Years != null && f.Next) Add($"sends its {f.Who} to the next edition and {f.Years} year(s) on: one or the other");
             if (f.Who == "places")
             {
                 var size = s.Clubs / (s.Groups ?? 1);
                 if (f.Places.Count != 2 || f.Places[0] < 1 || f.Places[0] > f.Places[1]) Add($"places [{string.Join(", ", f.Places)}] should be [from, to]");
                 else if (size is { } z && f.Places[1] > z) Add($"sends place {f.Places[1]}, but its groups have {z} clubs");
+            }
+            // winners or losers ranked against each other across the ties: a range of them
+            else if (f.Places.Count > 0)
+            {
+                var whole = FlowCount(s, new Flow { Who = f.Who });
+                if (f.Places.Count != 2 || f.Places[0] < 1 || f.Places[0] > f.Places[1]) Add($"places [{string.Join(", ", f.Places)}] should be [from, to]");
+                else if (whole is { } w && f.Places[1] > w) Add($"sends its {f.Who} ranked {f.Places[0]}–{f.Places[1]}, but it has {w}");
             }
             if (FindStage(b, all, f.To) == null) Add($"sends its {f.Who} to '{f.To}', which isn't a stage");
         }
@@ -264,7 +290,9 @@ public static class BodyCheck
         {
             var e = c.Entry;
             var rules = e.Members.ToDictionary(m => m.Code);
-            foreach (var row in e.Rows)
+            // rows for the first edition alone are checked with the entry (CheckEntry): the stage
+            // sizes are checked on the editions after it, which the qualifying fills
+            foreach (var row in e.Rows.Where(r => !r.First))
             foreach (var member in RowMembers(b, e, row))
             foreach (var place in row.Places)
             {
@@ -272,14 +300,21 @@ public static class BodyCheck
                 Add(place.Stage, place.Count, row.Members.Count > 0 ? "fixed places" : "places by rank");
             }
             // the countries taken straight off the ranking, which name no member to be counted per
-            foreach (var row in e.Rows.Where(r => r.Ranks.Count == 0 && r.Members.Count == 0 && ByRanking(c)))
+            foreach (var row in e.Rows.Where(r => !r.First && r.Ranks.Count == 0 && r.Members.Count == 0 && ByRanking(c)))
             foreach (var place in row.Places)
                 if (place.Slot == "all") Open(place.Stage);
                 else Add(place.Stage, place.Count, "places by ranking");
-            foreach (var h in e.Holders.Where(h => h.Adds))
+            // FIFA's holders always have a place of their own: there is no association's for it to come out of
+            foreach (var h in e.Holders.Where(h => h.Adds || b.Kind == "world"))
                 if (h.ByRegion) foreach (var r in b.Regions) Open($"{h.Stage}-{r.Id}");
-                else Add(h.Stage, 1, "title holders");
+                else Add(h.Stage, Math.Max(1, h.Years), "title holders");
             foreach (var x in e.Extra) Add(x.Stage, x.Count, x.Name);
+            // a league's best in the ranking skip its groups and start in a later stage
+            foreach (var bye in c.Byes.Where(y => y.Count > 0))
+            {
+                Add(bye.Stage, -bye.Count, "byes");
+                Add(bye.To, bye.Count, "byes");
+            }
         }
 
         foreach (var (_, s) in AllStages(b))
@@ -307,6 +342,9 @@ public static class BodyCheck
     public static int? FlowCount(StageDef s, Flow f)
     {
         var winners = s.Advance ?? (s.Kind == "final" ? 1 : s.Clubs / 2);
+        // a range of the winners or losers, ranked across the ties
+        if (f.Who is "winners" or "losers" && (f.Places.Count == 2 || f.Best != null || f.Worst != null))
+            return f.Best ?? f.Worst ?? f.Places[1] - f.Places[0] + 1;
         return f.Who switch
         {
             "winners" => winners,

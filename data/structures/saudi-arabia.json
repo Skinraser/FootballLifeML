@@ -268,5 +268,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sau-1",
+        "clubs": [
+          "Al-Nassr",
+          "Al-Hilal",
+          "Al-Ahli",
+          "Al-Qadsiah",
+          "Al-Ittihad",
+          "Al-Taawoun",
+          "Al-Ettifaq",
+          "Neom",
+          "Al-Hazem",
+          "Al-Fayha",
+          "Al-Fateh",
+          "Al-Khaleej",
+          "Al-Shabab",
+          "Al-Kholood",
+          "Al-Riyadh",
+          "Damac",
+          "Al-Okhdood",
+          "Al-Najmah"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sau-kc",
+        "winner": "Al-Hilal",
+        "runner_up": "Al-Kholood"
+      }
+    ],
+    "verify": [
+      "Al-Nassr champions on 86, Al-Hilal 84 (unbeaten). Al-Fateh and Al-Khaleej both 37. Damac, Al-Okhdood, Al-Najmah relegated.",
+      "King's Cup final 8 May 2026: Al-Hilal 2-1 Al-Kholood."
+    ]
   }
 }

@@ -231,5 +231,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "irq-1",
+        "clubs": [
+          "Al-Quwa Al-Jawiya",
+          "Al-Shorta",
+          "Erbil",
+          "Al-Zawra'a",
+          "Al-Karma",
+          "Al-Talaba",
+          "Al-Karkh",
+          "Newroz",
+          "Zakho",
+          "Duhok",
+          "Al-Naft",
+          "Diyala",
+          "Mosul",
+          "Al-Gharraf",
+          "Al-Mina'a",
+          "Naft Missan",
+          "Al-Kahrabaa",
+          "Amanat Baghdad",
+          "Al-Najaf",
+          "Al-Qasim"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table confirmed by Wikipedia and RSSSF. Amanat Baghdad lost the relegation play-off to Karbala; Al-Najaf and Al-Qasim relegated (none in DB, real names used).",
+      "Iraq FA Cup 2025/26 listed as abandoned by RSSSF; no winner found."
+    ]
   }
 }

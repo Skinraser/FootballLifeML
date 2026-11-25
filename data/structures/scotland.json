@@ -443,5 +443,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sco-1",
+        "clubs": [
+          "Celtic",
+          "Heart of Midlothian",
+          "Rangers",
+          "Motherwell",
+          "Hibernian",
+          "Falkirk",
+          "Dundee United",
+          "Dundee",
+          "Aberdeen",
+          "Kilmarnock",
+          "St Mirren",
+          "Livingston"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sco-sc",
+        "winner": "Celtic",
+        "runner_up": "Dunfermline Athletic"
+      },
+      {
+        "cup": "sco-lc",
+        "winner": "St Mirren",
+        "runner_up": "Celtic"
+      }
+    ],
+    "verify": [
+      "Order after the split. Livingston relegated; St Mirren stayed up beating Partick Thistle in play-off; St Johnstone promoted.",
+      "Scottish Cup final 23 May 2026: Celtic 3-1 Dunfermline. League Cup final 14 Dec 2025: St Mirren 3-1 Celtic."
+    ]
   }
 }

@@ -3,7 +3,7 @@
  "name": "FIFA World Cup qualification",
  "short": "World Cup qualifying",
  "kind": "national_team",
- "edition": "2028",
+ "edition": "2027",
  "every": 4,
  "entry": {
   "rows": [
@@ -12,9 +12,20 @@
     "members": [],
     "places": [
      {
-      "slot": "all",
-      "stage": "afc-wcq-gs",
-      "count": 1
+      "slot": "ranking",
+      "stage": "afc-wcq-r2",
+      "count": 26
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "ranking",
+      "stage": "afc-wcq-r1",
+      "count": 20
      }
     ]
    }
@@ -23,17 +34,69 @@
   "extra": [],
   "members": [],
   "notes": [
-   "Every AFC association enters"
+   "Joint qualifying for the World Cup and the Asian Cup: the 26 best in the ranking start in the second round, the 20 others in the first",
+   "Rounds 1 and 2 are shared; the second round's 3rd and 4th, and the first round's best losers, go on to Asian Cup qualifying (asian-cup-q)"
   ]
  },
  "stages": [
   {
-   "id": "afc-wcq-gs",
-   "name": "Group stage",
+   "id": "afc-wcq-r1",
+   "name": "First round",
+   "kind": "knockout",
+   "clubs": 20,
+   "advance": 10,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "draw": "seeded",
+   "dates": [
+    "2027-10-12",
+    "2027-10-17"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "afc-wcq-r2",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [
+      1,
+      3
+     ],
+     "to": "acq-r3",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [
+      4,
+      9
+     ],
+     "to": "acq-po",
+     "next": false
+    }
+   ],
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "The 20 lowest-ranked play home and away; the losers are ranked on their ties (points, goal difference, goals): the best 3 go to Asian Cup qualifying's third round, the next 6 to its play-off round, the last is out"
+   ],
+   "verify": []
+  },
+  {
+   "id": "afc-wcq-r2",
+   "name": "Second round",
    "kind": "groups",
-   "clubs": 46,
-   "groups": 8,
+   "clubs": 36,
+   "groups": 9,
    "meetings": 2,
+   "pots": 4,
    "tiebreakers": [
     "points",
     "h2h_points",
@@ -46,16 +109,141 @@
    ],
    "draw": "pots",
    "dates": [
-    "2028-09-20",
-    "2028-09-24",
-    "2028-09-28",
-    "2028-10-02",
+    "2027-11-16",
+    "2027-11-21",
+    "2028-03-21",
+    "2028-03-26",
+    "2028-06-06",
+    "2028-06-11"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "afc-wcq-r3",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "ac-gs",
+     "next": false,
+     "years": 4
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      4
+     ],
+     "to": "acq-r3",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [
+    "The top two of each group qualify for the next Asian Cup and the World Cup's third round; 3rd and 4th go to Asian Cup qualifying's third round"
+   ],
+   "verify": []
+  },
+  {
+   "id": "afc-wcq-r3",
+   "name": "Third round",
+   "kind": "groups",
+   "clubs": 18,
+   "groups": 3,
+   "meetings": 2,
+   "pots": 6,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2028-09-05",
+    "2028-09-10",
+    "2028-10-10",
+    "2028-10-15",
     "2028-11-14",
-    "2028-11-18",
+    "2028-11-19",
     "2029-03-20",
-    "2029-03-24",
+    "2029-03-25",
     "2029-06-05",
-    "2029-06-09"
+    "2029-06-10"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
+     "to": "fifa/wc-gs",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      3,
+      4
+     ],
+     "to": "afc-wcq-r4",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [
+    "The top two of each group go to the World Cup"
+   ],
+   "verify": []
+  },
+  {
+   "id": "afc-wcq-r4",
+   "name": "Fourth round",
+   "kind": "groups",
+   "clubs": 6,
+   "groups": 2,
+   "meetings": 1,
+   "pots": 3,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2029-10-08",
+    "2029-10-11",
+    "2029-10-14"
    ],
    "out": [
     {
@@ -64,7 +252,6 @@
       1,
       1
      ],
-     "best": 8,
      "to": "fifa/wc-gs",
      "next": false
     },
@@ -74,25 +261,56 @@
       2,
       2
      ],
-     "best": 1,
-     "to": "fifa/wc-ipo",
+     "to": "afc-wcq-r5",
      "next": false
     }
-   ],
-   "notes": [
-    "Played over the international windows of 2028 and 2029"
    ],
    "legs": 1,
    "extra_time": false,
    "away_goals": false,
    "penalties": true,
-   "neutral": false,
+   "neutral": true,
    "points": {},
    "draw_rules": [],
+   "notes": [
+    "Two groups of three at central venues; the group winners go to the World Cup"
+   ],
+   "verify": []
+  },
+  {
+   "id": "afc-wcq-r5",
+   "name": "Fifth round",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "draw": "fixed",
+   "dates": [
+    "2029-11-13",
+    "2029-11-18"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "fifa/wc-ipo",
+     "next": false
+    }
+   ],
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "The fourth round's runners-up, home and away; the winner goes to the inter-confederation play-off"
+   ],
    "verify": []
   }
  ],
  "verify": [
-  "Eight groups in one round rather than the AFC's real three rounds; the 2030 format was not published"
+  "The 2030 format isn't published: this is the 2026 cycle's, its dates moved four years on (rounds 1 and 2 from 2023–24, round 3 from 2024–25, rounds 4 and 5 from October and November 2025)"
  ]
 }

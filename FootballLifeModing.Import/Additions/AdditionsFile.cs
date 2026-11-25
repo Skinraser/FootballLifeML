@@ -15,6 +15,14 @@ public sealed class AdditionsFile
     public List<LeagueAdditions> Leagues { get; set; } = [];
     /// <summary>Anything the research couldn't settle, for the reviewer.</summary>
     public List<string> Notes { get; set; } = [];
+    /// <summary>
+    /// The country's own players, wherever they play: for a nation with no league in the database
+    /// (Martinique, Bonaire…), whose players are at clubs of other countries or play local football
+    /// the database doesn't have. Each goes to the club he names (any country's) or is a free agent.
+    /// </summary>
+    public List<PlayerAddition> Players { get; set; } = [];
+    /// <summary>The level (PlayerEstimate's scale) of those of <see cref="Players"/> without a club; by default a low one.</summary>
+    public int? FreeAgentLevel { get; set; }
 
     public static readonly JsonSerializerOptions Json = new()
     {
@@ -86,6 +94,8 @@ public sealed class PlayerAddition
     /// <summary>GK CB LB RB DMF CMF LMF RMF AMF LWF RWF SS CF.</summary>
     public string Position { get; set; } = "";
     public List<string> OtherPositions { get; set; } = [];
+    /// <summary>Only in a file's own <see cref="AdditionsFile.Players"/>: the database club he plays for (any country's); none: a free agent.</summary>
+    public string? Club { get; set; }
     /// <summary>A made-up player, filling a club whose real squad couldn't be found.</summary>
     public bool Generated { get; set; }
     public int? Height { get; set; }

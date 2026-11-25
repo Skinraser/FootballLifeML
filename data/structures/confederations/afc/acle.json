@@ -386,7 +386,9 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-08-11"
+   ],
    "notes": [
     "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
    ],
@@ -422,7 +424,9 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-08-11"
+   ],
    "notes": [
     "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
    ],
@@ -468,13 +472,51 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-09-14",
+    "2026-10-12",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-23",
+    "2026-12-07",
+    "2027-02-08",
+    "2027-02-15"
+   ],
    "notes": [
     "4 home and 4 away matches against 8 different clubs: a 4×4 grid, each club hosting the column to its right and visiting the one to its left",
-    "Matchdays 1–6 between 14 Sep and 8 Dec 2026, 7–8 between 8 and 17 Feb 2027"
+    "Pots: every association's clubs in slot order, the title holder first in its association's; then all first clubs by association rank, all second clubs, and so on; the preliminary winners last",
+    "Country protection: clubs of one association never in neighbouring columns (so they never meet), at most three in one column",
+    "2026/27 is the real draw of 18 August 2026 (Kuala Lumpur), one line per column, pot 1 at the top"
    ],
    "verify": [
-    "how the pots are made (reported: association rank and club order)"
+    "Each matchday is played over two days (West Monday–Tuesday, East Tuesday–Wednesday); the first is used",
+    "The pot rule is read off the published 2025/26 and 2026/27 pots, which it fits exactly; the AFC hasn't published its wording"
+   ],
+   "first_groups": [
+    [
+     "Al-Ain",
+     "Shabab Al-Ahli",
+     "Al-Gharafa",
+     "Paxtakor"
+    ],
+    [
+     "Esteghlal",
+     "Al-Nassr",
+     "Tractor",
+     "Al-Qadsiah"
+    ],
+    [
+     "Al-Sadd",
+     "Neftchi Farg'ona",
+     "Al-Wasl",
+     "Al-Shamal"
+    ],
+    [
+     "Al-Ahli",
+     "Al-Quwa Al-Jawiya",
+     "Al-Hilal",
+     "Al-Ittihad"
+    ]
    ]
   },
   {
@@ -517,9 +559,46 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-09-15",
+    "2026-10-13",
+    "2026-10-27",
+    "2026-11-03",
+    "2026-11-24",
+    "2026-12-01",
+    "2027-02-09",
+    "2027-02-16"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each matchday is played over two days (West Monday–Tuesday, East Tuesday–Wednesday); the first is used"
+   ],
+   "first_groups": [
+    [
+     "Buriram United",
+     "Daejeon Hana Citizen",
+     "Port FC",
+     "Cong An Ha Noi"
+    ],
+    [
+     "Kashima Antlers",
+     "Vissel Kobe",
+     "Beijing Guoan",
+     "Kyoto Sanga"
+    ],
+    [
+     "Jeonbuk Hyundai Motors",
+     "Newcastle Jets",
+     "Pohang Steelers",
+     "Ratchaburi FC"
+    ],
+    [
+     "Shanghai Port",
+     "Johor Darul Ta'zim",
+     "Kashiwa Reysol",
+     "Gamba Osaka"
+    ]
+   ]
   },
   {
    "id": "acle-r16-west",
@@ -544,11 +623,16 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-03-02",
+    "2027-03-09"
+   ],
    "notes": [
     "1v8, 2v7, 3v6, 4v5; the lower-ranked club hosts the first leg"
    ],
-   "verify": []
+   "verify": [
+    "Round of 16 legs: the AFC gives West 1–16 March and East 9–17 March 2027; the days within are approximate"
+   ]
   },
   {
    "id": "acle-r16-east",
@@ -573,7 +657,10 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-03-10",
+    "2027-03-17"
+   ],
    "notes": [],
    "verify": []
   },
@@ -599,11 +686,15 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-04-24"
+   ],
    "notes": [
     "Centralised in Saudi Arabia from here on; drawn across regions, but the two regions' top seeds can't meet before the final"
    ],
-   "verify": []
+   "verify": [
+    "Quarter-finals and semi-finals are the Finals in Saudi Arabia, 23–30 April 2027; the days are approximate"
+   ]
   },
   {
    "id": "acle-sf",
@@ -627,7 +718,9 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-04-27"
+   ],
    "notes": [],
    "verify": []
   },
@@ -656,7 +749,23 @@
    ]
   }
  ],
- "verify": [
-  "the ACLE play-off for places 7–10 recommended from 2027/28 (top 6 straight to the round of 16)"
+ "verify": [],
+ "past_winners": [
+  {
+   "edition": 2022,
+   "club": "Urawa Reds"
+  },
+  {
+   "edition": 2023,
+   "club": "Al-Ain"
+  },
+  {
+   "edition": 2024,
+   "club": "Al-Ahli"
+  },
+  {
+   "edition": 2025,
+   "club": "Al-Ahli"
+  }
  ]
 }

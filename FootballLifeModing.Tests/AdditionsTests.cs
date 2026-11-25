@@ -147,6 +147,8 @@ public class AdditionsTests
         using (tmp)
         using (db)
         {
+            var known = P("Player 2", "2000-05-17", "CF", "Martinique");
+            known.Club = "Arsenal";
             var file = new AdditionsFile
             {
                 Country = 204, Name = "England",
@@ -179,6 +181,76 @@ public class AdditionsTests
             Assert.False(after.New);
             Assert.Equal(AdditionStatus.Moved, after.Moves![0].Status);
             Assert.Equal(AdditionStatus.Added, after.Clubs[0].Status);
+        }
+    }
+
+    /// <summary>
+    /// A league new to the database has no rated players of its own, so its unrated ones used to
+    /// come in at the default for their level: Myanmar's at 70, above most of Africa's top
+    /// flights. The players the file finds elsewhere in the database are that league's real ones,
+    /// so they set its level instead.
+    /// </summary>
+    [Fact]
+    public void A_new_league_is_estimated_from_its_players_the_database_already_has()
+    {
+        var (tmp, db) = Imported();
+        using (tmp)
+        using (db)
+        {
+            var known = P("Player 2", "2000-05-17", "CF", "Martinique");
+            known.Club = "Arsenal";
+            var file = new AdditionsFile
+            {
+                Country = 204, Name = "England",
+                Leagues =
+                [
+                    new LeagueAdditions
+                    {
+                        League = "Northern League", Level = 2, RealClubs = 1, New = true,
+                        MissingClubs = [new ClubAddition { Name = "Darlington", Players =
+                            [.. Enumerable.Range(0, 5).Select(i => P($"Player {i}", "2000")), P("Unknown Man", "1997")] }],
+                    },
+                ],
+            };
+            Assert.Equal(62, AdditionsImporter.Plan(db, file).Leagues[0].EstimateLevel);   // Players 0 … 4 are 60 … 64
+
+            file.Leagues[0].MissingClubs[0].Players = [P("Unknown Man", "1997")];
+            Assert.Equal(PlayerEstimate.DefaultLevel(2), AdditionsImporter.Plan(db, file).Leagues[0].EstimateLevel);
+        }
+    }
+
+    /// <summary>
+    /// An estimated player takes his club's rated level, pulled towards the league's by
+    /// EstimatedRatings.Prior players: a club of rated players sets its own level, a club with
+    /// none takes the league's, so a league isn't flat at the level of its one rated club.
+    /// </summary>
+    [Fact]
+    public void Estimated_players_follow_the_rated_players_of_their_club_and_league()
+    {
+        var (tmp, db) = Imported();
+        using (tmp)
+        using (db)
+        {
+            var file = File();
+            var plan = AdditionsImporter.Plan(db, file);
+            AdditionsImporter.Apply(db, file, [plan.Leagues[0].Clubs[0].Key, plan.Leagues[0].Squads[0].Players[0].Key]);
+            Assert.InRange(db.Players("New Keeper").Single().Level, 68, 72);           // Chelsea has no rated players: the league's 69.5
+
+            // Arsenal's best five go to Chelsea: Chelsea's estimate rises towards their 77, Arsenal's falls
+            var chelsea = db.Clubs("Chelsea").Single().Id;
+            db.Connection.Execute("UPDATE player SET club_id = @chelsea WHERE ratings_estimated = 0 AND level >= 75", new { chelsea });
+            Assert.True(EstimatedRatings.Rerate(db) > 0);
+            Assert.InRange(db.Players("New Keeper").Single().Level, 71, 75);            // (5 × 77 + 5 × 69.5) / 10
+            Assert.InRange(db.Players("Missing Back").Single().Level, 64, 68);          // (15 × 67 + 5 × 69.5) / 20
+
+            // a hand-edited player keeps his abilities
+            var back = db.Players("Missing Back").Single();
+            db.Update(Schemas.Player, back.Id, new Dictionary<string, object?> { ["speed"] = 99L });
+            back = db.Players("Missing Back").Single();
+            db.Connection.Execute("UPDATE player SET club_id = (SELECT id FROM club WHERE name = 'Arsenal') WHERE club_id = @chelsea AND ratings_estimated = 0", new { chelsea });
+            EstimatedRatings.Rerate(db);
+            Assert.Equal(back.Level, db.Players("Missing Back").Single().Level);
+            Assert.InRange(db.Players("New Keeper").Single().Level, 68, 72);
         }
     }
 
@@ -219,6 +291,52 @@ public class AdditionsTests
             var values = PlayerEstimate.Abilities(position, level, 25, seed);
             values["registered_position"] = Array.IndexOf(Schemas.Positions, position);
             Assert.InRange(PlayerLevel.Of(c => values[c]), level - 2, level + 2);
+        }
+    }
+    [Fact]
+    public void A_countrys_own_players_bring_their_nation_and_go_to_their_club_or_free()
+    {
+        var (tmp, db) = Imported();
+        using (tmp)
+        using (db)
+        {
+            // Martinique has no player in the game file, so no nation: data/nations.csv knows it
+            NationName[] names = [new(904, "Martinique", "MTQ", Array.IndexOf(Schemas.Confederations, "CONCACAF"))];
+            var known = P("Player 2", "2000-05-17", "CF", "Martinique");
+            known.Club = "Arsenal";
+            var file = new AdditionsFile
+            {
+                Country = 904, Name = "Martinique", FreeAgentLevel = 58,
+                Players =
+                [
+                    P("Local Keeper", "1995-01-01", "GK", "Martinique"),
+                    known,
+                    new PlayerAddition { Name = "Abroad", BirthDate = "1999", Position = "CMF", Nationality = "Martinique", Club = "Arsenal" },
+                    new PlayerAddition { Name = "Nowhere", BirthDate = "1999", Position = "CMF", Nationality = "Martinique", Club = "Ghost FC" },
+                ],
+            };
+
+            Assert.Contains("isn't a nation", AdditionsImporter.Plan(db, file).Leagues.Single().Squads[0].Players[0].Problem);
+            var own = AdditionsImporter.Plan(db, file, names).Leagues.Single();
+            Assert.Equal(AdditionsImporter.OwnPlayers, own.League);
+            var all = own.Squads.SelectMany(s => s.Players).ToDictionary(p => p.Name);
+            Assert.Equal(AdditionStatus.Pending, all["Local Keeper"].Status);
+            Assert.Equal(AdditionStatus.Exists, all["Player 2"].Status);      // at his club already, but English
+            Assert.NotNull(all["Player 2"].ExistingId);
+            Assert.Equal(AdditionStatus.Invalid, all["Nowhere"].Status);
+
+            Assert.Equal((0, 2, 1), AdditionsImporter.Apply(db, file, all.Values.Select(p => p.Key).ToList(), names));
+
+            var nation = db.Connection.QuerySingle<(long Id, string Code, long GameId)>("SELECT id, code, game_id FROM nation WHERE name = 'Martinique'");
+            Assert.Equal(("MTQ", 904L), (nation.Code, nation.GameId));
+            var keeper = db.Row(Schemas.Player, db.Players("Local Keeper").Single().Id);
+            Assert.Null(keeper["club_id"]);
+            Assert.Equal(nation.Id, keeper["nation_id"]);
+            var arsenal = db.Clubs("Arsenal").Single().Id;
+            Assert.Equal(arsenal, db.Row(Schemas.Player, db.Players("Abroad").Single().Id)["club_id"]);
+            var moved = db.Row(Schemas.Player, db.Players("Player 2").Single().Id);
+            Assert.Equal((arsenal, nation.Id), ((long)moved["club_id"]!, (long)moved["nation_id"]!));
+            Assert.Equal(1, db.Connection.ExecuteScalar<long>("SELECT count(*) FROM nation WHERE name = 'Martinique'"));
         }
     }
 }

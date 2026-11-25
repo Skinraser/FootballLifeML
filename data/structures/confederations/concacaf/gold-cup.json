@@ -6,15 +6,62 @@
  "edition": "2027",
  "every": 2,
  "entry": {
-  "rows": [],
+  "rows": [
+   {
+    "ranks": [],
+    "members": [
+     "AFC"
+    ],
+    "places": [
+     {
+      "slot": "guest",
+      "stage": "gc-gs",
+      "count": 1
+     }
+    ]
+   }
+  ],
   "holders": [],
   "extra": [],
   "members": [],
   "notes": [
-   "The field comes through the Nations League"
+   "Fifteen through the Nations League: its four finalists, League B's four group winners and the seven winners of the prelims",
+   "The sixteenth is a guest, the best-ranked AFC team not in yet (Saudi Arabia in 2025)"
   ]
  },
  "stages": [
+  {
+   "id": "gc-prelim",
+   "name": "Prelims",
+   "kind": "knockout",
+   "clubs": 14,
+   "advance": 7,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "gc-gs",
+     "next": false
+    }
+   ],
+   "dates": [
+    "2027-03-24",
+    "2027-03-28"
+   ],
+   "notes": [
+    "League A's quarter-final losers, third- and fourth-placed teams, League B's two best runners-up and the four play-in winners, home and away; best-ranked against worst-ranked, the better-ranked hosting the second leg"
+   ],
+   "verify": []
+  },
   {
    "id": "gc-gs",
    "name": "Group stage",
@@ -142,6 +189,6 @@
   }
  ],
  "verify": [
-  "Sixteen teams from the Nations League: League A's top twelve, League B's three group winners and League C's best winner, standing in for the real Gold Cup prelims"
+  "The guest is the best-ranked AFC team not in yet; CONCACAF really picks one by invitation"
  ]
 }

@@ -2,20 +2,20 @@
   "country": 146,
   "name": "Brazil",
   "season": {
-    "starts": "2027-01-09",
-    "ends": "2027-12-12",
+    "starts": "2026-01-09",
+    "ends": "2026-12-12",
     "windows": [
       {
-        "opens": "2027-01-04",
-        "closes": "2027-03-10"
+        "opens": "2026-01-04",
+        "closes": "2026-03-10"
       },
       {
-        "opens": "2027-07-10",
-        "closes": "2027-08-15"
+        "opens": "2026-07-10",
+        "closes": "2026-08-15"
       }
     ],
     "verify": [
-      "Brazilian football runs in calendar years; the career's season is modelled as the 2027 season",
+      "Brazilian football runs in calendar years; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "the state championships (Jan-Mar) are not in the data; the national season proper starts in April",
       "CBF registration windows are approximate"
     ]
@@ -31,8 +31,8 @@
       "clubs": 20,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-12-05"
+        "first": "2026-04-10",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -76,8 +76,8 @@
       "clubs": 20,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-09",
-        "last": "2027-11-21"
+        "first": "2026-04-09",
+        "last": "2026-11-21"
       },
       "points": {
         "win": 3,
@@ -129,8 +129,8 @@
       "clubs": 20,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-17",
-        "last": "2027-10-30"
+        "first": "2026-04-17",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -176,7 +176,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-02-24",
+          "date": "2026-02-24",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -185,7 +185,7 @@
         {
           "id": "r2",
           "name": "Second round",
-          "date": "2027-03-17",
+          "date": "2026-03-17",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -194,7 +194,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-26",
+          "date": "2026-05-26",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -203,32 +203,32 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-28",
+          "date": "2026-07-28",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-08-04"
+          "second_date": "2026-08-04"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-25",
+          "date": "2026-08-25",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-09-15"
+          "second_date": "2026-09-15"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-10-27",
+          "date": "2026-10-27",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-11-10"
+          "second_date": "2026-11-10"
         }
       ],
       "entries": [
@@ -264,7 +264,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-07",
+          "date": "2026-02-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -436,5 +436,45 @@
       "source": "state championships (Campeonato Paulista, Carioca, Mineiro, Gaucho, ...)",
       "reason": "the regional state leagues that fill January-March are not separate leagues in the data; their clubs are already in the national divisions"
     }
-  ]
+  ],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "bra-1",
+        "clubs": [
+          "Flamengo",
+          "Palmeiras",
+          "Cruzeiro",
+          "Mirassol",
+          "Fluminense",
+          "Botafogo",
+          "Bahia",
+          "São Paulo",
+          "Grêmio",
+          "Red Bull Bragantino",
+          "Atlético Mineiro",
+          "Santos",
+          "Corinthians",
+          "Vasco",
+          "Vitória",
+          "Internacional",
+          "Ceará",
+          "Fortaleza",
+          "Juventude",
+          "Sport"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bra-copa",
+        "winner": "Corinthians",
+        "runner_up": "Vasco"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Flamengo"
+    ]
+  }
 }

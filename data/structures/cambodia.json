@@ -186,5 +186,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "khm-1",
+        "clubs": [
+          "Svay Rieng",
+          "Phnom Penh Crown",
+          "Angkor Tiger",
+          "Boeung Ket",
+          "Nagaworld",
+          "MOI Kompong Dewa FC",
+          "Visakha",
+          "Kirivong Sok Sen Chey",
+          "Tiffy Army",
+          "Life FC Sihanoukville",
+          "ISI Dangkor Senchey"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "khm-cup",
+        "winner": "Svay Rieng",
+        "runner_up": "Visakha"
+      }
+    ],
+    "verify": [
+      "Split league: top 6 from the championship round; places 7-11 from the bottom-five group order (inferred from table order, not explicitly stated). Phnom Penh Crown above Angkor Tiger on head-to-head (both 56). 'Tiffy Army' = Royal Cambodian Armed Forces.",
+      "Hun Sen Cup final 24 May 2026: Svay Rieng 4-4 Visakha aet, Svay Rieng won 5-3 on penalties (single source: Wikipedia)."
+    ]
   }
 }

@@ -739,5 +739,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "fra-1",
+        "clubs": [
+          "Paris Saint-Germain",
+          "Lens",
+          "Lille",
+          "Lyon",
+          "Marseille",
+          "Rennes",
+          "Monaco",
+          "Strasbourg",
+          "Toulouse",
+          "Lorient",
+          "Paris FC",
+          "Brest",
+          "Angers",
+          "Le Havre",
+          "Auxerre",
+          "Nice",
+          "Nantes",
+          "Metz"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "fra-cdf",
+        "winner": "Lens",
+        "runner_up": "Nice"
+      }
+    ],
+    "verify": [
+      "Nice kept its place via the relegation play-off vs Saint-Étienne; Nantes and Metz relegated.",
+      "Cup final 22 May 2026: Lens 3-1 Nice (Lens's first Coupe de France)."
+    ]
   }
 }

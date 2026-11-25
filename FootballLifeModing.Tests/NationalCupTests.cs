@@ -293,6 +293,89 @@ public class NationalCupTests
         Assert.Equal([e], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "places", Places = [2, 2], Best = 1, SameMatches = true }));
     }
 
+    /// <summary>
+    /// The losers of a knockout round ranked against each other on their ties, as the AFC sends
+    /// its three best first-round losers to Asian Cup qualifying and the next ones to a play-off.
+    /// </summary>
+    [Fact]
+    public void Losers_of_a_round_are_ranked_on_their_ties()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        var (a, b, c, d, e, f) = (clubs[1], clubs[2], clubs[3], clubs[4], clubs[5], clubs[6]);
+        // B loses to A on two draws and a shoot-out (2 points, 0 goal difference);
+        // D loses to C 1-0 and 1-1 (1 point, -1); F loses to E 0-3 and 0-2 (0 points, -5)
+        foreach (var (tie, winner, home, away, hg, ag, leg) in new[]
+                 {
+                     (1, a, a, b, 1, 1, 1), (1, a, b, a, 0, 0, 2), (2, c, c, d, 1, 0, 1), (2, c, d, c, 1, 1, 2),
+                     (3, e, e, f, 3, 0, 1), (3, e, f, e, 0, 2, 2),
+                 })
+            db.Connection.Execute("""
+                INSERT INTO career_cont_match (edition, competition, stage, tie, leg, date, home_club_id, away_club_id, home_goals, away_goals, winner_club_id)
+                VALUES (2099, 'x', 'r1', @tie, @leg, '2099-01-01', @home, @away, @hg, @ag, @winner)
+                """, new { tie, leg, home, away, hg, ag, winner });
+        var stage = new StageDef { Id = "r1", Kind = "knockout", Clubs = 6, Legs = 2 };
+        Assert.Equal([b], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "losers", Places = [1, 1] }));
+        Assert.Equal([d, f], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "losers", Places = [2, 3] }));
+        Assert.Equal([f], game.ClubsLeaving(2099, "x", stage, new Flow { Who = "losers", Worst = 1 }));
+        // without a range they all go, in the order of the ties
+        Assert.Equal(3, game.ClubsLeaving(2099, "x", stage, new Flow { Who = "losers" }).Count);
+    }
+
+    /// <summary>
+    /// Qualifying that fills a tournament four years on (the AFC's joint qualifying begun in 2027
+    /// fills the 2031 Asian Cup), while the file's own edition takes the field its rows name,
+    /// rows that no later edition uses.
+    /// </summary>
+    [Fact]
+    public void Qualifying_can_fill_an_edition_years_on_and_first_rows_fill_only_the_first()
+    {
+        var (tmp, db, structures, clubs) = World();
+        using var _t = tmp;
+        using var _d = db;
+        var path = Path.Combine(structures, "confederations", "afc");
+        var body = BodyStore.Load(path);
+        var cup = body.Competitions[0];
+        cup.Entry.Rows =
+        [
+            new AccessRow { First = true, Members = ["N0", "N1", "N2", "N3", "N4", "N5", "N6", "N7"],
+                            Places = [new SlotPlace { Slot = "qualified", Stage = "lc-gs", Count = 1 }] },
+        ];
+        body.Competitions.Insert(0, new CompetitionDef
+        {
+            Id = "little-q", Name = "Little Cup qualifying", Short = "LQ", Kind = "national_team", Edition = $"{Season}",
+            Entry = new EntryRules { Rows = [new AccessRow { Places = [new SlotPlace { Slot = "all", Stage = "lq-gs", Count = 1 }] }] },
+            Stages =
+            [
+                new StageDef
+                {
+                    Id = "lq-gs", Name = "Group stage", Kind = "groups", Clubs = 8, Groups = 2, Meetings = 1, Draw = "pots",
+                    Tiebreakers = ["points", "goal_difference", "goals_for"],
+                    Dates = [$"{Season}-11-10", $"{Season}-11-14", $"{Season}-11-18"],
+                    Out = [new Flow { Who = "places", Places = [1, 3], To = "lc-gs", Years = 4 }],
+                },
+            ],
+        });
+        BodyStore.Save(path, body);
+
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", clubs[0]);
+        PlayUntil(game, clubs[0], new DateOnly(Season + 1, 1, 8));
+
+        long Entries(int edition) => db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_cont_entry WHERE competition = 'little-cup' AND edition = @edition", new { edition });
+        // the first edition is the eight its rows name; the qualifiers went four years on
+        Assert.Equal(8, Entries(Season + 1));
+        Assert.Equal(6, Entries(Season + 4));
+        // and a later edition takes nothing from the first edition's rows
+        var loaded = BodyStore.Load(path);
+        game.BeginNationalEdition(loaded, loaded.Competitions.Single(c => c.Id == "little-cup"), Season + 2);
+        Assert.Equal(0, Entries(Season + 2));
+    }
+
     /// <summary>The file can set its own edition's groups as the real draw made them, instead of drawing them.</summary>
     [Fact]
     public void The_first_edition_plays_the_groups_the_file_sets()
@@ -587,11 +670,12 @@ public class NationalCupTests
 
         // the play-off was actually played
         Assert.Equal(1, db.Connection.ExecuteScalar<long>(
-            "SELECT count(*) FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po' AND home_goals IS NOT NULL"));
+            "SELECT count(*) FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po' AND home_goals IS NOT NULL AND edition = @Season",
+            new { Season }));
         var (winner, loser) = db.Connection.QuerySingle<(long Winner, long Loser)>("""
             SELECT winner_club_id, CASE WHEN winner_club_id = home_club_id THEN away_club_id ELSE home_club_id END
-            FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po'
-            """);
+            FROM career_cont_match WHERE competition = 'tiny-league' AND stage = 'tl-po' AND edition = @Season
+            """, new { Season });
 
         var (firstA, nextA, nextB) = (In(Season, "tl-a"), In(Season + 1, "tl-a"), In(Season + 1, "tl-b"));
         Assert.Equal(4, nextA.Count);

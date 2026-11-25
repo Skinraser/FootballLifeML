@@ -201,5 +201,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "civ-1",
+        "clubs": [
+          "ASEC Mimosas",
+          "FC San Pédro",
+          "AFAD Plateau",
+          "FC Mouna",
+          "US Tchologo",
+          "Stade d'Abidjan",
+          "Stella Club d'Adjamé",
+          "Sol FC",
+          "CO Korhogo",
+          "Bouaké FC",
+          "SO Armée",
+          "ISCA",
+          "ES Agboville",
+          "Zoman FC",
+          "FC OSA",
+          "Racing Club d'Abidjan"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "civ-cup",
+        "winner": "CO Korhogo",
+        "runner_up": "SO Armée"
+      }
+    ],
+    "verify": [
+      "3rd is Académie de Foot Amadou Diallo (Djékanou), mapped to DB 'AFAD Plateau'; 12th Inova SCA mapped to 'ISCA'; 15th FC Olympic Sport d'Abobo = DB 'FC OSA'.",
+      "Points from RSSSF (San Pédro 52; some local sources say 51) - order unaffected.",
+      "Coupe Nationale final 29 May 2026: Korhogo 1-1 SOA, Korhogo won 4-3 on penalties."
+    ]
   }
 }

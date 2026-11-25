@@ -1,0 +1,105 @@
+{
+ "id": "asian-cup-q",
+ "name": "AFC Asian Cup qualification",
+ "short": "Asian Cup qualifying",
+ "kind": "national_team",
+ "edition": "2028",
+ "every": 4,
+ "entry": {
+  "rows": [],
+  "holders": [],
+  "extra": [],
+  "members": [],
+  "notes": [
+   "The whole field comes from World Cup qualifying's first two rounds (afc-wcq): the second round's 3rd and 4th, the first round's 3 best losers, and its next 6 losers in the play-off round"
+  ]
+ },
+ "stages": [
+  {
+   "id": "acq-po",
+   "name": "Play-off round",
+   "kind": "knockout",
+   "clubs": 6,
+   "advance": 3,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "draw": "seeded",
+   "dates": [
+    "2028-09-05",
+    "2028-09-10"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "acq-r3",
+     "next": false
+    }
+   ],
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "The first round's losers ranked 4th to 9th, home and away"
+   ],
+   "verify": []
+  },
+  {
+   "id": "acq-r3",
+   "name": "Third round",
+   "kind": "groups",
+   "clubs": 24,
+   "groups": 6,
+   "meetings": 2,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "dates": [
+    "2029-03-25",
+    "2029-06-10",
+    "2029-10-09",
+    "2029-10-14",
+    "2029-11-18",
+    "2030-03-31"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      1
+     ],
+     "to": "ac-gs",
+     "next": false,
+     "years": 3
+    }
+   ],
+   "legs": 1,
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "notes": [
+    "The group winners go to the Asian Cup"
+   ],
+   "verify": []
+  }
+ ],
+ "verify": [
+  "The 2031 cycle's dates aren't published: the 2027 cycle's, moved four years on (play-off round September 2024, third round March 2025 to March 2026)"
+ ]
+}

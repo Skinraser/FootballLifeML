@@ -212,5 +212,33 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sgp-1",
+        "clubs": [
+          "Lion City Sailors",
+          "Tampines Rovers",
+          "Albirex Niigata (S)",
+          "Balestier Khalsa",
+          "Geylang International",
+          "Hougang United",
+          "Young Lions",
+          "Tanjong Pagar United"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sgp-cup",
+        "winner": "Lion City Sailors",
+        "runner_up": "Tampines Rovers"
+      }
+    ],
+    "verify": [
+      "Singapore Cup final 10 Jan 2026: Sailors won 2-0 aet v BG Tampines Rovers; later awarded 3-0 for Tampines' regulatory breach."
+    ]
   }
 }

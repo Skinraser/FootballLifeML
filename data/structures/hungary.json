@@ -263,5 +263,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "hun-1",
+        "clubs": [
+          "Győri ETO",
+          "Ferencváros",
+          "Paks",
+          "Debrecen",
+          "ZTE",
+          "Puskás Akadémia",
+          "Újpest",
+          "Kisvárda",
+          "Nyíregyháza",
+          "MTK",
+          "Diósgyőr",
+          "Kazincbarcika"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "hun-mk",
+        "winner": "Ferencváros",
+        "runner_up": "ZTE"
+      }
+    ],
+    "verify": [
+      "Győr champions by one point over Ferencváros. Magyar Kupa final 9 May 2026: Ferencváros beat Zalaegerszeg (score not confirmed)."
+    ]
   }
 }

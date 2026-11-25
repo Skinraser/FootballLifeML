@@ -61,7 +61,7 @@ public sealed partial class CareerGame
 
         var asked = _conn.ExecuteScalar<long?>(
             "SELECT target FROM career_objective WHERE kind = 'league' AND season = @s ORDER BY id DESC LIMIT 1",
-            new { s = c.SeasonYear });
+            new { s = YourSeason(c) });
         var below = asked is { } t && TablePlace(club) is { } place && place > t;
 
         var sulking = _conn.Rows<(long Id, string Name)>("""

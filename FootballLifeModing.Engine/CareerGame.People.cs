@@ -108,7 +108,7 @@ public sealed partial class CareerGame
             ON CONFLICT(player_id) DO UPDATE SET club_id = excluded.club_id, wage = excluded.wage, starts = excluded.starts,
                 ends = excluded.ends, release_clause = excluded.release_clause, status = excluded.status
             """, new { playerId, clubId, wage, starts = Iso(starts),
-                      ends = Iso(SeasonCalendar.End((after ?? season - 1) + Math.Max(1, years))), releaseClause, status }, tx);
+                      ends = Iso(ClubSeasonEnd(clubId, SeasonCalendar.End((after ?? season - 1) + Math.Max(1, years)))), releaseClause, status }, tx);
 
     /// <summary>The season a contract's end date falls in: 30 June 2027 is the end of 2026/27.</summary>
     static int? SeasonEnding(string? ends) =>
@@ -187,17 +187,23 @@ public sealed partial class CareerGame
     /// <summary>1 January: half a season of growth, and a reminder of the contracts that end in the summer.</summary>
     void NewYear(DateOnly d)
     {
+        // the calendar-year countries begin their season with the year
+        CalendarYearSeasonBegins();
         GrowthStep(d);
         // and the rest of the world, which used to stand still (CareerGame.WorldGrowth)
         WorldGrowthStep(d);
         var c = Require();
+        if (MyClub(c) is not { } mine) return;
+        // the end of your club's season: 30 June, or 31 December in a calendar-year country
+        var end = ClubSeasonEnd(mine, SeasonCalendar.End(OnCalendarYear(mine) ? d.Year : c.SeasonYear));
         var ending = _conn.Rows<(string Name, string Ends)>("""
             SELECT p.name, k.ends FROM contract k JOIN player p ON p.id = k.player_id
             WHERE k.club_id = @club AND p.club_id = @club AND k.ends <= @end ORDER BY p.level DESC
-            """, new { club = MyClub(c), end = Iso(SeasonCalendar.End(c.SeasonYear)) });
+            """, new { club = mine, end = Iso(end) });
+        var when = end.ToString("d MMMM", System.Globalization.CultureInfo.InvariantCulture);
         if (ending.Count > 0)
-            Send(d, "contract", $"{ending.Count} contract{(ending.Count == 1 ? "" : "s")} end this summer",
-                $"These players leave on a free on 30 June unless they sign again: {string.Join(", ", ending.Select(e => e.Name))}. Offer new contracts from their cards.",
+            Send(d, "contract", $"{ending.Count} contract{(ending.Count == 1 ? "" : "s")} end " + (end.Month == 12 ? "in December" : "this summer"),
+                $"These players leave on a free on {when} unless they sign again: {string.Join(", ", ending.Select(e => e.Name))}. Offer new contracts from their cards.",
                 importance: Importance.Stop);
     }
 
@@ -253,31 +259,17 @@ public sealed partial class CareerGame
             : $"{going.Count} contracts run out within the month: {who}";
     }
 
-    /// <summary>30 June: the second half of the season's growth, retirements, and contracts that run out.</summary>
+    /// <summary>
+    /// 30 June: the second half of the season's growth, and the end of the season for every club
+    /// of the July-to-June world — retirements, contracts that run out, loans home, the academy
+    /// intake, next season's money. The calendar-year countries' clubs have theirs on 31 December
+    /// (<see cref="ClubsSeasonEnd"/>).
+    /// </summary>
     void Summer(DateOnly d)
     {
         GrowthStep(d);
         WorldGrowthStep(d);
-        Retirements(d);
-        WorldRetirements(d);
-        Expiries(d);
-        // every loan runs to the end of the season, so they all end here and the players go back
-        // to the clubs that own them before anything counts a squad
-        ReturnLoans(d);
-        // men nobody has signed since they were let go stop: at 30 after a window and more, younger
-        // after two years (docs/youth.md, part 8). Before the intake, which replaces them.
-        UnsignedRetirements(d);
-        // every club's academy: the boys of seventeen and over decided on, and a new year taken in
-        // behind them, as many as the world lost this year (docs/youth.md)
-        AcademySummer(d);
-        // whoever retired or ran out of contract leaves a gap; a club too thin to field a side
-        // brings youth through to fill it — the boys it already has before any that are invented,
-        // which is how the world renews itself now that an academy is a squad of its own
-        PromoteToFillSquads(d);
-        FillThinSquads(d);
-        // and, with the squads as they will start the season, every club of the world is given
-        // next season's money out of what it earned over the one just gone (docs/economy.md)
-        PlanFinances(d, d.Year - 1);
+        ClubsSeasonEnd(d, calendarYear: false, world: true);
         // men leave the game over a summer and others come back into it
         FillStaffMarket(d);
     }
@@ -459,7 +451,8 @@ public sealed partial class CareerGame
     void Retirements(DateOnly d)
     {
         var c = Require();
-        var squads = Squads(c.CompetitionId, d);
+        var squads = Squads(c.CompetitionId, d).Where(s => Turning(s.Key)).ToDictionary(s => s.Key, s => s.Value);
+        if (squads.Count == 0) return;
         var statuses = _conn.Rows<(long Id, string Status)>("SELECT player_id, status FROM contract").ToDictionary(x => x.Id, x => x.Status);
         var played = PlayingTime(d);
         var gone = RetireAmong(squads.SelectMany(s => s.Value).ToList(),
@@ -484,7 +477,7 @@ public sealed partial class CareerGame
         var ending = _conn.Rows<(long Player, string Name, long Club, string Status, long Level, string Ends)>("""
             SELECT k.player_id, p.name, k.club_id, k.status, p.level, k.ends FROM contract k JOIN player p ON p.id = k.player_id
             WHERE p.club_id = k.club_id AND k.ends <= @end AND k.club_id IN (SELECT club_id FROM career_club)
-            """, new { end = Iso(d) });
+            """, new { end = Iso(d) }).Where(e => Turning(e.Club)).ToList();
         var left = new List<string>();
         var known = ending.Where(e => e.Club != c.ClubId && e.Level >= 80).OrderByDescending(e => e.Level).Take(10)
             .Select(e => $"{e.Name} ({ClubName(e.Club)}, {WhyNotRenewed(e.Player, e.Club, e.Ends)})").ToList();

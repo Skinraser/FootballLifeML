@@ -214,5 +214,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bwa-1",
+        "clubs": [
+          "Gaborone United",
+          "Jwaneng Galaxy",
+          "Sua Flamingoes",
+          "Mochudi Centre Chiefs",
+          "Morupule Wanderers",
+          "Orapa United",
+          "Township Rollers",
+          "Nico United",
+          "TAFIC",
+          "Matebele FC",
+          "Police XI",
+          "BDF XI",
+          "Extension Gunners",
+          "Black Lions",
+          "Santa Green",
+          "Calendar Stars"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bwa-fa",
+        "winner": "Jwaneng Galaxy",
+        "runner_up": "Mochudi Centre Chiefs"
+      }
+    ],
+    "verify": [
+      "FA Challenge Cup final 29 May 2026: Jwaneng Galaxy 2-1 Mochudi Centre Chiefs.",
+      "Mascom Top 8 Cup (bwa-t8): no 2025/26 edition result found; the 2026 Top 8 (now sponsored 'African Hero Top 8') final Jwaneng Galaxy v Mochudi Centre Chiefs is scheduled for 12 Dec 2026 - left out."
+    ]
   }
 }

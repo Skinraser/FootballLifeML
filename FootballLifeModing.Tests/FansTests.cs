@@ -156,7 +156,7 @@ public class FansTests
             for (var i = 0; i < 160; i++)
             {
                 var r = game.Continue();
-                if (r.Stopped == "season-end") break;
+                if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
                 if (db.Connection.ExecuteScalar<long>("SELECT count(*) FROM career_attendance") >= 2) break;
             }
@@ -225,7 +225,7 @@ public class FansTests
             for (var i = 0; i < 400 && !seen; i++)
             {
                 var r = game.Continue();
-                if (r.Stopped == "season-end") break;
+                if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
                 seen = db.Connection.ExecuteScalar<long>("""
                     SELECT count(*) FROM career_attendance a JOIN fixture f ON f.id = a.fixture_id

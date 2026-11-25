@@ -455,5 +455,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ukr-1",
+        "clubs": [
+          "Shakhtar Donetsk",
+          "LNZ Cherkasy",
+          "Polissia Zhytomyr",
+          "Dynamo Kyiv",
+          "FC Kharkiv",
+          "Kolos Kovalivka",
+          "Kryvbas Kryvyi Rih",
+          "Zoria Luhansk",
+          "Karpaty Lviv",
+          "Epitsentr Kamianets-Podilskyi",
+          "Veres Rivne",
+          "Obolon Kyiv",
+          "Kudrivka",
+          "Rukh Lviv",
+          "FC Oleksandriia",
+          "SC Poltava"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ukr-cup",
+        "winner": "Dynamo Kyiv",
+        "runner_up": "FC Chernihiv"
+      }
+    ],
+    "verify": [
+      "5th place is Metalist 1925 Kharkiv, mapped to the DB's 'FC Kharkiv' (the top-division Kharkiv club in the DB; a separate 'Metalist Kharkiv' sits in a lower competition) - please confirm mapping.",
+      "Rukh Lviv withdrew; Kudrivka stayed up via play-off; Oleksandriya and Poltava relegated.",
+      "Ukrainian Cup final 20 May 2026: Dynamo Kyiv 3-1 FC Chernihiv."
+    ]
   }
 }

@@ -1,0 +1,505 @@
+{
+  "country": 903,
+  "name": "Guadeloupe",
+  "researched": "2026-11-25",
+  "notes": [
+    "Guadeloupe has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
+    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Christopher Jullien was named in the 2025 Gold Cup squad but is uncapped.",
+    "Mathis Citronnelle plays for Guadeloupe although his club, AS Samaritaine, is in Martinique.",
+    "Database clubs are kept where research has a newer club (Cognard, Adélaïde, Cavaré, Moco, Maçon, Jullien, Baron, Leborgne, Bevis): only the nationality changes."
+  ],
+  "leagues": [],
+  "players": [
+    {
+      "name": "Davy Rouyard",
+      "birth_date": "1999-08-17",
+      "nationality": "Guadeloupe",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Mathieu Philémon",
+      "birth_date": "1999-07-05",
+      "nationality": "Guadeloupe",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Alexis Silo",
+      "birth_date": "2001-01-01",
+      "nationality": "Guadeloupe",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Brice Cognard",
+      "birth_date": "1990-04-26",
+      "nationality": "Guadeloupe",
+      "position": "GK",
+      "club": "Dieppe",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Rubens Adélaïde",
+      "birth_date": "1998-12-15",
+      "nationality": "Guadeloupe",
+      "position": "GK",
+      "club": "Versailles",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Mickaël Alphonse",
+      "birth_date": "1989-07-12",
+      "nationality": "Guadeloupe",
+      "position": "RB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Nathanaël Saintini",
+      "birth_date": "2000-05-30",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "club": "Noah",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Andreaw Gravillon",
+      "birth_date": "1998-02-08",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "club": "Neftçi",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Marcus Coco",
+      "birth_date": "1996-06-24",
+      "nationality": "Guadeloupe",
+      "position": "LB",
+      "club": "Hapoel Tel Aviv",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Fabien Geran",
+      "birth_date": "1998-09-16",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Kenjy Montantin",
+      "birth_date": "2001-02-20",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Brayan Tafna Danavin",
+      "birth_date": "2001-07-11",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Hans Dezac",
+      "birth_date": "2003-08-04",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Yonel Raddas",
+      "birth_date": "1996-06-08",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Sulyvan Darase",
+      "birth_date": "1994-05-08",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Meddy Cysisque",
+      "birth_date": "2001-10-13",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Méddy Lina",
+      "birth_date": "1986-11-01",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Dimitri Cavaré",
+      "birth_date": "1995-02-05",
+      "nationality": "Guadeloupe",
+      "position": "RB",
+      "club": "Bnei Sakhnin",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Jérôme Roussillon",
+      "birth_date": "1993-01-06",
+      "nationality": "Guadeloupe",
+      "position": "LB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Zoran Moco",
+      "birth_date": "2003-06-27",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "club": "Boulogne",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Keyvan Beaumont",
+      "birth_date": "2005-07-18",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Yvann Maçon",
+      "birth_date": "1998-10-01",
+      "nationality": "Guadeloupe",
+      "position": "RB",
+      "club": "Grenoble",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Christopher Jullien",
+      "birth_date": "1993-03-22",
+      "nationality": "Guadeloupe",
+      "position": "CB",
+      "club": "Dender",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Ange-Freddy Plumain",
+      "birth_date": "1995-03-02",
+      "nationality": "Guadeloupe",
+      "position": "AMF",
+      "club": "Omonoia Aradippou",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Willis Francillonne",
+      "birth_date": "1992-01-15",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Kendy Giblaca",
+      "birth_date": "1997-11-05",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Mathis Citronnelle",
+      "birth_date": "1996-10-03",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Curtis Yebli",
+      "birth_date": "1997-03-30",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "club": "Karmiotissa",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Loïc Mayoute",
+      "birth_date": "2003-12-02",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Thomas Davillars",
+      "birth_date": "1997-07-20",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Anthony Baron",
+      "birth_date": "1992-12-29",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "club": "Yverdon-Sport",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Jordan Leborgne",
+      "birth_date": "1995-09-29",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "club": "Versailles",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Steve Solvet",
+      "birth_date": "1996-03-20",
+      "nationality": "Guadeloupe",
+      "position": "DMF",
+      "club": "Sabah",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Junior Senneville",
+      "birth_date": "1991-01-31",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Alexandre Arenate",
+      "birth_date": "1995-07-20",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Noah Cadiou",
+      "birth_date": "1998-10-26",
+      "nationality": "Guadeloupe",
+      "position": "DMF",
+      "club": "Lorient",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Johan Angloma",
+      "birth_date": "1993-10-18",
+      "nationality": "Guadeloupe",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Raphaël Mirval",
+      "birth_date": "1996-05-04",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Dwen Capraja",
+      "birth_date": "2000-09-23",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Claudio Beauvue",
+      "birth_date": "1988-04-16",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Djamalee Boisné",
+      "birth_date": "2005-09-12",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Allan Vulgaire",
+      "birth_date": "2004-11-30",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Jonathan Gamby",
+      "birth_date": "1991-07-31",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Luidgi Mausse",
+      "birth_date": "2001-10-31",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Taïryk Arconte",
+      "birth_date": "2003-11-12",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "club": "Millwall",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Willan Jacques",
+      "birth_date": "2006-01-26",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Matthias Phaëton",
+      "birth_date": "2000-01-08",
+      "nationality": "Guadeloupe",
+      "position": "RWF",
+      "club": "Lion City Sailors",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Thierry Ambrose",
+      "birth_date": "1997-03-28",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "club": "KV Kortrijk",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Vikash Tillé",
+      "birth_date": "1997-11-26",
+      "nationality": "Guadeloupe",
+      "position": "LWF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Kilian Bevis",
+      "birth_date": "1998-02-13",
+      "nationality": "Guadeloupe",
+      "position": "LWF",
+      "club": "Wuhan Three Towns",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Florian David",
+      "birth_date": "1992-11-16",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "club": "Atert Bissen",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    },
+    {
+      "name": "Kenny Mixtur",
+      "birth_date": "2003-10-09",
+      "nationality": "Guadeloupe",
+      "position": "CF",
+      "club": "Südtirol",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Guadeloupe_national_football_team"
+      ]
+    }
+  ],
+  "free_agent_level": 60
+}

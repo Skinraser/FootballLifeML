@@ -254,5 +254,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "idn-1",
+        "clubs": [
+          "Persib Bandung",
+          "Borneo FC Samarinda",
+          "Persija Jakarta",
+          "Persebaya Surabaya",
+          "Bhayangkara",
+          "Malut United",
+          "Dewa United",
+          "Bali United",
+          "Arema FC",
+          "Persita Tangerang",
+          "PSIM Yogyakarta",
+          "Persik Kediri",
+          "Persijap Jepara",
+          "Madura United",
+          "PSM Makassar",
+          "Persis Solo",
+          "Semen Padang",
+          "PSBS Biak"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Persib champions on head-to-head over Borneo (both 79). Top 4 confirmed by two sources; full 1-18 from one source (GoodStats). Bhayangkara, Malut United, Dewa United all on 53 pts (5th-7th order from that one source); Persita/PSIM both 45; Persijap/Madura near-level. Persis, Semen Padang and PSBS relegated."
+    ]
   }
 }

@@ -200,5 +200,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ang-1",
+        "clubs": [
+          "Petro de Luanda",
+          "Wiliete Benguela",
+          "Primeiro de Agosto",
+          "Desportivo Huíla",
+          "Kabuscorp",
+          "Bravos Maquis",
+          "Interclube",
+          "Desportivo Lunda Sul",
+          "Primeiro de Maio",
+          "Sagrada Esperança",
+          "São Salvador do Kongo",
+          "Académica Lobito",
+          "Recreativo do Libolo",
+          "Luanda City",
+          "Redonda FC",
+          "Guelson FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ang-tc",
+        "winner": "Wiliete Benguela",
+        "runner_up": "Kabuscorp"
+      }
+    ],
+    "verify": [
+      "Kabuscorp and Bravos do Maquis level on 42 pts; RSSSF puts Kabuscorp 5th (Wikipedia has Bravos 5th) - RSSSF order kept.",
+      "Taça de Angola 2026 final: Wiliete 2-1 Kabuscorp (Huambo)."
+    ]
   }
 }

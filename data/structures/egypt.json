@@ -314,5 +314,47 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "egy-1",
+        "clubs": [
+          "Zamalek",
+          "Pyramids",
+          "Al-Ahly",
+          "Ceramica Cleopatra",
+          "Al-Masry",
+          "ENPPI",
+          "Smouha",
+          "Wadi Degla",
+          "ZED",
+          "National Bank of Egypt",
+          "El Gouna",
+          "Petrojet",
+          "Ghazl El-Mahalla",
+          "Arab Contractors",
+          "Modern Sport",
+          "Tala'ea El Gaish",
+          "Al-Ittihad Alexandria",
+          "Ismailia Electricity",
+          "Haras El Hodoud",
+          "Pharco",
+          "Ismaily"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "egy-cup",
+        "winner": "Pyramids",
+        "runner_up": "ZED"
+      }
+    ],
+    "verify": [
+      "21-club season with split: 1-7 championship group, 8-21 relegation group (Wikipedia and RSSSF agree). Kahrabaa Ismailia = DB 'Ismailia Electricity'.",
+      "Egypt Cup final 10 May 2026: Pyramids 2-1 ZED."
+    ]
   }
 }

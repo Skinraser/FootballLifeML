@@ -280,5 +280,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "aze-1",
+        "clubs": [
+          "Sabah",
+          "Qarabağ",
+          "Turan Tovuz",
+          "Neftçi",
+          "Zirə",
+          "Araz Naxçıvan",
+          "Sumqayıt",
+          "Şamaxı",
+          "İmişli",
+          "Kəpəz",
+          "Qəbələ",
+          "Karvan"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "aze-cup",
+        "winner": "Sabah",
+        "runner_up": "Zirə"
+      }
+    ],
+    "verify": [
+      "Sabah first league title (double). Turan Tovuz above Neftçi on tiebreak (both 59), Kəpəz above Qəbələ (both 27). Qəbələ won relegation play-off; Karvan relegated.",
+      "Cup final May 2026: Sabah 2-1 Zirə."
+    ]
   }
 }

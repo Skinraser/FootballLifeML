@@ -434,6 +434,50 @@ against 10,000 to 12,000 at the start), just when they should be reaching their 
 file's big year-groups are 29 to 33 and declining. The wave would deepen until those thin years pass
 their peak, about season 15, then recover.
 
+**Even intake** (`Intake.WorldIntake`): the world takes in its club players over `CareerYears` (20)
+each year, about 9,000 boys, shared out half where men stopped and half by academy. A 10-season run
+([sweep/youth-even-intake-10seasons.txt](sweep/youth-even-intake-10seasons.txt)):
+
+| | start | S2 | S4 | S6 | S8 | S9 | S10 |
+|---|---|---|---|---|---|---|---|
+| average age | 23.8 | 24.6 | 25.2 | 25.6 | 25.9 | 26.1 | 26.2 |
+| 85+ | 32 | 26 | 41 | 50 | 49 | 43 | 32 |
+| 80–84 | 1,262 | 1,108 | 1,242 | 1,314 | 1,178 | 1,050 | 934 |
+| club players | 181,206 | 194,142 | 198,440 | 197,522 | 194,640 | 192,570 | 189,594 |
+
+The year-groups are now even (8,000 to 9,000 at every age from 16 to 25), but 80+ fell the same way.
+So the wave was not the cause. **The cause: the intake's boys rarely become good.** At 25 they were
+75 or better 6% of the time and 80 or better 0.3%, against 10% and 0.9% for the file's own men of 25.
+Ten seasons on, 95,000 made-up men were at clubs, and 106 of them were 80+. `Growth.Potential` was
+read off every player in the file, its 256,000 free agents among them, and an academy boy is made
+for a club. A boy of 16 at 58 from an ordinary academy had a ceiling of 75+ 8% of the time and 80+
+0.4%; the club world's men at their peak are 75+ about one in seven and 80+ one in fifty.
+
+**Fix** (`BoysExceptional`, `FarBelow`, `FarShape`): a boy of 15 or 16 gets 0.9 of his age's
+headroom in the exceptional roll instead of 0.5, so the same boy's ceiling is 75+ about 15% of the
+time and 80+ about 3%. And the elite squeeze grows steeper a point for every level he is below 70, so
+85+ stays about one boy in a thousand: a boy of 58 with room to be 88 is a guess ten years away. A
+man already 70 or better is squeezed as before.
+
+A 10-season run with it ([sweep/youth-boys-ceilings-10seasons.txt](sweep/youth-boys-ceilings-10seasons.txt)):
+
+| | start | S2 | S4 | S6 | S7 | S8 | S9 | S10 |
+|---|---|---|---|---|---|---|---|---|
+| average age | 23.8 | 24.6 | 25.2 | 25.6 | 25.7 | 25.9 | 26.1 | 26.2 |
+| 85+ | 32 | 26 | 41 | 54 | 55 | 53 | 46 | 37 |
+| 80+ | 1,294 | 1,142 | 1,274 | 1,430 | 1,492 | 1,521 | 1,598 | 1,639 |
+| 80+ in the top 5 leagues | 748 | 725 | 711 | 708 | 698 | 665 | 670 | 638 |
+| 80+ aged 23 or under | 94 | 72 | 61 | 90 | 210 | 274 | 293 | 310 |
+| club players | 181,206 | 193,977 | 198,536 | 197,865 | 196,352 | 195,307 | 193,929 | 191,269 |
+
+The boys now become what the men they replace were: 765 made-up men are 80+ at season 10. But the
+world overshoots and is still rising (+27%), and too many of them are young (310 aged 23 or under
+against 94). 85+ falls at the end, from 55 to 37: the file's stars stop before the boys with an 85
+ceiling (65 of 21 or under) get there. And the top five leagues hold fewer of the 80+, 638 against
+748 (39% of them against 58%): the good young men stay at the clubs that raised them. England is
+weakest at season 10, its 6th and median elevens 3.1 and 2.5 below the start; Spain, France,
+Italy and Germany are within about ±1, some above.
+
 **Decided: the average age settles at about 26.5 to 27.** With a world of stable size, careers to
 35–38 and seniors kept while they are stronger than the boys, the average cannot stay at the file's
 24.5. That figure comes from many weaker men leaving professional football in their 20s, which the

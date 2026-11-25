@@ -293,5 +293,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mkd-1",
+        "clubs": [
+          "Vardar",
+          "Shkëndija",
+          "Struga",
+          "Sileks",
+          "Tikveš",
+          "Arsimi",
+          "Bashkimi",
+          "Pelister",
+          "AP Brera",
+          "Makedonija Gjorče Petrov",
+          "Rabotnički",
+          "Shkupi"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mkd-cup",
+        "winner": "Sileks",
+        "runner_up": "Shkëndija"
+      }
+    ],
+    "verify": [
+      "Pelister and Brera (8th/9th) lost the play-offs to Shkëndija 77 and Skopje; places 8-12 all relegated. Cup final 20 May 2026: Sileks 1-0 Shkëndija."
+    ]
   }
 }

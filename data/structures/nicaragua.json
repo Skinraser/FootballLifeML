@@ -166,20 +166,27 @@
             "1"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Apertura champion"
         },
         {
           "slots": [
             "2"
           ],
           "source": {
-            "kind": "table",
-            "place": 2
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "a Clausura finalist: the champion, or the runner-up if the champion is in already",
+          "if_taken": {
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "runner_up"
+          }
         }
       ],
       "override": [],
@@ -187,5 +194,31 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "nic-1",
+        "clubs": [
+          "Diriangén",
+          "Real Estelí",
+          "Managua FC",
+          "Municipal Jalapa",
+          "Matagalpa FC",
+          "Sport Sébaco",
+          "Walter Ferretti",
+          "Rancho Santana",
+          "UNAN Managua",
+          "Real Madriz"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is a combined Apertura 2025 + Clausura 2026 regular-phase table I computed from the two Wikipedia tables (36 games). Matagalpa and Sébaco tied on 50 points (Matagalpa ahead on GD).",
+      "Apertura 2025 champions: Diriangén; Clausura 2026 champions: Real Estelí (beat Diriangén on penalties in the final, May 2026).",
+      "Copa Nicaragua 2025-26: could not find a winner or confirm an edition was played."
+    ]
   }
 }

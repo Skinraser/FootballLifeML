@@ -115,8 +115,8 @@ public sealed partial class CareerGame
         var squad = Squad(club, d);
         if (squad.Count == 0) return;
         // nothing has been played yet, so there is nothing for anybody to feel left out of
-        if (MatchesPlayed(club, c.Season) < MatchesBeforeItCounts) return;
-        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
+        if (MatchesPlayed(club, YourSeason(c)) < MatchesBeforeItCounts) return;
+        var shares = PlayingShares(club, YourSeason(c), squad.Select(p => p.Id).ToList());
         var now = MoraleAt(club);
         var next = new Dictionary<long, double>();
         var playingHisPart = new HashSet<long>();
@@ -223,7 +223,7 @@ public sealed partial class CareerGame
         var c = Require();
         if (MyClub(c) is not { } club) return null;
         var squad = Squad(club, c.Date);
-        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = PlayingShares(club, YourSeason(c), squad.Select(p => p.Id).ToList());
         var moods = MoraleAt(club);
         // the men waiting on an answer, so the screen can offer one (CareerGame.Promises)
         var asked = OpenRequests().Select(r => r.PlayerId).ToHashSet();

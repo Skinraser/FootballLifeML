@@ -2,20 +2,20 @@
   "country": 207,
   "name": "Finland",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-11",
-        "closes": "2027-04-02"
+        "opens": "2026-01-11",
+        "closes": "2026-04-02"
       },
       {
-        "opens": "2027-07-13",
-        "closes": "2027-08-10"
+        "opens": "2026-07-13",
+        "closes": "2026-08-10"
       }
     ],
     "verify": [
-      "Finland plays a calendar-year season; this file describes the 2027 season",
+      "Finland plays a calendar-year season; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate (Palloliitto runs a winter window to the start of the season and a summer one in July)"
     ]
   },
@@ -52,8 +52,8 @@
         "carry": "full"
       },
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-30"
+        "first": "2026-04-10",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -98,8 +98,8 @@
       "clubs": 10,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-17",
-        "last": "2027-10-23"
+        "first": "2026-04-17",
+        "last": "2026-10-23"
       },
       "points": {
         "win": 3,
@@ -133,7 +133,7 @@
             2
           ],
           "format": "final2",
-          "final": "2027-11-07",
+          "final": "2026-11-07",
           "against": {
             "league": "fin-1",
             "place": 11
@@ -160,7 +160,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-02-13",
+          "date": "2026-02-13",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -169,7 +169,7 @@
         {
           "id": "r2",
           "name": "Second round",
-          "date": "2027-03-13",
+          "date": "2026-03-13",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -178,7 +178,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-04-21",
+          "date": "2026-04-21",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -187,7 +187,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-05-19",
+          "date": "2026-05-19",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -196,7 +196,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-09-25",
+          "date": "2026-09-25",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -308,5 +308,39 @@
         "no European play-off: from 2026 the Conference League play-off (3rd-6th and the relegation group's top two) was dropped, and the places come off the table plus the cup winner"
       ]
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "fin-1",
+        "clubs": [
+          "KuPS",
+          "Inter Turku",
+          "Ilves",
+          "SJK",
+          "HJK",
+          "Gnistan",
+          "FF Jaro",
+          "IFK Mariehamn",
+          "VPS",
+          "AC Oulu",
+          "KTP",
+          "Haka"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "fin-cup",
+        "winner": "HJK",
+        "runner_up": "KuPS"
+      }
+    ],
+    "verify": [
+      "Titles: champion: KuPS",
+      "Positions 1-6 championship round, 7-12 relegation round. Haka relegated; KTP lost the play-off to TPS (TPS promoted).",
+      "Cup final 20 Sep 2025: HJK 1-0 KuPS."
+    ]
   }
 }

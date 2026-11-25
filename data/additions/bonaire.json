@@ -1,0 +1,422 @@
+{
+  "country": 901,
+  "name": "Bonaire",
+  "researched": "2026-11-25",
+  "notes": [
+    "Bonaire has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
+    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Jonathan Libiana is Curaçao in the database; research has him in Bonaire squads (2023–24).",
+    "Sammir Ramos plays for Sparta Rotterdam's amateur section, not the professional club, so he is a free agent here.",
+    "Club names Vitesse, Uruguay and Young Boys in the research are Bonaire clubs, not the Dutch or Swiss ones.",
+    "Conflicting birth dates: Denyor Cicilia (2007-05-29 or 03-29), Fabio Hierck (1999 or 1997)."
+  ],
+  "leagues": [],
+  "players": [
+    {
+      "name": "Denyor Cicilia",
+      "birth_date": "2007-03-29",
+      "nationality": "Bonaire",
+      "position": "GK",
+      "club": "NEC",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Sammir Ramos",
+      "birth_date": "2004-11-13",
+      "nationality": "Bonaire",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jonas Lafeber",
+      "birth_date": "1995-11-08",
+      "nationality": "Bonaire",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Hendrik Letteboer",
+      "birth_date": "1985-08-18",
+      "nationality": "Bonaire",
+      "position": "GK",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Sifmar Sint Jago",
+      "birth_date": "2006-01-12",
+      "nationality": "Bonaire",
+      "position": "GK",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Berry Sonnenschein",
+      "birth_date": "1994-02-12",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Marshelon Pourier",
+      "birth_date": "2002-12-06",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "club": "Hoogeveen",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Railey Martijn",
+      "birth_date": "1999-12-02",
+      "nationality": "Bonaire",
+      "position": "RB",
+      "club": "TOGB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jaydelmar Jansen",
+      "birth_date": "2005-08-16",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Mouro Cicilia",
+      "birth_date": "2009-08-05",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Suerainy Coffy",
+      "birth_date": "2002-01-16",
+      "nationality": "Bonaire",
+      "position": "LB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Rayvion Simon",
+      "birth_date": "2010-04-20",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Shedwin Martina",
+      "birth_date": "2004-01-09",
+      "nationality": "Bonaire",
+      "position": "RB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jevairo Pengel",
+      "birth_date": "2004-01-09",
+      "nationality": "Bonaire",
+      "position": "LB",
+      "club": "Hoek",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Robin Cijntje",
+      "birth_date": "2006-04-30",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "club": "Excelsior",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Christopher Isenia",
+      "birth_date": "1993-10-29",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Devin Koorn",
+      "birth_date": "2004-06-13",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Timothy Muller",
+      "birth_date": "2007-08-02",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "club": "Almere City",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Richajier Oleana",
+      "birth_date": "2000-11-12",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Amir Winklaar",
+      "birth_date": "2006-02-21",
+      "nationality": "Bonaire",
+      "position": "LB",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Ginel Ronde",
+      "birth_date": "2002-08-08",
+      "nationality": "Bonaire",
+      "position": "CB",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Ninho Felicia",
+      "birth_date": "2006-12-14",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "club": "FC Dordrecht",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Milan Blanken",
+      "birth_date": "2007-05-30",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Rayginio Martina",
+      "birth_date": "2005-07-15",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Adri Serberie",
+      "birth_date": "1991-10-31",
+      "nationality": "Bonaire",
+      "position": "DMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jort van der Sande",
+      "birth_date": "1996-01-25",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "Bali United",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://www.fotmob.com/players/561826"
+      ]
+    },
+    {
+      "name": "Sharenhyo Jimenez",
+      "birth_date": "2006-11-06",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jarickson Saragoza",
+      "birth_date": "2004-02-02",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jafet Vlijt",
+      "birth_date": "2008-01-04",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jonathan Libiana",
+      "birth_date": "2001-05-08",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Yurick Seinpaal",
+      "birth_date": "1995-11-12",
+      "nationality": "Bonaire",
+      "position": "AMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jurneth Clara",
+      "birth_date": "2002-08-06",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Daymerick Casper",
+      "birth_date": "2000-11-08",
+      "nationality": "Bonaire",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Ayrton Cicilia",
+      "birth_date": "2001-03-02",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Rowendley Martijn",
+      "birth_date": "1998-06-25",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "TOGB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Fabio Hierck",
+      "birth_date": "1999-04-15",
+      "nationality": "Bonaire",
+      "position": "LWF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Shi-jon Martina",
+      "birth_date": "2004-11-14",
+      "nationality": "Bonaire",
+      "position": "RWF",
+      "club": "Almere City",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Myron Bostdorp",
+      "birth_date": "2002-11-15",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "RBC",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Quincy Hoeve",
+      "birth_date": "2003-04-03",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "Piteå IF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team",
+        "https://en.wikipedia.org/wiki/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Nathan van Arneman",
+      "birth_date": "1995-04-14",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Gio-Renys Felicia",
+      "birth_date": "2004-02-02",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "FC Dordrecht",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    },
+    {
+      "name": "Jeffry Puriel",
+      "birth_date": "2002-11-16",
+      "nationality": "Bonaire",
+      "position": "CF",
+      "club": "Spakenburg",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Bonaire_national_football_team"
+      ]
+    }
+  ],
+  "free_agent_level": 55
+}

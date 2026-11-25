@@ -134,7 +134,7 @@ public class StagedLeagueTests
         for (var i = 0; i < 800; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") return;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(club)!.Value);
         }
         throw new InvalidOperationException("the season never ended");
@@ -247,7 +247,7 @@ public class StagedLeagueTests
                 """, new { second });
             if (left == 0) break;
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(top[0])!.Value);
         }
         Assert.Equal(0, db.Connection.ExecuteScalar<long>("""

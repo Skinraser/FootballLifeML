@@ -236,5 +236,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "smr-1",
+        "clubs": [
+          "Tre Fiori",
+          "Virtus Acquaviva",
+          "Tre Penne",
+          "La Fiorita",
+          "Folgore Falciano",
+          "Domagnano",
+          "Fiorentino",
+          "Cosmos",
+          "Juvenes Dogana",
+          "Libertas",
+          "Pennarossa",
+          "San Giovanni",
+          "Faetano",
+          "San Marino Academy",
+          "Cailungo",
+          "Murata"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "smr-coppa",
+        "winner": "La Fiorita",
+        "runner_up": "Tre Fiori"
+      }
+    ],
+    "verify": [
+      "League-phase table; Tre Fiori champions. Play-offs only decided a Conference League place (Virtus beat La Fiorita 2-1 in that final). La Fiorita -5 pts, Murata -9 pts deductions.",
+      "Coppa Titano final 23 May 2026: Tre Fiori 1-3 La Fiorita."
+    ]
   }
 }

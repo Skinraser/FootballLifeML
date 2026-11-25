@@ -471,7 +471,7 @@ public sealed partial class CareerGame
     internal void ReviewSponsorsMonthly(DateOnly day)
     {
         var c = Current;
-        if (c == null || !Managing(c) || SeasonOver(c)) return;
+        if (c == null || !Managing(c) || YourSeasonOver(c)) return;
         var club = c.ClubId;
         var table = Table();
         if (table.FirstOrDefault(r => r.Yours && r.Played > 0) is not { } me) return;

@@ -28,7 +28,7 @@ public sealed partial class CareerGame
 
     /// <param name="of">The season to read, or the one being played when none is given.</param>
     public SeasonOutcomeView SeasonOutcome(long competitionId, int? of = null) =>
-        Current is { } now ? SeasonOutcome(competitionId, of ?? now.SeasonYear, null) : new SeasonOutcomeView(false, []);
+        Current is { } now ? SeasonOutcome(competitionId, of ?? (competitionId == now.CompetitionId ? YourSeason(now) : now.SeasonYear), null) : new SeasonOutcomeView(false, []);
 
     /// <param name="moves">
     /// This season's moves, when the caller already has them. A country's screen reads every one
@@ -88,7 +88,7 @@ public sealed partial class CareerGame
         var names = _conn.Rows<(long Id, string Name)>("SELECT id, name FROM club").ToDictionary(x => x.Id, x => x.Name);
         // what a league place EARNED, so the super cup is not one of them: a club is in it for
         // what it won last season, not for where it finished this one
-        var known = ContinentalCompetitions().Where(x => x.Competition.Kind == "club").ToList();
+        var known = PlaceCompetitions().Where(x => x.Competition.Kind == "club").ToList();
         // a club is entered again at every stage it goes through, so the one that says what the
         // season earned is the earliest: the round it came in at, not the round it reached
         // the competitions in the order their body lists them, which is seniority: a club that

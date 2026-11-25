@@ -400,5 +400,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "den-1",
+        "clubs": [
+          "AGF",
+          "FC Midtjylland",
+          "FC Nordsjælland",
+          "Brøndby",
+          "Viborg FF",
+          "Sønderjyske",
+          "FC København",
+          "OB",
+          "Silkeborg IF",
+          "Randers FC",
+          "FC Fredericia",
+          "Vejle BK"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "den-cup",
+        "winner": "FC Midtjylland",
+        "runner_up": "FC København"
+      }
+    ],
+    "verify": [
+      "Order after split (championship round 1-6, relegation round 7-12). FC København also won the European play-off. FC Fredericia and Vejle relegated.",
+      "Cup final 14 May 2026: FC København 0-1 FC Midtjylland."
+    ]
   }
 }

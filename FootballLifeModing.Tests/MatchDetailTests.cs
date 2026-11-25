@@ -26,7 +26,7 @@ public class MatchDetailTests
                       AND (home_club_id = @club OR away_club_id = @club)
                     """, new { club = mine }) >= matches) break;
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
         return (tmp, db, game, mine);

@@ -208,5 +208,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gha-1",
+        "clubs": [
+          "Medeama",
+          "Bibiani Gold Stars",
+          "Hearts of Oak",
+          "Dreams FC",
+          "Aduana FC",
+          "Berekum Chelsea",
+          "Samartex",
+          "Asante Kotoko",
+          "Karela United",
+          "Vision FC",
+          "Bechem United",
+          "Basake Holy Stars",
+          "Heart of Lions",
+          "Swedru All Blacks United",
+          "Young Apostles",
+          "Nations FC",
+          "Hohoe United",
+          "Techiman Eleven Wonders"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "gha-fa",
+        "winner": "Nations FC",
+        "runner_up": "Dreams FC"
+      }
+    ],
+    "verify": [
+      "RSSSF and Wikipedia agree; GFA confirms Medeama 62 pts, Nations FC 16th and relegated with Hohoe United and Eleven Wonders.",
+      "MTN FA Cup final 31 May 2026: Dreams 1-1 Nations FC, Nations won 5-4 on penalties."
+    ]
   }
 }

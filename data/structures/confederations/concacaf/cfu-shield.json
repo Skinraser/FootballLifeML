@@ -110,6 +110,29 @@
   }
  ],
  "verify": [
-  "the size (20 or 22 clubs) and who may enter: Mount Pleasant (JAM) won it in 2026 as Caribbean Cup holder"
+  "the size (20 or 22 clubs) and who may enter: Mount Pleasant (JAM) won it in 2026 as Caribbean Cup holder",
+  "No country in the field has clubs in the game, so it is not played yet; the professional leagues' next clubs (Jamaica, Trinidad and Tobago, the Dominican Republic, Haiti, Suriname), who really enter with byes to the round of 16, are to be added later"
+ ],
+ "past_winners": [
+  {
+   "edition": 2022,
+   "club": "Bayamón FC"
+  },
+  {
+   "edition": 2023,
+   "club": "Robinhood"
+  },
+  {
+   "edition": 2024,
+   "club": "Arnett Gardens"
+  },
+  {
+   "edition": 2025,
+   "club": "Moca FC"
+  },
+  {
+   "edition": 2026,
+   "club": "Mount Pleasant"
+  }
  ]
 }

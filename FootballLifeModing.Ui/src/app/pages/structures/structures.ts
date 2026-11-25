@@ -11,6 +11,7 @@ import { Page, PageActions } from '../../core/page';
 import { debounce } from '../../shared/debounce';
 import { BodyView } from './body-view';
 import { ContinentalEditor } from './continental-editor';
+import { PastSeasonEditor } from './past-season-editor';
 import { CountryOverview } from './country-overview';
 import { CupEditor } from './cup-editor';
 import { LeagueEditor } from './league-editor';
@@ -28,7 +29,7 @@ const CONFEDERATIONS = ['UEFA', 'CONMEBOL', 'CONCACAF', 'CAF', 'AFC', 'OFC'];
  */
 @Component({
   selector: 'app-structures',
-  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, LeagueEditor, CupEditor, BodyView, PyramidView, CountryOverview, ContinentalEditor],
+  imports: [FormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, LeagueEditor, CupEditor, BodyView, PyramidView, CountryOverview, ContinentalEditor, PastSeasonEditor],
   templateUrl: './structures.html',
   styleUrl: './structures.scss',
 })
@@ -58,7 +59,7 @@ export class StructuresPage implements OnInit, OnDestroy {
    * What the right-hand side shows: the country's overview, its pyramid (how its leagues are tied
    * together), or the league or cup chosen in the outline.
    */
-  protected readonly view = signal<'overview' | 'pyramid' | 'continental' | 'item'>('overview');
+  protected readonly view = signal<'overview' | 'pyramid' | 'continental' | 'before' | 'item'>('overview');
   protected readonly nice = niceDate;
   /** How many problems each league has, for the pyramid's cards. */
   protected readonly problemsByLeague = computed(() => {
@@ -268,7 +269,7 @@ export class StructuresPage implements OnInit, OnDestroy {
   protected readonly continentalProblems = computed(() =>
     this.problems().filter(p => p.message.startsWith('Continental places') || p.message.includes('continental play-off')).length);
 
-  protected showView(v: 'overview' | 'pyramid' | 'continental') {
+  protected showView(v: 'overview' | 'pyramid' | 'continental' | 'before') {
     this.view.set(v);
   }
 

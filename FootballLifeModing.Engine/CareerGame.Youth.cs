@@ -56,7 +56,7 @@ public sealed partial class CareerGame
             FROM club c LEFT JOIN player p ON p.club_id = c.id AND p.youth = 0
             WHERE c.competition_id IS NOT NULL {(inCompetition == null ? "" : "AND c.competition_id = @inCompetition")}
             GROUP BY c.id HAVING count(p.id) < @min OR coalesce(sum(p.registered_position = 0), 0) < @keepers
-            """, new { min = MinSquad, inCompetition, keepers = MinKeepers });
+            """, new { min = MinSquad, inCompetition, keepers = MinKeepers }).Where(t => Turning(t.Club)).ToList();
         if (thin.Count == 0) return 0;
 
         var have = Held(thin.Select(t => t.Club).ToList());
@@ -125,9 +125,10 @@ public sealed partial class CareerGame
     /// <summary>
     /// A made-up boy of this age and about this level, copied from a real player of his position so
     /// his abilities hang together. In the academy (CareerGame.Intake) or straight into the squad
-    /// (a club too thin to field a side, <see cref="FillThinSquads"/>).
+    /// (a club too thin to field a side, <see cref="FillThinSquads"/>), or no club at all: a boy of a
+    /// country with no league plays local football (<see cref="NationIntake"/>).
     /// </summary>
-    long? MakeBoy(long club, long? nation, int position, int age, int level, DateOnly on,
+    long? MakeBoy(long? club, long? nation, int position, int age, int level, DateOnly on,
                   NamePool names, TemplatePool templates, Random rng, SqliteTransaction tx, bool academy)
     {
         var template = templates.For(position, nation, rng);

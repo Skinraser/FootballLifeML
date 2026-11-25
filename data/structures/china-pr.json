@@ -2,20 +2,20 @@
   "country": 7,
   "name": "China PR",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-01",
-        "closes": "2027-03-15"
+        "opens": "2026-01-01",
+        "closes": "2026-03-15"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-07-31"
+        "opens": "2026-07-01",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Chinese football runs on the calendar year; the 2026 season is over by October 2026, so this describes the 2027 season",
+      "Chinese football runs on the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "registration windows approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-27",
-        "last": "2027-11-27"
+        "first": "2026-02-27",
+        "last": "2026-11-27"
       },
       "points": {
         "win": 3,
@@ -75,8 +75,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-11-20"
+        "first": "2026-03-06",
+        "last": "2026-11-20"
       },
       "points": {
         "win": 3,
@@ -120,7 +120,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -129,7 +129,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-26",
+          "date": "2026-05-26",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -138,7 +138,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-14",
+          "date": "2026-07-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -147,7 +147,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-15",
+          "date": "2026-09-15",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -156,7 +156,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-13",
+          "date": "2026-11-13",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -189,7 +189,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-20",
+          "date": "2026-02-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -289,5 +289,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "chn-1",
+        "clubs": [
+          "Shanghai Port",
+          "Shanghai Shenhua",
+          "Chengdu Rongcheng",
+          "Beijing Guoan",
+          "Shandong Taishan",
+          "Tianjin Jinmen Tiger",
+          "Zhejiang FC",
+          "Yunnan Yukun",
+          "Qingdao West Coast",
+          "Henan FC",
+          "Dalian Yingbo",
+          "Shenzhen Peng City",
+          "Wuhan Three Towns",
+          "Qingdao Hainiu",
+          "Meizhou Hakka",
+          "Changchun Yatai"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "chi-fa",
+        "winner": "Beijing Guoan",
+        "runner_up": "Henan FC"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Shanghai Port",
+      "Chongqing Tonglianglong and Liaoning Tieren were promoted for 2026 (not in 2025 table). Meizhou Hakka and Changchun Yatai relegated.",
+      "FA Cup final: Beijing Guoan 3-0 Henan (Wikipedia)."
+    ]
   }
 }

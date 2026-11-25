@@ -222,5 +222,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "oma-1",
+        "clubs": [
+          "Al-Seeb",
+          "Al-Shabab Barka",
+          "Al-Nasr Salalah",
+          "Al-Nahda",
+          "Bahla",
+          "Oman Club",
+          "Sohar",
+          "Sur",
+          "Dhofar",
+          "Samail",
+          "Saham",
+          "Ibri",
+          "Al-Khabourah",
+          "Al-Rustaq"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "oma-sqc",
+        "winner": "Al-Nahda",
+        "runner_up": "Oman Club"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF (Seeb 67, Al-Shabab 54, Al-Nasr 53, Al-Nahda 44). Samail and Saham both 26 pts. Al-Khabourah and Al-Rustaq relegated; Al-Mussanah and Fanja promoted.",
+      "Cup is now called His Majesty the Sultan's Cup: final 14 Feb 2026, Al-Nahda 2-0 Oman Club."
+    ]
   }
 }

@@ -175,5 +175,46 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "eth-1",
+        "clubs": [
+          "Sidama Coffee",
+          "Negele Arsi",
+          "Mechal SC",
+          "Fasil Kenema",
+          "Ethio Electric",
+          "Saint George",
+          "Wolaita Dicha",
+          "Ethiopian Coffee",
+          "Hawassa Ketema",
+          "Sheger Ketema",
+          "Bahir Dar Kenema",
+          "Hadiya Hossana",
+          "Ethiopia Nigd Bank",
+          "Ethiopia Medin",
+          "Adama Ketema",
+          "Welwalo Adigrat University",
+          "Shire Midregenet",
+          "Dire Dawa Ketema",
+          "Mekelle 70 Enderta",
+          "Arba Minch Ketema"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "eth-cup",
+        "winner": "Welwalo Adigrat University",
+        "runner_up": "Sidama Coffee"
+      }
+    ],
+    "verify": [
+      "Source RSSSF; name mapping: Defence = Mechal SC, EEPCO = Ethio Electric, Commercial Bank = Ethiopia Nigd Bank, Awassa City = Hawassa Ketema.",
+      "Ethiopian Cup final 9 Jul 2026: Sidama Coffee 0-2 Welwalo Adigrat University."
+    ]
   }
 }

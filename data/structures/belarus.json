@@ -2,20 +2,20 @@
   "country": 196,
   "name": "Belarus",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-31"
+        "opens": "2026-01-10",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-31"
+        "opens": "2026-06-20",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Belarusian football runs on the calendar year; the 2027 season is modelled",
+      "Belarusian football runs on the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer-window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-13",
-        "last": "2027-11-28"
+        "first": "2026-03-13",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -74,8 +74,8 @@
       "clubs": 18,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-03",
-        "last": "2027-11-14"
+        "first": "2026-04-03",
+        "last": "2026-11-14"
       },
       "points": {
         "win": 3,
@@ -113,7 +113,7 @@
             "league": "blr-1",
             "place": 14
           },
-          "final": "2027-12-04"
+          "final": "2026-12-04"
         }
       ],
       "relegation": [],
@@ -135,7 +135,7 @@
         {
           "id": "r64",
           "name": "First round",
-          "date": "2027-06-12",
+          "date": "2026-06-12",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -144,7 +144,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-07-10",
+          "date": "2026-07-10",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -153,7 +153,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-08-14",
+          "date": "2026-08-14",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -162,7 +162,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-09-22",
+          "date": "2026-09-22",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -171,17 +171,17 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-27",
+          "date": "2026-10-27",
           "legs": 2,
           "if_level": "penalties",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-11-10"
+          "second_date": "2026-11-10"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-12-05",
+          "date": "2026-12-05",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -215,7 +215,7 @@
         {
           "id": "m",
           "name": "Super Cup",
-          "date": "2027-03-06",
+          "date": "2026-03-06",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -324,5 +324,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "blr-1",
+        "clubs": [
+          "ML Vitebsk",
+          "Dinamo Minsk",
+          "Slavia Mozyr",
+          "Dinamo Brest",
+          "FC Minsk",
+          "Torpedo-BelAZ Zhodino",
+          "Isloch Minsk Raion",
+          "Neman Grodno",
+          "FC Gomel",
+          "BATE Borisov",
+          "Arsenal Dzerzhinsk",
+          "FC Vitebsk",
+          "Naftan Novopolotsk",
+          "FC Smorgon",
+          "FC Slutsk",
+          "FC Molodechno"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "blr-cup",
+        "winner": "Neman Grodno",
+        "runner_up": "Torpedo-BelAZ Zhodino"
+      }
+    ],
+    "verify": [
+      "Titles: champion: ML Vitebsk",
+      "Maxline (ML) Vitebsk won their first title. FC Vitebsk total includes a 3-point deduction; 12-14 all on 28 pts (Wikipedia order).",
+      "Smorgon lost the relegation play-off to Belshina Bobruisk on penalties; Smorgon, Slutsk, Molodechno relegated.",
+      "Belarusian Cup is autumn-spring: used 2024-25 edition, final 24 May 2025, Neman Grodno 3-0 Torpedo-BelAZ Zhodino."
+    ]
   }
 }

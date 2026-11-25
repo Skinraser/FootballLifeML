@@ -471,5 +471,52 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2026 (J1 100 Year Vision League, Feb-Jun 2026)",
+    "tables": [
+      {
+        "league": "jap-1",
+        "clubs": [
+          "Vissel Kobe",
+          "Kashima Antlers",
+          "Cerezo Osaka",
+          "FC Tokyo",
+          "FC Machida Zelvia",
+          "Nagoya Grampus",
+          "Sanfrecce Hiroshima",
+          "Kawasaki Frontale",
+          "Gamba Osaka",
+          "Tokyo Verdy",
+          "Fagiano Okayama",
+          "Urawa Reds",
+          "Yokohama F. Marinos",
+          "Shimizu S-Pulse",
+          "Kashiwa Reysol",
+          "Kyoto Sanga",
+          "V-Varen Nagasaki",
+          "Mito Hollyhock",
+          "Avispa Fukuoka",
+          "JEF United Chiba"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "jap-ec",
+        "winner": "FC Machida Zelvia",
+        "runner_up": "Vissel Kobe"
+      },
+      {
+        "cup": "jap-lc",
+        "winner": "Sanfrecce Hiroshima",
+        "runner_up": "Kashiwa Reysol"
+      }
+    ],
+    "verify": [
+      "The season before July 2026 is the transitional half-season (East/West groups of 10, then same-place play-offs; no relegation). Overall order derived from the play-off winners (winner takes the odd place); J.League confirms top 5 and Chiba 20th. Kobe beat Kashima 5-2 on aggregate in the 1st/2nd tie.",
+      "Alternative: the last full season, 2025 J1, finished Kashima Antlers, Kashiwa Reysol, Kyoto Sanga, Sanfrecce Hiroshima, Vissel Kobe, Machida, Urawa, Kawasaki, Gamba, Cerezo, FC Tokyo, Fukuoka, Okayama, Shimizu, Yokohama F. Marinos, Nagoya, Tokyo Verdy, then relegated Yokohama FC, Shonan, Niigata.",
+      "Cups are the 2025 editions (no 2026 edition finished before July 2026): Emperor's Cup final 22 Nov 2025 Machida 3-1 Kobe; Levain Cup final 1 Nov 2025 Hiroshima 3-1 Kashiwa."
+    ]
   }
 }

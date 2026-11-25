@@ -34,7 +34,7 @@ public static class BodyCatalog
         new("same_group_apart", "Same group apart", "Clubs from the same group don't meet"),
         new("holder_pot_one", "Holder in pot 1", "The title holder is in the top pot"),
         new("cross_league", "Other league only", "Clubs only meet clubs of the other league"),
-        new("grid_columns", "Grid columns", "Clubs of one association never in neighbouring columns"),
+        new("grid_columns", "Grid columns", "Clubs of one association never in neighbouring columns, and at most three in one column"),
         new("confederations_apart", "Confederations apart", "At most one team per confederation in a group (two for UEFA)"),
     ];
 

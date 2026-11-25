@@ -209,7 +209,7 @@ public sealed partial class CareerGame
         var code = NationCodeOf(league.NationId);
         if (code == null || TopLeagueOf(code)?.CompetitionId != league.CompetitionId) return [];
         var marks = new Dictionary<int, PlaceMark>();
-        foreach (var (body, competition) in ContinentalCompetitions().Where(x => x.Competition.Kind == "club"))
+        foreach (var (body, competition) in PlaceCompetitions().Where(x => x.Competition.Kind == "club"))
         {
             if (competition.Entry.Members.FirstOrDefault(m => m.Code == code) is { Only.Count: 0 }) continue;
             var own = OwnRules(league.Country, body.Id);

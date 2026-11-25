@@ -1,0 +1,340 @@
+{
+  "country": 55,
+  "name": "DR Congo",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-10-15"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "the 2026/27 Linafoot season started on 20 October 2026, seven weeks late",
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "cod-1",
+      "name": "Linafoot Ligue 1",
+      "source": [
+        "DR Congo Premier Division A"
+      ],
+      "level": 1,
+      "clubs": 13,
+      "rounds": 2,
+      "phases": {
+        "kind": "stages",
+        "groups": [],
+        "carry": "full",
+        "tournaments": [],
+        "table": "aggregate",
+        "stages": [
+          {
+            "name": "Pools",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "",
+                "rounds": 2,
+                "from": [],
+                "among": false
+              }
+            ],
+            "dates": {
+              "first": "2026-10-20",
+              "last": "2027-03-28"
+            }
+          },
+          {
+            "name": "Play-off",
+            "carry": "none",
+            "groups": [
+              {
+                "name": "Play-off",
+                "rounds": 2,
+                "from": [
+                  {
+                    "places": [
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "league": "cod-1b",
+                    "places": [
+                      1,
+                      4
+                    ]
+                  }
+                ],
+                "among": false
+              }
+            ],
+            "dates": {
+              "first": "2027-04-04",
+              "last": "2027-06-27"
+            }
+          }
+        ]
+      },
+      "dates": {
+        "first": "2026-10-20",
+        "last": "2027-06-27"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "Linafoot Ligue 1 is 26 clubs in two pools of 13 (Pool A here, Pool B in cod-1b), each a double round-robin with one club idle a round",
+        "the top four of each pool then play an eight-club play-off, home and away, for the title and the continental places, as in 2025/26; the 2026/27 qualifying places are not published yet",
+        "points are not carried into the play-off (assumed)",
+        "the bottom four of each pool really go down and the two 9th-placed clubs play one match for a ninth relegation; Ligue 2 is not in the data, so nobody is relegated (2027/28 is planned as one league of 20)",
+        "first half 20 October to about 21 December 2026, second half from 20 January 2027; the pool and play-off end dates are approximate (the July calendar had the play-off from 24 March, before the late start)"
+      ]
+    },
+    {
+      "id": "cod-1b",
+      "name": "Linafoot Ligue 1 Pool B",
+      "source": [
+        "DR Congo Premier Division B"
+      ],
+      "level": 1,
+      "clubs": 13,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-10-20",
+        "last": "2027-03-28"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "the other half of Linafoot Ligue 1: its top four go on into cod-1's play-off",
+        "no relegation, as for Pool A: Ligue 2 is not in the data"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [
+    {
+      "id": "cod-cup",
+      "name": "Coupe du Congo",
+      "kind": "knockout",
+      "rounds": [
+        {
+          "id": "r32",
+          "name": "Round of 32",
+          "date": "2027-02-14",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "r16",
+          "name": "Round of 16",
+          "date": "2027-03-07",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "qf",
+          "name": "Quarter-finals",
+          "date": "2027-05-09",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "home",
+          "draw": "open"
+        },
+        {
+          "id": "sf",
+          "name": "Semi-finals",
+          "date": "2027-05-23",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        },
+        {
+          "id": "f",
+          "name": "Final",
+          "date": "2027-06-13",
+          "legs": 1,
+          "if_level": "penalties",
+          "venue": "neutral",
+          "draw": "open"
+        }
+      ],
+      "entries": [
+        {
+          "round": "r32",
+          "league": "cod-1",
+          "selection": "all"
+        },
+        {
+          "round": "r32",
+          "league": "cod-1b",
+          "selection": "all"
+        }
+      ],
+      "participants": [],
+      "verify": [
+        "the real cup is qualified for through the provincial leagues and ends in an eight-club final phase in Kinshasa (2026: 10 to 19 July, won by DC Virunga of Ligue 2 over AS Butras on penalties); only the Ligue 1 clubs are in the data, so it is modelled as a knockout of the 26",
+        "all round dates are approximate, and the final is set inside the season"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "DR Congolese Lower Divisions",
+      "reason": "a catch-all for Ligue 2 and below; it holds the clubs relegated in 2026 but is not a real league"
+    }
+  ],
+  "continental": {
+    "caf": {
+      "places": [
+        {
+          "slots": [
+            "CH"
+          ],
+          "source": {
+            "kind": "table",
+            "league": "cod-1",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N2"
+          ],
+          "source": {
+            "kind": "table",
+            "league": "cod-1",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "N3"
+          ],
+          "source": {
+            "kind": "table",
+            "league": "cod-1",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "CW"
+          ],
+          "source": {
+            "kind": "cup",
+            "cup": "cod-cup"
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": [
+        "the champion and runner-up go to the Champions League and third to the Confederation Cup, all off the play-off table"
+      ]
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cod-1",
+        "clubs": [
+          "Tout Puissant Mazembe",
+          "FC St. Eloi Lupopo",
+          "CS Don Bosco",
+          "AS Simba Kamikaze",
+          "CS Manika",
+          "FC Tanganyika",
+          "FC Lubumbashi Sport",
+          "Blessing FC",
+          "Sa Majesté Sanga Balende",
+          "AS Saint-Luc",
+          "AS Malole",
+          "AS New Soger",
+          "US Tshinkunku",
+          "JS Groupe Bazano",
+          "FC Tshisekedi Kasalu",
+          "US Panda B52"
+        ]
+      },
+      {
+        "league": "cod-1b",
+        "clubs": [
+          "AS Maniema Union",
+          "Les Aigles du Congo",
+          "AS Vita Club",
+          "Celeste Academy FC",
+          "AS Dauphin Noir",
+          "AF Anges Verts",
+          "Académic Club Rangers",
+          "FC Étoile de Kivu",
+          "New Jak FC",
+          "FC Renaissance du Congo",
+          "OC Renaissance du Congo",
+          "OC Bukavu Dawa",
+          "Daring Club Motema Pembe"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cod-cup",
+        "winner": "DC Virunga",
+        "runner_up": "AS Butras"
+      }
+    ],
+    "verify": [
+      "Tables are the two group-stage (Pool A / Pool B) final tables. National champion decided in an 8-team play-off: 1 TP Mazembe 30, 2 Aigles du Congo 29, 3 Maniema Union 23, 4 Vita Club 19, 5 St-Eloi Lupopo 18, 6 Don Bosco 17, 7 AS Simba 11, 8 Céleste 4.",
+      "Pool A 4th 'AS Simba (Kolwezi)' mapped to DB 'AS Simba Kamikaze' - please confirm. FC Tshisekedi Kasalu and AF Anges Verts not in DB (real names).",
+      "Pool B: Motema Pembe deducted 24 pts (FIFA) and relegated; FC MK Etanchéité excluded on 3 Apr 2026 and AS Martin Pêcheur disqualified - both left out of the table.",
+      "Coupe du Congo final 19 Jul 2026: DC Virunga 1-1 AS Butras, Virunga won 4-2 on penalties."
+    ]
+  }
+}

@@ -321,6 +321,28 @@ is kept like any other cup winner, so the league screen names it above the table
 A calendar-year league has one of its tournaments shifted into the career's July-to-June year,
 and its play-off goes with it; the dates in the file are the ones that league really plays.
 
+### When a round is drawn
+
+A knockout round is **drawn as soon as the round before it is decided**, not on the morning of its
+matches (`CareerGame.Draws`). The ties are written down with the day they are played on and played
+when it comes (`PlayTiesDueOn`); a tie of yours goes into your fixtures at the draw, and the inbox
+says who you have got. A cup's first round is drawn once its entries are settled, at the start of
+its season.
+
+- **Domestic cups** (`DrawCupsAhead`): the next round is drawn the day every tie of the last one has
+  a winner. A round nobody can be paired up for is passed over, and the one after it drawn instead.
+- **League and title play-offs** (`DrawPlayoffsAhead`, `DrawTitlesAhead`): once their league has
+  played its last, round by round in the same way. A field that is only known that morning (a
+  final waiting on the table above) is still drawn on its day.
+- **Continental and national-team knockout stages** (`DrawStagesAhead`): drawn once every stage
+  that sends clubs into them has been played, when all of those stages are the same competition's.
+  A stage that also takes clubs from another competition, or extra places or holders a file names,
+  is still drawn on its first day, because what feeds it may still be being played elsewhere.
+
+A tie drawn for a club whose manager you stop being is the world's to play; one drawn for a club
+you take over is yours (`ReleaseDrawnTies`, `ClaimDrawnTies`). A round that comes round undrawn —
+an older save — is drawn on its day as before.
+
 ### Byes in a play-off
 
 A play-off read off a `format` fills each round out to a power of two, the best-placed taking the
@@ -362,6 +384,54 @@ complete enough to read — but a league written out in stages never finished it
 the stage after it was never laid out, nobody was promoted through it, and the division leaked
 clubs every season. It is what stopped the Torneo Federal A being written out as the four zones
 and four groups it really is, and what cost Argentina, Paraguay and Uruguay a club a season.
+
+### Your own league in a calendar-year country
+
+A league that plays January to December (Argentina, Georgia, Brazil, Norway) keeps its country's
+year even when it is yours. It used to be bent into the career's July-to-June year: numbered by
+it and laid out on 1 July, so the second season of such a career was laid out with its first
+three months already in the past and nobody to play them, and December to June had no league
+football at all. Now (`CareerGame.YourSeason`):
+
+- **It is laid out like any other league.** Its country settles its season on its own last day,
+  its clubs move, and the next season is laid out there and then, on the file's dates.
+- **"Your season" is the league's own.** The table, your fixtures, what the board asks and
+  judges, and the season's write-up all read the season numbered by the year it is played in
+  (`YourSeason`), not the career's. The board's expectations come on **1 January**.
+- **The career's year still turns for the world**, but it is no longer a stop: the year is
+  written up at the end of 30 June (`FinishSeason`, `YearClosed`) and the next begins on 1 July
+  (`TurnTheYear`), as days of the calendar. A calendar-year league of yours goes straight through
+  it; a July-to-June board's expectations for the new season are what stop it on 1 July.
+- **A promotion moves you at once.** The career goes with your club the day its country settles
+  in December, not at the July turn, because its next season starts weeks later.
+
+**The calendar has no end of its own.** The career used to stop twice at the end of every
+year — "the season is over" on 30 June and "the season begins" on 1 July — which in a
+calendar-year league fell in the middle of your season. Now the one season-end stop is **your
+season's**: the day your league settles (May in England, December in Argentina), with its
+write-up (`SeasonToReport`, `WithSeasonEnd`). Between jobs, the world's year is the season you
+have, and 30 June is its end. `Info().SeasonOver` means your season has ended and the calendar is
+on the last day before your next one; `NextSeason()` plays the world on to that next season's
+first day.
+
+**31 December is a calendar-year club's 30 June** (`CareerGame.SeasonTurn`). What a club's
+season end does — the old retire, contracts that run out are let go, loans come home, the academy
+decides on its boys and takes in a new year, thin squads are filled, and the club is given next
+season's money with the season gone kept in its books — runs on 30 June for the July-to-June
+clubs and on 31 December for the clubs of the calendar-year countries (`ClubsSeasonEnd`). On
+1 January their yellow cards are wiped, as everybody else's are on 1 July. A contract signed there
+runs to 31 December (`ClubSeasonEnd`), and a loan to a club there ends with its season. Growth
+(1 January and 30 June), the free agents nobody signs and the staff market stay the world's.
+
+**A career begun at such a club starts on 1 January**, not 1 July. On 1 July the league is half
+played; you are not handed that. The career is begun in July like any other, because the world's
+year has to be, but it waits for its job (`Arrives`, kept in the save and shown as
+`CareerInfo.Arrives`). Continue plays July to December a day at a time so the calendar shows it
+going by — your club with the rest of the world, its matches, its market — stopping for nothing,
+and on 1 January you are appointed to the league's next season, with the January window open and
+a board asking for the whole of it (`StartInTheNewYear`, `ToArrival`, `Arrive`). The inbox begins
+that day. On the full world those six months take a few minutes, which is why they are not played
+inside Start.
 
 ### Your matches, wherever they are played
 

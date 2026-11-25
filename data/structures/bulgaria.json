@@ -356,5 +356,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bul-1",
+        "clubs": [
+          "Levski Sofia",
+          "CSKA 1948 Sofia",
+          "Ludogorets Razgrad",
+          "CSKA Sofia",
+          "Lokomotiv Plovdiv",
+          "Arda Kardzhali",
+          "Cherno More Varna",
+          "Botev Plovdiv",
+          "Botev Vratsa",
+          "Lokomotiv Sofia",
+          "Slavia Sofia",
+          "Spartak Varna",
+          "Septemvri Sofia",
+          "Beroe Stara Zagora",
+          "Dobrudzha Dobrich",
+          "Montana"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bul-cup",
+        "winner": "CSKA Sofia",
+        "runner_up": "Lokomotiv Plovdiv"
+      }
+    ],
+    "verify": [
+      "16-club league, order after championship/Europe/relegation groups. Ludogorets won the Conference League play-off (table order kept). Septemvri won the relegation play-off vs Yantra; Beroe, Dobrudzha, Montana relegated.",
+      "Cup final 20 May 2026: CSKA Sofia beat Lokomotiv Plovdiv on penalties."
+    ]
   }
 }

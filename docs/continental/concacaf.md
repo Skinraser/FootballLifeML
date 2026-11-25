@@ -157,12 +157,12 @@ A sixth substitute is allowed in extra time.
 
 | Country | Places | Routes (2025/26 season) |
 |---|---|---|
-| Costa Rica | 4 | Apertura champion; best 3 others on the combined table |
-| Guatemala | 4 | Apertura champion and runner-up; a Clausura finalist; best on the combined table |
+| Costa Rica | 4 | Apertura champion; Clausura champion; best 2 others on the combined table |
+| Guatemala | 4 | Apertura champion and runner-up; Clausura champion and runner-up; a finalist already in passes its place to the best on the combined table |
 | Honduras | 3 | Apertura champion; Clausura champion; best on the combined table |
 | El Salvador | 3 | Apertura champion; Clausura champion; best on the combined table |
-| Panama | 3 | Clausura 2025 champion; best two on the combined table |
-| Nicaragua | 2 | Apertura champion; a Clausura finalist |
+| Panama | 3 | Clausura 2025 champion; best two on the combined table (one table in the game: its top three) |
+| Nicaragua | 2 | Apertura champion; a Clausura finalist (the champion, or the runner-up if the champion is in already) |
 | Belize | 1 | the champion with the most points |
 
 **Group stage**
@@ -203,8 +203,8 @@ A sixth substitute is allowed in extra time.
 |---|---|
 | Jamaica | 2: league champion and runner-up |
 | Trinidad and Tobago | 2: league champion and runner-up |
-| Dominican Republic | 2: Copa de la Liga winner and league champion |
-| Haiti | 1: Champion des Champions |
+| Dominican Republic | 2: league champion and Copa Dominicana winner |
+| Haiti | 1: league champion |
 | Suriname | 1: league champion |
 | CFU Club Shield | 2: winner and runner-up |
 
@@ -217,7 +217,7 @@ A sixth substitute is allowed in extra time.
 
 **Knockout**
 - **SF:** 1A–2B and 1B–2A, two legs, 13–15 / 20–22 Oct.
-- **3rd place and final:** 1 and 5 Dec.
+- **3rd place and final:** two legs each, 24 Nov / 1 Dec and 28 Nov / 5 Dec (dates approximate).
 
 **Deciding a tie** (Wikipedia only, **verify**)
 - **SF:** away goals, then penalties, with no extra time.

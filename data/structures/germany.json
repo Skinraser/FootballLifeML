@@ -973,5 +973,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ger-1",
+        "clubs": [
+          "Bayern München",
+          "Borussia Dortmund",
+          "RB Leipzig",
+          "VfB Stuttgart",
+          "TSG Hoffenheim",
+          "Bayer Leverkusen",
+          "SC Freiburg",
+          "Eintracht Frankfurt",
+          "FC Augsburg",
+          "Mainz 05",
+          "Union Berlin",
+          "Borussia Mönchengladbach",
+          "Hamburger SV",
+          "1. FC Köln",
+          "Werder Bremen",
+          "VfL Wolfsburg",
+          "1. FC Heidenheim",
+          "FC St. Pauli"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ger-pokal",
+        "winner": "Bayern München",
+        "runner_up": "VfB Stuttgart"
+      }
+    ],
+    "verify": [
+      "Wolfsburg (16th) lost relegation play-off 2-1 agg to SC Paderborn. DFB-Pokal final 23 May 2026: Bayern 3-0 Stuttgart."
+    ]
   }
 }

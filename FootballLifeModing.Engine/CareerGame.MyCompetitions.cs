@@ -23,7 +23,7 @@ public sealed partial class CareerGame
         // on it is claimed as yours any more — no table row is marked, and no match is yours to
         // play (CareerGame.Jobs, MyClub)
         if (c?.ClubId is not { } clubId) return [];
-        var season = of ?? c.SeasonYear;
+        var season = of ?? YourSeason(c);
         var mine = new List<MyCompetitionView>();
 
         // the league it played in that season, which is not today's if it has gone up or down

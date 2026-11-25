@@ -68,6 +68,10 @@
         <span>Continental places</span>
         @if (continentalProblems()) { <span class="chip bad">{{ continentalProblems() }}</span> }
       </button>
+      <button class="o-item" [class.on]="view() === 'before'" (click)="showView('before')">
+        <span>The season before</span>
+        @if (!s.before) { <span class="n">—</span> }
+      </button>
 
       <div class="o-label">Leagues</div>
       @for (row of pyramid(); track row.level) {
@@ -108,6 +112,8 @@
                             [cupPreviews]="cupPreviews()" [version]="version()" (open)="openLeague($event)" (changed)="changed()" />
     } @else if (view() === 'continental') {
       <app-continental-editor [structure]="s" [bodies]="data()?.continental ?? []" [version]="version()" (changed)="changed()" />
+    } @else if (view() === 'before') {
+      <app-past-season-editor [structure]="s" [version]="version()" (changed)="changed()" />
     } @else if (view() === 'pyramid') {
       <app-pyramid-view [structure]="s" [problemsOf]="problemsByLeague()" [version]="version()" (pick)="openLeague($event)" />
     } @else if (league(); as l) {

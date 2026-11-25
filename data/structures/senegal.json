@@ -207,5 +207,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "sen-1",
+        "clubs": [
+          "Teungueth FC",
+          "AJEL Rufisque",
+          "Génération Foot",
+          "US Gorée",
+          "Wally Daan",
+          "US Ouakam",
+          "ASC Jaraaf",
+          "Casa Sports",
+          "AS Pikine",
+          "ASC HLM",
+          "Stade de Mbour",
+          "AS Dakar Sacré-Coeur",
+          "Guédiawaye FC",
+          "ASCE Linguère",
+          "SONACOS Diourbel",
+          "AS Cambérène"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "sen-cup",
+        "winner": "USC Saint-Louis (UGB)",
+        "runner_up": "Diambars"
+      }
+    ],
+    "verify": [
+      "Teungueth champions on head-to-head over AJEL (both 54). SONACOS and AS Cambérène relegated (not in DB, real names).",
+      "Coupe du Sénégal final 24 May 2026: USC Saint-Louis (Université Gaston Berger SC, third tier, not in DB) 0-0 Diambars, UGB won 3-1 on penalties. Diambars got the CAF Confederation Cup place."
+    ]
   }
 }

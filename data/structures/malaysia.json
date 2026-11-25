@@ -284,5 +284,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mys-1",
+        "clubs": [
+          "Johor Darul Ta'zim",
+          "Kuching City",
+          "Selangor FC",
+          "Kuala Lumpur City",
+          "Terengganu FC",
+          "Imigresen FC",
+          "Negeri Sembilan FC",
+          "Penang FC",
+          "Sabah FC",
+          "DPMM",
+          "Melaka FC",
+          "Kelantan Red Warrior",
+          "PDRM"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mys-fa",
+        "winner": "Johor Darul Ta'zim",
+        "runner_up": "Sabah FC"
+      },
+      {
+        "cup": "mys-mc",
+        "winner": "Johor Darul Ta'zim",
+        "runner_up": "Kuching City"
+      }
+    ],
+    "verify": [
+      "13-club league; Sabah and DPMM both 23 pts (order per Wikipedia). PDRM (13th) not in the game DB, real name used. Kelantan The Real Warriors were ejected/relegated.",
+      "FA Cup final 14 Dec 2025: JDT 5-0 Sabah. Malaysia Cup final 23 May 2026: JDT 2-0 Kuching City."
+    ]
   }
 }

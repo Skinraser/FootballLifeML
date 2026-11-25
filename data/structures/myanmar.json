@@ -1,0 +1,164 @@
+{
+  "country": 24,
+  "name": "Myanmar",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-08-31"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-01-31"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "mya-1",
+      "name": "Myanmar National League",
+      "source": [
+        "Myanmar National League"
+      ],
+      "level": 1,
+      "clubs": 12,
+      "rounds": 2,
+      "dates": {
+        "first": "2026-08-28",
+        "last": "2027-03-14"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "12 clubs, double round-robin, 22 matchdays, 28 August 2026 to 14 March 2027 (branded M-League from August 2026)",
+        "11th and 12th really go down to MNL-2, which is not in the data, so nobody is relegated",
+        "tiebreakers after points are assumed",
+        "match dates are approximate"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "MNL League Cup",
+      "reason": "played as four groups of five then a knockout, not a knockout bracket; the General Aung San Shield has not been held since 2019"
+    }
+  ],
+  "continental": {
+    "afc": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mya-1",
+        "clubs": [
+          "Shan United FC",
+          "Yangon United FC",
+          "Dagon Star United FC",
+          "ISPE FC",
+          "Hantharwady United FC",
+          "Mahar United",
+          "Yadanarbon FC",
+          "Ayeyawady United FC",
+          "Thitsar Arman FC",
+          "Dagon Port",
+          "Rakhine United",
+          "Yarmanya United"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table from Wikipedia 2025-26 MNL (season ended 18 Mar 2026, 22 games each). Page carries a stale 'statistics as of Oct 2025' note, so treat as likely but not double-sourced.",
+      "Mahar United, Dagon Port (dissolved), Rakhine United, Yarmanya United (both relegated) are not in the game DB; real names used. Chinland, Myawady, Sagaing United, Yangon City are 2026/27 newcomers."
+    ]
+  }
+}

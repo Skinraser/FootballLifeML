@@ -364,5 +364,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bhr-1",
+        "clubs": [
+          "Al-Muharraq",
+          "Al-Khaldiya",
+          "Al-Riffa",
+          "Malkiya",
+          "A'ali",
+          "Al-Hidd",
+          "Al-Ahli Manama",
+          "Sitra",
+          "Budaiya",
+          "Al-Najma",
+          "Al-Shabab Manama",
+          "Al-Bahrain"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bhr-kc",
+        "winner": "Al-Muharraq",
+        "runner_up": "Al-Riffa"
+      },
+      {
+        "cup": "bhr-fa",
+        "winner": "Al-Riffa",
+        "runner_up": "Al-Muharraq"
+      }
+    ],
+    "verify": [
+      "League ended 16 May 2026 (22 rounds). Al-Ahli and Sitra level on 27 pts; Budaiya and Al-Najma level on 22 pts (Budaiya 9th went to relegation play-off; play-off result not found). Al-Shabab and Bahrain SC relegated; DB names used: 'Al-Shabab Manama', 'Al-Bahrain'.",
+      "King's Cup final 24 Apr 2026: Muharraq 2-1 Riffa.",
+      "bhr-fa: no separate 'FA Cup' final found for 2025/26. The Khalid Bin Hamad Cup (final Feb 2026: Riffa 1-1 Muharraq, Riffa won on penalties) is what RSSSF lists as the 'FA Cup'. Confirm this mapping."
+    ]
   }
 }

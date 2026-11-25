@@ -6,7 +6,9 @@ public sealed record CareerInfo(bool Started, string? Manager = null, long? Club
                                 string? Competition = null, string? Nation = null, string? Date = null, string? Season = null, int Unread = 0,
                                 string? Window = null, int Confidence = 0, bool SeasonOver = false, int? Position = null,
                                 // between jobs: the club named above is the one you were last at
-                                bool Managing = true);
+                                bool Managing = true,
+                                // a career waiting for its first job: the day you take over the club named above
+                                string? Arrives = null);
 
 /// <summary>
 /// A match on a screen. <paramref name="Kind"/> says which competition it belongs to — league,

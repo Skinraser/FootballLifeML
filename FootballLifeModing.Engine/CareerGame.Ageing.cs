@@ -38,8 +38,10 @@ public sealed partial class CareerGame
             var (retires, why) = Ageing.Retires(p.Age, p.Level, Math.Max(p.Level, peaks.GetValueOrDefault(p.Id, p.Level)),
                 playing(p), drive, hurt.GetValueOrDefault(p.Id), p.Position == Positions.GK);
             if (!retires) continue;
-            LeaveClub(p.Id, p.ClubId, d, tx);
-            MarkRetired(p.Id, p.Level, p.ClubId, d, tx);
+            // a man in local football (club 0) has no club to leave, and no club's intake replaces
+            // him: his country's does (CareerGame.NationIntake)
+            if (p.ClubId != 0) LeaveClub(p.Id, p.ClubId, d, tx);
+            MarkRetired(p.Id, p.Level, p.ClubId == 0 ? null : p.ClubId, d, tx);
             gone.Add((p.Name, p.ClubId, p.Level, why));
         }
         tx.Commit();

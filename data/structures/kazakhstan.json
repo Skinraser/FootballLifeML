@@ -2,20 +2,20 @@
   "country": 216,
   "name": "Kazakhstan",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-20"
+        "opens": "2026-01-10",
+        "closes": "2026-03-20"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-25"
+        "opens": "2026-06-20",
+        "closes": "2026-07-25"
       }
     ],
     "verify": [
-      "Kazakhstan plays a calendar-year season (March to November); the 2027 season is modelled",
+      "Kazakhstan plays a calendar-year season (March to November); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-11-07"
+        "first": "2026-03-06",
+        "last": "2026-11-07"
       },
       "points": {
         "win": 3,
@@ -75,8 +75,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-13",
-        "last": "2027-10-31"
+        "first": "2026-03-13",
+        "last": "2026-10-31"
       },
       "points": {
         "win": 3,
@@ -121,7 +121,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -130,7 +130,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-19",
+          "date": "2026-05-19",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -139,7 +139,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-14",
+          "date": "2026-07-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -148,17 +148,17 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-15",
+          "date": "2026-09-15",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-09-29"
+          "second_date": "2026-09-29"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-14",
+          "date": "2026-11-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -192,7 +192,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-03-01",
+          "date": "2026-03-01",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -301,5 +301,41 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "kaz-1",
+        "clubs": [
+          "Qaırat Almaty",
+          "FK Astana",
+          "Tobyl Qostanai",
+          "Elimai Semei",
+          "FK Aqtöbe",
+          "Jeńis Astana",
+          "Ordabasy Shymkent",
+          "Oqjetpes Kókshetaý",
+          "Qyzyljar Petropavl",
+          "Ūlytau Zhezkazgan",
+          "Qaisar Qyzylorda",
+          "Jetisu Taldyqorğan",
+          "FK Atyrau",
+          "Turan"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "kaz-cup",
+        "winner": "Tobyl Qostanai",
+        "runner_up": "Ordabasy Shymkent"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Qaırat Almaty",
+      "2025 had 14 clubs. Turan (relegated) is not in the game database; real name written. Ordabasy and Okzhetpes both 35 (Wikipedia order).",
+      "Cup final 4 Oct 2025: Ordabasy 0-2 Tobol."
+    ]
   }
 }

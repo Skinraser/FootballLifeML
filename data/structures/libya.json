@@ -184,5 +184,64 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "lib-1",
+        "clubs": [
+          "Al-Sweehly",
+          "Al-Nasr Benghazi",
+          "Al-Ahli Tripoli",
+          "Al-Akhdar",
+          "Al-Ahly Benghazi",
+          "Al-Ittihad Tripoli",
+          "Al-Ittihad Al-Askary",
+          "Al-Hilal Benghazi",
+          "Al-Madina Tripoli",
+          "Al-Olympic",
+          "Al-Ittihad Misurata",
+          "Al-Afreeki",
+          "Al-Taawon Ajdabiya",
+          "Al-Tahaddy",
+          "Al-Majd",
+          "Al-Watan",
+          "Al-Shomooa",
+          "Khaleej Sirte",
+          "Darnes",
+          "Al-Sabah",
+          "Al-Sadaqa",
+          "Shabab Al-Ghar",
+          "Libyan Stadium",
+          "Al-Khums",
+          "Wifaq Ajdabiya",
+          "Al-Qadisiyah Bani Walid",
+          "Al-Tersana",
+          "Al-Anwar",
+          "Al-Murooj",
+          "Al-Dahra",
+          "Al-Ittihad Gharyan",
+          "Al-Borouq",
+          "Abu Salim",
+          "Abe Al-Ashhar",
+          "Al-Soukour",
+          "Al-Andalus"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "lib-cup",
+        "winner": "Al-Ahli Tripoli",
+        "runner_up": "Al-Ahly Benghazi"
+      }
+    ],
+    "verify": [
+      "Libya played 4 regional groups, then two 6-team final-stage groups and a final. Final (6 Jun 2026, Cairo): Al-Swihli 1-1 Al-Nasr, Swihli won 4-3 on pens -> champions.",
+      "ONLY 1-2 are real final places. 3rd-place match (Al-Ahli Tripoli v Al-Akhdar) was not played; 3-12 are the final-stage clubs ordered by final-stage group position (alternating groups) - constructed. 13-36 are the clubs eliminated in the regional groups, ordered by group position then points per game - constructed, not an official table; 25-36 were relegated.",
+      "Relegated clubs not in DB use real names (only Wifaq Ajdabiya, Al-Murooj, Abu Salim found). 'Al-Malaab Al-Libby' = DB 'Libyan Stadium'.",
+      "Cup final 9 Jun 2026 (Cairo): Al-Ahli Benghazi 0-1 Al-Ahli Tripoli."
+    ]
   }
 }

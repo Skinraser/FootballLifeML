@@ -200,5 +200,33 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tri-1",
+        "clubs": [
+          "Defence Force",
+          "Club Sando",
+          "Prisons FC",
+          "Police FC",
+          "AC Port of Spain",
+          "San Juan Jabloteh",
+          "Central FC",
+          "La Horquetta Rangers",
+          "1976 FC Phoenix",
+          "Cunupia Eagles FC",
+          "Point Fortin Civic",
+          "Caledonia AIA"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the 2025-26 TTPFL Tier I final table (22 games, RSSSF). Defence Force champions.",
+      "Name mapping to check: RSSSF 'Prison Service FC' -> Prisons FC; 'Miscellaneous Police FC' -> Police FC; 'Eagles FC' -> Cunupia Eagles FC. Caledonia AIA (relegated) not in the DB, real name used.",
+      "FA Trophy 2025-26 and First Citizens Cup 2025-26: no results found (last known First Citizens Cup: June 2025, Defence Force beat Defence Force Tier II 2-0, which belongs to the 2024-25 season)."
+    ]
   }
 }

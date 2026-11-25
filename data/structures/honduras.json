@@ -166,30 +166,31 @@
             "1"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Apertura champion"
         },
         {
           "slots": [
             "2"
           ],
           "source": {
-            "kind": "table",
-            "place": 2
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Clausura champion"
         },
         {
           "slots": [
             "3"
           ],
           "source": {
-            "kind": "table",
-            "place": 3
+            "kind": "best"
           },
-          "note": ""
+          "note": "the best on the combined table not yet in"
         }
       ],
       "override": [],
@@ -197,5 +198,32 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "hon-1",
+        "clubs": [
+          "Olimpia Tegucigalpa",
+          "Motagua",
+          "Marathón",
+          "Real España",
+          "Olancho FC",
+          "Platense FC",
+          "Lobos UPNFM",
+          "Génesis",
+          "Juticalpa",
+          "Choloma",
+          "Victoria"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the 2025-26 aggregate (Apertura + Clausura, 40 games; 11 teams that season).",
+      "Apertura 2025 champions: Olimpia (beat Marathón 3-2 on agg). Clausura 2026 champions: Marathón.",
+      "Wikipedia name 'Atlético Choloma' mapped to DB 'Choloma'."
+    ]
   }
 }

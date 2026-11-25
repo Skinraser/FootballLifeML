@@ -28,6 +28,7 @@ it has been built, and **not under the names used below** — the plan's `Contin
 | Competitions, stages, draws, ties | `CareerGame.Continental.cs`, over `career_cont_entry`, `career_cont_match`, `career_cont_drawn` and `career_cont_won` |
 | Domestic cups (build order step 1) | **Built**: `CareerGame.Cups.cs` and `CareerGame.NationalCups.cs`, over `career_cup_entry`, `career_cup_tie` and `career_cup_won` |
 | OFC | `data/structures/confederations/ofc/` exists, against "not requested yet" below |
+| FIFA's club competitions | **Built 2026-11-24**: `CareerGame.WorldClubCups.cs`. The Club World Cup (every four years from 2029, June–July) and the Intercontinental Cup (every December) are drawn and played like a confederation's cups; their field is filled stage by stage, when each is drawn — the holders are the latest winners decided by then (`years` on a holder: the last four Champions League winners; every Intercontinental round is dated after the final it waits for, and in a career's first year, before anybody has been crowned, the confederation's best club stands in), the other places the best clubs of each confederation by points in its own club competitions over the cycle, at most `country_cap` per country. Oceania's clubs are not played, so its place goes to New Zealand's champion |
 
 The rules themselves are still data in `data/structures/confederations/`, as planned, and
 [league-structures.md](league-structures.md) covers which table settles which place.

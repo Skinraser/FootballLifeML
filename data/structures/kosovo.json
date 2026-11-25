@@ -232,5 +232,35 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "kos-1",
+        "clubs": [
+          "Drita",
+          "Malisheva",
+          "Ballkani",
+          "Dukagjini",
+          "Gjilani",
+          "Drenica",
+          "Prishtina",
+          "Llapi",
+          "Ferizaj",
+          "Prishtina e Re"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "kos-cup",
+        "winner": "Dukagjini",
+        "runner_up": "Ferizaj"
+      }
+    ],
+    "verify": [
+      "Ferizaj and Prishtina e Re relegated; not in the DB, real names used. Llapi won the relegation play-off vs Dinamo Ferizaj. Cup final 21 May 2026: Dukagjini 2-1 Ferizaj."
+    ]
   }
 }

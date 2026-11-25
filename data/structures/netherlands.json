@@ -515,5 +515,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "net-1",
+        "clubs": [
+          "PSV",
+          "Feyenoord",
+          "NEC",
+          "FC Twente",
+          "Ajax",
+          "FC Utrecht",
+          "AZ",
+          "sc Heerenveen",
+          "FC Groningen",
+          "Sparta Rotterdam",
+          "Fortuna Sittard",
+          "Go Ahead Eagles",
+          "Excelsior",
+          "Telstar",
+          "PEC Zwolle",
+          "FC Volendam",
+          "NAC Breda",
+          "Heracles Almelo"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "net-beker",
+        "winner": "AZ",
+        "runner_up": "NEC"
+      }
+    ],
+    "verify": [
+      "Places 12/13 and 14/15 are level on points (order as on Wikipedia). Volendam, NAC and Heracles relegated. KNVB Beker final 19 Apr 2026: AZ 5-1 NEC."
+    ]
   }
 }

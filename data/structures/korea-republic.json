@@ -2,20 +2,20 @@
   "country": 16,
   "name": "Korea Republic",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-01",
-        "closes": "2027-03-31"
+        "opens": "2026-01-01",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-20"
+        "opens": "2026-06-20",
+        "closes": "2026-07-20"
       }
     ],
     "verify": [
-      "K League runs to the calendar year; the 2027 season is modelled",
+      "K League runs to the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer windows approximate (KFA winter and mid-season registration periods)"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 12,
       "rounds": 3,
       "dates": {
-        "first": "2027-02-27",
-        "last": "2027-12-05"
+        "first": "2026-02-27",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -74,8 +74,8 @@
       "clubs": 17,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-27",
-        "last": "2027-11-28"
+        "first": "2026-02-27",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -112,7 +112,7 @@
             "league": "kor-1",
             "place": 11
           },
-          "final": "2027-12-19"
+          "final": "2026-12-19"
         }
       ],
       "relegation": [],
@@ -136,7 +136,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-04-07",
+          "date": "2026-04-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -145,7 +145,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-12",
+          "date": "2026-05-12",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -154,7 +154,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-14",
+          "date": "2026-07-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -163,7 +163,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-01",
+          "date": "2026-09-01",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -172,12 +172,12 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-10",
+          "date": "2026-11-10",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-11-24"
+          "second_date": "2026-11-24"
         }
       ],
       "entries": [
@@ -270,5 +270,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "kor-1",
+        "clubs": [
+          "Jeonbuk Hyundai Motors",
+          "Daejeon Hana Citizen",
+          "Gimcheon Sangmu",
+          "Pohang Steelers",
+          "Gangwon FC",
+          "FC Seoul",
+          "Gwangju FC",
+          "FC Anyang",
+          "Ulsan HD",
+          "Suwon FC",
+          "Jeju SK",
+          "Daegu FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "kor-fa",
+        "winner": "Jeonbuk Hyundai Motors",
+        "runner_up": "Gwangju FC"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Jeonbuk Hyundai Motors",
+      "Order is after the split (Gwangju 7th with more points than 5th/6th). Suwon FC (10th) lost the relegation play-off, Jeju SK (11th) survived it, Daegu FC relegated directly. Bucheon FC and Incheon United promoted for 2026.",
+      "Korea Cup final 6 Dec 2025: Jeonbuk 2-1 Gwangju aet."
+    ]
   }
 }

@@ -127,13 +127,13 @@ public class CalendarYearStartTests
     }
 
     /// <summary>
-    /// A career begun at a club of the calendar-year league. On 1 July that league is four months
-    /// into its season, and those matches were played before you were appointed — your club's
-    /// with the rest. They used to be left unplayed in the past, so the first thing the career
-    /// asked of you in July was a match from March.
+    /// A career begun at a club of the calendar-year league begins with that league's season, on
+    /// 1 January — not on 1 July, half way through it, and not a year later waiting for the next.
+    /// The July-to-June world has nothing to play until its season starts in the summer, and its
+    /// competitions already under way on 1 January are not joined half way.
     /// </summary>
     [Fact]
-    public void A_career_in_a_calendar_year_league_walks_in_with_its_first_half_played()
+    public void A_career_in_a_calendar_year_league_begins_on_1_January_with_its_season()
     {
         var season = DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
         var (tmp, db, structures, _) = World(season);
@@ -141,23 +141,156 @@ public class CalendarYearStartTests
         using var _d = db;
         var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'Summer League 0'");
         var game = new CareerGame(db, structures);
+        var info = game.Start("Manager", club, seed: 7);
+
+        // the career begins on 1 January, the job with it: there is nothing to wait for
+        var january = $"{season}-01-01";
+        Assert.Equal(january, info.Date);
+        Assert.Null(info.Arrives);
+        Assert.True(info.Managing);
+        Assert.Equal(club, game.MyClubId());
+        Assert.Equal($"{season}", info.Season);
+        Assert.Equal(january, db.Connection.ExecuteScalar<string>("SELECT started FROM career_job"));
+
+        // its season is laid out on its own dates, and not a match of it was played on the way in
+        var mine = db.Connection.Query<(long Count, long Played, string From)>("""
+            SELECT count(*), count(home_goals), min(date) FROM fixture
+            WHERE season = @season AND (home_club_id = @club OR away_club_id = @club) AND competition_id IS NOT NULL
+            """, new { season, club }).Single();
+        Assert.True(mine.Count > 0, "the season you were appointed for was never laid out");
+        Assert.Equal(0L, mine.Played);
+        Assert.True(string.CompareOrdinal(mine.From, january) > 0, $"your first match is on {mine.From}, before you arrived");
+
+        // the July-to-June league has no matches before its own season begins in the summer
+        var homeFirst = db.Connection.ExecuteScalar<string>("""
+            SELECT min(date) FROM fixture WHERE competition_id = (SELECT id FROM competition WHERE name = 'Home League')
+            """);
+        Assert.True(string.CompareOrdinal(homeFirst, $"{season}-07-01") >= 0, $"the July-to-June league plays from {homeFirst}");
+
+        // the board asks for the whole season
+        var league = game.Objectives().Single(o => o.Kind == "league");
+        Assert.Null(league.Reason);
+    }
+
+    /// <summary>
+    /// Past the first season of a career in a calendar-year league. Your league's next season used
+    /// to be laid out with the career's year, on 1 July, so its first three months were already
+    /// behind it and nobody had played them, and the six months before had no league football at
+    /// all. It is laid out when its country settles the one before, like every other league, and
+    /// played from its first day; the career's year still turns on 30 June without ending it.
+    /// </summary>
+    [Fact]
+    public void A_calendar_year_league_of_yours_plays_every_season_on_its_own_dates()
+    {
+        var season = DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        var (tmp, db, structures, _) = World(season);
+        using var _t = tmp;
+        using var _d = db;
+        var club = db.Connection.ExecuteScalar<long>("SELECT id FROM club WHERE name = 'Summer League 7'");
+        var game = new CareerGame(db, structures);
         game.Start("Manager", club, seed: 7);
 
-        var july = $"{season}-07-01";
-        var before = db.Connection.Query<(long Count, long Played, long Yours)>("""
-            SELECT count(*), count(home_goals), sum(home_club_id = @club OR away_club_id = @club) FROM fixture
-            WHERE competition_id = (SELECT id FROM competition WHERE name = 'Summer League') AND date < @july
-            """, new { club, july }).Single();
-        Assert.True(before.Count > 0 && before.Yours > 0, "the league played nothing before July, so there is nothing to test");
-        Assert.Equal(before.Count, before.Played);
+        var until = $"{season + 2}-08-01";
+        var turned = false;
+        for (var i = 0; i < 2000 && string.CompareOrdinal(game.Info().Date, until) < 0 && (game.MyClubId() != null || game.Info().Arrives != null); i++)
+        {
+            var r = game.Continue();
+            if (r.Stopped == "match" && game.NextToPlay(club) is { } f) game.Simulate(f);
+            // the world's year turns on 1 July without stopping anything of yours
+            Assert.NotEqual("season-end", r.Stopped == "season-end" && r.Date.EndsWith("-06-30") ? r.Stopped : "");
+            if (db.Connection.ExecuteScalar<long>("SELECT season FROM career") > season) turned = true;
+            // nothing of yours is ever left behind in the past
+            Assert.Equal(0L, db.Connection.ExecuteScalar<long>("""
+                SELECT count(*) FROM fixture WHERE home_goals IS NULL AND date < @today AND (home_club_id = @club OR away_club_id = @club)
+                """, new { today = game.Info().Date, club }));
+        }
+        Assert.True(turned, "the career's year never turned");
 
-        // nothing of yours is waiting in the past, and what is left starts after your first day
-        Assert.Equal(0L, db.Connection.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE home_goals IS NULL AND date < @july AND (home_club_id = @club OR away_club_id = @club)
-            """, new { club, july }));
-        Assert.True(db.Connection.ExecuteScalar<long>("""
-            SELECT count(*) FROM fixture WHERE home_goals IS NULL AND date >= @july AND (home_club_id = @club OR away_club_id = @club)
-            """, new { club, july }) > 0, "the second half of the season was played as well");
+        var seasons = db.Connection.Query<(long Season, long Count, long Played)>("""
+            SELECT season, count(*), count(home_goals) FROM fixture
+            WHERE competition_id = (SELECT id FROM competition WHERE name = 'Summer League') GROUP BY season ORDER BY season
+            """).ToDictionary(r => r.Season);
+        // your first season is played out and written up on its own last day, in November
+        Assert.Equal(seasons[season + 1].Count, seasons[season + 1].Played);
+        var written = db.Connection.Query<(long Season, string Summary)>("SELECT season, summary FROM career_season").ToList();
+        Assert.Contains(written, w => w.Season == season + 1);
+        Assert.Equal(1, db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_objective WHERE season = @s AND kind = 'league' AND outcome IS NOT NULL", new { s = season + 1 }));
+        // and the next has been going since its spring, not since July
+        Assert.True(seasons[season + 2].Played > 0, "your second season had not started by August");
+        Assert.Contains(game.Inbox(), m => m.Subject == $"Board expectations for {season + 2}" && m.Date == $"{season + 2}-01-01");
+    }
+
+    /// <summary>
+    /// 31 December is a calendar-year club's 30 June. A contract there used to run out on 30 June,
+    /// half way through its season, its season's money was reckoned and its old men retired then
+    /// too. Now its club work of a season end happens on 31 December, as the July-to-June clubs'
+    /// does on 30 June: the contract that runs to the end of the season goes then, the season's
+    /// books are kept under the season that ended, and a new contract there runs to 31 December.
+    /// </summary>
+    [Fact]
+    public void A_calendar_year_club_ends_its_season_on_31_December()
+    {
+        var season = DateTime.Today.Month >= 7 ? DateTime.Today.Year : DateTime.Today.Year - 1;
+        var (tmp, db, structures, mine) = World(season);
+        using var _t = tmp;
+        using var _d = db;
+        var game = new CareerGame(db, structures);
+        game.Start("Manager", mine, seed: 7);
+
+        // a man at each kind of club whose contract runs to the end of this career year
+        long PlayerAt(string club) => db.Connection.ExecuteScalar<long>("""
+            SELECT p.id FROM player p JOIN club c ON c.id = p.club_id WHERE c.name = @club ORDER BY p.id LIMIT 1
+            """, new { club });
+        var summer = PlayerAt("Summer League 3");
+        // yours, so nobody renews him behind your back
+        var home = PlayerAt("Home League 0");
+        foreach (var player in new[] { summer, home })
+            db.Connection.Execute("""
+                INSERT INTO contract (player_id, club_id, wage, starts, ends, status)
+                VALUES (@player, (SELECT club_id FROM player WHERE id = @player), 1000, @starts, @ends, 'rotation')
+                ON CONFLICT(player_id) DO UPDATE SET ends = excluded.ends
+                """, new { player, starts = $"{season}-07-01", ends = $"{season + 1}-06-30" });
+        long? ClubOf(long player) => db.Connection.ExecuteScalar<long?>("SELECT club_id FROM player WHERE id = @player", new { player });
+        var summerClub = ClubOf(summer)!.Value;
+        var homeClub = ClubOf(home)!.Value;
+
+        void RunTo(string date)
+        {
+            for (var i = 0; i < 400 && string.CompareOrdinal(game.Info().Date!, date) < 0; i++) game.SimulateTo(date);
+        }
+
+        // 30 June: the July-to-June club's man is gone, the calendar-year club's is not — his
+        // club's season is half played
+        RunTo($"{season + 1}-07-02");
+        Assert.Null(ClubOf(home));
+        Assert.Equal(summerClub, ClubOf(summer));
+        long Books(long club, int of) => db.Connection.ExecuteScalar<long>(
+            "SELECT count(*) FROM career_club_finance WHERE club_id = @club AND season = @of", new { club, of });
+        Assert.Equal(1, Books(homeClub, season));
+        Assert.Equal(0, Books(summerClub, season + 1));
+        // and its takings since January are still being counted, not cleared for a new season
+        long Gate(long club) => db.Connection.ExecuteScalar<long>("SELECT in_gate FROM career_club WHERE club_id = @club", new { club });
+        Assert.True(Gate(summerClub) > 0, "the calendar-year club's season takings were cleared on 30 June");
+        Assert.Equal(0, Gate(homeClub));
+
+        // 31 December: now his season is over, and he goes with it; its books are kept as the
+        // season that ended
+        RunTo($"{season + 2}-01-02");
+        // gone, unless his club kept him on a new deal in the talks through the year — either
+        // way he is not at a club on a contract that has run out
+        string? Ends(long player) => db.Connection.ExecuteScalar<string?>("SELECT ends FROM contract WHERE player_id = @player", new { player });
+        Assert.True(ClubOf(summer) == null || string.CompareOrdinal(Ends(summer), $"{season + 1}-12-31") > 0,
+            $"he is still at his club on a contract that ended on {Ends(summer)}");
+        Assert.Equal(1, Books(summerClub, season + 1));
+        Assert.Equal(0, Books(homeClub, season + 1));
+
+        // and whoever signs there signs to the end of a season of its own: 31 December
+        var ends = db.Connection.Query<string>("""
+            SELECT k.ends FROM contract k JOIN club c ON c.id = k.club_id JOIN competition co ON co.id = c.competition_id
+            WHERE co.name = 'Summer League' AND k.starts >= @from
+            """, new { from = $"{season + 1}-07-01" }).ToList();
+        Assert.All(ends, e => Assert.EndsWith("-12-31", e));
     }
 
     /// <summary>

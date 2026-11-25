@@ -1,0 +1,300 @@
+{
+  "country": 906,
+  "name": "Sint Maarten",
+  "researched": "2026-11-25",
+  "notes": [
+    "Sint Maarten has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
+    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Birth year only (approximate): Tyrel Gumbs, Nathaniël Krabbendam, Jhayden York.",
+    "Tyrel Gumbs, Nathaniël Krabbendam and Jhayden York have no published birth date: years are estimates.",
+    "Clubs as of 2024 for several players; Ilounga Pata may be without a club since January 2026."
+  ],
+  "leagues": [],
+  "players": [
+    {
+      "name": "Tyrell Richardson",
+      "birth_date": "2003-07-08",
+      "nationality": "Sint Maarten",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Cartalino Joseph",
+      "birth_date": "2002-04-22",
+      "nationality": "Sint Maarten",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Chandro Wilkin",
+      "birth_date": "2006-11-14",
+      "nationality": "Sint Maarten",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Sergio Hughes",
+      "birth_date": "2002-02-24",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Ilounga Pata",
+      "birth_date": "2000-11-12",
+      "nationality": "Sint Maarten",
+      "position": "RB",
+      "club": "TOP Oss",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://si.soccerway.com/igralec/pata-ilounga/xYHyY6OS/prestopi"
+      ]
+    },
+    {
+      "name": "Duane Tjen-A-Kwoei",
+      "birth_date": "1998-08-11",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Mitchell de Nooijer",
+      "birth_date": "2000-02-29",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "club": "Goes",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Ronan Olivacce",
+      "birth_date": "2004-03-27",
+      "nationality": "Sint Maarten",
+      "position": "LB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Mike Richardson",
+      "birth_date": "2008-09-05",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "club": "USV Hercules",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Tyrel Gumbs",
+      "birth_date": "2004",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Nathaniël Krabbendam",
+      "birth_date": "2004",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Diaro Forsythe",
+      "birth_date": "2001-01-11",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Shurandy Reyes",
+      "birth_date": "2001-10-07",
+      "nationality": "Sint Maarten",
+      "position": "RB",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Thijmen Lansing",
+      "birth_date": "2005-06-02",
+      "nationality": "Sint Maarten",
+      "position": "CB",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Kael Richards",
+      "birth_date": "2000-02-13",
+      "nationality": "Sint Maarten",
+      "position": "RB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Kay Gerritsen",
+      "birth_date": "1997-04-25",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Ties Kerssies",
+      "birth_date": "2003-12-26",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Oliver Hobgood",
+      "birth_date": "2004-07-01",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Quintón Christina",
+      "birth_date": "1995-05-03",
+      "nationality": "Sint Maarten",
+      "position": "DMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "T-Shawn Illidge",
+      "birth_date": "2003-08-22",
+      "nationality": "Sint Maarten",
+      "position": "AMF",
+      "club": "UNA",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Neil Henderson",
+      "birth_date": "2008-10-28",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Roy Gerritsen",
+      "birth_date": "1999-01-20",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Amadeus Aventurin",
+      "birth_date": "2005-06-01",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Jean-Jacques Craane",
+      "birth_date": "2003-07-17",
+      "nationality": "Sint Maarten",
+      "position": "CMF",
+      "sources": [
+        "https://cliffipedia.org/content/wikipedia_en_all_maxi_2025-08/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Gerwin Lake",
+      "birth_date": "1996-04-09",
+      "nationality": "Sint Maarten",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Elmer de Vries",
+      "birth_date": "2001-11-16",
+      "nationality": "Sint Maarten",
+      "position": "RWF",
+      "club": "TOGB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Chovanie Amatkarijo",
+      "birth_date": "1999-05-20",
+      "nationality": "Sint Maarten",
+      "position": "LWF",
+      "club": "FK Liepāja",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team",
+        "https://www.soccerway.com/player/amatkaryo-chovanie/zBw4kIaR/"
+      ]
+    },
+    {
+      "name": "Imar Kort",
+      "birth_date": "1998-06-13",
+      "nationality": "Sint Maarten",
+      "position": "SS",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Len Bleeker",
+      "birth_date": "2005-08-28",
+      "nationality": "Sint Maarten",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    },
+    {
+      "name": "Jhayden York",
+      "birth_date": "2005",
+      "nationality": "Sint Maarten",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sint_Maarten_national_football_team"
+      ]
+    }
+  ],
+  "free_agent_level": 55
+}

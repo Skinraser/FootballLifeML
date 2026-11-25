@@ -325,5 +325,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "isr-1",
+        "clubs": [
+          "Hapoel Be'er Sheva",
+          "Beitar Jerusalem",
+          "Maccabi Tel Aviv",
+          "Hapoel Tel Aviv",
+          "Maccabi Haifa",
+          "Hapoel Petah Tikva",
+          "Maccabi Netanya",
+          "Ironi Kiryat Shmona",
+          "Ironi Tiberias",
+          "Hapoel Haifa",
+          "Bnei Sakhnin",
+          "Hapoel Jerusalem",
+          "MS Ashdod",
+          "Maccabi Bnei Reineh"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "isr-sc",
+        "winner": "Maccabi Tel Aviv",
+        "runner_up": "Hapoel Be'er Sheva"
+      }
+    ],
+    "verify": [
+      "Order after championship round (1-6) and relegation round (7-14). Ashdod and Bnei Reineh relegated. State Cup final 26 May 2026: Maccabi Tel Aviv 2-1 Hapoel Be'er Sheva."
+    ]
   }
 }

@@ -333,5 +333,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "alb-1",
+        "clubs": [
+          "Egnatia",
+          "Elbasani",
+          "Vllaznia",
+          "Dinamo City",
+          "Partizani",
+          "Tirana",
+          "Vora",
+          "Teuta",
+          "Bylis",
+          "Flamurtari"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "alb-ku",
+        "winner": "Dinamo City",
+        "runner_up": "Egnatia"
+      }
+    ],
+    "verify": [
+      "Top 4 order is from the final-four championship round (Egnatia champion, ahead of Elbasani on head-to-head); 5-10 from the regular season. Teuta won the relegation play-off; Bylis and Flamurtari relegated.",
+      "Cup final 13 May 2026: Dinamo City 3-2 Egnatia."
+    ]
   }
 }

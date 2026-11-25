@@ -210,5 +210,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "uga-1",
+        "clubs": [
+          "Vipers SC",
+          "KCCA FC",
+          "SC Villa",
+          "Kitara FC",
+          "NEC FC",
+          "Entebbe UPPC FC",
+          "Police FC (UGA)",
+          "Maroons FC",
+          "BUL FC",
+          "Express FC",
+          "URA FC",
+          "Mbarara City",
+          "Lugazi FC",
+          "UPDF FC",
+          "Calvary FC",
+          "Buhimba United Saints"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "uga-cup",
+        "winner": "Kitara FC",
+        "runner_up": "SC Villa"
+      }
+    ],
+    "verify": [
+      "Wikipedia and TNT Sports tables agree (Vipers 67, KCCA 62, Villa 61).",
+      "Uganda Cup final 30 May 2026: Kitara 2-1 SC Villa."
+    ]
   }
 }

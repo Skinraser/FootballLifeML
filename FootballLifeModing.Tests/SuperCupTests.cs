@@ -89,7 +89,7 @@ public class SuperCupTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped != "match") continue;
             var next = game.NextToPlay(mine)!.Value;
             var cup = db.Connection.ExecuteScalar<string?>("SELECT cup FROM fixture WHERE id = @id", new { id = next });

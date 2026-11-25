@@ -2,20 +2,20 @@
   "country": 166,
   "name": "New Zealand",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-03-31"
+        "opens": "2026-01-05",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-06-01",
-        "closes": "2027-07-15"
+        "opens": "2026-06-01",
+        "closes": "2026-07-15"
       }
     ],
     "verify": [
-      "New Zealand football runs on the calendar year; the 2027 season is modelled",
+      "New Zealand football runs on the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer-window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 12,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-20",
-        "last": "2027-08-21"
+        "first": "2026-03-20",
+        "last": "2026-08-21"
       },
       "points": {
         "win": 3,
@@ -66,8 +66,8 @@
       "clubs": 10,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-20",
-        "last": "2027-08-21"
+        "first": "2026-03-20",
+        "last": "2026-08-21"
       },
       "points": {
         "win": 3,
@@ -102,7 +102,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-04-18",
+          "date": "2026-04-18",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -111,7 +111,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-16",
+          "date": "2026-05-16",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -120,7 +120,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-06-13",
+          "date": "2026-06-13",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -129,7 +129,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-07-18",
+          "date": "2026-07-18",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -138,7 +138,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-09-05",
+          "date": "2026-09-05",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -164,5 +164,53 @@
       ]
     }
   ],
-  "excluded": []
+  "excluded": [],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "nzl-1n",
+        "clubs": [
+          "Western Springs",
+          "Birkenhead United",
+          "Auckland United",
+          "Auckland City",
+          "Eastern Suburbs",
+          "East Coast Bays",
+          "Tauranga City",
+          "Bay Olympic",
+          "Auckland FC Reserves",
+          "Fencibles United",
+          "Manurewa",
+          "West Coast Rangers"
+        ]
+      },
+      {
+        "league": "nzl-1c",
+        "clubs": [
+          "Wellington Olympic",
+          "Miramar Rangers",
+          "Western Suburbs",
+          "Wellington Phoenix Reserves",
+          "Napier City Rovers",
+          "Island Bay United",
+          "Waterside Karori",
+          "Upper Hutt City",
+          "Petone FC",
+          "North Wellington"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "nzl-cc",
+        "winner": "Wellington Olympic",
+        "runner_up": "Auckland United"
+      }
+    ],
+    "verify": [
+      "Titles: Northern League: Western Springs; Central League: Wellington Olympic; National League (Grand Final): Auckland City",
+      "Northern and Central League tables include the A-League reserve sides (Auckland FC Reserves 9th, Wellington Phoenix Reserves 4th), which are in the DB. Manurewa, West Coast Rangers and North Wellington were relegated. Auckland City won the 2025 National League championship (Grand Final opponent not checked)."
+    ]
+  }
 }

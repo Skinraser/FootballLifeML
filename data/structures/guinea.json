@@ -225,5 +225,34 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gui-1",
+        "clubs": [
+          "Horoya AC",
+          "Hafia FC",
+          "CI Kamsar",
+          "AS Kaloum",
+          "Milo FC",
+          "Wakriya AC",
+          "AFA Guinée",
+          "AS Mineurs Sangarédi",
+          "AS Ashanti Golden Boys",
+          "RCC Kamsar",
+          "Karfamoriah FC",
+          "Guinée Foot Elite",
+          "FC Renaissance",
+          "Loubha FC"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table from RSSSF. 7th 'ASFAG' (Forces Armées) mapped to DB 'AFA Guinée' - please confirm. FC Renaissance not in DB (real name).",
+      "Coupe Nationale 2026: no result found. Coupe de la Ligue LONAGUI 2025/26: finalists FC Séquence de Dixinn v RCC Kamsar, result not found. Both cups left out."
+    ]
   }
 }

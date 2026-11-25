@@ -550,5 +550,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "swi-1",
+        "clubs": [
+          "FC Thun",
+          "FC St. Gallen",
+          "FC Lugano",
+          "FC Sion",
+          "FC Basel",
+          "Young Boys",
+          "FC Luzern",
+          "Servette FC",
+          "FC Lausanne-Sport",
+          "FC Zürich",
+          "Grasshopper Club Zürich",
+          "FC Winterthur"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "swi-cup",
+        "winner": "FC St. Gallen",
+        "runner_up": "Stade Lausanne-Ouchy"
+      }
+    ],
+    "verify": [
+      "Order after championship/relegation groups. Grasshopper stayed up beating Aarau in play-off; Winterthur relegated; FC Vaduz promoted.",
+      "Swiss Cup final 24 May 2026: St. Gallen 3-0 Stade Lausanne-Ouchy."
+    ]
   }
 }

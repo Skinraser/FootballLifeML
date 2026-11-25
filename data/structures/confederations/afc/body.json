@@ -819,6 +819,7 @@
  ],
  "competitions": [
   "afc-wcq",
+  "asian-cup-q",
   "asian-cup",
   "acle",
   "acl2",
@@ -907,7 +908,5 @@
    "note": ""
   }
  ],
- "verify": [
-  "the match dates of the preliminary and group stages (Wikipedia gives only ranges)"
- ]
+ "verify": []
 }

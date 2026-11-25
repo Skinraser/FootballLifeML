@@ -165,30 +165,31 @@
             "1"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Apertura champion"
         },
         {
           "slots": [
             "2"
           ],
           "source": {
-            "kind": "table",
-            "place": 2
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Clausura champion"
         },
         {
           "slots": [
             "3"
           ],
           "source": {
-            "kind": "table",
-            "place": 3
+            "kind": "best"
           },
-          "note": ""
+          "note": "the best on the combined table not yet in"
         }
       ],
       "override": [],
@@ -196,5 +197,33 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "els-1",
+        "clubs": [
+          "FAS",
+          "Luis Ángel Firpo",
+          "Alianza",
+          "Águila",
+          "Municipal Limeño",
+          "Isidro Metapán",
+          "Cacahuatique",
+          "Inter FA",
+          "Platense Zacatecoluca",
+          "Hércules",
+          "Fuerte San Francisco",
+          "Zacatecoluca FC"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is a combined Apertura 2025 + Clausura 2026 regular-season table I computed from the two Wikipedia tables (44 games each, ordered by points, then GD, then goals scored). Municipal Limeño and Isidro Metapán are tied on 63 points (Limeño ahead on GD).",
+      "Apertura 2025 champions: Luis Ángel Firpo; Clausura 2026 champions: FAS.",
+      "Copa El Salvador: no 2025-26 edition found (cup on hiatus 2018-2025). The revived Copa Presidente 2026 final (Nov 2026) has no result yet."
+    ]
   }
 }

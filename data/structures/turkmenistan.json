@@ -2,16 +2,16 @@
   "country": 42,
   "name": "Turkmenistan",
   "season": {
-    "starts": "2027-03-15",
-    "ends": "2027-11-30",
+    "starts": "2026-03-15",
+    "ends": "2026-11-30",
     "windows": [
       {
-        "opens": "2027-01-15",
-        "closes": "2027-03-20"
+        "opens": "2026-01-15",
+        "closes": "2026-03-20"
       },
       {
-        "opens": "2027-06-15",
-        "closes": "2027-07-15"
+        "opens": "2026-06-15",
+        "closes": "2026-07-15"
       }
     ],
     "verify": [
@@ -30,8 +30,8 @@
       "clubs": 8,
       "rounds": 4,
       "dates": {
-        "first": "2027-04-02",
-        "last": "2027-11-20"
+        "first": "2026-04-02",
+        "last": "2026-11-20"
       },
       "points": {
         "win": 3,
@@ -66,27 +66,27 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-05-06",
+          "date": "2026-05-06",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-05-20"
+          "second_date": "2026-05-20"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-07-15",
+          "date": "2026-07-15",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-07-29"
+          "second_date": "2026-07-29"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-12",
+          "date": "2026-11-12",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -115,7 +115,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-03-26",
+          "date": "2026-03-26",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -215,5 +215,34 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "tur-1",
+        "clubs": [
+          "Arkadag",
+          "Ahal",
+          "Altyn Asyr",
+          "Şagadam",
+          "Nebitçi Balkanabat",
+          "Aşgabat",
+          "Köpetdag",
+          "Merw"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tur-cup",
+        "winner": "Arkadag",
+        "runner_up": "Ahal"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Arkadag",
+      "Arkadag went 28-0-0. Cup final score differs between sources (2-1 vs penalties); winner Arkadag and runner-up Ahal are consistent."
+    ]
   }
 }

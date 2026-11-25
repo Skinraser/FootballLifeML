@@ -273,5 +273,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ser-1",
+        "clubs": [
+          "Crvena zvezda",
+          "Vojvodina",
+          "Partizan",
+          "Železničar Pančevo",
+          "Novi Pazar",
+          "OFK Beograd",
+          "Radnik Surdulica",
+          "Čukarički",
+          "IMT",
+          "Radnički Niš",
+          "Mladost Lučani",
+          "Radnički 1923",
+          "TSC",
+          "Javor Ivanjica",
+          "Spartak Subotica",
+          "Napredak"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ser-cup",
+        "winner": "Crvena zvezda",
+        "runner_up": "Vojvodina"
+      }
+    ],
+    "verify": [
+      "Order after championship (1-8) and relegation (9-16) rounds; TSC, Javor, Spartak Subotica, Napredak relegated.",
+      "Kup Srbije final 13 May 2026: Crvena zvezda 2-2 Vojvodina a.e.t., Zvezda won on penalties."
+    ]
   }
 }

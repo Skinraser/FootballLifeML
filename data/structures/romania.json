@@ -1009,5 +1009,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "rom-1",
+        "clubs": [
+          "Universitatea Craiova",
+          "Universitatea Cluj",
+          "CFR Cluj",
+          "Dinamo București",
+          "Rapid București",
+          "FC Argeş",
+          "UTA Arad",
+          "FCSB",
+          "Oţelul Galaţi",
+          "FC Botoşani",
+          "FK Csikszereda",
+          "Petrolul Ploiești",
+          "Farul Constanţa",
+          "Hermannstadt",
+          "Unirea Slobozia",
+          "Metaloglobus București"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "rom-cup",
+        "winner": "Universitatea Craiova",
+        "runner_up": "Universitatea Cluj"
+      }
+    ],
+    "verify": [
+      "Order after championship/play-out rounds. Farul stayed up via play-off vs Chindia; Hermannstadt lost play-off to FC Voluntari (relegated).",
+      "Cupa României final 13 May 2026: U Craiova 0-0 U Cluj a.e.t., Craiova won 6-5 on penalties."
+    ]
   }
 }

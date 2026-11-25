@@ -211,3 +211,9 @@ fl26_id,name,code,confederation,confidence,players,top_league,top_players
 304,Montenegro,MNE,UEFA,high,781,Montenegrin First League,"Adam Marušić, Marko Janković, Nikola Krstović"
 311,Kosovo,KVX,UEFA,high,1580,Kosovan Superleague,"Amir Rrahmani, Edon Zhegrova, Vedat Muriqi"
 312,South Sudan,SSD,CAF,high,174,South Sudanese Premier Division,"Tito Okello, Valentino Yuel, Kenny Athiu"
+901,Bonaire,BOE,CONCACAF,high,0,,
+902,French Guiana,GUF,CONCACAF,high,0,,
+903,Guadeloupe,GLP,CONCACAF,high,0,,
+904,Martinique,MTQ,CONCACAF,high,0,,
+905,Saint-Martin,MAF,CONCACAF,high,0,,
+906,Sint Maarten,SXM,CONCACAF,high,0,,

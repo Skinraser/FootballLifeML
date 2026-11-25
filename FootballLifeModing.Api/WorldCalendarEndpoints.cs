@@ -109,6 +109,10 @@ static class WorldCalendarEndpoints
         // the confederations' rankings of their associations, as the career has them now
         g.MapGet("/rankings", (World w) => w.Run(db => Game(w, db).NationRankings()));
 
+        // FIFA's ranking of the countries, every one, as the career's internationals have moved it
+        g.MapGet("/fifa-ranking", (World w, string? confederation) =>
+            w.Run(db => Game(w, db).FifaRanking(string.IsNullOrEmpty(confederation) ? null : confederation)));
+
         g.MapGet("/fixtures", (World w, string id, int? round, int? season) => w.Run(db =>
         {
             var game = Game(w, db);

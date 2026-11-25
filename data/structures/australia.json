@@ -623,5 +623,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "aus-1",
+        "clubs": [
+          "Newcastle Jets",
+          "Adelaide United",
+          "Auckland FC",
+          "Melbourne Victory",
+          "Sydney FC",
+          "Melbourne City",
+          "Macarthur FC",
+          "Wellington Phoenix",
+          "Central Coast Mariners",
+          "Perth Glory",
+          "Brisbane Roar",
+          "Western Sydney Wanderers"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "aus-cup",
+        "winner": "South Melbourne",
+        "runner_up": "Melbourne Victory"
+      }
+    ],
+    "verify": [
+      "Table is the 2025/26 A-League Men regular-season table (premiers Newcastle Jets, 48 pts). The Grand Final champion was Auckland FC (3rd in the table), their first title. If the game wants the champion first, Auckland FC is the champion.",
+      "Australia Cup: the 2026 edition is given (final 10 Oct 2026, South Melbourne 1-1 Melbourne Victory aet, 4-3 pens; first NPL winner). The 2025 edition (played during the 2025/26 A-League season) was won by Newcastle Jets over Heidelberg United; that runner-up was not re-checked."
+    ]
   }
 }

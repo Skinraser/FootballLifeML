@@ -208,5 +208,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "zam-1",
+        "clubs": [
+          "Power Dynamos",
+          "Red Arrows",
+          "FC MUZA",
+          "Kabwe Warriors",
+          "Nchanga Rangers",
+          "Green Eagles",
+          "Zanaco",
+          "Mufulira Wanderers",
+          "Konkola Blades",
+          "ZESCO United",
+          "Kansanshi Dynamos",
+          "Green Buffaloes",
+          "Nkana",
+          "Nkwazi",
+          "NAPSA Stars",
+          "Mutondo Stars",
+          "FC Leopards",
+          "Mines United"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "zam-cup",
+        "winner": "Red Arrows",
+        "runner_up": "Power Dynamos"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF (all 34 games; Wikipedia's Green Buffaloes row was incomplete). FC MUZA (3rd) not in DB, real name.",
+      "ABSA Cup final 10 May 2026: Power Dynamos 0-2 Red Arrows."
+    ]
   }
 }

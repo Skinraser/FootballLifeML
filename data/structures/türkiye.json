@@ -474,5 +474,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tür-1",
+        "clubs": [
+          "Galatasaray",
+          "Fenerbahçe",
+          "Trabzonspor",
+          "Beşiktaş",
+          "Başakşehir",
+          "Göztepe",
+          "Samsunspor",
+          "Çaykur Rizespor",
+          "Konyaspor",
+          "Kocaelispor",
+          "Alanyaspor",
+          "Gaziantep",
+          "Kasımpaşa",
+          "Gençlerbirliği",
+          "Eyüpspor",
+          "Antalyaspor",
+          "Kayserispor",
+          "Fatih Karagümrük"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tür-tk",
+        "winner": "Trabzonspor",
+        "runner_up": "Konyaspor"
+      }
+    ],
+    "verify": [
+      "Türkiye Kupası final 22 May 2026: Trabzonspor 2-1 Konyaspor."
+    ]
   }
 }

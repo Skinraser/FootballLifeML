@@ -185,7 +185,7 @@ public static class Growth
         // star: u^shape pulls a flat roll down towards nothing, so the bigger the shape, the rarer
         // the top of the band. A good academy is not generous, it is merely less brutal.
         var shape = TopShape + (BottomShape - TopShape) * (1 - Math.Clamp(academy, 0, 100) / 100.0);
-        var room = Ordinary(age) * (0.5 + rng.NextDouble()) + ceiling * Exceptional * Math.Pow(rng.NextDouble(), shape);
+        var room = Ordinary(age) * (0.5 + rng.NextDouble()) + ceiling * (age <= 16 ? BoysExceptional : Exceptional) * Math.Pow(rng.NextDouble(), shape);
         var reach = Math.Min(99, level + (int)Math.Round(room));
         // and the very top is thinner still, whoever you are and wherever you started. The first
         // roll says how much of his age's headroom he has; this one says that the last stretch of
@@ -203,9 +203,11 @@ public static class Growth
         // and 85 and better is the world's few dozen best. A second squeeze above 84 (and above
         // where he already is, as before) keeps them that: with only the first, the 32 of the
         // world file were 65 five seasons on and still rising (docs/youth.md).
+        // The further below it he still is, the less sure that is: a boy of 58 with the room to be
+        // 88 is a guess about ten years away, a man of 79 is not (docs/youth.md).
         var elite = Math.Max(EliteFrom, level);
         if (reach > elite)
-            reach = elite + (int)Math.Round((reach - elite) * Math.Pow(rng.NextDouble(), EliteShape));
+            reach = elite + (int)Math.Round((reach - elite) * Math.Pow(rng.NextDouble(), EliteShape + Math.Max(0, FarBelow - level) * FarShape));
         return reach;
     }
 
@@ -214,6 +216,21 @@ public static class Growth
 
     /// <summary>How much of an age's headroom the exceptional roll can reach.</summary>
     const double Exceptional = 0.5;
+
+    /// <summary>
+    /// The same for a boy of 15 or 16, which in a career means a boy the academy intake made. With
+    /// <see cref="Exceptional"/> they came out well short of the men they replaced: ten seasons on,
+    /// at 25 they were 75 or better 6% of the time and 80 or better 0.3%, against 10% and 0.9% for
+    /// the world file's own men of 25, and the world's 80+ fell from 1,294 to 966 (docs/youth.md).
+    /// The file's curve was read over every player it has, its 256,000 free agents among them,
+    /// and an academy boy is made for a club.
+    /// </summary>
+    const double BoysExceptional = 0.9;
+
+    /// <summary>Below this level the elite squeeze grows steeper, <see cref="FarShape"/> a point.</summary>
+    const int FarBelow = 70;
+
+    const double FarShape = 1.0;
 
     /// <summary>
     /// What an ordinary man still has to come at this age, on average: the world file's age curve

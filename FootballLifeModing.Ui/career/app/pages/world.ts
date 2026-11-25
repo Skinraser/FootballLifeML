@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { Column, DataList } from '@ui/shared/data-list';
 import { day } from '../core/format';
-import { ClubRank, CompetitionState, CupPlaces, NationRankingView, NationRankRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
+import { ClubRank, CompetitionState, CupPlaces, FifaRankRow, NationRankingView, NationRankRow, WorldCompetition, WorldLeagueRow, WorldStage } from '../core/models';
 import { MAP_FILL, MAP_JUMPS, MAP_POS, MAP_REGIONS, MAP_VIEW, mapCodeOf, regionOf } from '../shared/world-map';
 
 /** A row of the lists: DataList keys its rows by a number, the API by a competition id. */
@@ -231,9 +231,24 @@ const KINDS: Record<string, string> = {
         @if (tab() === RANKINGS) {
           <div class="list-bar">
             @for (r of rankings(); track key(r)) {
-              <button class="seg" [class.on]="shownRanking() === r" (click)="pickRanking(r)">{{ r.bodyName }}{{ r.region ? ' ' + r.region : '' }}</button>
+              <button class="seg" [class.on]="!fifaOn() && shownRanking() === r" (click)="pickRanking(r)">{{ r.bodyName }}{{ r.region ? ' ' + r.region : '' }}</button>
             }
+            <button class="seg" [class.on]="fifaOn()" (click)="pickFifa()">FIFA world ranking</button>
           </div>
+          @if (fifaOn()) {
+            <div class="list-bar">
+              @for (c of fifaConfederations(); track c) {
+                <button class="seg" [class.on]="fifaConfederation() === c" (click)="fifaConfederation.set(c)">{{ c || 'All' }}</button>
+              }
+            </div>
+            <app-data-list [items]="fifaRows()" [columns]="fifaColumns" [idOf]="fifaId"
+                           [selectedId]="fifaYours()" (select)="noop()"
+                           emptyText="The countries have not been ranked yet." />
+            <p class="note">
+              The ranking starts on FIFA's published table of 20 July 2026, and every international the world plays
+              moves it by FIFA's own formula. The column beside the rank is the places gained or lost since then.
+            </p>
+          } @else {
           <app-data-list [items]="rankRows()" [columns]="rankColumns()" [idOf]="rankId"
                          [selectedId]="pickedRank() ?? yourRank()" (select)="toggleRank($event.key)"
                          emptyText="None of the structure files ranks its associations." />
@@ -242,6 +257,7 @@ const KINDS: Record<string, string> = {
             The columns after it are the places the rank is worth — click a country to see where each of them
             enters, and click it again to close it.
           </p>
+          }
         }
       </section>
 
@@ -932,9 +948,46 @@ export class WorldPage extends CareerPage {
   }
 
   protected pickRanking(r: NationRankingView) {
+    this.fifaOn.set(false);
     this.ranking.set(this.key(r));
     this.pickedRank.set(null);
   }
+
+  // ------------------------------------------------------------------ FIFA's ranking of the countries
+
+  protected readonly fifaOn = signal(false);
+  protected readonly fifa = signal<FifaRankRow[]>([]);
+  /** '' for every country, or one confederation's. */
+  protected readonly fifaConfederation = signal('');
+  protected readonly fifaConfederations = computed(() =>
+    ['', ...[...new Set(this.fifa().map(r => r.confederation).filter(c => c))].sort()]);
+  protected readonly fifaRows = computed(() => {
+    const c = this.fifaConfederation();
+    return this.fifa().filter(r => !c || r.confederation === c);
+  });
+  protected readonly fifaYours = computed(() => this.fifa().find(r => r.yours)?.id ?? null);
+  protected readonly fifaId = (r: FifaRankRow) => r.id;
+
+  /** Rank, places moved since the published table, the country, its confederation, points, matches. */
+  protected readonly fifaColumns: Column<FifaRankRow>[] = [
+    { label: '#', value: r => r.rank, width: '48px', align: 'end' },
+    { label: '', value: r => (r.moved > 0 ? `+${r.moved}` : r.moved < 0 ? `${r.moved}` : ''), width: '48px', align: 'center', kind: 'muted' },
+    {
+      label: 'Country', value: r => r.team, width: '2.4fr',
+      crest: r => ({ kind: 'nations' as const, id: r.nationId || null, name: r.team }),
+    },
+    { label: 'Confederation', value: r => r.confederation, width: '1.2fr', kind: 'muted' },
+    { label: 'Played', value: r => r.played, width: '80px', align: 'end', kind: 'muted' },
+    { label: 'Points', value: r => r.points.toFixed(2), width: '1fr', align: 'end', kind: 'strong' },
+  ];
+
+  protected async pickFifa() {
+    this.fifaOn.set(true);
+    this.pickedRank.set(null);
+    if (this.fifa().length === 0) this.fifa.set(await this.api.fifaRanking().catch(() => []));
+  }
+
+  protected noop() {}
 
   protected override async load() {
     // the right-hand column always wants the ranking and the news, whichever tab is open

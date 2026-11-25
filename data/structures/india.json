@@ -192,5 +192,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ind-1",
+        "clubs": [
+          "East Bengal",
+          "Mohun Bagan Super Giant",
+          "Mumbai City",
+          "Bengaluru FC",
+          "Jamshedpur FC",
+          "Punjab FC",
+          "FC Goa",
+          "Kerala Blasters",
+          "NorthEast United",
+          "Inter Kashi",
+          "Odisha FC",
+          "Sporting Club Delhi",
+          "Chennaiyin FC",
+          "Mohammedan SC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ind-sc",
+        "winner": "FC Goa",
+        "runner_up": "East Bengal"
+      }
+    ],
+    "verify": [
+      "2025/26 ISL was a shortened single round-robin (13 matches, Feb-May 2026), no play-offs; East Bengal champions on tiebreak over Mohun Bagan (both 26). Jamshedpur and Mohammedan are not in the input list (Mohammedan relegated).",
+      "Super Cup 2025/26 final 7 Dec 2025: FC Goa 0-0 East Bengal aet, Goa won 6-5 on penalties."
+    ]
   }
 }

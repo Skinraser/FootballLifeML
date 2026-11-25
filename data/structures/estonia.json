@@ -2,20 +2,20 @@
   "country": 205,
   "name": "Estonia",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-31"
+        "opens": "2026-01-10",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-07-15",
-        "closes": "2027-08-31"
+        "opens": "2026-07-15",
+        "closes": "2026-08-31"
       }
     ],
     "verify": [
-      "Estonia plays a calendar-year season; this file describes the 2027 season",
+      "Estonia plays a calendar-year season; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-03-05",
-        "last": "2027-11-06"
+        "first": "2026-03-05",
+        "last": "2026-11-06"
       },
       "points": {
         "win": 3,
@@ -69,7 +69,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-03-24",
+          "date": "2026-03-24",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -78,7 +78,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -87,7 +87,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-04-28",
+          "date": "2026-04-28",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -96,7 +96,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-05-20",
+          "date": "2026-05-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -123,7 +123,7 @@
         {
           "id": "f",
           "name": "Estonian Supercup",
-          "date": "2027-02-27",
+          "date": "2026-02-27",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -232,5 +232,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "est-1",
+        "clubs": [
+          "Flora Tallinn",
+          "Levadia Tallinn",
+          "Nõmme Kalju",
+          "Paide Linnameeskond",
+          "Narva Trans",
+          "Pärnu Vaprus",
+          "Harju JK Laagri",
+          "Tammeka Tartu",
+          "FC Kuressaare",
+          "Tallinna Kalev"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "est-cup",
+        "winner": "Nõmme Kalju",
+        "runner_up": "Levadia Tallinn"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Flora Tallinn",
+      "Tallinna Kalev (10th, relegated) is not in the game database; real name written. Kuressaare kept their place via play-off vs Viimsi.",
+      "Estonian Cup is autumn-spring: used 2024-25 edition, final 24 May 2025, Nõmme Kalju 3-3 aet, 4-1 pens vs FCI Levadia."
+    ]
   }
 }

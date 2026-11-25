@@ -596,7 +596,7 @@ export class HomePage extends CareerPage {
     const ending = this.endingContracts();
     list.push({
       tag: 'CONTRACT', tone: '#3DD9C1', when: 'this season',
-      title: ending ? `${ending} contract${ending === 1 ? '' : 's'} end this summer` : 'No contracts running out',
+      title: ending ? `${ending} contract${ending === 1 ? '' : 's'} end this season` : 'No contracts running out',
       sub: ending ? 'They leave on a free unless they sign again' : 'Nobody is in their last season',
       action: 'Squad', to: '/squad', done: ending === 0,
     });
@@ -647,8 +647,9 @@ export class HomePage extends CareerPage {
   }
 
   private endingContracts(): number {
+    // "2026/27" ends in 2027; a calendar-year league's "2027" ends in 2027 too, on 31 December
     const season = this.home()?.career.season ?? '';
-    const endsBy = Number(season.slice(0, 4)) + 1;
+    const endsBy = season.includes('/') ? Number(season.slice(0, 4)) + 1 : Number(season);
     return this.squad().filter(p => p.contractEnds && Number(p.contractEnds.slice(-4)) <= endsBy).length;
   }
 

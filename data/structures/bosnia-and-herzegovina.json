@@ -402,5 +402,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bos-1",
+        "clubs": [
+          "Borac Banja Luka",
+          "Zrinjski Mostar",
+          "Sarajevo",
+          "Velež Mostar",
+          "Široki Brijeg",
+          "Željezničar",
+          "Radnik Bijeljina",
+          "Sloga Doboj",
+          "Posušje",
+          "Rudar Prijedor"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bos-kup",
+        "winner": "Zrinjski Mostar",
+        "runner_up": "Velež Mostar"
+      }
+    ],
+    "verify": [
+      "Sloga Doboj above Posušje on head-to-head (both 34). Posušje and Rudar Prijedor relegated.",
+      "Cup final two legs: Zrinjski 1-0, 1-1 (2-1 agg) vs Velež."
+    ]
   }
 }

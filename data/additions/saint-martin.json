@@ -1,0 +1,424 @@
+{
+  "country": 905,
+  "name": "Saint-Martin",
+  "researched": "2026-11-25",
+  "notes": [
+    "Saint-Martin has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
+    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Birth year only (approximate): Jalen Segor.",
+    "Kaïlé Auvray is Trinidad and Tobago in the database; research has him in Saint-Martin squads. Check before accepting.",
+    "Wikipedia's Saint-Martin squad dates from October 2024, so most clubs are as of then.",
+    "Jalen Segor: only the birth year 1993 (his listed date copies another player's). Raphose and Dalmat may have retired."
+  ],
+  "leagues": [],
+  "players": [
+    {
+      "name": "Ulrich Luperon",
+      "birth_date": "2000-12-11",
+      "nationality": "Saint-Martin",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Sébastien Raphose",
+      "birth_date": "1980-06-29",
+      "nationality": "Saint-Martin",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Lenny Foy",
+      "birth_date": "1998-12-29",
+      "nationality": "Saint-Martin",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Karl Momperousse",
+      "birth_date": "2000-02-18",
+      "nationality": "Saint-Martin",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Jordan Etienne",
+      "birth_date": "1997-05-07",
+      "nationality": "Saint-Martin",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Belony Dumas",
+      "birth_date": "1989-07-18",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "club": "Fréjus Saint-Raphaël",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Steven Laguerre",
+      "birth_date": "2001-05-09",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Stephan Varsovie",
+      "birth_date": "1990-10-28",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "club": "Saint-Priest",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "David Chevalier",
+      "birth_date": "1995-08-19",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Donovan Fils-Aimé",
+      "birth_date": "2001-10-31",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Fabien Fonrose",
+      "birth_date": "1998-04-03",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "club": "Racing Luxembourg",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Jonas Smith",
+      "birth_date": "1999-10-09",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "club": "Cannes",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Emmanuel Richardson",
+      "birth_date": "2001-12-15",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Laurent Amiens",
+      "birth_date": "1993-12-17",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Malcolm Babel",
+      "birth_date": "1993-05-19",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Jalen Segor",
+      "birth_date": "1993",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Aneudy Martínez",
+      "birth_date": "1999-04-26",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Ismaël Marcelin",
+      "birth_date": "2001-09-14",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Christopher Despeine",
+      "birth_date": "2001-04-04",
+      "nationality": "Saint-Martin",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Tyler Flanders",
+      "birth_date": "2007-10-04",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Noha Mauvais",
+      "birth_date": "2004-07-21",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Romuald Lacazette",
+      "birth_date": "1994-01-03",
+      "nationality": "Saint-Martin",
+      "position": "AMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Yoann Vardin",
+      "birth_date": "1998-03-26",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Rahim Denis",
+      "birth_date": "2001-10-24",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team",
+        "https://www.livescore.com/en/football/team/saint-martin/9051/squad/"
+      ]
+    },
+    {
+      "name": "Yanis Montantin",
+      "birth_date": "1999-08-02",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "club": "Rodange 91",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Sacha Barakat",
+      "birth_date": "2006-10-19",
+      "nationality": "Saint-Martin",
+      "position": "AMF",
+      "club": "Le Mans",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Kearney Chance",
+      "birth_date": "2001-05-18",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Randy Gentes",
+      "birth_date": "2000-05-27",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Alain Cordero",
+      "birth_date": "2002-06-15",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Thierry Seguin",
+      "birth_date": "2003-06-07",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Harry Zephir",
+      "birth_date": "2003-11-28",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Ricky Page",
+      "birth_date": "2004-10-05",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Kaïlé Auvray",
+      "birth_date": "2004-05-27",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Axel Raga",
+      "birth_date": "1997-07-27",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "club": "Saint-Priest",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Raheim Fleming",
+      "birth_date": "2003-02-25",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Keelan Lebon",
+      "birth_date": "1997-07-04",
+      "nationality": "Saint-Martin",
+      "position": "RWF",
+      "club": "Suwon Samsung Bluewings",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team",
+        "https://www.sxm-talks.com/local-news/football-nations-league-the-saint-martin-selection-has-its-first-victory-faxinfo/"
+      ]
+    },
+    {
+      "name": "Imri Chevalier",
+      "birth_date": "2006-11-16",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Jean-Baptiste Léo",
+      "birth_date": "1996-05-03",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "club": "Apollon Kalamarias",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Mickaël Marchal",
+      "birth_date": "1997-06-29",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Yannick Bellechasse",
+      "birth_date": "1992-10-26",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Danilo Cocks",
+      "birth_date": "1995-08-17",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Pablo Adams",
+      "birth_date": "2000-12-28",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Romalli Chilin",
+      "birth_date": "2005-09-30",
+      "nationality": "Saint-Martin",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    },
+    {
+      "name": "Wilfried Dalmat",
+      "birth_date": "1982-07-17",
+      "nationality": "Saint-Martin",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Saint_Martin_national_football_team"
+      ]
+    }
+  ],
+  "free_agent_level": 55
+}

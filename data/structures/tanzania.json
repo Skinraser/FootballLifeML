@@ -201,5 +201,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tza-1",
+        "clubs": [
+          "Young Africans",
+          "Simba SC",
+          "Azam FC",
+          "Singida Black Stars",
+          "Tabora United",
+          "JKT Tanzania",
+          "Pamba Jiji",
+          "Coastal Union",
+          "Dodoma Jiji FC",
+          "Namungo FC",
+          "Mashujaa FC",
+          "Fountain Gate FC",
+          "Tanzania Prisons",
+          "Mbeya City",
+          "Mtibwa Sugar",
+          "KMC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tza-fa",
+        "winner": "Simba SC",
+        "runner_up": "Azam FC"
+      }
+    ],
+    "verify": [
+      "5th 'TRA United' is the renamed Tabora United. Prisons (13th) lost the relegation play-off and went down; Mbeya City (14th) won theirs and stayed up.",
+      "Federation Cup final 4 Jul 2026: Simba 1-0 Azam."
+    ]
   }
 }

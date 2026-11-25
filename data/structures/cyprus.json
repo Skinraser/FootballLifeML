@@ -327,5 +327,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cyp-1",
+        "clubs": [
+          "Omonoia Nicosia",
+          "AEK Larnaca",
+          "Apollon Limassol",
+          "Pafos FC",
+          "APOEL",
+          "Aris Limassol",
+          "Anorthosis Famagusta",
+          "AEL Limassol",
+          "Omonoia Aradippou",
+          "EN Ypsona",
+          "Olympiakos Nicosia",
+          "Akritas Chlorakas",
+          "Ethnikos Achna",
+          "Enosis Paralimni"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cyp-cup",
+        "winner": "Pafos FC",
+        "runner_up": "Apollon Limassol"
+      }
+    ],
+    "verify": [
+      "Order after split (championship round 1-6, relegation round 7-14). EN Ypsona = Krasava ENY Ypsona (assumed to be the database's 'EN Ypsona'). Akritas, Ethnikos Achna, Enosis Paralimni relegated.",
+      "Cup final 29 May 2026: Pafos 2-0 Apollon."
+    ]
   }
 }

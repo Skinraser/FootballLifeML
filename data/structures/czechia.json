@@ -390,5 +390,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cze-1",
+        "clubs": [
+          "Slavia Praha",
+          "Sparta Praha",
+          "Viktoria Plzeň",
+          "Hradec Králové",
+          "Jablonec",
+          "Slovan Liberec",
+          "Sigma Olomouc",
+          "Karviná",
+          "Pardubice",
+          "Bohemians 1905",
+          "Teplice",
+          "Zlín",
+          "Mladá Boleslav",
+          "Slovácko",
+          "Baník Ostrava",
+          "Dukla Praha"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cze-cup",
+        "winner": "Karviná",
+        "runner_up": "Jablonec"
+      }
+    ],
+    "verify": [
+      "Places 7-10 come from the placement play-off: Sigma Olomouc beat Karviná in the final (7th, 8th). Pardubice (lost SF to Karviná) and Bohemians (lost SF to Sigma) placed 9th/10th by assumed seeding — order of 9-10 NOT confirmed.",
+      "Karviná was administratively relegated for match-fixing after the season (withdrew appeal); kept at its sporting position. Dukla Praha relegated on the pitch; Slovácko and Baník Ostrava survived via relegation play-offs.",
+      "Cup final May 2026: Karviná 3-1 Jablonec (first title)."
+    ]
   }
 }

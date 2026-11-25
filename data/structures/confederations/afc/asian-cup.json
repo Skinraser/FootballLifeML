@@ -10,34 +10,48 @@
    {
     "ranks": [],
     "members": [
-     "KSA"
+     "KSA",
+     "AUS",
+     "IRQ",
+     "IRN",
+     "UZB",
+     "QAT",
+     "UAE",
+     "JPN",
+     "KOR",
+     "OMA",
+     "PLE",
+     "BHR",
+     "JOR",
+     "CHN",
+     "IDN",
+     "PRK",
+     "KUW",
+     "KGZ",
+     "SYR",
+     "SIN",
+     "VIE",
+     "THA",
+     "TJK",
+     "YEM"
     ],
     "places": [
      {
-      "slot": "host",
+      "slot": "qualified",
       "stage": "ac-gs",
       "count": 1
      }
-    ]
-   },
-   {
-    "ranks": [],
-    "members": [],
-    "places": [
-     {
-      "slot": "ranking",
-      "stage": "ac-gs",
-      "count": 23
-     }
-    ]
+    ],
+    "first": true
    }
   ],
   "holders": [],
   "extra": [],
   "members": [],
   "notes": [
-   "Hosts: Saudi Arabia",
-   "Qualifying for 2027 was over before a 2026/27 career begins, so the other 23 places go to the AFC's best in the ranking"
+   "No host place: hosts qualify like everyone else",
+   "2027: the 24 who really qualified, Saudi Arabia among the second round's top two (the AFC lists them as hosts). Qualifying was over before a 2026/27 career begins",
+   "From 2031: the top two of World Cup qualifying's second round (18) and the group winners of Asian Cup qualifying's third round (6)"
   ]
  },
  "stages": [
@@ -207,7 +221,6 @@
   }
  ],
  "verify": [
-  "The tournament runs 7 January to 5 February 2027 in Riyadh, Jeddah and Al Khobar (AFC); the match days in between are spread over it",
-  "The 24 finalists are the AFC's best in the ranking, not the teams that really qualified"
+  "The tournament runs 7 January to 5 February 2027 in Riyadh, Jeddah and Al Khobar (AFC); the match days in between are spread over it"
  ]
 }

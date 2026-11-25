@@ -274,5 +274,47 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tha-1",
+        "clubs": [
+          "Buriram United",
+          "Port FC",
+          "Ratchaburi FC",
+          "BG Pathum United",
+          "Bangkok United",
+          "Prachuap FC",
+          "Chiangrai United",
+          "Chonburi FC",
+          "Rayong FC",
+          "Ayutthaya United",
+          "Uthai Thani FC",
+          "Lamphun Warrior",
+          "Sukhothai FC",
+          "Muangthong United",
+          "Nakhon Ratchasima",
+          "Kanchanaburi Power"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tha-fa",
+        "winner": "Buriram United",
+        "runner_up": "Prachuap FC"
+      },
+      {
+        "cup": "tha-lc",
+        "winner": "Port FC",
+        "runner_up": "BG Pathum United"
+      }
+    ],
+    "verify": [
+      "Muangthong United, Nakhon Ratchasima, Kanchanaburi Power relegated (not in game DB, real names). Kanchanaburi 16th; its points not read.",
+      "FA Cup final 31 May 2026: Buriram 1-0 aet PT Prachuap. League Cup (Muang Thai Cup) final 24 May 2026: Port beat BG Pathum; score reported differently by sources."
+    ]
   }
 }

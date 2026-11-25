@@ -280,7 +280,7 @@ public sealed partial class CareerGame
         return new CountryView(team, ClubName(team), mine?.Rank ?? 0, Math.Round(mine?.Points ?? 0, 1),
             window?.Id, spell.Started, record,
             pool.Select(p => new NationalPlayerView(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position),
-                clubs.GetValueOrDefault(p.ClubId, "?"), p.Level, p.Age, p.Available, p.Out)).ToList(),
+                clubs.GetValueOrDefault(p.ClubId, FreeAgent), p.Level, p.Age, p.Available, p.Out)).ToList(),
             picked.ToList(),
             CountryMatches(team));
     }

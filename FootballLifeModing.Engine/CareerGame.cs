@@ -111,11 +111,17 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             .OrderByDescending(c => c.Strength).ToList();
     }
 
-    /// <summary>Starts the career at a club, on 1 July of the season under way.</summary>
+    /// <summary>
+    /// Starts the career at a club, on 1 July of the season under way — or, at a club whose league
+    /// plays the calendar year, on 1 January after it, at the start of that league's own season
+    /// rather than half way through it. The world plays July to December without you.
+    /// </summary>
     public CareerInfo Start(string managerName, long clubId, int? season = null, int? seed = null)
     {
         if (Current != null) throw new InvalidOperationException("a career is already running; end it first");
         if (string.IsNullOrWhiteSpace(managerName)) throw new ArgumentException("give your manager a name");
+        // nothing a career before this one left outside its tables carries over (CareerGame.YourSeason)
+        ForgetYourSeasonMarks();
         // the other clubs' managers are drawn from this career's seed, so the last career's are
         // nobody now (CareerGame.Managers)
         ForgetManagers();
@@ -133,7 +139,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                             ?? throw new ArgumentException("that club plays in no league; choose a club in a league");
         var today = DateTime.Today;
         var year = season ?? (today.Month >= 7 ? today.Year : today.Year - 1);
-        var start = SeasonCalendar.Start(year);
+        // a career at a club whose league plays the calendar year (Brazil, Norway) begins with that
+        // league's season, on 1 January, with the real season before it behind it
+        // (CareerGame.RealPast); everywhere else it begins on 1 July. The world's year is the same
+        // either way: the months from January are the start of it, played before its July turn.
+        var start = CalendarYearLeague(competitionId) ? new DateOnly(year, 1, 1) : SeasonCalendar.Start(year);
         var s = seed ?? Random.Shared.Next();
 
         using var tx = _conn.BeginTransaction();
@@ -142,6 +152,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             VALUES (1, @name, @clubId, @competitionId, @year, @date, @s, @confidence, 40, @formation, @date)
             """, new { name = managerName.Trim(), clubId, competitionId, year, date = Iso(start), s, confidence = Board.StartConfidence, formation = Formations.Default }, tx);
         tx.Commit();
+        // how the season before really ended, and who really won what: the first season's places
+        // are handed out from it (CareerGame.RealPast)
+        RecordRealPast(year);
         // the boys of 15 and 16 the world file leaves out of every academy (docs/youth.md)
         StartingAcademies(start);
         // every other club gets the manager its squad suits, and plays his shape until it stops
@@ -151,6 +164,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
 
         // every country with players enough gets a side of its own, before a day is played
         EnsureNationalTeams();
+        // and what each of them is to keep: its size today (CareerGame.NationIntake)
+        RecordNationSizes();
         var squads = Squads(competitionId, start);
         if (squads.Count < 2)
         {
@@ -158,7 +173,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             throw new InvalidOperationException("that league has fewer than two clubs with players");
         }
         BeginFirstJob(Require(), start);
-        BeginSeason(year, squads, first: true);
+        BeginSeason(year, squads, first: true, opens: start);
         // the club's sponsors are the new manager's to choose: what it had signed before you came
         // is torn up and three companies put a proposal for each slot on your desk
         _conn.Execute("DELETE FROM career_sponsor WHERE club_id = @clubId", new { clubId });
@@ -175,13 +190,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     public void End()
     {
         ForgetManagers();
+        ForgetYourSeasonMarks();
         using var tx = _conn.BeginTransaction();
         foreach (var table in new[] { "fixture_goal", "player_match", "match_event", "career_award", "player_state", "game_link_player", "fixture", "career_lineup", "message", "shortlist", "transfer", "transfer_offer", "contract",
                                        "player_growth", "career_season", "career_club", "career_strength", "career_cup_entry", "career_cup_tie", "career_league_final", "career_cup_won",
                                        "career_cont_entry", "career_cont_match", "career_cont_drawn", "career_cont_won", "career_cont_place",
                                        "career_phase_carry", "career_national_squad", "career_national_cap", "career_nation_rating", "career_competition_season",
                                        "career_vacancy", "career_job_offer", "career_job",
-                                       "career_international", "career_shape", "career_style", "career" })
+                                       "career_international", "career_shape", "career_style", "career_nation_size", "career" })
             _conn.Execute($"DELETE FROM {table}", transaction: tx);
         // the countries themselves are rows of the club table the career made; they go with it
         _conn.Execute("DELETE FROM club WHERE kind = @kind", new { kind = Schemas.ClubKindNation }, tx);
@@ -189,13 +205,21 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     }
 
     /// <summary>The season's fixtures, club money and the board's targets, and the messages that go with them.</summary>
-    void BeginSeason(int season, Dictionary<long, List<SquadPlayer>> squads, bool first)
+    /// <param name="opens">
+    /// The career's first day, when it is not the season's 1 July: 1 January for a career at a
+    /// calendar-year club, whose league starts its season then.
+    /// </param>
+    void BeginSeason(int season, Dictionary<long, List<SquadPlayer>> squads, bool first, DateOnly? opens = null)
     {
         var c = Require();
         var rng = Seeded.Rng(c.Seed, 2, season);
         // your league's season may already be laid out: when its country settled, every league of
         // that country was given its next one. Laying it out again would double every fixture.
-        var already = _conn.ExecuteScalar<long>(
+        // A calendar-year league of yours is not laid out by the career's year at all after the
+        // first: its country lays out its next season the day it settles the last one, as every
+        // other country does (CareerGame.YourSeason). Laid out here in July, it was a season whose
+        // first three months were already behind it, with nobody to play them.
+        var already = (!first && OnCountryYear(c)) || _conn.ExecuteScalar<long>(
             "SELECT count(*) FROM fixture WHERE season = @season AND competition_id = @id",
             new { season, id = c.CompetitionId }) > 0;
         // your own league is laid out the way its structure file says, like every other league of
@@ -203,8 +227,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var fixtures = YourLeagueFixtures(season, squads.Keys.ToList(), rng)
                        ?? FixtureGenerator.DoubleRoundRobin(squads.Keys.ToList(), season, rng, ClosedDays())
                            .Select(f => ((string?)null, f)).ToList();
-        var date = SeasonCalendar.Start(season);
-        EnsurePeople(squads, season, date);
+        var date = opens ?? SeasonCalendar.Start(season);
+        EnsurePeople(squads, season, SeasonCalendar.Start(season));
         var bills = squads.ToDictionary(s => s.Key, s => WageBill(s.Key, s.Value));
         using var tx = _conn.BeginTransaction();
         if (!already)
@@ -237,7 +261,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         _conn.Execute("UPDATE career SET season = @season, game_date = @date WHERE id = 1", new { season, date = Iso(date) }, tx);
         // yellow cards start again each season; bans carry over
-        _conn.Execute("UPDATE player_state SET yellows = 0", transaction: tx);
+        // (a calendar-year country's clubs are half way through theirs: theirs go on 1 January)
+        _turningCalendarYear = false;
+        try { _conn.Execute($"UPDATE player_state SET yellows = 0 WHERE player_id IN (SELECT id FROM player WHERE {TurningSql("club_id")})", transaction: tx); }
+        finally { _turningCalendarYear = null; }
         StoreStrengths(season, tx);
         BeginWorldSeason(season, tx);
         BeginCupSeason(season, tx);
@@ -259,13 +286,14 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // On a career's first day that includes your own league: a calendar-year league is half
         // played by 1 July, your club's matches with the rest, and you take it over where it stands
         // (CareerGame.MidSeason re-bases what the board asks of you from that table).
-        _beforeYouArrived = first;
+        var arriving = _beforeYouArrived;
+        _beforeYouArrived = first || arriving;
         try
         {
             for (var d = from; d < date; d = d.AddDays(1))
                 PlayWorldMatches(d, season);
         }
-        finally { _beforeYouArrived = false; }
+        finally { _beforeYouArrived = arriving; }
         PlayWorldMatches(date, season);
 
         var clubName = ClubName(c.ClubId);
@@ -278,18 +306,11 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         }
         if (first)
             Send(date, "board", $"Welcome to {clubName}",
-                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {FirstLeagueMatchLeft(c, season)}.");
+                $"The board welcomes {c.ManagerName} as the new manager of {clubName}. Your first league match is on {FirstLeagueMatchLeft(c, YourSeason(c))}.");
         // what the board wants of you, written down once rather than worked out again every time
-        // a screen asks for it (docs/objectives.md)
-        EnsureObjectives(Require(), date);
-        var asked = Objectives(season).Where(o => o.Outcome == null).ToList();
-        var wanted = asked.Count > 0
-            ? string.Join("\n\n", asked.Select(o => $"{o.Name} — {o.Text}. {o.Detail}"))
-            : "Nothing has been put to you yet; the board will say what it wants once the season is drawn.";
-        Send(date, "board", $"Board expectations for {SeasonCalendar.Label(season)}",
-            $"This is what the board is asking of you in {SeasonCalendar.Label(season)}, and it is what you will be "
-            + $"judged on when the season is written up.\n\n{wanted}\n\n"
-            + $"Your transfer budget is €{Money(Finance(c.ClubId).TransferBudget)}.", importance: Importance.Stop);
+        // a screen asks for it (docs/objectives.md). A calendar-year league of yours is half way
+        // through its season in July: the board asked on 1 January, and asks again next January.
+        if (!OnCountryYear(c)) AnnounceYourSeason(Require(), date, season);
         Send(date, "news", "The summer transfer window is open", "You can sign players until 1 September.");
     }
 
@@ -329,8 +350,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         var unread = (int)_conn.ExecuteScalar<long>("SELECT count(*) FROM message WHERE read = 0");
         var position = Table().FirstOrDefault(r => r.Yours)?.Position;
         return new CareerInfo(true, c.ManagerName, c.ClubId, names.Club, c.CompetitionId, names.Competition, names.Nation, c.GameDate,
-            SeasonCalendar.Label(c.SeasonYear), unread, SeasonCalendar.Window(c.Date), (int)c.BoardConfidence, SeasonOver(c), position,
-            Managing(c));
+            YourSeasonLabel(c, YourSeason(c)), unread, SeasonCalendar.Window(c.Date), (int)c.BoardConfidence, SeasonOverForNow(c), position,
+            Managing(c), Arrives() is { } arrives ? Iso(arrives) : null);
     }
 
     /// <summary>Contracts for a running career that has none, with wage budgets that fit them.</summary>
@@ -352,10 +373,12 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     /// and the manager's record lists only the seasons he managed): it is over once the career has
     /// reached its last day.
     /// </remarks>
-    bool SeasonOver(Row c) =>
-        _conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @s AND closed_on IS NOT NULL",
-            new { s = c.Season }) > 0
-        || (!Managing(c) && c.Date >= SeasonCalendar.End(c.SeasonYear));
+    bool YearOver(Row c) =>
+        c.Date >= SeasonCalendar.End(c.SeasonYear) && YearClosed(c)
+        // a save from before the year was marked closed on its own: its season's row says so
+        || _conn.ExecuteScalar<long>("SELECT count(*) FROM career_season WHERE season = @s AND closed_on IS NOT NULL",
+            new { s = c.Season }) > 0 && !OnCountryYear(c)
+        || !Managing(c) && c.Date >= SeasonCalendar.End(c.SeasonYear) && !OnCountryYear(c);
 
     /// <summary>"Summer window" → "summer window", in the middle of a sentence; a month keeps its capital.</summary>
     static string InSentence(string label) =>
@@ -406,17 +429,21 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     ContinueResult Continue(TimeSpan? budget, DateOnly? until)
     {
         var c = Require();
-        // The end of a season is not a wall with a different button on it. The season just gone
-        // reported itself when its last match was played, and that report is in the inbox; this
-        // press begins the next one and leaves you on 1 July, with the summer window open and
-        // pre-season ahead rather than three months of it already run through.
-        if (SeasonOver(c))
+        // a career waiting for its first job plays the world's days up to it and nothing else
+        if (Arrives() is { } arrive) return ToArrival(c, arrive, budget, until);
+        // your season ended since the career last moved — your last match played on its own
+        // screen — and that is the thing to show before another day goes by
+        if (SeasonToReport() is { } ended) return new ContinueResult(c.GameDate, "season-end", 0, ended);
+        // The world's year turns on 1 July inside the day loop, without stopping (Days, TurnTheYear).
+        // A career sitting on 30 June with its year written up begins the next here and goes on.
+        if (YearOver(c))
         {
-            NextSeason();
-            var begun = Require();
-            return new ContinueResult(begun.GameDate, "season", 0,
-                $"The {SeasonCalendar.Label(begun.SeasonYear)} season begins." +
-                (SeasonCalendar.Window(begun.Date) is { } open ? $" The {open.ToLowerInvariant()} is open." : ""));
+            var mark = LastMessage();
+            BeginNextYear();
+            c = Require();
+            // the board's expectations for a season starting today are worth stopping on
+            if (RaisedSince(mark) is { Count: > 0 } raised)
+                return Reached(c.GameDate, 0, raised, "The new season begins");
         }
         EnsureNationalTeamsOnce();
         EnsureCompetitionSeasonsOnce(c.SeasonYear);
@@ -425,10 +452,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // career went by — is the next thing to happen, whatever else is in the calendar
         var waiting = _conn.Rows<(long Id, string Home, string Away, string Date)>("""
             SELECT f.id, h.name, a.name, f.date FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
-            WHERE f.season = @s AND f.home_goals IS NULL AND f.date <= @date
+            WHERE f.season IN @s AND f.home_goals IS NULL AND f.date <= @date
               AND (f.home_club_id IN @sides OR f.away_club_id IN @sides)
             ORDER BY f.date, f.id
-            """, new { s = c.Season, date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
+            """, new { s = MySeasons(c), date = c.GameDate, sides = MySides(c) }).FirstOrDefault();
         if (waiting.Id != 0)
             return new ContinueResult(waiting.Date, "match", 0, $"{waiting.Home} v {waiting.Away}: play it in FL26 and enter the score, or simulate it",
                                       Fixture: waiting.Id);
@@ -444,35 +471,23 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // the next day something of yours is on: a league match, or a cup tie of your own
         var next = _conn.ExecuteScalar<string?>("""
             SELECT min(date) FROM fixture
-            WHERE season = @s AND home_goals IS NULL
+            WHERE season IN @s AND home_goals IS NULL
               AND (competition_id = @mine OR home_club_id IN @sides OR away_club_id IN @sides)
-            """, new { s = c.Season, mine = c.CompetitionId, sides = MySides(c) });
+            """, new { s = MySeasons(c), mine = c.CompetitionId, sides = MySides(c) });
         // a window of your country's falls in the middle of the club season, and its matches are
         // days of yours too
         if (NextInternational(c) is { } mine_ && (next == null || string.CompareOrdinal(mine_.Date, next) < 0))
             next = mine_.Date;
         if (next == null)
         {
-            var end = SeasonCalendar.End(c.SeasonYear);
-            // nothing of yours is left, so what remains is the world's own season — weeks of it,
-            // every match played in full. It is done a few seconds at a time rather than in one
-            // go, so the career answers while it works instead of appearing to have died.
-            var world = Days(c.Date, until is { } cap && cap < end ? cap : end, budget ?? TimeSpan.FromSeconds(4));
-            if (world.Day < end)
-                return Reached(Iso(world.Day), world.Played, world.Raised,
-                    $"{world.Played} matches played; the world is still finishing its season") with { More = until != null && world.Raised.Count == 0 };
-            // Those last days can still draw a tie of yours — a cup round, a European final — and
-            // it is yours to play, so the season doesn't end on top of it.
-            var late = _conn.Rows<(long Id, string Home, string Away, string Date)>("""
-                SELECT f.id, h.name, a.name, f.date FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
-                WHERE f.season = @s AND f.home_goals IS NULL AND (f.home_club_id IN @sides OR f.away_club_id IN @sides)
-                ORDER BY f.date, f.id
-                """, new { s = c.Season, sides = MySides(c) }).FirstOrDefault();
-            if (late.Id != 0)
-                return new ContinueResult(late.Date, "match", 0, $"{late.Home} v {late.Away}: play it in FL26 and enter the score, or simulate it",
-                                          Fixture: late.Id);
-            var text = FinishSeason();
-            return new ContinueResult(Iso(end), "season-end", 0, text);
+            // nothing of yours is laid out: the world plays on — through the turn of its year on
+            // 1 July, which lays out your next season — until something of yours comes up. It is
+            // done a few seconds at a time, so the career answers while it works instead of
+            // appearing to have died. The calendar has no end of its own to stop at.
+            var horizon = until ?? c.Date.AddYears(1);
+            var world = Days(c.Date, horizon, budget ?? TimeSpan.FromSeconds(4));
+            return WithSeasonEnd(Reached(Iso(world.Day), world.Played, world.Raised, $"{world.Played} matches played")
+                with { More = until != null && world.Raised.Count == 0 && !Due(Require(), world.Day) });
         }
 
         var day = DateOnly.ParseExact(next, "yyyy-MM-dd", CultureInfo.InvariantCulture);
@@ -483,8 +498,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // — so the career stops there too rather than running on past what you were told; or it
         // reached the day it was asked to stop at, and there is more of the same Continue to come
         if (upTo.Day < day)
-            return Reached(Iso(upTo.Day), upTo.Played, upTo.Raised, $"{upTo.Played} matches played")
-                with { More = upTo.Raised.Count == 0 && upTo.Day == stopAt && !Due(c, upTo.Day) };
+            return WithSeasonEnd(Reached(Iso(upTo.Day), upTo.Played, upTo.Raised, $"{upTo.Played} matches played")
+                with { More = upTo.Raised.Count == 0 && upTo.Day == stopAt && !Due(Require(), upTo.Day) });
+        // the days may have turned the world's year on the way
+        c = Require();
         var played = PlayDay(day, MyClub(c) ?? 0);
         // your own league's matches are played here rather than by the world's day, so the day it
         // finishes is settled here too — a league ends its season on its own last match day
@@ -497,9 +514,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
               AND (home_club_id IN @sides OR away_club_id IN @sides)
             ORDER BY date, id LIMIT 1
             """, new { next, sides = MySides(c) });
-        return new ContinueResult(next, mineToday != null ? "match" : "day", played,
+        var result = new ContinueResult(next, mineToday != null ? "match" : "day", played,
             mineToday != null ? "Match day: play your match in FL26, or simulate it" : $"{played} matches played",
             Fixture: mineToday);
+        return mineToday != null ? result : WithSeasonEnd(result);
     }
 
     /// <summary>
@@ -591,6 +609,19 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         {
             // where the day's own news begins, so what it raises can be told from what came before
             var mark = LastMessage();
+            // 1 July: the world's year turns here, as one more day of the calendar rather than a
+            // wall in front of it. It stops only if it has something to say — a board's
+            // expectations for a season starting today — and a calendar-year league of yours,
+            // half way through its season, goes straight on through it.
+            if (d == SeasonCalendar.Start(c.SeasonYear + 1) && !_beforeYouArrived)
+            {
+                _conn.Execute("UPDATE career SET game_date = @date WHERE id = 1", new { date = Iso(d.AddDays(-1)) });
+                TurnTheYear();
+                c = Require();
+                var turned = RaisedSince(mark);
+                if (turned.Count > 0 || Due(c, d)) return (d, played, turned);
+                continue;
+            }
             var window = SeasonCalendar.Window(d);
             var before = SeasonCalendar.Window(d.AddDays(-1));
             if (window != before)
@@ -641,8 +672,17 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
                 if (MyClub(c) is { } at) MonthlyReport(d, at);
                 PlayerOfTheMonth(d);
             }
-            if (d is { Month: 1, Day: 1 }) NewYear(d);
-            if (d is { Month: 6, Day: 30 }) Summer(d);
+            if (d is { Month: 1, Day: 1 })
+            {
+                NewYear(d);
+                // a calendar-year league of yours begins its season with the year (CareerGame.YourSeason)
+                OpenYourCountrySeason(d);
+            }
+            // a career begun on 1 January reaches a 30 June that ends a season it never played for
+            // the July-to-June clubs: their squads are already next season's, so it has no summer
+            if (d is { Month: 6, Day: 30 } && d >= SeasonCalendar.Start(c.SeasonYear)) Summer(d);
+            // and 31 December is the same day for the clubs of the calendar-year countries
+            if (d is { Month: 12, Day: 31 }) ClubsSeasonEnd(d, calendarYear: true, world: false);
             // A cup tie or a play-off round of yours is drawn on the day it is played, so one can
             // appear on a day the world is going through. The rest of its round waits on it: the
             // next round is only drawn once every tie of this one is decided. So the world stops
@@ -670,8 +710,19 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             // for (Send, Importance), so a job offer, a window opening, your club going up or
             // down and a contract running out all stop the career on the day they happened —
             // where they can be acted on — instead of being found in the inbox a month later.
+            // the last day of the world's year: what its seasons ended in is written up tonight,
+            // and the next year begins tomorrow (the turn above). Between jobs the year is the
+            // only season you have, and its end is where the calendar stops for it.
+            var idleYearEnded = false;
+            if (d == SeasonCalendar.End(c.SeasonYear) && !_beforeYouArrived && !YearClosed(c))
+            {
+                _conn.Execute("UPDATE career SET game_date = @date WHERE id = 1", new { date = Iso(d) });
+                idleYearEnded = !Managing(c);
+                FinishSeason();
+                if (idleYearEnded) _idleYearEnded = $"The {SeasonCalendar.Label(c.SeasonYear)} season is over around the world.";
+            }
             var raised = RaisedSince(mark);
-            if (raised.Count > 0 || Due(c, d)
+            if (raised.Count > 0 || Due(c, d) || idleYearEnded
                 // a day is never left half-played: the budget is only looked at between days
                 || (clock != null && budget is { } limit && clock.Elapsed > limit && d < to))
             {
@@ -694,6 +745,10 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         played += PlaySuperCupDay(d);
         played += PlayPlayoffDay(d);
         played += PlayTitleDay(d);
+        // what was drawn for today is played, and whatever round that decided is drawn for its own
+        // day — the next round is known as soon as the one before it is over (CareerGame.Draws)
+        played += PlayTiesDueOn(d);
+        DrawAhead(d);
         played += PlayContinentalDay(d);
         // and what the cup ties settled today pay (CareerGame.CupMoney)
         PayCupMoney();
@@ -711,9 +766,9 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
 
     /// <summary>A match of yours that the world has reached and you have not played.</summary>
     bool Due(Row c, DateOnly d) => InternationalDue(c, d) || _conn.ExecuteScalar<long>(
-        "SELECT count(*) FROM fixture WHERE season = @season AND home_goals IS NULL AND date <= @day " +
+        "SELECT count(*) FROM fixture WHERE season IN @season AND home_goals IS NULL AND date <= @day " +
         "AND (home_club_id IN @sides OR away_club_id IN @sides)",
-        new { season = c.Season, day = Iso(d), sides = MySides(c) }) > 0;
+        new { season = MySeasons(c), day = Iso(d), sides = MySides(c) }) > 0;
 
     /// <summary>
     /// The sides whose matches are yours to play: your club, and the country you manage. A career
@@ -743,13 +798,15 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
     /// season's awards. It happens on the day your league plays its last match, so it is written
     /// once and read afterwards — the career's year ending is no longer what causes it.
     /// </summary>
-    internal string SettleYourSeason(DateOnly day, long? competitionId = null)
+    internal string SettleYourSeason(DateOnly day, long? competitionId = null, int? of = null)
     {
         var c = Require();
+        // the season of your league, which for a calendar-year league is its own year, not the career's
+        var ys = of ?? YourSeason(c);
         // between jobs there is no season of yours to write up, whatever your old league did
         if (!Managing(c)) return "";
         var had = _conn.ExecuteScalar<string?>(
-            "SELECT summary FROM career_season WHERE season = @s", new { s = c.Season });
+            "SELECT summary FROM career_season WHERE season = @s", new { s = ys });
         if (had != null) return had;
         // the league you PLAYED that season, which is not always the one you are in now: a club
         // promoted in June belongs to its new division before its old season has been written up
@@ -757,8 +814,8 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             SELECT competition_id FROM fixture
             WHERE season = @s AND competition_id IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
             GROUP BY competition_id ORDER BY count(*) DESC LIMIT 1
-            """, new { s = c.Season, club = c.ClubId }) ?? c.CompetitionId;
-        var table = Table(played);
+            """, new { s = ys, club = c.ClubId }) ?? c.CompetitionId;
+        var table = Table(played, season: ys);
         var mine = table.FirstOrDefault(r => r.ClubId == c.ClubId);
         // you played no match in it at all (a career begun after its last matchday): there is no
         // season of yours to write up, and the career goes on to the next one
@@ -772,13 +829,13 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // whole point of writing it down. Where the league split the board asked again at the
         // time, so the row waiting here is already the group's one (docs/objectives.md).
         EnsureObjectives(c, c.Date);
-        JudgeObjectives(c, c.Date, c.SeasonYear, place);
+        JudgeObjectives(c, c.Date, ys, place);
         var asked = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND kind = '{ObjectiveKinds.League}'
               AND outcome IS NOT '{ObjectiveOutcomes.Superseded}'
             ORDER BY id DESC LIMIT 1
-            """, new { season = c.Season, club = c.ClubId }).FirstOrDefault();
+            """, new { season = ys, club = c.ClubId }).FirstOrDefault();
         var squads = Squads(played, c.Date);
         var rank = StrengthRanks(squads).GetValueOrDefault(c.ClubId, table.Count);
         // a season played before objectives were written down still has to be judged somehow
@@ -787,7 +844,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             : Board.Expectation(group.Count < table.Count ? Math.Max(1, rank - (table.Count - group.Count)) : rank, group.Count);
         // and a season is judged by what became of the club before anything else: going up is
         // every board's best season and going down its worst, whatever the table says
-        var move = Moves(c.SeasonYear).FirstOrDefault(x => x.ClubId == c.ClubId);
+        var move = Moves(ys).FirstOrDefault(x => x.ClubId == c.ClubId);
         var confidence = (int)Math.Clamp(
             c.BoardConfidence + (move != null ? (move.Up ? 20 : -20) : (target - place) * 4), 0, 100);
         var champion = group[0];
@@ -796,7 +853,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
             : place <= target ? "The board is happy: you met their target." : "The board is disappointed: you missed their target.";
         var where = mine.Group is { Length: > 0 } ending ? $" of the {ending}" : "";
         // and the cups and Europe have their own answers, which move the board a little
-        var (beyond, afterCups) = ObjectiveVerdict(c, c.SeasonYear, confidence);
+        var (beyond, afterCups) = ObjectiveVerdict(c, ys, confidence);
         confidence = afterCups;
         // and the world's own opinion of you, which is not the board's: what the season was worth
         // on the one scale a job market reads, rather than how far it beat a target (CareerGame.Reputation)
@@ -806,16 +863,27 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         _conn.Execute("""
             INSERT INTO career_season (season, club_id, competition_id, position, points, board_confidence, summary)
             VALUES (@s, @club, @competition, @position, @points, @confidence, @summary)
-            """, new { s = c.Season, club = c.ClubId, competition = played, position = place, points = mine.Points, confidence, summary });
+            """, new { s = ys, club = c.ClubId, competition = played, position = place, points = mine.Points, confidence, summary });
         _conn.Execute("UPDATE career SET board_confidence = @confidence WHERE id = 1", new { confidence });
         SeasonAwards(c);
-        Send(day, "board", $"The {SeasonCalendar.Label(c.SeasonYear)} season is over", summary);
+        // the end of your season is where the calendar stops for it, whatever day the world is on
+        Send(day, "board", $"The {YourSeasonLabel(c, ys)} season is over", summary, importance: Importance.Stop);
         return summary;
     }
 
     string FinishSeason()
     {
         var c = Require();
+        // a calendar-year league of yours is half way through its season when the career's year
+        // turns: nothing of yours is written up, the world's year is, and your season goes on
+        if (OnCountryYear(c))
+        {
+            ReputationIdle(c, c.Date, c.SeasonYear);
+            RecordSeasonResults(c.SeasonYear);
+            CloseYear(c);
+            return $"The {SeasonCalendar.Label(c.SeasonYear)} year is over around the world. "
+                   + $"Your {YourSeasonLabel(c, YourSeason(c))} season goes on.";
+        }
         // your league has usually settled already, on its own last match day; this is the summary
         // it wrote then. A league still playing when the career's year ran out settles here.
         var summary = SettleYourSeason(c.Date);
@@ -823,14 +891,15 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         ReputationIdle(c, c.Date, c.SeasonYear);
         RecordSeasonResults(c.SeasonYear);
         _conn.Execute("UPDATE career_season SET closed_on = @day WHERE season = @s", new { day = Iso(c.Date), s = c.Season });
+        CloseYear(c);
         return summary;
     }
 
-    /// <summary>After the season is over: the next one, with the clubs now in the league.</summary>
-    public CareerInfo NextSeason()
+    /// <summary>The world's next year, with the clubs now in their leagues: the turn of 1 July (TurnTheYear).</summary>
+    void BeginNextYear()
     {
         var c = Require();
-        if (!SeasonOver(c)) throw new InvalidOperationException("the season isn't over yet");
+        if (!YearOver(c)) throw new InvalidOperationException("the season isn't over yet");
         var season = c.SeasonYear + 1;
         // the clubs that went up and down change divisions before the new season is laid out, and
         // your own career follows your club if it moved
@@ -857,7 +926,7 @@ public sealed partial class CareerGame(WorldDb db, string? structuresDir = null)
         // offers still open from the old season go, and the new season's companies make theirs
         _conn.Execute("DELETE FROM career_sponsor_offer WHERE club_id = @club", new { club = now.ClubId });
         OpenSponsorTalks(now.Date, season);
-        return Info();
+        return;
     }
 
     // ---- messages ----

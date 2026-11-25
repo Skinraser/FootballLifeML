@@ -311,5 +311,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "wal-1",
+        "clubs": [
+          "The New Saints",
+          "Connah's Quay Nomads",
+          "Barry Town United",
+          "Caernarfon Town",
+          "Colwyn Bay",
+          "Penybont",
+          "Haverfordwest County",
+          "Briton Ferry Llansawel",
+          "Cardiff Met",
+          "Flint Town United",
+          "Bala Town",
+          "Llanelli Town"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "wal-wc",
+        "winner": "Caernarfon Town",
+        "runner_up": "Flint Town United"
+      },
+      {
+        "cup": "wal-mg",
+        "winner": "Barry Town United",
+        "runner_up": "The New Saints"
+      }
+    ],
+    "verify": [
+      "2025/26 was a 12-team league (league expands to 16 for 2026/27). Order after the split; Bala Town and Llanelli Town relegated.",
+      "Welsh Cup final 12 Apr 2026: Caernarfon 3-0 Flint. Nathaniel MG Cup final 28 Feb 2026: Barry Town 2-0 TNS."
+    ]
   }
 }

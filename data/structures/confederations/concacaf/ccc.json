@@ -268,5 +268,27 @@
  ],
  "verify": [
   "the 2027 dates (these are 2026's)"
+ ],
+ "past_winners": [
+  {
+   "edition": 2022,
+   "club": "Seattle Sounders"
+  },
+  {
+   "edition": 2023,
+   "club": "León"
+  },
+  {
+   "edition": 2024,
+   "club": "Pachuca"
+  },
+  {
+   "edition": 2025,
+   "club": "Cruz Azul"
+  },
+  {
+   "edition": 2026,
+   "club": "Toluca"
+  }
  ]
 }

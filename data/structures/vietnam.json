@@ -222,5 +222,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "vie-1",
+        "clubs": [
+          "Cong An Ha Noi",
+          "The Cong-Viettel FC",
+          "Ninh Binh",
+          "Ha Noi FC",
+          "Cong An Ho Chi Minh City",
+          "Nam Dinh",
+          "Hai Phong",
+          "Hong Linh Ha Tinh",
+          "Song Lam Nghe An",
+          "Hoang Anh Gia Lai",
+          "Thanh Hoa",
+          "Da Nang",
+          "PVF-CAND",
+          "Becamex Ho Chi Minh City"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "vie-cup",
+        "winner": "Cong An Ho Chi Minh City",
+        "runner_up": "Ninh Binh"
+      }
+    ],
+    "verify": [
+      "Da Nang, PVF-CAND, Becamex all 24 pts (order per Wikipedia). PVF-CAND relegated via play-off, Becamex direct. Neither is in the game DB (real names). Bac Ninh and Truong Tuoi Dong Nai promoted.",
+      "Cup final 14 Jun 2026: Cong An HCMC 2-1 Ninh Binh."
+    ]
   }
 }

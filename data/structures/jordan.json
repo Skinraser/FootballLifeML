@@ -224,5 +224,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "jor-1",
+        "clubs": [
+          "Al-Hussein",
+          "Al-Faisaly",
+          "Al-Wehdat",
+          "Al-Ramtha",
+          "Al-Salt",
+          "Al-Jazeera",
+          "Shabab Al-Ordon",
+          "Al-Baqa'a",
+          "Al-Ahli Amman",
+          "Sama Al-Sarhan"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "jor-cup",
+        "winner": "Al-Hussein",
+        "runner_up": "Al-Ramtha"
+      }
+    ],
+    "verify": [
+      "Al-Ahli and Al-Sarhan relegated (DB names 'Al-Ahli Amman', 'Sama Al-Sarhan').",
+      "Jordan FA Cup final 16 May 2026: Al-Hussein 3-0 Al-Ramtha."
+    ]
   }
 }

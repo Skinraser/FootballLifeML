@@ -154,8 +154,11 @@ public sealed partial class CareerGame
             {
                 var round = cup.Rounds[k];
                 var second = RoundDay(country, round.SecondDate, shift, season);
+                // a round is drawn as soon as the one before it is decided (CareerGame.Draws,
+                // DrawAhead); one that comes round undrawn — an older save, or a round whose
+                // field only settled today — is drawn on its day, and played with the rest
                 if (RoundDay(country, round.Date, shift, season) == day && !Drawn(season, cup.Id, round.Id))
-                    played += DrawAndPlay(cup, k, day, season, second);
+                    DrawRound(cup, k, day, season, second);
                 if (round.Legs == 2 && second == day) played += PlaySecondLegs(cup, round, season);
             }
         }
@@ -181,7 +184,7 @@ public sealed partial class CareerGame
     /// </summary>
     List<int> CupSeasons(CountryStructure country, Row c, ILookup<int, int> laid)
     {
-        if (country.Country == YourCountry(c) || !laid.Contains(country.Country)) return [c.SeasonYear];
+        if (country.Country == YourCareerYearCountry(c) || !laid.Contains(country.Country)) return [c.SeasonYear];
         return laid[country.Country].Order().ToList();
     }
 
@@ -197,7 +200,7 @@ public sealed partial class CareerGame
     internal void BeginCupsAhead(int country, int season)
     {
         var c = Current;
-        if (c == null || country == YourCountry(c)) return;
+        if (c == null || country == YourCareerYearCountry(c)) return;
         var structure = WorldLeagues().FirstOrDefault(l => l.CountryCode == country)?.Country;
         if (structure == null) return;
         var shift = ShiftFor(structure, season);
@@ -309,7 +312,13 @@ public sealed partial class CareerGame
                 "SELECT round, count(*) FROM career_cup_entry WHERE season = @season AND cup = @cup GROUP BY round", new { season, cup })
             .ToDictionary(r => r.Round, r => (int)r.Count);
 
-    int DrawAndPlay(CupStructure cup, int index, DateOnly day, int season, DateOnly? secondDay)
+    /// <summary>
+    /// A round of a cup drawn: who meets whom, on the round's own day. Nothing is played here —
+    /// the ties are played when their day comes (CareerGame.Draws, PlayTiesDueOn) — so the draw
+    /// can be made as soon as the round before it is decided rather than on the morning of the match.
+    /// </summary>
+    /// <param name="day">The round's day: the day its ties are played, not the day of the draw.</param>
+    int DrawRound(CupStructure cup, int index, DateOnly day, int season, DateOnly? secondDay)
     {
         var round = cup.Rounds[index];
         // everybody who has entered by now and has not lost a tie. Taken this way rather than from
@@ -360,7 +369,6 @@ public sealed partial class CareerGame
         var playing = (byes == 0 ? BracketOrder(season, cup.Id, pool) : null)
                       ?? ordered.Skip(byes).OrderBy(_ => rng.Next()).ToList();
 
-        var squads = SquadsOf(playing, day);
         var slot = 0;
         for (var i = 0; i + 1 < playing.Count; i += 2)
         {
@@ -368,23 +376,14 @@ public sealed partial class CareerGame
             var away = playing[i + 1];
             // your own tie is a match you play, like any other: it goes into the fixture list
             // with no score, and the tie waits for you (CareerGame.Matches, Finish)
+            var tie = Record(season, cup.Id, round, index, slot++, day, home, away, null, null, null, null,
+                round.Legs == 2 ? secondDay : null);
             if (home == MyClub(Require()) || away == MyClub(Require()))
             {
-                var tie = Record(season, cup.Id, round, index, slot++, day, home, away, null, null, null, null,
-                    round.Legs == 2 ? secondDay : null);
                 Schedule(tie, season, cup, round, index, day, home, away, 1);
                 if (round.Legs == 2 && secondDay is { } back) Schedule(tie, season, cup, round, index, back, away, home, 2);
-                continue;
+                TellTheDraw(cup, round, day, home, away);
             }
-            // a two-legged tie is open until its second leg, which comes on its own day
-            var m = PlayTieMatch(home, away, squads, rng, round.IfLevel, settles: round.Legs != 2, neutral: round.Venue == "neutral");
-            if (round.Legs == 2)
-            {
-                Record(season, cup.Id, round, index, slot++, day, home, away, m.Home, m.Away, null, null, secondDay);
-                continue;
-            }
-            Record(season, cup.Id, round, index, slot++, day, home, away, m.Home, m.Away, m.HomeWent == true ? home : away, m.Decided,
-                extra: (m.ExtraHome, m.ExtraAway), pens: (m.PensHome, m.PensAway));
         }
         foreach (var club in resting) Record(season, cup.Id, round, index, slot++, day, club, null, null, null, club, "bye");
         return matches;
@@ -623,7 +622,7 @@ public sealed partial class CareerGame
               -- a tie you play yourself is a fixture, and comes from there (YourCupFixtures)
               AND t.id NOT IN (SELECT cup_tie_id FROM fixture WHERE cup_tie_id IS NOT NULL)
             ORDER BY t.date, t.id
-            """, new { season = c.SeasonYear, clubId });
+            """, new { season = YourSeason(c), clubId });
         var matches = new List<FixtureView>();
         foreach (var t in rows)
         {
@@ -653,7 +652,7 @@ public sealed partial class CareerGame
         if (c == null) return [];
         var cups = WorldCups();
         if (cups.Count == 0) return [];
-        var season = c.SeasonYear;
+        var season = YourSeason(c);
         var entered = _conn.Rows<(string Cup, string Round)>(
             "SELECT cup, round FROM career_cup_entry WHERE season = @season AND club_id = @clubId", new { season, clubId });
         var dates = new List<CupDateView>();

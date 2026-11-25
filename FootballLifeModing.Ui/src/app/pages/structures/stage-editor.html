@@ -93,6 +93,13 @@
         <mat-checkbox [checked]="s.drawRules.includes(r.key)" (change)="toggleRule(r.key, $event.checked)">
           {{ r.label }} <span class="muted">· {{ r.description }}</span></mat-checkbox>
       }
+      @if (s.kind === 'column_league') {
+        <h3>First edition's grid</h3>
+        <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>One column per line, club names from pot 1 down</mat-label>
+          <textarea matInput rows="4" [ngModel]="firstGroupsText()" (ngModelChange)="setFirstGroups($event)" placeholder="Al-Ain, Shabab Al-Ahli, Al-Gharafa, Paxtakor"></textarea></mat-form-field>
+        <p class="muted described">The grid of the edition the file is written for, as the real draw made it. A named club that isn't in
+          the field leaves its cell to one that is. Later editions are drawn from the pots. Leave empty to draw every edition.</p>
+      }
       @if (s.kind === 'groups') {
         <h3>First edition's groups</h3>
         <mat-form-field subscriptSizing="dynamic" class="full"><mat-label>One group per line, association codes</mat-label>
@@ -165,13 +172,26 @@
             @if (f.best != null || f.worst != null) {
               <mat-checkbox [checked]="!!f.sameMatches" (change)="set(f, 'sameMatches', $event.checked)">Equal matches</mat-checkbox>
             }
+          } @else {
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Ranked from</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.places[0] ?? null" (ngModelChange)="setRanked(f, 0, $event)" placeholder="all" /></mat-form-field>
+            <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>to</mat-label>
+              <input matInput type="number" min="1" [ngModel]="f.places[1] ?? null" (ngModelChange)="setRanked(f, 1, $event)" placeholder="all" /></mat-form-field>
           }
           <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Go to stage</mat-label>
             <input matInput list="stage-targets" [ngModel]="f.to" (ngModelChange)="set(f, 'to', $event.trim())" /></mat-form-field>
           <mat-checkbox [checked]="f.next" (change)="set(f, 'next', $event.checked)">Next edition</mat-checkbox>
+          <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Years on</mat-label>
+            <input matInput type="number" min="0" [ngModel]="f.years ?? null" (ngModelChange)="set(f, 'years', num($event, 0, true))" placeholder="paired" /></mat-form-field>
           <button matButton class="icon" (click)="removeFlow(i)" aria-label="Remove">✕</button>
         </div>
       } @empty { <p class="muted">Nobody goes on: the end of the competition.</p> }
+      @if (!isTable()) {
+        <p class="muted described">Ranked from / to: a range of the winners or losers, ranked against each other on their ties
+          (points, goal difference, goals); empty, all of them.</p>
+      }
+      <p class="muted described">Years on: the edition it goes to, so many years after this one's (joint qualifying begun in
+        2027 fills the 2031 Asian Cup: 4). Empty: the edition the two files' own years pair it with.</p>
       <div class="line">
         @if (isTable()) { <button matButton="tonal" (click)="addFlow('places')">Add places</button> }
         @else {

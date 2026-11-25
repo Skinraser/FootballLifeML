@@ -2,20 +2,20 @@
   "country": 219,
   "name": "Lithuania",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-25"
+        "opens": "2026-01-10",
+        "closes": "2026-03-25"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-08-10"
+        "opens": "2026-07-01",
+        "closes": "2026-08-10"
       }
     ],
     "verify": [
-      "Lithuania plays a calendar-year season (late February to November); the 2027 season is modelled",
+      "Lithuania plays a calendar-year season (late February to November); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-02-26",
-        "last": "2027-11-07"
+        "first": "2026-02-26",
+        "last": "2026-11-07"
       },
       "points": {
         "win": 3,
@@ -75,8 +75,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-13",
-        "last": "2027-10-31"
+        "first": "2026-03-13",
+        "last": "2026-10-31"
       },
       "points": {
         "win": 3,
@@ -110,7 +110,7 @@
             2
           ],
           "format": "final2",
-          "final": "2027-11-21",
+          "final": "2026-11-21",
           "against": {
             "league": "lit-1",
             "place": 9
@@ -136,7 +136,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-07",
+          "date": "2026-04-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -145,7 +145,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-12",
+          "date": "2026-05-12",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -154,7 +154,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-21",
+          "date": "2026-07-21",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -163,7 +163,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-22",
+          "date": "2026-09-22",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -172,7 +172,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-10-17",
+          "date": "2026-10-17",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -206,7 +206,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-20",
+          "date": "2026-02-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -315,5 +315,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "lit-1",
+        "clubs": [
+          "Kauno Žalgiris",
+          "Hegelmann",
+          "Žalgiris",
+          "Sūduva",
+          "FA Šiauliai",
+          "FK Panevėžys",
+          "Džiugas",
+          "Banga",
+          "Riteriai",
+          "Dainava"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "lit-cup",
+        "winner": "FK Panevėžys",
+        "runner_up": "Hegelmann"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Kauno Žalgiris",
+      "Kauno Žalgiris' first title. Dainava finished last.",
+      "Cup final 28 Sep 2025: Panevėžys 1-0 Hegelmann."
+    ]
   }
 }

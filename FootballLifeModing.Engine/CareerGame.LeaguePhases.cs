@@ -60,7 +60,7 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c == null) return [];
-        var season = of ?? (int)c.Season;
+        var season = of ?? (competitionId == c.CompetitionId ? YourSeason(c) : (int)c.Season);
         var family = LeagueFamily(competitionId);
         if (family.Count <= 1) return PhasesOf(competitionId, season, null).Concat(Elsewhere(competitionId, season)).ToList();
 

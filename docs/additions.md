@@ -62,6 +62,34 @@ approximate.
   "sources": [ "https://…" ] }
 ```
 
+### A country without a league of its own
+
+Some nations have no league in the database and, in the game file, no players either: Bonaire,
+French Guiana, Guadeloupe, Martinique, Saint-Martin and Sint Maarten, which CONCACAF counts but
+FIFA doesn't. They're brought in by their players alone. Each has a row in `data/nations.csv`
+(an id from 901 up, clear of the game's own country numbers), and its file lists its national-team
+players under `"players"` instead of leagues:
+
+```jsonc
+{
+  "country": 904, "name": "Martinique", "researched": "2026-11-25", "notes": [ … ], "leagues": [],
+  "free_agent_level": 60,                       // the level of those without a club (default 57)
+  "players": [
+    { "name": "Kenny Lala", "birth_date": "1991-10-03", "nationality": "Martinique", "position": "RB",
+      "club": "Brest", "sources": [ … ] },      // a club of the database, of any country
+    { "name": "Daniel Hérelle", "birth_date": "1988-10-17", "nationality": "Martinique", "position": "CMF",
+      "sources": [ … ] }                        // no club: local football the database doesn't have
+  ]
+}
+```
+
+- A player the database lacks is added to the club he names (at its league's level) or as a free agent.
+- A player it has (same name and birth date) keeps the record: picking him gives it this nationality and
+  the club the file names, a logged edit.
+- The nation itself is created from `data/nations.csv` with the first player accepted. Any file's
+  player may have a nationality that is only in `data/nations.csv`.
+- The Additions screen shows them as one more league, "Players of the country", a squad a club.
+
 ## What happens on review
 
 - The **Additions** screen lists each country's file. Each club is marked pending, already in the

@@ -243,5 +243,41 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "hkg-1",
+        "clubs": [
+          "Kitchee",
+          "Tai Po",
+          "Lee Man",
+          "Eastern",
+          "North District",
+          "Kowloon City",
+          "Southern District",
+          "Eastern District",
+          "Hong Kong Rangers",
+          "Hong Kong FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "hkg-ss",
+        "winner": "Tai Po",
+        "runner_up": "Hong Kong Rangers"
+      },
+      {
+        "cup": "hkg-fa",
+        "winner": "Tai Po",
+        "runner_up": "Eastern District"
+      }
+    ],
+    "verify": [
+      "10-club 2025/26 HKPL; Sha Tin was not in it (promoted since). Eastern above North District and Eastern District above Rangers on head-to-head.",
+      "Senior Shield final 18 Feb 2026: Tai Po 4-1 Rangers aet. FA Cup final 30 May 2026: Tai Po 2-1 Eastern District."
+    ]
   }
 }

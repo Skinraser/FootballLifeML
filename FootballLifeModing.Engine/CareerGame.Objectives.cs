@@ -62,7 +62,7 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c?.ClubId is not { } clubId) return [];
-        var season = of ?? c.SeasonYear;
+        var season = of ?? YourSeason(c);
         if (of == null && Managing(c)) EnsureObjectives(c, c.Date);
         return _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective WHERE season = @season AND club_id = @clubId
@@ -85,7 +85,7 @@ public sealed partial class CareerGame
     internal void EnsureObjectives(Row c, DateOnly on)
     {
         if (!Managing(c)) return;
-        var season = c.SeasonYear;
+        var season = YourSeason(c, on);
         var have = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND outcome IS NOT '{ObjectiveOutcomes.Superseded}'
@@ -114,7 +114,7 @@ public sealed partial class CareerGame
         // Europe — and an objective that arrives unannounced is the thing this file exists to
         // stop. The season's opening message already lists what was set on day one, so only what
         // came later is told here.
-        if (on <= SeasonCalendar.Start(season)) return;
+        if (on <= YourSeasonOpens(c, season)) return;
         var added = _conn.Rows<ObjectiveRow>($"""
             SELECT {ObjectiveColumns} FROM career_objective
             WHERE season = @season AND club_id = @club AND set_on = @on AND outcome IS NULL

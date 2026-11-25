@@ -203,5 +203,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "alg-1",
+        "clubs": [
+          "MC Alger",
+          "JS Saoura",
+          "CR Bélouizdad",
+          "MC Oran",
+          "JS Kabylie",
+          "Olympique Akbou",
+          "USM Khenchela",
+          "CS Constantine",
+          "ES Ben Aknoun",
+          "USM Alger",
+          "ES Sétif",
+          "MB Rouissat",
+          "ASO Chlef",
+          "Paradou AC",
+          "ES Mostaganem",
+          "MC El Bayadh"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "alg-coupe",
+        "winner": "USM Alger",
+        "runner_up": "CR Bélouizdad"
+      }
+    ],
+    "verify": [
+      "Order from RSSSF; Wikipedia swaps 8th/9th (CS Constantine and ES Ben Aknoun both 43 pts) - RSSSF order kept.",
+      "Paradou AC, ES Mostaganem, MC El Bayadh (relegated) not found in the database; real names used.",
+      "Cup final 30 Apr 2026: CR Belouizdad 1-2 USM Alger."
+    ]
   }
 }

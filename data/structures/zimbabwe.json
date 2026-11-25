@@ -2,20 +2,20 @@
   "country": 95,
   "name": "Zimbabwe",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-03-05"
+        "opens": "2026-01-05",
+        "closes": "2026-03-05"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-07-31"
+        "opens": "2026-07-01",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Zimbabwe plays a calendar-year season, so the career's season is 2027",
+      "Zimbabwe plays a calendar-year season, the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 18,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-12-05"
+        "first": "2026-03-06",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -67,7 +67,7 @@
         {
           "id": "pr",
           "name": "Preliminary round",
-          "date": "2027-08-04",
+          "date": "2026-08-04",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -76,7 +76,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-08-15",
+          "date": "2026-08-15",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -85,7 +85,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-09-12",
+          "date": "2026-09-12",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -94,7 +94,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-10",
+          "date": "2026-10-10",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -103,7 +103,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-07",
+          "date": "2026-11-07",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -186,5 +186,46 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "zim-1",
+        "clubs": [
+          "Scottland FC",
+          "MWOS FC",
+          "Simba Bhora",
+          "Ngezi Platinum Stars",
+          "TelOne FC",
+          "FC Platinum",
+          "Herentals",
+          "ZPC Kariba",
+          "CAPS United",
+          "Manica Diamonds",
+          "Highlanders",
+          "Chicken Inn",
+          "Dynamos",
+          "Triangle United",
+          "GreenFuel",
+          "Bikita Minerals",
+          "Yadah FC",
+          "Kwekwe United"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "zim-cup",
+        "winner": "Dynamos",
+        "runner_up": "Triangle United"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Scottland FC",
+      "Positions 11-13 (Highlanders, Chicken Inn, Dynamos) all 39 pts and 15-16 (GreenFuel, Bikita) 37 pts; order per Wikipedia.",
+      "Agama FC, Bulawayo Chiefs, FC Hunters, Hardrock FC were promoted for 2026 (not in 2025 table).",
+      "Chibuku Super Cup 2025 final: Dynamos 1-0 Triangle United (30 Nov 2025)."
+    ]
   }
 }

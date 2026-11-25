@@ -201,5 +201,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cmr-1",
+        "clubs": [
+          "Colombe Sportive",
+          "Dynamo Douala",
+          "Unisport Bafang",
+          "Coton Sport",
+          "Canon Yaoundé",
+          "Panthère du Ndé",
+          "PWD Bamenda",
+          "Victoria United",
+          "Gazelle Garoua",
+          "Stade Renard",
+          "Aigle Royal de Moungo",
+          "Aigle Royal",
+          "AS Fortuna Mfou",
+          "Fauve Azur Elite"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cmr-cup",
+        "winner": "Panthère du Ndé",
+        "runner_up": "Colombe Sportive"
+      }
+    ],
+    "verify": [
+      "Colombe champions on head-to-head over Dynamo Douala (both 55 pts). 12th is Aigle Royal de la Menoua (DB 'Aigle Royal'). AS Fortuna lost the relegation play-off; Fauve Azur relegated.",
+      "Cup: the 2025 Coupe du Cameroun (final Dec 2025, inside the 2025/26 season; it gave Panthère their CAF Confederation Cup place) - Panthère 1-1 Colombe, 3-1 pens. The 2026 edition final (Panthère v Dauphine Academy Douala) had no result found."
+    ]
   }
 }

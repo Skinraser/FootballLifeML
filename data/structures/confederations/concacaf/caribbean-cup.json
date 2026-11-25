@@ -62,7 +62,7 @@
   "extra": [],
   "members": [],
   "notes": [
-   "The other two places go to the CFU Club Shield's finalists; DOM's LC is the Copa de la Liga winner, HAI's CH its Champion des Champions"
+   "The other two places go to the CFU Club Shield's finalists; DOM's LC is the Copa Dominicana winner, HAI's CH its league champion"
   ]
  },
  "stages": [
@@ -170,12 +170,13 @@
     }
    ],
    "dates": [
+    "2026-11-24",
     "2026-12-01"
    ],
-   "notes": [],
-   "verify": [
-    "two legs"
-   ]
+   "notes": [
+    "Two legs, the semi-final losers"
+   ],
+   "verify": []
   },
   {
    "id": "car-final",
@@ -206,11 +207,28 @@
     }
    ],
    "dates": [
+    "2026-11-28",
     "2026-12-05"
    ],
-   "notes": [],
+   "notes": [
+    "Two legs"
+   ],
    "verify": []
   }
  ],
- "verify": []
+ "verify": [],
+ "past_winners": [
+  {
+   "edition": 2023,
+   "club": "Robinhood"
+  },
+  {
+   "edition": 2024,
+   "club": "Cavalier"
+  },
+  {
+   "edition": 2025,
+   "club": "Mount Pleasant"
+  }
+ ]
 }

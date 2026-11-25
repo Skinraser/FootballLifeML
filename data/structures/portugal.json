@@ -870,5 +870,50 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "por-1",
+        "clubs": [
+          "FC Porto",
+          "Sporting CP",
+          "Benfica",
+          "SC Braga",
+          "Famalicão",
+          "Gil Vicente",
+          "Moreirense",
+          "Arouca",
+          "Vitória de Guimarães",
+          "Estoril Praia",
+          "Alverca",
+          "Rio Ave",
+          "Santa Clara",
+          "Nacional da Madeira",
+          "Estrela da Amadora",
+          "Casa Pia",
+          "Tondela",
+          "AVS"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "por-tp",
+        "winner": "Torreense",
+        "runner_up": "Sporting CP"
+      },
+      {
+        "cup": "por-tl",
+        "winner": "Vitória de Guimarães",
+        "runner_up": "SC Braga"
+      }
+    ],
+    "verify": [
+      "Casa Pia (16th) stayed up beating Torreense in the relegation play-off.",
+      "Taça de Portugal final 24 May 2026: Torreense 2-1 Sporting CP a.e.t.",
+      "Taça da Liga final 10 Jan 2026: Vitória de Guimarães 2-1 Braga."
+    ]
   }
 }

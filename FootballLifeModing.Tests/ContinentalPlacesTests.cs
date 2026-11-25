@@ -390,7 +390,7 @@ public class ContinentalPlacesTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(w.Tsa[0])!.Value);
         }
         var po = game.Playoffs().Single(p => p.Rules.Id == "tsa-europe");

@@ -246,5 +246,21 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "prk-1",
+        "clubs": [
+          "Ryomyong Sports Group"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Only the champion is confirmed: Ryomyong won the 2025/26 league (season Dec 2025 - Oct 2026). No final table is published. A partial second-round table lists Ryomyong, Amnokgang, Sonbong, Wolmido as 1-4, but that may not be the final order.",
+      "No 2025 or 2026 results found for the Hwaebul Cup or Man'gyongdae Prize."
+    ]
   }
 }

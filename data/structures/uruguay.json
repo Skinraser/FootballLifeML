@@ -2,20 +2,20 @@
   "country": 152,
   "name": "Uruguay",
   "season": {
-    "starts": "2027-01-25",
-    "ends": "2027-12-24",
+    "starts": "2026-01-25",
+    "ends": "2026-12-24",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-02-20"
+        "opens": "2026-01-05",
+        "closes": "2026-02-20"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-25"
+        "opens": "2026-06-20",
+        "closes": "2026-07-25"
       }
     ],
     "verify": [
-      "Uruguay plays a calendar-year season (February-December); the 2027 season is used",
+      "Uruguay plays a calendar-year season (February-December); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer windows approximate",
       "the season ends on 2027-12-24 rather than 2027-12-19: a play-off final on 2027-12-19 has to fall inside the season, or the country is settled before it is played"
     ]
@@ -37,24 +37,24 @@
             "name": "Apertura",
             "rounds": 1,
             "dates": {
-              "first": "2027-02-06",
-              "last": "2027-06-20"
+              "first": "2026-02-06",
+              "last": "2026-06-20"
             }
           },
           {
             "name": "Clausura",
             "rounds": 1,
             "dates": {
-              "first": "2027-08-07",
-              "last": "2027-11-28"
+              "first": "2026-08-07",
+              "last": "2026-11-28"
             }
           }
         ],
         "table": "aggregate"
       },
       "dates": {
-        "first": "2027-02-06",
-        "last": "2027-11-28"
+        "first": "2026-02-06",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -92,7 +92,7 @@
         "from": "winners",
         "annual": 1,
         "format": "final2",
-        "final": "2027-12-19"
+        "final": "2026-12-19"
       }
     },
     {
@@ -105,8 +105,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-05",
-        "last": "2027-12-05"
+        "first": "2026-03-05",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -138,7 +138,7 @@
             6
           ],
           "format": "semis1-final1",
-          "final": "2027-12-19"
+          "final": "2026-12-19"
         }
       ],
       "relegation": [],
@@ -160,7 +160,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-08-04",
+          "date": "2026-08-04",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -169,7 +169,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-09-08",
+          "date": "2026-09-08",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -178,7 +178,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-10-06",
+          "date": "2026-10-06",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -187,7 +187,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-11-03",
+          "date": "2026-11-03",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -196,7 +196,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-12-12",
+          "date": "2026-12-12",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -232,7 +232,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-01",
+          "date": "2026-02-01",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -351,5 +351,42 @@
       "reason": "a January pre-season tournament in groups, not a knockout cup"
     }
   ],
-  "groups": []
+  "groups": [],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "uru-1",
+        "clubs": [
+          "Nacional",
+          "Peñarol",
+          "Liverpool Montevideo",
+          "Juventud de Las Piedras",
+          "Defensor Sporting",
+          "Boston River",
+          "Racing",
+          "Montevideo City Torque",
+          "Cerro Largo",
+          "Cerro",
+          "Danubio",
+          "Progreso",
+          "Plaza Colonia",
+          "Montevideo Wanderers",
+          "River Plate Montevideo",
+          "Miramar Misiones"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "uru-cu",
+        "winner": "Peñarol",
+        "runner_up": "Plaza Colonia"
+      }
+    ],
+    "verify": [
+      "Titles: Apertura: Liverpool Montevideo; Intermedio: Peñarol; Clausura: Peñarol; champion: Nacional",
+      "Table is the 2025 aggregate (Apertura + Intermedio + Clausura). Nacional won the championship finals vs Peñarol. Plaza Colonia, River Plate Montevideo and Miramar Misiones were relegated (on the 3-year average table). Copa AUF final 29 Oct 2025, Peñarol 2-0 Plaza Colonia (from press, no Wikipedia page)."
+    ]
+  }
 }

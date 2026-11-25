@@ -209,5 +209,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "syr-1",
+        "clubs": [
+          "Al-Ittihad Aleppo",
+          "Homs Al-Fidaa",
+          "Al-Wahda Damascus",
+          "Al-Karamah",
+          "Al-Taliyah",
+          "Hutteen",
+          "Tishreen",
+          "Al-Jaish",
+          "Al-Ahli Damascus",
+          "Al-Shorta Damascus",
+          "Al-Hurriya",
+          "Al-Fotuwa",
+          "Omayyah",
+          "Khan Shaykhun",
+          "Jableh",
+          "Al-Shouleh"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "16-club league, ended 4 Jul 2026. Places 10-11 disagree: Wikipedia has Al-Shorta 34 / Al-Hurriya 33, RSSSF has Hurriya 35 / Shorta 33. Wikipedia order used.",
+      "Wikipedia marks 13-16 relegated; RSSSF marks only Jableh and Al-Shouleh.",
+      "2025/26 Syrian Cup final not found in any source; left null."
+    ]
   }
 }

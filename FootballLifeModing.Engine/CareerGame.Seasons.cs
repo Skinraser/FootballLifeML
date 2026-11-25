@@ -143,6 +143,13 @@ public sealed partial class CareerGame
         var playoffs = Playoffs().Where(po => po.League.CountryCode == country && po.Rules.For != PlayoffPurposes.Continental).ToList();
         if (playoffs.Any(po => PlayoffWinner(po, season) == null && !PlayoffOver(po, season, day))) return;
         ApplyMoves(season, country);
+        // your club's country plays the calendar year, so its next season is weeks away rather
+        // than waiting for July: the career goes where the club went now, not at the turn of the
+        // career's year (NextSeason does that for a July-to-June league)
+        if (Current is { } career && OnCountryYear(career) && YourCountry(career) == country)
+            _conn.Execute(
+                "UPDATE career SET competition_id = (SELECT competition_id FROM club WHERE id = career.club_id) WHERE id = 1 "
+                + "AND (SELECT competition_id FROM club WHERE id = career.club_id) IS NOT NULL");
         // leagues played side by side at one level are halves of a competition, not leagues a
         // club belongs to: they are dealt again now, once the clubs that changed division have
         // moved, so neither half carries last season's crossings into the new one
@@ -218,7 +225,10 @@ public sealed partial class CareerGame
     internal void RepairCareerLeague()
     {
         var c = Current;
-        if (c == null) return;
+        // a calendar-year league of yours moves you with your club the day its country settles,
+        // weeks before its next season: the league you played most in this career year is not the
+        // one you belong to then (CareerGame.YourSeason)
+        if (c == null || OnCountryYear(c)) return;
         var played = _conn.ExecuteScalar<long?>(
             """
             SELECT competition_id FROM fixture

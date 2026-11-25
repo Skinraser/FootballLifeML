@@ -2,20 +2,20 @@
   "country": 110,
   "name": "Canada",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-15",
-        "closes": "2027-05-10"
+        "opens": "2026-01-15",
+        "closes": "2026-05-10"
       },
       {
-        "opens": "2027-07-10",
-        "closes": "2027-08-10"
+        "opens": "2026-07-10",
+        "closes": "2026-08-10"
       }
     ],
     "verify": [
-      "the Canadian Premier League runs on the calendar year; the 2026 season is over by October 2026, so this describes the 2027 season",
+      "the Canadian Premier League runs on the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "registration windows approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 8,
       "rounds": 4,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-16"
+        "first": "2026-04-10",
+        "last": "2026-10-16"
       },
       "points": {
         "win": 3,
@@ -68,7 +68,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-05-11",
+          "date": "2026-05-11",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -77,7 +77,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-07-07",
+          "date": "2026-07-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -86,7 +86,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-09-22",
+          "date": "2026-09-22",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -148,5 +148,35 @@
       ]
     }
   },
-  "excluded": []
+  "excluded": [],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "can-1",
+        "clubs": [
+          "Atlético Ottawa",
+          "Forge FC",
+          "Cavalry FC",
+          "HFX Wanderers",
+          "Inter Toronto",
+          "Valour FC",
+          "Pacific FC",
+          "Vancouver FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "can-champ",
+        "winner": "Vancouver Whitecaps",
+        "runner_up": "Vancouver FC"
+      }
+    ],
+    "verify": [
+      "Titles: CPL Final: Atlético Ottawa; CPL Shield (regular season): Forge FC",
+      "Regular-season table. York United (5th) is now Inter Toronto. Valour FC (6th) is not in the game DB; real name used. FC Supra du Québec did not play in 2025. Vancouver Whitecaps is stored under USA in the DB.",
+      "Atlético Ottawa moved to first: it is the season's champion, which the places read as first"
+    ]
+  }
 }

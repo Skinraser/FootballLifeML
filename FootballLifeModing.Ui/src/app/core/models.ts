@@ -289,6 +289,16 @@ export interface CountryStructure {
   /** Which club takes each continental place, by body id (docs/continental-places.md). */
   continental?: Record<string, CountryContinental>;
   excluded: { source: string; reason: string }[];
+  /** How the season before a career's first one really ended (docs/real-past.md). */
+  before?: PastSeason | null;
+}
+
+/** The real season before a career: final tables (champion first) and cup winners, clubs by their database names. */
+export interface PastSeason {
+  label: string;
+  tables: { league: string; clubs: string[] }[];
+  cups: { cup: string; winner: string; runnerUp?: string | null }[];
+  verify: string[];
 }
 
 // ---- continental places (FootballLifeModing.Domain/Structures/ContinentalPlaces.cs) ----
@@ -459,8 +469,10 @@ export interface RankingRow {
 }
 
 export interface SlotPlace { slot: string; stage: string; count: number; }
-export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; }
-export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; passesDown?: boolean; note: string; }
+/** first: for the file's own edition only (the 2027 Asian Cup's real qualifiers). */
+export interface AccessRow { ranks: number[]; region: string | null; members: string[]; places: SlotPlace[]; first?: boolean; }
+/** years: for FIFA's competitions, the winners of this many editions, each club once (the Club World Cup's four). */
+export interface HolderEntry { of: string; place: string; stage: string; byRegion: boolean; adds: boolean; passesDown?: boolean; years?: number; note: string; }
 
 export interface EntryRules {
   ranking: string | null;
@@ -469,10 +481,15 @@ export interface EntryRules {
   /** from: another competition of the body whose results fill them when the stage is drawn (the Euro play-offs' Nations League group winners). */
   extra: { name: string; count: number; stage: string; rule: string; from?: string | null; stages?: string[]; places?: number[]; fallback?: string[]; fallbackBy?: string; yearsBefore?: number | null }[];
   members: { code: string; only: string[]; note: string }[];
+  /** At most this many clubs of one country, unless more are holders (the Club World Cup's two). */
+  countryCap?: number | null;
+  /** Countries, by code, that never enter it (non-FIFA members in World Cup qualifying). */
+  exclude?: string[];
   notes: string[];
 }
 
-export interface Flow { who: string; places: number[]; best: number | null; worst?: number | null; sameMatches?: boolean; to: string; next: boolean; }
+/** years: the edition it goes to, in years after this one (the AFC's joint qualifying begun in 2027 fills the 2031 Asian Cup: 4). */
+export interface Flow { who: string; places: number[]; best: number | null; worst?: number | null; sameMatches?: boolean; to: string; next: boolean; years?: number | null; }
 
 export interface StageDef {
   id: string;
@@ -517,6 +534,8 @@ export interface CompetitionDef {
   entry: EntryRules;
   stages: StageDef[];
   verify: string[];
+  /** Who really won the editions before a career: edition is the year its first stage was played in. */
+  pastWinners?: { edition: number; club: string }[] | null;
 }
 
 export interface BodyStructure {

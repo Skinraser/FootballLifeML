@@ -165,7 +165,7 @@ public class ThinSquadTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(top[0])!.Value);
         }
 
@@ -192,7 +192,7 @@ public class ThinSquadTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(top[0])!.Value);
         }
 

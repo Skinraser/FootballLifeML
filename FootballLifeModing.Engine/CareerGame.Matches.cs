@@ -59,15 +59,20 @@ public sealed partial class CareerGame
     /// so that is the default: the academy has to be asked for, and a query that forgets it reads
     /// the first team rather than quietly reading both.
     /// </param>
-    List<SquadPlayer> Players(string where, object args, DateOnly at, bool youth = false)
+    /// <param name="free">
+    /// Free agents too, at club 0. Only a country's pool asks for them: a nation whose players
+    /// play local football the database lacks (Bonaire, Martinique…) has most of them without a
+    /// club. Club squads, the market and wages never read them this way.
+    /// </param>
+    List<SquadPlayer> Players(string where, object args, DateOnly at, bool youth = false, bool free = false)
     {
         var today = Iso(at);
         using var r = _conn.ExecuteReader($"""
-            SELECT p.id, p.name, p.club_id, p.registered_position, p.level, p.birth_date, p.finishing,
+            SELECT p.id, p.name, coalesce(p.club_id, 0), p.registered_position, p.level, p.birth_date, p.finishing,
                    p.injury_resistance, p.aggression, p.stamina, coalesce(s.fitness, 100), coalesce(s.form, 6.5),
                    s.injured_until, coalesce(s.banned, 0), coalesce(s.morale, {Sim.Morale.Settled}), {PositionColumns}, {AbilityColumns},
                    s.injury
-            FROM player p JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id
+            FROM player p {(free ? "LEFT " : "")}JOIN club c ON c.id = p.club_id LEFT JOIN player_state s ON s.player_id = p.id
             WHERE p.youth = {(youth ? 1 : 0)} AND ({where})
             """, args);
         var list = new List<SquadPlayer>();
@@ -465,7 +470,7 @@ public sealed partial class CareerGame
             ORDER BY f.date, f.id
             """, new
             {
-                s = season ?? (int)c.Season, clubId, round,
+                s = season ?? (competitionId is null || competitionId == c.CompetitionId ? YourSeason(c) : (int)c.Season), clubId, round,
                 // a club's own matches are all of them, whichever league's competition they belong
                 // to: Moldova's second phase is a group the division above owns, and a Liga 1 club
                 // playing in it would otherwise see nothing on its calendar for half a season
@@ -514,10 +519,10 @@ public sealed partial class CareerGame
         var c = Require();
         if (sides.Count == 0) return null;
         return _conn.ExecuteScalar<long?>("""
-            SELECT id FROM fixture WHERE season = @s AND home_goals IS NULL
+            SELECT id FROM fixture WHERE season IN @s AND home_goals IS NULL
               AND (home_club_id IN @sides OR away_club_id IN @sides)
             ORDER BY date, id LIMIT 1
-            """, new { s = c.Season, sides });
+            """, new { s = MySeasons(c), sides });
     }
 
     /// <summary>
@@ -533,9 +538,9 @@ public sealed partial class CareerGame
                    f.played_by AS PlayedBy, f.cup AS Cup, f.cup_round AS CupRound, f.leg AS Leg,
                    f.pens_home AS PensHome, f.pens_away AS PensAway
             FROM fixture f JOIN club h ON h.id = f.home_club_id JOIN club a ON a.id = f.away_club_id
-            WHERE f.season = @s AND f.cup IS NOT NULL AND (f.home_club_id = @clubId OR f.away_club_id = @clubId)
+            WHERE f.season IN @s AND f.cup IS NOT NULL AND (f.home_club_id = @clubId OR f.away_club_id = @clubId)
             ORDER BY f.date, f.id
-            """, new { s = c.Season, clubId })
+            """, new { s = MySeasons(c), clubId })
             .Select(f => CupMatch(
                 new FixtureView(f.Id, (int)f.Round, f.Date, f.HomeId, f.Home, f.AwayId, f.Away,
                     (int?)f.HomeGoals, (int?)f.AwayGoals, f.PlayedBy, true, null, f.Cup, WorldCalendar.Cup, null,
@@ -648,7 +653,7 @@ public sealed partial class CareerGame
         var c = Current;
         if (c == null) return [];
         var competition = competitionId ?? c.CompetitionId;
-        var year = season ?? (int)c.Season;
+        var year = season ?? (competition == c.CompetitionId ? YourSeason(c) : (int)c.Season);
         var carry = regularOnly ? [] : CarryOf(competition, year);
         // one group's own table still counts what its clubs brought into it
         if (phase != null)
@@ -809,7 +814,7 @@ public sealed partial class CareerGame
                    sum(m.yellow) AS Yellow, sum(m.red) AS Red, round(avg(m.rating), 2) AS Rating
             FROM player_match m JOIN fixture f ON f.id = m.fixture_id JOIN player p ON p.id = m.player_id JOIN club cl ON cl.id = m.club_id
             WHERE f.season = @s AND f.competition_id = @competition GROUP BY m.player_id, m.club_id ORDER BY Rating DESC LIMIT @limit
-            """, new { s = c.Season, competition = competitionId ?? c.CompetitionId, limit }).Select(l => new LeaderRow(l.PlayerId, l.Player, l.ClubId, l.Club, Positions.Names[l.Position], (int)l.Apps,
+            """, new { s = competitionId is null || competitionId == c.CompetitionId ? YourSeason(c) : (int)c.Season, competition = competitionId ?? c.CompetitionId, limit }).Select(l => new LeaderRow(l.PlayerId, l.Player, l.ClubId, l.Club, Positions.Names[l.Position], (int)l.Apps,
                 (int)l.Minutes, (int)l.Goals, (int)l.Assists, (int)l.Yellow, (int)l.Red, l.Rating)).ToList();
     }
 

@@ -2,20 +2,20 @@
   "country": 213,
   "name": "Iceland",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-04-15"
+        "opens": "2026-01-05",
+        "closes": "2026-04-15"
       },
       {
-        "opens": "2027-07-14",
-        "closes": "2027-08-15"
+        "opens": "2026-07-14",
+        "closes": "2026-08-15"
       }
     ],
     "verify": [
-      "Iceland plays a calendar-year season (April to October); the next one is 2027",
+      "Iceland plays a calendar-year season (April to October); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "registration windows are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 12,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-02"
+        "first": "2026-04-10",
+        "last": "2026-10-02"
       },
       "points": {
         "win": 3,
@@ -75,8 +75,8 @@
       "clubs": 12,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-17",
-        "last": "2027-09-25"
+        "first": "2026-04-17",
+        "last": "2026-09-25"
       },
       "points": {
         "win": 3,
@@ -120,7 +120,7 @@
         {
           "id": "r32",
           "name": "First round",
-          "date": "2027-05-12",
+          "date": "2026-05-12",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -129,7 +129,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-06-09",
+          "date": "2026-06-09",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -138,7 +138,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-07",
+          "date": "2026-07-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -147,7 +147,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-18",
+          "date": "2026-08-18",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -156,7 +156,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-09-18",
+          "date": "2026-09-18",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -190,7 +190,7 @@
         {
           "id": "f",
           "name": "Super Cup",
-          "date": "2027-04-03",
+          "date": "2026-04-03",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -309,5 +309,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "ice-1",
+        "clubs": [
+          "Víkingur Reykjavík",
+          "Valur",
+          "Stjarnan",
+          "Breiðablik",
+          "Fram",
+          "FH",
+          "KA",
+          "ÍA",
+          "ÍBV",
+          "KR",
+          "Vestri",
+          "Afturelding"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ice-cup",
+        "winner": "Vestri",
+        "runner_up": "Valur"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Víkingur Reykjavík",
+      "Positions 1-6 from the top-six split, 7-12 from the bottom-six split (KA had more points than some top-six clubs but ranks 7th). Stjarnan and Breiðablik both 42 (Wikipedia order). Vestri and Afturelding relegated.",
+      "Cup final 22 Aug 2025: Valur 0-1 Vestri."
+    ]
   }
 }

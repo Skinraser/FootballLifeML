@@ -264,40 +264,40 @@
             "1"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Apertura champion"
         },
         {
           "slots": [
             "2"
           ],
           "source": {
-            "kind": "table",
-            "place": 2
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Clausura champion"
         },
         {
           "slots": [
             "3"
           ],
           "source": {
-            "kind": "table",
-            "place": 3
+            "kind": "best"
           },
-          "note": ""
+          "note": "the best on the combined table not yet in"
         },
         {
           "slots": [
             "4"
           ],
           "source": {
-            "kind": "table",
-            "place": 4
+            "kind": "best"
           },
-          "note": ""
+          "note": "the next best on the combined table not yet in"
         }
       ],
       "override": [],
@@ -305,5 +305,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cos-1",
+        "clubs": [
+          "Saprissa",
+          "Alajuelense",
+          "Herediano",
+          "Cartaginés",
+          "Municipal Liberia",
+          "Sporting FC",
+          "Puntarenas FC",
+          "Pérez Zeledón",
+          "San Carlos",
+          "Guadalupe FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cos-copa",
+        "winner": "Saprissa",
+        "runner_up": "Sporting FC"
+      }
+    ],
+    "verify": [
+      "Table is the 2025-26 aggregate (Apertura 2025 + Clausura 2026 regular phases, 36 games). Wikipedia shows an update date of 30 Jan 2026 on it but every team has 36 games; points re-checked: Saprissa 68, Alajuelense 66, Herediano 64, Cartaginés 60, Liberia 60 (Cartaginés on GD).",
+      "Apertura 2025 champions: Alajuelense (won regular phase and play-off). Clausura 2026 champions: Herediano (beat Saprissa 3-2 on agg in the final, also won regular phase).",
+      "Bottom two (San Carlos, Guadalupe) marked relegated on Wikipedia.",
+      "Copa Costa Rica 2025-26 final: Saprissa 3-1 Sporting (Wikipedia list of finals; single source)."
+    ]
   }
 }

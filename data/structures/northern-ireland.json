@@ -307,5 +307,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "nir-1",
+        "clubs": [
+          "Larne",
+          "Coleraine",
+          "Glentoran",
+          "Linfield",
+          "Cliftonville",
+          "Dungannon Swifts",
+          "Carrick Rangers",
+          "Portadown",
+          "Ballymena United",
+          "Bangor",
+          "Crusaders",
+          "Glenavon"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "nir-ic",
+        "winner": "Coleraine",
+        "runner_up": "Dungannon Swifts"
+      },
+      {
+        "cup": "nir-lc",
+        "winner": "Linfield",
+        "runner_up": "Glentoran"
+      }
+    ],
+    "verify": [
+      "Final order after the split (Carrick 7th on 53 pts, above Dungannon 6th on 46 by split rule). Glenavon relegated; Limavady United promoted.",
+      "Irish Cup final 2 May 2026: Coleraine 3-2 Dungannon Swifts.",
+      "BetMcLean League Cup final 15 Mar 2026: Linfield 1-0 Glentoran (a.e.t.)."
+    ]
   }
 }

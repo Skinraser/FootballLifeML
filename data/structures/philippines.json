@@ -1,0 +1,187 @@
+{
+  "country": 29,
+  "name": "Philippines",
+  "season": {
+    "starts": "2026-07-01",
+    "ends": "2027-06-30",
+    "windows": [
+      {
+        "opens": "2026-07-01",
+        "closes": "2026-09-15"
+      },
+      {
+        "opens": "2027-01-01",
+        "closes": "2027-02-15"
+      }
+    ],
+    "verify": [
+      "transfer windows approximate"
+    ]
+  },
+  "leagues": [
+    {
+      "id": "phi-1",
+      "name": "Philippines Football League",
+      "source": [
+        "Philippines Football League"
+      ],
+      "level": 1,
+      "clubs": 10,
+      "rounds": 2,
+      "phases": {
+        "kind": "split",
+        "groups": [
+          {
+            "name": "Championship round",
+            "places": [
+              1,
+              6
+            ],
+            "rounds": 1
+          },
+          {
+            "name": "Classification round",
+            "places": [
+              7,
+              10
+            ],
+            "rounds": 1
+          }
+        ],
+        "carry": "full"
+      },
+      "dates": {
+        "first": "2026-08-31",
+        "last": "2027-05-23"
+      },
+      "points": {
+        "win": 3,
+        "draw": 1,
+        "loss": 0
+      },
+      "tiebreakers": [
+        "points",
+        "h2h_points",
+        "h2h_goal_difference",
+        "goal_difference",
+        "goals_for"
+      ],
+      "promotion": [],
+      "playoffs": [],
+      "relegation": [],
+      "bottom": true,
+      "verify": [
+        "10 clubs, double round-robin, then a Championship round (top 6) and a Classification round (7th to 10th)",
+        "Wikipedia says 20 games a club, which doesn't add up with 10 clubs; the split groups are modelled as single round-robins with points carried in full",
+        "no Finals Series is announced for 2026/27 (the last was in 2024/25)",
+        "the PFL has no promotion or relegation",
+        "first match 31 August 2026; the last match day is not announced and is set to late May 2027 like 2025/26",
+        "tiebreakers after points are assumed"
+      ]
+    }
+  ],
+  "groups": [],
+  "cups": [],
+  "excluded": [
+    {
+      "source": "Copa Paulino Alcantara",
+      "reason": "not held since 2023, and played as groups then a knockout when it was"
+    }
+  ],
+  "continental": {
+    "afc": {
+      "places": [
+        {
+          "slots": [
+            "1"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 1
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "2"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 2
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "3"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 3
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "4"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 4
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "5"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 5
+          },
+          "note": ""
+        },
+        {
+          "slots": [
+            "6"
+          ],
+          "source": {
+            "kind": "table",
+            "place": 6
+          },
+          "note": ""
+        }
+      ],
+      "override": [],
+      "seasons_before": 1,
+      "feeds": [],
+      "verify": []
+    }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "phi-1",
+        "clubs": [
+          "Manila Digger FC",
+          "One Taguig",
+          "Kaya FC",
+          "Dynamic Herb Cebu FC",
+          "Aguilas-UMak FC",
+          "Stallion Laguna FC",
+          "Maharlika Taguig FC",
+          "Don Bosco Garelli United",
+          "Tuloy FC",
+          "Mendiola FC 1991",
+          "Philippine Army FC"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "11 clubs, 20 rounds then a split. Wikipedia text says 1-7 advanced to the Championship round, but its Championship round table lists only 6 (Manila Digger 60, One Taguig 58, Kaya-Iloilo 48, Dynamic Herb Cebu 48, Aguilas-UMak 40, Stallion Laguna 37), with Maharlika (7th after 20 rounds) heading the Classification round. Maharlika placed 7th; split detail not fully confirmed.",
+      "One Taguig and Don Bosco Garelli United are not in the game DB (real names). Valenzuela PB-Mendiola written as Mendiola FC 1991."
+    ]
+  }
+}

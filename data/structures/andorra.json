@@ -261,5 +261,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "and-1",
+        "clubs": [
+          "Inter Escaldes",
+          "UE Santa Coloma",
+          "Rànger's",
+          "FC Santa Coloma",
+          "Atlètic Escaldes",
+          "Penya Encarnada d'Andorra",
+          "Ordino",
+          "Carroi",
+          "Esperança"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "and-cup",
+        "winner": "Atlètic Escaldes",
+        "runner_up": "FC Santa Coloma"
+      }
+    ],
+    "verify": [
+      "Only 9 clubs played (24 games each): FC Pas de la Casa withdrew/expelled and played no games, so it is left out.",
+      "UE Santa Coloma and Rànger's both on 48 pts (RSSSF order used).",
+      "Penya Encarnada d'Andorra is not in the game database; real name written.",
+      "Esperança won the promotion/relegation play-off against Sporting Escaldes.",
+      "Cup final 23 May 2026: Atlètic Escaldes 3-2 FC Santa Coloma (single press source plus RSSSF)."
+    ]
   }
 }

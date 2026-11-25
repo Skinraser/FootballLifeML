@@ -188,40 +188,44 @@
             "1"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Apertura champion"
         },
         {
           "slots": [
             "2"
           ],
           "source": {
-            "kind": "table",
-            "place": 2
+            "kind": "tournament",
+            "tournament": "Apertura",
+            "result": "runner_up"
           },
-          "note": ""
+          "note": "the Apertura runner-up"
         },
         {
           "slots": [
             "3"
           ],
           "source": {
-            "kind": "table",
-            "place": 3
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "champion"
           },
-          "note": ""
+          "note": "the Clausura champion"
         },
         {
           "slots": [
             "4"
           ],
           "source": {
-            "kind": "table",
-            "place": 4
+            "kind": "tournament",
+            "tournament": "Clausura",
+            "result": "runner_up"
           },
-          "note": ""
+          "note": "the Clausura runner-up; a finalist already in passes its place to the best on the combined table"
         }
       ],
       "override": [],
@@ -229,5 +233,32 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gua-1",
+        "clubs": [
+          "Municipal",
+          "Mixco",
+          "Antigua GFC",
+          "Xelajú",
+          "Aurora FC",
+          "Cobán Imperial",
+          "Comunicaciones FC",
+          "Guastatoya",
+          "Malacateco",
+          "Marquense",
+          "Atlético Mictlán",
+          "Achuapa"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the 2025-26 aggregate (Apertura 2025 + Clausura 2026 regular phases, 44 games).",
+      "Apertura 2025 champions: Antigua GFC; Clausura 2026 champions: Municipal."
+    ]
   }
 }

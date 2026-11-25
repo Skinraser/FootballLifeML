@@ -30,14 +30,17 @@ public sealed partial class CareerGame
         const string elsewhere = "p.club_id IS NOT NULL AND (c.competition_id IS NULL OR c.competition_id <> @mine)";
         var seniors = Players(elsewhere, new { mine = c.CompetitionId }, d);
         var boys = Players(elsewhere, new { mine = c.CompetitionId }, d, youth: true);
-        if (seniors.Count + boys.Count == 0) return;
+        // and the men of a country with no league, who play local football (CareerGame.NationIntake)
+        var local = LocalFootballers(d);
+        if (seniors.Count + boys.Count + local.Count == 0) return;
         var growth = _conn.Rows<(long Id, long Potential, double Fraction)>("SELECT player_id, potential, fraction FROM player_growth")
             .ToDictionary(g => g.Id, g => (g.Potential, g.Fraction));
-        var playing = WorldPlayingTime(d, seniors);
+        var atClubs = WorldPlayingTime(d, seniors);
+        Func<SquadPlayer, double> playing = p => p.ClubId == 0 ? LocalPlaying : atClubs(p);
         WarmStaff();
         var rows = new List<object>();
         var changes = new List<(long Id, int Change, int Age, double Ageing)>();
-        foreach (var (p, academy) in seniors.Select(p => (p, false)).Concat(boys.Select(p => (p, true))))
+        foreach (var (p, academy) in seniors.Concat(local).Select(p => (p, false)).Concat(boys.Select(p => (p, true))))
         {
             var g = growth.TryGetValue(p.Id, out var known) ? known : (PotentialOf(p.Id, p.Level, p.Age, p.ClubId), 0);
             // a boy plays for the youth team, which keeps him; first-team minutes make him
@@ -71,6 +74,11 @@ public sealed partial class CareerGame
             """, rows, tx);
         ChangeAbilitiesInBulk(changes, Seeded.Rng(c.Seed, 9, d.DayNumber), tx);
         NotePeaks(tx);
+        foreach (var ids in local.Select(p => p.Id).Chunk(5000))
+            _conn.Execute("""
+                INSERT INTO player_peak (player_id, peak) SELECT id, level FROM player WHERE id IN @ids
+                ON CONFLICT(player_id) DO UPDATE SET peak = max(peak, excluded.peak)
+                """, new { ids }, tx);
         tx.Commit();
     }
 
@@ -167,14 +175,19 @@ public sealed partial class CareerGame
     }
 
     /// <summary>The summer's retirements out in the world, by the same chance as in your league.</summary>
-    void WorldRetirements(DateOnly d)
+    internal void WorldRetirements(DateOnly d)
     {
         var c = Require();
         var men = Players("p.club_id IS NOT NULL AND (c.competition_id IS NULL OR c.competition_id <> @mine)",
             new { mine = c.CompetitionId }, d);
-        var gone = RetireAmong(men, WorldPlayingTime(d, men), d);
+        men = men.Where(m => m.ClubId is { } club && Turning(club)).ToList();
+        // local football turns with the summer, as the world's free agents do
+        var local = Turning(0) ? LocalFootballers(d) : [];
+        if (men.Count + local.Count == 0) return;
+        var atClubs = WorldPlayingTime(d, men);
+        var gone = RetireAmong(men.Concat(local).ToList(), p => p.ClubId == 0 ? LocalPlaying : atClubs(p), d);
         // the famous ones make the news; a world of them would not fit in a message
-        var known = gone.Where(g => g.Level >= 78).OrderByDescending(g => g.Level).Take(10)
+        var known = gone.Where(g => g.Level >= 78 && g.Club != 0).OrderByDescending(g => g.Level).Take(10)
             .Select(g => $"{g.Name} ({ClubName(g.Club)})").ToList();
         if (known.Count > 0) Send(d, "news", "Retiring around the world", string.Join(", ", known) + ".");
     }

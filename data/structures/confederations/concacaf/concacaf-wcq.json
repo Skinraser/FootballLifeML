@@ -3,7 +3,7 @@
  "name": "FIFA World Cup qualification",
  "short": "World Cup qualifying",
  "kind": "national_team",
- "edition": "2028",
+ "edition": "2027",
  "every": 4,
  "entry": {
   "rows": [
@@ -12,9 +12,20 @@
     "members": [],
     "places": [
      {
-      "slot": "all",
-      "stage": "concacaf-wcq-gs",
-      "count": 1
+      "slot": "ranking",
+      "stage": "concacaf-wcq-r2",
+      "count": 25
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "ranking",
+      "stage": "concacaf-wcq-r1",
+      "count": 10
      }
     ]
    }
@@ -23,17 +34,66 @@
   "extra": [],
   "members": [],
   "notes": [
-   "Every CONCACAF association enters"
+   "The 35 FIFA members enter: the 25 best in the FIFA ranking start in the second round, the 10 others (26th to 35th) in the first",
+   "CONCACAF's six non-FIFA members (Bonaire, French Guiana, Guadeloupe, Martinique, Saint-Martin, Sint Maarten) are left out"
+  ],
+  "exclude": [
+   "BOE",
+   "GUF",
+   "GLP",
+   "MTQ",
+   "MAF",
+   "SXM"
   ]
  },
  "stages": [
   {
-   "id": "concacaf-wcq-gs",
-   "name": "Group stage",
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": [],
+   "id": "concacaf-wcq-r1",
+   "name": "First round",
+   "kind": "knockout",
+   "clubs": 10,
+   "advance": 5,
+   "legs": 2,
+   "draw": "seeded",
+   "tiebreakers": [],
+   "dates": [
+    "2028-03-22",
+    "2028-03-26"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "concacaf-wcq-r2",
+     "next": false
+    }
+   ],
+   "notes": [
+    "The 10 lowest-ranked play 5 ties home and away; the winners join the 25 best in the second round"
+   ]
+  },
+  {
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": [],
+   "id": "concacaf-wcq-r2",
+   "name": "Second round",
    "kind": "groups",
-   "clubs": 35,
+   "clubs": 30,
    "groups": 6,
-   "meetings": 2,
+   "meetings": 1,
+   "pots": 5,
    "tiebreakers": [
     "points",
     "h2h_points",
@@ -45,34 +105,79 @@
     "fifa_ranking"
    ],
    "draw": "pots",
+   "legs": 1,
    "dates": [
-    "2028-09-20",
-    "2028-09-24",
-    "2028-09-28",
-    "2028-10-02",
-    "2028-11-14",
-    "2028-11-18",
-    "2029-03-20",
-    "2029-03-24",
-    "2029-06-05",
-    "2029-06-09"
+    "2028-06-01",
+    "2028-06-05",
+    "2029-06-04",
+    "2029-06-07",
+    "2029-06-10"
    ],
    "out": [
     {
      "who": "places",
      "places": [
       1,
-      1
+      2
      ],
-     "best": 6,
+     "to": "concacaf-wcq-r3",
+     "next": false
+    }
+   ],
+   "notes": [
+    "Six groups of five, each team meets the others once (two at home, two away, one round off); the top two of each group go to the final round"
+   ]
+  },
+  {
+   "extra_time": false,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "draw_rules": [],
+   "verify": [],
+   "id": "concacaf-wcq-r3",
+   "name": "Final round",
+   "kind": "groups",
+   "clubs": 12,
+   "groups": 3,
+   "meetings": 2,
+   "pots": 4,
+   "tiebreakers": [
+    "points",
+    "h2h_points",
+    "h2h_goal_difference",
+    "h2h_goals_for",
+    "goal_difference",
+    "goals_for",
+    "fair_play",
+    "fifa_ranking"
+   ],
+   "draw": "pots",
+   "legs": 1,
+   "dates": [
+    "2029-09-26",
+    "2029-09-29",
+    "2029-10-03",
+    "2029-10-07",
+    "2029-11-15",
+    "2029-11-19"
+   ],
+   "out": [
+    {
+     "who": "places",
+     "places": [
+      1,
+      2
+     ],
      "to": "fifa/wc-gs",
      "next": false
     },
     {
      "who": "places",
      "places": [
-      2,
-      2
+      3,
+      3
      ],
      "best": 2,
      "to": "fifa/wc-ipo",
@@ -80,19 +185,11 @@
     }
    ],
    "notes": [
-    "Played over the international windows of 2028 and 2029"
-   ],
-   "legs": 1,
-   "extra_time": false,
-   "away_goals": false,
-   "penalties": true,
-   "neutral": false,
-   "points": {},
-   "draw_rules": [],
-   "verify": []
+    "Three groups of four, home and away; the top two of each group go to the World Cup, the two best thirds to FIFA's play-off tournament"
+   ]
   }
  ],
  "verify": [
-  "Six groups in one round rather than CONCACAF's real three rounds; the 2030 format was not published"
+  "2026 cycle's format moved four years on (2030's is not published): a first round for the 10 lowest-ranked in March 2028, six groups of five in the June 2028 and June 2029 windows, and three groups of four home and away in September to November 2029; the top two of each final-round group qualify and the two best thirds go to FIFA's play-off tournament, to fill CONCACAF's 6 + 2 places of 2030"
  ]
 }

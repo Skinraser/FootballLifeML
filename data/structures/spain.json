@@ -990,5 +990,45 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "esp-1",
+        "clubs": [
+          "Barcelona",
+          "Real Madrid",
+          "Villarreal",
+          "Atlético Madrid",
+          "Real Betis",
+          "Celta",
+          "Getafe",
+          "Rayo Vallecano",
+          "Valencia",
+          "Real Sociedad",
+          "Espanyol",
+          "Athletic Club",
+          "Sevilla",
+          "Alavés",
+          "Elche",
+          "Levante",
+          "Osasuna",
+          "Mallorca",
+          "Girona",
+          "Oviedo"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "esp-cdr",
+        "winner": "Real Sociedad",
+        "runner_up": "Atlético Madrid"
+      }
+    ],
+    "verify": [
+      "Copa del Rey final 18 Apr 2026: Real Sociedad beat Atlético Madrid 4-3 on penalties."
+    ]
   }
 }

@@ -933,5 +933,56 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "eng-1",
+        "clubs": [
+          "Arsenal",
+          "Manchester City",
+          "Manchester United",
+          "Aston Villa",
+          "Liverpool",
+          "AFC Bournemouth",
+          "Sunderland",
+          "Brighton & Hove Albion",
+          "Brentford",
+          "Chelsea",
+          "Fulham",
+          "Newcastle United",
+          "Everton",
+          "Leeds United",
+          "Crystal Palace",
+          "Nottingham Forest",
+          "Tottenham Hotspur",
+          "West Ham United",
+          "Burnley",
+          "Wolverhampton Wanderers"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "eng-fa",
+        "winner": "Manchester City",
+        "runner_up": "Chelsea"
+      },
+      {
+        "cup": "eng-lc",
+        "winner": "Manchester City",
+        "runner_up": "Arsenal"
+      },
+      {
+        "cup": "eng-ft",
+        "winner": "Southend United",
+        "runner_up": "Wealdstone"
+      }
+    ],
+    "verify": [
+      "Arsenal champions (85 pts). West Ham, Burnley, Wolves relegated.",
+      "FA Cup final 16 May 2026, EFL Cup final 22 Mar 2026 (scores not checked). FA Trophy final 17 May 2026: Southend beat Wealdstone on penalties after 0-0."
+    ]
   }
 }

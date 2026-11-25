@@ -242,7 +242,7 @@ public sealed partial class CareerGame
                 SELECT f.id, f.date, f.home_club_id, f.away_club_id, a.crowd, a.capacity, a.ticket, a.gate, a.derby
                 FROM career_attendance a JOIN fixture f ON f.id = a.fixture_id
                 WHERE f.season = @season ORDER BY f.date DESC LIMIT 30
-                """, new { season = c.SeasonYear })
+                """, new { season = YourSeason(c) })
             .Select(g => new GateView(g.Id, g.Date, ClubName(g.Home == club ? g.Away : g.Home), (int)g.Crowd,
                 g.Cap == 0 ? 0 : (int)Math.Round(g.Crowd * 100.0 / g.Cap), g.Ticket, g.Gate, g.Derby != 0))
             .ToList();
@@ -306,7 +306,7 @@ public sealed partial class CareerGame
               AND them.strength < me.strength - 2
               AND ((f.home_club_id = @club AND f.home_goals < f.away_goals)
                 OR (f.away_club_id = @club AND f.away_goals < f.home_goals))
-            """, new { club, season = c.SeasonYear });
+            """, new { club, season = YourSeason(c) });
         wants.Add(new WantView(
             slipped == 0 ? "Beat the ones you are supposed to beat" : $"Stop losing to sides below you ({slipped} so far)",
             "Nobody minds losing at the champions. Losing to the ones below you is what empties a ground.",
@@ -320,7 +320,7 @@ public sealed partial class CareerGame
                 WHERE f.season = @season AND f.home_goals IS NOT NULL
                   AND ((f.home_club_id = @club AND f.away_club_id = @rival)
                     OR (f.home_club_id = @rival AND f.away_club_id = @club))
-                """, new { club, rival, season = c.SeasonYear });
+                """, new { club, rival, season = YourSeason(c) });
             var won = met.Any(m => m.Home == club ? m.Hg > m.Ag : m.Ag > m.Hg);
             var lost = met.Any(m => m.Home == club ? m.Hg < m.Ag : m.Ag < m.Hg);
             wants.Add(new WantView($"Beat {ClubName(rival)}",
@@ -331,7 +331,7 @@ public sealed partial class CareerGame
         // 3. a bit higher than the board will settle for
         var board = _conn.ExecuteScalar<long?>(
             "SELECT target FROM career_objective WHERE kind = 'league' AND season = @season ORDER BY id DESC LIMIT 1",
-            new { season = c.SeasonYear });
+            new { season = YourSeason(c) });
         if (board is { } asked && TablePlace(club) is { } place)
         {
             var want = (int)Math.Max(1, asked - WantHigherBy);

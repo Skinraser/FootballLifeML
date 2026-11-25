@@ -113,7 +113,7 @@ public sealed partial class CareerGame
     // ---- the state ----
 
     /// <summary>Whether you are in a job. A career between jobs still names the club it was last at.</summary>
-    internal bool Managing(Row c) => c.UnemployedSince == null && !_beforeYouArrived;
+    internal bool Managing(Row c) => c.UnemployedSince == null && !_beforeYouArrived && Arrives() == null;
 
     /// <summary>
     /// Set while a new career plays through the football of its season that came before its first
@@ -238,6 +238,8 @@ public sealed partial class CareerGame
     /// </summary>
     void ApproachMe(DateOnly day)
     {
+        // a manager whose first job is waiting for him in January is not on the market
+        if (_beforeYouArrived) return;
         var c = Require();
         // one conversation at a time: a club will not talk to a manager who is already talking
         if (_conn.ExecuteScalar<long>("SELECT count(*) FROM career_job_offer WHERE status = 'open' AND kind = 'approach'") > 0) return;
@@ -396,6 +398,10 @@ public sealed partial class CareerGame
                 new { alert = Importance.Alert }, tx);
             tx.Commit();
         }
+        // the ties drawn while you were elsewhere: those of the club you left are the world's,
+        // those of the club you have taken are yours (CareerGame.Draws)
+        if (from != null) ReleaseDrawnTies(c.ClubId);
+        ClaimDrawnTies(o.ClubId, day);
         // the coaching team the club has always had becomes a team of people you can change
         EnsureStaffAt(o.ClubId, day);
         // the deals you inherit are reviewed against your new club's place, not your old one's
@@ -504,6 +510,12 @@ public sealed partial class CareerGame
             {
                 _conn.Execute("UPDATE career SET unemployed_since = @day WHERE id = 1", new { day = Iso(day) }, tx);
                 _conn.Execute("DELETE FROM career_lineup", transaction: tx);
+                // the ties the club is drawn into are the world's to play now (CareerGame.Draws)
+                _conn.Execute("""
+                    DELETE FROM fixture
+                    WHERE cup_tie_id IS NOT NULL AND home_goals IS NULL AND (home_club_id = @club OR away_club_id = @club)
+                      AND cup_tie_id IN (SELECT id FROM career_cup_tie WHERE winner_club_id IS NULL AND home_goals IS NULL)
+                    """, new { club = leaving }, tx);
                 // the club's warnings went with the job (TakeTheClub)
                 _conn.Execute("UPDATE message SET read = 1 WHERE read = 0 AND importance = @alert",
                     new { alert = Importance.Alert }, tx);
@@ -537,7 +549,7 @@ public sealed partial class CareerGame
         var played = _conn.ExecuteScalar<long>("""
             SELECT count(*) FROM fixture WHERE season = @s AND home_goals IS NOT NULL
               AND (home_club_id = @club OR away_club_id = @club)
-            """, new { s = c.Season, club = c.ClubId });
+            """, new { s = YourSeason(c), club = c.ClubId });
         if (played < 8) return false;
         // A man who took the club over part-way through a season is judged against the season he
         // walked into. If the club stands higher than it did on the day he arrived, the run that

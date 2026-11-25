@@ -294,5 +294,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "lbn-1",
+        "clubs": [
+          "Al-Ansar",
+          "Nejmeh",
+          "Jwaya Club",
+          "Al-Ahed",
+          "Safa",
+          "Sagesse",
+          "Shabab Sahel",
+          "Al-Mabarra",
+          "Al-Riyadi Al-Aabbasiah",
+          "Tadamoun",
+          "Racing Beirut",
+          "Bourj"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "lbn-cup",
+        "winner": "Nejmeh",
+        "runner_up": "Sagesse"
+      }
+    ],
+    "verify": [
+      "Final order after the split (Wikipedia): 1-4 championship group (Ansar 39, Nejmeh 34, Jwaya 24, Ahed 23 on halved points), 5-8 middle clubs, 9-11 relegation group, Bourj withdrew after matchday 11 and was placed last. Group tables themselves not seen; order taken from Wikipedia's final ranking. Season ended 2 Aug 2026.",
+      "Relegated: Racing Beirut, Bourj. Chabab Ghazieh, Ikhaa Ahli Aley, Tripoli SC are 2026/27 newcomers, not in this table.",
+      "FA Cup final 8 Jul 2026: Nejmeh 2-0 Sagesse."
+    ]
   }
 }

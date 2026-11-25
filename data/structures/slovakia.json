@@ -306,5 +306,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "svk-1",
+        "clubs": [
+          "Slovan Bratislava",
+          "DAC Dunajská Streda",
+          "Spartak Trnava",
+          "Žilina",
+          "Zemplín Michalovce",
+          "Podbrezová",
+          "FC Košice",
+          "AS Trenčín",
+          "Skalica",
+          "Ružomberok",
+          "Komárno",
+          "Tatran Prešov"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "svk-cup",
+        "winner": "Žilina",
+        "runner_up": "FC Košice"
+      }
+    ],
+    "verify": [
+      "Order after championship/relegation groups. Komárno stayed up beating Zvolen in play-off; Tatran Prešov relegated.",
+      "Slovnaft Cup final 1 May 2026: Žilina 3-1 Košice."
+    ]
   }
 }

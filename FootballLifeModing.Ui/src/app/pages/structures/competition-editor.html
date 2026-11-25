@@ -31,7 +31,7 @@
           </mat-select></mat-form-field>
         <mat-form-field class="medium"><mat-label>Edition of the dates</mat-label>
           <input matInput [ngModel]="c.edition" (ngModelChange)="set(c, 'edition', $event)" placeholder="2026/27" /></mat-form-field>
-        @if (c.kind === 'national_team') {
+        @if (c.kind === 'national_team' || body().kind === 'world') {
           <mat-form-field class="medium"><mat-label>Played every (years)</mat-label>
             <input matInput type="number" min="1" [ngModel]="c.every" (ngModelChange)="set(c, 'every', num($event, 1, true))"
                    placeholder="every year" /></mat-form-field>
@@ -54,6 +54,10 @@
     <div class="tab">
       <p class="muted">Each row gives places to the associations at some ranks, or to named members. A place is a slot the
         country fills (CH champion, N2 runner-up, CW cup winner, or a berth number) and the stage it enters.</p>
+      @if (c.kind === 'national_team') {
+        <p class="muted described">A row for the first edition only fills the edition the file is written for (a field whose
+          qualifying was over before a career begins); later editions take the other rows and the qualifying that flows in.</p>
+      }
       @for (r of c.entry.rows; track $index; let i = $index; let last = $last) {
         <div class="card">
           <div class="card-head">
@@ -73,6 +77,9 @@
             } @else {
               <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Members</mat-label>
                 <input matInput [value]="r.members.join(' ')" (change)="setMembers(r, $any($event.target).value)" placeholder="BRA ARG" /></mat-form-field>
+            }
+            @if (c.kind === 'national_team') {
+              <mat-checkbox [checked]="!!r.first" (change)="set(r, 'first', $event.checked)">First edition only</mat-checkbox>
             }
             <span class="grow"></span>
             <button matButton class="icon" (click)="moveRow(i, -1)" [disabled]="i === 0" aria-label="Move up">↑</button>
@@ -118,6 +125,10 @@
           </div>
           <mat-checkbox [checked]="h.adds" (change)="set(h, 'adds', $event.checked)">On top of its association's places</mat-checkbox>
           <mat-checkbox [checked]="!!h.passesDown" (change)="set(h, 'passesDown', $event.checked)">Keeps the holder's place; its league place passes to the next club of its country</mat-checkbox>
+          @if (body().kind === 'world') {
+            <mat-form-field subscriptSizing="dynamic" class="medium"><mat-label>Winners of the last (editions)</mat-label>
+              <input matInput type="number" min="1" [ngModel]="h.years ?? 1" (ngModelChange)="set(h, 'years', num($event, 1) ?? 1)" /></mat-form-field>
+          }
           @if (body().regions.length) {
             <mat-checkbox [checked]="h.byRegion" (change)="set(h, 'byRegion', $event.checked)">The stage is per region (its region's is used)</mat-checkbox>
           }
@@ -182,10 +193,39 @@
         </div>
       }
       <button matButton="tonal" (click)="addMember()">Add a member rule</button>
+      @if (body().kind === 'world') {
+        <h3>Clubs per country</h3>
+        <mat-form-field class="medium"><mat-label>At most, unless more are holders</mat-label>
+          <input matInput type="number" min="1" [ngModel]="c.entry.countryCap ?? null" (ngModelChange)="set(c.entry, 'countryCap', num($event, 1, true))"
+                 placeholder="no limit" /></mat-form-field>
+      }
+      @if (c.kind === 'national_team') {
+        <h3>Countries left out</h3>
+        <p class="muted described">By code. They never enter, whatever the rows say: CONCACAF's non-FIFA members in World Cup qualifying.</p>
+        <app-text-list [items]="excluded(c)" label="Add a country code" empty="Nobody is left out." (changed)="changed.emit()" />
+      }
       <p class="muted described top">A member with no slots keeps its rank but gets no places, as an excluded association does.</p>
     </div>
   </mat-tab>
 
+  @if (c.kind !== 'national_team') {
+  <mat-tab label="Past winners">
+    <div class="tab narrow">
+      <p class="muted described">Who really won the editions before a career, by the database's names. A career's first
+        holders, super cups and FIFA's club competitions are filled from them. An edition is the year its first stage was played in.</p>
+      @for (w of c.pastWinners ?? []; track $index; let i = $index) {
+        <div class="flow">
+          <mat-form-field subscriptSizing="dynamic" class="tiny"><mat-label>Edition</mat-label>
+            <input matInput type="number" [ngModel]="w.edition" (ngModelChange)="set(w, 'edition', num($event, 1900) ?? w.edition)" /></mat-form-field>
+          <mat-form-field subscriptSizing="dynamic" class="grow"><mat-label>Winner</mat-label>
+            <input matInput [ngModel]="w.club" (ngModelChange)="set(w, 'club', $event)" /></mat-form-field>
+          <button matButton class="icon" (click)="remove(c.pastWinners!, i)" aria-label="Remove winner">✕</button>
+        </div>
+      } @empty { <p class="muted">None given.</p> }
+      <button matButton="tonal" (click)="addPastWinner()">Add a winner</button>
+    </div>
+  </mat-tab>
+  }
   <mat-tab label="Notes">
     <div class="tab narrow">
       <h3>How places are filled</h3>

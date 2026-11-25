@@ -2,20 +2,20 @@
   "country": 237,
   "name": "Sweden",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-15",
-        "closes": "2027-03-31"
+        "opens": "2026-01-15",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-07-15",
-        "closes": "2027-08-31"
+        "opens": "2026-07-15",
+        "closes": "2026-08-31"
       }
     ],
     "verify": [
-      "Swedish football runs on the calendar year; the 2027 season is modelled. Transfer-window dates are approximate (Sweden's main window runs from mid-January to the end of March, the second through July and August)."
+      "Swedish football runs on the calendar year; the file describes the 2026 season. Transfer-window dates are approximate (Sweden's main window runs from mid-January to the end of March, the second through July and August). (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)"
     ]
   },
   "leagues": [
@@ -29,8 +29,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-03",
-        "last": "2027-11-07"
+        "first": "2026-04-03",
+        "last": "2026-11-07"
       },
       "points": {
         "win": 3,
@@ -72,8 +72,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-03",
-        "last": "2027-11-07"
+        "first": "2026-04-03",
+        "last": "2026-11-07"
       },
       "points": {
         "win": 3,
@@ -110,7 +110,7 @@
             "league": "swe-1",
             "place": 14
           },
-          "final": "2027-11-21"
+          "final": "2026-11-21"
         }
       ],
       "relegation": [
@@ -139,8 +139,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-31"
+        "first": "2026-04-10",
+        "last": "2026-10-31"
       },
       "points": {
         "win": 3,
@@ -177,7 +177,7 @@
             "league": "swe-2",
             "place": 13
           },
-          "final": "2027-11-14"
+          "final": "2026-11-14"
         }
       ],
       "relegation": [],
@@ -198,8 +198,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-31"
+        "first": "2026-04-10",
+        "last": "2026-10-31"
       },
       "points": {
         "win": 3,
@@ -236,7 +236,7 @@
             "league": "swe-2",
             "place": 14
           },
-          "final": "2027-11-14"
+          "final": "2026-11-14"
         }
       ],
       "relegation": [],
@@ -257,7 +257,7 @@
         {
           "id": "r64",
           "name": "Round 1",
-          "date": "2027-02-20",
+          "date": "2026-02-20",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -266,7 +266,7 @@
         {
           "id": "r32",
           "name": "Round 2",
-          "date": "2027-03-06",
+          "date": "2026-03-06",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -275,7 +275,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-03-20",
+          "date": "2026-03-20",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -284,7 +284,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-04-03",
+          "date": "2026-04-03",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -293,7 +293,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-04-17",
+          "date": "2026-04-17",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -302,7 +302,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-05-20",
+          "date": "2026-05-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -419,5 +419,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "swe-1",
+        "clubs": [
+          "Mjällby",
+          "Hammarby",
+          "GAIS",
+          "IFK Göteborg",
+          "Djurgården",
+          "Malmö FF",
+          "AIK",
+          "Elfsborg",
+          "Sirius",
+          "Häcken",
+          "Halmstad",
+          "Brommapojkarna",
+          "Degerfors",
+          "IFK Norrköping",
+          "Öster",
+          "IFK Värnamo"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "swe-sc",
+        "winner": "Häcken",
+        "runner_up": "Malmö FF"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Mjällby",
+      "Djurgården/Malmö both 49, Häcken/Halmstad both 35 (Wikipedia order). Norrköping lost play-off to Örgryte; Norrköping, Öster, Värnamo relegated.",
+      "Svenska Cupen is autumn-spring: used 2024-25 edition, final 29 May 2025, Häcken 0-0 aet, 4-2 pens vs Malmö FF."
+    ]
   }
 }

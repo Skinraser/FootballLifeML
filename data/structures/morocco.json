@@ -248,5 +248,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mor-1",
+        "clubs": [
+          "MAS Fès",
+          "RS Berkane",
+          "Raja Casablanca",
+          "AS FAR",
+          "Wydad Casablanca",
+          "Difaâ Hassani El Jadidi",
+          "Ittihad Tanger",
+          "FUS Rabat",
+          "KAC Marrakech",
+          "CODM Meknès",
+          "Renaissance Zemamra",
+          "HUS Agadir",
+          "US Touarga",
+          "Olympique Dcheira",
+          "Union Yacoub El Mansour",
+          "OC Safi"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table: RSSSF and Wikipedia agree. US Touarga won the relegation play-off and stayed up; Olympique Dcheira lost the play-off to Amal Tiznit and went down; Yacoub El Mansour and OC Safi relegated.",
+      "Coupe du Trône 2025/26: the men's edition was still at the round of 32 in early July 2026 and no final result could be found - left out."
+    ]
   }
 }

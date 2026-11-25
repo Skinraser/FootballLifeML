@@ -123,13 +123,14 @@ public sealed partial class CareerGame
         Row c, DateOnly on, int rank, int league, string name, int deserved, int drop)
     {
         if (WalkedInOn() is not { } began || began > on) return null;
-        var found = StandingOn(c.CompetitionId, c.SeasonYear, began);
+        var season = YourSeason(c, on);
+        var found = StandingOn(c.CompetitionId, season, began);
         var cameIn = PlaceOf(found, c.ClubId);
         if (cameIn == 0 || found[cameIn - 1].Played == 0) return null;
-        var table = StandingOn(c.CompetitionId, c.SeasonYear, on);
+        var table = StandingOn(c.CompetitionId, season, on);
         var position = PlaceOf(table, c.ClubId);
         if (table.Count < 2 || position == 0 || table[position - 1].Played == 0) return null;
-        var remaining = MatchesLeft(c.CompetitionId, c.SeasonYear, c.ClubId);
+        var remaining = MatchesLeft(c.CompetitionId, season, c.ClubId);
         var clubs = Math.Max(table.Count, league);
         var target = TargetFromHere(position, deserved, clubs, remaining, table.Select(r => r.Points).ToList());
         var (text, detail) = MidSeasonWords(target, position, clubs, remaining, name, drop, rank);
@@ -189,10 +190,11 @@ public sealed partial class CareerGame
     {
         if (!Managing(c)) return false;
         if (WalkedInOn() is not { } day || day > c.Date) return false;
-        var found = StandingOn(c.CompetitionId, c.SeasonYear, day);
+        var season = YourSeason(c);
+        var found = StandingOn(c.CompetitionId, season, day);
         var was = PlaceOf(found, c.ClubId);
         if (was == 0 || found[was - 1].Played == 0) return false;
-        var now = PlaceOf(StandingOn(c.CompetitionId, c.SeasonYear, c.Date), c.ClubId);
+        var now = PlaceOf(StandingOn(c.CompetitionId, season, c.Date), c.ClubId);
         return now > 0 && now < was;
     }
 }

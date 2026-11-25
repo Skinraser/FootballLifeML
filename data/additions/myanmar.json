@@ -1,0 +1,4199 @@
+{
+  "country": 24,
+  "name": "Myanmar",
+  "researched": "2026-11-24",
+  "notes": [
+    "League: Myanmar National League, rebranded 'M-League' in August 2026; 17th season. 12 clubs, double round-robin, 22 matchdays, 3 points for a win, 1 for a draw. First match 28 Aug 2026; last scheduled 14 Mar 2027 (Wikipedia 2026-27 season page). Max 7 foreign players registered per club.",
+    "Clubs 2026/27 match RSSSF myan2027 (as of 9 Nov 2026): Yangon City (promoted), Dagon Star United, Shan United (champions), Yadanarbon, Yangon United, ISPE, Hantharwady United, Sagaing United (Mahar United reverted to its former name Sagaing United), Thitsar Arman, Chinland (promoted), Ayeyawady United, Myawady (promoted). Leader after ~6 rounds: Yangon City 14 pts.",
+    "Promotion background: Chinland and Myawady came up from MNL-2; Yangon City was added after the planned promotion play-off fell through (Rakhine United, Yarmanya United and University declined); Dagon Port withdrew/dissolved.",
+    "Relegation: 2 places (11th and 12th go down to MNL-2); in 2025/26 Rakhine United and Yarmanya United were relegated. A second division, MNL-2, exists (it is the source of promoted clubs) but is small and irregular; promotion has been affected by clubs withdrawing.",
+    "2025/26 final table top 3: 1 Shan United 58 pts (18W 4D 0L, sixth title in a row), 2 Yangon United 57, 3 Dagon Star United 39. Season ran 15 Aug 2025 to 18 Mar 2026, 22 matches each.",
+    "AFC 2026/27: Yangon United played the AFC Challenge League 2026/27 preliminary stage (beat Ezra FC of Laos 2-1). Shan United (champions) is listed for the AFC Challenge League (group stage per the Myanmar champion slot), unconfirmed by an AFC page, and played the ASEAN Club Championship (Shopee Cup) 2026/27 after beating the Lao champions in a play-off. For 2027/28 the league winner gets the AFC Challenge League place.",
+    "Domestic cup: the General Aung San Shield (knockout, 2015-2019 winners: Ayeyawady United 2015, Magwe 2016, Shan United 2017, Yangon United 2018 and 2019) was not held 2020-2023; it has been replaced by the MNL League Cup (described as its renamed successor). 2025 MNL League Cup: 20 teams, 4 groups of 5, top two to quarter-finals, then semis and final; first match 29 Apr 2025, final 6 Jul 2025 at Thuwunna Stadium, Yangon United 1-0 Shan United (Yangon United's 4th title; winner gets an AFC Challenge League preliminary place). 2024 winner Shan United (1-0 v Yangon United). No 2026 edition found; latest winner Yangon United (2025). Cup is played April-July, in the gap between league seasons. Also an MFF Charity Shield (super cup): Shan United beat Yangon United 1-0 in Aug 2026.",
+    "Squads: all from Transfermarkt detailed squad pages for 2026/27 (saison_id 2026), fetched 24 Nov 2026; every player links to his Transfermarkt profile. Transfermarkt squads for Myanmar clubs are lightly maintained, so some listed players may be stale (Myawady has 54 entries, Hantharwady 39). Several players share common Burmese names (e.g. two Aung Moe Htwe at Hantharwady, two Kaung Si Thu / Kaung Htet Kyaw / Thi Ha Zaw at Myawady); they have distinct Transfermarkt IDs, so they are kept as separate people. Transfermarkt disambiguation suffixes (' 1', ' 2', ' I') were removed from names.",
+    "Approximate values: birth_date '2000' is a PLACEHOLDER year for players whose Transfermarkt profile publishes no birth date or age at all (none found elsewhere). Positions 'CB' for Transfermarkt's generic 'Defender' and 'CMF' for generic 'Midfielder' are placeholders; 'Striker' was mapped to CF. Counts of placeholder birth years per club: Yangon City 5, Dagon Star 6, Shan United 1, Yadanarbon 8, ISPE 22, Hantharwady 21, Sagaing United 18, Thitsar Arman 24, Chinland 17, Ayeyawady United 22, Myawady 25. Counts of generic-position placeholders per club: Yangon City 4, Dagon Star 11, Shan United 2, Yadanarbon 8, Yangon United 4, ISPE 21, Hantharwady 16, Sagaing United 16, Thitsar Arman 26, Chinland 15, Ayeyawady United 15, Myawady 28.",
+    "Placeholder birth year 2000 at Yangon City: Arkar Lin Myat, Kaung Kin Kyal, Zaw Win Maung, Kyaw Win Thein, Zaw Myo Tun",
+    "Placeholder birth year 2000 at Dagon Star: Thein Tan, Soe Lin Aung, Saw Min Khant Naing, Saw Ywar Du Moo, Zin Min Shine, Win Htay",
+    "Placeholder birth year 2000 at Shan United: Sai Thiha Naing",
+    "Placeholder birth year 2000 at Yadanarbon: Nyi Nyi Phyo, Myo Khant Kyaw, Aung Thu Rein, Thet Tun Aung, Phyo Khant Nyein, Hein Thet Phyo, Wai Yan Phyo, Than Toe Aung",
+    "Placeholder birth year 2000 at ISPE: Zar Ni Hein, Mar Tee No, Zin Maung Maung, Ya Wai Kyaw, Aung Myint Oo, Saw Lin Htet Paing, Kaung Khant Zaw, Sitt Nyein Chan Oo, Saw Aung Myo Oo, Kaung Khant Kyaw, Khant Htal Oo, Lwin Phyoe Aung, Saw Naing, Ci Yan Poh, Thet Htoo San, Chit Yin Htoo, Saw Cha Ku Thaw, Arkar Soe Paing, Mai Kyaw, Kyaw Zay Ya, Sanda Naing, Naing Lin Phyo",
+    "Placeholder birth year 2000 at Hantharwady: Chit Moe Sat, Hein Htet Nyein, Win Ko Ko Tun, Zwe Htet Aung, Kaung Htet Aung, Hein Yar Zar Oo, Soe Lin, Min Htoo Eain Lin, Zaw Zaw Htike, Zaw Lin Oo, Mine Kyaw, Thu Ya Aung, Eant Kaung Mon, Zaw Win Htet, Kyi Soe, Yan Naing Aung, Thu Ta Maung, N. N. Arkar, Aung Zaw Oo, Wai Phyo Zaw, Ye Tun Naing",
+    "Placeholder birth year 2000 at Sagaing United: Zarni Ye Yint, Than Min Htike, Sai Tay Zar Min, Htet Zaw Tun, Zayar Lin, Thant Zin Phyo, Kaung Zayar Lin, Myo Htet Oo, Ar Kar So, Nay Lin Soe, Thant Zin Win, Ye Theway Aung, Moe Htet Aung, Bran Dun Li, Si Thu Phyo, Phyo Thiha Zaw, Arkar Myo, Tvmu Phong Aum",
+    "Placeholder birth year 2000 at Thitsar Arman: Chit Ya Aung Soe, Saw Htoo Pwe Moo, Bhone Thet Khaing, Hein Satt, Lin Htet Oo, Ye Myo Aung, Nyi Htet Aung, Aung Tun Tun, Thant Zin Oo, Aung Kyaw Hein, Hein Min Oo, Hla Myo, Chan Myae Aung, Ok Chit, Khant Bhone Naing, Wunna Hlaing Shein, Zin Phyo Paing, Thuya Zaw, Aung Pyae Sone, Ye Myo Myat, Khant Saw Thein, Saw Myo Zaw, San Naing Oo, Phyo Wai Kyaw",
+    "Placeholder birth year 2000 at Chinland: Kyaw Win Tun, Phyo Aung, Aung Pyae Phyo, Josiah Peng Za Thang, Thomas Gyireh, Van Bawi Thawng, Nay Oo Lwin, John Kui Hleih, Hla Phone Oo, Van Hming Chuanga, Lal Cung Lian, Arkar Phyo, Min Htet Naing, Kyaw Swar Htet, Biak Cin Thang, Philip Anane, Dawt Bik Thang",
+    "Placeholder birth year 2000 at Ayeyawady United: Aung Myo Htwe, Phone Pyae Sone Oo, Lin Latt Htwe, Naing Phone Htut, Aung Phyo Oo, Sai Khan Nyi, Lin Pyae Aung, Dway Ko Ko, Aung Phyo Phyo, Zwe Pyae Aung, Lu Min Chit, Kyaw Htoo, Htun Lyn Aung, Zarni Aung, Kaung Khant, Kaung Khant Zaw, Zaw Myo Linn, Tun Tun, Hla Tun, Yazar Soe, Aung Kaung Myat, Kaung Khant Lwin",
+    "Placeholder birth year 2000 at Myawady: Wai Yan Min Aung, Kaung Htet Kyaw, Aung Khine Tun, Ko Ko Aung, Sann Win Kyaw, Thi Ha Ko Ko, Myat Thu Aung, Myat Min Oo, Thein Tun Aung, Saung Oo Hlaing, Htun Thu Aung, Saw Aung Myo Tun, Aye Chan Aung, Yan Naing Oo, Si Thu Myo, Soe Thet Maung, Htet Lin Aung, Ye Pyae Naung, Thi Ha Zaw, Shae Hlaing, Ye Phone Aung, San Min Oo, Kaung Htet Kyaw, Kyaw Min Than, Kaung Si Thu",
+    "Kits: from Wikipedia infobox colours (approximate, plain); omitted for Shan United, Yangon United, ISPE, Thitsar Arman and Chinland where the infobox is patterned or empty."
+  ],
+  "leagues": [
+    {
+      "league": "Myanmar National League",
+      "level": 1,
+      "real_clubs": 12,
+      "sources": [
+        "https://rsssf.org/tablesm/myan2027.html",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Myanmar_National_League",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Myanmar_National_League",
+        "https://www.transfermarkt.com/myanmar-national-league/startseite/wettbewerb/MYA1",
+        "https://rsssf.org/tablesm/myancuphist.html",
+        "https://en.wikipedia.org/wiki/2025_MNL_League_Cup",
+        "https://www.the-afc.com/en/club/afc_challenge_league.html/news/ps-yangon-united-fc-mya-2-1-ezra-fc-lao"
+      ],
+      "new": true,
+      "missing_clubs": [
+        {
+          "name": "Yangon City FC",
+          "short_name": "Yangon City",
+          "home_kit": "plain #0043b0 #ffffff #0043b0",
+          "sources": [
+            "https://www.transfermarkt.com/yangon-city-fc/kader/verein/132449/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Yangon_City_F.C."
+          ],
+          "players": [
+            {
+              "name": "Soe Arkar",
+              "birth_date": "1997-10-01",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/soe-arkar/profil/spieler/482327"
+              ]
+            },
+            {
+              "name": "Arkar Lin Myat",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/arkar-lin-myat/profil/spieler/1207614"
+              ]
+            },
+            {
+              "name": "Phone Thitsar Min",
+              "birth_date": "1998-11-06",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 180,
+              "sources": [
+                "https://www.transfermarkt.com/phone-thitsar-min/profil/spieler/561243"
+              ]
+            },
+            {
+              "name": "Kaung Kin Kyal",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-kin-kyal/profil/spieler/1553900"
+              ]
+            },
+            {
+              "name": "Zaw Win Maung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-win-maung/profil/spieler/561558"
+              ]
+            },
+            {
+              "name": "Gilson Costa",
+              "birth_date": "1996-09-24",
+              "nationality": "Portugal",
+              "position": "CB",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/gilson-costa/profil/spieler/290337"
+              ]
+            },
+            {
+              "name": "Soe Moe Kyaw",
+              "birth_date": "1999-03-23",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/soe-moe-kyaw/profil/spieler/587093"
+              ]
+            },
+            {
+              "name": "Zwe Khant Min",
+              "birth_date": "2000-06-20",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 176,
+              "sources": [
+                "https://www.transfermarkt.com/zwe-khant-min/profil/spieler/1018175"
+              ]
+            },
+            {
+              "name": "Kyaw Win Thein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-win-thein/profil/spieler/1152830"
+              ]
+            },
+            {
+              "name": "Shin Thant Aung",
+              "birth_date": "2002-05-31",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/shin-thant-aung/profil/spieler/1027885"
+              ]
+            },
+            {
+              "name": "Aung Zay Ya",
+              "birth_date": "1996-06-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-zay-ya/profil/spieler/507792"
+              ]
+            },
+            {
+              "name": "Pedrão",
+              "birth_date": "1998-02-10",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 192,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/pedrao/profil/spieler/1260885"
+              ]
+            },
+            {
+              "name": "Gilmar",
+              "birth_date": "1994-06-16",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 185,
+              "sources": [
+                "https://www.transfermarkt.com/gilmar/profil/spieler/977589"
+              ]
+            },
+            {
+              "name": "Haruki Yamamura",
+              "birth_date": "2001-04-20",
+              "nationality": "Japan",
+              "position": "LB",
+              "height": 174,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/haruki-yamamura/profil/spieler/1201326"
+              ]
+            },
+            {
+              "name": "Nyan Lin Htet",
+              "birth_date": "2002-01-20",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "sources": [
+                "https://www.transfermarkt.com/nyan-lin-htet/profil/spieler/478059"
+              ]
+            },
+            {
+              "name": "Zwe Htet Min",
+              "birth_date": "2000-06-20",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/zwe-htet-min/profil/spieler/661510"
+              ]
+            },
+            {
+              "name": "Kaung Khant Kyaw",
+              "birth_date": "2005-02-28",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-kyaw/profil/spieler/1091784"
+              ]
+            },
+            {
+              "name": "Zwe Thet Paing",
+              "birth_date": "1998-11-28",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zwe-thet-paing/profil/spieler/642933"
+              ]
+            },
+            {
+              "name": "Zaw Myo Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-myo-tun/profil/spieler/1283474"
+              ]
+            },
+            {
+              "name": "Han Tun Zaw",
+              "birth_date": "2006-01-02",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/han-tun-zaw/profil/spieler/1381860"
+              ]
+            },
+            {
+              "name": "Myat Kaung Khant",
+              "birth_date": "2000-07-15",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 170,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/myat-kaung-khant/profil/spieler/559752"
+              ]
+            },
+            {
+              "name": "Yan Naing Oo",
+              "birth_date": "1996-03-31",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 162,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/yan-naing-oo/profil/spieler/375347"
+              ]
+            },
+            {
+              "name": "Aung Thiha",
+              "birth_date": "1995-12-25",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-thiha/profil/spieler/1027677"
+              ]
+            },
+            {
+              "name": "Zin Phyo Aung",
+              "birth_date": "1995-11-06",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 170,
+              "foot": "Both",
+              "sources": [
+                "https://www.transfermarkt.com/zin-phyo-aung/profil/spieler/473363"
+              ]
+            },
+            {
+              "name": "Khun Kyaw Zin Hein",
+              "birth_date": "2002-07-15",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "height": 174,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/khun-kyaw-zin-hein/profil/spieler/1027889"
+              ]
+            },
+            {
+              "name": "Seigo Tsuchiya",
+              "birth_date": "2004-01-13",
+              "nationality": "Japan",
+              "position": "LWF",
+              "height": 168,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/seigo-tsuchiya/profil/spieler/1608790"
+              ]
+            },
+            {
+              "name": "Ryuji Hirota",
+              "birth_date": "1993-07-16",
+              "nationality": "Japan",
+              "position": "RWF",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/ryuji-hirota/profil/spieler/180368"
+              ]
+            },
+            {
+              "name": "Aye Min Thu",
+              "birth_date": "2002-02-04",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/aye-min-thu/profil/spieler/1027923"
+              ]
+            },
+            {
+              "name": "Than Toe Aung",
+              "birth_date": "2003-07-13",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/than-toe-aung/profil/spieler/1028423"
+              ]
+            },
+            {
+              "name": "Aung Kaung Mann",
+              "birth_date": "1998-02-18",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kaung-mann/profil/spieler/477888"
+              ]
+            },
+            {
+              "name": "Win Naing Tun",
+              "birth_date": "2000-05-03",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/win-naing-tun/profil/spieler/559754"
+              ]
+            },
+            {
+              "name": "Abdou Karim Samb",
+              "birth_date": "1996-06-29",
+              "nationality": "Senegal",
+              "position": "CF",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/abdou-karim-samb/profil/spieler/632305"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dagon Star United FC",
+          "short_name": "Dagon Star",
+          "home_kit": "plain #20c073 #000000 #20c073",
+          "sources": [
+            "https://www.transfermarkt.com/fc-dagon/kader/verein/70192/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Dagon_Star_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Hein Htet Soe",
+              "birth_date": "2003-06-21",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/hein-htet-soe/profil/spieler/1029031"
+              ]
+            },
+            {
+              "name": "Chit Min Htwe",
+              "birth_date": "2002-02-14",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/chit-min-htwe/profil/spieler/1028126"
+              ]
+            },
+            {
+              "name": "Han Myint Myat Tun",
+              "birth_date": "2005-11-19",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/han-myint-myat-tun/profil/spieler/1283469"
+              ]
+            },
+            {
+              "name": "Khant Zin Hein",
+              "birth_date": "2005-04-18",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://www.transfermarkt.com/khant-zin-hein/profil/spieler/1029040"
+              ]
+            },
+            {
+              "name": "Kyaw Thiha Zaw",
+              "birth_date": "2002-03-04",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-thiha-zaw/profil/spieler/1028128"
+              ]
+            },
+            {
+              "name": "Wai Yan Lin Thu",
+              "birth_date": "2004-04-21",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/wai-yan-lin-thu/profil/spieler/1207613"
+              ]
+            },
+            {
+              "name": "Ye Pyae Sone",
+              "birth_date": "1996-12-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/ye-pyae-sone/profil/spieler/693390"
+              ]
+            },
+            {
+              "name": "Yan Paing Soe",
+              "birth_date": "1996-02-14",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/yan-paing-soe/profil/spieler/644851"
+              ]
+            },
+            {
+              "name": "Aung Kyaw Thu",
+              "birth_date": "1996-07-22",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kyaw-thu/profil/spieler/561555"
+              ]
+            },
+            {
+              "name": "Zaw Ye Tun",
+              "birth_date": "1994-06-28",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-ye-tun/profil/spieler/352434"
+              ]
+            },
+            {
+              "name": "Kekere Moukailou",
+              "birth_date": "1992-08-08",
+              "nationality": "Côte d'Ivoire",
+              "position": "CB",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kekere-moukailou/profil/spieler/475647"
+              ]
+            },
+            {
+              "name": "Thein Tan",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/thein-tan/profil/spieler/482355"
+              ]
+            },
+            {
+              "name": "Sa Khant Chaw",
+              "birth_date": "2005-07-15",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/sa-khant-chaw/profil/spieler/1296320"
+              ]
+            },
+            {
+              "name": "Thu Ya Kyaw",
+              "birth_date": "2001-07-13",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/thu-ya-kyaw/profil/spieler/1028450"
+              ]
+            },
+            {
+              "name": "Zarni Htet",
+              "birth_date": "1994-06-04",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/zarni-htet/profil/spieler/1027079"
+              ]
+            },
+            {
+              "name": "Aung Thiha",
+              "birth_date": "2003-07-06",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-thiha/profil/spieler/1137157"
+              ]
+            },
+            {
+              "name": "Hein Zaw Naing",
+              "birth_date": "2005-11-10",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 163,
+              "sources": [
+                "https://www.transfermarkt.com/hein-zaw-naing/profil/spieler/1029049"
+              ]
+            },
+            {
+              "name": "Ye Yint Phyo",
+              "birth_date": "2003-07-26",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "height": 180,
+              "sources": [
+                "https://www.transfermarkt.com/ye-yint-phyo/profil/spieler/1029044"
+              ]
+            },
+            {
+              "name": "Soe Lin Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/soe-lin-aung/profil/spieler/1028139"
+              ]
+            },
+            {
+              "name": "Saw Min Khant Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-min-khant-naing/profil/spieler/1494487"
+              ]
+            },
+            {
+              "name": "Saw Ywar Du Moo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-ywar-du-moo/profil/spieler/1501818"
+              ]
+            },
+            {
+              "name": "Zin Min Shine",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zin-min-shine/profil/spieler/1506167"
+              ]
+            },
+            {
+              "name": "Aung Hlaing Win",
+              "birth_date": "1995-09-12",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 171,
+              "sources": [
+                "https://www.transfermarkt.com/aung-hlaing-win/profil/spieler/585670"
+              ]
+            },
+            {
+              "name": "Émile Bomba Messo'o",
+              "birth_date": "2003-09-26",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/emile-bomba-messoo/profil/spieler/1443150"
+              ]
+            },
+            {
+              "name": "Tun Tun Thein",
+              "birth_date": "2005-12-03",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/tun-tun-thein/profil/spieler/1029042"
+              ]
+            },
+            {
+              "name": "Thiha Zaw",
+              "birth_date": "1993-12-28",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "height": 172,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thiha-zaw/profil/spieler/406641"
+              ]
+            },
+            {
+              "name": "Richard Njoh",
+              "birth_date": "1995-01-17",
+              "nationality": "Cameroon",
+              "position": "LWF",
+              "height": 169,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/richard-njoh/profil/spieler/339837"
+              ]
+            },
+            {
+              "name": "Patrick Ella",
+              "birth_date": "1997-09-01",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/patrick-ella/profil/spieler/561767"
+              ]
+            },
+            {
+              "name": "Yan Kyaw Htwe",
+              "birth_date": "1995-10-13",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/yan-kyaw-htwe/profil/spieler/477971"
+              ]
+            },
+            {
+              "name": "Arthur Ndoukomi",
+              "birth_date": "1996-11-08",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/arthur-ndoukomi/profil/spieler/1337096"
+              ]
+            },
+            {
+              "name": "Swan Htet",
+              "birth_date": "2005-04-12",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 173,
+              "sources": [
+                "https://www.transfermarkt.com/swan-htet/profil/spieler/1029053"
+              ]
+            },
+            {
+              "name": "Win Htay",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/win-htay/profil/spieler/1209566"
+              ]
+            },
+            {
+              "name": "Phoe Thaut Kyar",
+              "birth_date": "2006-10-21",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/phoe-thaut-kyar/profil/spieler/1501788"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shan United FC",
+          "short_name": "Shan United",
+          "sources": [
+            "https://www.transfermarkt.com/shan-united-fc/kader/verein/26645/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Shan_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Pyae Phyo Thu",
+              "birth_date": "2002-10-21",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-phyo-thu/profil/spieler/964161"
+              ]
+            },
+            {
+              "name": "Kyaw Zin Phyo",
+              "birth_date": "1994-02-01",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-zin-phyo/profil/spieler/254302"
+              ]
+            },
+            {
+              "name": "Sai Thiha Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/sai-thiha-naing/profil/spieler/1443118"
+              ]
+            },
+            {
+              "name": "Pyae Phyo Aung",
+              "birth_date": "1991-07-08",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-phyo-aung/profil/spieler/191137"
+              ]
+            },
+            {
+              "name": "Kyaw Min Oo",
+              "birth_date": "1996-06-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-min-oo/profil/spieler/325504"
+              ]
+            },
+            {
+              "name": "Ye Min Thu",
+              "birth_date": "1998-02-18",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/ye-min-thu/profil/spieler/642931"
+              ]
+            },
+            {
+              "name": "Naung Naung Soe",
+              "birth_date": "2002-10-10",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/naung-naung-soe/profil/spieler/1028438"
+              ]
+            },
+            {
+              "name": "Rodrigue Nanitelamio",
+              "birth_date": "1996-02-15",
+              "nationality": "France",
+              "position": "CB",
+              "height": 195,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/rodrigue-nanitelamio/profil/spieler/483223"
+              ]
+            },
+            {
+              "name": "Everett Boateng",
+              "birth_date": "2003-03-30",
+              "nationality": "Ghana",
+              "position": "CB",
+              "height": 188,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/everett-boateng/profil/spieler/1161193"
+              ]
+            },
+            {
+              "name": "Nanda Kyaw",
+              "birth_date": "1996-09-03",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "height": 172,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/nanda-kyaw/profil/spieler/375340"
+              ]
+            },
+            {
+              "name": "Thet Hein Soe",
+              "birth_date": "2001-09-29",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "height": 182,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/thet-hein-soe/profil/spieler/1028442"
+              ]
+            },
+            {
+              "name": "Hein Thiha Zaw",
+              "birth_date": "1995-08-01",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "height": 159,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/hein-thiha-zaw/profil/spieler/473360"
+              ]
+            },
+            {
+              "name": "Phyo Pyae Sone",
+              "birth_date": "2005-06-28",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-pyae-sone/profil/spieler/1283470"
+              ]
+            },
+            {
+              "name": "Aung Wunna Soe",
+              "birth_date": "2000-04-19",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/aung-wunna-soe/profil/spieler/559751"
+              ]
+            },
+            {
+              "name": "Peter Aung Wai Htoo",
+              "birth_date": "2001-04-05",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/peter-aung-wai-htoo/profil/spieler/1172516"
+              ]
+            },
+            {
+              "name": "Zwe Manh Thar",
+              "birth_date": "2005-06-01",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zwe-manh-thar/profil/spieler/1152810"
+              ]
+            },
+            {
+              "name": "Stephen Owusu Banahene",
+              "birth_date": "1994-07-17",
+              "nationality": "Ghana",
+              "position": "DMF",
+              "height": 176,
+              "sources": [
+                "https://www.transfermarkt.com/stephen-owusu-banahene/profil/spieler/733444"
+              ]
+            },
+            {
+              "name": "Hlaing Bo Bo",
+              "birth_date": "1996-07-08",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 169,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/hlaing-bo-bo/profil/spieler/352537"
+              ]
+            },
+            {
+              "name": "Myo Ko Tun",
+              "birth_date": "1995-03-09",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 168,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/myo-ko-tun/profil/spieler/352547"
+              ]
+            },
+            {
+              "name": "Lwin Moe Aung",
+              "birth_date": "1999-12-10",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 172,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/lwin-moe-aung/profil/spieler/644943"
+              ]
+            },
+            {
+              "name": "Mark Sekyi",
+              "birth_date": "1995-05-04",
+              "nationality": "Ghana",
+              "position": "AMF",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/mark-sekyi/profil/spieler/482234"
+              ]
+            },
+            {
+              "name": "Lin Htet Soe",
+              "birth_date": "1999-04-17",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 166,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/lin-htet-soe/profil/spieler/735956"
+              ]
+            },
+            {
+              "name": "Nyein Chan Aung",
+              "birth_date": "1996-08-18",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 174,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/nyein-chan-aung/profil/spieler/375338"
+              ]
+            },
+            {
+              "name": "Ye Yint Aung",
+              "birth_date": "2000-03-22",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "height": 177,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/ye-yint-aung/profil/spieler/1028436"
+              ]
+            },
+            {
+              "name": "Thu Rein Tun",
+              "birth_date": "2000-01-21",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thu-rein-tun/profil/spieler/1153028"
+              ]
+            },
+            {
+              "name": "Damian Puentes",
+              "birth_date": "1991-10-31",
+              "nationality": "Brazil",
+              "position": "LWF",
+              "height": 188,
+              "foot": "Both",
+              "sources": [
+                "https://www.transfermarkt.com/damian-puentes/profil/spieler/850600"
+              ]
+            },
+            {
+              "name": "Daniil Tokarev",
+              "birth_date": "2005-10-26",
+              "nationality": "Russia",
+              "position": "LWF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/daniil-tokarev/profil/spieler/1482422"
+              ]
+            },
+            {
+              "name": "Sa Aung Pyae Ko",
+              "birth_date": "1998-12-01",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "height": 168,
+              "sources": [
+                "https://www.transfermarkt.com/sa-aung-pyae-ko/profil/spieler/561242"
+              ]
+            },
+            {
+              "name": "Thet Wai Moe",
+              "birth_date": "1998-10-12",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/thet-wai-moe/profil/spieler/561554"
+              ]
+            },
+            {
+              "name": "Kaung Myat Kyaw",
+              "birth_date": "2001-05-09",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-myat-kyaw/profil/spieler/478072"
+              ]
+            },
+            {
+              "name": "Soe Min Oo",
+              "birth_date": "1988-03-08",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 171,
+              "sources": [
+                "https://www.transfermarkt.com/soe-min-oo/profil/spieler/208705"
+              ]
+            },
+            {
+              "name": "Aung Kyaw Naing",
+              "birth_date": "1994-12-20",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 166,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kyaw-naing/profil/spieler/477853"
+              ]
+            },
+            {
+              "name": "Edson",
+              "birth_date": "1999-03-06",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/edson/profil/spieler/739419"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Yadanarbon FC",
+          "short_name": "Yadanarbon",
+          "home_kit": "plain #002995 #002995 #002995",
+          "sources": [
+            "https://www.transfermarkt.com/yadanarbon-fc/kader/verein/26648/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Yadanarbon_F.C."
+          ],
+          "players": [
+            {
+              "name": "Khant Min Thant",
+              "birth_date": "2004-06-24",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/khant-min-thant/profil/spieler/1028165"
+              ]
+            },
+            {
+              "name": "Pyae Phyo Aung",
+              "birth_date": "1999-06-03",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-phyo-aung-2/profil/spieler/1186552"
+              ]
+            },
+            {
+              "name": "Yan Lin Tun",
+              "birth_date": "2001-10-10",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/yan-lin-tun/profil/spieler/1165964"
+              ]
+            },
+            {
+              "name": "Nyi Nyi Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/nyi-nyi-phyo/profil/spieler/745315"
+              ]
+            },
+            {
+              "name": "Myo Khant Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/myo-khant-kyaw/profil/spieler/1553907"
+              ]
+            },
+            {
+              "name": "Akito Saito",
+              "birth_date": "1999-08-15",
+              "nationality": "Japan",
+              "position": "CB",
+              "height": 181,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/akito-saito/profil/spieler/1038747"
+              ]
+            },
+            {
+              "name": "Samuel Ngai Kee",
+              "birth_date": "2005-10-20",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/samuel-ngai-kee/profil/spieler/1283471"
+              ]
+            },
+            {
+              "name": "Thiha Htet Aung",
+              "birth_date": "1996-03-13",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://www.transfermarkt.com/thiha-htet-aung/profil/spieler/375348"
+              ]
+            },
+            {
+              "name": "Adobah Foster",
+              "birth_date": "2004-03-17",
+              "nationality": "Ghana",
+              "position": "CB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/adobah-foster/profil/spieler/1341655"
+              ]
+            },
+            {
+              "name": "Soe Thet Win",
+              "birth_date": "1997-11-12",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/soe-thet-win/profil/spieler/1152402"
+              ]
+            },
+            {
+              "name": "Aung Kyaw Aye",
+              "birth_date": "2001-10-28",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kyaw-aye/profil/spieler/1028172"
+              ]
+            },
+            {
+              "name": "Mohamed Kalep",
+              "birth_date": "1998-10-25",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/mohamed-kalep/profil/spieler/1028430"
+              ]
+            },
+            {
+              "name": "Thet Paing Htwe",
+              "birth_date": "2000-03-26",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thet-paing-htwe/profil/spieler/644875"
+              ]
+            },
+            {
+              "name": "Felipe Ferrareze",
+              "birth_date": "2001-02-03",
+              "nationality": "Italy",
+              "position": "CB",
+              "height": 186,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/felipe-ferrareze/profil/spieler/1038984"
+              ]
+            },
+            {
+              "name": "Aung Thu Rein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-thu-rein/profil/spieler/1152829"
+              ]
+            },
+            {
+              "name": "Zar Nay Ya Thu",
+              "birth_date": "2000-08-26",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zar-nay-ya-thu/profil/spieler/734644"
+              ]
+            },
+            {
+              "name": "Thet Tun Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thet-tun-aung/profil/spieler/478080"
+              ]
+            },
+            {
+              "name": "Yan Kyaw Soe",
+              "birth_date": "2002-01-04",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "height": 166,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/yan-kyaw-soe/profil/spieler/1018250"
+              ]
+            },
+            {
+              "name": "Phyo Khant Nyein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-khant-nyein/profil/spieler/1507340"
+              ]
+            },
+            {
+              "name": "João Victor",
+              "birth_date": "2003-03-17",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/joao-victor/profil/spieler/1619790"
+              ]
+            },
+            {
+              "name": "Hein Thet Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/hein-thet-phyo/profil/spieler/1152372"
+              ]
+            },
+            {
+              "name": "Moe Swe",
+              "birth_date": "2003-05-31",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 170,
+              "sources": [
+                "https://www.transfermarkt.com/moe-swe/profil/spieler/1028439"
+              ]
+            },
+            {
+              "name": "Thurain Tun",
+              "birth_date": "2005-08-22",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 168,
+              "sources": [
+                "https://www.transfermarkt.com/thurain-tun/profil/spieler/1315863"
+              ]
+            },
+            {
+              "name": "Wai Yan Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "sources": [
+                "https://www.transfermarkt.com/wai-yan-phyo/profil/spieler/1152407"
+              ]
+            },
+            {
+              "name": "Myo Min Phyo",
+              "birth_date": "1999-11-02",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "sources": [
+                "https://www.transfermarkt.com/myo-min-phyo/profil/spieler/561077"
+              ]
+            },
+            {
+              "name": "Fandje Touré",
+              "birth_date": "2002-11-01",
+              "nationality": "Guinea",
+              "position": "LWF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/fandje-toure/profil/spieler/543533"
+              ]
+            },
+            {
+              "name": "Htet Phyo Wai",
+              "birth_date": "2000-01-21",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "height": 168,
+              "sources": [
+                "https://www.transfermarkt.com/htet-phyo-wai/profil/spieler/639147"
+              ]
+            },
+            {
+              "name": "Thein Zaw Thiha",
+              "birth_date": "2005-02-08",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "height": 168,
+              "sources": [
+                "https://www.transfermarkt.com/thein-zaw-thiha/profil/spieler/1029055"
+              ]
+            },
+            {
+              "name": "Zaw Htet Aung",
+              "birth_date": "1998-12-14",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-htet-aung/profil/spieler/1027926"
+              ]
+            },
+            {
+              "name": "Suan Lam Mang",
+              "birth_date": "1994-07-28",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/suan-lam-mang/profil/spieler/473364"
+              ]
+            },
+            {
+              "name": "Than Toe Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/than-toe-aung/profil/spieler/1209578"
+              ]
+            },
+            {
+              "name": "Min Myat Soe",
+              "birth_date": "2000-10-05",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/min-myat-soe/profil/spieler/735952"
+              ]
+            },
+            {
+              "name": "Neto",
+              "birth_date": "2002-01-14",
+              "nationality": "Brazil",
+              "position": "CF",
+              "height": 187,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/neto/profil/spieler/988245"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Yangon United FC",
+          "short_name": "Yangon United",
+          "sources": [
+            "https://www.transfermarkt.com/yangon-united-fc/kader/verein/26199/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Yangon_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Zin Nyi Nyi Aung",
+              "birth_date": "2000-06-06",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 179,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/zin-nyi-nyi-aung/profil/spieler/735953"
+              ]
+            },
+            {
+              "name": "San Sat Naing",
+              "birth_date": "1998-09-04",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "height": 185,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/san-sat-naing/profil/spieler/477947"
+              ]
+            },
+            {
+              "name": "Kyaw Thura",
+              "birth_date": "1999-04-23",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-thura/profil/spieler/815273"
+              ]
+            },
+            {
+              "name": "Han Naing Soe",
+              "birth_date": "2000-02-28",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/han-naing-soe/profil/spieler/1150978"
+              ]
+            },
+            {
+              "name": "Hein Zeyar Lin",
+              "birth_date": "2000-12-08",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/hein-zeyar-lin/profil/spieler/1018173"
+              ]
+            },
+            {
+              "name": "Thu Rein Soe",
+              "birth_date": "1998-09-04",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thu-rein-soe/profil/spieler/571246"
+              ]
+            },
+            {
+              "name": "Kyaw Phyo Wai",
+              "birth_date": "1993-03-13",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-phyo-wai/profil/spieler/477604"
+              ]
+            },
+            {
+              "name": "Thiago Tomais",
+              "birth_date": "1997-10-22",
+              "nationality": "Brazil",
+              "position": "CB",
+              "height": 183,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thiago-tomais/profil/spieler/548840"
+              ]
+            },
+            {
+              "name": "Min Kyaw Khant",
+              "birth_date": "1995-06-28",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/min-kyaw-khant/profil/spieler/482181"
+              ]
+            },
+            {
+              "name": "Lat Wai Bhone",
+              "birth_date": "2005-05-04",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "height": 166,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/lat-wai-bhone/profil/spieler/1027925"
+              ]
+            },
+            {
+              "name": "Hlwan Htet Tun",
+              "birth_date": "2005-06-23",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/hlwan-htet-tun/profil/spieler/1283473"
+              ]
+            },
+            {
+              "name": "Hein Phyo Win",
+              "birth_date": "1998-09-19",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/hein-phyo-win/profil/spieler/561241"
+              ]
+            },
+            {
+              "name": "Kaung Htet Paing",
+              "birth_date": "2004-05-27",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 174,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-htet-paing/profil/spieler/1059185"
+              ]
+            },
+            {
+              "name": "David Htan",
+              "birth_date": "1990-05-13",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 165,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/david-htan/profil/spieler/191117"
+              ]
+            },
+            {
+              "name": "Ar Kar Kyaw",
+              "birth_date": "2004-02-07",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/ar-kar-kyaw/profil/spieler/1029043"
+              ]
+            },
+            {
+              "name": "Aung Myo Khant",
+              "birth_date": "2001-05-06",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myo-khant/profil/spieler/1027674"
+              ]
+            },
+            {
+              "name": "Chit Aye",
+              "birth_date": "2003-01-17",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 175,
+              "sources": [
+                "https://www.transfermarkt.com/chit-aye/profil/spieler/1029051"
+              ]
+            },
+            {
+              "name": "Thar Yar Win Htet",
+              "birth_date": "2004-03-18",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/thar-yar-win-htet/profil/spieler/1029048"
+              ]
+            },
+            {
+              "name": "Theo Nimely",
+              "birth_date": "1998-08-21",
+              "nationality": "Liberia",
+              "position": "DMF",
+              "height": 184,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/theo-nimely/profil/spieler/858675"
+              ]
+            },
+            {
+              "name": "João Bahia",
+              "birth_date": "2003-07-17",
+              "nationality": "Brazil",
+              "position": "CMF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/joao-bahia/profil/spieler/1351617"
+              ]
+            },
+            {
+              "name": "Zaw Win Thein",
+              "birth_date": "2003-03-01",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "height": 167,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-win-thein/profil/spieler/857453"
+              ]
+            },
+            {
+              "name": "Oakkar Naing",
+              "birth_date": "2003-11-18",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/oakkar-naing/profil/spieler/1029046"
+              ]
+            },
+            {
+              "name": "Albert Korvah",
+              "birth_date": "1999-05-02",
+              "nationality": "Liberia",
+              "position": "LWF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/albert-korvah/profil/spieler/1066879"
+              ]
+            },
+            {
+              "name": "Maung Maung Lwin",
+              "birth_date": "1995-06-18",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/maung-maung-lwin/profil/spieler/375343"
+              ]
+            },
+            {
+              "name": "Aoto Saito",
+              "birth_date": "2000-03-30",
+              "nationality": "Japan",
+              "position": "RWF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/aoto-saito/profil/spieler/932771"
+              ]
+            },
+            {
+              "name": "Daniil Musatkin",
+              "birth_date": "2001-04-07",
+              "nationality": "Russia",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/daniil-musatkin/profil/spieler/1337165"
+              ]
+            },
+            {
+              "name": "Than Paing",
+              "birth_date": "1996-12-06",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 178,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/than-paing/profil/spieler/375342"
+              ]
+            },
+            {
+              "name": "Mbah Kengne Guy Michel",
+              "birth_date": "2006-05-16",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/mbah-kengne-guy-michel/profil/spieler/1341656"
+              ]
+            },
+            {
+              "name": "Moustapha Djidjiwa",
+              "birth_date": "1995-11-07",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "height": 180,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/moustapha-djidjiwa/profil/spieler/516678"
+              ]
+            },
+            {
+              "name": "Pyae Moe",
+              "birth_date": "1992-10-15",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 172,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-moe/profil/spieler/477993"
+              ]
+            },
+            {
+              "name": "Kaung Si Thu",
+              "birth_date": "1993-01-22",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-si-thu/profil/spieler/1211666"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ISPE FC",
+          "short_name": "ISPE",
+          "sources": [
+            "https://www.transfermarkt.com/fc-ispe/kader/verein/78241/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/ISPE_F.C."
+          ],
+          "players": [
+            {
+              "name": "Paing Zin",
+              "birth_date": "2005-11-28",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/paing-zin/profil/spieler/1028141"
+              ]
+            },
+            {
+              "name": "Zar Ni Hein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/zar-ni-hein/profil/spieler/1444464"
+              ]
+            },
+            {
+              "name": "Mar Tee No",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/mar-tee-no/profil/spieler/1428569"
+              ]
+            },
+            {
+              "name": "Moe Swe Aung",
+              "birth_date": "2002-06-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/moe-swe-aung/profil/spieler/1028136"
+              ]
+            },
+            {
+              "name": "Zin Maung Maung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/zin-maung-maung/profil/spieler/746461"
+              ]
+            },
+            {
+              "name": "Aung Myint",
+              "birth_date": "2005-04-05",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myint/profil/spieler/1296291"
+              ]
+            },
+            {
+              "name": "Ya Wai Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/ya-wai-kyaw/profil/spieler/1478842"
+              ]
+            },
+            {
+              "name": "Aung Myint Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myint-oo/profil/spieler/1508885"
+              ]
+            },
+            {
+              "name": "Zin Ye Naung",
+              "birth_date": "1997-08-12",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 174,
+              "sources": [
+                "https://www.transfermarkt.com/zin-ye-naung/profil/spieler/661509"
+              ]
+            },
+            {
+              "name": "Kaung Myat Nyein",
+              "birth_date": "2004-02-10",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-myat-nyein/profil/spieler/1199524"
+              ]
+            },
+            {
+              "name": "Saw Lin Htet Paing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-lin-htet-paing/profil/spieler/1206898"
+              ]
+            },
+            {
+              "name": "Kaung Khant Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-zaw/profil/spieler/1300432"
+              ]
+            },
+            {
+              "name": "Sitt Nyein Chan Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/sitt-nyein-chan-oo/profil/spieler/1508884"
+              ]
+            },
+            {
+              "name": "Saw Aung Myo Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-aung-myo-oo/profil/spieler/1501852"
+              ]
+            },
+            {
+              "name": "Kaung Khant Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-kyaw/profil/spieler/1518026"
+              ]
+            },
+            {
+              "name": "Khant Htal Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/khant-htal-oo/profil/spieler/1466816"
+              ]
+            },
+            {
+              "name": "Lwin Phyoe Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/lwin-phyoe-aung/profil/spieler/1447633"
+              ]
+            },
+            {
+              "name": "Saw Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-naing/profil/spieler/1214341"
+              ]
+            },
+            {
+              "name": "Ci Yan Poh",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ci-yan-poh/profil/spieler/1321813"
+              ]
+            },
+            {
+              "name": "Thet Htoo San",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thet-htoo-san/profil/spieler/1207603"
+              ]
+            },
+            {
+              "name": "Chit Yin Htoo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/chit-yin-htoo/profil/spieler/1327877"
+              ]
+            },
+            {
+              "name": "Saw Cha Ku Thaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-cha-ku-thaw/profil/spieler/1620225"
+              ]
+            },
+            {
+              "name": "Arkar Soe Paing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/arkar-soe-paing/profil/spieler/1520569"
+              ]
+            },
+            {
+              "name": "Mai Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/mai-kyaw/profil/spieler/1619852"
+              ]
+            },
+            {
+              "name": "Khaing Ye Win",
+              "birth_date": "1997-01-30",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/khaing-ye-win/profil/spieler/1153030"
+              ]
+            },
+            {
+              "name": "Kyaw Zay Ya",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-zay-ya/profil/spieler/477517"
+              ]
+            },
+            {
+              "name": "Win Pyae Maung",
+              "birth_date": "2006-02-23",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/win-pyae-maung/profil/spieler/1153038"
+              ]
+            },
+            {
+              "name": "Than Toe Aung",
+              "birth_date": "2001-04-07",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/than-toe-aung/profil/spieler/1028175"
+              ]
+            },
+            {
+              "name": "Saw Sae Ka Pay Say",
+              "birth_date": "2005-05-26",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-sae-ka-pay-say/profil/spieler/1283480"
+              ]
+            },
+            {
+              "name": "Sanda Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/sanda-naing/profil/spieler/1296293"
+              ]
+            },
+            {
+              "name": "Naing Lin Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/naing-lin-phyo/profil/spieler/1207604"
+              ]
+            },
+            {
+              "name": "Naing Naing Kyaw",
+              "birth_date": "1992-04-10",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/naing-naing-kyaw/profil/spieler/477701"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hantharwady United FC",
+          "short_name": "Hantharwady",
+          "home_kit": "plain #002995 #002995 #002995",
+          "sources": [
+            "https://www.transfermarkt.com/hantharwady-united-fc/kader/verein/49075/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Hantharwady_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Nay Lin Htet",
+              "birth_date": "2002-04-23",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/nay-lin-htet/profil/spieler/1032207"
+              ]
+            },
+            {
+              "name": "Aung Pyae Phyo",
+              "birth_date": "2004-07-07",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-pyae-phyo/profil/spieler/747895"
+              ]
+            },
+            {
+              "name": "Chit Moe Sat",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/chit-moe-sat/profil/spieler/1027703"
+              ]
+            },
+            {
+              "name": "Hein Htet Nyein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/hein-htet-nyein/profil/spieler/1296290"
+              ]
+            },
+            {
+              "name": "Win Ko Ko Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/win-ko-ko-tun/profil/spieler/1296312"
+              ]
+            },
+            {
+              "name": "Aung Moe Htwe",
+              "birth_date": "1996-02-20",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-moe-htwe/profil/spieler/736273"
+              ]
+            },
+            {
+              "name": "Zwe Htet Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/zwe-htet-aung/profil/spieler/1501506"
+              ]
+            },
+            {
+              "name": "Kaung Htet Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-htet-aung/profil/spieler/1208579"
+              ]
+            },
+            {
+              "name": "Hein Yar Zar Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/hein-yar-zar-oo/profil/spieler/1511275"
+              ]
+            },
+            {
+              "name": "Soe Lin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/soe-lin/profil/spieler/1506219"
+              ]
+            },
+            {
+              "name": "Han Win Aung",
+              "birth_date": "1998-09-18",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/han-win-aung/profil/spieler/1027887"
+              ]
+            },
+            {
+              "name": "Win Moe Kyaw",
+              "birth_date": "1997-02-01",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 172,
+              "sources": [
+                "https://www.transfermarkt.com/win-moe-kyaw/profil/spieler/477707"
+              ]
+            },
+            {
+              "name": "Pyae Phyo Zaw",
+              "birth_date": "1994-06-02",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-phyo-zaw/profil/spieler/254286"
+              ]
+            },
+            {
+              "name": "Hlaing Myo Aung",
+              "birth_date": "1996-04-23",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/hlaing-myo-aung/profil/spieler/375344"
+              ]
+            },
+            {
+              "name": "Aung Moe Htwe",
+              "birth_date": "1995-02-05",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-moe-htwe/profil/spieler/375335"
+              ]
+            },
+            {
+              "name": "Bo Bo Aung",
+              "birth_date": "1999-05-01",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/bo-bo-aung/profil/spieler/1355667"
+              ]
+            },
+            {
+              "name": "Nyi Nyi",
+              "birth_date": "2001-01-25",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/nyi-nyi/profil/spieler/1091785"
+              ]
+            },
+            {
+              "name": "Min Htoo Eain Lin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "sources": [
+                "https://www.transfermarkt.com/min-htoo-eain-lin/profil/spieler/1296313"
+              ]
+            },
+            {
+              "name": "Thu Ya Zaw",
+              "birth_date": "2001-09-07",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thu-ya-zaw/profil/spieler/1152809"
+              ]
+            },
+            {
+              "name": "Zaw Zaw Htike",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-zaw-htike/profil/spieler/1443134"
+              ]
+            },
+            {
+              "name": "Zaw Lin Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-lin-oo/profil/spieler/1197826"
+              ]
+            },
+            {
+              "name": "Mine Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/mine-kyaw/profil/spieler/1443121"
+              ]
+            },
+            {
+              "name": "Thu Ya Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thu-ya-aung/profil/spieler/1506218"
+              ]
+            },
+            {
+              "name": "Eant Kaung Mon",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/eant-kaung-mon/profil/spieler/1327853"
+              ]
+            },
+            {
+              "name": "Zaw Win Htet",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-win-htet/profil/spieler/1343694"
+              ]
+            },
+            {
+              "name": "La Din Maw Yar",
+              "birth_date": "1989-01-01",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/la-din-maw-yar/profil/spieler/477533"
+              ]
+            },
+            {
+              "name": "Kyi Soe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kyi-soe/profil/spieler/735928"
+              ]
+            },
+            {
+              "name": "Yan Naing Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/yan-naing-aung/profil/spieler/477526"
+              ]
+            },
+            {
+              "name": "Thu Ta Maung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thu-ta-maung/profil/spieler/1609102"
+              ]
+            },
+            {
+              "name": "N. N. Arkar",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/n-n-arkar/profil/spieler/1058391"
+              ]
+            },
+            {
+              "name": "Kaung Khant Kyaw",
+              "birth_date": "2007-02-26",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-kyaw/profil/spieler/1283475"
+              ]
+            },
+            {
+              "name": "Hein Zayar Min",
+              "birth_date": "2002-12-20",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/hein-zayar-min/profil/spieler/1068943"
+              ]
+            },
+            {
+              "name": "Hein Htet Aung",
+              "birth_date": "2003-10-20",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/hein-htet-aung/profil/spieler/1327660"
+              ]
+            },
+            {
+              "name": "Than Kyaw Htay",
+              "birth_date": "1995-04-18",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/than-kyaw-htay/profil/spieler/1047819"
+              ]
+            },
+            {
+              "name": "Soe Kyaw Kyaw",
+              "birth_date": "1991-02-16",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/soe-kyaw-kyaw/profil/spieler/254295"
+              ]
+            },
+            {
+              "name": "Aung Zaw Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-zaw-oo/profil/spieler/1526123"
+              ]
+            },
+            {
+              "name": "Htet Myat Lwin",
+              "birth_date": "2004-06-20",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/htet-myat-lwin/profil/spieler/1029054"
+              ]
+            },
+            {
+              "name": "Wai Phyo Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/wai-phyo-zaw/profil/spieler/1609100"
+              ]
+            },
+            {
+              "name": "Ye Tun Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/ye-tun-naing/profil/spieler/1609101"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Sagaing United FC",
+          "short_name": "Sagaing United",
+          "home_kit": "plain #ffb6c1 #000000 #ffb6c1",
+          "sources": [
+            "https://www.transfermarkt.com/sagaing-united/kader/verein/63108/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Sagaing_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Aung Ko Latt",
+              "birth_date": "2000-08-27",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-ko-latt/profil/spieler/1018174"
+              ]
+            },
+            {
+              "name": "A Zin Hmue",
+              "birth_date": "1999-08-14",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/a-zin-hmue/profil/spieler/561076"
+              ]
+            },
+            {
+              "name": "Zarni Ye Yint",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/zarni-ye-yint/profil/spieler/1447102"
+              ]
+            },
+            {
+              "name": "Than Min Htike",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/than-min-htike/profil/spieler/745312"
+              ]
+            },
+            {
+              "name": "Sai Tay Zar Min",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/sai-tay-zar-min/profil/spieler/1467207"
+              ]
+            },
+            {
+              "name": "Htet Zaw Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/htet-zaw-tun/profil/spieler/585672"
+              ]
+            },
+            {
+              "name": "Zayar Lin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/zayar-lin/profil/spieler/1505987"
+              ]
+            },
+            {
+              "name": "Thant Zin Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/thant-zin-phyo/profil/spieler/1472784"
+              ]
+            },
+            {
+              "name": "Toe Sat Naing",
+              "birth_date": "1994-12-15",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/toe-sat-naing/profil/spieler/561068"
+              ]
+            },
+            {
+              "name": "Naing Lin Tun",
+              "birth_date": "1995-06-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 170,
+              "sources": [
+                "https://www.transfermarkt.com/naing-lin-tun/profil/spieler/375339"
+              ]
+            },
+            {
+              "name": "Htike Htike Aung",
+              "birth_date": "1995-02-01",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 168,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/htike-htike-aung/profil/spieler/375337"
+              ]
+            },
+            {
+              "name": "Htoo Wai Yan",
+              "birth_date": "2006-06-01",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/htoo-wai-yan/profil/spieler/1296285"
+              ]
+            },
+            {
+              "name": "Kaung Zayar Lin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-zayar-lin/profil/spieler/1296284"
+              ]
+            },
+            {
+              "name": "Myo Htet Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/myo-htet-oo/profil/spieler/1296742"
+              ]
+            },
+            {
+              "name": "Ar Kar So",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ar-kar-so/profil/spieler/1447099"
+              ]
+            },
+            {
+              "name": "Nay Lin Soe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/nay-lin-soe/profil/spieler/1208888"
+              ]
+            },
+            {
+              "name": "Tin Thein",
+              "birth_date": "1998-07-09",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/tin-thein/profil/spieler/1028434"
+              ]
+            },
+            {
+              "name": "Thant Zin Win",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thant-zin-win/profil/spieler/1152431"
+              ]
+            },
+            {
+              "name": "Ye Theway Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ye-theway-aung/profil/spieler/1341657"
+              ]
+            },
+            {
+              "name": "Moe Htet Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/moe-htet-aung/profil/spieler/1447098"
+              ]
+            },
+            {
+              "name": "Bran Dun Li",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/bran-dun-li/profil/spieler/1501831"
+              ]
+            },
+            {
+              "name": "Si Thu Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/si-thu-phyo/profil/spieler/1501832"
+              ]
+            },
+            {
+              "name": "Phyo Thiha Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-thiha-zaw/profil/spieler/1628938"
+              ]
+            },
+            {
+              "name": "Arkar Myo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/arkar-myo/profil/spieler/1630690"
+              ]
+            },
+            {
+              "name": "Yan Naing Lin",
+              "birth_date": "2002-12-02",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/yan-naing-lin/profil/spieler/1027702"
+              ]
+            },
+            {
+              "name": "Yar Zar Aung",
+              "birth_date": "1999-08-27",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "sources": [
+                "https://www.transfermarkt.com/yar-zar-aung/profil/spieler/477532"
+              ]
+            },
+            {
+              "name": "Kyaw Swar Min",
+              "birth_date": "1995-12-17",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-swar-min/profil/spieler/561075"
+              ]
+            },
+            {
+              "name": "Zin Min Tun",
+              "birth_date": "1998-05-05",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/zin-min-tun/profil/spieler/510395"
+              ]
+            },
+            {
+              "name": "Kaung Myat Thu",
+              "birth_date": "1999-02-28",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 175,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-myat-thu/profil/spieler/1018176"
+              ]
+            },
+            {
+              "name": "Isaac Quansah",
+              "birth_date": "1995-12-21",
+              "nationality": "Ghana",
+              "position": "CF",
+              "height": 188,
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/isaac-quansah/profil/spieler/286370"
+              ]
+            },
+            {
+              "name": "Aung Min Thu",
+              "birth_date": "2000-12-26",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-min-thu/profil/spieler/1027699"
+              ]
+            },
+            {
+              "name": "Thet Naing",
+              "birth_date": "1992-12-20",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 171,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thet-naing/profil/spieler/1028444"
+              ]
+            },
+            {
+              "name": "Tvmu Phong Aum",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/tvmu-phong-aum/profil/spieler/1296287"
+              ]
+            },
+            {
+              "name": "Chit Myo Htike",
+              "birth_date": "1982-02-15",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/chit-myo-htike/profil/spieler/1380095"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Thitsar Arman FC",
+          "short_name": "Thitsar Arman",
+          "sources": [
+            "https://www.transfermarkt.com/thitsar-arman-fc/kader/verein/116570/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Thitsar_Arman_F.C."
+          ],
+          "players": [
+            {
+              "name": "Naing Lin Aung",
+              "birth_date": "2004-06-20",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/naing-lin-aung/profil/spieler/1327662"
+              ]
+            },
+            {
+              "name": "Aung Thet Oo",
+              "birth_date": "2000-02-27",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-thet-oo/profil/spieler/1027933"
+              ]
+            },
+            {
+              "name": "Aung Maung Maung Myo",
+              "birth_date": "2000-08-24",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-maung-maung-myo/profil/spieler/1028179"
+              ]
+            },
+            {
+              "name": "Chit Ya Aung Soe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/chit-ya-aung-soe/profil/spieler/1619847"
+              ]
+            },
+            {
+              "name": "Myat Phone Khant",
+              "birth_date": "2006-10-12",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/myat-phone-khant/profil/spieler/1327663"
+              ]
+            },
+            {
+              "name": "Saw Htoo Pwe Moo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/saw-htoo-pwe-moo/profil/spieler/1327664"
+              ]
+            },
+            {
+              "name": "Si Thu Win",
+              "birth_date": "2000-12-09",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/si-thu-win/profil/spieler/1028168"
+              ]
+            },
+            {
+              "name": "Bhone Thet Khaing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/bhone-thet-khaing/profil/spieler/1344251"
+              ]
+            },
+            {
+              "name": "Hein Satt",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/hein-satt/profil/spieler/1501507"
+              ]
+            },
+            {
+              "name": "Lin Htet Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/lin-htet-oo/profil/spieler/1327862"
+              ]
+            },
+            {
+              "name": "Ye Myo Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/ye-myo-aung/profil/spieler/1505809"
+              ]
+            },
+            {
+              "name": "Nyi Htet Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/nyi-htet-aung/profil/spieler/1619848"
+              ]
+            },
+            {
+              "name": "Sone Pyae Aung",
+              "birth_date": "1995-12-08",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/sone-pyae-aung/profil/spieler/588978"
+              ]
+            },
+            {
+              "name": "Aung Tun Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-tun-tun/profil/spieler/745310"
+              ]
+            },
+            {
+              "name": "Thant Zin Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thant-zin-oo/profil/spieler/477851"
+              ]
+            },
+            {
+              "name": "Aung Kyaw Hein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kyaw-hein/profil/spieler/1327665"
+              ]
+            },
+            {
+              "name": "Hein Min Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/hein-min-oo/profil/spieler/1445253"
+              ]
+            },
+            {
+              "name": "Hla Myo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/hla-myo/profil/spieler/1327661"
+              ]
+            },
+            {
+              "name": "Ye Kaung Sat",
+              "birth_date": "2005-01-20",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 163,
+              "sources": [
+                "https://www.transfermarkt.com/ye-kaung-sat/profil/spieler/1029047"
+              ]
+            },
+            {
+              "name": "Yell Min Kyaw",
+              "birth_date": "2001-02-02",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/yell-min-kyaw/profil/spieler/1091786"
+              ]
+            },
+            {
+              "name": "Chan Myae Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/chan-myae-aung/profil/spieler/1463639"
+              ]
+            },
+            {
+              "name": "Ok Chit",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ok-chit/profil/spieler/1520118"
+              ]
+            },
+            {
+              "name": "Khant Bhone Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/khant-bhone-naing/profil/spieler/1501508"
+              ]
+            },
+            {
+              "name": "Wunna Hlaing Shein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/wunna-hlaing-shein/profil/spieler/1296286"
+              ]
+            },
+            {
+              "name": "Zin Phyo Paing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zin-phyo-paing/profil/spieler/1503281"
+              ]
+            },
+            {
+              "name": "Thuya Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thuya-zaw/profil/spieler/1327658"
+              ]
+            },
+            {
+              "name": "Aung Zaw Myo",
+              "birth_date": "2003-06-07",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "height": 163,
+              "sources": [
+                "https://www.transfermarkt.com/aung-zaw-myo/profil/spieler/1327874"
+              ]
+            },
+            {
+              "name": "Aung Pyae Sone",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-pyae-sone/profil/spieler/1327657"
+              ]
+            },
+            {
+              "name": "Ye Myo Myat",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ye-myo-myat/profil/spieler/585671"
+              ]
+            },
+            {
+              "name": "Khant Saw Thein",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/khant-saw-thein/profil/spieler/1604708"
+              ]
+            },
+            {
+              "name": "Min Maw Oo",
+              "birth_date": "2005-03-06",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/min-maw-oo/profil/spieler/1283476"
+              ]
+            },
+            {
+              "name": "Saw Myo Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-myo-zaw/profil/spieler/1327666"
+              ]
+            },
+            {
+              "name": "Shine Wanna Aung",
+              "birth_date": "2006-03-15",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/shine-wanna-aung/profil/spieler/1283481"
+              ]
+            },
+            {
+              "name": "San Naing Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/san-naing-oo/profil/spieler/1463640"
+              ]
+            },
+            {
+              "name": "Naing Win Tun",
+              "birth_date": "2005-11-15",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/naing-win-tun/profil/spieler/1283479"
+              ]
+            },
+            {
+              "name": "Phyo Wai Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-wai-kyaw/profil/spieler/1604707"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Chinland FC",
+          "short_name": "Chinland",
+          "sources": [
+            "https://www.transfermarkt.com/fc-chinland/kader/verein/57436/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Chinland_F.C."
+          ],
+          "players": [
+            {
+              "name": "Kyaw Win Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-win-tun/profil/spieler/1321812"
+              ]
+            },
+            {
+              "name": "Phyo Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-aung/profil/spieler/1630687"
+              ]
+            },
+            {
+              "name": "Aung Pyae Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-pyae-phyo/profil/spieler/1619779"
+              ]
+            },
+            {
+              "name": "Phyo Pyae Sone",
+              "birth_date": "1999-10-24",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/phyo-pyae-sone/profil/spieler/1299651"
+              ]
+            },
+            {
+              "name": "Tint Aung Kyaw",
+              "birth_date": "1992-06-09",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/tint-aung-kyaw/profil/spieler/562517"
+              ]
+            },
+            {
+              "name": "Josiah Peng Za Thang",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/josiah-peng-za-thang/profil/spieler/1619777"
+              ]
+            },
+            {
+              "name": "Thomas Gyireh",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/thomas-gyireh/profil/spieler/1619772"
+              ]
+            },
+            {
+              "name": "Idris Sadou",
+              "birth_date": "1996-05-16",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "height": 195,
+              "sources": [
+                "https://www.transfermarkt.com/idris-sadou/profil/spieler/1424590"
+              ]
+            },
+            {
+              "name": "Van Bawi Thawng",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/van-bawi-thawng/profil/spieler/1619776"
+              ]
+            },
+            {
+              "name": "Halidou Bagaya",
+              "birth_date": "1997-10-07",
+              "nationality": "Burkina Faso",
+              "position": "CB",
+              "height": 178,
+              "foot": "Both",
+              "sources": [
+                "https://www.transfermarkt.com/halidou-bagaya/profil/spieler/1608794"
+              ]
+            },
+            {
+              "name": "Alpha Ouermi Camara",
+              "birth_date": "2007-12-25",
+              "nationality": "Guinea",
+              "position": "CB",
+              "height": 180,
+              "foot": "Both",
+              "sources": [
+                "https://www.transfermarkt.com/alpha-ouermi-camara/profil/spieler/1607973"
+              ]
+            },
+            {
+              "name": "Thet Ko Ko",
+              "birth_date": "1998-08-05",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/thet-ko-ko/profil/spieler/679124"
+              ]
+            },
+            {
+              "name": "Nay Oo Lwin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/nay-oo-lwin/profil/spieler/736294"
+              ]
+            },
+            {
+              "name": "Naing Lin Htun",
+              "birth_date": "2001-01-08",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/naing-lin-htun/profil/spieler/1028166"
+              ]
+            },
+            {
+              "name": "Kyaw Naing Tun",
+              "birth_date": "1993-07-12",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-naing-tun/profil/spieler/477959"
+              ]
+            },
+            {
+              "name": "John Kui Hleih",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/john-kui-hleih/profil/spieler/1028432"
+              ]
+            },
+            {
+              "name": "Peter Paul",
+              "birth_date": "2001-07-31",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/peter-paul/profil/spieler/1028428"
+              ]
+            },
+            {
+              "name": "Hla Phone Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/hla-phone-oo/profil/spieler/1619775"
+              ]
+            },
+            {
+              "name": "Van Hming Chuanga",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/van-hming-chuanga/profil/spieler/1619778"
+              ]
+            },
+            {
+              "name": "Yao Marc Degbe",
+              "birth_date": "2002-02-22",
+              "nationality": "Benin",
+              "position": "DMF",
+              "height": 180,
+              "foot": "Both",
+              "sources": [
+                "https://www.transfermarkt.com/yao-marc-degbe/profil/spieler/1608795"
+              ]
+            },
+            {
+              "name": "Lal Cung Lian",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/lal-cung-lian/profil/spieler/1619781"
+              ]
+            },
+            {
+              "name": "Arkar Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/arkar-phyo/profil/spieler/1619782"
+              ]
+            },
+            {
+              "name": "Min Htet Naing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/min-htet-naing/profil/spieler/1027695"
+              ]
+            },
+            {
+              "name": "Kyaw Swar Htet",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-swar-htet/profil/spieler/1072408"
+              ]
+            },
+            {
+              "name": "Biak Cin Thang",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/biak-cin-thang/profil/spieler/1028427"
+              ]
+            },
+            {
+              "name": "Sanoh Louceny Pato",
+              "birth_date": "1998-03-15",
+              "nationality": "Guinea",
+              "position": "CF",
+              "height": 182,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/sanoh-louceny-pato/profil/spieler/1446144"
+              ]
+            },
+            {
+              "name": "Djibril Sylla",
+              "birth_date": "2002-11-10",
+              "nationality": "Guinea",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/djibril-sylla/profil/spieler/543536"
+              ]
+            },
+            {
+              "name": "Philip Anane",
+              "birth_date": "2000",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/philip-anane/profil/spieler/1619783"
+              ]
+            },
+            {
+              "name": "Dawt Bik Thang",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/dawt-bik-thang/profil/spieler/1619780"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ayeyawady United FC",
+          "short_name": "Ayeyawady United",
+          "home_kit": "plain #ff0000 #ff0000 #ff0000",
+          "sources": [
+            "https://www.transfermarkt.com/ayeyawady-united/kader/verein/26643/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Ayeyawady_United_F.C."
+          ],
+          "players": [
+            {
+              "name": "Aung Myint Myat",
+              "birth_date": "2000-06-15",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myint-myat/profil/spieler/1027927"
+              ]
+            },
+            {
+              "name": "Aung Myo Htwe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myo-htwe/profil/spieler/561551"
+              ]
+            },
+            {
+              "name": "Phone Pyae Sone Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/phone-pyae-sone-oo/profil/spieler/1553889"
+              ]
+            },
+            {
+              "name": "Lin Latt Htwe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/lin-latt-htwe/profil/spieler/1386627"
+              ]
+            },
+            {
+              "name": "Soe Lin Tun",
+              "birth_date": "2001-01-08",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/soe-lin-tun/profil/spieler/1443120"
+              ]
+            },
+            {
+              "name": "Naing Phone Htut",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/naing-phone-htut/profil/spieler/1296321"
+              ]
+            },
+            {
+              "name": "Aung Phyo Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-phyo-oo/profil/spieler/1501821"
+              ]
+            },
+            {
+              "name": "Sai Khan Nyi",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/sai-khan-nyi/profil/spieler/1553904"
+              ]
+            },
+            {
+              "name": "Lin Pyae Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/lin-pyae-aung/profil/spieler/1628576"
+              ]
+            },
+            {
+              "name": "Saw Htaw Nay Mue",
+              "birth_date": "2001-06-19",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/saw-htaw-nay-mue/profil/spieler/1027698"
+              ]
+            },
+            {
+              "name": "Dway Ko Ko",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/dway-ko-ko/profil/spieler/1207612"
+              ]
+            },
+            {
+              "name": "Aung Phyo Phyo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-phyo-phyo/profil/spieler/644870"
+              ]
+            },
+            {
+              "name": "Nay Thura Aung",
+              "birth_date": "1997-12-28",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/nay-thura-aung/profil/spieler/565073"
+              ]
+            },
+            {
+              "name": "Ye Win Aung",
+              "birth_date": "1993-08-06",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "height": 170,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/ye-win-aung/profil/spieler/325512"
+              ]
+            },
+            {
+              "name": "Zwe Pyae Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zwe-pyae-aung/profil/spieler/1459971"
+              ]
+            },
+            {
+              "name": "Lu Min Chit",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/lu-min-chit/profil/spieler/1443828"
+              ]
+            },
+            {
+              "name": "Kyaw Htoo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-htoo/profil/spieler/1068950"
+              ]
+            },
+            {
+              "name": "Thet Paing Soe",
+              "birth_date": "1991-01-25",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thet-paing-soe/profil/spieler/482331"
+              ]
+            },
+            {
+              "name": "Nan Htike Zaw",
+              "birth_date": "1999-06-03",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/nan-htike-zaw/profil/spieler/644988"
+              ]
+            },
+            {
+              "name": "Htun Lyn Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/htun-lyn-aung/profil/spieler/679123"
+              ]
+            },
+            {
+              "name": "Zarni Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zarni-aung/profil/spieler/1627388"
+              ]
+            },
+            {
+              "name": "Kaung Khant",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant/profil/spieler/760474"
+              ]
+            },
+            {
+              "name": "Kaung Khant Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-zaw/profil/spieler/1509421"
+              ]
+            },
+            {
+              "name": "Zaw Myo Linn",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/zaw-myo-linn/profil/spieler/1628577"
+              ]
+            },
+            {
+              "name": "Maung Top",
+              "birth_date": "2005-05-08",
+              "nationality": "Myanmar",
+              "position": "AMF",
+              "sources": [
+                "https://www.transfermarkt.com/maung-top/profil/spieler/1325839"
+              ]
+            },
+            {
+              "name": "Wai Yan Htun",
+              "birth_date": "2000-09-27",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "sources": [
+                "https://www.transfermarkt.com/wai-yan-htun/profil/spieler/478070"
+              ]
+            },
+            {
+              "name": "Thu Ya Aung",
+              "birth_date": "2003-04-23",
+              "nationality": "Myanmar",
+              "position": "LWF",
+              "height": 165,
+              "sources": [
+                "https://www.transfermarkt.com/thu-ya-aung/profil/spieler/1029052"
+              ]
+            },
+            {
+              "name": "Wine Lu",
+              "birth_date": "2005-12-11",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/wine-lu/profil/spieler/1323485"
+              ]
+            },
+            {
+              "name": "Shwe Ko",
+              "birth_date": "1998-01-13",
+              "nationality": "Myanmar",
+              "position": "SS",
+              "sources": [
+                "https://www.transfermarkt.com/shwe-ko/profil/spieler/482194"
+              ]
+            },
+            {
+              "name": "Ti Nyein Min",
+              "birth_date": "1996-11-16",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/ti-nyein-min/profil/spieler/561062"
+              ]
+            },
+            {
+              "name": "Tun Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/tun-tun/profil/spieler/1501822"
+              ]
+            },
+            {
+              "name": "Khun Kyaw Kyaw",
+              "birth_date": "2002-02-15",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/khun-kyaw-kyaw/profil/spieler/1209565"
+              ]
+            },
+            {
+              "name": "Hla Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/hla-tun/profil/spieler/1327667"
+              ]
+            },
+            {
+              "name": "Yazar Soe",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/yazar-soe/profil/spieler/1619854"
+              ]
+            },
+            {
+              "name": "Aung Kaung Myat",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-kaung-myat/profil/spieler/1619853"
+              ]
+            },
+            {
+              "name": "Kaung Khant Lwin",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-khant-lwin/profil/spieler/1627387"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Myawady FC",
+          "short_name": "Myawady",
+          "home_kit": "plain #c51e3a #c51e3a #c51e3a",
+          "sources": [
+            "https://www.transfermarkt.com/myawady-fc/kader/verein/63610/saison_id/2026/plus/1",
+            "https://en.wikipedia.org/wiki/Myawady_F.C."
+          ],
+          "players": [
+            {
+              "name": "Tun Nanda Oo",
+              "birth_date": "1999-08-14",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/tun-nanda-oo/profil/spieler/561556"
+              ]
+            },
+            {
+              "name": "Wai Yan Min Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/wai-yan-min-aung/profil/spieler/1160630"
+              ]
+            },
+            {
+              "name": "Kaung Htet Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "GK",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-htet-kyaw-i/profil/spieler/1604710"
+              ]
+            },
+            {
+              "name": "Zaw Lin",
+              "birth_date": "1992-05-14",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "height": 183,
+              "sources": [
+                "https://www.transfermarkt.com/zaw-lin/profil/spieler/191127"
+              ]
+            },
+            {
+              "name": "Wai Yan Oo",
+              "birth_date": "1996-10-16",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/wai-yan-oo/profil/spieler/561562"
+              ]
+            },
+            {
+              "name": "Aung Khine Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/aung-khine-tun/profil/spieler/644867"
+              ]
+            },
+            {
+              "name": "Ko Ko Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/ko-ko-aung/profil/spieler/746459"
+              ]
+            },
+            {
+              "name": "Zin Maung",
+              "birth_date": "2001-12-02",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/zin-maung/profil/spieler/1027701"
+              ]
+            },
+            {
+              "name": "Lan San Aung",
+              "birth_date": "2000-01-15",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/lan-san-aung/profil/spieler/1028137"
+              ]
+            },
+            {
+              "name": "Sann Win Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/sann-win-kyaw/profil/spieler/1604709"
+              ]
+            },
+            {
+              "name": "Thi Ha Ko Ko",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/thi-ha-ko-ko/profil/spieler/1627363"
+              ]
+            },
+            {
+              "name": "Saw Arkar Lue",
+              "birth_date": "2005-03-03",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/saw-arkar-lue/profil/spieler/1505808"
+              ]
+            },
+            {
+              "name": "Myat Thu Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/myat-thu-aung/profil/spieler/1027085"
+              ]
+            },
+            {
+              "name": "Myat Min Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/myat-min-oo/profil/spieler/1296301"
+              ]
+            },
+            {
+              "name": "Thaw Zin Htwe",
+              "birth_date": "2000-02-25",
+              "nationality": "Myanmar",
+              "position": "CB",
+              "sources": [
+                "https://www.transfermarkt.com/thaw-zin-htwe/profil/spieler/1027087"
+              ]
+            },
+            {
+              "name": "Aye Chan Thar",
+              "birth_date": "1998-03-21",
+              "nationality": "Myanmar",
+              "position": "LB",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/aye-chan-thar/profil/spieler/1028131"
+              ]
+            },
+            {
+              "name": "Than Aung Kyaw",
+              "birth_date": "1992-08-14",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/than-aung-kyaw/profil/spieler/563921"
+              ]
+            },
+            {
+              "name": "Thi Ha Aung",
+              "birth_date": "2009-07-03",
+              "nationality": "Myanmar",
+              "position": "RB",
+              "sources": [
+                "https://www.transfermarkt.com/thi-ha-aung/profil/spieler/1278754"
+              ]
+            },
+            {
+              "name": "Myo Zaw Oo",
+              "birth_date": "1995-12-24",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/myo-zaw-oo/profil/spieler/375351"
+              ]
+            },
+            {
+              "name": "Maung Maung Win",
+              "birth_date": "1990-05-08",
+              "nationality": "Myanmar",
+              "position": "DMF",
+              "height": 163,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/maung-maung-win/profil/spieler/482236"
+              ]
+            },
+            {
+              "name": "Yan Naing Phyo",
+              "birth_date": "2005-03-12",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/yan-naing-phyo/profil/spieler/1443148"
+              ]
+            },
+            {
+              "name": "Thein Tun Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thein-tun-aung/profil/spieler/1327659"
+              ]
+            },
+            {
+              "name": "Saung Oo Hlaing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saung-oo-hlaing/profil/spieler/644838"
+              ]
+            },
+            {
+              "name": "Yell Moe Yan",
+              "birth_date": "1997-03-19",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/yell-moe-yan/profil/spieler/1027686"
+              ]
+            },
+            {
+              "name": "Htun Thu Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/htun-thu-aung/profil/spieler/1160631"
+              ]
+            },
+            {
+              "name": "Saw Aung Myo Tun",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/saw-aung-myo-tun/profil/spieler/1296322"
+              ]
+            },
+            {
+              "name": "Aye Chan Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/aye-chan-aung/profil/spieler/1327678"
+              ]
+            },
+            {
+              "name": "Yan Naing Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/yan-naing-oo/profil/spieler/1341662"
+              ]
+            },
+            {
+              "name": "Si Thu Myo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/si-thu-myo/profil/spieler/1344252"
+              ]
+            },
+            {
+              "name": "Soe Thet Maung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/soe-thet-maung/profil/spieler/1327677"
+              ]
+            },
+            {
+              "name": "Htet Lin Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/htet-lin-aung/profil/spieler/1027088"
+              ]
+            },
+            {
+              "name": "Win Ko Htay",
+              "birth_date": "2005-08-02",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/win-ko-htay/profil/spieler/1283478"
+              ]
+            },
+            {
+              "name": "Htet Lin Lin",
+              "birth_date": "1999-03-13",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/htet-lin-lin/profil/spieler/561651"
+              ]
+            },
+            {
+              "name": "Ye Pyae Naung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ye-pyae-naung/profil/spieler/1211665"
+              ]
+            },
+            {
+              "name": "Thi Ha Zaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/thi-ha-zaw/profil/spieler/1296296"
+              ]
+            },
+            {
+              "name": "Shae Hlaing",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/shae-hlaing/profil/spieler/1209612"
+              ]
+            },
+            {
+              "name": "Ye Phone Aung",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/ye-phone-aung/profil/spieler/1628232"
+              ]
+            },
+            {
+              "name": "San Min Oo",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/san-min-oo/profil/spieler/1631043"
+              ]
+            },
+            {
+              "name": "Myat Tun",
+              "birth_date": "2000-08-21",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/myat-tun/profil/spieler/1473595"
+              ]
+            },
+            {
+              "name": "Thi Ha Zaw",
+              "birth_date": "1999-01-16",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "foot": "Left",
+              "sources": [
+                "https://www.transfermarkt.com/thi-ha-zaw/profil/spieler/477880"
+              ]
+            },
+            {
+              "name": "Pyae Phyo Aung",
+              "birth_date": "2002-05-13",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/pyae-phyo-aung/profil/spieler/1028108"
+              ]
+            },
+            {
+              "name": "Kaung Htet Kyaw",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CMF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-htet-kyaw/profil/spieler/588977"
+              ]
+            },
+            {
+              "name": "Aung Aung Oo",
+              "birth_date": "2005-09-18",
+              "nationality": "Myanmar",
+              "position": "LMF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-aung-oo/profil/spieler/482114"
+              ]
+            },
+            {
+              "name": "Kyaw Min Than",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "sources": [
+                "https://www.transfermarkt.com/kyaw-min-than/profil/spieler/504678"
+              ]
+            },
+            {
+              "name": "Thant Zin Aung",
+              "birth_date": "2000-05-07",
+              "nationality": "Myanmar",
+              "position": "RWF",
+              "height": 173,
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/thant-zin-aung/profil/spieler/1027687"
+              ]
+            },
+            {
+              "name": "Aung Myat Thu",
+              "birth_date": "1994-04-25",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/aung-myat-thu/profil/spieler/477860"
+              ]
+            },
+            {
+              "name": "Khin Kyaw Win",
+              "birth_date": "2000-02-17",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/khin-kyaw-win/profil/spieler/735955"
+              ]
+            },
+            {
+              "name": "Kaung Si Thu",
+              "birth_date": "1993-01-22",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 175,
+              "sources": [
+                "https://www.transfermarkt.com/kaung-si-thu-1/profil/spieler/254304"
+              ]
+            },
+            {
+              "name": "Ye Wai Yan Soe",
+              "birth_date": "1987-05-14",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "height": 170,
+              "sources": [
+                "https://www.transfermarkt.com/ye-wai-yan-soe/profil/spieler/561538"
+              ]
+            },
+            {
+              "name": "Naing Zin Htet",
+              "birth_date": "1993-01-30",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/naing-zin-htet/profil/spieler/565122"
+              ]
+            },
+            {
+              "name": "Kaung Si Thu",
+              "birth_date": "2000",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "foot": "Right",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-si-thu-2/profil/spieler/1327679"
+              ]
+            },
+            {
+              "name": "Kaung Htet Lin",
+              "birth_date": "2002-02-25",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-htet-lin/profil/spieler/1027688"
+              ]
+            },
+            {
+              "name": "Kaung Zaw Linn",
+              "birth_date": "2004-06-22",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/kaung-zaw-linn/profil/spieler/1027689"
+              ]
+            },
+            {
+              "name": "Chan Nyein",
+              "birth_date": "1997-08-30",
+              "nationality": "Myanmar",
+              "position": "CF",
+              "sources": [
+                "https://www.transfermarkt.com/chan-nyein/profil/spieler/736327"
+              ]
+            }
+          ]
+        }
+      ],
+      "squad_additions": [],
+      "moved_clubs": []
+    }
+  ]
+}

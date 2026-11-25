@@ -178,12 +178,12 @@ public sealed partial class CareerGame
             """, new { open = PromiseStatus.Open, day = Iso(d) }).ToList();
         if (due.Count == 0) return;
         var squad = Squad(club, d);
-        var shares = PlayingShares(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = PlayingShares(club, YourSeason(c), squad.Select(p => p.Id).ToList());
         foreach (var promise in due)
         {
             var mine = squad.FirstOrDefault(p => p.Id == promise.PlayerId);
             // a promise about playing time cannot be judged on a season nobody has played
-            if (promise.Kind == PromiseKinds.PlayingTime && MatchesPlayed(club, c.Season) < MatchesBeforeItCounts) continue;
+            if (promise.Kind == PromiseKinds.PlayingTime && MatchesPlayed(club, YourSeason(c)) < MatchesBeforeItCounts) continue;
             var kept = promise.Kind switch
             {
                 // gone is kept: he asked to go and he went, however he went

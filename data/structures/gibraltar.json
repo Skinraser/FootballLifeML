@@ -254,5 +254,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gib-1",
+        "clubs": [
+          "Lincoln Red Imps",
+          "St Joseph's",
+          "Europa FC",
+          "Mons Calpe",
+          "Lions Gibraltar",
+          "Lynx",
+          "Magpies",
+          "Europa Point",
+          "College 1975",
+          "Glacis United",
+          "Hound Dogs",
+          "Manchester 62"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "gib-rock",
+        "winner": "Lincoln Red Imps",
+        "runner_up": "Mons Calpe"
+      }
+    ],
+    "verify": [
+      "Places 1-6 from the Championship Group, 7-12 from regular season. Manchester 62 (12th) folded after the season. Rock Cup final 14 Mar 2026: Lincoln 5-0 Mons Calpe."
+    ]
   }
 }

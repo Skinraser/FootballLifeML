@@ -1,11 +1,22 @@
 {
   "country": 29,
   "name": "Philippines",
-  "researched": "2026-10-26",
+  "researched": "2026-11-24",
   "notes": [
-    "Philippines Football League 2026/27 has 10 clubs: Aguilas-UMak, Azkals Development Club, Dynamic Herb Cebu, Kaya-Iloilo (database 'Kaya FC', 17 players), Maharlika Taguig, Manila Digger, Mendiola 1991, Philippine Army, Stallion Laguna, Tuloy. The database has only Kaya.",
-    "Added: Maharlika Taguig and Manila Digger (11-13 players each with birth dates from Wikipedia). Left out for lack of birth dates (Wikipedia lists names only; fewer than 10 sourced birth dates each): Aguilas-UMak (6), Azkals Development Club (3), Cebu (5), Mendiola 1991 (1), Philippine Army (no squad list), Stallion Laguna (9; the German Wikipedia list is from 2025), Tuloy (3).",
-    "There is no national second level in the database (its 'Filipino Lower Division' holds Philippine Air Force and the defunct United City)."
+    "Philippines Football League 2026/27: 10 clubs (RSSSF phil2027): Aguilas-UMak, Azkals Development Club (returns), Dynamic Herb Cebu, Kaya-Iloilo (database 'Kaya FC'), Maharlika (Taguig), Manila Digger, Mendiola 1991 (reverted from Valenzuela PB-Mendiola), Philippine Army, Stallion Laguna, Tuloy. One Taguig (2025/26 runner-up; PFF withdrew its licence over unpaid wages) and Don Bosco Garelli did not enter. All seven previously missing clubs are now added; Maharlika and Manila Digger extended to their August 2026 Wikipedia squads.",
+    "Format 2026/27: double round robin, 18 matches each (Wikipedia says '20 games', which fits 11 clubs - with 10 clubs a double round robin is 18), then the table splits into a Championship round (top 6) and a Classification round (7th-10th). No Finals Series is announced for 2026/27 (a separate top-4 Finals Series was played in 2024/25 only). First match 31 August 2026 (Mendiola 1991 1-1 Maharlika; opener postponed a day by monsoon rain); last match date TBA - 2025/26 ran 30 Aug 2025 to 30 May 2026, so expect late May 2027. First-half matches are all at Rizal Memorial Stadium, Manila.",
+    "Relegation: none - the PFL has no promotion/relegation system (closed league, clubs licensed by the PFF).",
+    "2025/26 (11 clubs, double round robin + championship/classification split): champion Manila Digger 60 pts (first title), 2nd One Taguig 58, 3rd Kaya-Iloilo 48 (Dynamic Herb Cebu 4th also 48, on goal difference). Top scorer Ousman Gai (Manila Digger) 32 - he is not in Manila Digger's Aug 2026 squad list, so he is left out. Previous champions: 2024/25 Kaya-Iloilo, 2024 Kaya-Iloilo, 2022/23 Kaya-Iloilo.",
+    "AFC 2026/27: Manila Digger (champion) entered the AFC Champions League Two preliminary stage (lost 0-1 to Persib), dropped to the AFC Challenge League (won its group; quarter-final v Tainan City) and also plays the ASEAN Club Championship (beat Kasuka 9-2 agg. in qualifying, Group A). One Taguig (runner-up) was entered in the AFC Challenge League but withdrew. No other Philippine club is in AFC competition. Allocation from 2026: champion -> ACL Two preliminary stage, runner-up -> AFC Challenge League.",
+    "Copa Paulino Alcantara (domestic cup): not held since 2023. Format when last played: groups of 5-6 single round robin, top two + best thirds to quarter-finals, two-legged semi-finals, one-match final; played in a block of a few months (Sept-Nov in 2018/19/21, Mar-May 2022, Jul-Dec 2023). Latest winner Kaya-Iloilo (2023, beat Aguilas 4-3 on pens after 1-1; also won 2018 and 2021; United City 2019 as Ceres-Negros and 2022). Winner used to go to the AFC Champions League qualifying play-offs / AFC Cup. No 2024, 2025 or 2026 edition found.",
+    "Birth dates: exact dates come from Wikipedia/Wikidata (each such player cites the Wikidata item or article). Birth dates given as a year only are APPROXIMATE: either derived from the player's current age on ESPN (Hayeson Pepito, Nelson Gasic, Charles Pickering, Johnny Toledo, Lucas del Rosario, Sherwin Basindanan, Erich Orale, Marius Kore, Nathan Rilloraza, Michael Menzi) or a year-of-the-year-entry on Wikidata (Kart Talaroc, Abou Sy, Omid Musawi, Markus Toves), or - for everyone else with a year - a best estimate from context (Tuloy is a youth-foundation club, so its players ~2004-2006; foreign imports ~1997-2000; local squad players ~2001-2003; Philippine Army soldiers ~1997). Approximate year-only players: Enrico Mangaoang, Kenneth Soriano, An Sang-jin, Richard Talaroc, Jalil Regague, Lucas del Rosario, Destiny Gandaho, Ryuta Iwai, Kart Talaroc, Johnrey Daohog, Reynald Villareal, Ji Hong-hwan, Choi Ju-hyuk, Oh Beom-seok, Dirain Eswaran, Kang Tae-yang, Darius Dinawanao, Amidu Yakubu, Edmond Appiah, Joshua Jalog, Franck Behema, Gautam Kollabathula, Kotaro Terasaka, MJ Libre, Mark Unabia, Erman Mangano, Hayeson Pepito, Salaheddine Lachhab, Charles Unabia, Ahmed Hassan Al-Arqan, Gab Abo, Ilemona Usman, Benaiah Tesfaye, Earl Piñero, David Yeboah, Josue Baraka, Christian Vendiola, Julian Romero, Alassane Wade, Milad Behgandom, Aidan Hay, Robert Quaye, Ousmane Sidibé, Hasdriell Torres, Abdelhamid Lachhab, Mohamed Arammaz, Joseph Ceniza, Shinichiro Ochiai, Marius Kore, Abou Sy, John Clyde Vitualla, Erich Orale, Joshua Broce, Glen Ramos, Ryoki Imaizumi, Lamine Konate, Jessie Semblante, Jacob Aboosah, Aaron Vasquez, Shunsuke Murakami, Ryan Marcelino, Jed Keleghan, Roberto Aguilar, Joshua Ssentambule, Reggie Sulit, Bakali Magumda, Nicolai Abalos, Divine Uguafakwu, Nikko Arañas, Yash Rai Vij, Zach Valeria, Hussein Ssajjabbi, Victor Felicia, Giovanni Martino, Remedy Zlehwolo, Léo Anthony, Brian Chang, Marc Pellejo, Yuya Kashiwabara, Isaac Johnson, Kaede Kosaka, Amir Aningalan, Tristan Mendoza, Keezer Oquias, Najmedine El Hallabi, Luke Bishop, Dunne Banagodos, Kai Kimura, Onyeka Obi, David Pusing, Tom Unsworth, Julian Perilla, Ryan Tahmasebi, Johnny Toledo, John Celiz, Jan Bernard Delariarte, Jhomaray Sapal, Kier Napolitano, Jalsor Soriano, Darwin Regala, Chy Villaseñor, Charles Pickering, Javi Coscolluela, Kyle Cosenza, Jhansel Abreu, Liam Ippolito, Marvin Bricenio, Kwadwo Skima, Solomon Okereke, Caelan McLeod, Deane Mountney, Nelson Gasic, Omid Musawi, Jvon Cunningham, Christian Williams, Sherwin Basindanan, Morteza Pourmehdi, Joseph Bontee, Arnol Tchamgoue, Gabriel Morris, Jerome Abarca, Kadji Sorel, Max Brown, Héctor Cabrera, Ali Chenari, Michael Simms, Billy Alcantara, Amirmohammad Azadnouran, Sam Abbasgholizadeh, Farias Demaza, June Biclar, Yogo Lottin, Nicolas Ferrer, Michael Antilo, Rocky Grizola, Bryant Sidney, Cyrus Gamboa, Cyrelle Saut, Gabriel Vergara, Justin Lupango, Jhon Diaz, Razel Aguila, Denmark Uracoy, Jian Capistrano, Zyrel Randing, Everth Farnazo, Alvin Quidores, Lawrence Binalong, Clark Gobuyan, Rommy Dayandayan, Nelboy Panuman, Markus Toves, Chrisjan Tambilawan, Zaijan Delicana, Hamdani Nor, Prince Amancio, Gabriel Guimarães, Antoine Ortega, Justin Peña, Lance Bencio, Chris Valderrama, Na Seung-eun, Iddrisu Natogma, Emanuel Enriquez, Kim Sung-jin, Kentaro Fujikawa, Marc Alipoon, Adam Braman, Giap Bongolan, Bryan Palpal-Latoc, Enzo Lucindo, Jo Woo-hyuk, Nathan Rilloraza, Ren Nagamatsu, Cristian Molina Escobar, Hayato Kame, Daniel Oppong, Michael Menzi, Kira Yamamoto, Shane Salino, Park Eun-soo, Ansumana Gomez, Assan Badjie, Dilane Wamba, Daniel Ashley, Ifeanyi Ugwu, Edward Ndecky, Johnmar Barsanilla, David Sambou, Denzel Vasquez, Justin Kihm, Modou Kanteh.",
+    "Positions: GK is exact; for others the Wikipedia squad lists only DF/MF/FW, mapped to CB / CMF / CF as placeholders (Victor Luis LB from his article; Stephan Schröck CMF with RMF/RB). Oh Beom-seok (Aguilas) is NOT the 1984-born K League veteran - year estimated instead. Wikidata gives Rico Andes 2006-03-14; the previous file's 1998-03-14 was kept.",
+    "Philippine Army: no 2026/27 squad is published (Wikipedia has none; the club can only field enlisted soldiers). The 9 names are Sofascore's player list for the club (Lance Ocampo, Johnny Toledo, John Celiz, Jan Bernard Delariarte, Jhomaray Sapal, Kier Napolitano, Jalsor Soriano - 2025/26 captain, Darwin Regala, Chy Villaseñor), which may date from early 2026. Only 9 players could be found.",
+    "Kaya FC squad_additions: the club's full Sept 2026 Wikipedia squad (23). Players already in the database are skipped by name+birth date; those listed with a year only (Gabriel Guimarães, Antoine Ortega, Justin Peña, Lance Bencio, Chris Valderrama, Na Seung-eun, Iddrisu Natogma, Emanuel Enriquez, Kim Sung-jin, Kentaro Fujikawa, Marc Alipoon) could duplicate a database player with a full date - check by name.",
+    "Kits: Manila Digger home is yellow (Wikipedia: 'traditionally plays in yellow and red'); Aguilas-UMak colours blue and red (blue shirt assumed). Other clubs' kit colours are not stated in text anywhere, so left out.",
+    "There is no national second level in the database (its 'Filipino Lower Division' holds Philippine Air Force and the defunct United City).",
+    "Kaya FC: players the database already has at Kaya (matched by name) were taken out of the squad additions, so they are not added a second time with an estimated birth year.",
+    "Markus Toves (Tuloy) is a Northern Mariana Islands international; that nation is not in the game, so his nationality is set to Philippines."
   ],
   "leagues": [
     {
@@ -13,8 +24,14 @@
       "level": 1,
       "real_clubs": 10,
       "sources": [
-        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Philippines_Football_League"
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_Philippines_Football_League",
+        "https://rsssf.org/tablesp/phil2027.html",
+        "https://en.wikipedia.org/wiki/2025%E2%80%9326_Philippines_Football_League",
+        "https://en.wikipedia.org/wiki/Copa_Paulino_Alcantara",
+        "https://en.wikipedia.org/wiki/Manila_Digger_F.C.",
+        "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Challenge_League"
       ],
+      "new": false,
       "missing_clubs": [
         {
           "name": "Maharlika Taguig FC",
@@ -161,6 +178,135 @@
               "sources": [
                 "https://en.wikipedia.org/wiki/Anderson_Pinto"
               ]
+            },
+            {
+              "name": "Adam Braman",
+              "birth_date": "1998",
+              "nationality": "United States",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Giap Bongolan",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Bryan Palpal-Latoc",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Enzo Lucindo",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Jo Woo-hyuk",
+              "birth_date": "2000",
+              "nationality": "Korea Republic",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Nathan Rilloraza",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "Ren Nagamatsu",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Cristian Molina Escobar",
+              "birth_date": "1997",
+              "nationality": "Colombia",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Hayato Kame",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Daniel Oppong",
+              "birth_date": "1998",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Michael Menzi",
+              "birth_date": "1993",
+              "nationality": "Philippines",
+              "position": "CB",
+              "height": 173,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "Kira Yamamoto",
+              "birth_date": "2001",
+              "nationality": "Japan",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Shane Salino",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
+            },
+            {
+              "name": "Park Eun-soo",
+              "birth_date": "2000",
+              "nationality": "Korea Republic",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Maharlika_F.C."
+              ]
             }
           ]
         },
@@ -282,11 +428,2037 @@
               "sources": [
                 "https://en.wikipedia.org/wiki/Troy_Limbo"
               ]
+            },
+            {
+              "name": "Ansumana Gomez",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Assan Badjie",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Dilane Wamba",
+              "birth_date": "1998",
+              "nationality": "Cameroon",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Daniel Ashley",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Ifeanyi Ugwu",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Omar Njie",
+              "birth_date": "2004-09-27",
+              "nationality": "Gambia",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C.",
+                "https://www.wikidata.org/wiki/Q140207242"
+              ]
+            },
+            {
+              "name": "Edward Ndecky",
+              "birth_date": "2001",
+              "nationality": "Gambia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Johnmar Barsanilla",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "David Sambou",
+              "birth_date": "2000",
+              "nationality": "Gambia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Denzel Vasquez",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Justin Kihm",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            },
+            {
+              "name": "Modou Kanteh",
+              "birth_date": "2001",
+              "nationality": "Gambia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Manila_Digger_F.C."
+              ]
+            }
+          ],
+          "home_kit": "plain #FFD200 #FFD200 #FFD200"
+        },
+        {
+          "name": "Aguilas-UMak FC",
+          "short_name": "Aguilas-UMak",
+          "home_kit": "plain #1F3C88 #1F3C88 #1F3C88",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+          ],
+          "players": [
+            {
+              "name": "Enrico Mangaoang",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Kenneth Soriano",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "An Sang-jin",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Richard Talaroc",
+              "birth_date": "2000",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Jalil Regague",
+              "birth_date": "1999",
+              "nationality": "Australia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Daniel Gadia",
+              "birth_date": "1995-07-03",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "height": 165,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q27448056"
+              ]
+            },
+            {
+              "name": "Lucas del Rosario",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/20980"
+              ]
+            },
+            {
+              "name": "Destiny Gandaho",
+              "birth_date": "1999",
+              "nationality": "Benin",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Arnel Amita",
+              "birth_date": "1995-01-10",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q125563911"
+              ]
+            },
+            {
+              "name": "Ryuta Iwai",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Kart Talaroc",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q125134548"
+              ]
+            },
+            {
+              "name": "Johnrey Daohog",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Reynald Villareal",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Ji Hong-hwan",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Choi Ju-hyuk",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Lee Seung-jun",
+              "birth_date": "2004-08-11",
+              "nationality": "Korea Republic",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q119432216"
+              ]
+            },
+            {
+              "name": "Park Jun-yeong",
+              "birth_date": "2003-06-06",
+              "nationality": "Korea Republic",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q119432479"
+              ]
+            },
+            {
+              "name": "Oh Beom-seok",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Dirain Eswaran",
+              "birth_date": "1999",
+              "nationality": "Malaysia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Jayvee Kallukaran",
+              "birth_date": "2000-09-07",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q125316132"
+              ]
+            },
+            {
+              "name": "Kim Yu-sung",
+              "birth_date": "2001-03-31",
+              "nationality": "Korea Republic",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q119432289"
+              ]
+            },
+            {
+              "name": "Kang Tae-yang",
+              "birth_date": "2002",
+              "nationality": "Korea Republic",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Darius Dinawanao",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Amidu Yakubu",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Edmond Appiah",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C."
+              ]
+            },
+            {
+              "name": "Pete Forrosuelo",
+              "birth_date": "1999-07-06",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Aguilas%E2%80%93UMak_F.C.",
+                "https://www.wikidata.org/wiki/Q116243917"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Azkals Development Club",
+          "short_name": "Azkals DC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+          ],
+          "players": [
+            {
+              "name": "Joshua Jalog",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Franck Behema",
+              "birth_date": "1998",
+              "nationality": "Cameroon",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Gautam Kollabathula",
+              "birth_date": "2002",
+              "nationality": "United States",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Victor Luis",
+              "birth_date": "1993-06-23",
+              "nationality": "Brazil",
+              "position": "LB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club",
+                "https://en.wikipedia.org/wiki/Victor_Luis"
+              ]
+            },
+            {
+              "name": "Kotaro Terasaka",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "MJ Libre",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Mark Unabia",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Erman Mangano",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Hayeson Pepito",
+              "birth_date": "1994",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "Salaheddine Lachhab",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Charles Unabia",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Ahmed Hassan Al-Arqan",
+              "birth_date": "1998",
+              "nationality": "Palestine",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Stephan Schröck",
+              "birth_date": "1986-08-21",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "other_positions": [
+                "RMF",
+                "RB"
+              ],
+              "height": 169,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club",
+                "https://en.wikipedia.org/wiki/Stephan_Schr%C3%B6ck"
+              ]
+            },
+            {
+              "name": "Gab Abo",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Ilemona Usman",
+              "birth_date": "1998",
+              "nationality": "Nigeria",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Benaiah Tesfaye",
+              "birth_date": "2001",
+              "nationality": "Canada",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Earl Piñero",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "David Yeboah",
+              "birth_date": "1998",
+              "nationality": "Ghana",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Josue Baraka",
+              "birth_date": "2001",
+              "nationality": "United States",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Christian Vendiola",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Julian Romero",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Alassane Wade",
+              "birth_date": "1998",
+              "nationality": "Senegal",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Milad Behgandom",
+              "birth_date": "1997",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Aidan Hay",
+              "birth_date": "2001",
+              "nationality": "United States",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Robert Quaye",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Ousmane Sidibé",
+              "birth_date": "1998",
+              "nationality": "Côte d'Ivoire",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Hasdriell Torres",
+              "birth_date": "2000",
+              "nationality": "Spain",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Abdelhamid Lachhab",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            },
+            {
+              "name": "Mohamed Arammaz",
+              "birth_date": "1998",
+              "nationality": "Morocco",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Azkals_Development_Club"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Dynamic Herb Cebu FC",
+          "short_name": "DH Cebu",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Cebu_F.C.",
+            "https://www.espn.com/soccer/team/squad/_/id/21999"
+          ],
+          "players": [
+            {
+              "name": "Joseph Ceniza",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Shinichiro Ochiai",
+              "birth_date": "1998",
+              "nationality": "Japan",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Kamil Amirul",
+              "birth_date": "2004-02-06",
+              "nationality": "Philippines",
+              "position": "CB",
+              "height": 178,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q125526007"
+              ]
+            },
+            {
+              "name": "Fahmi Ibrahim",
+              "birth_date": "2000-04-25",
+              "nationality": "Eritrea",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q138608701"
+              ]
+            },
+            {
+              "name": "Marius Kore",
+              "birth_date": "1999",
+              "nationality": "Côte d'Ivoire",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21999"
+              ]
+            },
+            {
+              "name": "Chima Uzoka",
+              "birth_date": "1998-06-12",
+              "nationality": "Philippines",
+              "position": "CF",
+              "height": 191,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q80607249"
+              ]
+            },
+            {
+              "name": "Abou Sy",
+              "birth_date": "1996",
+              "nationality": "Senegal",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q124883447"
+              ]
+            },
+            {
+              "name": "John Clyde Vitualla",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Erich Orale",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "CB",
+              "height": 175,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21999"
+              ]
+            },
+            {
+              "name": "Baris Tasci",
+              "birth_date": "1998-12-21",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q125590802"
+              ]
+            },
+            {
+              "name": "Joshua Broce",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Glen Ramos",
+              "birth_date": "1998",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Ryoki Imaizumi",
+              "birth_date": "1999",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Lamine Konate",
+              "birth_date": "1998",
+              "nationality": "Côte d'Ivoire",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Jessie Semblante",
+              "birth_date": "1998",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Timothy Shiraoka",
+              "birth_date": "1996-09-08",
+              "nationality": "Japan",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q17350005"
+              ]
+            },
+            {
+              "name": "Jacob Aboosah",
+              "birth_date": "1998",
+              "nationality": "Ghana",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Aaron Vasquez",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Shunsuke Murakami",
+              "birth_date": "1998",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Ryan Marcelino",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Jed Keleghan",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            },
+            {
+              "name": "Shirmar Felongco",
+              "birth_date": "1993-04-27",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "height": 170,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C.",
+                "https://www.wikidata.org/wiki/Q121840868"
+              ]
+            },
+            {
+              "name": "Roberto Aguilar",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Cebu_F.C."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Mendiola FC 1991",
+          "short_name": "Mendiola 1991",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+          ],
+          "players": [
+            {
+              "name": "Joshua Ssentambule",
+              "birth_date": "1999",
+              "nationality": "Uganda",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Reggie Sulit",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Bakali Magumda",
+              "birth_date": "1999",
+              "nationality": "Uganda",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Nicolai Abalos",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Rhys Williams",
+              "birth_date": "2001-02-03",
+              "nationality": "England",
+              "position": "CMF",
+              "height": 195,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991",
+                "https://en.wikipedia.org/wiki/Rhys_Williams_(footballer,_born_2001)"
+              ]
+            },
+            {
+              "name": "Divine Uguafakwu",
+              "birth_date": "1999",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Nikko Arañas",
+              "birth_date": "1998",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Yash Rai Vij",
+              "birth_date": "2001",
+              "nationality": "England",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Zach Valeria",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Hussein Ssajjabbi",
+              "birth_date": "1999",
+              "nationality": "Uganda",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Victor Felicia",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Giovanni Martino",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Remedy Zlehwolo",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Léo Anthony",
+              "birth_date": "2000",
+              "nationality": "Italy",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Brian Chang",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Marc Pellejo",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Yuya Kashiwabara",
+              "birth_date": "1999",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Isaac Johnson",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Kaede Kosaka",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Amir Aningalan",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Tristan Mendoza",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Keezer Oquias",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Najmedine El Hallabi",
+              "birth_date": "1999",
+              "nationality": "Belgium",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Luke Bishop",
+              "birth_date": "2000",
+              "nationality": "England",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Dunne Banagodos",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Kai Kimura",
+              "birth_date": "2000",
+              "nationality": "Japan",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Onyeka Obi",
+              "birth_date": "1999",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "David Pusing",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Tom Unsworth",
+              "birth_date": "2000",
+              "nationality": "England",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Julian Perilla",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            },
+            {
+              "name": "Ryan Tahmasebi",
+              "birth_date": "2000",
+              "nationality": "Canada",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Mendiola_F.C._1991"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Philippine Army FC",
+          "short_name": "Philippine Army",
+          "sources": [
+            "https://www.sofascore.com/football/team/philippine-army/142200",
+            "https://en.wikipedia.org/wiki/Philippine_Army_F.C."
+          ],
+          "players": [
+            {
+              "name": "Lance Ocampo",
+              "birth_date": "2001-09-23",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200",
+                "https://www.wikidata.org/wiki/Q130610278"
+              ]
+            },
+            {
+              "name": "Johnny Toledo",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "John Celiz",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            },
+            {
+              "name": "Jan Bernard Delariarte",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            },
+            {
+              "name": "Jhomaray Sapal",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            },
+            {
+              "name": "Kier Napolitano",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            },
+            {
+              "name": "Jalsor Soriano",
+              "birth_date": "1994",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200",
+                "https://en.wikipedia.org/wiki/2025%E2%80%9326_Philippines_Football_League"
+              ]
+            },
+            {
+              "name": "Darwin Regala",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            },
+            {
+              "name": "Chy Villaseñor",
+              "birth_date": "1997",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://www.sofascore.com/football/team/philippine-army/142200"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Stallion Laguna FC",
+          "short_name": "Stallion Laguna",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+          ],
+          "players": [
+            {
+              "name": "Roberto Llamas",
+              "birth_date": "1994-06-06",
+              "nationality": "United States",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q134428936"
+              ]
+            },
+            {
+              "name": "Behnam Habibi",
+              "birth_date": "1989-03-25",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q122387515"
+              ]
+            },
+            {
+              "name": "Charles Pickering",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "Javi Coscolluela",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Amir Memari",
+              "birth_date": "1993-04-09",
+              "nationality": "Iran",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q123445659"
+              ]
+            },
+            {
+              "name": "Kyle Cosenza",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Jhansel Abreu",
+              "birth_date": "1999",
+              "nationality": "Venezuela",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Hamed Hajimehdi",
+              "birth_date": "1998-01-19",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q122942998"
+              ]
+            },
+            {
+              "name": "Zamoranho Ho-A-Tham",
+              "birth_date": "1996-03-07",
+              "nationality": "Suriname",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q127625800"
+              ]
+            },
+            {
+              "name": "Liam Ippolito",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Marvin Bricenio",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Kwadwo Skima",
+              "birth_date": "1999",
+              "nationality": "Ghana",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Solomon Okereke",
+              "birth_date": "1999",
+              "nationality": "Nigeria",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Caelan McLeod",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Deane Mountney",
+              "birth_date": "1999",
+              "nationality": "Netherlands",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Nelson Gasic",
+              "birth_date": "1993",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/21997/stallion-laguna"
+              ]
+            },
+            {
+              "name": "Omid Musawi",
+              "birth_date": "2001",
+              "nationality": "Afghanistan",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q112210976"
+              ]
+            },
+            {
+              "name": "Jvon Cunningham",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Christian Williams",
+              "birth_date": "1999",
+              "nationality": "Liberia",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Keyvan Mottaghian",
+              "birth_date": "2002-11-16",
+              "nationality": "Afghanistan",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q140033162"
+              ]
+            },
+            {
+              "name": "Sherwin Basindanan",
+              "birth_date": "1998",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.espn.com/soccer/team/squad/_/id/20980"
+              ]
+            },
+            {
+              "name": "Morteza Pourmehdi",
+              "birth_date": "1998",
+              "nationality": "Iran",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Joseph Bontee",
+              "birth_date": "1999",
+              "nationality": "Liberia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Christopher Rahming",
+              "birth_date": "1999-04-27",
+              "nationality": "Bahamas",
+              "position": "CB",
+              "height": 196,
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q60584344"
+              ]
+            },
+            {
+              "name": "Arnol Tchamgoue",
+              "birth_date": "1999",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Gabriel Morris",
+              "birth_date": "1999",
+              "nationality": "Liberia",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Jerome Abarca",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Kadji Sorel",
+              "birth_date": "1999",
+              "nationality": "Cameroon",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Max Brown",
+              "birth_date": "2000",
+              "nationality": "United States",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Héctor Cabrera",
+              "birth_date": "1999",
+              "nationality": "Mexico",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Ali Chenari",
+              "birth_date": "1999",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Michael Simms",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Billy Alcantara",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Amirmohammad Azadnouran",
+              "birth_date": "2001",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Sam Abbasgholizadeh",
+              "birth_date": "2001",
+              "nationality": "Iran",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Simone Valli",
+              "birth_date": "1995-03-03",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C.",
+                "https://www.wikidata.org/wiki/Q95965796"
+              ]
+            },
+            {
+              "name": "Farias Demaza",
+              "birth_date": "1999",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "June Biclar",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Yogo Lottin",
+              "birth_date": "1999",
+              "nationality": "Cameroon",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            },
+            {
+              "name": "Nicolas Ferrer",
+              "birth_date": "1999",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Stallion_Laguna_F.C."
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tuloy FC",
+          "short_name": "Tuloy",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Tuloy_F.C."
+          ],
+          "players": [
+            {
+              "name": "Michael Antilo",
+              "birth_date": "2004",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Rocky Grizola",
+              "birth_date": "2004",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Bryant Sidney",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Cyrus Gamboa",
+              "birth_date": "2004",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Cyrelle Saut",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Syron Saut",
+              "birth_date": "2003-10-23",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C.",
+                "https://www.wikidata.org/wiki/Q125594985"
+              ]
+            },
+            {
+              "name": "Gabriel Vergara",
+              "birth_date": "2004",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Harry Nuñez",
+              "birth_date": "2004-12-16",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C.",
+                "https://en.wikipedia.org/wiki/Harry_Nu%C3%B1ez"
+              ]
+            },
+            {
+              "name": "Justin Lupango",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Jhon Diaz",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Razel Aguila",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Denmark Uracoy",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Jian Capistrano",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Zyrel Randing",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "John Lloyd Jalique",
+              "birth_date": "2004-02-04",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C.",
+                "https://www.wikidata.org/wiki/Q125534591"
+              ]
+            },
+            {
+              "name": "Everth Farnazo",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Alvin Quidores",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Lawrence Binalong",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Clark Gobuyan",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Rommy Dayandayan",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Nelboy Panuman",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Markus Toves",
+              "birth_date": "2007",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C.",
+                "https://www.wikidata.org/wiki/Q125399803"
+              ]
+            },
+            {
+              "name": "Chrisjan Tambilawan",
+              "birth_date": "2005",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Zaijan Delicana",
+              "birth_date": "2006",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Hamdani Nor",
+              "birth_date": "2006",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
+            },
+            {
+              "name": "Prince Amancio",
+              "birth_date": "2006",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Tuloy_F.C."
+              ]
             }
           ]
         }
       ],
-      "squad_additions": []
+      "squad_additions": [
+        {
+          "club": "Kaya FC",
+          "sources": [
+            "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo",
+            "https://www.espn.com/soccer/team/squad/_/id/20980"
+          ],
+          "players": [
+            {
+              "name": "Gabriel Guimarães",
+              "birth_date": "2000",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Antoine Ortega",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Justin Peña",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Jaime Rosquillo",
+              "birth_date": "2003-03-10",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo",
+                "https://www.wikidata.org/wiki/Q121816959"
+              ]
+            },
+            {
+              "name": "Lance Bencio",
+              "birth_date": "2001",
+              "nationality": "Philippines",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Sebastian Avanzini",
+              "birth_date": "1995-04-01",
+              "nationality": "Italy",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo",
+                "https://www.wikidata.org/wiki/Q61786936"
+              ]
+            },
+            {
+              "name": "Chris Valderrama",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Na Seung-eun",
+              "birth_date": "1998",
+              "nationality": "Korea Republic",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo",
+                "https://ko.wikipedia.org/wiki/%EB%82%98%EC%84%B1%EC%9D%80"
+              ]
+            },
+            {
+              "name": "Iddrisu Natogma",
+              "birth_date": "1998",
+              "nationality": "Ghana",
+              "position": "GK",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Emanuel Enriquez",
+              "birth_date": "2003",
+              "nationality": "Philippines",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Kim Sung-jin",
+              "birth_date": "1998",
+              "nationality": "Korea Republic",
+              "position": "CB",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Martini Rey",
+              "birth_date": "1999-06-13",
+              "nationality": "Philippines",
+              "position": "CF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo",
+                "https://www.wikidata.org/wiki/Q135898475"
+              ]
+            },
+            {
+              "name": "Kentaro Fujikawa",
+              "birth_date": "1999",
+              "nationality": "Japan",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            },
+            {
+              "name": "Marc Alipoon",
+              "birth_date": "2002",
+              "nationality": "Philippines",
+              "position": "CMF",
+              "sources": [
+                "https://en.wikipedia.org/wiki/Kaya_F.C.%E2%80%93Iloilo"
+              ]
+            }
+          ]
+        }
+      ],
+      "moved_clubs": []
     }
   ]
 }

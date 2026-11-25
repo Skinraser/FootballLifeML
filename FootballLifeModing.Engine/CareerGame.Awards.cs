@@ -44,7 +44,7 @@ public sealed partial class CareerGame
             """, new { range.from, range.to, range.competition, least = Math.Max(1, (int)Math.Floor(perClub * 0.75)) }).FirstOrDefault();
         if (best.Name == null) return;
         var name = month.ToString("MMMM", CultureInfo.InvariantCulture);
-        Award(c.SeasonYear, $"Player of the month: {name}", best.Player, best.Club, best.Rating.ToString("0.00", CultureInfo.InvariantCulture));
+        Award(YourSeason(c, d), $"Player of the month: {name}", best.Player, best.Club, best.Rating.ToString("0.00", CultureInfo.InvariantCulture));
         Send(d, "award", $"Player of the month: {best.Name}",
             $"{best.Name} ({best.ClubName}) is the league's player of the month for {name}, with an average rating of {best.Rating:0.00}.", "player", best.Player);
     }
@@ -61,7 +61,7 @@ public sealed partial class CareerGame
             .ToDictionary(x => x.Id);
         var matches = Table().ToDictionary(r => r.ClubId, r => r.Played);
         var regulars = leaders.Where(l => l.Rating != null && l.Apps * 2 >= matches.GetValueOrDefault(l.ClubId, 38)).ToList();
-        var season = c.SeasonYear;
+        var season = YourSeason(c);
         var lines = new List<string>();
 
         if (regulars.MaxBy(l => l.Rating) is { } best)

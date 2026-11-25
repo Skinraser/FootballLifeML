@@ -2,20 +2,20 @@
   "country": 145,
   "name": "Bolivia",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-02-28"
+        "opens": "2026-01-05",
+        "closes": "2026-02-28"
       },
       {
-        "opens": "2027-06-15",
-        "closes": "2027-07-31"
+        "opens": "2026-06-15",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Bolivia plays a calendar-year season (February to December); the next one is 2027",
+      "Bolivia plays a calendar-year season (February to December); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "registration windows are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-13",
-        "last": "2027-11-28"
+        "first": "2026-02-13",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -69,7 +69,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -78,7 +78,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-06-23",
+          "date": "2026-06-23",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -87,7 +87,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-15",
+          "date": "2026-09-15",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -96,7 +96,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-10-20",
+          "date": "2026-10-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -214,5 +214,42 @@
       "source": "Bolivian Super Cup",
       "reason": "no settled annual competition"
     }
-  ]
+  ],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "bol-1",
+        "clubs": [
+          "Always Ready",
+          "Bolívar",
+          "The Strongest",
+          "San Antonio Bulo Bulo",
+          "Blooming",
+          "Independiente Petrolero",
+          "Nacional Potosí",
+          "Guabirá",
+          "San José",
+          "Aurora",
+          "Real Tomayapo",
+          "Oriente Petrolero",
+          "Real Oruro",
+          "Universitario de Vinto",
+          "ABB",
+          "Jorge Wilstermann"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bol-cup",
+        "winner": "Nacional Potosí",
+        "runner_up": "Bolívar"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Always Ready",
+      "2025 was a single 30-round league (no Apertura/Clausura). Jorge Wilstermann (16th, relegated) is not in the game DB; real name used. Aurora played with a 33-point deduction; ABB 15th went to the relegation play-off."
+    ]
+  }
 }

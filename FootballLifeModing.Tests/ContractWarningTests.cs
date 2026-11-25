@@ -20,7 +20,7 @@ public class ContractWarningTests
             stops.Add((r.Date, r.Stopped, r.Text));
             if (string.CompareOrdinal(r.Date, until) >= 0) break;
             if (r.Stopped == "match" && game.NextToPlay(club) is { } f) game.Simulate(f);
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
         }
         return stops;
     }

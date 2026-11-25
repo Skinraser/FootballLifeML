@@ -63,7 +63,7 @@ public sealed partial class CareerGame
             headLift = (StaffAt(m).With(StaffRole.Youth) - TrainingRules.Derived(PyramidPlaceOf(m)).With(StaffRole.Youth)) / 10.0;
         }
         var rows = new List<object>();
-        foreach (var club in clubs)
+        foreach (var club in clubs.Where(Turning))
         {
             var standing = AcademyOf(club);
             var rating = ratings.TryGetValue(club, out var r) ? r : standing;
@@ -81,7 +81,7 @@ public sealed partial class CareerGame
             ON CONFLICT(club_id) DO UPDATE SET rating = excluded.rating
             """, rows, tx);
         // what you put into the academy is paid now, for the season ahead
-        if (mine is { } paying && yours.Spend > 0)
+        if (mine is { } paying && yours.Spend > 0 && Turning(paying))
             _conn.Execute("""
                 UPDATE career_club SET balance = balance - @spend, out_running = out_running + @spend WHERE club_id = @paying
                 """, new { spend = yours.Spend, paying }, tx);
@@ -100,7 +100,7 @@ public sealed partial class CareerGame
         var c = Require();
         var mine = MyClub(c);
         var boys = Players("p.club_id IS NOT NULL", new { }, d, youth: true)
-            .Where(p => p.Age >= Intake.YoungestDecided && p.ClubId != mine)
+            .Where(p => p.Age >= Intake.YoungestDecided && p.ClubId != mine && p.ClubId is { } at && Turning(at))
             .GroupBy(p => p.ClubId).ToList();
         if (boys.Count == 0) return (0, 0);
         var kept = _conn.Rows<(long Id, long Potential)>("SELECT player_id, potential FROM player_growth")
@@ -232,6 +232,9 @@ public sealed partial class CareerGame
             var templates = new TemplatePool(_conn, db, tx);
             foreach (var (club, nation) in clubs)
             {
+                // each club takes its year in on its own season's last day, its share of the
+                // world's intake worked out the same either way
+                if (!Turning(club)) continue;
                 var rng = Seeded.Rng(seed, first ? 32 : 31, club * 10_000 + d.Year);
                 var academy = academies[club];
                 var held = young.GetValueOrDefault(club) ?? [];

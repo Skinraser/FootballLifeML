@@ -303,34 +303,23 @@ public sealed partial class CareerGame
         return ties;
     }
 
-    /// <summary>A tie of yours waits for you; every other is settled now.</summary>
+    /// <summary>
+    /// A tie drawn, to be played on its day (CareerGame.Draws, PlayTiesDueOn); a tie of yours goes
+    /// into your fixtures. Nothing is played here, so a round can be drawn as soon as the one
+    /// before it is decided.
+    /// </summary>
     void PlayOrSchedule(CupStructure cup, CupRound round, int index, int slot, DateOnly day, DateOnly? secondDay,
                         long home, long away, int season, Dictionary<long, List<SquadPlayer>> squads)
     {
         var yours = Current is { } c ? MyClub(c) : null;
+        var drawn = Record(season, cup.Id, round, index, slot, day, home, away, null, null, null, null,
+            round.Legs == 2 ? secondDay : null);
         if (home == yours || away == yours)
         {
-            var tie = Record(season, cup.Id, round, index, slot, day, home, away, null, null, null, null, secondDay);
-            Schedule(tie, season, cup, round, index, day, home, away, 1);
-            if (round.Legs == 2 && secondDay is { } d) Schedule(tie, season, cup, round, index, d, away, home, 2);
-            return;
+            Schedule(drawn, season, cup, round, index, day, home, away, 1);
+            if (round.Legs == 2 && secondDay is { } d) Schedule(drawn, season, cup, round, index, d, away, home, 2);
+            TellTheDraw(cup, round, day, home, away);
         }
-        var rng = Seeded.Rng(Require().Seed, 44, HashOf(cup.Id) * 100 + index * 10 + slot);
-        if (round.Legs == 2)
-        {
-            // both legs at once: the second is at the other ground, with the first counted in
-            var first = PlayTieMatch(home, away, squads, rng, round.IfLevel, settles: false);
-            var second = PlayTieMatch(away, home, squads, rng, round.IfLevel, settles: true, carry: first.Away - first.Home);
-            var tie = Record(season, cup.Id, round, index, slot, day, home, away, first.Home, first.Away,
-                second.HomeWent == true ? away : home, second.Decided, secondDay,
-                (second.ExtraAway, second.ExtraHome), (second.PensAway, second.PensHome));
-            _conn.Execute("UPDATE career_cup_tie SET second_home_goals = @sh, second_away_goals = @sa WHERE id = @tie",
-                new { tie, sh = second.Home, sa = second.Away });
-            return;
-        }
-        var m = PlayTieMatch(home, away, squads, rng, round.IfLevel, settles: true);
-        Record(season, cup.Id, round, index, slot, day, home, away, m.Home, m.Away, m.HomeWent == true ? home : away, m.Decided,
-            extra: (m.ExtraHome, m.ExtraAway), pens: (m.PensHome, m.PensAway));
     }
 
     /// <summary>

@@ -155,10 +155,9 @@
             "CH"
           ],
           "source": {
-            "kind": "table",
-            "place": 1
+            "kind": "champion"
           },
-          "note": ""
+          "note": "the LDF champion"
         },
         {
           "slots": [
@@ -166,9 +165,10 @@
           ],
           "source": {
             "kind": "cup",
-            "cup": "#2"
+            "cup": "dom-cup",
+            "result": "winner"
           },
-          "note": ""
+          "note": "the Copa Dominicana winner"
         }
       ],
       "override": [],
@@ -176,5 +176,32 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "dom-1",
+        "clubs": [
+          "Salcedo FC",
+          "Atlético Pantoja",
+          "Cibao FC",
+          "Delfines del Este",
+          "Moca FC",
+          "Universidad O&M",
+          "Atlántico FC",
+          "Atlético Vega Real",
+          "Jarabacoa FC",
+          "Atlético San Cristóbal"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the LDF 2025-26 regular season (18 games). Champions decided by liguilla + play-offs: Salcedo FC won the title, beating Cibao FC 3-2 on aggregate in the Gran Final (May 2026). Liguilla order: Cibao, Delfines del Este, Salcedo, Atlético Pantoja, Moca, Universidad O&M.",
+      "Atlético San Cristóbal not found under that name in the DB (DB has 'San Cristóbal FC', possibly the same club - check).",
+      "Copa Dominicana: no 2025-26 edition found. The last known edition is Copa LDF 2025 (Cibao FC beat Delfines del Este, May 2025).",
+      "Salcedo FC moved to first: it won the play-off for the title, so it is the champion the places read"
+    ]
   }
 }

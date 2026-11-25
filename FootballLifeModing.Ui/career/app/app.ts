@@ -39,7 +39,7 @@ function parseHints(hints: string) {
           <fl-crest kind="clubs" [id]="info()?.clubId" [name]="info()?.club ?? ''" style="--crest-size: 46px" />
           <span>
             <b>{{ info()?.managing === false ? 'Between jobs' : info()?.club }}</b>
-            <small>{{ info()?.managing === false ? 'Last at ' + info()?.club : info()?.competition }} · Season {{ info()?.season }}</small>
+            <small>{{ info()?.arrives ? 'Taking over at ' + info()?.club + ' on ' + info()?.arrives : info()?.managing === false ? 'Last at ' + info()?.club : info()?.competition }} · Season {{ info()?.season }}</small>
           </span>
         </a>
 

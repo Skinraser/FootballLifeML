@@ -171,5 +171,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "som-1",
+        "clubs": [
+          "Gaadiidka FC",
+          "Heegan",
+          "Dekedaha",
+          "Mogadishu City Club",
+          "Horseed",
+          "Elman SC",
+          "Jeenyo United",
+          "FC Badbaado",
+          "Jazeera SC",
+          "Raadsan SC",
+          "FC Gantaalaha",
+          "Jubba FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "som-cup",
+        "winner": "Mogadishu City Club",
+        "runner_up": "Horseed"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF (Gaadiidka 51, Heegan 50). Gantaalaha and Jubba relegated.",
+      "Somalia Cup (General Da'ud Cup 2026) final 2 Feb 2026: Muqdisho City 3-2 Horseed (aet)."
+    ]
   }
 }

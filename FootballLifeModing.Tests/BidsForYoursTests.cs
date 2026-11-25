@@ -22,7 +22,7 @@ public class BidsForYoursTests
         for (var i = 0; i < weeks * 9; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") return;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match" && game.NextToPlay(club) is { } next) game.Simulate(next);
         }
     }
@@ -132,7 +132,7 @@ public class BidsForYoursTests
         for (var i = 0; i < 40 * 9; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(clubs[0]) is { } next) game.Simulate(next);
             foreach (var (player, asking) in db.Connection.Rows<(long Player, long Asking)>("SELECT player_id, asking FROM career_world_listed WHERE waiting = 0"))
                 listedAt[player] = Math.Min(asking, listedAt.GetValueOrDefault(player, long.MaxValue));

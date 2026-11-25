@@ -65,7 +65,7 @@ public sealed partial class CareerGame
             .ToDictionary(l => l.Player, l => l.Club == clubId
                 ? $"On loan from {l.OwnerName}"
                 : $"On loan at {l.ClubName} until {l.Until}");
-        return new RowContext(SeasonStats(c.Season, players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
+        return new RowContext(SeasonStats(YourSeason(c), players), ContractsAt(clubId), growth, state, c.GameDate, clubId == MyClub(c), loans,
             TrainingRules.PotentialSpread(StaffAt(clubId)));
     }
 
@@ -168,7 +168,7 @@ public sealed partial class CareerGame
         var age = PlayerItem.AgeAt((string)row["birth_date"]!, c.Date);
         var level = Convert.ToInt32(_conn.ExecuteScalar<long>("SELECT level FROM player WHERE id = @id", new { id }));
         var value = Economy.Value(level, age, PotentialOf(id, level, age, clubId));
-        var stats = SeasonStats(c.Season, [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
+        var stats = SeasonStats(YourSeason(c), [id]).GetValueOrDefault(id) ?? new SeasonLine(0, 0, 0, 0, 0, 0, 0, null);
         var st = _conn.Rows<StateRow>($"SELECT {StateColumns} FROM player_state s WHERE s.player_id = @id", new { id }).FirstOrDefault();
         // how well you know him decides what you are shown of him, and of nothing else: Level and
         // Value on this record stay TRUE, because the engine reads them to work out what a club
@@ -485,10 +485,10 @@ public sealed partial class CareerGame
     public ManagerView Manager()
     {
         var c = Require();
-        var seasons = _conn.Rows<(long Season, string Club, string Competition, long Position, long Points, long Confidence)>("""
-            SELECT s.season, cl.name, co.name, s.position, s.points, s.board_confidence FROM career_season s
+        var seasons = _conn.Rows<(long Season, long CompetitionId, string Club, string Competition, long Position, long Points, long Confidence)>("""
+            SELECT s.season, s.competition_id, cl.name, co.name, s.position, s.points, s.board_confidence FROM career_season s
             JOIN club cl ON cl.id = s.club_id JOIN competition co ON co.id = s.competition_id ORDER BY s.season DESC
-            """).Select(s => new SeasonRow(SeasonCalendar.Label((int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points, (int)s.Confidence)).ToList();
+            """).Select(s => new SeasonRow(LeagueSeasonLabel(s.CompetitionId, (int)s.Season), s.Club, s.Competition, (int)s.Position, (int)s.Points, (int)s.Confidence)).ToList();
         // a manager's record is his spells', not his clubs': the matches a club played before he
         // came, or after he left, are not his
         var spells = Jobs().Spells;

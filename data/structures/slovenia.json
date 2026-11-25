@@ -284,5 +284,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "slo-1",
+        "clubs": [
+          "Celje",
+          "Koper",
+          "Bravo",
+          "Olimpija Ljubljana",
+          "Maribor",
+          "Radomlje",
+          "Aluminij",
+          "Mura",
+          "Primorje",
+          "Domžale"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "slo-cup",
+        "winner": "Aluminij",
+        "runner_up": "Brinje Grosuplje"
+      }
+    ],
+    "verify": [
+      "Domžale withdrew after 18 rounds (insolvency, dissolved; not in DB, real name used). Primorje lost relegation play-off to Nafta 1903.",
+      "Slovenian Cup final 13 May 2026: Aluminij 1-0 Brinje Grosuplje."
+    ]
   }
 }

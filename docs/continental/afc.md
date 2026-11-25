@@ -40,11 +40,15 @@ LS = league stage, GS = group stage.
 **League stage**
 - **Size:** 32 clubs, in two leagues of 16 (West and East).
 - **Matches:** each club plays 8 different opponents, 4 at home and 4 away. Clubs of one association never meet.
-- **The draw** (press only; the AFC's draw document wasn't found, **verify**):
-  - 4 pots of 4 per region, laid out as a 4×4 grid of columns.
-  - A club hosts the 4 clubs in the column to its right and plays away at the 4 in the column to its left, wrapping round. That gives 2 opponents from each pot.
-  - Clubs of the same association are never in neighbouring columns.
-  - The pots look like they come from association rank and the association's own club order, one club per association per pot.
+- **The draw** (the AFC's draw announcement, 2026; the pot rule is read off the published pots):
+  - 4 pots of 4 per region, laid out as a 4×4 grid: pot 1 is the top row, so every column holds one club of each pot.
+  - A club hosts the 4 clubs in the column to its right and plays away at the 4 in the column to its left, wrapping round. That gives 2 opponents from each pot, and it never meets its own column or the opposite one.
+  - **Pots:** every association's clubs in slot order, with the title holder moved to the top of its association's. Then all first clubs in association-rank order, then all second clubs, and so on, with the preliminary winners last. So a champion of a low-ranked association can be in pot 2 (Neftchi, 2026/27), and Al-Nassr (Saudi champions, slot 2 behind holders Al-Ahli) is in pot 2 too. This fits every club of 2025/26 and 2026/27.
+  - **Country protection:** clubs of one association are never in neighbouring columns, so they never meet, and at most 3 share a column.
+  - **2026/27** (drawn 18 August 2026, Kuala Lumpur), columns top to bottom:
+    - **West:** A Al Ain, Shabab Al Ahli, Al-Gharafa, Pakhtakor; B Esteghlal, Al-Nassr, Tractor, Al-Qadsiah; C Al Sadd, Neftchi, Al Wasl, Al-Shamal; D Al-Ahli, Al-Quwa Al-Jawiya, Al-Hilal, Al-Ittihad.
+    - **East:** E Buriram, Daejeon, Port, Công An Hà Nội; F Kashima, Vissel Kobe, Beijing Guoan, Kyoto Sanga; G Jeonbuk, Newcastle Jets, Pohang, Ratchaburi; H Shanghai Port, Johor Darul Ta'zim, Kashiwa Reysol, Gamba Osaka.
+  - **In the game:** `column_league` is drawn this way (`CareerGame.ColumnLeague.cs`). The 2026/27 grid is the file's `first_groups` (one line per column, the database's club names). A named club that isn't in the career's field leaves its cell to one that is.
 
 **League stage ranking** [ACLE 8.3]
 1. Points
@@ -125,16 +129,17 @@ If clubs have played different numbers of matches, the same criteria are used pe
 - **List B:** up to 10 players born on or after 1 Jan 2005.
 - **Total:** at most 35, over 3 registration windows.
 
-### Calendar 2026/27 (Wikipedia, verify)
+### Calendar 2026/27 (AFC and Wikipedia; in the files)
+
+Most match days span two days (West and East apart); the files use the first day.
 
 | | ACLE | ACL2 | ACGL |
 |---|---|---|---|
-| PS | 11 Aug 2026 | West 12 Aug, East 31 Aug | Aug–Sep |
-| Draw | LS 18 Aug, Kuala Lumpur | | |
-| Groups / LS | MD1–6 14 Sep – 8 Dec; MD7–8 8–17 Feb 2027 | 15 Sep – 9 Dec | 17–24 Oct (centralised) |
-| R16 | 1–17 Mar 2027 | Feb 2027 | – |
-| QF | ~23–30 Apr (Finals) | Mar | Mar |
-| SF | Finals | 6–14 Apr | Apr |
+| Preliminary | 11 Aug 2026 | West 12 Aug, East 31 Aug | West 11–12 Aug; East 11 Aug, 8 and 15 Sep |
+| Group / league stage | MD1–6 14 Sep – 8 Dec; MD7–8 8–17 Feb 2027 | 15 Sep – 9 Dec | West 17–23 Oct, East 18–24 Oct (three match days) |
+| Round of 16 | West 1–16 Mar, East 9–17 Mar 2027 | 9–18 Feb 2027 | – |
+| Quarter-finals | 23–30 Apr (Finals, Saudi Arabia) | 2–18 Mar | 3–18 Mar |
+| Semi-finals | Finals | 6–14 Apr | 7–15 Apr |
 | Final | 1 May 2027 | 15 May 2027 | 8 May 2027 |
 
 ## Places [ENTRY25A Art. 3; the same in ENTRY26 for 2027/28]
@@ -452,3 +457,15 @@ Ranks 13–22 get one ACGL PS place each:
   - The top 6 per region would go straight to the R16, and places 7–10 would play off for the last 4 R16 places, with 7th and 8th at home.
   - **verify:** whether it was ratified, and whether it is one or two legs.
 - **The domestic qualification season must end by 30 June,** which matters for calendar-year leagues (China, Korea, Iran's timing).
+
+## National teams: Asian Cup and World Cup qualifying
+
+The Asian Cup is played every four years from 2027. Its qualifying is shared with the World Cup's (`afc-wcq.json`, `asian-cup-q.json`). The files use the 2027 cycle's format, with its dates moved four years on.
+
+- **First round:** the 20 lowest-ranked teams play 10 home-and-away ties, and the 10 winners go to round 2. The losers are ranked on their ties (points, goal difference, goals). Losers 1–3 go to Asian Cup qualifying round 3, losers 4–9 go to its play-off round, and the 10th is out.
+- **Second round:** 36 teams (the 26 best and the 10 first-round winners) in 9 groups of 4. The top two of each group qualify for the Asian Cup and go to World Cup round 3. 3rd and 4th go to Asian Cup qualifying round 3.
+- **Asian Cup qualifying:** the play-off round is 3 ties, and the winners go to round 3. Round 3 is 6 groups of 4 (24 teams), and the group winners go to the Asian Cup.
+- **World Cup rounds 3–5:** the 2030 format isn't published, so these copy 2026's. Round 3 is 3 groups of 6, and the top two go to the World Cup. 3rd and 4th go to round 4, two groups of 3, whose winners go to the World Cup. The runners-up play round 5, and its winner goes to the inter-confederation play-off.
+- **Asian Cup 2027:** qualifying was over before a career starts, so the field is the real one, set by first-edition-only rows. The teams are the 18 top-two finishers of round 2 (Saudi Arabia among them), and the round-3 winners Syria, Singapore, Vietnam, Thailand, Tajikistan and Yemen. From 2031 the field is the 18 + 6 qualifiers. Hosts get no place of their own, in any cup (see national-teams.md).
+
+Engine support: a flow's `years` sends it to an edition that many years on, so qualifying begun in 2027 fills the 2031 Asian Cup. On a knockout stage's `winners` or `losers`, `places` picks a range of them ranked across the ties. An entry row's `first` makes it apply to the file's own edition only.

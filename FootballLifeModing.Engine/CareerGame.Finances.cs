@@ -164,6 +164,8 @@ public sealed partial class CareerGame
             };
         }).ToList();
 
+        // only the clubs whose season ends today are given the next one's money (CareerGame.SeasonTurn)
+        plans = plans.Where(p => Turning(p.club)).ToList();
         using var tx = _conn.BeginTransaction();
         if (season is { } over) KeepSeasonFinances(over, tx);
         _conn.Execute("""
@@ -239,16 +241,17 @@ public sealed partial class CareerGame
     /// <summary>Keeps what every club took and spent over the season just gone, and clears the counters.</summary>
     void KeepSeasonFinances(int season, SqliteTransaction tx)
     {
-        _conn.Execute("""
+        _conn.Execute($"""
             INSERT OR REPLACE INTO career_club_finance (club_id, season, gate, tv, commercial, prize, transfers_in,
                                                         wages, running, transfers_out, balance)
             SELECT club_id, @season, in_gate, in_tv, in_commercial, in_prize, in_transfers,
                    out_wages, out_running, out_transfers, balance
-            FROM career_club
+            FROM career_club WHERE {TurningSql("club_id")}
             """, new { season }, tx);
-        _conn.Execute("""
+        _conn.Execute($"""
             UPDATE career_club SET in_gate = 0, in_tv = 0, in_commercial = 0, in_prize = 0, in_transfers = 0,
                                    out_wages = 0, out_running = 0, out_transfers = 0
+            WHERE {TurningSql("club_id")}
             """, transaction: tx);
     }
 

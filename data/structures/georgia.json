@@ -2,20 +2,20 @@
   "country": 209,
   "name": "Georgia",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-20"
+        "opens": "2026-01-10",
+        "closes": "2026-03-20"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-08-05"
+        "opens": "2026-07-01",
+        "closes": "2026-08-05"
       }
     ],
     "verify": [
-      "Georgia plays a calendar-year season (late February to early December); the 2027 season is modelled",
+      "Georgia plays a calendar-year season (late February to early December); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-02-26",
-        "last": "2027-12-05"
+        "first": "2026-02-26",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -75,8 +75,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-11-28"
+        "first": "2026-03-06",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -110,7 +110,7 @@
             2
           ],
           "format": "final2",
-          "final": "2027-12-12",
+          "final": "2026-12-12",
           "against": {
             "league": "geo-1",
             "place": 9
@@ -124,7 +124,7 @@
             3
           ],
           "format": "final2",
-          "final": "2027-12-12",
+          "final": "2026-12-12",
           "against": {
             "league": "geo-1",
             "place": 8
@@ -151,7 +151,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-03-17",
+          "date": "2026-03-17",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -160,7 +160,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-04-21",
+          "date": "2026-04-21",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -169,7 +169,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-06-16",
+          "date": "2026-06-16",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -178,17 +178,17 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-18",
+          "date": "2026-08-18",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-09-15"
+          "second_date": "2026-09-15"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-17",
+          "date": "2026-11-17",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -221,7 +221,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-20",
+          "date": "2026-02-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -329,5 +329,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "geo-1",
+        "clubs": [
+          "Iberia 1999 Tbilisi",
+          "Dila Gori",
+          "Torpedo Kutaisi",
+          "Dinamo Tbilisi",
+          "SK Gagra",
+          "Dinamo Batumi",
+          "Samgurali Tskhaltubo",
+          "SK Telavi",
+          "Gareji Sagarejo",
+          "Kolkheti Poti"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "geo-cup",
+        "winner": "Dila Gori",
+        "runner_up": "Iberia 1999 Tbilisi"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Iberia 1999 Tbilisi",
+      "Gagra ahead of Dinamo Batumi (both 43) on head-to-head. Telavi, Gareji, Kolkheti-1913 Poti relegated.",
+      "Cup final 10 Dec 2025: Iberia 1999 1-3 Dila."
+    ]
   }
 }

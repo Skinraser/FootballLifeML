@@ -25,7 +25,7 @@
      {
       "slot": "ranking",
       "stage": "cnl-b",
-      "count": 12
+      "count": 16
      }
     ]
    },
@@ -36,7 +36,7 @@
      {
       "slot": "ranking",
       "stage": "cnl-c",
-      "count": 7
+      "count": 9
      }
     ]
    }
@@ -45,7 +45,7 @@
   "extra": [],
   "members": [],
   "notes": [
-   "League A of sixteen, League B of twelve and League C of the seven left: thirty-five members, where CONCACAF really has forty-one",
+   "League A of sixteen, League B of sixteen and League C of nine: CONCACAF's forty-one members",
    "A country keeps its league from one edition to the next and moves by how it did"
   ]
  },
@@ -54,9 +54,10 @@
    "id": "cnl-a",
    "name": "League A",
    "kind": "groups",
-   "clubs": 16,
-   "groups": 4,
-   "meetings": 2,
+   "clubs": 12,
+   "groups": 2,
+   "meetings": 1,
+   "pots": 6,
    "legs": 1,
    "extra_time": false,
    "away_goals": false,
@@ -88,10 +89,19 @@
     {
      "who": "places",
      "places": [
-      1,
-      3
+      3,
+      4
      ],
-     "to": "gc-gs",
+     "to": "gc-prelim",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      5,
+      6
+     ],
+     "to": "cnl-playin",
      "next": false
     }
    ],
@@ -99,13 +109,11 @@
     "2026-09-24",
     "2026-09-28",
     "2026-10-02",
-    "2026-10-05",
-    "2026-11-12",
-    "2026-11-16"
+    "2026-10-05"
    ],
    "notes": [
-    "First and second go to the Finals; fourth is relegated",
-    "The top twelve take the Gold Cup's first twelve places"
+    "The twelve without a bye in two groups of six, four matches each (two at home), as CONCACAF's Swiss groups",
+    "First and second go to the quarter-finals; third and fourth to the Gold Cup prelims; fifth and sixth to the play-in, and are relegated"
    ],
    "verify": []
   },
@@ -113,9 +121,10 @@
    "id": "cnl-b",
    "name": "League B",
    "kind": "groups",
-   "clubs": 12,
-   "groups": 3,
+   "clubs": 16,
+   "groups": 4,
    "meetings": 2,
+   "pots": 4,
    "legs": 1,
    "extra_time": false,
    "away_goals": false,
@@ -141,9 +150,18 @@
       1,
       1
      ],
-     "best": 3,
      "to": "gc-gs",
      "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "to": "gc-prelim",
+     "next": false,
+     "best": 2
     }
    ],
    "dates": [
@@ -155,8 +173,7 @@
     "2026-11-16"
    ],
    "notes": [
-    "Winners and the best runner-up are promoted; fourth-placed teams and the worst third go down",
-    "The three group winners take the Gold Cup's next three places"
+    "Group winners are promoted and go to the Gold Cup; the two best runners-up go to the Gold Cup prelims; fourth-placed teams are relegated"
    ],
    "verify": []
   },
@@ -164,9 +181,10 @@
    "id": "cnl-c",
    "name": "League C",
    "kind": "groups",
-   "clubs": 7,
-   "groups": 2,
+   "clubs": 9,
+   "groups": 3,
    "meetings": 2,
+   "pots": 3,
    "legs": 1,
    "extra_time": false,
    "away_goals": false,
@@ -192,22 +210,62 @@
       1,
       1
      ],
-     "best": 1,
-     "to": "gc-gs",
+     "to": "cnl-playin",
+     "next": false
+    },
+    {
+     "who": "places",
+     "places": [
+      2,
+      2
+     ],
+     "to": "cnl-playin",
+     "next": false,
+     "best": 1
+    }
+   ],
+   "dates": [
+    "2026-09-22",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-10-01",
+    "2026-10-03",
+    "2026-10-06"
+   ],
+   "notes": [
+    "Group winners and the best runner-up are promoted and go to the play-in"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cnl-playin",
+   "name": "Play-in",
+   "kind": "knockout",
+   "clubs": 8,
+   "advance": 4,
+   "legs": 2,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "seeded",
+   "draw_rules": [],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "gc-prelim",
      "next": false
     }
    ],
    "dates": [
-    "2026-09-24",
-    "2026-09-28",
-    "2026-10-02",
-    "2026-10-05",
     "2026-11-12",
     "2026-11-16"
    ],
    "notes": [
-    "Winners and the two best runners-up are promoted",
-    "Its best winner takes the Gold Cup's last place"
+    "League A's fifth- and sixth-placed teams against League C's promoted teams, home and away; League A's teams host the second leg; the winners go to the Gold Cup prelims"
    ],
    "verify": []
   },
@@ -217,14 +275,14 @@
    "kind": "knockout",
    "clubs": 8,
    "advance": 4,
-   "legs": 1,
+   "legs": 2,
    "extra_time": true,
    "away_goals": false,
    "penalties": true,
-   "neutral": true,
+   "neutral": false,
    "points": {},
    "tiebreakers": [],
-   "draw": "fixed",
+   "draw": "seeded",
    "draw_rules": [],
    "out": [
     {
@@ -232,12 +290,27 @@
      "places": [],
      "to": "cnl-sf",
      "next": false
+    },
+    {
+     "who": "winners",
+     "places": [],
+     "to": "gc-gs",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "gc-prelim",
+     "next": false
     }
    ],
    "dates": [
-    "2027-03-21"
+    "2026-11-12",
+    "2026-11-16"
    ],
-   "notes": [],
+   "notes": [
+    "The four byes against League A's group qualifiers, home and away; the winners go to the Finals and the Gold Cup, the losers to the Gold Cup prelims"
+   ],
    "verify": []
   },
   {
@@ -261,10 +334,40 @@
      "places": [],
      "to": "cnl-f",
      "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "cnl-third",
+     "next": false
     }
    ],
    "dates": [
     "2027-03-25"
+   ],
+   "notes": [
+    "The Finals, at one venue"
+   ],
+   "verify": []
+  },
+  {
+   "id": "cnl-third",
+   "name": "Third place",
+   "kind": "final",
+   "clubs": 2,
+   "advance": 1,
+   "legs": 1,
+   "extra_time": true,
+   "away_goals": false,
+   "penalties": true,
+   "neutral": true,
+   "points": {},
+   "tiebreakers": [],
+   "draw": "fixed",
+   "draw_rules": [],
+   "out": [],
+   "dates": [
+    "2027-03-28"
    ],
    "notes": [],
    "verify": []
@@ -294,9 +397,8 @@
  ],
  "verify": [
   "The very first edition a career plays is split by the ranking, there being no previous one to go on",
-  "CONCACAF really gives League A's top four a bye to the quarter-finals and plays the other twelve in two groups of six; here all sixteen play four groups of four",
-  "League sizes are 16/12/7 rather than CONCACAF's 16/16/9, because the world's database has thirty-five CONCACAF members, not forty-one",
-  "The Gold Cup's sixteen are League A's top twelve, League B's three winners and League C's best winner, which stands in for the real prelims"
+  "League A's groups play four of their five rounds, standing in for CONCACAF's Swiss draw (four matches, two at home)",
+  "The byes are the four best in the career's ranking of the confederation, standing in for the CONCACAF ranking"
  ],
  "tiers": true,
  "movements": [
@@ -304,11 +406,11 @@
    "from": "cnl-a",
    "who": "places",
    "places": [
-    4,
-    4
+    5,
+    6
    ],
    "to": "cnl-b",
-   "note": "League A's fourth-placed teams are relegated"
+   "note": "League A's fifth- and sixth-placed teams are relegated"
   },
   {
    "from": "cnl-b",
@@ -318,18 +420,7 @@
     1
    ],
    "to": "cnl-a",
-   "note": "League B's three group winners are promoted"
-  },
-  {
-   "from": "cnl-b",
-   "who": "places",
-   "places": [
-    2,
-    2
-   ],
-   "best": 1,
-   "to": "cnl-a",
-   "note": "and the best runner-up with them"
+   "note": "League B's four group winners are promoted"
   },
   {
    "from": "cnl-b",
@@ -342,17 +433,6 @@
    "note": "League B's fourth-placed teams are relegated"
   },
   {
-   "from": "cnl-b",
-   "who": "places",
-   "places": [
-    3,
-    3
-   ],
-   "worst": 1,
-   "to": "cnl-c",
-   "note": "and the worst third-placed team with them"
-  },
-  {
    "from": "cnl-c",
    "who": "places",
    "places": [
@@ -360,7 +440,7 @@
     1
    ],
    "to": "cnl-b",
-   "note": "League C's two group winners are promoted"
+   "note": "League C's three group winners are promoted"
   },
   {
    "from": "cnl-c",
@@ -369,9 +449,17 @@
     2,
     2
    ],
-   "best": 2,
+   "best": 1,
    "to": "cnl-b",
-   "note": "and its two best runners-up with them"
+   "note": "and the best runner-up with them"
+  }
+ ],
+ "byes": [
+  {
+   "stage": "cnl-a",
+   "count": 4,
+   "to": "cnl-qf",
+   "note": "League A's four best in the ranking go straight to the quarter-finals"
   }
  ]
 }

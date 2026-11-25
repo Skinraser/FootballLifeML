@@ -15,6 +15,19 @@ public class PotentialTests
     }
 
     [Fact]
+    public void An_intake_boy_can_become_what_the_men_he_replaces_are()
+    {
+        // a boy of 16 at 58, from an ordinary academy with ordinary talent: the world file's men at
+        // clubs are 75 or better about one in seven at their peak and 80 or better one in fifty
+        var rolled = Roll(58, 16, academy: 50, n: 100_000);
+        double Share(int from) => rolled.Count(p => p >= from) / (double)rolled.Length;
+        Assert.InRange(Share(75), 0.11, 0.20);
+        Assert.InRange(Share(80), 0.015, 0.045);
+        // and 85 is still the world's few dozen: a guess ten years away is rarely that good
+        Assert.InRange(Share(85), 0.0003, 0.002);
+    }
+
+    [Fact]
     public void Most_of_a_good_academys_boys_are_still_ordinary_players()
     {
         var rolled = Roll(62, 17, academy: 95);

@@ -65,7 +65,7 @@ public sealed partial class CareerGame
             SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture
             WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
             ORDER BY date DESC, id DESC LIMIT @n
-            """, new { season = c.Season, club, n = FormMatches }).ToList();
+            """, new { season = YourSeason(c), club, n = FormMatches }).ToList();
         // +1 having won the lot, -1 having lost it; a draw is worth nothing either way
         var form = last.Count == 0 ? 0 : last.Average(m =>
         {
@@ -88,7 +88,7 @@ public sealed partial class CareerGame
         SELECT home_club_id, away_club_id, home_goals, away_goals FROM fixture
         WHERE season = @season AND home_goals IS NOT NULL AND (home_club_id = @club OR away_club_id = @club)
         ORDER BY date DESC, id DESC LIMIT @n
-        """, new { season = c.Season, club, n = FormMatches })
+        """, new { season = YourSeason(c), club, n = FormMatches })
         .Select(m =>
         {
             var (ours, theirs) = m.Home == club ? (m.Hg, m.Ag) : (m.Ag, m.Hg);
@@ -138,7 +138,7 @@ public sealed partial class CareerGame
         var room = RoomFor(c, club, them, home);
         var squad = MatchdaySquad(club, c.Date);
         var moods = MoraleAt(club);
-        var shares = SharesForTalk(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = SharesForTalk(club, YourSeason(c), squad.Select(p => p.Id).ToList());
 
         var options = Talks.All.Select(tone =>
         {
@@ -172,7 +172,7 @@ public sealed partial class CareerGame
 
         var squad = MatchdaySquad(club, c.Date);
         var now = MoraleAt(club);
-        var shares = SharesForTalk(club, c.Season, squad.Select(p => p.Id).ToList());
+        var shares = SharesForTalk(club, YourSeason(c), squad.Select(p => p.Id).ToList());
         var next = new Dictionary<long, double>();
         var reactions = new List<TalkReaction>();
         foreach (var p in squad)

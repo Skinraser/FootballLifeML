@@ -28,6 +28,41 @@ public sealed class CountryStructure
     /// </summary>
     public Dictionary<string, CountryContinental> Continental { get; set; } = [];
     public List<ExcludedLeague> Excluded { get; set; } = [];
+    /// <summary>
+    /// How the season before a career's first one really ended: what that first season's places
+    /// (Europe, the super cup) are handed out from. Null: by the clubs' strength.
+    /// </summary>
+    public PastSeason? Before { get; set; }
+}
+
+/// <summary>
+/// The real season before the career: the final tables of the country's leagues and who won its
+/// cups, by the names the database gives the clubs (docs/real-past.md).
+/// </summary>
+public sealed class PastSeason
+{
+    /// <summary>Which season it was, as the country names it ("2025/26", "2026"). Only shown.</summary>
+    public string Label { get; set; } = "";
+    public List<PastTable> Tables { get; set; } = [];
+    public List<PastCup> Cups { get; set; } = [];
+    public List<string> Verify { get; set; } = [];
+}
+
+/// <summary>A league's final table, champion first.</summary>
+public sealed class PastTable
+{
+    /// <summary>The id of a league of this file (eng-1).</summary>
+    public string League { get; set; } = "";
+    public List<string> Clubs { get; set; } = [];
+}
+
+/// <summary>Who won a cup of this file, and who lost its final.</summary>
+public sealed class PastCup
+{
+    /// <summary>The id of a cup of this file (eng-fa).</summary>
+    public string Cup { get; set; } = "";
+    public string Winner { get; set; } = "";
+    public string? RunnerUp { get; set; }
 }
 
 public sealed class SeasonDates

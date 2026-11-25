@@ -302,5 +302,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "qat-1",
+        "clubs": [
+          "Al-Sadd",
+          "Al-Shamal",
+          "Al-Rayyan",
+          "Al-Gharafa",
+          "Al-Duhail",
+          "Qatar SC",
+          "Al-Arabi",
+          "Al-Wakrah",
+          "Al-Ahli Doha",
+          "Al-Sailiya",
+          "Al-Shahaniya",
+          "Umm Salal"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "qat-emir",
+        "winner": "Al-Gharafa",
+        "runner_up": "Al-Sadd"
+      }
+    ],
+    "verify": [
+      "Qatar SC and Al-Arabi both 32 pts. Al-Shahaniya stayed up via play-off (3-0 v Al-Kharaitiyat); Umm Salal relegated; Lusail promoted.",
+      "Emir Cup final 9 May 2026: Al-Gharafa 4-1 Al-Sadd.",
+      "Qatar Cup 2025/26: RSSSF lists it as not played; no final found. Left null. (The separate QSL/Stars Cup was won by Al-Rayyan 2-0 v Muaither.)"
+    ]
   }
 }

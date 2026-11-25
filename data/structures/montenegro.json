@@ -281,5 +281,35 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mne-1",
+        "clubs": [
+          "Sutjeska Nikšić",
+          "Mornar",
+          "Petrovac",
+          "Dečić",
+          "Budućnost Podgorica",
+          "Mladost Donja Gorica",
+          "Arsenal Tivat",
+          "Jezero",
+          "Bokelj",
+          "Jedinstvo Bijelo Polje"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mne-kup",
+        "winner": "Mornar",
+        "runner_up": "Dečić"
+      }
+    ],
+    "verify": [
+      "Jezero and Bokelj won their relegation play-offs; Jedinstvo relegated. Cup final 28 May 2026: Mornar 1-0 Dečić."
+    ]
   }
 }

@@ -64,9 +64,11 @@ export class StageEditor {
   protected firstGroupsText() { return (this.stage().firstGroups ?? []).map(g => g.join(', ')).join('\n'); }
 
   protected setFirstGroups(text: string) {
+    // a group stage lists association codes; a column league, club names as the database spells them
     this.edit(s => {
+      const codes = s.kind !== 'column_league';
       s.firstGroups = text.split('\n')
-        .map(line => line.split(',').map(c => c.trim().toUpperCase()).filter(c => c.length > 0))
+        .map(line => line.split(',').map(c => codes ? c.trim().toUpperCase() : c.trim()).filter(c => c.length > 0))
         .filter(g => g.length > 0);
     });
   }
@@ -153,6 +155,15 @@ export class StageEditor {
 
   protected addFlow(who: Flow['who']) {
     this.edit(s => s.out.push({ who, places: who === 'places' ? [1, 1] : [], best: null, to: '', next: false }));
+  }
+
+  /** A range of the winners or losers ranked across the ties; both ends empty means all of them. */
+  protected setRanked(f: Flow, which: 0 | 1, value: string | number | null) {
+    const v = num(value, 1, true);
+    const range: (number | null)[] = [f.places[0] ?? null, f.places[1] ?? null];
+    range[which] = v;
+    if (range[0] == null && range[1] == null) return this.set(f, 'places', []);
+    this.set(f, 'places', [range[0] ?? range[1]!, range[1] ?? range[0]!]);
   }
 
   protected removeFlow(i: number) {

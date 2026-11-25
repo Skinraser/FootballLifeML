@@ -2,20 +2,20 @@
   "country": 226,
   "name": "Norway",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-01",
-        "closes": "2027-03-31"
+        "opens": "2026-01-01",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-07-22",
-        "closes": "2027-08-17"
+        "opens": "2026-07-22",
+        "closes": "2026-08-17"
       }
     ],
     "verify": [
-      "Norway plays a calendar-year season (spring to late autumn); the 2027 season is modelled",
+      "Norway plays a calendar-year season (spring to late autumn); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate (NFF's summer window usually runs late July to mid August)"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-28",
-        "last": "2027-11-28"
+        "first": "2026-03-28",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -73,8 +73,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-27",
-        "last": "2027-11-07"
+        "first": "2026-03-27",
+        "last": "2026-11-07"
       },
       "points": {
         "win": 3,
@@ -107,7 +107,7 @@
             7
           ],
           "format": "qf1-semis1-final1",
-          "final": "2027-12-08",
+          "final": "2026-12-08",
           "against": {
             "league": "nor-1",
             "place": 14
@@ -140,8 +140,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-30"
+        "first": "2026-04-10",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -184,8 +184,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-04-10",
-        "last": "2027-10-30"
+        "first": "2026-04-10",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -230,7 +230,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-21",
+          "date": "2026-04-21",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -239,7 +239,7 @@
         {
           "id": "r2",
           "name": "Second round",
-          "date": "2027-05-12",
+          "date": "2026-05-12",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -248,7 +248,7 @@
         {
           "id": "r16",
           "name": "Third round",
-          "date": "2027-06-09",
+          "date": "2026-06-09",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -257,7 +257,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-08-11",
+          "date": "2026-08-11",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -266,7 +266,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-27",
+          "date": "2026-10-27",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -275,7 +275,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-12-05",
+          "date": "2026-12-05",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -391,5 +391,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "nor-1",
+        "clubs": [
+          "Viking",
+          "Bodø/Glimt",
+          "Tromsø",
+          "Brann",
+          "Sandefjord",
+          "Vålerenga",
+          "Rosenborg",
+          "Fredrikstad",
+          "Sarpsborg 08",
+          "Molde",
+          "HamKam",
+          "KFUM Oslo",
+          "Kristiansund",
+          "Bryne",
+          "Strømsgodset",
+          "Haugesund"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "nor-cup",
+        "winner": "Lillestrøm",
+        "runner_up": "Sarpsborg 08"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Viking",
+      "Viking 71, Bodø/Glimt 70. Rosenborg and Fredrikstad both 42 (Wikipedia order). Bryne, Strømsgodset, Haugesund relegated.",
+      "2025 cup final 6 Dec 2025 at Ullevaal: Lillestrøm (then 1st division) beat Sarpsborg 08; score not confirmed."
+    ]
   }
 }

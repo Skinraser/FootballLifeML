@@ -2,20 +2,20 @@
   "country": 135,
   "name": "United States",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-04-23"
+        "opens": "2026-01-10",
+        "closes": "2026-04-23"
       },
       {
-        "opens": "2027-07-15",
-        "closes": "2027-08-15"
+        "opens": "2026-07-15",
+        "closes": "2026-08-15"
       }
     ],
     "verify": [
-      "US professional soccer runs on the calendar year; the 2027 season is modelled",
+      "US professional soccer runs on the calendar year; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "MLS owners have voted to move to a July-to-May calendar from July 2027, with a transitional 2027 season; the change is not modelled here",
       "transfer-window dates are approximate"
     ]
@@ -31,8 +31,8 @@
       "clubs": 30,
       "rounds": 1,
       "dates": {
-        "first": "2027-02-20",
-        "last": "2027-10-23"
+        "first": "2026-02-20",
+        "last": "2026-10-23"
       },
       "points": {
         "win": 3,
@@ -68,8 +68,8 @@
       "clubs": 25,
       "rounds": 1,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-10-16"
+        "first": "2026-03-06",
+        "last": "2026-10-16"
       },
       "points": {
         "win": 3,
@@ -107,7 +107,7 @@
         {
           "id": "r64",
           "name": "Second round",
-          "date": "2027-04-07",
+          "date": "2026-04-07",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -116,7 +116,7 @@
         {
           "id": "r32",
           "name": "Third round",
-          "date": "2027-04-21",
+          "date": "2026-04-21",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -125,7 +125,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-19",
+          "date": "2026-05-19",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -134,7 +134,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-07",
+          "date": "2026-07-07",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -143,7 +143,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-11",
+          "date": "2026-08-11",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -152,7 +152,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-09-22",
+          "date": "2026-09-22",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -258,5 +258,87 @@
       ]
     }
   },
-  "excluded": []
+  "excluded": [],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "usa-1",
+        "clubs": [
+          "Inter Miami",
+          "Philadelphia Union",
+          "FC Cincinnati",
+          "San Diego FC",
+          "Vancouver Whitecaps",
+          "LAFC",
+          "Charlotte FC",
+          "Minnesota United",
+          "New York City FC",
+          "Seattle Sounders",
+          "Nashville SC",
+          "Columbus Crew",
+          "Chicago Fire",
+          "Orlando City",
+          "Austin FC",
+          "FC Dallas",
+          "Portland Timbers",
+          "New York Red Bulls",
+          "Real Salt Lake",
+          "San Jose Earthquakes",
+          "Colorado Rapids",
+          "Houston Dynamo",
+          "New England Revolution",
+          "St. Louis City",
+          "Toronto FC",
+          "LA Galaxy",
+          "Sporting Kansas City",
+          "CF Montréal",
+          "Atlanta United",
+          "D.C. United"
+        ]
+      },
+      {
+        "league": "usa-2",
+        "clubs": [
+          "Louisville City",
+          "Charleston Battery",
+          "FC Tulsa",
+          "Sacramento Republic",
+          "New Mexico United",
+          "North Carolina FC",
+          "Hartford Athletic",
+          "Pittsburgh Riverhounds",
+          "Loudoun United",
+          "El Paso Locomotive",
+          "Phoenix Rising",
+          "San Antonio FC",
+          "Orange County SC",
+          "Rhode Island FC",
+          "Colorado Springs Switchbacks",
+          "Detroit City",
+          "Lexington SC",
+          "Indy Eleven",
+          "Tampa Bay Rowdies",
+          "Oakland Roots",
+          "Miami FC",
+          "Monterey Bay",
+          "Las Vegas Lights",
+          "Birmingham Legion"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "usa-oc",
+        "winner": "Nashville SC",
+        "runner_up": "Austin FC"
+      }
+    ],
+    "verify": [
+      "Titles: MLS Cup: Inter Miami; Supporters' Shield: Philadelphia Union; USL Championship Final: Pittsburgh Riverhounds; USL Players' Shield: Louisville City",
+      "MLS table is the official overall (Supporters' Shield) table.",
+      "USL Championship has no official single table (two conferences); the usa-2 order is the two conference tables merged by points, keeping each conference's own order for same-conference ties and using wins for cross-conference ties (Colorado Springs/Detroit at 37, Las Vegas/Birmingham at 27). North Carolina FC (6th) left after 2025 and is not in the game DB; real name used. Brooklyn FC and Sporting JAX did not play in 2025.",
+      "Inter Miami moved to first: it is the season's champion, which the places read as first"
+    ]
+  }
 }

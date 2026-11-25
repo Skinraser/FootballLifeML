@@ -370,8 +370,12 @@ public sealed partial class CareerGame
         return InCareerYear(league) ? InSeason(from, to, season) : (from, to);
     }
 
-    /// <summary>Whether a league is played over the career's own year: yours is; every other plays its country's.</summary>
-    internal bool InCareerYear(WorldLeague league) => Current?.CompetitionId == league.CompetitionId;
+    /// <summary>
+    /// Whether a league is played over the career's own year: yours is, unless its country plays the
+    /// calendar year — then it keeps that year like every other league of the world (CareerGame.YourSeason).
+    /// </summary>
+    internal bool InCareerYear(WorldLeague league) =>
+        Current?.CompetitionId == league.CompetitionId && !WorldCalendar.CalendarYear(league.Country);
 
     /// <summary>
     /// A tournament moved into the career's own year. A league played over the calendar year has
@@ -734,6 +738,8 @@ public sealed partial class CareerGame
             StagesDue(season, d);
             PlayCupDay(d);
             PlayPlayoffDay(d);
+            PlayTiesDueOn(d);
+            DrawAhead(d);
             PlayContinentalDay(d);
             PayCupMoney();
         }
@@ -834,8 +840,8 @@ public sealed partial class CareerGame
             SettleCompetitionSeason(competition, season, ended);
             // your own league ending is the end of your season: where you finished, what the
             // board makes of it, and the season's awards, on the day it actually happened
-            if (Current is { } career && competition == career.CompetitionId && career.SeasonYear == season)
-                SettleYourSeason(ended);
+            if (Current is { } career && competition == career.CompetitionId && MySeasons(career).Contains(season))
+                SettleYourSeason(ended, of: season);
             // the last league of a country to finish settles the country: its clubs change
             // division now, on its own date, not on one the rest of the world shares
             if (WorldLeagues().FirstOrDefault(l => l.CompetitionId == competition) is { } league)
@@ -994,7 +1000,7 @@ public sealed partial class CareerGame
     {
         var c = Current;
         if (c == null) return 0;
-        if (country == YourCountry(c)) return c.SeasonYear;
+        if (country == YourCareerYearCountry(c)) return c.SeasonYear;
         var leagues = WorldLeagues().Where(l => l.CountryCode == country).ToList();
         return leagues.Count == 0 ? c.SeasonYear : leagues.Max(SeasonNow);
     }

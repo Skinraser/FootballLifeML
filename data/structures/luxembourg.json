@@ -289,5 +289,41 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "lux-1",
+        "clubs": [
+          "Atert Bissen",
+          "Differdange 03",
+          "Mondorf-les-Bains",
+          "UNA Strassen",
+          "F91 Dudelange",
+          "Jeunesse Esch",
+          "Racing Luxembourg",
+          "UN Käerjéng '97",
+          "US Hostert",
+          "Victoria Rosport",
+          "Progrès Niederkorn",
+          "Swift Hesperange",
+          "Jeunesse Canach",
+          "Mamer 32",
+          "Union Titus Pétange",
+          "Rodange 91"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "lux-cup",
+        "winner": "Differdange 03",
+        "runner_up": "Victoria Rosport"
+      }
+    ],
+    "verify": [
+      "Atert Bissen won the title on the final day (1-0 vs Differdange), both on 65 pts. Pétange and Rodange relegated directly; Canach and Mamer reported relegated after play-offs (not fully confirmed). Cup final 29 May 2026: Differdange 4-1 Rosport."
+    ]
   }
 }

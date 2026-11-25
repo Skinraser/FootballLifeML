@@ -1274,5 +1274,55 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ita-1",
+        "clubs": [
+          "Inter",
+          "Napoli",
+          "Roma",
+          "Como",
+          "Milan",
+          "Juventus",
+          "Atalanta",
+          "Bologna",
+          "Lazio",
+          "Udinese",
+          "Sassuolo",
+          "Torino",
+          "Parma",
+          "Cagliari",
+          "Fiorentina",
+          "Genoa",
+          "Lecce",
+          "Cremonese",
+          "Hellas Verona",
+          "Pisa"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ita-ci",
+        "winner": "Inter",
+        "runner_up": "Lazio"
+      },
+      {
+        "cup": "ita-cic",
+        "winner": "Potenza",
+        "runner_up": "Latina"
+      },
+      {
+        "cup": "ita-cid",
+        "winner": "Pistoiese",
+        "runner_up": "Ancona"
+      }
+    ],
+    "verify": [
+      "Coppa Italia final 13 May 2026: Inter 2-0 Lazio. Coppa Italia Serie C: Potenza beat Latina over two legs (3-1, 0-1), per RSSSF/Sky. Coppa Italia Serie D: Pistoiese beat Ancona per it.wikipedia only (score not confirmed)."
+    ]
   }
 }

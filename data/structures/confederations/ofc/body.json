@@ -8,12 +8,13 @@
  "rankings": [],
  "competitions": [
   "ofc-wcq",
+  "ofc-nations-cup-q",
   "ofc-nations-cup"
  ],
  "slots": [],
  "exclude": [],
  "caps": [],
  "verify": [
-  "Oceania had no file at all before this; its club competitions (the OFC Professional League, the Champions League) are still to be written"
+  "Only Oceania's national-team competitions are played: its leagues and club competitions are left out by choice (New Zealand's league stands in for it in FIFA's club competitions)"
  ]
 }

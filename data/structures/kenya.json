@@ -183,5 +183,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ken-1",
+        "clubs": [
+          "Gor Mahia",
+          "AFC Leopards",
+          "Kenya Police FC",
+          "Nairobi United",
+          "Shabana FC",
+          "Kakamega Homeboyz",
+          "KCB",
+          "Murang'a SEAL",
+          "Tusker FC",
+          "APS Bomet",
+          "Mara Sugar FC",
+          "Bandari FC",
+          "Ulinzi Stars",
+          "Mathare United",
+          "Posta Rangers",
+          "Kariobangi Sharks",
+          "Bidco United",
+          "Sofapaka"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "ken-cup",
+        "winner": "Tusker FC",
+        "runner_up": "Kenya Police FC"
+      }
+    ],
+    "verify": [
+      "RSSSF and Wikipedia agree. Kariobangi Sharks went to the relegation play-off (listed as relegated on Wikipedia).",
+      "Mozzart Bet Cup final 13 Jun 2026: Tusker 2-1 Kenya Police."
+    ]
   }
 }

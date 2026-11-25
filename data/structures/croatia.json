@@ -347,5 +347,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "cro-1",
+        "clubs": [
+          "Dinamo Zagreb",
+          "Hajduk Split",
+          "Varaždin",
+          "Rijeka",
+          "Lokomotiva Zagreb",
+          "Istra 1961",
+          "Gorica",
+          "Slaven Belupo",
+          "Osijek",
+          "Vukovar 1991"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "cro-cup",
+        "winner": "Dinamo Zagreb",
+        "runner_up": "Rijeka"
+      }
+    ],
+    "verify": [
+      "Gorica above Slaven Belupo on tiebreak (both 41). Vukovar 1991 relegated.",
+      "Cup final 13 May 2026: Dinamo Zagreb 2-0 Rijeka (double)."
+    ]
   }
 }

@@ -277,5 +277,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "kuw-1",
+        "clubs": [
+          "Kuwait SC",
+          "Al-Arabi Kuwait",
+          "Al-Qadsia",
+          "Kazma",
+          "Al-Salmiya",
+          "Fahaheel",
+          "Al-Tadamun",
+          "Al-Naser",
+          "Al-Shabab Kuwait",
+          "Al-Jahra"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "kuw-cp",
+        "winner": "Al-Arabi Kuwait",
+        "runner_up": "Kuwait SC"
+      }
+    ],
+    "verify": [
+      "10-club league with championship/relegation split; 1-6 from the championship group, 7-10 inferred from the relegation-group order. Al-Arabi above Al-Qadsia (both 39). Al-Sahel and Sulaibikhat were not in the top flight in 2025/26 (league expands to 12, apparently with no relegation).",
+      "Crown Prince Cup final 18 May 2026: Al-Arabi 3-0 Kuwait SC.",
+      "Emir Cup 2025/26 indefinitely postponed at the quarter-final stage (all sport suspended from 28 Feb 2026); no winner found."
+    ]
   }
 }

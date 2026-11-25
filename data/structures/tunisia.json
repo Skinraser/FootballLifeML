@@ -296,5 +296,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tun-1",
+        "clubs": [
+          "Club Africain",
+          "Espérance de Tunis",
+          "CS Sfaxien",
+          "Stade Tunisien",
+          "US Monastir",
+          "Espérance Zarzis",
+          "Étoile du Sahel",
+          "Étoile Métlaoui",
+          "Jeunesse Omrane",
+          "Ben Guerdane",
+          "AS Marsa",
+          "CA Bizertin",
+          "Olympique de Béja",
+          "Jeunesse Kairouan",
+          "Avenir Soliman",
+          "AS Gabès"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tun-cup",
+        "winner": "Espérance de Tunis",
+        "runner_up": "Espérance Zarzis"
+      }
+    ],
+    "verify": [
+      "RSSSF and Wikipedia agree.",
+      "Coupe de Tunisie final 31 May 2026: Espérance de Tunis 1-0 ES Zarzis."
+    ]
   }
 }

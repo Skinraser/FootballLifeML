@@ -517,8 +517,10 @@ export class SquadPage extends CareerPage {
   }
 
   protected endingSoon(r: SquadRow): boolean {
+    // the year this season's contracts end in: "2026/27" ends on 30 June 2027, and a
+    // calendar-year league's "2027" on 31 December 2027
     const season = this.state.info()?.season ?? '';
-    const by = Number(season.slice(0, 4)) + 1;
+    const by = season.includes('/') ? Number(season.slice(0, 4)) + 1 : Number(season);
     return !!r.contractEnds && Number(r.contractEnds.slice(0, 4)) <= by;
   }
 

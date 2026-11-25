@@ -82,7 +82,7 @@ public class WorldNewsTests
         for (var i = 0; i < 120; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
 
@@ -126,7 +126,7 @@ public class WorldNewsTests
         for (var i = 0; i < 300; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
         var mineName = db.Connection.ExecuteScalar<string>("SELECT name FROM club WHERE id = @mine", new { mine });

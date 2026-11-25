@@ -342,7 +342,9 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-08-12"
+   ],
    "notes": [
     "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
    ],
@@ -378,7 +380,9 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-08-31"
+   ],
    "notes": [
     "Up to 3 rounds of single matches; higher seeds enter later and host the lowest seed left"
    ],
@@ -427,9 +431,18 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-09-15",
+    "2026-10-13",
+    "2026-10-27",
+    "2026-11-03",
+    "2026-11-24",
+    "2026-12-08"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-gs-east",
@@ -474,9 +487,18 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2026-09-16",
+    "2026-10-14",
+    "2026-10-28",
+    "2026-11-04",
+    "2026-11-25",
+    "2026-12-02"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-r16-west",
@@ -503,11 +525,16 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-02-09",
+    "2027-02-16"
+   ],
    "notes": [
     "A group winner against another group's runner-up; the winner hosts the second leg"
    ],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-r16-east",
@@ -534,9 +561,14 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-02-10",
+    "2027-02-17"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-qf-west",
@@ -561,9 +593,14 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-03-02",
+    "2027-03-16"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-qf-east",
@@ -588,9 +625,14 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-03-10",
+    "2027-03-17"
+   ],
    "notes": [],
-   "verify": []
+   "verify": [
+    "Each match day is played over two days; the first is used"
+   ]
   },
   {
    "id": "acl2-sf-west",
@@ -615,7 +657,10 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-04-06",
+    "2027-04-13"
+   ],
    "notes": [],
    "verify": []
   },
@@ -642,7 +687,10 @@
      "next": false
     }
    ],
-   "dates": [],
+   "dates": [
+    "2027-04-07",
+    "2027-04-14"
+   ],
    "notes": [],
    "verify": []
   },
@@ -670,5 +718,23 @@
    "verify": []
   }
  ],
- "verify": []
+ "verify": [],
+ "past_winners": [
+  {
+   "edition": 2022,
+   "club": "Al-Seeb"
+  },
+  {
+   "edition": 2023,
+   "club": "Central Coast Mariners"
+  },
+  {
+   "edition": 2024,
+   "club": "Sharjah"
+  },
+  {
+   "edition": 2025,
+   "club": "Gamba Osaka"
+  }
+ ]
 }

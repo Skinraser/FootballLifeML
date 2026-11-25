@@ -164,5 +164,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "tog-1",
+        "clubs": [
+          "ASC Kara",
+          "ASKO Kara",
+          "Étoile Filante de Lomé",
+          "Unisport FC de Sokodé",
+          "Dynamic Togolais FC",
+          "Entente II de Lomé",
+          "Athlétic Club Barracuda",
+          "AS Tambo",
+          "AC Sèmassi",
+          "AS Gbohloé-su des Lacs",
+          "Gomido FC",
+          "AS OTR",
+          "AS Binah",
+          "Espoir Football Club de Zio"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tog-coupe",
+        "winner": "AS Gbohloé-su des Lacs",
+        "runner_up": "ASC Kara"
+      }
+    ],
+    "verify": [
+      "Table from RSSSF.",
+      "Cup: no 2026 'Coupe du Togo' proper found; the entry is the 2026 Coupe de l'Indépendance (4-team top-flight cup), final 27 Apr 2026: ASC Kara 0-0 Gbohloé-su, Gbohloé-su won 5-4 on penalties. CAF lists ASKO Kara as 'Coupe du Togo runners-up' for its Confederation Cup place, which doesn't match - please check before using."
+    ]
   }
 }

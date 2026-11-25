@@ -520,5 +520,42 @@
         "no European play-off: from 2026/27 every European place comes straight off the table (the Europe play-offs ended with the play-off era)"
       ]
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bel-1",
+        "clubs": [
+          "Club Brugge",
+          "Union SG",
+          "Sint-Truiden",
+          "Anderlecht",
+          "Gent",
+          "KV Mechelen",
+          "Genk",
+          "Standard de Liège",
+          "Charleroi",
+          "Westerlo",
+          "Antwerp",
+          "Oud-Heverlee Leuven",
+          "Zulte Waregem",
+          "Cercle Brugge",
+          "La Louvière",
+          "Dender"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bel-cup",
+        "winner": "Union SG",
+        "runner_up": "Anderlecht"
+      }
+    ],
+    "verify": [
+      "16-club league; order after play-offs (Champions' PO 1-6, Europe PO 7-12, Relegation PO 13-16). Genk won the European play-off final vs Gent on penalties; table order kept as listed. Dender relegated.",
+      "Cup final 14 May 2026: Union SG beat Anderlecht (score not confirmed)."
+    ]
   }
 }

@@ -36,7 +36,7 @@ them.
    `data/structures/confederations/*.json`).
 4. The calendar does not know about international windows, so club football is laid out over the
    dates the internationals need.
-5. No FIFA ranking as live data, which the World Cup draw and most qualifying draws need.
+5. ~~No FIFA ranking as live data.~~ Done: seeded from FIFA's July 2026 table, moved by every international.
 
 ## Design
 
@@ -86,6 +86,30 @@ works out who would be picked today and keeps nothing.
 Known limitation to record now: the file gives a player **one** nationality, so there is no
 choosing between two countries. If FL26's file carries a second nationality, it is worth importing
 before this is built rather than after.
+
+### Keeping a country's players
+
+A free agent is in his country's pool (club 0, shown as "Free agent"): a small nation's players
+mostly play local football the database doesn't have. Left alone, a country would wear away. An
+academy's boys take its own country's nationality, so Martinique's men retiring at French clubs
+were replaced by French boys, and free agents never grew, aged or stopped. 169 of the 215 countries
+with a side have fewer than half their men at home, and in 129 of them most are free agents
+(`CareerGame.NationIntake`):
+
+- **Local football.** A country none of whose clubs plays in a league in the database plays local
+  football. Its free agents grow, age and retire twice a year and every summer, as a man at a club
+  does, counted as playing every week as a regular. A local footballer who stops has no club for
+  anybody's intake to replace him.
+- **A country's own intake.** On the career's first day each country with a side records its size
+  in `career_nation_size`: its players who have not stopped, whatever their age, never fewer than 30
+  (`NationFloor`), so injuries still leave it 23. At the end of its clubs' season (31 December for a
+  calendar-year country, 30 June otherwise and for one with no league), after the academies' intake,
+  it takes in boys of 16 and 17 for whatever it is short of against that size. Counting only the men
+  of 35 or under was tried: every man turning 36 made his country short while he still played, and
+  the academies replace only the men who stop, so it added about 4,000 boys a year too many. They go to its own
+  clubs' academies where it has a league, a better academy taking more, and into local football as
+  free agents where it has none. They are made as an academy's boys are, their ceiling rolled from
+  the country's talent. A save from before this records its sizes the first summer it plays.
 
 ### The international calendar comes first
 
@@ -154,7 +178,7 @@ ranking, which every match moves.
 |---|---|---|---|
 | AFCON qualifying | all 54 CAF members | 12 groups of 4, home and away, top two through | CAF's own matchday windows: Sep–Oct 2026, Nov 2026, Mar 2027 |
 | AFCON 2027 | the 24 who come through qualifying | 6 groups of 4, top two and the 4 best thirds, then R16 to the final | 19 June – 17 July 2027 |
-| Asian Cup 2027 | hosts Saudi Arabia and the AFC's best 23 in the ranking | the same shape | 7 January – 5 February 2027 |
+| Asian Cup 2027 | the 24 who really qualified (qualifying was over before a career begins); from 2031, AFC joint qualifying | the same shape | 7 January – 5 February 2027 |
 
 AFCON is the one that runs end to end: its finals field is whatever comes out of its qualifying,
 through the ordinary stage flow. The Asian Cup's is not, and is marked **verify** — qualifying for
@@ -196,7 +220,9 @@ many of its best, which is how the six CONCACAF guests get in.
 **The Nations Leagues**, left out at first, were built afterwards — see below.
 
 Other **verify** notes worth knowing: the OFC Nations Cup's format follows the 2024 edition
-because the 2028 one is unpublished; the Copa América's sixteen teams in four groups is as
+because the 2028 one is unpublished (since 2026-11-24 with its qualifying too: the four lowest
+ranked play a group in September 2027, `ofc-nations-cup-q`, and its winner joins the best seven —
+an entry place with the slot `lowest` takes the bottom of the ranking); the Copa América's sixteen teams in four groups is as
 reported rather than as published, and its host is unannounced.
 
 ### The Nations Leagues
@@ -205,16 +231,16 @@ reported rather than as published, and its host is unannounced.
 
 **UEFA's** is four leagues — A and B and C of sixteen and D of seven, played over the September
 and November 2026 windows — with League A's four group winners going on to a semi-final and final
-in June 2027. **CONCACAF's** is League A of twelve in four groups of three, League B of sixteen
-and League C of the rest, with League A's winners meeting in March 2027.
+in June 2027. **CONCACAF's** is described below: League A with four byes, League B, League C, and the Finals
+in March 2027.
 
 What changed around them matters more than the competitions themselves:
 
 - **The Euro play-offs stop inventing their field.** Four of the eight were a placeholder — "the
   best of the ranking not in yet". They are now two group winners from League B, one from C and
   one from D, which is roughly how the real paths fill.
-- **The Gold Cup stops taking its sixteen off the ranking.** It is League A's twelve, League B's
-  three best group winners and League C's best — which is what the real play-in round decides.
+- **The Gold Cup stops taking its sixteen off the ranking.** It takes its sixteen from the Nations
+  League, its prelims and one guest, as below.
 
 One engine rule came with it, and it is general rather than a special case: when a stage is drawn,
 anyone already entered in the competition that stage feeds is dropped from its pool. A Nations
@@ -251,10 +277,27 @@ and away goals. UEFA really plays the League C/D play-off a year after the other
 March window free for World Cup qualifying; here all three go together. The finalists get a full
 Euro qualifying group where UEFA gives them a reduced one, so their June 2027 is crowded.
 
-**CONCACAF's** are written the same way but approximated more: its League A really gives the top
-four a bye and plays the other twelve in two Swiss groups of six, and the leagues here are 16, 12
-and 7 rather than 16, 16 and 9, because the world's database has 35 CONCACAF members where
-CONCACAF has 41.
+**CONCACAF's** follows the real 2024–25 format, for its 41 members (reviewed 2026-11-25):
+- **League A (16):** the four best in the ranking skip the groups and go straight to the
+  quarter-finals (the competition's `byes`). The other twelve play two groups of six, four
+  matches each: four of the five rounds, standing in for the real Swiss draw.
+  - The top two go to two-legged quarter-finals.
+  - Third and fourth go to the Gold Cup prelims; fifth and sixth go to the play-in and are relegated.
+- **League B (16):** four groups of four.
+  - The winners are promoted and go to the Gold Cup.
+  - The two best runners-up go to the prelims; the fourth-placed teams are relegated.
+- **League C (9):** three groups of three. The group winners and the best runner-up are promoted
+  and play the play-in against League A's fifth and sixth.
+- **The Finals:** semi-finals, a third-place match and the final, in March.
+- **The Gold Cup's sixteen:**
+  - 4 quarter-final winners and League B's 4 group winners, directly.
+  - 7 winners of the March prelims (14 teams: the quarter-final losers, League A's third and
+    fourth, League B's two best runners-up and the four play-in winners).
+  - An AFC guest, the best-ranked not yet in.
+- **The missing members:** the six non-FIFA members (Bonaire, French Guiana, Guadeloupe,
+  Martinique, Saint-Martin, Sint Maarten) are not in the game file. They come in as players of
+  those nationalities added to the data. World Cup qualifying leaves them out with
+  `entry.exclude`, which any national-team competition can use.
 
 ### The World Cup
 
@@ -265,6 +308,20 @@ and CONCACAF sending one, one, one, one and two into the play-off tournament. Th
 and 2 from the play-off: the 48 of the 2030 finals, which had been sitting dated-less in
 `fifa.json` since before any of this. The finals now have days: the play-off in March 2030, the
 groups from 13 June, the final on 21 July.
+
+Settled with the user on 2026-11-24: the 2030 hosts (Spain, Portugal, Morocco) play their
+confederation's qualifying like everyone else, the places are 2026's until FIFA announces 2030's,
+and the play-off tournament keeps 2026's format. OFC's qualifying is the 2026 cycle's three
+rounds, moved four years on: the four lowest ranked in a knockout (September 2028), its winner and
+the best seven in two groups of four (October–November 2028), the top two of each in a knockout
+(March 2029) whose winner qualifies and whose loser goes to the play-off.
+
+CONCACAF's qualifying is the 2026 cycle's format moved four years on, since 2030's is not
+published (settled with the user on 2026-11-25). The 10 lowest-ranked play two-legged ties
+(22 and 26 March 2028). The 5 winners and the best 25 play six groups of five, each team meeting the
+others once, over the June 2028 and June 2029 windows. The top two of each group play three groups
+of four, home and away (September–November 2029). For 2030's 6 + 2 places, each final-round group's
+top two qualify and the two best thirds go straight to the play-off tournament.
 
 Two things in the engine made it work.
 
@@ -285,6 +342,12 @@ each confederation's is a plausible shape sized to deliver its real allocation, 
 one — CONMEBOL in particular plays one round robin rather than its real home-and-away eighteen
 rounds, which will not fit two years of windows. The three hosts play qualifying like everyone
 else rather than being seeded in, the same choice AFCON's co-hosts got.
+
+**No host places, in any cup** (the user's rule, 2026-11-24). A host country, or a host club in a
+club competition, gets no free place: it qualifies like everyone else, and no structure file gives
+a `host` slot. Where a real field is copied in for a first edition (the 2027 Asian Cup), a host
+that really was seeded in is listed with the qualifiers, not as a host. The Club World Cup's host club
+place goes to CONCACAF, whose club (Inter Miami) held it in 2025, as its best-ranked club not yet in.
 
 ### What a window costs a club
 
@@ -319,14 +382,16 @@ far the result was from what the two ratings expected, the expectation being Elo
 ignores it. The importance numbers are FIFA's: 5 for a friendly outside a window, 10 inside one,
 15 Nations League, 25 a qualifier, 40 a confederation's finals, 55 the World Cup.
 
-**The seed is not FIFA's published table** — that is 211 rows and is not in the repository. A
-country starts instead on what its own players say it is worth: the average level of the eleven
-best of its nationality, spread over the range FIFA's points really occupy, about 750 to 2000 on
-the 2026 table. On the real world that gives France, Spain, Brazil, England, Argentina, Portugal,
-Germany at the top and American Samoa at the bottom, which is close enough to the real list's shape
-to play with, and it has the merit of agreeing with the players actually being simulated. Replacing
-it with the published table is a **verify** item; from the first window on it moves by results alone
-either way.
+**The seed is FIFA's published table** (2026-11-24): `data/structures/fifa-ranking.csv`, the
+20 July 2026 edition — the first after the World Cup and the last before a 2026/27 career begins —
+211 rows of rank, FIFA code, name and points, taken from inside.fifa.com. A country is matched by
+its nation code; FIFA's KOS and SGP are the game's KVX and SIN. A country the table does not rank
+starts on the points of the ranked country nearest it in strength (the average level of its
+eleven best), so it can never start above the table's own best; where the file is missing
+altogether, every country starts on that strength spread over 750 to 2000, as before. A career
+already seeded keeps its ratings. From the first window on the ranking moves by results alone.
+The World screen's Rankings tab shows the whole table (`/career/world/fifa-ranking`), with a
+confederation filter and the places each country has moved since the published table.
 
 ### Friendlies
 

@@ -2,20 +2,20 @@
   "country": 40,
   "name": "Kyrgyzstan",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-20"
+        "opens": "2026-01-10",
+        "closes": "2026-03-20"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-07-31"
+        "opens": "2026-07-01",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "the Kyrgyz Premier League runs to the calendar year (March to November); the 2027 season is modelled",
+      "the Kyrgyz Premier League runs to the calendar year (March to November); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer windows approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-13",
-        "last": "2027-11-14"
+        "first": "2026-03-13",
+        "last": "2026-11-14"
       },
       "points": {
         "win": 3,
@@ -67,7 +67,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-04-17",
+          "date": "2026-04-17",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -76,7 +76,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-06-12",
+          "date": "2026-06-12",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -85,17 +85,17 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-14",
+          "date": "2026-08-14",
           "legs": 2,
           "if_level": "penalties",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-08-28"
+          "second_date": "2026-08-28"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-21",
+          "date": "2026-11-21",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -123,7 +123,7 @@
         {
           "id": "f",
           "name": "Kyrgyzstan Super Cup",
-          "date": "2027-03-06",
+          "date": "2026-03-06",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -223,5 +223,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "kgz-1",
+        "clubs": [
+          "Bars Karakol",
+          "Muras United",
+          "Abdysh-Ata Kant",
+          "Dordoy Bishkek",
+          "Alay Osh",
+          "OShMU Aldier",
+          "Özgön",
+          "Talant Besh-Künggöy",
+          "Neftchi Kochkor-Ata",
+          "KyrgyzAltyn",
+          "Alga Bishkek",
+          "Ilbirs Kant",
+          "Bishkek City",
+          "AsiaGoal Bishkek"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "kgz-cup",
+        "winner": "Dordoy Bishkek",
+        "runner_up": "Muras United"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Bars Karakol",
+      "2025 league had 14 clubs; Bars Issyk-Kul mapped to 'Bars Karakol', Ilbirs Bishkek to 'Ilbirs Kant', Uzgen to 'Özgön', OshSU-Aldier to 'OShMU Aldier'. Abdysh-Ata and Dordoy both 54 pts (order per Wikipedia).",
+      "Asia Talas and Toktogul are not in the 2025 top-flight table (promoted for 2026).",
+      "Cup final 18 Sep 2025: Dordoi 2-1 Muras United aet (24.kg)."
+    ]
   }
 }

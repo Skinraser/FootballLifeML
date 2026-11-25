@@ -2,20 +2,20 @@
   "country": 214,
   "name": "Republic of Ireland",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-01",
-        "closes": "2027-02-19"
+        "opens": "2026-01-01",
+        "closes": "2026-02-19"
       },
       {
-        "opens": "2027-06-19",
-        "closes": "2027-08-01"
+        "opens": "2026-06-19",
+        "closes": "2026-08-01"
       }
     ],
     "verify": [
-      "the League of Ireland plays a calendar-year season (February to November); the 2027 season is modelled",
+      "the League of Ireland plays a calendar-year season (February to November); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-02-12",
-        "last": "2027-10-29"
+        "first": "2026-02-12",
+        "last": "2026-10-29"
       },
       "points": {
         "win": 3,
@@ -76,8 +76,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-02-12",
-        "last": "2027-10-15"
+        "first": "2026-02-12",
+        "last": "2026-10-15"
       },
       "points": {
         "win": 3,
@@ -111,7 +111,7 @@
             4
           ],
           "format": "semis2-final1",
-          "final": "2027-11-05",
+          "final": "2026-11-05",
           "against": {
             "league": "rep-1",
             "place": 9
@@ -138,7 +138,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-16",
+          "date": "2026-04-16",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -147,7 +147,7 @@
         {
           "id": "r16",
           "name": "Second round",
-          "date": "2027-06-11",
+          "date": "2026-06-11",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -156,7 +156,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-08-13",
+          "date": "2026-08-13",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -165,7 +165,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-24",
+          "date": "2026-09-24",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -174,7 +174,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-07",
+          "date": "2026-11-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -208,7 +208,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-02-05",
+          "date": "2026-02-05",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -318,5 +318,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "rep-1",
+        "clubs": [
+          "Shamrock Rovers",
+          "Derry City",
+          "Shelbourne",
+          "Bohemians",
+          "St Patrick's Athletic",
+          "Drogheda United",
+          "Sligo Rovers",
+          "Galway United",
+          "Waterford",
+          "Cork City"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "rep-fai",
+        "winner": "Shamrock Rovers",
+        "runner_up": "Cork City"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Shamrock Rovers",
+      "Galway and Waterford both 39 (Wikipedia order); Waterford won the promotion/relegation play-off. Cork City relegated.",
+      "FAI Cup final 9 Nov 2025: Shamrock Rovers 2-0 Cork City."
+    ]
   }
 }

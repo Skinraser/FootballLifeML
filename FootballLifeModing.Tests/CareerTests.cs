@@ -88,7 +88,7 @@ public class CareerTests
             for (var guard = 0; guard < 100; guard++)
             {
                 var step = game.Continue();
-                if (step.Stopped == "season-end") break;
+                if (step.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (step.Stopped != "match") continue;
                 var mine = game.Fixtures(clubs[3]).First(f => f.HomeGoals == null);
                 // the career doesn't move past a match of yours: it says so again instead
@@ -125,7 +125,7 @@ public class CareerTests
             for (var guard = 0; guard < 100; guard++)
             {
                 var step = game.Continue();
-                if (step.Stopped == "season-end") break;
+                if (step.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (step.Stopped == "match") game.Simulate(game.Fixtures(clubs[3]).First(f => f.HomeGoals == null).Id);
             }
 
@@ -246,7 +246,7 @@ public class CareerTests
             for (var guard = 0; guard < 100; guard++)
             {
                 var step = game.Continue();
-                if (step.Stopped == "season-end") break;
+                if (step.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (step.Stopped == "match") game.Simulate(game.NextToPlay(clubs[3])!.Value);
             }
 
@@ -525,7 +525,7 @@ public class CareerTests
             for (var guard = 0; guard < 100; guard++)
             {
                 var step = game.Continue();
-                if (step.Stopped == "season-end") break;
+                if (step.Stopped == "season-end") { TheYear.Finish(game); break; }
                 if (step.Stopped == "match") game.Simulate(game.NextToPlay(clubs[4])!.Value);
             }
 

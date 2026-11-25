@@ -1,3 +1,4 @@
+using FootballLifeModing.Import;
 using FootballLifeModing.Import.Additions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
@@ -23,7 +24,7 @@ static class AdditionsEndpoints
                     rows.Add(new { file = Path.GetFileName(path), error });
                     continue;
                 }
-                var plan = await w.Run(db => AdditionsImporter.Plan(db, file));
+                var plan = await w.Run(db => AdditionsImporter.Plan(db, file, Names(w)));
                 rows.Add(new
                 {
                     file = Path.GetFileName(path), country = file.Country, name = file.Name, researched = file.Researched,
@@ -39,29 +40,36 @@ static class AdditionsEndpoints
         api.MapGet("/additions/{country:int}", async (World w, int country) =>
         {
             var file = Find(w, country);
-            return await w.Run(db => AdditionsImporter.Plan(db, file));
+            return await w.Run(db => AdditionsImporter.Plan(db, file, Names(w)));
         });
 
         api.MapPost("/additions/{country:int}/apply", async (World w, int country, KeysRequest r) =>
         {
             var file = Find(w, country);
             var snapshot = await w.Run(db => db.Snapshot(w.SnapshotsDir, $"before adding to {file.Name}"));
-            var (clubs, players, moved) = await w.Run(db => AdditionsImporter.Apply(db, file, r.Keys));
-            return new { clubs, players, moved, snapshot, plan = await w.Run(db => AdditionsImporter.Plan(db, file)) };
+            var (clubs, players, moved) = await w.Run(db => AdditionsImporter.Apply(db, file, r.Keys, Names(w)));
+            return new { clubs, players, moved, snapshot, plan = await w.Run(db => AdditionsImporter.Plan(db, file, Names(w))) };
+        });
+
+        // every estimated player again from the rated players around him (EstimatedRatings)
+        api.MapPost("/additions/rerate", async (World w) =>
+        {
+            var snapshot = await w.Run(db => db.Snapshot(w.SnapshotsDir, "before re-rating estimated players"));
+            return new { changed = await w.Run(db => EstimatedRatings.Rerate(db)), snapshot };
         });
 
         api.MapPost("/additions/{country:int}/reject", async (World w, int country, KeysRequest r) =>
         {
             var file = Find(w, country);
             var count = await w.Run(db => AdditionsImporter.Reject(db, country, r.Keys));
-            return new { count, plan = await w.Run(db => AdditionsImporter.Plan(db, file)) };
+            return new { count, plan = await w.Run(db => AdditionsImporter.Plan(db, file, Names(w))) };
         });
 
         api.MapPost("/additions/{country:int}/unreject", async (World w, int country, KeysRequest r) =>
         {
             var file = Find(w, country);
             var count = await w.Run(db => AdditionsImporter.Unreject(db, country, r.Keys));
-            return new { count, plan = await w.Run(db => AdditionsImporter.Plan(db, file)) };
+            return new { count, plan = await w.Run(db => AdditionsImporter.Plan(db, file, Names(w))) };
         });
     }
 
@@ -70,6 +78,13 @@ static class AdditionsEndpoints
 
     /// <summary>data/additions beside data/structures.</summary>
     public static string Dir(World w) => Path.Combine(Path.GetDirectoryName(Path.GetFullPath(w.Structures.Dir))!, "additions");
+
+    /// <summary>data/nations.csv beside the additions: a nation the database lacks is created with its first added player.</summary>
+    static List<NationName>? Names(World w)
+    {
+        var path = Path.Combine(Path.GetDirectoryName(Dir(w))!, "nations.csv");
+        return File.Exists(path) ? CountryNames.Load(path) : null;
+    }
 
     /// <summary>Every file, or why it can't be read (research may still be writing it).</summary>
     static IEnumerable<(string Path, AdditionsFile? File, string? Error)> LoadAll(World w)

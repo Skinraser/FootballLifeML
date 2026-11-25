@@ -306,5 +306,47 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "rsa-1",
+        "clubs": [
+          "Orlando Pirates",
+          "Mamelodi Sundowns",
+          "Kaizer Chiefs",
+          "AmaZulu",
+          "Sekhukhune United",
+          "Golden Arrows",
+          "Polokwane City",
+          "Durban City",
+          "Stellenbosch FC",
+          "Siwelele",
+          "Richards Bay",
+          "TS Galaxy",
+          "Chippa United",
+          "Marumo Gallants",
+          "Magesi",
+          "Orbit College"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "rsa-ko",
+        "winner": "Orlando Pirates",
+        "runner_up": "Marumo Gallants"
+      },
+      {
+        "cup": "rsa-nedbank",
+        "winner": "Durban City",
+        "runner_up": "TS Galaxy"
+      }
+    ],
+    "verify": [
+      "Carling Knockout = 2025 edition (Oct-Dec 2025, inside the 2025/26 season).",
+      "Nedbank Cup final 2 May 2026: Durban City 2-1 TS Galaxy."
+    ]
   }
 }

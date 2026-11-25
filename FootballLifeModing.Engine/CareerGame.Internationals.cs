@@ -36,19 +36,60 @@ public sealed partial class CareerGame
     // ---- the ranking ----
 
     /// <summary>
-    /// Seeds every country's rating, once. FIFA's published table is not in the repository, so a
-    /// country starts on what its own players say it is worth: the strength of the side it would
-    /// put out, spread over the range FIFA's points really occupy (about 750 to 2000, as of the
-    /// 2026 table). It is a starting point, not a copy of the real list — see the verify note in
-    /// docs/national-teams.md — and from the first window on it moves by results alone.
+    /// FIFA's published table the ranking starts from: the 20 July 2026 edition, the first after
+    /// the World Cup and the last before a 2026/27 career begins. It sits beside the country files
+    /// as a plain list — rank, FIFA code, name, points — so a newer one can be dropped in over it.
+    /// </summary>
+    internal const string FifaRankingFile = "fifa-ranking.csv";
+
+    /// <summary>Where FIFA's code for a country is not the one the game's nation table carries.</summary>
+    static readonly Dictionary<string, string> FifaCodeAliases = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["KOS"] = "KVX", ["SGP"] = "SIN",
+    };
+
+    /// <summary>The published rank and points by the game's nation code; empty when the file is not there.</summary>
+    internal Dictionary<string, (int Rank, double Points)> PublishedRanking()
+    {
+        var file = _structuresDir == null ? null : Path.Combine(_structuresDir, FifaRankingFile);
+        var points = new Dictionary<string, (int Rank, double Points)>(StringComparer.OrdinalIgnoreCase);
+        if (file == null || !File.Exists(file)) return points;
+        foreach (var line in File.ReadLines(file).Skip(1))
+        {
+            // rank,code,"name",points — a name may hold a comma ("Macau, China"), so the code is
+            // the second field and the points the last
+            var parts = line.Split(',');
+            if (parts.Length < 4) continue;
+            var code = parts[1].Trim();
+            if (!int.TryParse(parts[0], out var rank)) continue;
+            if (!double.TryParse(parts[^1], System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture, out var value)) continue;
+            points[FifaCodeAliases.GetValueOrDefault(code, code)] = (rank, value);
+        }
+        return points;
+    }
+
+    /// <summary>
+    /// Seeds every country's rating, once. A country FIFA ranks starts on its points in the
+    /// published table (<see cref="FifaRankingFile"/>). One it does not rank — or every country,
+    /// where the file is missing — starts on what its own players say it is worth: the strength of
+    /// the side it would put out, spread over the range FIFA's points really occupy (about 750 to
+    /// 2000). From the first window on the ranking moves by results alone.
     /// </summary>
     internal void SeedRatings()
     {
-        var teams = _conn.Rows<long>("""
-            SELECT c.id FROM club c WHERE c.kind = @kind
-              AND NOT EXISTS (SELECT 1 FROM career_nation_rating r WHERE r.club_id = c.id)
+        var teams = _conn.Rows<(long Id, string? Code)>("""
+            SELECT c.id, n.code FROM club c LEFT JOIN nation n ON n.id = c.nation_id
+            WHERE c.kind = @kind AND NOT EXISTS (SELECT 1 FROM career_nation_rating r WHERE r.club_id = c.id)
             """, new { kind = Schemas.ClubKindNation });
         if (teams.Count == 0) return;
+
+        var published = PublishedRanking();
+        var real = teams.Where(t => t.Code != null && published.ContainsKey(t.Code)).ToList();
+        _conn.Execute("INSERT OR IGNORE INTO career_nation_rating (club_id, points, played) VALUES (@team, @points, 0)",
+            real.Select(t => new { team = t.Id, points = published[t.Code!].Points }));
+        var rest = teams.Except(real).Select(t => t.Id).ToList();
+        if (rest.Count == 0) return;
 
         // the eleven best of each country, which is what a national side is
         var strength = _conn.Rows<(long Team, double Level)>("""
@@ -61,29 +102,57 @@ public sealed partial class CareerGame
             """, new { kind = Schemas.ClubKindNation })
             .ToDictionary(x => x.Team, x => x.Level);
         if (strength.Count == 0) return;
+
+        // beside a published table, a country it leaves out is worth what the ranked country
+        // nearest it in strength is worth — never more than the table's own best, whatever its
+        // players are like
+        var anchors = real.Where(t => strength.ContainsKey(t.Id))
+            .Select(t => (Level: strength[t.Id], published[t.Code!].Points)).ToList();
+        if (anchors.Count > 0)
+        {
+            _conn.Execute("INSERT OR IGNORE INTO career_nation_rating (club_id, points, played) VALUES (@team, @points, 0)",
+                rest.Select(t => new
+                {
+                    team = t,
+                    points = strength.TryGetValue(t, out var level)
+                        ? anchors.MinBy(a => Math.Abs(a.Level - level)).Points
+                        : anchors.Min(a => a.Points),
+                }));
+            return;
+        }
+
         var low = strength.Values.Min();
         var high = strength.Values.Max();
         var span = high - low < 1 ? 1 : high - low;
 
         _conn.Execute("INSERT OR IGNORE INTO career_nation_rating (club_id, points, played) VALUES (@team, @points, 0)",
-            teams.Select(t => new { team = t, points = Math.Round(750 + (strength.GetValueOrDefault(t, low) - low) / span * 1250, 2) }));
+            rest.Select(t => new { team = t, points = Math.Round(750 + (strength.GetValueOrDefault(t, low) - low) / span * 1250, 2) }));
     }
 
-    public sealed record RankingRowView(int Rank, long Id, string Team, string Confederation, double Points, int Played);
+    /// <summary>
+    /// One country in the ranking. <c>Moved</c> is the places gained since the published table the
+    /// career started from (negative when it has fallen, 0 for a country that table does not rank).
+    /// </summary>
+    public sealed record RankingRowView(int Rank, long Id, string Team, string Confederation, double Points, int Played,
+        string Code = "", long NationId = 0, int Moved = 0, bool Yours = false);
 
     /// <summary>The ranking as it stands: every country, best first.</summary>
     public List<RankingRowView> FifaRanking(string? confederation = null, int limit = 250)
     {
         EnsureNationalTeamsOnce();
         SeedRatings();
-        var rows = _conn.Rows<(long Id, string Name, long Confederation, double Points, long Played)>("""
-            SELECT c.id, c.name, n.confederation, r.points, r.played
+        var rows = _conn.Rows<(long Id, string Name, long NationId, string? Code, long Confederation, double Points, long Played)>("""
+            SELECT c.id, c.name, n.id, n.code, n.confederation, r.points, r.played
             FROM career_nation_rating r JOIN club c ON c.id = r.club_id JOIN nation n ON n.id = c.nation_id
             ORDER BY r.points DESC, c.name
             """);
+        var published = PublishedRanking();
+        var yours = _conn.ExecuteScalar<long?>("SELECT nation_club_id FROM career LIMIT 1");
         return rows
             .Select((r, i) => new RankingRowView(i + 1, r.Id, r.Name, ConfederationName(r.Confederation),
-                Math.Round(r.Points, 2), (int)r.Played))
+                Math.Round(r.Points, 2), (int)r.Played, r.Code ?? "", r.NationId,
+                r.Code != null && published.TryGetValue(r.Code, out var start) ? start.Rank - (i + 1) : 0,
+                r.Id == yours))
             .Where(r => confederation == null || string.Equals(r.Confederation, confederation, StringComparison.OrdinalIgnoreCase))
             .Take(limit)
             .ToList();

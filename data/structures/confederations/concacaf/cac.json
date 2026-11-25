@@ -289,5 +289,19 @@
  ],
  "verify": [
   "the tiebreaks of two-legged ties (away goals, extra time, penalties: Wikipedia only)"
+ ],
+ "past_winners": [
+  {
+   "edition": 2023,
+   "club": "Alajuelense"
+  },
+  {
+   "edition": 2024,
+   "club": "Alajuelense"
+  },
+  {
+   "edition": 2025,
+   "club": "Alajuelense"
+  }
  ]
 }

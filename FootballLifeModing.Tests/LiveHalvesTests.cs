@@ -25,7 +25,7 @@ public class LiveHalvesTests
                 db.Connection.ExecuteScalar<long>("SELECT 1");
                 return (tmp, game, next);
             }
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
         }
         throw new InvalidOperationException("no match of ours came up");
     }

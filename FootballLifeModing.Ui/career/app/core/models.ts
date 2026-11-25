@@ -17,6 +17,8 @@ export interface CareerInfo {
   position: number | null;
   /** Whether you are in a job. A career between jobs still names the club it was last at. */
   managing: boolean;
+  /** A career waiting for its first job (a calendar-year league begins on 1 January): the day you take over. */
+  arrives: string | null;
 }
 
 export interface Fixture {
@@ -1119,6 +1121,23 @@ export interface NationRankingView {
   rows: NationRankRow[];
   /** The club competitions the ranking hands places out to, in the file's own order. */
   competitions: CupRef[];
+}
+
+/** One country in FIFA's world ranking, as the career's internationals have moved it. */
+export interface FifaRankRow {
+  rank: number;
+  /** The country's national side (a club row of kind 1). */
+  id: number;
+  team: string;
+  confederation: string;
+  points: number;
+  played: number;
+  code: string;
+  /** Our own nation id, for the flag. */
+  nationId: number;
+  /** Places gained since the published table the career started from; negative when it has fallen. */
+  moved: number;
+  yours: boolean;
 }
 
 export interface WorldFixturesView { league: WorldLeague | null; fixtures: Fixture[] }

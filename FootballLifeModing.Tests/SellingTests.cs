@@ -117,7 +117,7 @@ public class SellingTests
         for (var i = 0; i < 400; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
             if (db.Connection.ExecuteScalar<long>(
                     "SELECT count(*) FROM transfer_offer WHERE player_id = @man", new { man = man.Id }) > 0)

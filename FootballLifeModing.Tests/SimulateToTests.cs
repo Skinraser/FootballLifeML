@@ -56,8 +56,14 @@ public class SimulateToTests
             "SELECT count(*) FROM fixture WHERE season = 2026 AND home_goals IS NULL"));
     }
 
+    /// <summary>
+    /// The calendar has no wall at the end of a season. Your season ends on your league's last
+    /// day and the career stops there once, with the write-up; the world then plays on to 30 June
+    /// and turns its year on 1 July as one more day — the board's expectations for the new season
+    /// are what stop it there, not a season-begins screen.
+    /// </summary>
     [Fact]
-    public void The_end_of_a_season_is_a_report_and_then_the_next_one_begins()
+    public void The_end_of_a_season_is_a_report_and_the_calendar_goes_straight_on()
     {
         var (tmp, db, clubs) = CareerTests.League();
         using var _t = tmp;
@@ -74,16 +80,19 @@ public class SimulateToTests
             if (r.Stopped == "season-end") ended = r;
         }
         Assert.NotNull(ended);
-        Assert.True(game.Info().SeasonOver);
+        // on the day the league ended, not on a date the world shares
+        Assert.True(string.CompareOrdinal(ended!.Date, "2027-06-30") < 0, $"the season ended on {ended.Date}");
+        Assert.Contains("champions", ended.Text);
 
-        // the very next Continue begins the new season rather than refusing to go on
-        var begun = game.Continue();
-        Assert.Equal("season", begun.Stopped);
-        Assert.Contains("2027/28", begun.Text);
+        // the next Continues go on through the summer and into the new season with no wall
+        var stops = new List<ContinueResult>();
+        for (var i = 0; i < 50 && string.CompareOrdinal(game.Info().Date!, "2027-07-01") < 0; i++)
+            stops.Add(game.Continue());
+        Assert.DoesNotContain(stops, r => r.Stopped is "season" or "season-end");
         Assert.Equal("2027/28", game.Info().Season);
-        // and it leaves you on the first day of it, with the window open to do business
         Assert.Equal("2027-07-01", game.Info().Date);
         Assert.Equal("Summer window", game.Info().Window);
+        Assert.Contains(game.Inbox(), m => m.Subject == "Board expectations for 2027/28");
     }
 
     [Fact]

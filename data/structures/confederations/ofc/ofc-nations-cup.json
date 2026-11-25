@@ -14,7 +14,7 @@
      {
       "slot": "ranking",
       "stage": "onc-gs",
-      "count": 8
+      "count": 7
      }
     ]
    }
@@ -23,7 +23,7 @@
   "extra": [],
   "members": [],
   "notes": [
-   "Eight teams, two groups of four"
+   "Eight teams, two groups of four: the seven best in the ranking, and the winner of the qualifying group (ofc-nations-cup-q)"
   ]
  },
  "stages": [
@@ -125,7 +125,6 @@
   }
  ],
  "verify": [
-  "The format follows the 2024 edition; the 2028 one was not published",
-  "The field is the confederation's best eight in the ranking, not a qualified one"
+  "The format follows the 2024 edition; the 2028 one was not published"
  ]
 }

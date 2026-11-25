@@ -98,5 +98,19 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [],
+    "cups": [
+      {
+        "cup": "lie-cup",
+        "winner": "FC Vaduz",
+        "runner_up": "USV Eschen/Mauren"
+      }
+    ],
+    "verify": [
+      "No league. Liechtenstein Cup final 5 May 2026: Vaduz 4-3 Eschen/Mauren (clubs are under SUI in the DB)."
+    ]
   }
 }

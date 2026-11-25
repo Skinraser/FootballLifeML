@@ -58,7 +58,7 @@ public class LoanRequestTests
         for (var i = 0; i < 400 && game.LoanAsking().Requests.Count == 0; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
 
@@ -85,7 +85,7 @@ public class LoanRequestTests
         for (var i = 0; i < 400 && game.LoanAsking().Requests.Count == 0; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
         var ask = Assert.Single(game.LoanAsking().Requests);
@@ -118,7 +118,7 @@ public class LoanRequestTests
         for (var i = 0; i < 400 && game.LoanAsking().Requests.Count == 0; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
         var ask = Assert.Single(game.LoanAsking().Requests);
@@ -147,7 +147,7 @@ public class LoanRequestTests
         for (var i = 0; i < 200; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") break;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); break; }
             if (r.Stopped == "match" && game.NextToPlay(mine) is { } next) game.Simulate(next);
         }
 

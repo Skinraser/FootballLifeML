@@ -626,5 +626,38 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "aut-1",
+        "clubs": [
+          "LASK",
+          "Sturm Graz",
+          "Red Bull Salzburg",
+          "Austria Wien",
+          "Rapid Wien",
+          "TSV Hartberg",
+          "SV Ried",
+          "Wolfsberger AC",
+          "SCR Altach",
+          "Grazer AK",
+          "WSG Tirol",
+          "Blau-Weiß Linz"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "aut-cup",
+        "winner": "LASK",
+        "runner_up": "SCR Altach"
+      }
+    ],
+    "verify": [
+      "Order after the split: championship round 1-6, relegation round 7-12. Blau-Weiß Linz relegated.",
+      "Cup final 1 May 2026: LASK 4-2 aet Altach (LASK double)."
+    ]
   }
 }

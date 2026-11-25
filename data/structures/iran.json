@@ -307,5 +307,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "ira-1",
+        "clubs": [
+          "Esteghlal",
+          "Tractor",
+          "Sepahan",
+          "Gol Gohar",
+          "Persepolis",
+          "Chadormalu",
+          "Foolad",
+          "Fajr Sepasi",
+          "Kheybar Khorramabad",
+          "Malavan",
+          "Esteghlal Khuzestan",
+          "Paykan",
+          "Shams Azar",
+          "Aluminium Arak",
+          "Zob Ahan",
+          "Mes Rafsanjan"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "2025/26 Persian Gulf Pro League was ABANDONED after 21-23 rounds (suspended late Feb 2026 due to the war); no champion was crowned. Table is the standings at suspension, which were used for AFC places; Mes Rafsanjan marked relegated.",
+      "Hazfi Cup 2025/26 abandoned (RSSSF: at quarter-final stage); no winner."
+    ]
   }
 }

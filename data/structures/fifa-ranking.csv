@@ -1,0 +1,212 @@
+rank,code,name,points
+1,ESP,"Spain",1995.88
+2,ARG,"Argentina",1970.37
+3,FRA,"France",1948.97
+4,ENG,"England",1922.83
+5,BRA,"Brazil",1804.92
+6,MAR,"Morocco",1803.99
+7,POR,"Portugal",1787.85
+8,BEL,"Belgium",1778.36
+9,NED,"Netherlands",1775.54
+10,MEX,"Mexico",1754.30
+11,COL,"Colombia",1739.89
+12,GER,"Germany",1726.22
+13,CRO,"Croatia",1723.05
+14,SUI,"Switzerland",1710.88
+15,ITA,"Italy",1704.73
+16,USA,"USA",1690.33
+17,JPN,"Japan",1673.68
+18,SEN,"Senegal",1653.43
+19,NOR,"Norway",1651.29
+20,URU,"Uruguay",1634.70
+21,DEN,"Denmark",1619.47
+22,IRN,"IR Iran",1609.85
+23,AUT,"Austria",1598.82
+24,EGY,"Egypt",1597.04
+25,ECU,"Ecuador",1592.59
+26,NGA,"Nigeria",1585.02
+27,TUR,"Türkiye",1582.54
+28,AUS,"Australia",1581.51
+29,ALG,"Algeria",1576.80
+30,CAN,"Canada",1571.34
+31,CIV,"Côte d'Ivoire",1565.47
+32,KOR,"Korea Republic",1558.72
+33,UKR,"Ukraine",1549.29
+34,PAR,"Paraguay",1542.48
+35,RUS,"Russia",1529.60
+36,POL,"Poland",1526.18
+37,SWE,"Sweden",1525.58
+38,WAL,"Wales",1516.95
+39,HUN,"Hungary",1506.39
+40,SRB,"Serbia",1502.13
+41,COD,"Congo DR",1495.48
+42,SCO,"Scotland",1491.22
+43,CMR,"Cameroon",1481.24
+44,PAN,"Panama",1478.41
+45,SVK,"Slovakia",1473.66
+46,GRE,"Greece",1473.19
+47,VEN,"Venezuela",1469.18
+48,CZE,"Czechia",1467.26
+49,CHI,"Chile",1458.20
+50,PER,"Peru",1457.69
+51,CRC,"Costa Rica",1456.03
+52,ROU,"Romania",1455.89
+53,MLI,"Mali",1455.59
+54,RSA,"South Africa",1451.24
+55,IRL,"Republic of Ireland",1441.10
+56,SVN,"Slovenia",1441.09
+57,TUN,"Tunisia",1426.58
+58,KSA,"Saudi Arabia",1425.52
+59,QAT,"Qatar",1411.06
+60,UZB,"Uzbekistan",1409.73
+61,BIH,"Bosnia and Herzegovina",1408.93
+62,BFA,"Burkina Faso",1406.99
+63,IRQ,"Iraq",1404.17
+64,CPV,"Cabo Verde",1402.97
+65,GHA,"Ghana",1387.00
+66,HON,"Honduras",1378.97
+67,ALB,"Albania",1376.03
+68,UAE,"United Arab Emirates",1370.47
+69,MKD,"North Macedonia",1369.16
+70,NIR,"Northern Ireland",1365.30
+71,JAM,"Jamaica",1357.84
+72,GEO,"Georgia",1355.26
+73,JOR,"Jordan",1350.41
+74,ISL,"Iceland",1342.77
+75,FIN,"Finland",1341.92
+76,ISR,"Israel",1333.90
+77,BOL,"Bolivia",1326.00
+78,KOS,"Kosovo",1319.12
+79,OMA,"Oman",1306.90
+80,MNE,"Montenegro",1301.98
+81,GUI,"Guinea",1295.60
+82,CUW,"Curaçao",1285.64
+83,SYR,"Syria",1283.05
+84,GAB,"Gabon",1272.51
+85,BUL,"Bulgaria",1271.68
+86,NZL,"New Zealand",1269.80
+87,ANG,"Angola",1265.58
+88,HAI,"Haiti",1264.58
+89,UGA,"Uganda",1264.09
+90,ZAM,"Zambia",1255.82
+91,CHN,"China PR",1254.81
+92,BHR,"Bahrain",1254.41
+93,BEN,"Benin",1252.17
+94,THA,"Thailand",1250.80
+95,PLE,"Palestine",1243.71
+96,BLR,"Belarus",1242.88
+97,GUA,"Guatemala",1238.74
+98,LUX,"Luxembourg",1232.82
+99,VIE,"Vietnam",1227.20
+100,SLV,"El Salvador",1225.34
+101,TJK,"Tajikistan",1224.19
+102,TRI,"Trinidad and Tobago",1219.59
+103,MOZ,"Mozambique",1218.62
+104,MAD,"Madagascar",1202.69
+105,EQG,"Equatorial Guinea",1195.20
+106,KGZ,"Kyrgyz Republic",1192.16
+107,ARM,"Armenia",1189.63
+108,COM,"Comoros",1187.91
+109,KEN,"Kenya",1185.08
+110,LBY,"Libya",1182.08
+111,KAZ,"Kazakhstan",1180.78
+112,TAN,"Tanzania",1180.27
+113,MTN,"Mauritania",1176.68
+114,NIG,"Niger",1175.33
+115,LBN,"Lebanon",1172.22
+116,GAM,"The Gambia",1159.64
+117,SDN,"Sudan",1157.22
+118,IDN,"Indonesia",1157.14
+119,TOG,"Togo",1152.76
+120,PRK,"DPR Korea",1151.05
+121,NAM,"Namibia",1148.84
+122,SLE,"Sierra Leone",1147.56
+123,FRO,"Faroe Islands",1136.59
+124,CYP,"Cyprus",1133.25
+125,SUR,"Suriname",1132.43
+126,AZE,"Azerbaijan",1132.00
+127,EST,"Estonia",1130.64
+128,RWA,"Rwanda",1126.62
+129,MWI,"Malawi",1122.05
+130,ZIM,"Zimbabwe",1119.78
+131,NCA,"Nicaragua",1114.63
+132,GNB,"Guinea-Bissau",1108.38
+133,KUW,"Kuwait",1106.47
+134,CGO,"Congo",1105.96
+135,PHI,"Philippines",1100.95
+136,MAS,"Malaysia",1086.22
+137,LVA,"Latvia",1085.66
+138,IND,"India",1084.93
+139,CTA,"Central African Republic",1080.82
+140,LBR,"Liberia",1080.44
+141,TKM,"Turkmenistan",1078.65
+142,BDI,"Burundi",1078.01
+143,ETH,"Ethiopia",1077.52
+144,DOM,"Dominican Republic",1076.50
+145,YEM,"Yemen",1065.24
+146,LES,"Lesotho",1064.29
+147,BOT,"Botswana",1063.63
+148,SGP,"Singapore",1057.95
+149,LTU,"Lithuania",1056.85
+150,GUY,"Guyana",1049.32
+151,NCL,"New Caledonia",1036.95
+152,SKN,"St. Kitts and Nevis",1036.33
+153,SOL,"Solomon Islands",1031.89
+154,PUR,"Puerto Rico",1024.30
+155,FIJ,"Fiji",1024.17
+156,HKG,"Hong Kong",1024.16
+157,TAH,"Tahiti",1019.04
+158,MYA,"Myanmar",1009.39
+159,MDA,"Moldova",1008.24
+160,VAN,"Vanuatu",1002.53
+161,MLT,"Malta",992.79
+162,ATG,"Antigua and Barbuda",986.58
+163,GRN,"Grenada",981.82
+164,CUB,"Cuba",981.42
+165,SWZ,"Eswatini",979.01
+166,LCA,"St. Lucia",976.71
+167,BER,"Bermuda",975.05
+168,PNG,"Papua New Guinea",974.90
+169,SSD,"South Sudan",970.94
+170,VIN,"St. Vincent / Grenadines",968.27
+171,AFG,"Afghanistan",968.07
+172,AND,"Andorra",946.43
+173,MDV,"Maldives",943.92
+174,TPE,"Chinese Taipei",923.78
+175,CAM,"Cambodia",922.32
+176,MSR,"Montserrat",916.75
+177,NEP,"Nepal",914.54
+178,MRI,"Mauritius",911.49
+179,BRB,"Barbados",909.89
+180,BLZ,"Belize",907.00
+181,BAN,"Bangladesh",902.93
+182,DMA,"Dominica",897.69
+183,CHA,"Chad",896.85
+184,ERI,"Eritrea",887.06
+185,LAO,"Laos",885.03
+186,COK,"Cook Islands",877.53
+187,SRI,"Sri Lanka",876.86
+188,SAM,"Samoa",876.41
+189,ARU,"Aruba",875.61
+190,MNG,"Mongolia",874.47
+191,ASA,"American Samoa",871.61
+192,BHU,"Bhutan",870.81
+193,MAC,"Macau, China",858.03
+194,BRU,"Brunei",857.73
+195,STP,"São Tomé and Príncipe",855.44
+196,DJI,"Djibouti",853.58
+197,CAY,"Cayman Islands",850.06
+198,PAK,"Pakistan",840.28
+199,SOM,"Somalia",839.17
+200,TGA,"Tonga",835.64
+201,TLS,"Timor-Leste",831.00
+202,GIB,"Gibraltar",820.26
+203,GUM,"Guam",819.54
+204,SEY,"Seychelles",804.16
+205,TCA,"Turks and Caicos Islands",803.98
+206,LIE,"Liechtenstein",797.70
+207,BAH,"Bahamas",786.82
+208,VIR,"US Virgin Islands",779.76
+209,VGB,"British Virgin Islands",777.41
+210,AIA,"Anguilla",760.25
+211,SMR,"San Marino",721.20

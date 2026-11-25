@@ -41,6 +41,9 @@ public sealed partial class CareerGame
     /// <summary>The day a loan agreed today runs to: the end of the season being played.</summary>
     DateOnly LoanEnd(DateOnly d) => SeasonCalendar.End(d.Month >= 7 ? d.Year : d.Year - 1);
 
+    /// <summary>The end of a loan to a club: the end of ITS season, 31 December in a calendar-year country.</summary>
+    DateOnly LoanEnd(DateOnly d, long borrower) => OnCalendarYear(borrower) ? new DateOnly(d.Year, 12, 31) : LoanEnd(d);
+
     // ---- what you can do ----
 
     /// <summary>
@@ -233,7 +236,7 @@ public sealed partial class CareerGame
                 option_fee = excluded.option_fee, obligation = excluded.obligation
             """, new
             {
-                playerId, owner, to, started = Iso(d), until = Iso(LoanEnd(d)), wageShare, optionFee,
+                playerId, owner, to, started = Iso(d), until = Iso(LoanEnd(d, to)), wageShare, optionFee,
                 obligation = obligation ? 1 : 0,
             }, tx);
         _conn.Execute("DELETE FROM career_lineup WHERE player_id = @playerId", new { playerId }, tx);
@@ -280,7 +283,8 @@ public sealed partial class CareerGame
     /// </summary>
     public int ReturnLoans(DateOnly d)
     {
-        var over = _conn.Rows<LoanRow>($"SELECT {LoanColumns} FROM loan WHERE until <= @day", new { day = Iso(d) });
+        var over = _conn.Rows<LoanRow>($"SELECT {LoanColumns} FROM loan WHERE until <= @day", new { day = Iso(d) })
+            .Where(l => Turning(l.ClubId)).ToList();
         foreach (var loan in over) End(loan, d, bought: loan.Obligation != 0 && loan.OptionFee != null);
         if (Current is { } c && MyClub(c) is { } at && over.FirstOrDefault(l => l.OwnerClubId == at) != null)
             Send(d, "transfer", "Loans end",

@@ -154,7 +154,7 @@ public sealed partial class CareerGame
             FROM club c LEFT JOIN player p ON p.club_id = c.id AND p.youth = 0
             WHERE c.competition_id IS NOT NULL {(inCompetition == null ? "" : "AND c.competition_id = @inCompetition")}
             GROUP BY c.id HAVING count(p.id) < @min
-            """, new { min = MinSquad, inCompetition });
+            """, new { min = MinSquad, inCompetition }).Where(t => Turning(t.Club)).ToList();
         if (thin.Count == 0) return 0;
         var promoted = 0;
         using var tx = _conn.BeginTransaction();

@@ -166,5 +166,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "bur-1",
+        "clubs": [
+          "CF Rahimo",
+          "US Forces Armées",
+          "SFC Ténakourou",
+          "AS Douanes",
+          "Majestic Sporting Club",
+          "CFFEB",
+          "Salitas FC",
+          "Rail Club du Kadiogo",
+          "ASFA-Yennenga",
+          "Vitesse FC",
+          "Réal du Faso",
+          "AS Fonctionnaires",
+          "AS SONABEL",
+          "Étoile Filante",
+          "RC Bobo",
+          "AJEB"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "bur-cf",
+        "winner": "Vitesse FC",
+        "runner_up": "SFC Ténakourou"
+      }
+    ],
+    "verify": [
+      "3rd place is Sporting Football des Cascades (Niangoloko); mapped to the database's 'SFC Ténakourou' (only Cascades-region club in the DB) - please confirm.",
+      "13th AS Sonabel and 14th Etoile Filante went to relegation play-offs; 15th RC Bobo and 16th AJEB relegated. 3rd-5th (43 pts) order per RSSSF.",
+      "Coupe du Faso final 31 May 2026: Sporting des Cascades 1-1 Vitesse FC, Vitesse won 6-5 on penalties."
+    ]
   }
 }

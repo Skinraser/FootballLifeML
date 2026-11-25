@@ -2,20 +2,20 @@
   "country": 206,
   "name": "Faroe Islands",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-31"
+        "opens": "2026-01-10",
+        "closes": "2026-03-31"
       },
       {
-        "opens": "2027-07-15",
-        "closes": "2027-08-15"
+        "opens": "2026-07-15",
+        "closes": "2026-08-15"
       }
     ],
     "verify": [
-      "the Faroe Islands play a calendar-year season; this file describes the 2027 season",
+      "the Faroe Islands play a calendar-year season; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 3,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-10-30"
+        "first": "2026-03-06",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -68,7 +68,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -77,7 +77,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-05-19",
+          "date": "2026-05-19",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -86,7 +86,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-07-07",
+          "date": "2026-07-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -95,7 +95,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-08-22",
+          "date": "2026-08-22",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -201,5 +201,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "fro-1",
+        "clubs": [
+          "KÍ Klaksvík",
+          "HB Tórshavn",
+          "NSÍ Runavík",
+          "Víkingur Gøta",
+          "B36 Tórshavn",
+          "B68 Toftir",
+          "EB/Streymur",
+          "07 Vestur",
+          "FC Suðuroy",
+          "TB Tvøroyri"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "fro-cup",
+        "winner": "KÍ Klaksvík",
+        "runner_up": "Víkingur Gøta"
+      }
+    ],
+    "verify": [
+      "Titles: champion: KÍ Klaksvík",
+      "B68 and EB/Streymur level on 26 pts, 07 Vestur and Suðuroy on 15 (Wikipedia order). Suðuroy and TB relegated.",
+      "Cup final 31 Oct 2025: KÍ 2-0 Víkingur."
+    ]
   }
 }

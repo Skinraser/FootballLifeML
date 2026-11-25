@@ -198,5 +198,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "rwa-1",
+        "clubs": [
+          "APR FC",
+          "Rayon Sports",
+          "Kiyovu Sport",
+          "Police FC (RWA)",
+          "Mukura Victory Sport",
+          "Marine FC",
+          "Bugesera FC",
+          "Musanze FC",
+          "Gorilla FC",
+          "Gicumbi FC",
+          "Etincelles FC",
+          "AS Kigali",
+          "Gasogi United",
+          "Amagaju FC",
+          "AS Muhanga",
+          "Rutsiro FC"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "rwa-cup",
+        "winner": "APR FC",
+        "runner_up": "Rayon Sports"
+      }
+    ],
+    "verify": [
+      "Sudanese guests Al-Hilal Omdurman (finished 1st, 75 pts) and Al-Merreikh (3rd) played in the league from round 8 and are left out; APR (2nd overall, 68 pts) were crowned national champions. Positions shown are among Rwandan clubs only.",
+      "Peace Cup final 23 May 2026: APR 1-1 Rayon Sports, APR won 4-2 on penalties."
+    ]
   }
 }

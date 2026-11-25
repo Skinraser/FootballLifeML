@@ -132,9 +132,12 @@ public sealed partial class CareerGame
         var clubs = ClubNamesOf(squad.Select(p => p.ClubId));
         return squad
             .Select(p => new NationalPlayerView(p.Id, p.Name, Positions.Names[p.Position], Positions.Line(p.Position),
-                clubs.GetValueOrDefault(p.ClubId, "?"), p.Level, p.Age, p.Available, p.Out))
+                clubs.GetValueOrDefault(p.ClubId, FreeAgent), p.Level, p.Age, p.Available, p.Out))
             .ToList();
     }
+
+    /// <summary>How a squad list names the club of a player who has none.</summary>
+    internal const string FreeAgent = "Free agent";
 
     Dictionary<long, string> ClubNamesOf(IEnumerable<long> ids)
     {
@@ -188,9 +191,10 @@ public sealed partial class CareerGame
     }
 
     /// <summary>
-    /// Everyone a country could pick: the players of its nationality, at their clubs. The file
-    /// gives a player one nationality, so there is nobody to choose between two countries yet, and
-    /// a player without a club is left out because his level is only known through his club's side.
+    /// Everyone a country could pick: the players of its nationality, at their clubs or without
+    /// one. The file gives a player one nationality, so there is nobody to choose between two
+    /// countries yet. Free agents are in the pool because a small nation's players mostly play
+    /// local football the database doesn't have (Bonaire, Martinique…); they come in at club 0.
     /// </summary>
     internal List<SquadPlayer> PlayersByNationality(long teamId, DateOnly at)
     {
@@ -199,6 +203,6 @@ public sealed partial class CareerGame
         return nationId == null
             ? []
             : Players("p.nation_id = @nationId AND coalesce((SELECT g.retired FROM player_growth g WHERE g.player_id = p.id), 0) = 0",
-                new { nationId }, at);
+                new { nationId }, at, free: true);
     }
 }

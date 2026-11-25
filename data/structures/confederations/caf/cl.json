@@ -257,12 +257,33 @@
    "draw": "",
    "draw_rules": [],
    "out": [],
-   "dates": [],
+   "dates": [
+    "2027-05-21",
+    "2027-05-28"
+   ],
    "notes": [],
    "verify": [
-    "the dates (9–31 May 2027)"
+    "CAF keeps 9–31 May 2027 for the finals; the exact days are not announced yet"
    ]
   }
  ],
- "verify": []
+ "verify": [],
+ "past_winners": [
+  {
+   "edition": 2022,
+   "club": "Al-Ahly"
+  },
+  {
+   "edition": 2023,
+   "club": "Al-Ahly"
+  },
+  {
+   "edition": 2024,
+   "club": "Pyramids"
+  },
+  {
+   "edition": 2025,
+   "club": "Mamelodi Sundowns"
+  }
+ ]
 }

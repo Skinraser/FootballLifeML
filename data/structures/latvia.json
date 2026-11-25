@@ -2,20 +2,20 @@
   "country": 217,
   "name": "Latvia",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-25"
+        "opens": "2026-01-10",
+        "closes": "2026-03-25"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-07-31"
+        "opens": "2026-07-01",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Latvia plays a calendar-year season (March-November); the 2026 season is over, so the career's first season is 2027",
+      "Latvia plays a calendar-year season (March-November); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 10,
       "rounds": 4,
       "dates": {
-        "first": "2027-03-12",
-        "last": "2027-11-06"
+        "first": "2026-03-12",
+        "last": "2026-11-06"
       },
       "points": {
         "win": 3,
@@ -67,7 +67,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-14",
+          "date": "2026-04-14",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -76,7 +76,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-05-26",
+          "date": "2026-05-26",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -85,7 +85,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-07-21",
+          "date": "2026-07-21",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -94,7 +94,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-10-13",
+          "date": "2026-10-13",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -199,5 +199,37 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "lat-1",
+        "clubs": [
+          "Riga FC",
+          "RFS",
+          "FK Liepāja",
+          "BFC Daugavpils",
+          "Auda",
+          "FS Jelgava",
+          "Tukums 2000",
+          "Super Nova",
+          "FK Grobiņa",
+          "Metta"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "lat-cup",
+        "winner": "Auda",
+        "runner_up": "Riga FC"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Riga FC",
+      "Metta (relegated) is not in the game database; real name written. Super Nova and Grobiņa both 32 (Wikipedia order); Grobiņa won play-off vs JDFS Alberts.",
+      "Cup final 29 Oct 2025: Riga 1-2 Auda."
+    ]
   }
 }

@@ -2,20 +2,20 @@
   "country": 77,
   "name": "Mozambique",
   "season": {
-    "starts": "2027-03-01",
-    "ends": "2027-12-12",
+    "starts": "2026-03-01",
+    "ends": "2026-12-12",
     "windows": [
       {
-        "opens": "2027-01-10",
-        "closes": "2027-03-10"
+        "opens": "2026-01-10",
+        "closes": "2026-03-10"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-07-31"
+        "opens": "2026-07-01",
+        "closes": "2026-07-31"
       }
     ],
     "verify": [
-      "Mozambique plays a calendar-year season; the 2026 Moçambola started on 1 May 2026 after several delays, so the 2027 dates are approximate",
+      "Mozambique plays a calendar-year season; the 2026 Moçambola started on 1 May 2026 after several delays, so the dates are approximate (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer windows approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-20",
-        "last": "2027-12-05"
+        "first": "2026-03-20",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -66,7 +66,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-05-15",
+          "date": "2026-05-15",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -75,7 +75,7 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-10",
+          "date": "2026-07-10",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -84,7 +84,7 @@
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-11",
+          "date": "2026-09-11",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -93,7 +93,7 @@
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-20",
+          "date": "2026-11-20",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -121,7 +121,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-03-13",
+          "date": "2026-03-13",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -201,5 +201,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "moz-1",
+        "clubs": [
+          "UD Songo",
+          "Black Bulls",
+          "Ferroviário da Beira",
+          "Ferroviário de Lichinga",
+          "Ferroviário de Maputo",
+          "Baía de Pemba",
+          "AD Vilankulo",
+          "Costa do Sol",
+          "Ferroviário de Nacala",
+          "Chingale de Tete",
+          "Ferroviário de Nampula",
+          "Textáfrica",
+          "Desportivo Nacala",
+          "Desportivo Matola"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "moz-tc",
+        "winner": "UD Songo",
+        "runner_up": "Black Bulls"
+      }
+    ],
+    "verify": [
+      "Titles: champion: UD Songo",
+      "Moçambola 2025 was stopped on 18 Dec 2025 for financial reasons after ~24 of 26 rounds; table is the standings when stopped (RSSSF), clubs have unequal games played. AD Vilankulo, Costa do Sol and Ferroviário de Nacala all on 31 pts, order as RSSSF lists.",
+      "Textáfrica, Desportivo Nacala, Desportivo Matola relegated; Maxaquene, Liga Desportiva de Sofala, Associação Desportiva de Pemba promoted (not in 2025 table).",
+      "Taça de Moçambique final 13 Dec 2025: UD Songo 1-1 Black Bulls aet, 5-4 pens (RSSSF)."
+    ]
   }
 }

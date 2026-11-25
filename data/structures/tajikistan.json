@@ -2,20 +2,20 @@
   "country": 41,
   "name": "Tajikistan",
   "season": {
-    "starts": "2027-03-01",
-    "ends": "2027-11-20",
+    "starts": "2026-03-01",
+    "ends": "2026-11-20",
     "windows": [
       {
-        "opens": "2027-01-15",
-        "closes": "2027-03-20"
+        "opens": "2026-01-15",
+        "closes": "2026-03-20"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-20"
+        "opens": "2026-06-20",
+        "closes": "2026-07-20"
       }
     ],
     "verify": [
-      "Tajik football runs in calendar years; the 2026 season ran 6 Mar - 17 Oct 2026, so the career's season is modelled as the 2027 season",
+      "Tajik football runs in calendar years; the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "TFF registration windows are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 12,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-10-30"
+        "first": "2026-03-06",
+        "last": "2026-10-30"
       },
       "points": {
         "win": 3,
@@ -68,7 +68,7 @@
         {
           "id": "r16",
           "name": "First round",
-          "date": "2027-04-21",
+          "date": "2026-04-21",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -77,27 +77,27 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-06-16",
+          "date": "2026-06-16",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-06-30"
+          "second_date": "2026-06-30"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-08-18",
+          "date": "2026-08-18",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-09-01"
+          "second_date": "2026-09-01"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-07",
+          "date": "2026-11-07",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -126,7 +126,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-03-01",
+          "date": "2026-03-01",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -225,5 +225,40 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "tjk-1",
+        "clubs": [
+          "Istiqlol Dushanbe",
+          "Vakhsh Bokhtar",
+          "FC KMVA Dushanbe",
+          "Ravshan Kulob",
+          "Khujand",
+          "Eskhata Khujand",
+          "Regar-TadAZ Tursunzoda",
+          "Barqchi Hisor",
+          "Khosilot Farkhor",
+          "Istaravshan",
+          "Hulbuk Vose",
+          "Panjsher"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "tjk-cup",
+        "winner": "Regar-TadAZ Tursunzoda",
+        "runner_up": "Eskhata Khujand"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Istiqlol Dushanbe",
+      "3rd place listed as CSKA Pamir (Wikipedia) / KMVA Dushanbe (RSSSF): same club, mapped to 'FC KMVA Dushanbe'.",
+      "Hulbuk lost relegation play-off to Sardor Tursunzoda (promoted); Panjsher relegated directly. Parvoz Bobojon Ghafurov presumably promoted, not in 2025 table.",
+      "Cup final 14 Sep 2025: Regar-TadAZ 5-0 Eskhata (RSSSF). One web-search snippet suggested Istiqlol as cup winner (Soccerway archive) - RSSSF gives the final score, so it was used."
+    ]
   }
 }

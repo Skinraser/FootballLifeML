@@ -2,20 +2,20 @@
   "country": 240,
   "name": "Uzbekistan",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-05",
-        "closes": "2027-03-05"
+        "opens": "2026-01-05",
+        "closes": "2026-03-05"
       },
       {
-        "opens": "2027-06-20",
-        "closes": "2027-07-20"
+        "opens": "2026-06-20",
+        "closes": "2026-07-20"
       }
     ],
     "verify": [
-      "Uzbekistan plays a calendar-year season, so the career's season is 2027",
+      "Uzbekistan plays a calendar-year season, the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-26",
-        "last": "2027-11-28"
+        "first": "2026-02-26",
+        "last": "2026-11-28"
       },
       "points": {
         "win": 3,
@@ -67,7 +67,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-04-07",
+          "date": "2026-04-07",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -76,7 +76,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-05-19",
+          "date": "2026-05-19",
           "legs": 1,
           "if_level": "penalties",
           "venue": "home",
@@ -85,27 +85,27 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-07-21",
+          "date": "2026-07-21",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-08-11"
+          "second_date": "2026-08-11"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-09-22",
+          "date": "2026-09-22",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-10-13"
+          "second_date": "2026-10-13"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-11-14",
+          "date": "2026-11-14",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -133,7 +133,7 @@
         {
           "id": "f",
           "name": "Super Cup",
-          "date": "2027-02-19",
+          "date": "2026-02-19",
           "legs": 1,
           "if_level": "penalties",
           "venue": "neutral",
@@ -232,5 +232,44 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "uzb-1",
+        "clubs": [
+          "Neftchi Farg'ona",
+          "Paxtakor",
+          "Nasaf",
+          "Dinamo Samarqand",
+          "Bunyodkor",
+          "OKMK Olmaliq",
+          "Navbahor",
+          "So'g'diyona Jizzax",
+          "Qizilqum Zarafshon",
+          "Surxon Termiz",
+          "Andijon",
+          "Qo'qon 1912",
+          "Mash'al Muborak",
+          "Xorazm Urganch",
+          "Buxoro",
+          "Sho'rtan G'uzor"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "uzb-cup",
+        "winner": "Paxtakor",
+        "runner_up": "Buxoro"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Neftchi Farg'ona",
+      "16th-placed Shurtan (Guzar) is not in the game's database; written as real name. Relegated; Lokomotiv Toshkent promoted. Clubs 12-15 survived the relegation play-offs.",
+      "Surxon/Andijon both 35 pts and Xorazm/Buxoro both 27 pts; order per Wikipedia.",
+      "Cup final 29 Oct 2025: Pakhtakor 1-0 Bukhara."
+    ]
   }
 }

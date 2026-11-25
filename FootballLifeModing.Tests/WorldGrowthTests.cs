@@ -17,7 +17,8 @@ public class WorldGrowthTests
         for (var i = 0; i < 4000; i++)
         {
             var step = game.Continue();
-            if (step.Stopped is "season-end" or "season" || string.CompareOrdinal(step.Date, until) >= 0) return;
+            // the end of your season is a stop, not the end of the calendar: it goes on to the day
+            if (string.CompareOrdinal(step.Date, until) >= 0) return;
             if (step.Stopped == "match" && game.NextToPlay(mine) is { } f) game.Simulate(f);
         }
     }

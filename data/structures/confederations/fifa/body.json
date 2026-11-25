@@ -1318,8 +1318,5 @@
  "slots": [],
  "exclude": [],
  "caps": [],
- "verify": [
-  "national teams aren't in the database yet",
-  "the confederations' own national team cups (EURO, AFCON, Asian Cup, Gold Cup, Copa América, Nations Leagues) and World Cup qualifiers aren't set up yet"
- ]
+ "verify": []
 }

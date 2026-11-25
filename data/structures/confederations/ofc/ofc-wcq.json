@@ -12,9 +12,20 @@
     "members": [],
     "places": [
      {
-      "slot": "all",
-      "stage": "ofc-wcq-gs",
-      "count": 1
+      "slot": "ranking",
+      "stage": "ofc-wcq-r2",
+      "count": 7
+     }
+    ]
+   },
+   {
+    "ranks": [],
+    "members": [],
+    "places": [
+     {
+      "slot": "lowest",
+      "stage": "ofc-wcq-r1-sf",
+      "count": 4
      }
     ]
    }
@@ -23,17 +34,78 @@
   "extra": [],
   "members": [],
   "notes": [
-   "Every OFC association enters"
+   "Every OFC association enters: the seven best in the ranking in the second round, the four lowest in the first"
   ]
  },
  "stages": [
   {
-   "id": "ofc-wcq-gs",
-   "name": "Group stage",
+   "id": "ofc-wcq-r1-sf",
+   "name": "First round semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "seeded",
+   "dates": [
+    "2028-09-03"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ofc-wcq-r1-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "Played at one venue"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ofc-wcq-r1-f",
+   "name": "First round final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2028-09-06"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ofc-wcq-r2",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ofc-wcq-r2",
+   "name": "Second round",
    "kind": "groups",
-   "clubs": 11,
-   "groups": 1,
+   "clubs": 8,
+   "groups": 2,
    "meetings": 1,
+   "pots": 4,
    "tiebreakers": [
     "points",
     "h2h_points",
@@ -46,53 +118,101 @@
    ],
    "draw": "pots",
    "dates": [
-    "2028-09-20",
-    "2028-09-24",
-    "2028-09-28",
-    "2028-10-02",
-    "2028-11-14",
-    "2028-11-18",
-    "2029-03-20",
-    "2029-03-24",
-    "2029-06-05",
-    "2029-06-09"
+    "2028-10-10",
+    "2028-10-13",
+    "2028-11-14"
    ],
    "out": [
     {
      "who": "places",
      "places": [
       1,
-      1
-     ],
-     "best": 1,
-     "to": "fifa/wc-gs",
-     "next": false
-    },
-    {
-     "who": "places",
-     "places": [
-      2,
       2
      ],
-     "best": 1,
-     "to": "fifa/wc-ipo",
+     "to": "ofc-wcq-r3-sf",
      "next": false
     }
-   ],
-   "notes": [
-    "Played over the international windows of 2028 and 2029"
    ],
    "legs": 1,
    "extra_time": false,
    "away_goals": false,
    "penalties": true,
-   "neutral": false,
+   "neutral": true,
    "points": {},
    "draw_rules": [],
+   "notes": [],
+   "verify": []
+  },
+  {
+   "id": "ofc-wcq-r3-sf",
+   "name": "Third round semi-finals",
+   "kind": "knockout",
+   "clubs": 4,
+   "advance": 2,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2029-03-21"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "ofc-wcq-r3-f",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "Group winners against the other group's runners-up"
+   ],
+   "verify": []
+  },
+  {
+   "id": "ofc-wcq-r3-f",
+   "name": "Third round final",
+   "kind": "knockout",
+   "clubs": 2,
+   "advance": 1,
+   "extra_time": true,
+   "penalties": true,
+   "neutral": true,
+   "draw": "fixed",
+   "dates": [
+    "2029-03-24"
+   ],
+   "out": [
+    {
+     "who": "winners",
+     "places": [],
+     "to": "fifa/wc-gs",
+     "next": false
+    },
+    {
+     "who": "losers",
+     "places": [],
+     "to": "fifa/wc-ipo",
+     "next": false
+    }
+   ],
+   "legs": 1,
+   "away_goals": false,
+   "points": {},
+   "tiebreakers": [],
+   "draw_rules": [],
+   "notes": [
+    "The winner qualifies; the loser goes to the play-off tournament"
+   ],
    "verify": []
   }
  ],
  "verify": [
-  "One table rather than the OFC's real two-stage qualifying; the 2030 format was not published"
+  "The 2026 cycle's three rounds with its dates moved four years on; the 2030 format was not published"
  ]
 }

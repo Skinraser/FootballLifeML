@@ -311,5 +311,46 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "nig-1",
+        "clubs": [
+          "Enugu Rangers",
+          "Rivers United",
+          "Shooting Stars",
+          "Ikorodu City",
+          "Bendel Insurance",
+          "Nasarawa United",
+          "Abia Warriors",
+          "Barau FC",
+          "Katsina United",
+          "Plateau United",
+          "Enyimba",
+          "Kun Khalifat",
+          "Warri Wolves",
+          "Niger Tornadoes",
+          "Kano Pillars",
+          "Kwara United",
+          "Remo Stars",
+          "El-Kanemi Warriors",
+          "Bayelsa United",
+          "Wikki Tourists"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "nig-fc",
+        "winner": "El-Kanemi Warriors",
+        "runner_up": "Ikorodu City"
+      }
+    ],
+    "verify": [
+      "RSSSF and Wikipedia agree (Kano Pillars and Kwara United -3 pts each).",
+      "Federation Cup final 11 Jul 2026: El-Kanemi Warriors 1-0 Ikorodu City."
+    ]
   }
 }

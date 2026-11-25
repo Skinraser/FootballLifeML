@@ -283,5 +283,39 @@
       "source": "Liga Premier / Liga TDP (third and fourth tiers)",
       "reason": "not in the data"
     }
-  ]
+  ],
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mex-1",
+        "clubs": [
+          "Cruz Azul",
+          "Toluca",
+          "Chivas",
+          "Tigres UANL",
+          "América",
+          "Pumas UNAM",
+          "Pachuca",
+          "Monterrey",
+          "Tijuana",
+          "Atlas",
+          "FC Juárez",
+          "Querétaro",
+          "Necaxa",
+          "León",
+          "Atlético San Luis",
+          "Santos Laguna",
+          "Mazatlán",
+          "Puebla"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Table is the 2025-26 aggregate (Apertura 2025 + Clausura 2026 regular phases), from Wikipedia.",
+      "Apertura 2025 champions: Toluca. Clausura 2026 champions: Cruz Azul.",
+      "Mazatlán (not in the 2026-27 list; replaced by Atlante) is the DB name 'Mazatlán'."
+    ]
+  }
 }

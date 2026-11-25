@@ -631,5 +631,33 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "mol-1",
+        "clubs": [
+          "Petrocub Hînceşti",
+          "Sheriff Tiraspol",
+          "Zimbru Chişinău",
+          "Milsami Orhei",
+          "CSF Bălţi",
+          "Dacia Buiucani",
+          "Politehnica UTM",
+          "Spartanii-Sportul"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "mol-cup",
+        "winner": "Sheriff Tiraspol",
+        "runner_up": "Zimbru Chişinău"
+      }
+    ],
+    "verify": [
+      "Places 1-6 from the Phase II table (Petrocub champions). Places 7-8 come from Phase I (Politehnica 13 pts, Spartanii 11), since the bottom two had no Phase II table. Cup final 23 May 2026: Sheriff 2-0 Zimbru."
+    ]
   }
 }

@@ -2,20 +2,20 @@
   "country": 147,
   "name": "Chile",
   "season": {
-    "starts": "2027-01-01",
-    "ends": "2027-12-31",
+    "starts": "2026-01-01",
+    "ends": "2026-12-31",
     "windows": [
       {
-        "opens": "2027-01-02",
-        "closes": "2027-02-20"
+        "opens": "2026-01-02",
+        "closes": "2026-02-20"
       },
       {
-        "opens": "2027-07-01",
-        "closes": "2027-08-05"
+        "opens": "2026-07-01",
+        "closes": "2026-08-05"
       }
     ],
     "verify": [
-      "Chile plays a calendar-year season (February to December); the 2027 season is modelled",
+      "Chile plays a calendar-year season (February to December); the file describes the 2026 season (a career at one of its clubs starts on 1 January 2026, with the real 2025 season behind it)",
       "transfer window dates are approximate"
     ]
   },
@@ -30,8 +30,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-12",
-        "last": "2027-12-05"
+        "first": "2026-02-12",
+        "last": "2026-12-05"
       },
       "points": {
         "win": 3,
@@ -57,7 +57,7 @@
           "places": [],
           "join": [],
           "format": "final1",
-          "final": "2027-12-12",
+          "final": "2026-12-12",
           "stages": [],
           "seeding": "seeded"
         }
@@ -88,8 +88,8 @@
       "clubs": 16,
       "rounds": 2,
       "dates": {
-        "first": "2027-02-20",
-        "last": "2027-11-21"
+        "first": "2026-02-20",
+        "last": "2026-11-21"
       },
       "points": {
         "win": 3,
@@ -123,7 +123,7 @@
             7
           ],
           "format": "qf1-semis1-final1",
-          "final": "2027-12-12"
+          "final": "2026-12-12"
         }
       ],
       "relegation": [
@@ -153,8 +153,8 @@
       "clubs": 14,
       "rounds": 2,
       "dates": {
-        "first": "2027-03-06",
-        "last": "2027-11-14"
+        "first": "2026-03-06",
+        "last": "2026-11-14"
       },
       "points": {
         "win": 3,
@@ -199,7 +199,7 @@
         {
           "id": "r1",
           "name": "First round",
-          "date": "2027-03-20",
+          "date": "2026-03-20",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -208,7 +208,7 @@
         {
           "id": "r32",
           "name": "Round of 32",
-          "date": "2027-05-15",
+          "date": "2026-05-15",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -217,7 +217,7 @@
         {
           "id": "r16",
           "name": "Round of 16",
-          "date": "2027-07-10",
+          "date": "2026-07-10",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "home",
@@ -226,27 +226,27 @@
         {
           "id": "qf",
           "name": "Quarter-finals",
-          "date": "2027-08-28",
+          "date": "2026-08-28",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-09-11"
+          "second_date": "2026-09-11"
         },
         {
           "id": "sf",
           "name": "Semi-finals",
-          "date": "2027-10-09",
+          "date": "2026-10-09",
           "legs": 2,
           "if_level": "extra_time",
           "venue": "home",
           "draw": "open",
-          "second_date": "2027-10-23"
+          "second_date": "2026-10-23"
         },
         {
           "id": "f",
           "name": "Final",
-          "date": "2027-12-18",
+          "date": "2026-12-18",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -285,7 +285,7 @@
         {
           "id": "m",
           "name": "Match",
-          "date": "2027-01-24",
+          "date": "2026-01-24",
           "legs": 1,
           "if_level": "extra_time",
           "venue": "neutral",
@@ -407,5 +407,41 @@
       ]
     }
   },
-  "excluded": []
+  "excluded": [],
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "chi-1",
+        "clubs": [
+          "Coquimbo Unido",
+          "Universidad Católica",
+          "O'Higgins",
+          "Universidad de Chile",
+          "Audax Italiano",
+          "Palestino",
+          "Cobresal",
+          "Colo-Colo",
+          "Huachipato",
+          "Ñublense",
+          "Deportes Limache",
+          "Unión La Calera",
+          "Deportes La Serena",
+          "Everton de Viña del Mar",
+          "Deportes Iquique",
+          "Unión Española"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "chi-copa",
+        "winner": "Huachipato",
+        "runner_up": "Deportes Limache"
+      }
+    ],
+    "verify": [
+      "Titles: champion: Coquimbo Unido"
+    ]
+  }
 }

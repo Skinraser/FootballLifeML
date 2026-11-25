@@ -682,5 +682,42 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "rus-1",
+        "clubs": [
+          "Zenit St. Petersburg",
+          "FC Krasnodar",
+          "Lokomotiv Moscow",
+          "Spartak Moscow",
+          "CSKA Moscow",
+          "Baltika Kaliningrad",
+          "Dynamo Moscow",
+          "Rubin Kazan",
+          "Akhmat Grozny",
+          "FC Rostov",
+          "Krylia Sovetov Samara",
+          "FC Orenburg",
+          "Akron Togliatti",
+          "Dynamo Makhachkala",
+          "Pari Nizhny Novgorod",
+          "FC Sochi"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "rus-cup",
+        "winner": "Spartak Moscow",
+        "runner_up": "FC Krasnodar"
+      }
+    ],
+    "verify": [
+      "Akron and Dynamo Makhachkala stayed up via play-offs.",
+      "Russian Cup superfinal 24 May 2026: Spartak 1-1 Krasnodar, Spartak won 4-3 on penalties."
+    ]
   }
 }

@@ -310,5 +310,39 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "gre-1",
+        "clubs": [
+          "AEK Athens",
+          "Olympiacos",
+          "PAOK",
+          "Panathinaikos",
+          "Aris Thessaloniki",
+          "Levadiakos",
+          "OFI Crete",
+          "Volos",
+          "Atromitos",
+          "Kifisia",
+          "Asteras Tripolis",
+          "Panetolikos",
+          "Larissa",
+          "Panserraikos"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "gre-cup",
+        "winner": "OFI Crete",
+        "runner_up": "PAOK"
+      }
+    ],
+    "verify": [
+      "Final order after play-off groups (1-4 championship, 5-8 Europe play-offs, 9-14 play-outs). AEL Larissa and Panserraikos relegated. Cup final 25 Apr 2026: OFI 3-2 PAOK (aet)."
+    ]
   }
 }

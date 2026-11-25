@@ -233,5 +233,36 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "arm-1",
+        "clubs": [
+          "Ararat-Armenia Yerevan",
+          "Noah",
+          "Pyunik Yerevan",
+          "Alashkert",
+          "Urartu Yerevan",
+          "FC Van",
+          "BKMA Yerevan",
+          "Gandzasar Kapan",
+          "Ararat Yerevan",
+          "Shirak Gyumri"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "arm-cup",
+        "winner": "Noah",
+        "runner_up": "Urartu Yerevan"
+      }
+    ],
+    "verify": [
+      "10-club league, 27 games. Table from Wikipedia, top places confirmed by RSSSF; Wikipedia infobox totals were inconsistent, so lower places (6-10) are less certain. Ararat Yerevan above Shirak on head-to-head (both 13 pts).",
+      "Cup final 14 May 2026: Noah 4-2 Urartu."
+    ]
   }
 }

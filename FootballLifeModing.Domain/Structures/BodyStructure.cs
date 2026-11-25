@@ -121,9 +121,19 @@ public sealed class CompetitionDef
     /// edition's leagues; anyone no move touches stays where they were.
     /// </summary>
     public List<TierMove> Movements { get; set; } = [];
+    /// <summary>
+    /// Teams of a league who skip its group stage: the best of the ranking among those in it go
+    /// straight to a later stage (the CONCACAF Nations League's top four, into the quarter-finals).
+    /// </summary>
+    public List<TierBye> Byes { get; set; } = [];
     /// <summary>In the order they're played. A stage's winners, losers or places move on to another stage.</summary>
     public List<StageDef> Stages { get; set; } = [];
     public List<string> Verify { get; set; } = [];
+    /// <summary>
+    /// Who really won the editions before a career (docs/real-past.md): what a career's first
+    /// holders, super cups and FIFA's club competitions are filled from. Null: none given.
+    /// </summary>
+    public List<PastWinner>? PastWinners { get; set; }
 }
 
 /// <summary>Who enters, and at which stage.</summary>
@@ -136,6 +146,16 @@ public sealed class EntryRules
     public List<ExtraPlaces> Extra { get; set; } = [];
     /// <summary>Associations that only get some of their row's places (Liechtenstein: no league, so only its cup winner).</summary>
     public List<MemberRule> Members { get; set; } = [];
+    /// <summary>
+    /// At most this many clubs of one country, unless more are title holders (the Club World
+    /// Cup's two). Null: no limit.
+    /// </summary>
+    public int? CountryCap { get; set; }
+    /// <summary>
+    /// Countries, by code, that never enter it: members of the confederation that are not FIFA's
+    /// (Martinique, Guadeloupe…) play its own competitions but not World Cup qualifying.
+    /// </summary>
+    public List<string> Exclude { get; set; } = [];
     public List<string> Notes { get; set; } = [];
 }
 
@@ -150,6 +170,13 @@ public sealed class AccessRow
     public string? Region { get; set; }
     public List<string> Members { get; set; } = [];
     public List<SlotPlace> Places { get; set; } = [];
+    /// <summary>
+    /// Only for the edition the file is written for: the 2027 Asian Cup's real qualifiers, whose
+    /// qualifying was over before a career begins. Later editions are filled by the rest of the
+    /// rows and by the qualifying that flows in. Competitions for countries only.
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool First { get; set; }
 }
 
 /// <summary>
@@ -183,6 +210,13 @@ public sealed class HolderEntry
     /// place is the one left over, for the body to hand out (UEFA).
     /// </summary>
     public bool PassesDown { get; set; }
+    /// <summary>
+    /// For FIFA's competitions: the winners of this many editions, the latest decided when the
+    /// stage is drawn, each club once (the Club World Cup's four Champions League winners). With
+    /// <see cref="Adds"/>, a place no new winner fills goes to the best club of the winner's
+    /// confederation.
+    /// </summary>
+    public int Years { get; set; } = 1;
     public string Note { get; set; } = "";
 }
 
@@ -274,8 +308,9 @@ public sealed class StageDef
     public SmallGroups? SmallGroups { get; set; }
     /// <summary>
     /// Groups: the groups of the file's own edition, by association code, one list per group, as
-    /// the real draw made them (the 2026-27 Nations League). Later editions are drawn. Empty: every
-    /// edition is drawn.
+    /// the real draw made them (the 2026-27 Nations League). A column league: its grid, one list
+    /// per column, club names from the top pot down (the 2026-27 ACL Elite). Later editions are
+    /// drawn. Empty: every edition is drawn.
     /// </summary>
     public List<List<string>> FirstGroups { get; set; } = [];
 
@@ -309,6 +344,18 @@ public sealed class TierMove
     public string Note { get; set; } = "";
 }
 
+/// <summary>The best of the ranking in one league, sent past its group stage (<see cref="CompetitionDef.Byes"/>).</summary>
+public sealed class TierBye
+{
+    /// <summary>The league (an entry stage) they belong to.</summary>
+    public string Stage { get; set; } = "";
+    /// <summary>How many, best in the ranking first.</summary>
+    public int Count { get; set; }
+    /// <summary>The stage they start in.</summary>
+    public string To { get; set; } = "";
+    public string Note { get; set; } = "";
+}
+
 /// <summary>Who goes in a stage's smaller groups: the teams in one stage of another competition (<see cref="StageDef.SmallGroups"/>).</summary>
 public sealed class SmallGroups
 {
@@ -323,11 +370,15 @@ public sealed class Flow
 {
     /// <summary>"winners", "losers" or "places".</summary>
     public string Who { get; set; } = "winners";
-    /// <summary>For "places": the inclusive range, in each group.</summary>
+    /// <summary>
+    /// For "places": the inclusive range, in each group. For "winners" or "losers": the range of
+    /// them ranked against each other on their ties' results — points, goal difference, goals
+    /// (the AFC's three best first-round losers: [1, 3]). Empty: all of them.
+    /// </summary>
     public List<int> Places { get; set; } = [];
-    /// <summary>Only the best this many of them across the groups (best runners-up, best third-placed).</summary>
+    /// <summary>Only the best this many of them across the groups (best runners-up, best third-placed), or across the ties.</summary>
     public int? Best { get; set; }
-    /// <summary>Only the worst this many of them across the groups: the runners-up left after the best ones.</summary>
+    /// <summary>Only the worst this many of them across the groups (the runners-up left after the best ones), or across the ties.</summary>
     public int? Worst { get; set; }
     /// <summary>
     /// Best or worst, where the groups are not all one size: each is ranked on the same number of
@@ -339,4 +390,17 @@ public sealed class Flow
     public string To { get; set; } = "";
     /// <summary>The place is in the next edition (a regional cup that qualifies for the Champions Cup).</summary>
     public bool Next { get; set; }
+    /// <summary>
+    /// The edition it goes to, in years after this one's: the AFC's joint qualifying begun in 2027
+    /// fills the 2031 Asian Cup (4). Null: the one the two files' own years pair it with.
+    /// </summary>
+    public int? Years { get; set; }
+}
+
+/// <summary>A real winner of an edition before the career, by the name the database gives the club.</summary>
+public sealed class PastWinner
+{
+    /// <summary>The edition: the year its first stage was played in (2025 for the 2025/26 Champions League).</summary>
+    public int Edition { get; set; }
+    public string Club { get; set; } = "";
 }

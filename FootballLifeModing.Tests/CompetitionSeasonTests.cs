@@ -276,7 +276,8 @@ public class CompetitionSeasonTests
         {
             var r = game.Continue();
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(clubs[0])!.Value);
-            if (r.Stopped == "season-end" || string.CompareOrdinal(r.Date, $"{season + 1}-01-31") > 0) break;
+            // your season ending is a stop on the way, and the play-off comes after it
+            if (string.CompareOrdinal(r.Date, $"{season + 1}-01-31") > 0) break;
         }
 
         var winner = db.Connection.ExecuteScalar<long?>("""

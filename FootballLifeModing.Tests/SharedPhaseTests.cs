@@ -134,7 +134,7 @@ public class SharedPhaseTests
         for (var i = 0; i < 800; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") return;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match") game.Simulate(game.NextToPlay(club)!.Value);
         }
         throw new InvalidOperationException("the season never ended");

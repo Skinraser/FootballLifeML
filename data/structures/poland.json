@@ -392,5 +392,43 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025/26",
+    "tables": [
+      {
+        "league": "pol-1",
+        "clubs": [
+          "Lech Poznań",
+          "Górnik Zabrze",
+          "Jagiellonia Białystok",
+          "Raków Częstochowa",
+          "GKS Katowice",
+          "Legia Warszawa",
+          "Zagłębie Lubin",
+          "Wisła Płock",
+          "Pogoń Szczecin",
+          "Radomiak Radom",
+          "Korona Kielce",
+          "Motor Lublin",
+          "Cracovia",
+          "Widzew Łódź",
+          "Piast Gliwice",
+          "Lechia Gdańsk",
+          "Arka Gdynia",
+          "Bruk-Bet Termalica"
+        ]
+      }
+    ],
+    "cups": [
+      {
+        "cup": "pol-pp",
+        "winner": "Górnik Zabrze",
+        "runner_up": "Raków Częstochowa"
+      }
+    ],
+    "verify": [
+      "Puchar Polski final 2 May 2026: Górnik Zabrze 2-0 Raków Częstochowa."
+    ]
   }
 }

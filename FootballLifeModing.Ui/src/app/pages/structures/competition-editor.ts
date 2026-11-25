@@ -113,6 +113,15 @@ export class CompetitionEditor {
 
   // holders, extra places, member rules
 
+  /** The countries a national-team competition leaves out, made a list to edit when it has none. */
+  protected excluded(c: CompetitionDef): string[] {
+    return (c.entry.exclude ??= []);
+  }
+
+  protected addPastWinner() {
+    this.edit(c => (c.pastWinners ??= []).push({ edition: new Date().getFullYear() - 1, club: '' }));
+  }
+
   protected addHolder() {
     this.edit(c => c.entry.holders.push({ of: c.id, place: 'winner', stage: '', byRegion: false, adds: true, note: '' }));
   }

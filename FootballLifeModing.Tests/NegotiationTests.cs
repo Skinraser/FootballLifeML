@@ -235,7 +235,7 @@ public class NegotiationTests
         for (var i = 0; i < steps; i++)
         {
             var r = game.Continue();
-            if (r.Stopped == "season-end") return;
+            if (r.Stopped == "season-end") { TheYear.Finish(game); return; }
             if (r.Stopped == "match" && game.NextToPlay(club) is { } next) game.Simulate(next);
         }
     }

@@ -2,16 +2,16 @@
   "country": 128,
   "name": "Panama",
   "season": {
-    "starts": "2027-01-10",
-    "ends": "2027-12-20",
+    "starts": "2026-01-10",
+    "ends": "2026-12-20",
     "windows": [
       {
-        "opens": "2026-12-05",
-        "closes": "2027-02-05"
+        "opens": "2025-12-05",
+        "closes": "2026-02-05"
       },
       {
-        "opens": "2027-06-10",
-        "closes": "2027-07-20"
+        "opens": "2026-06-10",
+        "closes": "2026-07-20"
       }
     ],
     "verify": [
@@ -30,8 +30,8 @@
       "clubs": 12,
       "rounds": 2,
       "dates": {
-        "first": "2027-01-22",
-        "last": "2027-12-18"
+        "first": "2026-01-22",
+        "last": "2026-12-18"
       },
       "points": {
         "win": 3,
@@ -108,5 +108,33 @@
       "feeds": [],
       "verify": []
     }
+  },
+  "before": {
+    "label": "2025",
+    "tables": [
+      {
+        "league": "pan-1",
+        "clubs": [
+          "Plaza Amador",
+          "Sporting San Miguelito",
+          "San Francisco FC",
+          "CA Independiente",
+          "CD Universitario",
+          "Alianza FC",
+          "Árabe Unido",
+          "UMECIT FC",
+          "Veraguas United",
+          "Tauro FC",
+          "Herrera FC",
+          "SD Atlético Nacional",
+          "Potros del Este"
+        ]
+      }
+    ],
+    "cups": [],
+    "verify": [
+      "Titles: Apertura: Plaza Amador; Clausura: Plaza Amador",
+      "Table is the 2025 aggregate (tabla acumulada) from Spanish Wikipedia. Potros del Este were expelled mid-season (licence revoked, 16 games) and replaced by SD Atlético Nacional (16 games), who were then relegated after losing to Unión Coclé; neither is in the game DB, real names used. Clausura final: Plaza Amador 2-0 Alianza FC."
+    ]
   }
 }

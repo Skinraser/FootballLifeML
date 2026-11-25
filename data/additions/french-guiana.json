@@ -1,0 +1,464 @@
+{
+  "country": 902,
+  "name": "French Guiana",
+  "researched": "2026-11-25",
+  "notes": [
+    "French Guiana has no league in the database: its players are listed under \"players\", each at the database club he is at (players the database already has keep their club and take this nationality) or a free agent when he plays local football the database lacks.",
+    "Positions of local-league players are often a guess from GK/DF/MF/FW (CB, CMF or CF as placeholders).",
+    "Kayne Bonnevie is Guyana in the database, most likely French Guiana misread: he takes French Guiana.",
+    "The November 2026 squad comes from an anonymous Wikipedia edit; only Donovan Léon's club was checked independently.",
+    "Conflicting birth dates: Léon, Marmot, Vancaeyezeele, Vardin (see research)."
+  ],
+  "leagues": [],
+  "players": [
+    {
+      "name": "Donovan Léon",
+      "birth_date": "1992-11-03",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "club": "Abha",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team",
+        "https://www.maxifoot.fr/info-460502_260722/football.php"
+      ]
+    },
+    {
+      "name": "Stéphane Roman",
+      "birth_date": "1988-03-03",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Kayne Bonnevie",
+      "birth_date": "2001-07-22",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "club": "Limonest Dardilly",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Brendan Guillemin",
+      "birth_date": "1998-08-07",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Fei-Hong Faham",
+      "birth_date": "2001-08-01",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Marcos Peralta",
+      "birth_date": "1996-06-23",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Marvin Golitin",
+      "birth_date": "1999-12-18",
+      "nationality": "French Guiana",
+      "position": "GK",
+      "club": "Haguenau",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Mickaël Colino",
+      "birth_date": "1997-12-17",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Thomas Vancaeyezeele",
+      "birth_date": "1994-07-27",
+      "nationality": "French Guiana",
+      "position": "DMF",
+      "club": "Brooklyn FC",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Yohan Marmot",
+      "birth_date": "1994-08-18",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Yoann Salmier",
+      "birth_date": "1992-11-21",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "club": "Clermont",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Ericsson Thervilus",
+      "birth_date": "2000-11-29",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Donovan Sini",
+      "birth_date": "2003-04-20",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Jimmy Benice",
+      "birth_date": "1996-07-18",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Larry Atia",
+      "birth_date": "2000-07-05",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Mehdy François",
+      "birth_date": "2005-08-01",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Grégory Lescot",
+      "birth_date": "1989-05-10",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "club": "Saint-Pryvé Saint-Hilaire",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Yannis Letard",
+      "birth_date": "1998-08-18",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "club": "Les Herbiers",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Ullrich Pereira Souza",
+      "birth_date": "2003-07-11",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "club": "Saint-Malo",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Anthony Menard",
+      "birth_date": "1996-09-04",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Yorick Gaillou",
+      "birth_date": "1988-05-27",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Franz Gaubert",
+      "birth_date": "2000-02-03",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Jean-David Legrand",
+      "birth_date": "1991-02-23",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Albert Ajaïso",
+      "birth_date": "1986-11-14",
+      "nationality": "French Guiana",
+      "position": "CB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Ludovic Baal",
+      "birth_date": "1986-05-25",
+      "nationality": "French Guiana",
+      "position": "LB",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Zedan Charlec",
+      "birth_date": "1999-12-08",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Jules Haabo",
+      "birth_date": "1997-04-12",
+      "nationality": "French Guiana",
+      "position": "SS",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Thomas Torvic",
+      "birth_date": "1999-01-09",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Marcio Andelmon",
+      "birth_date": "2002-05-17",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Robinho Besini",
+      "birth_date": "2005-03-28",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Guy Anakaba",
+      "birth_date": "2006-01-23",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Loïc Baal",
+      "birth_date": "1992-01-28",
+      "nationality": "French Guiana",
+      "position": "LMF",
+      "club": "Mondorf-les-Bains",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team",
+        "https://en.wikipedia.org/wiki/2023_CONCACAF_Gold_Cup_qualification"
+      ]
+    },
+    {
+      "name": "Thomas Némouthé",
+      "birth_date": "2001-01-16",
+      "nationality": "French Guiana",
+      "position": "AMF",
+      "club": "Biesheim",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Raphaël Galas",
+      "birth_date": "1997-10-24",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "club": "Saint-Pryvé Saint-Hilaire",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Augustin Kwasiba",
+      "birth_date": "2003-11-11",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Dany Florentine",
+      "birth_date": "2002-02-12",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Keddy Baal",
+      "birth_date": "1998-07-18",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Miguel Haabo",
+      "birth_date": "1990-09-01",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Richardson Atchaliso",
+      "birth_date": "2003-02-21",
+      "nationality": "French Guiana",
+      "position": "CMF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Joël Sarrucco",
+      "birth_date": "1990-11-18",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Yvelin Nozile",
+      "birth_date": "1997-03-19",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Calvin Soga",
+      "birth_date": "1995-01-18",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Max Gourpil",
+      "birth_date": "1992-10-05",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Armando Pinas",
+      "birth_date": "1998-10-14",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Jean-Yves Monimofou",
+      "birth_date": "2001-07-12",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Shaquille Dutard",
+      "birth_date": "1996-09-21",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "club": "Jeunesse Esch",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Ansley Panelle",
+      "birth_date": "2000-06-10",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "club": "Biesheim",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team"
+      ]
+    },
+    {
+      "name": "Arnold Abelinti",
+      "birth_date": "1991-09-09",
+      "nationality": "French Guiana",
+      "position": "CF",
+      "sources": [
+        "https://en.wikipedia.org/wiki/French_Guiana_national_football_team",
+        "https://en.wikipedia.org/wiki/2023_CONCACAF_Gold_Cup_qualification"
+      ]
+    }
+  ],
+  "free_agent_level": 58
+}
